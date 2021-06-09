@@ -1,0 +1,29 @@
+// Responsive ----------------
+@mixin extra-sm
+    @media (max-width: 365px) 
+        @content
+@mixin media-sm
+    @media (max-width: 576px) 
+        @content
+@mixin media-md
+    @media (max-width: 768px) 
+        @content
+@mixin media-lg
+    @media (max-width: 992px) 
+        @content
+@mixin media-xl
+    @media (max-width: 1200px) 
+        @content
+@mixin media-xxl
+    @media (max-width: 1600px) 
+        @content
+
+@mixin max-media-md
+    @media (min-width: 768px) 
+        @content
+@mixin max-media-lg
+    @media (min-width: 1025px) 
+        @content
+@mixin max-media-lg
+    @media (min-width: 1567px) 
+        @content

@@ -1,0 +1,63 @@
+*,*:before,*:after 
+  box-sizing: inherit
+ 
+html
+  padding: 0
+  margin: 0 
+  box-sizing: border-box
+  overflow-x: hidden
+  scroll-behavior: smooth
+
+body
+  @media screen and ( max-width: 1024px )
+    overflow-x: hidden
+
+.container 
+  padding: 0 !important
+  &::before, &::after
+    display: none !important
+
+button:focus 
+  outline: none !important
+  
+ul, ol
+  list-style-type: none !important
+  padding: 0
+  li
+    list-style: none !important
+*:focus,option 
+  outline: none !important
+a
+  cursor: pointer
+  &:hover 
+    text-decoration: none !important 
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button
+  -webkit-appearance: none
+  margin: 0
+input[type=number]
+  -moz-appearance: textfield
+select::-ms-expand
+  display: none !important
+select
+  -moz-appearance: none
+  -webkit-appearance: none
+
+
+form, input, textarea, a, button, [type="button"], [type="submit"]
+  -webkit-appearance: none !important
+  -moz-appearance: none !important
+  appearance: none !important
+
+// .row-col-padding
+//   [class*="col-"]
+//     padding-left: 1rem !important
+//     padding-right: 1rem !important
+//     @media screen and ( max-width: 567px )
+//       padding-right: 1.5rem !important
+//       padding-left: 1.5rem !important
+      
+// .row.no-gutters
+//   margin-right: 0
+//   margin-left: 0
