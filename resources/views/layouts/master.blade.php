@@ -31,6 +31,11 @@
     <meta property="fb:app_id" content="570833946803966" />
     <meta property="og:locale" content="bg_BG" />
     <meta property="og:title" content="{{ $title }}" />
+    <meta property="og:url" content="{{ url()->current() }}" />
+
+    <meta name="msvalidate.01" content="B835F4CF3DC94C611B35ABB08F442039" />
+    <meta name="yandex-verification" content="8e3cc3c71181bdfb" />
+    <meta name="google-site-verification" content="mDCWCYkEY4Zw_sU0A4x4_zRH4gguEzkHiwSHn7tPjzM" />
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
