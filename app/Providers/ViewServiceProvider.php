@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Setting;
 use App\Models\Type;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -27,7 +28,11 @@ class ViewServiceProvider extends ServiceProvider
     {
         View::composer('partials.header', function ($view) {
             $types = Type::published()->orderBy('sort')->get();
+            $phones = Setting::where('name', 'phone')->first();
+            $phones = unserialize($phones->value);
+
             $view->with('types', $types);
+            $view->with('phones', $phones);
         });
     }
 }

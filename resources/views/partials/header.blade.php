@@ -8,8 +8,8 @@
             </div>
             <div class="contacts">
                 <p>Свържете се с нас:</p>
-                <a class="mr" href="tel:070050006"> <i class="fas fa-phone"> </i> 070050006</a>
-                <a href="tel:0895536988"> <i class="fas fa-phone"></i> 0895 536 988</a>
+                <a class="mr" href="tel:{{ $phones['call'] }}"> <i class="fas fa-phone"> </i> {{ $phones['call'] }}</a>
+                <a href="tel:{{ $phones['gsm'] }}"> <i class="fas fa-phone"></i> {{ $phones['gsm'] }}</a>
             </div>
         </div>
     </div>
