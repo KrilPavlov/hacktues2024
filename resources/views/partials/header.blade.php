@@ -148,213 +148,200 @@
 
     <nav>
         <div class="container">
-            <div class="car-con">
-                <i class="car"></i>
-                <a href="">Автомобили</a>
-                <i class="arrow"></i>
-            </div>
-            <div class="hover-con-car">
-                <div class="insoles">
-                    <h3>Стелки</h3>
-                    <img src="{{ asset('images/insoles.svg') }}" alt="">
-                    <i class="fas fa-angle-right"></i>
-                    <div class="insoles-hover hov">
-                    <ul>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                        <li><a href="">Автоаларми</a> </li>
-                    </ul>
+            @foreach($types as $type)
+                <div class="car-con">
+                    <i class="{{ $type->icon_class }}"></i>
+                    <a href="{{ $type->url }}">{{ $type->name }}</a>
+                    <i class="arrow"></i>
                 </div>
-                </div>
+                <div class="hover-con-car">
+                    @foreach($type->parentCategories as $category)
+                        <div class="insoles">
+                            <h3>{{ $category->name }}</h3>
+                            <img src="{{ asset('images/insoles.svg') }}" alt="">
+                            <i class="fas fa-angle-right"></i>
+                            <div class="insoles-hover hov">
+                                <ul>
+                                    @foreach($category->children as $child)
+                                        <li><a href="">{{ $child->name }}</a> </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                    @endforeach
 
-                <div class="interior">
-                    <h3>Интериор</h3>
-                    <img src="{{ asset('images/insoles.svg') }}" alt="">
-                    <i class="fas fa-angle-right"></i>
-                    <div class="interior-hover hov">
-                        <ul>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                        </ul>
-                    </div>
-                </div>
 
-                <div class="exterior">
-                    <h3>Екстериор</h3>
-                    <img src="{{ asset('images/insoles.svg') }}" alt="">
-                    <i class="fas fa-angle-right"></i>
-                    <div class="exterior-hover hov">
-                        <ul>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                            <li><a href="">Щори</a> </li>
-                        </ul>
+                   {{-- <div class="interior">
+                        <h3>Интериор</h3>
+                        <img src="{{ asset('images/insoles.svg') }}" alt="">
+                        <i class="fas fa-angle-right"></i>
+                        <div class="interior-hover hov">
+                            <ul>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
 
-                <div class="consumables">
-                    <h3>Консумативи</h3>
-                    <img src="{{ asset('images/insoles.svg') }}" alt="">
-                    <i class="fas fa-angle-right"></i>
-                    <div class="consumables-hover hov">
-                    <ul>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                            <li><a href="">Шиещи калъфи за волан</a> </li>
-                        </ul>
+                    <div class="exterior">
+                        <h3>Екстериор</h3>
+                        <img src="{{ asset('images/insoles.svg') }}" alt="">
+                        <i class="fas fa-angle-right"></i>
+                        <div class="exterior-hover hov">
+                            <ul>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                                <li><a href="">Щори</a> </li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
 
-                <div class="accessories">
-                    <h3>Аксесоари</h3>
-                    <img src="{{ asset('images/insoles.svg') }}" alt="">
-                    <i class="fas fa-angle-right"></i>
-                    <div class="accessories-hover hov">
-                    <ul>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                            <li><a href="">Органайзер</a> </li>
-                        </ul>
+                    <div class="consumables">
+                        <h3>Консумативи</h3>
+                        <img src="{{ asset('images/insoles.svg') }}" alt="">
+                        <i class="fas fa-angle-right"></i>
+                        <div class="consumables-hover hov">
+                            <ul>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                                <li><a href="">Шиещи калъфи за волан</a> </li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
 
-                <div class="lighting">
-                    <h3>Осветление</h3>
-                    <img src="{{ asset('images/insoles.svg') }}" alt="">
-                    <i class="fas fa-angle-right"></i>
-                    <div class="lighting-hover hov">
-                    <ul>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                            <li><a href="">Сенници</a> </li>
-                        </ul>
+                    <div class="accessories">
+                        <h3>Аксесоари</h3>
+                        <img src="{{ asset('images/insoles.svg') }}" alt="">
+                        <i class="fas fa-angle-right"></i>
+                        <div class="accessories-hover hov">
+                            <ul>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                                <li><a href="">Органайзер</a> </li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
 
-                <div class="electronics">
-                    <h3>Електроника</h3>
-                    <img src="{{ asset('images/insoles.svg') }}" alt="">
-                    <i class="fas fa-angle-right"></i>
-                    <div class="electronics-hover hov">
-                    <ul>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                            <li><a href="">Модули за централно</a> </li>
-                        </ul>
+                    <div class="lighting">
+                        <h3>Осветление</h3>
+                        <img src="{{ asset('images/insoles.svg') }}" alt="">
+                        <i class="fas fa-angle-right"></i>
+                        <div class="lighting-hover hov">
+                            <ul>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                                <li><a href="">Сенници</a> </li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
-                <div class="images">
-                    <div class="image-container">
-                        <img src="{{ asset('images/add.jpg') }}" alt="">
-                    </div>
-                    <div class="image-container">
-                        <img src="{{ asset('images/add2.jpg') }}" alt="">
-                    </div>
-                </div>
-            </div>
 
-            <div class="mot-con">
+                    <div class="electronics">
+                        <h3>Електроника</h3>
+                        <img src="{{ asset('images/insoles.svg') }}" alt="">
+                        <i class="fas fa-angle-right"></i>
+                        <div class="electronics-hover hov">
+                            <ul>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                                <li><a href="">Модули за централно</a> </li>
+                            </ul>
+                        </div>
+                    </div>--}}
+                    <div class="images">
+                        <div class="image-container">
+                            <img src="{{ asset('images/add.jpg') }}" alt="">
+                        </div>
+                        <div class="image-container">
+                            <img src="{{ asset('images/add2.jpg') }}" alt="">
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+
+            {{--<div class="mot-con">
                 <i class="motorcycle"></i>
                 <a href="">Мотори</a>
                 <i class="arrow"></i>
@@ -373,7 +360,7 @@
                 <a href="">Камиони</a>
                 <i class="arrow"></i>
             </div>
-            <div class="hover-con-truck"></div>
+            <div class="hover-con-truck"></div>--}}
 
             <div class="discounts">
                 <a class="primary-btn" href="">Промоции</a>
