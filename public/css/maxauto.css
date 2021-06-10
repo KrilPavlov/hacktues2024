@@ -1,4 +1,66 @@
-@import url(https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap);
+@charset "utf-8";
+@font-face {
+    font-family: 'BebasNeue';
+    src: url(/fonts/BebasNeue.eot?433e991a7e60f5921bc14f01dfeb244f);
+    src: url(/fonts/BebasNeue.eot?433e991a7e60f5921bc14f01dfeb244f?#iefix) format("embedded-opentype"), url(/fonts/BebasNeue.woff2?9dfdf6978554e9e01e9e479f02fe0d1b) format("woff2"), url(/fonts/BebasNeue.woff?f591d38b9f4211f6d9f055ecd6f206c4) format("woff"), url(/fonts/BebasNeue.ttf?a58c8b53017a1bfd7102fd1a0d6fd3ce) format("truetype"), url(/images/BebasNeue.svg?61032571f78f2e42754ac0406e49738b#bebas_neueregular) format("svg");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'BebasNeueBold';
+    src: url(/fonts/BebasNeueBold.eot?30829c5f7bddad69059fc028a8a7e9b8);
+    src: url(/fonts/BebasNeueBold.eot?30829c5f7bddad69059fc028a8a7e9b8?#iefix) format("embedded-opentype"), url(/fonts/BebasNeueBold.woff2?104411508efbf348bc7baffe7d5a37f6) format("woff2"), url(/fonts/BebasNeueBold.woff?030e9fa90b0ae443be6a49062763acf7) format("woff"), url(/fonts/BebasNeueBold.ttf?e816f1842b908cb9f666c814340e1f60) format("truetype"), url(/images/BebasNeueBold.svg?2328f979660ebe6df76645c1dd21640c#bebas_neuebold) format("svg");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'BebasNeueLight';
+    src: url(/fonts/BebasNeueLight.eot?868e73ebeb12ebd3454a90c2e5689e12);
+    src: url(/fonts/BebasNeueLight.eot?868e73ebeb12ebd3454a90c2e5689e12?#iefix) format("embedded-opentype"), url(/fonts/BebasNeueLight.woff2?aff8b51ba6925e4833893254924e6290) format("woff2"), url(/fonts/BebasNeueLight.woff?c22d08411d4401ba4d1bf21f570a4cb2) format("woff"), url(/fonts/BebasNeueLight.ttf?09b88fa76b48a06193e5a8ca120183b0) format("truetype"), url(/images/BebasNeueLight.svg?5b9548753f86c3ce45b44d72ddb45b3d#bebas_neuelight) format("svg");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSans';
+    src: url(/fonts/OpenSans.eot?666c5cd62607b030761195876ec5a632);
+    src: url(/fonts/OpenSans.eot?666c5cd62607b030761195876ec5a632?#iefix) format("embedded-opentype"), url(/fonts/OpenSans.woff2?3e6b17cf1fa77c339c2e40647bbcd1b9) format("woff2"), url(/fonts/OpenSans.woff?8a4230a35b7a2348e5868b236ef17774) format("woff"), url(/fonts/OpenSans.ttf?66a1a710f9a14c3e21f9c797f8ba0a1b) format("truetype"), url(/images/OpenSans.svg?65e6d9a36e5519f59f220dbe53bf6196#open_sansregular) format("svg");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSansBold';
+    src: url(/fonts/OpenSansBold.eot?a6b1b90b04305a37dc4532178a0c1441);
+    src: url(/fonts/OpenSansBold.eot?a6b1b90b04305a37dc4532178a0c1441?#iefix) format("embedded-opentype"), url(/fonts/OpenSansBold.woff2?e1e3ac5d6857e79df05942f1add82038) format("woff2"), url(/fonts/OpenSansBold.woff?c2108f4ed71954d0a27d14cab308182b) format("woff"), url(/fonts/OpenSansBold.ttf?74bb54a36a520f9b306dafa7533148a9) format("truetype"), url(/images/OpenSansBold.svg?e7067ce88ef045cce975d77bbb5b43b1#open_sansbold) format("svg");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSansLight';
+    src: url(/fonts/OpenSansLight.eot?54cdf6ce6fbac848166ba0f5e59e22f3);
+    src: url(/fonts/OpenSansLight.eot?54cdf6ce6fbac848166ba0f5e59e22f3?#iefix) format("embedded-opentype"), url(/fonts/OpenSansLight.woff2?6f6c89c1ed0340c4dbe1444ee8ec19fb) format("woff2"), url(/fonts/OpenSansLight.woff?1f9f3c83494adb2c0f837468c26bd698) format("woff"), url(/fonts/OpenSansLight.ttf?7ab44d01fe5938458458ed2499968ad3) format("truetype"), url(/images/OpenSansLight.svg?0b4042760bfbd13fc64c132e499a438a#open_sanslight) format("svg");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenSansSemiBold';
+    src: url(/fonts/OpenSansSemiBold.eot?21170c7f9e9ea8ab96e57d7d5c8c7410);
+    src: url(/fonts/OpenSansSemiBold.eot?21170c7f9e9ea8ab96e57d7d5c8c7410?#iefix) format("embedded-opentype"), url(/fonts/OpenSansSemiBold.woff2?1549a7c268d698d8a793bee811741e75) format("woff2"), url(/fonts/OpenSansSemiBold.woff?9faba23bd2c132b380056ea673e1b1fe) format("woff"), url(/fonts/OpenSansSemiBold.ttf?8a9d6503b8045d018c490668a23ffe99) format("truetype"), url(/images/OpenSansSemiBold.svg?248dec39cf8032529c2caccd65bf2978#open_sanssemibold) format("svg");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
 @charset "UTF-8";
 *, *:before, *:after {
   box-sizing: inherit;
@@ -81,7 +143,7 @@ html {
 body, input, textarea, option, select, table, form, p, a, pre, ul, span, ::before {
   font: inherit;
   line-height: inherit;
-  font-family: "Roboto", sans-serif;
+  font-family: "OpenSans", sans-serif;
 }
 
 h1 {
@@ -89,7 +151,7 @@ h1 {
   font-weight: 700 !important;
   line-height: 1.2 !important;
   color: #111111 !important;
-  font-family: "Roboto", sans-serif;
+  font-family: "BebasNeueBold", sans-serif !important;
 }
 @media (max-width: 576px) {
   h1 {
@@ -102,7 +164,7 @@ h2 {
   font-weight: 500 !important;
   line-height: 1.1;
   color: #111111 !important;
-  font-family: "Roboto", sans-serif;
+  font-family: "BebasNeueBold", sans-serif !important;
 }
 @media (max-width: 576px) {
   h2 {
@@ -115,7 +177,7 @@ h3 {
   font-weight: 500 !important;
   line-height: 1.2;
   color: #111111 !important;
-  font-family: "Roboto", sans-serif;
+  font-family: "BebasNeueBold", sans-serif !important;
 }
 @media (max-width: 576px) {
   h3 {
@@ -127,7 +189,7 @@ h4 {
   font-size: 2rem !important;
   font-weight: 500 !important;
   line-height: 1.3;
-  font-family: "Roboto", sans-serif;
+  font-family: "BebasNeueBold", sans-serif !important;
   color: #111111;
 }
 @media (max-width: 576px) {
@@ -141,7 +203,7 @@ h5 {
   font-weight: 400 !important;
   line-height: 1.3;
   color: #111111 !important;
-  font-family: "Roboto", sans-serif;
+  font-family: "BebasNeueBold", sans-serif !important;
 }
 
 h6 {
@@ -149,7 +211,7 @@ h6 {
   font-weight: 400 !important;
   line-height: 1.3;
   color: #111111;
-  font-family: "Roboto", sans-serif;
+  font-family: "BebasNeueBold", sans-serif !important;
 }
 
 p {
@@ -165,6 +227,7 @@ a {
   font-weight: 400;
   line-height: 1.3;
   color: #111111 !important;
+  font-family: "OpenSans", sans-serif !important;
 }
 
 span, label, button {
@@ -8273,9 +8336,23 @@ header .top-line .container {
 header .top-line .container .social-m a {
   padding-right: 2.5rem;
 }
-header .top-line .container .social-m a svg {
-  color: #ffffff;
-  font-size: 2rem;
+header .top-line .container .social-m a .facebook {
+  width: 4.2rem;
+  height: 2rem;
+  display: inline-block;
+  background: url("/images/icons.png") -340px -254px;
+}
+header .top-line .container .social-m a .instagram {
+  width: 4.2rem;
+  height: 2rem;
+  display: inline-block;
+  background: url("/images/icons.png") -555px -332px;
+}
+header .top-line .container .social-m a .twitter {
+  width: 4.2rem;
+  height: 2rem;
+  display: inline-block;
+  background: url("/images/icons.png") -555px -450px;
 }
 header .top-line .container .contacts {
   display: flex;
@@ -8286,15 +8363,17 @@ header .top-line .container .contacts p, header .top-line .container .contacts a
 }
 header .top-line .container .contacts p {
   margin-right: 1.5rem;
-  font-weight: bold;
+  font-family: "OpenSansBold";
 }
 header .top-line .container .contacts a {
   display: flex;
   align-items: center;
 }
-header .top-line .container .contacts a svg {
-  transform: scaleX(-1);
-  margin-right: 1.2rem;
+header .top-line .container .contacts a .phone {
+  width: 4.2rem;
+  height: 1.5rem;
+  display: inline-block;
+  background: url("/images/icons.png") -463px -455px;
 }
 header .top-line .container .contacts a.mr {
   margin-right: 2.5rem;
@@ -8303,19 +8382,21 @@ header .main-line {
   height: 8rem;
   display: flex;
   align-items: center;
+  background-color: #ffffff;
 }
-header .main-line .container {
+header .main-line .wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: 100%;
 }
-header .main-line .container .search-input {
+header .main-line .wrapper .search-input {
   position: relative;
 }
-header .main-line .container .search-input input {
+header .main-line .wrapper .search-input input {
   width: 68rem;
 }
-header .main-line .container .search-input .autocomplete {
+header .main-line .wrapper .search-input .autocomplete {
   position: absolute;
   background-color: #ffffff;
   width: 68rem;
@@ -8324,59 +8405,160 @@ header .main-line .container .search-input .autocomplete {
   z-index: 1;
   display: none;
 }
-header .main-line .container .search-input .autocomplete.show {
+header .main-line .wrapper .search-input .autocomplete.show {
   display: block;
 }
-header .main-line .container .search-input .autocomplete .autocomplete-item {
+header .main-line .wrapper .search-input .autocomplete .autocomplete-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 2.5rem;
   height: 12rem;
 }
-header .main-line .container .search-input .autocomplete .autocomplete-item .image-container {
+header .main-line .wrapper .search-input .autocomplete .autocomplete-item .image-container {
   width: 10%;
   width: 7rem;
   height: 7rem;
   border: 1px solid #505050;
   margin-right: 2rem;
 }
-header .main-line .container .search-input .autocomplete .autocomplete-item .image-container img {
+header .main-line .wrapper .search-input .autocomplete .autocomplete-item .image-container img {
   width: 100%;
   height: 100%;
 }
-header .main-line .container .search-input .autocomplete .autocomplete-item .details {
+header .main-line .wrapper .search-input .autocomplete .autocomplete-item .details {
   width: 60%;
 }
-header .main-line .container .search-input .autocomplete .autocomplete-item .details a {
+header .main-line .wrapper .search-input .autocomplete .autocomplete-item .details a {
   font-weight: bold;
   font-size: 1.8rem !important;
   display: block;
   margin-bottom: 0.5rem;
 }
-header .main-line .container .search-input .autocomplete .autocomplete-item .details div {
+header .main-line .wrapper .search-input .autocomplete .autocomplete-item .details div {
   display: flex;
 }
-header .main-line .container .search-input .autocomplete .autocomplete-item .details div div {
+header .main-line .wrapper .search-input .autocomplete .autocomplete-item .details div div {
   margin-right: 1rem;
 }
-header .main-line .container .search-input .autocomplete .autocomplete-item .details div div p {
+header .main-line .wrapper .search-input .autocomplete .autocomplete-item .details div div p {
   margin-right: 1rem;
   color: #505050 !important;
 }
-header .main-line .container .search-input .autocomplete .autocomplete-item .details div div span {
+header .main-line .wrapper .search-input .autocomplete .autocomplete-item .details div div span {
   font-weight: bold;
   color: #505050;
 }
-header .main-line .container .search-input .autocomplete .autocomplete-item .price-container {
+header .main-line .wrapper .search-input .autocomplete .autocomplete-item .price-container {
   width: 30% !important;
   display: flex;
   justify-content: flex-end;
 }
-header .main-line .container .search-input .autocomplete .autocomplete-item .price-container span {
+header .main-line .wrapper .search-input .autocomplete .autocomplete-item .price-container span {
   color: #C50026;
   font-weight: bold;
   font-size: 2rem !important;
+}
+header .main-line .wrapper .basket-login {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+header .main-line .wrapper .basket-login .login-con {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  cursor: pointer;
+}
+header .main-line .wrapper .basket-login .login-con .login {
+  display: flex;
+  align-items: center;
+}
+header .main-line .wrapper .basket-login .login-con .login .user {
+  width: 1.7rem;
+  height: 1.7rem;
+  display: block;
+  background: url("/images/icons.png") -296px -455px;
+}
+header .main-line .wrapper .basket-login .login-con .login p {
+  line-height: 1.2;
+}
+header .main-line .wrapper .basket-login .login-con .loggedin {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 23rem;
+}
+header .main-line .wrapper .basket-login .login-con .loggedin .user {
+  width: 1.7rem;
+  height: 1.7rem;
+  display: block;
+  background: url("/images/icons.png") -296px -455px;
+}
+header .main-line .wrapper .basket-login .login-con .loggedin .name {
+  display: flex;
+  align-items: center;
+}
+header .main-line .wrapper .basket-login .login-con .loggedin .arrow {
+  margin-left: 1rem;
+}
+header .main-line .wrapper .basket-login .login-con .account-dropdown {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  width: 23rem;
+  padding: 1rem 2rem;
+  z-index: 2;
+  top: 100%;
+  display: none;
+  justify-content: center;
+}
+header .main-line .wrapper .basket-login .login-con .account-dropdown a {
+  margin: 1em 0;
+  display: flex;
+}
+header .main-line .wrapper .basket-login .login-con .account-dropdown .profile {
+  width: 1.7rem;
+  height: 1.7rem;
+  background: url("/images/icons.png") -296px -455px;
+}
+header .main-line .wrapper .basket-login .login-con .account-dropdown .vehicles {
+  width: 4rem;
+  height: 2rem;
+  background: url("/images/icons.png") -475px -344px;
+}
+header .main-line .wrapper .basket-login .login-con .account-dropdown .fav {
+  width: 2.1rem;
+  height: 1.8rem;
+  background: url("/images/icons.png") -555px -274px;
+}
+header .main-line .wrapper .basket-login .login-con .account-dropdown .exit {
+  width: 1.9rem;
+  height: 1.9rem;
+  background: url("/images/icons.png") -555px -391px;
+}
+header .main-line .wrapper .basket-login .login-con:hover .loggedin + .account-dropdown {
+  display: block;
+}
+header .main-line .wrapper .basket-login .basket-button-con .basket-btn {
+  width: 3rem;
+  height: 3rem;
+  display: inline-block;
+  background: url("/images/icons.png")-475px -146px;
+}
+header .main-line .wrapper .basket-login .basket {
+  position: absolute;
+  background-color: #ffffff;
+  top: 100%;
+  right: 0;
+  width: 44rem;
+  z-index: 1;
+  display: none;
+}
+header .main-line .wrapper .basket-login .basket.show {
+  display: block;
 }
 header nav {
   background-color: #DCDCDC;
@@ -8391,14 +8573,14 @@ header nav .container {
   height: 100%;
   position: relative;
 }
-header nav .container .car-con, header nav .container .mot-con, header nav .container .bike-con, header nav .container .truck-con {
+header nav .container .cat-cont {
   display: flex;
   align-items: center;
   padding: 0 1.5rem;
   cursor: pointer;
   height: 100%;
 }
-header nav .container .car-con a, header nav .container .mot-con a, header nav .container .bike-con a, header nav .container .truck-con a {
+header nav .container .cat-cont a {
   padding: 0 1rem;
 }
 header nav .container .discounts {
@@ -8408,58 +8590,71 @@ header nav .container .discounts {
 }
 header nav .container .car {
   width: 4.2rem;
-  height: 3.2rem;
+  height: 2rem;
   display: inline-block;
-  background: url("/images/nav-icons.png") -7px -3px;
+  background: url("/images/icons.png") -20px -455px;
 }
 header nav .container .motorcycle {
   width: 4.2rem;
-  height: 3.2rem;
+  height: 2.3rem;
   display: inline-block;
-  background: url("/images/nav-icons.png") 95px -4px;
+  background: url("/images/icons.png") -257px -390px;
 }
 header nav .container .bike {
   width: 4.2rem;
-  height: 3.2rem;
+  height: 2.3rem;
   display: inline-block;
-  background: url("/images/nav-icons.png") -8px 47px;
+  background: url("/images/icons.png") -337px -390px;
 }
 header nav .container .truck {
   width: 4.2rem;
   height: 3.2rem;
   display: inline-block;
-  background: url(/images/nav-icons.png) 95px 47px;
+  background: url("/images/icons.png") -180px -254px;
 }
-header nav .container .arrow {
-  width: 3rem;
-  height: 3.2rem;
-  display: inline-block;
-  background: url("/images/nav-icons.png") 197px -2px;
-}
-header nav .car-con:hover + .hover-con-car, header nav .hover-con-car:hover {
+header nav .cat-cont:hover + .hover-con-cat, header nav .hover-con-cat:hover {
   display: block !important;
 }
-header nav .hover-con-car {
+header nav .cat-cont:hover + div > div:first-child {
+  background-color: #C50026;
+}
+header nav .cat-cont:hover + div > div:first-child > a {
+  color: #ffffff !important;
+}
+header nav .cat-cont:hover + div > div:first-child .arrow {
+  border-color: #ffffff !important;
+}
+header nav .cat-cont:hover + div > div:first-child div {
+  z-index: 1 !important;
+}
+header nav .hover-con-cat {
   position: absolute;
   top: 5rem;
   left: 0rem;
   background-color: #ffffff;
-  padding: 4rem 0;
+  padding: 0;
   height: 60rem;
   display: none;
 }
-header nav .hover-con-car .insoles, header nav .hover-con-car .interior, header nav .hover-con-car .exterior, header nav .hover-con-car .consumables, header nav .hover-con-car .accessories, header nav .hover-con-car .lighting, header nav .hover-con-car .electronics {
+header nav .hover-con-cat .insoles, header nav .hover-con-cat .interior, header nav .hover-con-cat .exterior, header nav .hover-con-cat .consumables, header nav .hover-con-cat .accessories, header nav .hover-con-cat .lighting, header nav .hover-con-cat .electronics {
   display: flex;
   align-items: center;
   padding: 2rem 4rem 2rem 4rem;
   cursor: pointer;
 }
-header nav .hover-con-car .insoles h3, header nav .hover-con-car .interior h3, header nav .hover-con-car .exterior h3, header nav .hover-con-car .consumables h3, header nav .hover-con-car .accessories h3, header nav .hover-con-car .lighting h3, header nav .hover-con-car .electronics h3 {
+header nav .hover-con-cat .insoles > a, header nav .hover-con-cat .interior > a, header nav .hover-con-cat .exterior > a, header nav .hover-con-cat .consumables > a, header nav .hover-con-cat .accessories > a, header nav .hover-con-cat .lighting > a, header nav .hover-con-cat .electronics > a {
   text-transform: uppercase;
   color: #C50026 !important;
   margin: 0 1.5rem 0 0;
+  font-size: 3rem !important;
+  font-family: "BebasNeueBold" !important;
 }
-header nav .hover-con-car .insoles-hover, header nav .hover-con-car .interior-hover, header nav .hover-con-car .exterior-hover, header nav .hover-con-car .consumables-hover, header nav .hover-con-car .accessories-hover, header nav .hover-con-car .lighting-hover, header nav .hover-con-car .electronics-hover {
+header nav .hover-con-cat .insoles .arrow, header nav .hover-con-cat .interior .arrow, header nav .hover-con-cat .exterior .arrow, header nav .hover-con-cat .consumables .arrow, header nav .hover-con-cat .accessories .arrow, header nav .hover-con-cat .lighting .arrow, header nav .hover-con-cat .electronics .arrow {
+  position: absolute;
+  right: 2rem;
+  border-color: #C50026;
+}
+header nav .hover-con-cat .insoles-hover, header nav .hover-con-cat .interior-hover, header nav .hover-con-cat .exterior-hover, header nav .hover-con-cat .consumables-hover, header nav .hover-con-cat .accessories-hover, header nav .hover-con-cat .lighting-hover, header nav .hover-con-cat .electronics-hover {
   background-color: #ffffff;
   position: absolute;
   left: 100%;
@@ -8469,42 +8664,140 @@ header nav .hover-con-car .insoles-hover, header nav .hover-con-car .interior-ho
   padding: 4rem 0 4rem 6rem;
   z-index: 0;
 }
-header nav .hover-con-car .insoles-hover ul, header nav .hover-con-car .interior-hover ul, header nav .hover-con-car .exterior-hover ul, header nav .hover-con-car .consumables-hover ul, header nav .hover-con-car .accessories-hover ul, header nav .hover-con-car .lighting-hover ul, header nav .hover-con-car .electronics-hover ul {
+header nav .hover-con-cat .insoles-hover ul, header nav .hover-con-cat .interior-hover ul, header nav .hover-con-cat .exterior-hover ul, header nav .hover-con-cat .consumables-hover ul, header nav .hover-con-cat .accessories-hover ul, header nav .hover-con-cat .lighting-hover ul, header nav .hover-con-cat .electronics-hover ul {
   -moz-column-count: 2;
        column-count: 2;
   -moz-column-fill: auto;
        column-fill: auto;
   height: 100%;
 }
-header nav .hover-con-car .insoles-hover ul li, header nav .hover-con-car .interior-hover ul li, header nav .hover-con-car .exterior-hover ul li, header nav .hover-con-car .consumables-hover ul li, header nav .hover-con-car .accessories-hover ul li, header nav .hover-con-car .lighting-hover ul li, header nav .hover-con-car .electronics-hover ul li {
+header nav .hover-con-cat .insoles-hover ul li, header nav .hover-con-cat .interior-hover ul li, header nav .hover-con-cat .exterior-hover ul li, header nav .hover-con-cat .consumables-hover ul li, header nav .hover-con-cat .accessories-hover ul li, header nav .hover-con-cat .lighting-hover ul li, header nav .hover-con-cat .electronics-hover ul li {
   margin-bottom: 1.5rem;
 }
-header nav .hover-con-car .insoles-hover ul li a:hover, header nav .hover-con-car .interior-hover ul li a:hover, header nav .hover-con-car .exterior-hover ul li a:hover, header nav .hover-con-car .consumables-hover ul li a:hover, header nav .hover-con-car .accessories-hover ul li a:hover, header nav .hover-con-car .lighting-hover ul li a:hover, header nav .hover-con-car .electronics-hover ul li a:hover {
+header nav .hover-con-cat .insoles-hover ul li a:hover, header nav .hover-con-cat .interior-hover ul li a:hover, header nav .hover-con-cat .exterior-hover ul li a:hover, header nav .hover-con-cat .consumables-hover ul li a:hover, header nav .hover-con-cat .accessories-hover ul li a:hover, header nav .hover-con-cat .lighting-hover ul li a:hover, header nav .hover-con-cat .electronics-hover ul li a:hover {
   color: #C50026 !important;
 }
-header nav .hover-con-car .images {
+header nav .hover-con-cat .images {
   position: absolute;
   top: 0;
   right: -85rem;
 }
-header nav .hover-con-car .images .image-container {
+header nav .hover-con-cat .images .image-container {
   height: 30rem;
   width: 35rem;
 }
-header nav .hover-con-car .images .image-container img {
+header nav .hover-con-cat .images .image-container img {
   height: 100%;
   width: 100%;
   -o-object-fit: cover;
      object-fit: cover;
 }
-header nav .hover-con-car .insoles:hover, header nav .hover-con-car .interior-hover:hover ~ .insoles, header nav .hover-con-car .interior:hover, header nav .hover-con-car .exterior:hover, header nav .hover-con-car .consumables:hover, header nav .hover-con-car .accessories:hover, header nav .hover-con-car .lighting:hover, header nav .hover-con-car .electronics:hover {
+header nav .hover-con-cat .insoles:hover, header nav .hover-con-cat .interior:hover, header nav .hover-con-cat .exterior:hover, header nav .hover-con-cat .consumables:hover, header nav .hover-con-cat .accessories:hover, header nav .hover-con-cat .lighting:hover, header nav .hover-con-cat .electronics:hover {
   background-color: #C50026;
 }
-header nav .hover-con-car .insoles:hover h3, header nav .hover-con-car .interior-hover:hover ~ .insoles h3, header nav .hover-con-car .interior:hover h3, header nav .hover-con-car .exterior:hover h3, header nav .hover-con-car .consumables:hover h3, header nav .hover-con-car .accessories:hover h3, header nav .hover-con-car .lighting:hover h3, header nav .hover-con-car .electronics:hover h3 {
+header nav .hover-con-cat .insoles:hover > a, header nav .hover-con-cat .interior:hover > a, header nav .hover-con-cat .exterior:hover > a, header nav .hover-con-cat .consumables:hover > a, header nav .hover-con-cat .accessories:hover > a, header nav .hover-con-cat .lighting:hover > a, header nav .hover-con-cat .electronics:hover > a {
   color: #ffffff !important;
 }
-header nav .hover-con-car .insoles:hover > .insoles-hover, header nav .hover-con-car .insoles-hover:hover, header nav .hover-con-car .interior:hover > .interior-hover, header nav .hover-con-car .interior-hover:hover, header nav .hover-con-car .exterior:hover > .exterior-hover, header nav .hover-con-car .exterior-hover:hover, header nav .hover-con-car .consumables:hover > .consumables-hover, header nav .hover-con-car .consumables-hover:hover, header nav .hover-con-car .accessories:hover > .accessories-hover, header nav .hover-con-car .accessories-hover:hover, header nav .hover-con-car .lighting:hover > .lighting-hover, header nav .hover-con-car .lighting-hover:hover, header nav .hover-con-car .electronics:hover > .electronics-hover, header nav .hover-con-car .electronics-hover:hover {
+header nav .hover-con-cat .insoles:hover .arrow, header nav .hover-con-cat .interior:hover .arrow, header nav .hover-con-cat .exterior:hover .arrow, header nav .hover-con-cat .consumables:hover .arrow, header nav .hover-con-cat .accessories:hover .arrow, header nav .hover-con-cat .lighting:hover .arrow, header nav .hover-con-cat .electronics:hover .arrow {
+  border-color: #ffffff !important;
+}
+header nav .hover-con-cat .insoles:hover > .insoles-hover, header nav .hover-con-cat .insoles-hover:hover, header nav .hover-con-cat .interior:hover > .interior-hover, header nav .hover-con-cat .interior-hover:hover, header nav .hover-con-cat .exterior:hover > .exterior-hover, header nav .hover-con-cat .exterior-hover:hover, header nav .hover-con-cat .consumables:hover > .consumables-hover, header nav .hover-con-cat .consumables-hover:hover, header nav .hover-con-cat .accessories:hover > .accessories-hover, header nav .hover-con-cat .accessories-hover:hover, header nav .hover-con-cat .lighting:hover > .lighting-hover, header nav .hover-con-cat .lighting-hover:hover, header nav .hover-con-cat .electronics:hover > .electronics-hover, header nav .hover-con-cat .electronics-hover:hover {
   z-index: 1 !important;
+}
+
+.menu-btn {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 24px;
+  height: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+.menu-btn__burger {
+  width: 14px;
+  height: 3px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(255, 101, 47, 0.2);
+  transition: all 0.3s ease-in-out;
+}
+
+.menu-btn__burger::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 24px;
+  height: 3px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(255, 101, 47, 0.2);
+  transition: all 0.3s ease-in-out;
+}
+
+.menu-btn__burger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 24px;
+  height: 3px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(255, 101, 47, 0.2);
+  transition: all 0.3s ease-in-out;
+  transform: translateY(-8px);
+}
+
+.menu-btn__burger::before {
+  transform: translateY(-8px);
+}
+
+.menu-btn__burger::after {
+  transform: translateY(8px);
+}
+
+/* ANIMATION */
+.menu-btn.open .menu-btn__burger {
+  transform: translateX(-50px);
+  background: transparent;
+  box-shadow: none;
+}
+
+.menu-btn.open .menu-btn__burger::before {
+  transform: rotate(45deg) translate(35px, -35px);
+}
+
+.menu-btn.open .menu-btn__burger::after {
+  transform: rotate(-45deg) translate(35px, 35px);
+  width: 24px;
+}
+
+.arrow {
+  border: solid #111111;
+  border-width: 0 2px 2px 0;
+  display: inline-block;
+  padding: 3.5px;
+  transition: all 0.3s;
+  margin-bottom: 0.5rem;
+}
+
+.right {
+  transform: rotate(-45deg);
+  -webkit-transform: rotate(-45deg);
+}
+
+.left {
+  transform: rotate(135deg);
+  -webkit-transform: rotate(135deg);
+}
+
+.up {
+  transform: rotate(-135deg);
+  -webkit-transform: rotate(-135deg);
+}
+
+.down {
+  transform: rotate(45deg);
+  -webkit-transform: rotate(45deg);
 }
 
 .primary-btn {

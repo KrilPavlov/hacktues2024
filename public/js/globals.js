@@ -15,6 +15,29 @@ $(document).ready(function () {
     } else {
       $('.autocomplete').removeClass('show');
     }
+  }); // Toggle classes
+
+  $(".basket-btn").on("click", function () {
+    $(".basket").toggleClass('show');
+  }); // hamburger menu
+
+  var menuBtn = document.querySelector('.menu-btn');
+  var menuOpen = false;
+  menuBtn.addEventListener('click', function () {
+    if (!menuOpen) {
+      menuBtn.classList.add('open');
+      menuOpen = true;
+    } else {
+      menuBtn.classList.remove('open');
+      menuOpen = false;
+    }
+  }); // Close modal 
+
+  var $modal = $('.basket');
+  $(document).mouseup(function (e) {
+    if (!$modal.is(e.target) && $modal.has(e.target).length === 0) {
+      $modal.removeClass('show');
+    }
   });
 });
 
