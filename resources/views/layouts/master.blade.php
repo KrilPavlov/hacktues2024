@@ -1,16 +1,41 @@
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" prefix="og: http://ogp.me/ns#">
 
 <head>
+    @php
+        $title = config('app.name') . ' :: ' . config('website.slogan');
+    @endphp
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>{{ config('app.name') }}</title>
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ config('website.description') }}">
+    <meta name="keywords" content="{{ config('website.keywords') }}">
+    <meta name="classification" content="{{ config('website.classification') }}">
+    <meta name="allow-search" content="YES" />
+    <meta name="page-type" Content="{{ config('website.type') }}" />
+    <meta name="language" content="{{ str_replace('_', '-', app()->getLocale()) }}" />
+    <meta name="author" content="{{ config('website.type') }}" />
+    <meta name="reply-to" content="info@weband.bg" />
+    <meta name="copyright" content="Copyright &copy; {{ date('Y')  }} {{ config('app.name') }}, All rights reserved." />
+    <meta name="owner" content="{{ config('app.name') }}" />
+    <meta name="rating" content="general" />
+    <meta name="audience" Content="all" />
+    <meta name="robots" content="{{ app()->environment() == 'prod' ? 'index' : 'noindex' }}, follow" />
+    <meta name="revisit-after" content="7 days" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MaxAuto24" />
+    <meta name="twitter:creator" content="@MaxAuto24" />
+    <meta name="twitter:title" content="{{ $title }}" />
+    <meta name="twitter:image:alt" content="{{ $title }}" />
+    <meta property="fb:app_id" content="570833946803966" />
+    <meta property="og:locale" content="bg_BG" />
+    <meta property="og:title" content="{{ $title }}" />
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
     <!-- Custom css  -->
-    <link rel="stylesheet" href="/css/maxauto.css">
+    <link rel="stylesheet" href="{{ asset('css/maxauto.css') }}">
     <!-- Icons -->
     <script defer src="https://use.fontawesome.com/releases/v5.0.8/js/all.js" integrity="sha384-SlE991lGASHoBfWbelyBPLsUlwY1GwNDJo3jSJO04KZ33K2bwfV9YBauFfnzvynJ" crossorigin="anonymous"></script>
 
