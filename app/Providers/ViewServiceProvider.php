@@ -30,9 +30,12 @@ class ViewServiceProvider extends ServiceProvider
             $types = Type::published()->orderBy('sort')->get();
             $phones = Setting::where('name', 'phone')->first();
             $phones = unserialize($phones->value);
+            $social = Setting::where('name', 'social')->first();
+            $social = unserialize($social->value);
 
             $view->with('types', $types);
             $view->with('phones', $phones);
+            $view->with('social', $social);
         });
     }
 }

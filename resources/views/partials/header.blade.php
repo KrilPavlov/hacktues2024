@@ -2,9 +2,9 @@
     <div class="top-line">
         <div class="container">
             <div class="social-m">
-                <a href=""><i class="fab fa-facebook-f"></i></a>
-                <a href=""><i class="fab fa-instagram"></i></a>
-                <a href=""><i class="fab fa-twitter"></i></a>
+                <a href="{{ $social['facebook'] }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="{{ $social['instagram'] }}" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="{{ $social['twitter'] }}" target="_blank"><i class="fab fa-twitter"></i></a>
             </div>
             <div class="contacts">
                 <p>Свържете се с нас:</p>
@@ -163,7 +163,7 @@
                             <div class="insoles-hover hov">
                                 <ul>
                                     @foreach($category->children as $child)
-                                        <li><a href="">{{ $child->name }}</a> </li>
+                                        <li><a href="{{ route('categories.show', $category->url) }}">{{ $child->name }}</a> </li>
                                     @endforeach
                                 </ul>
                             </div>
