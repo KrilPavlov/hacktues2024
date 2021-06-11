@@ -46,7 +46,11 @@ class CategoryController extends Controller
      */
     public function show(Category $category)
     {
-        return view('categories.show', compact("category"));
+        $showStatuses = [1, 2 ,3];
+
+        $items = $category->items()->published()->whereIn('visibility', [0, 1])->whereIn('status', $showStatuses)->orderBy('status')->orderBy('sort')->paginate(20)->withQueryString();
+
+        return view('categories.show', compact("category", "items"));
     }
 
     /**

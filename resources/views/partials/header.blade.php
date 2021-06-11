@@ -250,8 +250,8 @@
                     </div>
                     <a class="primary-btn" href="#">Преглед на количката</a>
                 </div>
-                <div class="burgur-menu">
-                    <div class="menu-btn d-flex d-md-none">
+                <div class="burgur-menu d-flex d-md-none">
+                    <div class="menu-btn">
                         <div class="menu-btn__burger"></div>
                     </div>
                 </div>
