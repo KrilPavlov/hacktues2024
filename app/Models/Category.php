@@ -9,6 +9,11 @@ class Category extends Model
 {
     use HasFactory;
 
+    public function getRouteKeyName()
+    {
+        return 'url';
+    }
+
     /**
      * Scope a query to only include published categories.
      *
@@ -29,5 +34,10 @@ class Category extends Model
     public function children()
     {
         return $this->hasMany(Category::class, 'sub')->published()->orderBy('sort');
+    }
+
+    public function items()
+    {
+        return $this->belongsToMany(Item::class, 'items_categories', 'category', 'item');
     }
 }

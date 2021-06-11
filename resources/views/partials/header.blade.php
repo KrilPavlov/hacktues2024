@@ -163,7 +163,7 @@
                             <div class="insoles-hover hov">
                                 <ul>
                                     @foreach($category->children as $child)
-                                        <li><a href="{{ route('categories.show', $category->url) }}">{{ $child->name }}</a> </li>
+                                        <li><a href="{{ route('categories.show', $child->url) }}">{{ $child->name }}</a> </li>
                                     @endforeach
                                 </ul>
                             </div>
