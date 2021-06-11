@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Providers;
+
+use App\Models\Setting;
+use App\Models\Type;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
+
+class ViewServiceProvider extends ServiceProvider
+{
+    /**
+     * Register services.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        //
+    }
+
+    /**
+     * Bootstrap services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        View::composer('partials.header', function ($view) {
+            $types = Type::published()->orderBy('sort')->get();
+            $phones = Setting::where('name', 'phone')->first();
+            $phones = unserialize($phones->value);
+            $social = Setting::where('name', 'social')->first();
+            $social = unserialize($social->value);
+
+            $view->with('types', $types);
+            $view->with('phones', $phones);
+            $view->with('social', $social);
+        });
+    }
+}

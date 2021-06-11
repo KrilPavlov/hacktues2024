@@ -80,10 +80,10 @@ html {
   }
 }
 
-.container {
+.container, .container-fluid {
   padding: 0 !important;
 }
-.container::before, .container::after {
+.container::before, .container::after, .container-fluid::before, .container-fluid::after {
   display: none !important;
 }
 
@@ -151,6 +151,7 @@ h1 {
   font-weight: 700 !important;
   line-height: 1.2 !important;
   color: #111111 !important;
+  margin: 0 !important;
   font-family: "BebasNeueBold", sans-serif !important;
 }
 @media (max-width: 576px) {
@@ -164,6 +165,7 @@ h2 {
   font-weight: 500 !important;
   line-height: 1.1;
   color: #111111 !important;
+  margin: 0 !important;
   font-family: "BebasNeueBold", sans-serif !important;
 }
 @media (max-width: 576px) {
@@ -177,6 +179,7 @@ h3 {
   font-weight: 500 !important;
   line-height: 1.2;
   color: #111111 !important;
+  margin: 0 !important;
   font-family: "BebasNeueBold", sans-serif !important;
 }
 @media (max-width: 576px) {
@@ -189,8 +192,9 @@ h4 {
   font-size: 2rem !important;
   font-weight: 500 !important;
   line-height: 1.3;
-  font-family: "BebasNeueBold", sans-serif !important;
   color: #111111;
+  margin: 0 !important;
+  font-family: "BebasNeueBold", sans-serif !important;
 }
 @media (max-width: 576px) {
   h4 {
@@ -203,6 +207,7 @@ h5 {
   font-weight: 400 !important;
   line-height: 1.3;
   color: #111111 !important;
+  margin: 0 !important;
   font-family: "BebasNeueBold", sans-serif !important;
 }
 
@@ -211,6 +216,7 @@ h6 {
   font-weight: 400 !important;
   line-height: 1.3;
   color: #111111;
+  margin: 0 !important;
   font-family: "BebasNeueBold", sans-serif !important;
 }
 
@@ -8333,27 +8339,6 @@ header .top-line .container {
   align-items: center;
   justify-content: space-between;
 }
-header .top-line .container .social-m a {
-  padding-right: 2.5rem;
-}
-header .top-line .container .social-m a .facebook {
-  width: 4.2rem;
-  height: 2rem;
-  display: inline-block;
-  background: url("/images/icons.png") -340px -254px;
-}
-header .top-line .container .social-m a .instagram {
-  width: 4.2rem;
-  height: 2rem;
-  display: inline-block;
-  background: url("/images/icons.png") -555px -332px;
-}
-header .top-line .container .social-m a .twitter {
-  width: 4.2rem;
-  height: 2rem;
-  display: inline-block;
-  background: url("/images/icons.png") -555px -450px;
-}
 header .top-line .container .contacts {
   display: flex;
   align-items: center;
@@ -8370,10 +8355,11 @@ header .top-line .container .contacts a {
   align-items: center;
 }
 header .top-line .container .contacts a .phone {
-  width: 4.2rem;
+  width: 1.5rem;
   height: 1.5rem;
   display: inline-block;
   background: url("/images/icons.png") -463px -455px;
+  margin-right: 1rem;
 }
 header .top-line .container .contacts a.mr {
   margin-right: 2.5rem;
@@ -8389,6 +8375,7 @@ header .main-line .wrapper {
   align-items: center;
   justify-content: space-between;
   height: 100%;
+  padding: 0 5% !important;
 }
 header .main-line .wrapper .search-input {
   position: relative;
@@ -8546,7 +8533,12 @@ header .main-line .wrapper .basket-login .basket-button-con .basket-btn {
   width: 3rem;
   height: 3rem;
   display: inline-block;
-  background: url("/images/icons.png")-475px -146px;
+  background: url("/images/icons.png") -475px -146px;
+}
+header .main-line .wrapper .basket-login .basket-button-con .basket-btn-m {
+  width: 2.1rem;
+  height: 2.1rem;
+  background: url("/images/icons.png") -555px -213px;
 }
 header .main-line .wrapper .basket-login .basket {
   position: absolute;
@@ -8559,6 +8551,159 @@ header .main-line .wrapper .basket-login .basket {
 }
 header .main-line .wrapper .basket-login .basket.show {
   display: block;
+}
+header .main-line .wrapper .basket-login .basket .header-basket {
+  background-color: #CCCCCC;
+  display: flex;
+  align-items: center;
+  height: 6rem;
+  padding: 0 1.5rem;
+}
+header .main-line .wrapper .basket-login .basket .header-basket .basket-icon {
+  width: 2rem;
+  height: 2rem;
+  background: url("/images/icons.png") -555px -152px;
+}
+header .main-line .wrapper .basket-login .basket .header-basket h3 {
+  color: #C50026 !important;
+  font-size: 2rem !important;
+  font-family: "OpenSansBold", sans-serif !important;
+  margin: 0 0.5rem 0 1.5rem !important;
+}
+header .main-line .wrapper .basket-login .basket .header-basket p, header .main-line .wrapper .basket-login .basket .header-basket span {
+  fonts-size: 1.4rem !important;
+}
+header .main-line .wrapper .basket-login .basket .items-container {
+  max-height: 35rem;
+  overflow-y: scroll;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item {
+  display: flex;
+  align-items: center;
+  padding: 2rem 3rem;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .image-container {
+  height: 9.5rem;
+  width: 9.5rem;
+  margin-right: 2rem;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .image-container img {
+  height: 100%;
+  width: auto;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.5rem 0;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .quantity {
+  display: flex;
+  align-items: center;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .quantity a {
+  background-color: #ffffff;
+  position: relative;
+  height: 1.8rem;
+  width: 1.8rem;
+  border-radius: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .quantity a::after {
+  position: absolute;
+  content: "";
+  height: 2rem;
+  width: 2rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+  background-color: #C50026;
+  z-index: -1;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .quantity span {
+  display: block;
+  margin: 0 1rem;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .quantity .minus {
+  width: 1rem;
+  height: 0.1rem;
+  display: block;
+  background: url("/images/icons.png") -20px -515px;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .quantity .plus {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+  background: url("/images/icons.png") -475px -404px;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .delete-btn {
+  background-color: #DCDCDC;
+  height: 4rem;
+  width: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .delete-btn .delete-bnt {
+  width: 1.5rem;
+  height: 2.2rem;
+  display: block;
+  background: url("/images/icons.png") -417px -390px;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .price {
+  display: flex;
+  align-items: flex-end;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .price p {
+  color: #666666 !important;
+  font-size: 1.4rem !important;
+  margin-right: 0.5rem !important;
+}
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .price span {
+  font-size: 1.6rem !important;
+  color: #C50026;
+  font-family: "OpenSansBold" !important;
+}
+header .main-line .wrapper .basket-login .basket .price-details {
+  background-color: #CCCCCC;
+  padding: 2rem 2.5rem;
+}
+header .main-line .wrapper .basket-login .basket .price-details .sum, header .main-line .wrapper .basket-login .basket .price-details .dds, header .main-line .wrapper .basket-login .basket .price-details .total {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 0.5rem;
+}
+header .main-line .wrapper .basket-login .basket .price-details .sum p, header .main-line .wrapper .basket-login .basket .price-details .dds p, header .main-line .wrapper .basket-login .basket .price-details .total p {
+  font-size: 1.4rem !important;
+  margin-right: 0.5rem !important;
+}
+header .main-line .wrapper .basket-login .basket .price-details .sum span, header .main-line .wrapper .basket-login .basket .price-details .dds span, header .main-line .wrapper .basket-login .basket .price-details .total span {
+  font-family: "OpenSansBold" !important;
+}
+header .main-line .wrapper .basket-login .basket .price-details .total {
+  align-items: center;
+}
+header .main-line .wrapper .basket-login .basket .price-details .total p {
+  font-size: 1.6rem !important;
+  margin-right: 1rem !important;
+}
+header .main-line .wrapper .basket-login .basket .price-details .total .total-sum {
+  font-size: 3rem !important;
+  font-family: "OpenSansBold" !important;
+  color: #C50026;
+}
+header .main-line .wrapper .basket-login .basket .primary-btn {
+  width: 100%;
 }
 header nav {
   background-color: #DCDCDC;
@@ -8633,57 +8778,61 @@ header nav .hover-con-cat {
   left: 0rem;
   background-color: #ffffff;
   padding: 0;
-  height: 60rem;
+  width: 40rem;
+  height: auto;
   display: none;
 }
-header nav .hover-con-cat .insoles, header nav .hover-con-cat .interior, header nav .hover-con-cat .exterior, header nav .hover-con-cat .consumables, header nav .hover-con-cat .accessories, header nav .hover-con-cat .lighting, header nav .hover-con-cat .electronics {
+header nav .hover-con-cat .category {
   display: flex;
   align-items: center;
   padding: 2rem 4rem 2rem 4rem;
   cursor: pointer;
 }
-header nav .hover-con-cat .insoles > a, header nav .hover-con-cat .interior > a, header nav .hover-con-cat .exterior > a, header nav .hover-con-cat .consumables > a, header nav .hover-con-cat .accessories > a, header nav .hover-con-cat .lighting > a, header nav .hover-con-cat .electronics > a {
+header nav .hover-con-cat .category > a {
   text-transform: uppercase;
   color: #C50026 !important;
   margin: 0 1.5rem 0 0;
   font-size: 3rem !important;
   font-family: "BebasNeueBold" !important;
 }
-header nav .hover-con-cat .insoles .arrow, header nav .hover-con-cat .interior .arrow, header nav .hover-con-cat .exterior .arrow, header nav .hover-con-cat .consumables .arrow, header nav .hover-con-cat .accessories .arrow, header nav .hover-con-cat .lighting .arrow, header nav .hover-con-cat .electronics .arrow {
+header nav .hover-con-cat .category .arrow {
   position: absolute;
   right: 2rem;
   border-color: #C50026;
 }
-header nav .hover-con-cat .insoles-hover, header nav .hover-con-cat .interior-hover, header nav .hover-con-cat .exterior-hover, header nav .hover-con-cat .consumables-hover, header nav .hover-con-cat .accessories-hover, header nav .hover-con-cat .lighting-hover, header nav .hover-con-cat .electronics-hover {
+header nav .hover-con-cat .category-listing {
   background-color: #ffffff;
   position: absolute;
   left: 100%;
   top: 0;
-  height: 60rem;
+  height: 100%;
   width: 50rem;
   padding: 4rem 0 4rem 6rem;
   z-index: 0;
 }
-header nav .hover-con-cat .insoles-hover ul, header nav .hover-con-cat .interior-hover ul, header nav .hover-con-cat .exterior-hover ul, header nav .hover-con-cat .consumables-hover ul, header nav .hover-con-cat .accessories-hover ul, header nav .hover-con-cat .lighting-hover ul, header nav .hover-con-cat .electronics-hover ul {
+header nav .hover-con-cat .category-listing ul {
   -moz-column-count: 2;
        column-count: 2;
   -moz-column-fill: auto;
        column-fill: auto;
   height: 100%;
 }
-header nav .hover-con-cat .insoles-hover ul li, header nav .hover-con-cat .interior-hover ul li, header nav .hover-con-cat .exterior-hover ul li, header nav .hover-con-cat .consumables-hover ul li, header nav .hover-con-cat .accessories-hover ul li, header nav .hover-con-cat .lighting-hover ul li, header nav .hover-con-cat .electronics-hover ul li {
+header nav .hover-con-cat .category-listing ul li {
   margin-bottom: 1.5rem;
 }
-header nav .hover-con-cat .insoles-hover ul li a:hover, header nav .hover-con-cat .interior-hover ul li a:hover, header nav .hover-con-cat .exterior-hover ul li a:hover, header nav .hover-con-cat .consumables-hover ul li a:hover, header nav .hover-con-cat .accessories-hover ul li a:hover, header nav .hover-con-cat .lighting-hover ul li a:hover, header nav .hover-con-cat .electronics-hover ul li a:hover {
+header nav .hover-con-cat .category-listing ul li a:hover {
   color: #C50026 !important;
 }
 header nav .hover-con-cat .images {
   position: absolute;
   top: 0;
   right: -85rem;
+  height: 100%;
+  overflow: hidden;
+  background-color: #ffffff;
 }
 header nav .hover-con-cat .images .image-container {
-  height: 30rem;
+  height: 50%;
   width: 35rem;
 }
 header nav .hover-con-cat .images .image-container img {
@@ -8692,28 +8841,129 @@ header nav .hover-con-cat .images .image-container img {
   -o-object-fit: cover;
      object-fit: cover;
 }
-header nav .hover-con-cat .insoles:hover, header nav .hover-con-cat .interior:hover, header nav .hover-con-cat .exterior:hover, header nav .hover-con-cat .consumables:hover, header nav .hover-con-cat .accessories:hover, header nav .hover-con-cat .lighting:hover, header nav .hover-con-cat .electronics:hover {
+header nav .hover-con-cat .category:hover {
   background-color: #C50026;
 }
-header nav .hover-con-cat .insoles:hover > a, header nav .hover-con-cat .interior:hover > a, header nav .hover-con-cat .exterior:hover > a, header nav .hover-con-cat .consumables:hover > a, header nav .hover-con-cat .accessories:hover > a, header nav .hover-con-cat .lighting:hover > a, header nav .hover-con-cat .electronics:hover > a {
+header nav .hover-con-cat .category:hover > a {
   color: #ffffff !important;
 }
-header nav .hover-con-cat .insoles:hover .arrow, header nav .hover-con-cat .interior:hover .arrow, header nav .hover-con-cat .exterior:hover .arrow, header nav .hover-con-cat .consumables:hover .arrow, header nav .hover-con-cat .accessories:hover .arrow, header nav .hover-con-cat .lighting:hover .arrow, header nav .hover-con-cat .electronics:hover .arrow {
+header nav .hover-con-cat .category:hover .arrow {
   border-color: #ffffff !important;
 }
-header nav .hover-con-cat .insoles:hover > .insoles-hover, header nav .hover-con-cat .insoles-hover:hover, header nav .hover-con-cat .interior:hover > .interior-hover, header nav .hover-con-cat .interior-hover:hover, header nav .hover-con-cat .exterior:hover > .exterior-hover, header nav .hover-con-cat .exterior-hover:hover, header nav .hover-con-cat .consumables:hover > .consumables-hover, header nav .hover-con-cat .consumables-hover:hover, header nav .hover-con-cat .accessories:hover > .accessories-hover, header nav .hover-con-cat .accessories-hover:hover, header nav .hover-con-cat .lighting:hover > .lighting-hover, header nav .hover-con-cat .lighting-hover:hover, header nav .hover-con-cat .electronics:hover > .electronics-hover, header nav .hover-con-cat .electronics-hover:hover {
+header nav .hover-con-cat .category:hover div {
   z-index: 1 !important;
+}
+
+@media (max-width: 576px) {
+  header .main-line {
+    height: 6rem;
+    background-color: #2E2E2E !important;
+  }
+  header .main-line .wrapper {
+    padding: 0 0 0 2rem !important;
+  }
+  header .main-line .wrapper .burgur-menu {
+    width: 6rem;
+    display: flex;
+    justify-content: center;
+  }
+  header .main-line .wrapper .basket-button-con {
+    width: 6rem;
+    display: flex;
+    justify-content: center;
+  }
+  header nav {
+    height: auto;
+  }
+  header nav .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  header nav .container .discounts a {
+    width: 100vw;
+    height: 7rem;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1.6rem 2rem !important;
+  }
+  header nav .container .cat-cont {
+    width: 100%;
+    height: 7rem;
+    background-color: #2E2E2E;
+  }
+  header nav .container .cat-cont a {
+    color: #ffffff !important;
+  }
+  header nav .container .cat-cont .arrow {
+    justify-self: flex-end;
+    border-color: #ffffff;
+  }
+  header nav .container .contacts-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 3rem 0 4rem 0;
+    background-color: #2E2E2E;
+  }
+  header nav .container .contacts-mobile .contacts p {
+    text-align: center;
+    font-size: 1.4rem !important;
+    font-family: "OpenSansBold";
+    color: #ffffff;
+  }
+  header nav .container .contacts-mobile .contacts div {
+    margin: 1rem 0 3rem 0;
+  }
+  header nav .container .contacts-mobile .contacts div a {
+    color: #C50026 !important;
+    font-family: "OpenSansBold" !important;
+    margin: 0 1.5rem;
+  }
+  header nav .container .contacts-mobile .contacts div a .phone {
+    width: 1.5rem;
+    height: 1.5rem;
+    display: inline-block;
+    background: url("/images/icons.png") -408px -455px;
+    margin-right: 1rem;
+  }
+}
+.social-m a {
+  padding-right: 2.5rem;
+}
+@media (max-width: 576px) {
+  .social-m a {
+    padding: 0 1.5rem;
+  }
+}
+.social-m a .facebook {
+  width: 2rem;
+  height: 2rem;
+  display: inline-block;
+  background: url("/images/icons.png") -340px -254px;
+}
+.social-m a .instagram {
+  width: 2rem;
+  height: 2rem;
+  display: inline-block;
+  background: url("/images/icons.png") -555px -332px;
+}
+.social-m a .twitter {
+  width: 2rem;
+  height: 2rem;
+  display: inline-block;
+  background: url("/images/icons.png") -555px -450px;
 }
 
 .menu-btn {
   position: relative;
-  display: flex;
-  justify-content: flex-end;
+  display: flex !important;
   align-items: center;
   width: 24px;
-  height: 25px;
+  height: auto;
   cursor: pointer;
   transition: all 0.3s ease-in-out;
+  transform: scale(-1);
 }
 
 .menu-btn__burger {
@@ -8804,6 +9054,8 @@ header nav .hover-con-cat .insoles:hover > .insoles-hover, header nav .hover-con
   background-color: #C50026;
   color: #ffffff !important;
   padding: 1.6rem 3.2rem;
+  display: inline-flex;
+  justify-content: center;
 }
 
 input {
@@ -8838,5 +9090,17 @@ body::-webkit-scrollbar-thumb {
 }
 
 .autocomplete::-webkit-scrollbar-thumb {
+  background-color: #C50026;
+}
+
+.items-container::-webkit-scrollbar {
+  width: 0.3rem;
+}
+
+.items-container::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+.items-container::-webkit-scrollbar-thumb {
   background-color: #C50026;
 }
