@@ -17,3 +17,24 @@
 .down 
   transform: rotate(45deg)
   -webkit-transform: rotate(45deg)
+
+.close 
+  position: absolute
+  right: 2rem
+  width: 3rem 
+  height: 3rem
+  opacity: 1
+
+.close:before, .close:after 
+  position: absolute
+  left: 1.5rem
+  content: ' '
+  height: 3rem
+  width: 0.2rem
+  background-color: $primary
+
+.close:before 
+  transform: rotate(45deg)
+
+.close:after 
+  transform: rotate(-45deg)

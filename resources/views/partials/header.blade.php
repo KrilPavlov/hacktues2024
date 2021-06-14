@@ -139,15 +139,17 @@
             </div>
             <div class="basket-login">
                 <div class="login-con d-none d-md-flex">
+
                     <!-- guest -->
                     <!-- <a href="#" class="login">
-                    <i class="user"></i>
-                    <p> Профил <br>
-                        <span>
-                            Вход или създай
-                        </span>
-                    </p>
-                </a> -->
+                        <i class="user"></i>
+                        <p> Профил <br>
+                            <span>
+                                Вход или създай
+                            </span>
+                        </p>
+                    </a> -->
+                    
                     <!-- loggedin -->
                     <a href="#" class="loggedin">
                         <i class="user"></i>
@@ -156,6 +158,7 @@
                             <i class="arrow down"></i>
                         </div>
                     </a>
+
                     <div class="account-dropdown">
                         <a href=""><i class="profile"></i>Профил</a>
                         <a href=""><i class="vehicles"></i>Превозни средства</a>
@@ -174,6 +177,7 @@
                     <div class="header-basket">
                         <i class="basket-icon"></i>
                         <h3>Моята количка</h3>(<p><span>2 </span> Продукта)</p>
+                        <i class="close d-block d-md-none"></i>
                     </div>
                     <div class="items-container">
                         <div class="single-item">
@@ -268,11 +272,16 @@
                 <i class="arrow down"></i>
             </div>
             <div class="hover-con-cat">
+                <div class="close-category d-flex d-md-none">
+                    <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
+                </div>
                 @foreach($type->parentCategories as $category)
                 <div class="category">
-                    <a>{{ $category->name }}</a>
-                    <img src="{{ asset('images/insoles.svg') }}" alt="">
-                    <i class="arrow right"></i>
+                    <div>
+                        <a>{{ $category->name }}</a>
+                        <img src="{{ asset('images/insoles.svg') }}" alt="">
+                        <i class="arrow right"></i>
+                    </div>
                     <div class="category-listing">
                         <ul>
                             @foreach($category->children as $child)
@@ -307,6 +316,34 @@
                     <a href="{{ $social['facebook'] }}" target="_blank"><i class="facebook"></i></a>
                     <a href="{{ $social['facebook'] }}" target="_blank"><i class="instagram"></i></a>
                     <a href="{{ $social['twitter'] }}" target="_blank"><i class="twitter"></i></a>
+                </div>
+                <div class="loggedin-con">
+
+                    <!-- guest -->
+                    <!-- <a href="#" class="login">
+                    <i class="user"></i>
+                    <p> Профил <br>
+                        <span>
+                            Вход или създай
+                        </span>
+                    </p>
+                </a> -->
+
+                    <!-- loggedin -->
+                    <a href="#" class="loggedin">
+                        <i class="user"></i>
+                        <div class="name">
+                            <p>Светлозар Манолов</p>
+                            <i class="arrow down"></i>
+                        </div>
+                    </a>
+
+                    <div class="account-dropdown">
+                        <a href=""><i class="profile"></i>Профил</a>
+                        <a href=""><i class="vehicles"></i>Превозни средства</a>
+                        <a href=""><i class="fav"></i>Любими продукти</a>
+                        <a href=""><i class="exit"></i>Изход</a>
+                    </div>
                 </div>
             </div>
         </div>
