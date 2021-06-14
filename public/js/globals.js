@@ -70,6 +70,24 @@ $(document).ready(function () {
         $(".loggedin").removeClass('show');
       }
     }
+  }); //   Form 
+
+  $("select, input").change(function () {
+    if ($(this).val() != "") {
+      $(this).parent().addClass('has-content');
+    } else {
+      $(this).removeClass('has-content');
+    }
+  }); //   Slider
+
+  $('.slider').slick({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: true,
+    fade: true,
+    dots: true,
+    nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
+    prevArrow: '<div class="arrow-con prev"><i class="arrow left"></i> </div>'
   });
 });
 

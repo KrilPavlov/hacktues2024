@@ -16,7 +16,7 @@
     <div class="main-line">
         <div class="container-fluid wrapper">
             <div class="image-container">
-                <a href="/">
+                <a href="/"> 
                     <img class="d-none d-md-flex" src="{{ asset('images/maxauto.png') }}" alt="">
                     <img class="d-block d-md-none" src="{{ asset('images/logo-mobile.png') }}" alt="">
                 </a>
@@ -149,7 +149,7 @@
                             </span>
                         </p>
                     </a> -->
-                    
+
                     <!-- loggedin -->
                     <a href="#" class="loggedin">
                         <i class="user"></i>

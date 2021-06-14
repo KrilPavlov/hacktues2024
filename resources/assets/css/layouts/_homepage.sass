@@ -1,0 +1,115 @@
+#hero
+    .slider
+        .image-container
+            height: 42rem
+            img
+                width: 100%
+                height: 100%
+                object-fit: cover
+        .slogan-cont
+            position: absolute
+            top: 50%
+            transform: translateY(-50%)
+            left: 10%
+            .title-container
+                background-color: $primary
+                padding: 1rem 3.5rem 1rem 1.5rem 
+                margin-bottom: 1rem
+                h1 
+                    color: $white !important
+            a
+                padding: 1.2rem 4.8rem 
+                font-family: 'OpenSansBold' !important
+    .slick-dots
+        display: inline-flex
+        background-color: $white
+        align-items: center
+        padding: 1.5rem 1rem
+        position: absolute
+        bottom: 4rem 
+        left: 10%
+        .slick-active
+            background-color: $primary !important
+            height: 2rem 
+            width: 2rem
+        li 
+            height: 1.5rem
+            width: 1.5rem
+            background-color: $gray !important
+            margin: 0 1rem
+            transition: all 0.3s
+            button
+                opacity: 0
+    .arrow-con 
+        width: 6rem
+        height: 6rem
+        &.next
+            background-color: $primary
+            display: flex
+            align-items: center
+            justify-content: center
+            position: absolute
+            top: 40.5%
+            transform: translateY(-50%)
+            right: 0
+            i
+                border-color: $white
+                padding: 1rem
+                margin-right: 1.2rem
+                margin-bottom: 0
+        &.prev
+            background-color: $gray
+            display: flex
+            align-items: center
+            justify-content: center
+            position: absolute
+            top: 54.5%
+            transform: translateY(-50%)
+            right: 0
+            z-index: 1
+            i
+                border-color: $black
+                padding: 1rem
+                margin-left: 1.2rem    
+                margin-bottom: 0
+        
+#search-by-car
+    margin-top: -4rem
+    z-index: 1
+    position: relative
+    .container
+       background-color: #DCDCDC
+       padding: 3.5rem 4.5rem !important
+       position: relative
+       &::after
+            display: block  !important
+            position: absolute
+            content: '' 
+            background-image: url('/images/search-bg-img.png')
+            background-repeat: no-repeat
+            background-size: cover
+            height: 100%
+            width: 60rem
+            top: 0
+            right: 0%
+            opacity: 0.5
+       h2
+           color: $primary !important
+           margin-bottom: 2.5rem !important
+    form
+        display: flex
+        width: 100%
+        position: relative
+        z-index: 1
+        .row
+            width: 100%
+            button
+                width: 100%
+                border: none
+                height: 6.5rem
+                align-items: center
+            .select-container
+                height: 100%
+                select
+                    height: 100%
+                    height: 6.5rem

@@ -1,5 +1,47 @@
-input
+input, select
     height: 5rem 
     border: 1px solid $secondary
     padding: 2rem
     font-size: 1.6rem !important
+
+// Custom arrow - select 
+.select-container, .select-con
+  position: relative
+  background-color: $white
+  &::after
+    position: absolute
+    content: ""
+    border: solid $primary
+    border-width: 0 2px 2px 0
+    display: inline-block
+    padding: 3.5px
+    transition: all 0.3s
+    right: 2rem
+    z-index: 1
+    top: 40%
+    color: $secondary
+    transition: all 0.3s
+    transform: rotate(45deg) 
+    -webkit-transform: rotate(45deg)
+  select
+    padding: 0 2rem
+    height: 2rem
+    font-size: 1.6rem
+    width: 100%
+    cursor: pointer
+    position: relative
+    padding-right: 3rem
+    z-index: 2
+    background-color: transparent
+.select-container:focus-within
+    select
+        outline: 1px solid $primary !important
+    &::after
+        transform: rotate(-45deg) !important
+        -webkit-transform: rotate(-45deg) !important
+.select-container.has-content
+     &::after
+        transform: rotate(45deg) !important
+        -webkit-transform: rotate(45deg) !important
+     select
+        outline: none !important

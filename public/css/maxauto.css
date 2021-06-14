@@ -135,6 +135,17 @@ form, input, textarea, a, button, [type=button], [type=submit] {
   appearance: none !important;
 }
 
+.row-col-padding [class*=col-] {
+  padding-left: 0.6rem !important;
+  padding-right: 0.6rem !important;
+}
+@media screen and (max-width: 567px) {
+  .row-col-padding [class*=col-] {
+    padding-right: 1.5rem !important;
+    padding-left: 1.5rem !important;
+  }
+}
+
 html {
   font-size: 10px;
   line-height: 1.5;
@@ -147,7 +158,7 @@ body, input, textarea, option, select, table, form, p, a, pre, ul, span, ::befor
 }
 
 h1 {
-  font-size: 6rem !important;
+  font-size: 3.5rem !important;
   font-weight: 700 !important;
   line-height: 1.2 !important;
   color: #111111 !important;
@@ -8328,6 +8339,12 @@ td.visible-print {
     display: none !important;
   }
 }
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 9;
+}
 header .top-line {
   background-color: #2E2E2E;
   height: 4rem;
@@ -8777,6 +8794,7 @@ header nav .hover-con-cat {
   width: 40rem;
   height: auto;
   display: none;
+  z-index: 9;
 }
 header nav .hover-con-cat .category {
   display: flex;
@@ -9218,16 +9236,216 @@ header nav .hover-con-cat .category:hover div {
   display: inline-flex;
   justify-content: center;
 }
+.primary-btn.white {
+  background-color: #ffffff;
+  color: #C50026 !important;
+}
 
-input {
+input, select {
   height: 5rem;
   border: 1px solid #DCDCDC;
   padding: 2rem;
   font-size: 1.6rem !important;
 }
 
+.select-container, .select-con {
+  position: relative;
+  background-color: #ffffff;
+}
+.select-container::after, .select-con::after {
+  position: absolute;
+  content: "";
+  border: solid #C50026;
+  border-width: 0 2px 2px 0;
+  display: inline-block;
+  padding: 3.5px;
+  transition: all 0.3s;
+  right: 2rem;
+  z-index: 1;
+  top: 40%;
+  color: #DCDCDC;
+  transition: all 0.3s;
+  transform: rotate(45deg);
+  -webkit-transform: rotate(45deg);
+}
+.select-container select, .select-con select {
+  padding: 0 2rem;
+  height: 2rem;
+  font-size: 1.6rem;
+  width: 100%;
+  cursor: pointer;
+  position: relative;
+  padding-right: 3rem;
+  z-index: 2;
+  background-color: transparent;
+}
+
+.select-container:focus-within select {
+  outline: 1px solid #C50026 !important;
+}
+.select-container:focus-within::after {
+  transform: rotate(-45deg) !important;
+  -webkit-transform: rotate(-45deg) !important;
+}
+
+.select-container.has-content::after {
+  transform: rotate(45deg) !important;
+  -webkit-transform: rotate(45deg) !important;
+}
+.select-container.has-content select {
+  outline: none !important;
+}
+
+#hero .slider .image-container {
+  height: 42rem;
+}
+#hero .slider .image-container img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+#hero .slider .slogan-cont {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 10%;
+}
+#hero .slider .slogan-cont .title-container {
+  background-color: #C50026;
+  padding: 1rem 3.5rem 1rem 1.5rem;
+  margin-bottom: 1rem;
+}
+#hero .slider .slogan-cont .title-container h1 {
+  color: #ffffff !important;
+}
+#hero .slider .slogan-cont a {
+  padding: 1.2rem 4.8rem;
+  font-family: "OpenSansBold" !important;
+}
+#hero .slick-dots {
+  display: inline-flex;
+  background-color: #ffffff;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  position: absolute;
+  bottom: 4rem;
+  left: 10%;
+}
+#hero .slick-dots .slick-active {
+  background-color: #C50026 !important;
+  height: 2rem;
+  width: 2rem;
+}
+#hero .slick-dots li {
+  height: 1.5rem;
+  width: 1.5rem;
+  background-color: #505050 !important;
+  margin: 0 1rem;
+  transition: all 0.3s;
+}
+#hero .slick-dots li button {
+  opacity: 0;
+}
+#hero .arrow-con {
+  width: 6rem;
+  height: 6rem;
+}
+#hero .arrow-con.next {
+  background-color: #C50026;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 40.5%;
+  transform: translateY(-50%);
+  right: 0;
+}
+#hero .arrow-con.next i {
+  border-color: #ffffff;
+  padding: 1rem;
+  margin-right: 1.2rem;
+  margin-bottom: 0;
+}
+#hero .arrow-con.prev {
+  background-color: #505050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 54.5%;
+  transform: translateY(-50%);
+  right: 0;
+  z-index: 1;
+}
+#hero .arrow-con.prev i {
+  border-color: #111111;
+  padding: 1rem;
+  margin-left: 1.2rem;
+  margin-bottom: 0;
+}
+
+#search-by-car {
+  margin-top: -4rem;
+  z-index: 1;
+  position: relative;
+}
+#search-by-car .container {
+  background-color: #DCDCDC;
+  padding: 3.5rem 4.5rem !important;
+  position: relative;
+}
+#search-by-car .container::after {
+  display: block !important;
+  position: absolute;
+  content: "";
+  background-image: url("/images/search-bg-img.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 100%;
+  width: 60rem;
+  top: 0;
+  right: 0%;
+  opacity: 0.5;
+}
+#search-by-car .container h2 {
+  color: #C50026 !important;
+  margin-bottom: 2.5rem !important;
+}
+#search-by-car form {
+  display: flex;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+#search-by-car form .row {
+  width: 100%;
+}
+#search-by-car form .row button {
+  width: 100%;
+  border: none;
+  height: 6.5rem;
+  align-items: center;
+}
+#search-by-car form .row .select-container {
+  height: 100%;
+}
+#search-by-car form .row .select-container select {
+  height: 100%;
+  height: 6.5rem;
+}
+
 body {
   background-color: #9F9F9F !important;
+}
+
+main {
+  margin-top: 17rem;
+}
+@media (max-width: 576px) {
+  main {
+    margin-top: 6rem;
+  }
 }
 
 body::-webkit-scrollbar {
