@@ -29,6 +29,7 @@
 </template>
 
 <script>
+// TODO optimizations
     export default {
         data: function() {
             return {
