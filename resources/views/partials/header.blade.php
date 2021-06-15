@@ -1,4 +1,4 @@
-<header>
+<header id="header">
     <div class="top-line d-none d-md-flex">
         <div class="container">
             <div class="social-m">
@@ -16,127 +16,12 @@
     <div class="main-line">
         <div class="container-fluid wrapper">
             <div class="image-container">
-                <a href="/"> 
+                <a href="/">
                     <img class="d-none d-md-flex" src="{{ asset('images/maxauto.png') }}" alt="">
                     <img class="d-block d-md-none" src="{{ asset('images/logo-mobile.png') }}" alt="">
                 </a>
             </div>
-            <div class="search-input d-none d-md-block">
-                <input type="text" name="" placeholder="Потърси (п.р Черни стелки)">
-                <div class="autocomplete">
-                    <div class="autocomplete-item">
-                        <div class="image-container">
-                            <img src="{{ asset('images/sm-img.jpg') }}" alt="">
-                        </div>
-                        <div class="details">
-                            <a href="#">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
-                            <div>
-                                <div>
-                                    <p>Категория:</p>
-                                    <span>Стелки</span>
-                                </div>
-                                <div>
-                                    <p>Продуктов №:</p>
-                                    <span>75006</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="price-container">
-                            <span>29.99 лв.</span>
-                            <a href="#"></a>
-                        </div>
-                    </div>
-                    <div class="autocomplete-item">
-                        <div class="image-container">
-                            <img src="{{ asset('images/sm-img.jpg') }}" alt="">
-                        </div>
-                        <div class="details">
-                            <a href="#">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
-                            <div>
-                                <div>
-                                    <p>Категория:</p>
-                                    <span>Стелки</span>
-                                </div>
-                                <div>
-                                    <p>Продуктов №:</p>
-                                    <span>75006</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="price-container">
-                            <span>29.99 лв.</span>
-                            <a href="#"></a>
-                        </div>
-                    </div>
-                    <div class="autocomplete-item">
-                        <div class="image-container">
-                            <img src="{{ asset('images/sm-img.jpg') }}" alt="">
-                        </div>
-                        <div class="details">
-                            <a href="#">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
-                            <div>
-                                <div>
-                                    <p>Категория:</p>
-                                    <span>Стелки</span>
-                                </div>
-                                <div>
-                                    <p>Продуктов №:</p>
-                                    <span>75006</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="price-container">
-                            <span>29.99 лв.</span>
-                            <a href="#"></a>
-                        </div>
-                    </div>
-                    <div class="autocomplete-item">
-                        <div class="image-container">
-                            <img src="{{ asset('images/sm-img.jpg') }}" alt="">
-                        </div>
-                        <div class="details">
-                            <a href="#">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
-                            <div>
-                                <div>
-                                    <p>Категория:</p>
-                                    <span>Стелки</span>
-                                </div>
-                                <div>
-                                    <p>Продуктов №:</p>
-                                    <span>75006</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="price-container">
-                            <span>29.99 лв.</span>
-                            <a href="#"></a>
-                        </div>
-                    </div>
-                    <div class="autocomplete-item">
-                        <div class="image-container">
-                            <img src="{{ asset('images/sm-img.jpg') }}" alt="">
-                        </div>
-                        <div class="details">
-                            <a href="#">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
-                            <div>
-                                <div>
-                                    <p>Категория:</p>
-                                    <span>Стелки</span>
-                                </div>
-                                <div>
-                                    <p>Продуктов №:</p>
-                                    <span>75006</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="price-container">
-                            <span>29.99 лв.</span>
-                            <a href="#"></a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
+            <search></search>
             <div class="basket-login">
                 <div class="login-con d-none d-md-flex">
 

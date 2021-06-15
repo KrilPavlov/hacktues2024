@@ -46,7 +46,6 @@ class ItemController extends Controller
      */
     public function show(Item $item)
     {
-        dd($item);
         return view('items.show', compact("item"));
     }
 

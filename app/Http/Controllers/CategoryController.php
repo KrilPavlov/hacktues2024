@@ -46,6 +46,7 @@ class CategoryController extends Controller
      */
     public function show(Category $category)
     {
+        // TODO optimize this
         $showStatuses = [1, 2 ,3];
 
         $items = $category->items()->published()->whereIn('visibility', [0, 1])->whereIn('status', $showStatuses)->orderBy('status')->orderBy('sort')->paginate(20)->withQueryString();
