@@ -30,4 +30,15 @@ class Item extends Model
     {
         return $this->belongsToMany(Category::class, 'items_categories', 'item', 'category');
     }
+
+    public function media()
+    {
+        return $this->hasMany(ItemMedia::class, 'item');
+    }
+
+    // Helper functions
+    public function getImage()
+    {
+        return $this->media()->orderBy('sort')->first()->image;
+    }
 }
