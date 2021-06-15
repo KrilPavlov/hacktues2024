@@ -2,12 +2,12 @@
     <div class="search-input d-none d-md-block">
         <input type="text" placeholder="Потърси (п.р Черни стелки)" v-model="query">
         <div v-if="query" class="autocomplete">
-            <div class="autocomplete-item">
+            <div v-for="item in items" class="autocomplete-item">
                 <div class="image-container">
-                    <img src="{{ asset('images/sm-img.jpg') }}" alt="">
+                    <img src="images/sm-img.jpg" :alt="item.name">
                 </div>
                 <div class="details">
-                    <a href="#">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
+                    <a :href="item.url">{{ item.name }}</a>
                     <div>
                         <div>
                             <p>Категория:</p>
@@ -20,7 +20,7 @@
                     </div>
                 </div>
                 <div class="price-container">
-                    <span>29.99 лв.</span>
+                    <span v-html="item.price + ' лв.'"></span>
                     <a href="#"></a>
                 </div>
             </div>
@@ -37,11 +37,19 @@
             }
         },
         watch: {
-
+            query: function(newv, oldv) {
+                this.searchItems(newv)
+            }
         },
         methods: {
-            searchItems: function() {
-                axios.get('/data/')
+            searchItems: function(query) {
+                axios.get('/data/items/'+query)
+                .then(res => {
+                    this.items = res.data.data
+                })
+                .catch(err => {
+                    console.log(err)
+                })
             }
         }
     }
