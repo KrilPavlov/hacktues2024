@@ -38,3 +38,141 @@
 
 .close:after 
   transform: rotate(-45deg)
+
+.item-container
+  padding: 2rem 1.5rem
+  height: 46rem
+  overflow: hidden
+  display: flex
+  flex-direction: column
+  justify-content: space-between
+  margin-bottom: 3rem
+  .img-cont
+    height: 18rem
+    width: 100%
+    position: relative
+    margin-bottom: 1.5rem
+    img
+      width: 100%
+      height: 100%
+      object-fit: cover
+    .label
+      position: absolute
+      background-color: $primary !important
+      top: -0.5rem 
+      left: 0rem 
+      z-index: 1
+      border-radius: 0
+      padding: 0.8rem 1.2rem
+      font-size: 1.6rem
+      font-family: 'OpenSansBold' !important
+  .title 
+    font-family: 'OpenSansSemiBold' !important
+    margin-bottom: 1rem !important
+    display: block
+  .price-cont
+    .old-price
+      text-decoration: line-through
+      color: $text-gray !important
+      font-family: 'OpenSansBold' !important
+      display: block
+    .new-price
+      color: $primary
+      font-size: 3rem !important
+      font-family: 'OpenSansBold' !important
+      line-height: 1
+    .saving-m
+      font-size: 1.4rem !important
+      color: $gray !important
+      margin-bottom: 1rem !important
+      span
+        font-size: 1.4rem !important
+        color: $black !important
+        font-family: 'OpenSansBold' !important
+    .price
+      font-size: 3rem !important
+      font-family: 'OpenSansBold' !important
+      line-height: 1
+      margin-bottom: 3rem
+      display: block
+    .in-stock 
+      color: $green !important
+      font-family: 'OpenSansSemiBold' !important
+      font-size: 1.2rem !important
+      position: relative
+      margin-left: 1.5rem
+      margin-bottom: 2rem !important
+      &::before
+        position: absolute
+        content: ''
+        background-color: $green 
+        width: 1.2rem 
+        height: 1.2rem
+        border-radius: 100%
+        top: 50%
+        left: -1.5rem 
+        transform: translateY(-50%)
+  .btn-cont
+    display: flex
+    justify-content: space-between
+    width: 100%
+    .primary-btn
+      width: 68%
+    .primary-btn.outline
+      padding: 1.2rem 1.8rem
+      width: 28%
+      .cart
+        width: 2.2rem
+        height: 2.2rem
+        display: inline-block
+        background: url('/images/icons.png') -555px -152px
+
+
+
+@include media-sm
+  .item-container
+    padding: 2rem 0
+    margin-bottom: 2rem !important
+    padding: 1rem 
+    height: 30rem
+    .img-cont
+      img
+      .label
+        padding: 0.5rem
+        top: 0
+        font-size: 1rem
+    .title 
+      font-size: 1.2rem
+    .price-cont
+      .old-price
+        font-size: 1.2rem
+      .new-price
+        font-size: 1.8rem !important
+      .saving-m
+        font-size: 1rem !important
+        span
+          font-size: 1rem !important
+      .price
+        font-size: 1.8rem !important
+      .in-stock  
+        font-size: 0.8rem !important
+        margin-bottom: 1rem !important
+        &::before
+          width: 1rem 
+          height: 1rem
+
+    .btn-cont
+      .primary-btn
+        font-size: 1.2rem
+        padding: 0.8rem 1.2rem
+        height: 3rem
+      .primary-btn.outline
+        padding: 0
+        padding-top: 0.3rem
+
+   
+
+
+
+
+

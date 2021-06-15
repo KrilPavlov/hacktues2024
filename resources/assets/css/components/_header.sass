@@ -425,7 +425,8 @@ header
 // Responsive 
 @include media-sm
     header
-        height: 100vh
+        &.active
+            height: 100vh
         .main-line 
             height: 6rem
             background-color: $dark-gray !important

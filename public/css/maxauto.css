@@ -141,8 +141,8 @@ form, input, textarea, a, button, [type=button], [type=submit] {
 }
 @media screen and (max-width: 567px) {
   .row-col-padding [class*=col-] {
-    padding-right: 1.5rem !important;
-    padding-left: 1.5rem !important;
+    padding-right: 1rem !important;
+    padding-left: 1rem !important;
   }
 }
 
@@ -158,8 +158,7 @@ body, input, textarea, option, select, table, form, p, a, pre, ul, span, ::befor
 }
 
 h1 {
-  font-size: 3.5rem !important;
-  font-weight: 700 !important;
+  font-size: 6rem !important;
   line-height: 1.2 !important;
   color: #111111 !important;
   margin: 0 !important;
@@ -173,7 +172,6 @@ h1 {
 
 h2 {
   font-size: 3.5rem !important;
-  font-weight: 500 !important;
   line-height: 1.1;
   color: #111111 !important;
   margin: 0 !important;
@@ -187,7 +185,6 @@ h2 {
 
 h3 {
   font-size: 2.5rem !important;
-  font-weight: 500 !important;
   line-height: 1.2;
   color: #111111 !important;
   margin: 0 !important;
@@ -201,7 +198,6 @@ h3 {
 
 h4 {
   font-size: 2rem !important;
-  font-weight: 500 !important;
   line-height: 1.3;
   color: #111111;
   margin: 0 !important;
@@ -214,8 +210,7 @@ h4 {
 }
 
 h5 {
-  font-size: 1.6rem !important;
-  font-weight: 400 !important;
+  font-size: 1.8rem !important;
   line-height: 1.3;
   color: #111111 !important;
   margin: 0 !important;
@@ -224,7 +219,6 @@ h5 {
 
 h6 {
   font-size: 1.6rem !important;
-  font-weight: 400 !important;
   line-height: 1.3;
   color: #111111;
   margin: 0 !important;
@@ -232,15 +226,14 @@ h6 {
 }
 
 p {
-  font-size: 1.6rem !important;
-  font-weight: 400;
+  font-size: 1.6rem;
   line-height: 1.5;
   color: #111111;
   margin-bottom: 0 !important;
 }
 
 a {
-  font-size: 1.6rem !important;
+  font-size: 1.6rem;
   font-weight: 400;
   line-height: 1.3;
   color: #111111 !important;
@@ -248,7 +241,7 @@ a {
 }
 
 span, label, button {
-  font-size: 1.6rem !important;
+  font-size: 1.6rem;
 }
 
 /*!
@@ -8874,7 +8867,7 @@ header nav .hover-con-cat .category:hover div {
 }
 
 @media (max-width: 576px) {
-  header {
+  header.active {
     height: 100vh;
   }
   header .main-line {
@@ -9229,6 +9222,158 @@ header nav .hover-con-cat .category:hover div {
   transform: rotate(-45deg);
 }
 
+.item-container {
+  padding: 2rem 1.5rem;
+  height: 46rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+}
+.item-container .img-cont {
+  height: 18rem;
+  width: 100%;
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+.item-container .img-cont img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.item-container .img-cont .label {
+  position: absolute;
+  background-color: #C50026 !important;
+  top: -0.5rem;
+  left: 0rem;
+  z-index: 1;
+  border-radius: 0;
+  padding: 0.8rem 1.2rem;
+  font-size: 1.6rem;
+  font-family: "OpenSansBold" !important;
+}
+.item-container .title {
+  font-family: "OpenSansSemiBold" !important;
+  margin-bottom: 1rem !important;
+  display: block;
+}
+.item-container .price-cont .old-price {
+  text-decoration: line-through;
+  color: #7C7C7C !important;
+  font-family: "OpenSansBold" !important;
+  display: block;
+}
+.item-container .price-cont .new-price {
+  color: #C50026;
+  font-size: 3rem !important;
+  font-family: "OpenSansBold" !important;
+  line-height: 1;
+}
+.item-container .price-cont .saving-m {
+  font-size: 1.4rem !important;
+  color: #505050 !important;
+  margin-bottom: 1rem !important;
+}
+.item-container .price-cont .saving-m span {
+  font-size: 1.4rem !important;
+  color: #111111 !important;
+  font-family: "OpenSansBold" !important;
+}
+.item-container .price-cont .price {
+  font-size: 3rem !important;
+  font-family: "OpenSansBold" !important;
+  line-height: 1;
+  margin-bottom: 3rem;
+  display: block;
+}
+.item-container .price-cont .in-stock {
+  color: #048645 !important;
+  font-family: "OpenSansSemiBold" !important;
+  font-size: 1.2rem !important;
+  position: relative;
+  margin-left: 1.5rem;
+  margin-bottom: 2rem !important;
+}
+.item-container .price-cont .in-stock::before {
+  position: absolute;
+  content: "";
+  background-color: #048645;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 100%;
+  top: 50%;
+  left: -1.5rem;
+  transform: translateY(-50%);
+}
+.item-container .btn-cont {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.item-container .btn-cont .primary-btn {
+  width: 68%;
+}
+.item-container .btn-cont .primary-btn.outline {
+  padding: 1.2rem 1.8rem;
+  width: 28%;
+}
+.item-container .btn-cont .primary-btn.outline .cart {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: inline-block;
+  background: url("/images/icons.png") -555px -152px;
+}
+
+@media (max-width: 576px) {
+  .item-container {
+    padding: 2rem 0;
+    margin-bottom: 2rem !important;
+    padding: 1rem;
+    height: 30rem;
+  }
+  .item-container .img-cont .label {
+    padding: 0.5rem;
+    top: 0;
+    font-size: 1rem;
+  }
+  .item-container .title {
+    font-size: 1.2rem;
+  }
+  .item-container .price-cont .old-price {
+    font-size: 1.2rem;
+  }
+  .item-container .price-cont .new-price {
+    font-size: 1.8rem !important;
+  }
+  .item-container .price-cont .saving-m {
+    font-size: 1rem !important;
+  }
+  .item-container .price-cont .saving-m span {
+    font-size: 1rem !important;
+  }
+  .item-container .price-cont .price {
+    font-size: 1.8rem !important;
+  }
+  .item-container .price-cont .in-stock {
+    font-size: 0.8rem !important;
+    margin-bottom: 1rem !important;
+  }
+  .item-container .price-cont .in-stock::before {
+    width: 1rem;
+    height: 1rem;
+  }
+  .item-container .btn-cont .primary-btn {
+    font-size: 1.2rem;
+    padding: 0.8rem 1.2rem;
+    height: 3rem;
+  }
+  .item-container .btn-cont .primary-btn.outline {
+    padding: 0;
+    padding-top: 0.3rem;
+  }
+}
 .primary-btn {
   background-color: #C50026;
   color: #ffffff !important;
@@ -9239,6 +9384,10 @@ header nav .hover-con-cat .category:hover div {
 .primary-btn.white {
   background-color: #ffffff;
   color: #C50026 !important;
+}
+.primary-btn.outline {
+  background-color: transparent;
+  border: 2px solid #C50026;
 }
 
 input, select {
@@ -9321,7 +9470,7 @@ input, select {
 }
 #hero .slider .slogan-cont a {
   padding: 1.2rem 4.8rem;
-  font-family: "OpenSansBold" !important;
+  font-family: "OpenSansSemiBold" !important;
 }
 #hero .slick-dots {
   display: inline-flex;
@@ -9329,7 +9478,7 @@ input, select {
   align-items: center;
   padding: 1.5rem 1rem;
   position: absolute;
-  bottom: 4rem;
+  bottom: 5rem;
   left: 10%;
 }
 #hero .slick-dots .slick-active {
@@ -9340,7 +9489,7 @@ input, select {
 #hero .slick-dots li {
   height: 1.5rem;
   width: 1.5rem;
-  background-color: #505050 !important;
+  background-color: #7C7C7C !important;
   margin: 0 1rem;
   transition: all 0.3s;
 }
@@ -9389,10 +9538,11 @@ input, select {
   margin-top: -4rem;
   z-index: 1;
   position: relative;
+  margin-bottom: 3rem;
 }
 #search-by-car .container {
   background-color: #DCDCDC;
-  padding: 3.5rem 4.5rem !important;
+  padding: 3.5rem 1.5rem 3.5rem 4.5rem !important;
   position: relative;
 }
 #search-by-car .container::after {
@@ -9406,7 +9556,7 @@ input, select {
   width: 60rem;
   top: 0;
   right: 0%;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 #search-by-car .container h2 {
   color: #C50026 !important;
@@ -9435,10 +9585,285 @@ input, select {
   height: 6.5rem;
 }
 
-body {
-  background-color: #9F9F9F !important;
+#special-offer .container .header-section, #new-offer .container .header-section {
+  margin-bottom: 4rem;
+}
+#special-offer .container .header-section h2, #new-offer .container .header-section h2 {
+  color: #C50026 !important;
+}
+#special-offer .container .header-section h2 span, #new-offer .container .header-section h2 span {
+  font-size: 6rem !important;
+  font-family: "BebasNeueBold" !important;
+  color: #2E2E2E;
+}
+#special-offer .container .header-section > p, #new-offer .container .header-section > p {
+  font-family: "OpenSansLight" !important;
+  color: #505050;
+  font-size: 1.8rem;
 }
 
+#new-offer {
+  background-color: #DCDCDC;
+  padding: 6rem 0 3rem 0;
+}
+#new-offer .item-container {
+  background-color: #ffffff;
+  margin-bottom: 3rem;
+}
+
+#brands-sliders {
+  padding: 7rem 0 3rem 0;
+}
+#brands-sliders .header-section {
+  margin-bottom: 4rem;
+}
+#brands-sliders .header-section h2 {
+  color: #C50026 !important;
+}
+#brands-sliders .header-section h2 span {
+  font-size: 6rem !important;
+  font-family: "BebasNeueBold" !important;
+  color: #2E2E2E;
+}
+#brands-sliders .brands-carousel {
+  margin-bottom: 6rem;
+}
+#brands-sliders .brands-carousel .img-cont {
+  display: flex;
+  flex-wrap: wrap;
+}
+#brands-sliders .brands-carousel .img-cont a {
+  height: 15rem;
+  width: 50%;
+  overflow: hidden;
+}
+#brands-sliders .brands-carousel .img-cont a img {
+  height: 100%;
+  width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+#brands-sliders .brands-carousel .slick-dots {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  position: absolute;
+  bottom: -5rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#brands-sliders .brands-carousel .slick-dots .slick-active {
+  background-color: #C50026 !important;
+  height: 1.8rem;
+  width: 1.8rem;
+}
+#brands-sliders .brands-carousel .slick-dots li {
+  height: 1.2rem;
+  width: 1.2rem;
+  background-color: #7C7C7C !important;
+  margin: 0 0.5rem;
+  transition: all 0.3s;
+}
+#brands-sliders .brands-carousel .slick-dots li button {
+  opacity: 0;
+}
+#brands-sliders .cars-carousel {
+  background-color: #DCDCDC;
+  padding: 3rem 4rem 1rem 4rem;
+  margin-top: 4rem;
+}
+#brands-sliders .cars-carousel .letter {
+  height: 10rem;
+  width: auto;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 3rem;
+  border-right: 1px solid #DCDCDC;
+}
+#brands-sliders .cars-carousel .letter p {
+  font-size: 6rem;
+  font-family: "BebasNeueBold" !important;
+}
+#brands-sliders .cars-carousel .listing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#brands-sliders .cars-carousel .listing a {
+  margin-bottom: 1.2rem;
+}
+#brands-sliders .arrow-con {
+  height: 10rem;
+  width: 3rem;
+}
+#brands-sliders .arrow-con.next {
+  background-color: #C50026;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 3rem;
+  right: 2rem;
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+}
+#brands-sliders .arrow-con.next i {
+  border-color: #ffffff;
+  padding: 0.5rem;
+  margin-top: 0.6rem;
+  margin-right: 0.4rem;
+}
+#brands-sliders .arrow-con.prev {
+  background-color: #C50026;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 3rem;
+  left: 2rem;
+  z-index: 1;
+  border-top-left-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+}
+#brands-sliders .arrow-con.prev i {
+  border-color: #ffffff;
+  padding: 0.5rem;
+  margin-top: 0.6rem;
+  margin-left: 0.6rem;
+}
+#brands-sliders .arrow-con.slick-disabled {
+  background-color: #9F9F9F !important;
+}
+#brands-sliders .arrow-con.slick-disabled i {
+  border-color: #111111 !important;
+}
+
+@media (max-width: 768px) {
+  main #hero .slider .slick-arrow {
+    display: none !important;
+  }
+  main #hero .image-container {
+    height: 42rem;
+  }
+  main #hero .image-container img {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+       object-fit: cover;
+  }
+  main #hero .slick-dots {
+    bottom: 3rem;
+    left: 2rem;
+    padding: 1rem;
+  }
+  main #hero .slick-dots .slick-active {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+  }
+  main #hero .slick-dots li {
+    width: 1rem;
+    height: 1rem;
+  }
+  main #hero .slogan-cont {
+    top: auto !important;
+    bottom: 3rem !important;
+    left: 2rem !important;
+  }
+  main #hero .slogan-cont .title-container h1 {
+    font-size: 2.5rem !important;
+  }
+  main #hero .slogan-cont a {
+    padding: 1.2rem 4rem !important;
+    font-size: 1.4rem;
+    font-family: "OpenSansBold" !important;
+  }
+  main #search-by-car {
+    margin-bottom: 0;
+    padding: 0 2rem;
+    margin-top: -2rem;
+  }
+  main #search-by-car .container {
+    padding: 2.5rem 0rem 2.5rem 3rem !important;
+  }
+}
+@media (max-width: 768px) and (max-width: 576px) {
+  main #search-by-car .container {
+    padding: 2.5rem 2rem !important;
+  }
+}
+@media (max-width: 768px) {
+  main #search-by-car .container h2 {
+    margin-bottom: 1.5rem !important;
+  }
+}
+@media (max-width: 768px) {
+  main #search-by-car .container .form-container form .select-container {
+    margin-bottom: 1rem;
+    height: 5rem;
+  }
+  main #search-by-car .container .form-container form .select-container select {
+    height: 5rem;
+    font-size: 1.4rem !important;
+  }
+  main #search-by-car .container .form-container form .primary-btn {
+    height: 5rem;
+  }
+}
+@media (max-width: 768px) {
+  main #special-offer, main #new-offer {
+    padding: 4rem 0 1rem 0;
+  }
+  main #special-offer .header-section, main #new-offer .header-section {
+    margin-bottom: 3rem !important;
+  }
+  main #special-offer .header-section .h1, main #new-offer .header-section .h1 {
+    font-size: 3.5rem !important;
+    width: 80%;
+  }
+  main #special-offer .header-section .h1 span, main #new-offer .header-section .h1 span {
+    font-size: 3.5rem !important;
+  }
+  main #special-offer .header-section p, main #new-offer .header-section p {
+    font-size: 1.4rem !important;
+  }
+}
+@media (max-width: 768px) {
+  main #brands-sliders {
+    padding: 5rem 0 3rem 0;
+  }
+  main #brands-sliders .header-section {
+    margin-bottom: 0;
+  }
+  main #brands-sliders .header-section .h1 {
+    font-size: 3.5rem !important;
+    width: 80%;
+  }
+  main #brands-sliders .header-section .h1 span {
+    font-size: 3.5rem !important;
+  }
+  main #brands-sliders .brands-carousel .img-cont a {
+    width: 50%;
+  }
+}
+@media (max-width: 768px) {
+  main .cars-carousel .letter p {
+    font-size: 4rem !important;
+  }
+}
+@media (max-width: 576px) {
+  #special-offer .container .row > div, #new-offer .container .row > div {
+    width: 50%;
+  }
+
+  #search-by-car .container::after {
+    display: none !important;
+  }
+  #search-by-car .container .form-container form .row {
+    width: auto;
+  }
+}
 main {
   margin-top: 17rem;
 }
@@ -9446,6 +9871,17 @@ main {
   main {
     margin-top: 6rem;
   }
+  main .container {
+    padding: 0 2rem !important;
+  }
+}
+
+.h1 {
+  font-size: 6rem !important;
+}
+
+.h2 {
+  font-size: 3.5rem !important;
 }
 
 body::-webkit-scrollbar {

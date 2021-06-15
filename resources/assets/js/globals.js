@@ -28,6 +28,9 @@ $(document).ready( function() {
   $(".burgur-menu").on( "click", function() {
     $('nav').toggleClass('active')
   })
+  $(".burgur-menu").on( "click", function() {
+    $('header').toggleClass('active')
+  })
   $(".cat-cont").on( "click", function() {
     $(this).toggleClass('active')
   })
@@ -66,7 +69,7 @@ $(document).ready( function() {
       }
     }
   });
-  
+
 //   Form 
   $("select, input").change(function(){
     if($(this).val() != ""){
@@ -87,4 +90,68 @@ $(document).ready( function() {
     prevArrow: '<div class="arrow-con prev"><i class="arrow left"></i> </div>',
   });
 
+
+  $('.brands-carousel').slick({
+    slidesToShow: 3,
+    slidesToScroll: 3,
+    dots: true,
+    arrows: false,
+    focusOnSelect: true,
+    responsive: [
+        {
+          breakpoint: 1025,
+          settings: {
+            slidesToShow: 2,
+            slidesToScroll: 2,
+          }
+        },
+        {
+          breakpoint: 769,
+          settings: {
+            slidesToShow: 2,
+            slidesToScroll: 2
+          }
+        },
+        {
+          breakpoint: 567,
+          settings: {
+            slidesToShow: 1,
+            slidesToScroll: 1
+          }
+        }
+      ]
+  });
+
+  $('.cars-carousel').slick({
+    slidesToShow: 9,
+    slidesToScroll: 3,
+    arrows: true,
+    infinite: false,
+    centralMode: true,
+    nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
+    prevArrow: '<div class="arrow-con prev"><i class="arrow left"></i> </div>',
+    responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 6,
+            slidesToScroll: 3,
+          }
+        },
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 6,
+            slidesToScroll: 3
+          }
+        },
+        {
+          breakpoint: 567,
+          settings: {
+            slidesToShow: 3,
+            slidesToScroll: 3
+          }
+        }
+      ]
+  });
 })
