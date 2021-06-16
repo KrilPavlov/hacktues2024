@@ -58,6 +58,13 @@ $(document).ready(function () {
       menuBtn.classList.remove('open');
       menuOpen = false;
     }
+  }); // Dynamic margin 
+
+  var container = $('.container');
+  var containerMargin = container.css('margin-left');
+  $(".slogan-cont").css("left", containerMargin);
+  $('.slider').ready(function () {
+    $(".hero .slick-dots").css("left", containerMargin);
   }); // Close modal 
 
   $(document).on('click', 'body', function (e) {
@@ -87,6 +94,7 @@ $(document).ready(function () {
     slidesToShow: 1,
     slidesToScroll: 1,
     arrows: true,
+    infinite: false,
     fade: true,
     dots: true,
     nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',

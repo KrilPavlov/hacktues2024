@@ -18,20 +18,24 @@ header
             .contacts
                 display: flex
                 align-items: center
-                p, a  
-                    color: $white !important
-                p
-                    margin-right: 1.5rem
-                    font-family: 'OpenSansBold'
                 a
+                    color: $white !important
                     display: flex
                     align-items: center
-                    .phone
-                        width: 1.5rem
-                        height: 1.5rem
-                        display: inline-block
-                        background: url('/images/icons.png') -463px -455px
-                        margin-right: 1rem
+                    transition: all 0.3s
+                    &:hover
+                        color: $primary !important
+                        
+                p
+                    color: $white !important
+                    margin-right: 1.5rem
+                    font-family: 'OpenSansBold'
+                .phone
+                    width: 1.5rem
+                    height: 1.5rem
+                    display: inline-block
+                    background: url('/images/icons.png') -622px -303px
+                    margin-right: 1rem
                 a.mr
                     margin-right: 2.5rem
 
@@ -46,11 +50,22 @@ header
             align-items: center
             justify-content: space-between
             height: 100%
-            padding: 0 5% !important
+            padding: 0 0 0 6rem !important
             .search-input
                 position: relative
+                .search
+                    position: absolute
+                    width: 2rem
+                    height: 2rem
+                    background-image: url('/images/icons.png')
+                    background-position: -238px -455px
+                    z-index: 1
+                    right: 3rem
+                    top: 1.6rem
                 input
                     width: 68rem
+                    @include media-xl
+                        width: 40rem !important
                 .autocomplete
                     position: absolute
                     background-color: $white
@@ -105,6 +120,7 @@ header
                 display: flex
                 align-items: center
                 position: relative
+                height: 100%
                 .login-con
                     position: relative
                     display: flex
@@ -122,8 +138,16 @@ header
                     .loggedin
                         display: flex
                         align-items: center
+                        justify-content: center
                         position: relative
-                        width: 23rem
+                        min-width: 23rem
+                        padding: 1rem
+                        height: 100%
+                        border-left: 1px solid $secondary
+                        &:hover
+                            .name 
+                                p
+                                    color: $primary !important
                         .user
                             margin-right: 1.5rem
                         .name
@@ -131,35 +155,62 @@ header
                             align-items: center
                         .arrow 
                             margin-left: 1rem
+                            border-color: $primary
                     .account-dropdown
                         position: absolute     
                         display: flex
                         flex-direction: column
                         background-color: $white
                         width: 23rem
-                        padding: 1rem 2rem
+                        padding: 1rem 2rem 1rem 1rem
                         z-index: 2
                         top: 100%
                         display: none
                         justify-content: center
                         a
-                            margin: 1em 0
+                            margin: 1rem 0
                             display: flex
                     .loggedin.show
                         display: flex !important
+                        .arrow 
+                            transform: rotate(-45deg) !important
+                            -webkit-transform: rotate(-45deg) !important
+                            margin-top: 0.5rem
                     .loggedin.show + .account-dropdown
                         display: flex
-                  
                 .basket-button-con
+                    width: 8rem
+                    border-left: 1px solid $secondary
+                    display: flex
+                    align-items: center
+                    justify-content: center
+                    height: 100%
+                    position: relative
+                    .cart-label
+                        position: absolute
+                        background-color: $primary
+                        border-radius: 100%
+                        height: 1.5rem
+                        width: 1.5rem
+                        display: flex
+                        align-items: center
+                        justify-content: center
+                        font-size: 1rem 
+                        color: $white
+                        top: 2rem
+                        right: 1.6rem
+                        @include media-md
+                            top: 1.4rem
+                            right: 1.8rem
                     .basket-btn
                         width: 3rem
                         height: 3rem
                         display: inline-block
                         background: url('/images/icons.png') -475px -146px
                     .basket-btn-m
-                        width: 2.1rem
-                        height: 2.1rem
-                        background: url('/images/icons.png') -555px -213px
+                        width: 2.3rem
+                        height: 2.3rem
+                        background: url(/images/icons.png) -555px -156px
                 .basket
                     position: absolute
                     background-color: $white
@@ -177,9 +228,9 @@ header
                         height: 6rem 
                         padding: 0 1.5rem
                         .basket-icon
-                            width:  2rem
-                            height: 2rem
-                            background: url('/images/icons.png') -555px -152px
+                            width:  2.2rem
+                            height: 2.2rem
+                            background: url('/images/icons.png') -555px -219px
                         h3
                             color: $primary !important
                             font-size: 2rem !important
@@ -241,12 +292,12 @@ header
                                             width:  1rem
                                             height: 0.1rem
                                             display: block
-                                            background: url('/images/icons.png') -20px -515px
+                                            background: url('/images/icons.png') -555px -466px
                                         .plus
                                             width:  1rem
                                             height: 1rem
                                             display: block
-                                            background: url('/images/icons.png') -475px -404px
+                                            background: url('/images/icons.png') -622px -522px
                                     .delete-btn
                                         background-color: $secondary
                                         height: 4rem
@@ -313,44 +364,68 @@ header
                 height: 100%
                 a
                     padding: 0 1rem
+                .arrow 
+                    transition: all 0.3s
+                &:hover
+                    a
+                        color: $primary !important
+                    .arrow
+                        transform: rotate(-45deg)
+                        -webkit-transform: rotate(-45deg)
+                        border-color: $primary
+                        margin-top: 0.3rem
             .discounts
                 height: 100%
                 display: flex
                 overflow: hidden
+                margin-left: 1.5rem
+                @include media-md
+                    margin-left: 0 !important
             .car
                 width: 4.2rem
                 height: 2rem
                 display: inline-block
                 background: url('/images/icons.png') -20px -455px
+                @include media-md 
+                    background: url('/images/icons.png') -475px -284px
             .motorcycle
                 width: 4.2rem
                 height: 2.3rem
                 display: inline-block
                 background: url('/images/icons.png') -257px -390px
+                @include media-md 
+                    background: url('/images/icons.png') -183px -326px
             .bike
                 width: 4.2rem
                 height: 2.3rem
                 display: inline-block
                 background: url('/images/icons.png') -337px -390px
+                @include media-md 
+                    background: url('/images/icons.png') -103px -326px
             .truck
                 width: 4.2rem
                 height: 3.2rem
                 display: inline-block
                 background: url('/images/icons.png') -180px -254px
+                @include media-md 
+                    background: url('/images/icons.png')  -20px -254px
         .cat-cont:hover + .hover-con-cat, .hover-con-cat:hover
             display: block !important
-            @include media-sm 
+            @include media-md
                 display: none !important
-        .cat-cont:hover + div > div:first-child
+        .cat-cont:hover + .hover-con-cat > .cat-scroll >div:first-child
             background-color: $primary
-            >a
-                color: $white !important
-                @include media-sm 
-                    color: $primary !important
-            .arrow
-                border-color: $white !important
-                @include media-sm
-                    border-color: $primary !important 
+            @include media-md 
+                background-color: $white !important
+            .cat-btn 
+                a
+                    color: $white !important
+                    @include media-md
+                        color: $primary !important
+                .arrow
+                    border-color: $white !important
+                    @include media-md
+                        border-color: $primary !important 
             & div
                 z-index: 1 !important
                     
@@ -364,11 +439,17 @@ header
             height: auto
             display: none
             z-index: 9
+            .cat-scroll
+                height: 75vh
+                overflow-y: scroll 
+                @include media-sm
+                    height: 80vh
             .category
                 display: flex
                 align-items: center
                 padding: 2rem 4rem 2rem 4rem 
                 cursor: pointer
+                border-top: 1px solid $secondary
                 >div
                     >a 
                         text-transform: uppercase
@@ -376,10 +457,19 @@ header
                         margin: 0 1.5rem 0 0 
                         font-size: 3rem !important
                         font-family: 'BebasNeueBold' !important
+                .cat-btn
+                    position: relative
+                    width: 100%
                     .arrow
                         position: absolute
-                        right: 2rem
+                        right: 0rem
+                        margin-top: 1.5rem
                         border-color: $primary
+                        @include media-md 
+                            transform: rotate(45deg)
+                            -webkit-transform: rotate(45deg)
+                            margin-top: 0.5rem
+                        
             .category-listing
                 background-color: $white
                 position: absolute
@@ -404,6 +494,8 @@ header
                 height: 100%
                 overflow: hidden
                 background-color: $white
+                @include media-xl 
+                    display: none
                 .image-container
                     height: 50%
                     width: 35rem
@@ -413,20 +505,24 @@ header
                         object-fit: cover
             .category:hover
                 background-color: $primary
-                @include media-sm
+                @include media-md
                     background-color: $white
                 div >a
                     color: $white !important
+                    @include media-md
+                        color: $primary !important
                 .arrow
                     border-color: $white !important
+                    @include media-md
+                        border-color: $primary !important
                 & div
                     z-index: 1 !important
    
-// Responsive 
-@include media-sm
+// Responsive  
+@include media-md
     header
         &.active
-            height: 100vh
+            height: 100vh 
         .main-line 
             height: 6rem
             background-color: $dark-gray !important
@@ -441,6 +537,7 @@ header
                     width: 6rem
                     display: flex
                     justify-content: center
+                    border-left: none !important
                 .basket-login
                     .basket
                         width: 100vw
@@ -450,10 +547,12 @@ header
             position: absolute
             top: 6rem
             bottom: 0
-            right: -40rem
+            right: -100rem
             transition: all 0.3s
             &.active
-                right: 0
+                right: auto
+                left: 0
+                z-index: 9
             .container
                 flex-direction: column
                 align-items: flex-start
@@ -464,18 +563,31 @@ header
                         justify-content: flex-start
                         padding: 1.6rem 2rem !important
                 .cat-cont
-                    width: 100%
+                    width: 100vw
                     background-color: $dark-gray
+                    border-top: 1px solid $black
                     a
                         color: $white !important
                     .arrow
                         justify-self: flex-end
                         border-color: $white
+                        position: absolute
+                        right: 4rem
+                        transform: rotate(-45deg)
+                        -webkit-transform: rotate(-45deg)
+                .discounts
+                    .arrow
+                        justify-self: flex-end
+                        border-color: $white
+                        position: absolute
+                        right: 4rem
+                        transform: rotate(-45deg)
+                        -webkit-transform: rotate(-45deg)
                 .contacts-mobile
                     display: flex
                     flex-direction: column
                     align-items: center
-                    width: 100%
+                    width: 100vw
                     padding: 3rem 0 6rem 0
                     background-color: $dark-gray
                     .contacts
@@ -494,7 +606,7 @@ header
                                     width: 1.5rem
                                     height: 1.5rem
                                     display: inline-block
-                                    background: url('/images/icons.png') -408px -455px
+                                    background: url('/images/icons.png') -622px -248px
                                     margin-right: 1rem
                     .social-m
                         margin-bottom: 4rem
@@ -503,19 +615,24 @@ header
             .loggedin-con        
                 position: absolute
                 bottom: 0rem
-                width: 100%
+                width: 100vw
                 transition: all 0.3s
                 &.show
                     bottom: 0
+                    .arrow 
+                        margin-top: 0 !important
+                        transform: rotate(45deg) !important
+                        -webkit-transform: rotate(45deg) !important
                     .account-dropdown
                         padding: 1px 2rem
                         height: auto
+
                 .loggedin, .login
                     display: flex !important
                     align-items: center
                     justify-content: center
                     position: relative
-                    width: 100%
+                    width: 100vw
                     background-color: $secondary
                     height: 7rem
                     .user
@@ -524,7 +641,11 @@ header
                         display: flex
                         align-items: center
                     .arrow 
-                        margin-left: 1rem
+                        margin-left: 2rem
+                        margin-top: 1.3rem
+                        transform: rotate(-135deg)
+                        -webkit-transform: rotate(-135deg)
+                        border-color: $primary
                 .account-dropdown
                     display: flex
                     flex-direction: column
@@ -541,6 +662,9 @@ header
             .cat-cont
             .hover-con-cat
                 top: 0 !important
+                width: 100vw
+                height: 100%
+                overflow-y: scroll
                 .category-listing
                     position: relative
                 .close-category
@@ -549,19 +673,31 @@ header
                     display: flex
                     align-items: center
                     padding: 0 2rem
+                    i
+                        padding: 5.5px
+                        border-color: $primary
+                        margin-right: 2rem
+                        margin-top: 0.5rem
                     a 
                         color: $primary !important
                         font-size: 2rem !important
                         font-family: "OpenSansBold" !important
-
                 .category
                     flex-direction: column
                     align-items: flex-start
-                    height: 6rem
+                    height: 6rem 
                     overflow: hidden
+                    padding: 2rem 4rem 2rem 2rem
                     &.active
-                        height: 100%
+                        height: auto
                         padding-bottom: 0
+                    .cat-btn
+                        display: flex
+                        img 
+                            order: 1
+                        a 
+                            order: 2
+                            margin: 0 0 0 1.5rem
                     .category-listing
                         left: 0
                         padding: 2rem 0 0 0
@@ -573,8 +709,29 @@ header
             .cat-cont.active + .hover-con-cat
                 display: block !important
                 z-index: 1
-                
-
+        .search-mobile        
+            height: 5rem 
+            background-color: $secondary
+            display: flex
+            align-items: center
+            padding: 0 1.5rem
+            .search-input
+                width: 100%
+                position: relative
+                input 
+                    height: 3.5rem
+                    width: 100%
+                    font-size: 1.4rem !important
+                .search
+                    position: absolute
+                    width: 2rem
+                    height: 2rem
+                    background-image: url('/images/icons.png')
+                    background-position: -622px -20px
+                    z-index: 1
+                    right: 1.5rem
+                    top: 1.3rem
+.instagram
                 
 // reusable css
 
@@ -582,38 +739,50 @@ header
     width: 2rem
     height: 2rem
     display: inline-block
-    background: url('/images/icons.png') -340px -254px
+    background: url('/images/icons.png') -622px -358px
+    @include media-md 
+        width: 2rem
+        height: 2.7rem
+        background: url('/images/icons.png') -555px -341px
 .instagram
     width: 2rem
     height: 2rem
     display: inline-block
-    background: url('/images/icons.png') -555px -332px
+    background: url('/images/icons.png') -90px -515px
+    @include media-md 
+        width: 2.7rem
+        height: 2.7rem
+        background: url('/images/icons.png') -555px -89px
 .twitter
     width: 2rem
     height: 2rem
     display: inline-block
-    background: url('/images/icons.png') -555px -450px
+    background: url('/images/icons.png') -208px -515px
+    @include media-md 
+        width: 3rem
+        height: 2.4rem
+        background: url('/images/icons.png') -20px -515px
 .user
     width: 1.7rem
     height: 1.7rem
     display: block
-    background: url('/images/icons.png') -296px -455px
+    background: url('/images/icons.png') -622px -136px
 .profile
-    width: 1.7rem
+    width: 4rem
     height: 1.7rem
-    background: url('/images/icons.png') -296px -455px
+    background: url('/images/icons.png') -617px -136px
 .vehicles
     width: 4rem
     height: 2rem
-    background: url('/images/icons.png') -475px -344px
+    background: url('/images/icons.png') -180px -455px 
 .fav
-    width: 2.1rem
+    width: 4rem
     height: 1.8rem
-    background: url('/images/icons.png') -555px -274px
+    background: url('/images/icons.png') -552px -408px
 .exit
-    width: 1.9rem
+    width: 4rem
     height: 1.9rem
-    background: url('/images/icons.png') -555px -391px
+    background: url('/images/icons.png') -143px -515px
 
 
 // Hamburger menu animation

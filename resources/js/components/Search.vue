@@ -1,6 +1,7 @@
 <template>
-    <div class="search-input d-none d-md-block">
+    <div class="search-input">
         <input type="text" placeholder="Потърси (п.р Черни стелки)" v-model="query">
+        <i class="search"></i>
         <div v-if="query" class="autocomplete">
             <div v-for="item in items" class="autocomplete-item">
                 <div class="image-container">
@@ -40,12 +41,12 @@
         watch: {
             query: function(newv, oldv) {
                 this.searchItems(newv)
-            }
+            } 
         },
         methods: {
             searchItems: function(query) {
                 axios.get('/data/items/'+query)
-                .then(res => {
+                .then(res => {с
                     this.items = res.data.data
                 })
                 .catch(err => {
@@ -55,3 +56,4 @@
         }
     }
 </script>
+ 

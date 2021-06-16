@@ -1,5 +1,5 @@
 <header id="header">
-    <div class="top-line d-none d-md-flex">
+    <div class="top-line d-none d-lg-flex">
         <div class="container">
             <div class="social-m">
                 <a href="{{ $social['facebook'] }}" target="_blank"><i class="facebook"></i></a>
@@ -17,13 +17,13 @@
         <div class="container-fluid wrapper">
             <div class="image-container">
                 <a href="/">
-                    <img class="d-none d-md-flex" src="{{ asset('images/maxauto.png') }}" alt="">
-                    <img class="d-block d-md-none" src="{{ asset('images/logo-mobile.png') }}" alt="">
+                    <img class="d-none d-lg-flex" src="{{ asset('images/maxauto.png') }}" alt="">
+                    <img class="d-block d-lg-none" src="{{ asset('images/logo-mobile.png') }}" alt="">
                 </a>
             </div>
-            <search></search>
+            <search class="d-none d-lg-block"></search>
             <div class="basket-login">
-                <div class="login-con d-none d-md-flex">
+                <div class="login-con d-none d-lg-flex">
 
                     <!-- guest -->
                     <!-- <a href="#" class="login">
@@ -53,8 +53,9 @@
                 </div>
                 <div class="basket-button-con">
                     <a href="#">
-                        <i class="basket-btn d-none d-md-flex"></i>
-                        <i class="basket-btn-m d-block d-md-none"></i>
+                        <span class="cart-label">3</span>
+                        <i class="basket-btn d-none d-lg-flex"></i>
+                        <i class="basket-btn-m d-block d-lg-none"></i>
                         </i></a>
                     <span class="label"></span>
                 </div>
@@ -62,7 +63,7 @@
                     <div class="header-basket">
                         <i class="basket-icon"></i>
                         <h3>Моята количка</h3>(<p><span>2 </span> Продукта)</p>
-                        <i class="close d-block d-md-none"></i>
+                        <i class="close d-block d-lg-none"></i>
                     </div>
                     <div class="items-container">
                         <div class="single-item">
@@ -139,7 +140,7 @@
                     </div>
                     <a class="primary-btn" href="#">Преглед на количката</a>
                 </div>
-                <div class="burgur-menu d-flex d-md-none">
+                <div class="burgur-menu d-flex d-lg-none">
                     <div class="menu-btn">
                         <div class="menu-btn__burger"></div>
                     </div>
@@ -157,25 +158,27 @@
                 <i class="arrow down"></i>
             </div>
             <div class="hover-con-cat">
-                <div class="close-category d-flex d-md-none">
+                <div class="close-category d-flex d-lg-none">
                     <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
                 </div>
-                @foreach($type->parentCategories as $category)
-                <div class="category">
-                    <div>
-                        <a>{{ $category->name }}</a>
-                        <img src="{{ asset('images/insoles.svg') }}" alt="">
-                        <i class="arrow right"></i>
+                <div class="cat-scroll">
+                    @foreach($type->parentCategories as $category)
+                    <div class="category">
+                        <div class="cat-btn">
+                            <a>{{ $category->name }}</a>
+                            <img src="{{ asset('images/insoles.svg') }}" alt="">
+                            <i class="arrow right"></i>
+                        </div>
+                        <div class="category-listing">
+                            <ul>
+                                @foreach($category->children as $child)
+                                <li><a href="{{ route('categories.show', $category->url) }}">{{ $child->name }}</a> </li>
+                                @endforeach
+                            </ul>
+                        </div>
                     </div>
-                    <div class="category-listing">
-                        <ul>
-                            @foreach($category->children as $child)
-                            <li><a href="{{ route('categories.show', $category->url) }}">{{ $child->name }}</a> </li>
-                            @endforeach
-                        </ul>
-                    </div>
+                    @endforeach
                 </div>
-                @endforeach
                 <div class="images">
                     <div class="image-container">
                         <img src="{{ asset('images/add.jpg') }}" alt="">
@@ -187,9 +190,9 @@
             </div>
             @endforeach
             <div class="discounts">
-                <a class="primary-btn" href="#">Промоции <i class="arrow right d-block d-md-none"></i> </a>
+                <a class="primary-btn" href="#">Промоции <i class="arrow right d-block d-lg-none"></i> </a>
             </div>
-            <div class="contacts-mobile d-flex d-md-none">
+            <div class="contacts-mobile d-flex d-lg-none">
                 <div class="contacts">
                     <p>Свържете се с нас:</p>
                     <div>
@@ -233,4 +236,7 @@
             </div>
         </div>
     </nav>
+    <div class="search-mobile">
+        <search class=" d-flex d-lg-none"></search>
+    </div>
 </header>

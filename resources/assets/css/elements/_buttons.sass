@@ -4,9 +4,23 @@
     padding: 1.6rem 3.2rem
     display: inline-flex
     justify-content: center
+    transition: all 0.3s
     &.white
         background-color: $white
         color: $primary !important
     &.outline
         background-color: transparent
         border: 2px solid $primary
+
+.primary-btn:hover
+    background-color: darken($primary, 10%)
+    color: $white !important
+    &.white
+        background-color: $primary
+        color: $white !important
+    &.outline
+        background-color: $primary !important
+        .cart
+            background: url(/images/icons.png) -555px -280px !important
+a:hover
+    color: $primary !important

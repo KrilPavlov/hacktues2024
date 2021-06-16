@@ -1,17 +1,16 @@
 main
     margin-top: 17rem
-    @include media-sm 
+    @include media-md
       margin-top: 6rem
       .container
         padding: 0 2rem !important
 
-main
-
-.h1
+.h1 
   font-size: 6rem !important
 .h2 
   font-size: 3.5rem !important
-
+a:focus
+  text-decoration: none !important
 
 body::-webkit-scrollbar
   width: 0.6rem
@@ -32,4 +31,11 @@ body::-webkit-scrollbar-thumb
 .items-container::-webkit-scrollbar-track
   box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2)
 .items-container::-webkit-scrollbar-thumb
+  background-color: $primary
+
+.cat-scroll::-webkit-scrollbar
+  width: 0.3rem
+.cat-scroll::-webkit-scrollbar-track
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2)
+.cat-scroll::-webkit-scrollbar-thumb
   background-color: $primary

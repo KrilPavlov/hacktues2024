@@ -3,7 +3,7 @@
 <main>
     <section id="hero">
         <div class="container-fluid">
-            <div class="slider">
+            <div class="slider hero">
                 <div>
                     <div class="image-container">
                         <img src="{{ asset('images/slider-image.jpg') }}" alt="Hero image">
@@ -48,30 +48,33 @@
                     <div class="row row-col-padding">
                         <div class="col-lg-3 col-md-3 col-sm-12">
                             <div class="select-container">
-                                <select id="brand" name="brand" v-model="selectedBrand">
-                                    <option value="" disabled hidden>Марка</option>
+                                <select id="brand" name="brand">
+                                    <option value="" selected disabled hidden></option>
                                     <option value="Audi">Audi</option>
                                     <option value="BMW">BMW</option>
                                 </select>
+                                <label for="brand">Марка</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-md-3 col-sm-12">
                             <div class="select-container">
                                 <select id="model" name="model">
-                                    <option value="" selected disabled hidden>Модел</option>
+                                    <option value="" selected disabled hidden></option>
                                     <option value="1">А6</option>
                                     <option value="1">А4</option>
                                 </select>
+                                <label for="model">Модел</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-md-3 col-sm-12">
                             <div class="select-container">
-                                <select id="cylinders" name="cylinders">
-                                    <option value="" selected disabled hidden>Година</option>
+                                <select id="year" name="year">
+                                    <option value="" selected disabled hidden></option>
                                     <option value="1">2010</option>
                                     <option value="2">2020</option>
                                     <option value=3>2000</option>
                                 </select>
+                                <label for="year">Година</label>
                             </div>
                         </div>
                         <div class="col-lg-3 col-md-3 col-sm-12">

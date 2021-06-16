@@ -53,6 +53,14 @@ $(document).ready( function() {
       menuOpen = false;
     }
   });
+// Dynamic margin 
+  let container = $('.container');
+    let containerMargin = container.css('margin-left')
+    $(".slogan-cont").css("left", containerMargin);
+    $('.slider').ready( function() {
+        $(".hero .slick-dots").css("left", containerMargin);
+    })
+
 
     // Close modal 
   $(document).on('click', 'body', function(e) {
@@ -79,11 +87,14 @@ $(document).ready( function() {
     }
   })
 
+
+
 //   Slider
   $('.slider').slick({
     slidesToShow: 1,
     slidesToScroll: 1,
     arrows: true,
+    infinite: false,
     fade: true,
     dots: true,
     nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
