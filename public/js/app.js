@@ -1876,7 +1876,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-// TODO optimizations
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   data: function data() {
     return {
@@ -1886,20 +1885,23 @@ __webpack_require__.r(__webpack_exports__);
   },
   watch: {
     query: function query(newv, oldv) {
-      this.searchItems(newv);
+      if (newv) {
+        this.searchItems(newv);
+      } else {
+        this.items = [];
+      }
     }
   },
   methods: {
-    searchItems: function searchItems(query) {
+    searchItems: _.debounce(function (query) {
       var _this = this;
 
       axios.get('/data/items/' + query).then(function (res) {
-        с;
         _this.items = res.data.data;
       })["catch"](function (err) {
         console.log(err);
       });
-    }
+    }, 400)
   }
 });
 
@@ -19462,7 +19464,7 @@ var render = function() {
             return _c("div", { staticClass: "autocomplete-item" }, [
               _c("div", { staticClass: "image-container" }, [
                 _c("img", {
-                  attrs: { src: "images/sm-img.jpg", alt: item.name }
+                  attrs: { src: "/images/sm-img.jpg", alt: item.name }
                 })
               ]),
               _vm._v(" "),
@@ -19471,7 +19473,19 @@ var render = function() {
                   _vm._v(_vm._s(item.name))
                 ]),
                 _vm._v(" "),
-                _vm._m(0, true)
+                _c("div", [
+                  _c("div", [
+                    _c("p", [_vm._v("Категория:")]),
+                    _vm._v(" "),
+                    _c("span", [_vm._v(_vm._s(item.category))])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", [
+                    _c("p", [_vm._v("Продуктов №:")]),
+                    _vm._v(" "),
+                    _c("span", [_vm._v(_vm._s(item.code))])
+                  ])
+                ])
               ]),
               _vm._v(" "),
               _c("div", { staticClass: "price-container" }, [
@@ -19488,26 +19502,7 @@ var render = function() {
       : _vm._e()
   ])
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", [
-      _c("div", [
-        _c("p", [_vm._v("Категория:")]),
-        _vm._v(" "),
-        _c("span", [_vm._v("Стелки")])
-      ]),
-      _vm._v(" "),
-      _c("div", [
-        _c("p", [_vm._v("Продуктов №:")]),
-        _vm._v(" "),
-        _c("span", [_vm._v("75006")])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 

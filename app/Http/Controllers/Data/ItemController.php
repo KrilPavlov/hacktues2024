@@ -14,8 +14,7 @@ class ItemController extends Controller
         // TODO optimize this
         $showStatuses = [1, 2 ,3];
 
-        // TODO optimize by chunking etc.
-        $items = Item::where('name', 'like', '%'.$query.'%')->published()->whereIn('visibility', [0, 1])->whereIn('status', $showStatuses)->orderBy('status')->orderBy('sort')->get();
+        $items = Item::where('name', 'like', '%'.$query.'%')->published()->whereIn('visibility', [0, 1])->whereIn('status', $showStatuses)->orderBy('status')->orderBy('sort')->with('categories', 'media')->limit(50)->get();
 
         return ItemResource::collection($items);
     }
