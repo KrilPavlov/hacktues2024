@@ -8535,8 +8535,11 @@ header .main-line .wrapper .basket-login .login-con .account-dropdown {
   padding: 1rem 2rem 1rem 1rem;
   z-index: 2;
   top: 100%;
-  display: none;
+  transform-origin: top;
+  transform: scaleY(0);
   justify-content: center;
+  transition: all 0.3s;
+  opacity: 0;
 }
 header .main-line .wrapper .basket-login .login-con .account-dropdown a {
   margin: 1rem 0;
@@ -8551,7 +8554,8 @@ header .main-line .wrapper .basket-login .login-con .loggedin.show .arrow {
   margin-bottom: 0.2rem !important;
 }
 header .main-line .wrapper .basket-login .login-con .loggedin.show + .account-dropdown {
-  display: flex;
+  transform: scaleY(1);
+  opacity: 1;
 }
 header .main-line .wrapper .basket-login .basket-button-con {
   width: 8rem;
@@ -8600,10 +8604,15 @@ header .main-line .wrapper .basket-login .basket {
   right: 0;
   width: 44rem;
   z-index: 1;
-  display: none;
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: all 0.3s;
 }
 header .main-line .wrapper .basket-login .basket.show {
   display: block;
+  opacity: 1;
+  transform: scaleY(1);
 }
 header .main-line .wrapper .basket-login .basket .header-basket {
   background-color: #CCCCCC;
@@ -8847,7 +8856,9 @@ header nav .cat-cont:hover + .hover-con-cat, header nav .hover-con-cat:hover {
 }
 @media (max-width: 769px) {
   header nav .cat-cont:hover + .hover-con-cat, header nav .hover-con-cat:hover {
-    display: none !important;
+    transform: scaleX(0);
+    transform-origin: right;
+    opacity: 0;
   }
 }
 header nav .cat-cont:hover + .hover-con-cat > .cat-scroll > div:first-child {
@@ -9003,12 +9014,18 @@ header nav .hover-con-cat .category:hover div {
 }
 
 @media (max-width: 769px) {
+  header {
+    height: auto;
+  }
   header.active {
     height: 100vh;
+    transition: 0s;
   }
   header .main-line {
     height: 6rem;
     background-color: #2E2E2E !important;
+    z-index: 9;
+    position: relative;
   }
   header .main-line .wrapper {
     padding: 0 0 0 2rem !important;
@@ -9034,13 +9051,16 @@ header nav .hover-con-cat .category:hover div {
     position: absolute;
     top: 6rem;
     bottom: 0;
-    right: -100rem;
     transition: all 0.3s;
+    opacity: 0;
+    transform-origin: top;
+    transform: scaleY(0);
   }
   header nav.active {
-    right: auto;
-    left: 0;
+    transform: scaleY(1);
     z-index: 9;
+    opacity: 1;
+    left: 0;
   }
   header nav .container {
     flex-direction: column;
@@ -9056,6 +9076,7 @@ header nav .hover-con-cat .category:hover div {
     width: 100vw;
     background-color: #2E2E2E;
     border-top: 1px solid #111111;
+    opacity: 1;
   }
   header nav .container .cat-cont a {
     color: #ffffff !important;
@@ -9113,7 +9134,7 @@ header nav .hover-con-cat .category:hover div {
   }
   header nav .loggedin-con {
     position: absolute;
-    bottom: 0rem;
+    bottom: -21rem;
     width: 100vw;
     transition: all 0.3s;
   }
@@ -9127,7 +9148,7 @@ header nav .hover-con-cat .category:hover div {
   }
   header nav .loggedin-con.show .account-dropdown {
     padding: 1px 2rem;
-    height: auto;
+    opacity: 1;
   }
   header nav .loggedin-con .loggedin, header nav .loggedin-con .login {
     display: flex !important;
@@ -9159,9 +9180,9 @@ header nav .hover-con-cat .category:hover div {
     width: 100%;
     padding: 0 2rem;
     justify-content: center;
-    height: 0px;
     overflow: hidden;
     transition: all 0.3s;
+    opacity: 0;
   }
   header nav .loggedin-con .account-dropdown a {
     margin: 1em 0;
@@ -9172,6 +9193,8 @@ header nav .hover-con-cat .category:hover div {
     width: 100vw;
     height: 100%;
     overflow-y: scroll;
+    transform: scaleY(0);
+    transition: all 0.3s;
   }
   header nav .hover-con-cat .category-listing {
     position: relative;
@@ -9197,13 +9220,21 @@ header nav .hover-con-cat .category:hover div {
   header nav .hover-con-cat .category {
     flex-direction: column;
     align-items: flex-start;
-    height: 6rem;
+    height: auto;
+    max-height: 6rem;
     overflow: hidden;
     padding: 2rem 4rem 2rem 2rem;
+    transition: all 0.3s;
   }
   header nav .hover-con-cat .category.active {
     height: auto;
+    max-height: 40rem;
     padding-bottom: 0;
+    transition: all 0.3s;
+  }
+  header nav .hover-con-cat .category.active .cat-btn i {
+    transform: rotate(-45deg) !important;
+    -webkit-transform: rotate(-45deg) !important;
   }
   header nav .hover-con-cat .category .cat-btn {
     display: flex;
@@ -9227,8 +9258,9 @@ header nav .hover-con-cat .category:hover div {
     font-size: 2rem !important;
   }
   header nav .cat-cont.active + .hover-con-cat {
-    display: block !important;
+    transform: scaleX(1);
     z-index: 1;
+    opacity: 1;
   }
   header .search-mobile {
     height: 5rem;

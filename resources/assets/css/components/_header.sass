@@ -166,8 +166,11 @@ header
                         padding: 1rem 2rem 1rem 1rem
                         z-index: 2
                         top: 100%
-                        display: none
+                        transform-origin: top
+                        transform: scaleY(0)
                         justify-content: center
+                        transition: all 0.3s
+                        opacity: 0
                         a
                             margin: 1rem 0
                             display: flex
@@ -178,7 +181,8 @@ header
                             -webkit-transform: rotate(-45deg) !important
                             margin-bottom: 0.2rem !important
                     .loggedin.show + .account-dropdown
-                        display: flex
+                        transform: scaleY(1)
+                        opacity: 1
                 .basket-button-con
                     width: 8rem
                     border-left: 1px solid $secondary
@@ -219,9 +223,14 @@ header
                     right: 0
                     width: 44rem
                     z-index: 1
-                    display: none
+                    opacity: 0
+                    transform: scaleY(0)
+                    transform-origin: top
+                    transition: all 0.3s
                     &.show
                         display: block
+                        opacity: 1
+                        transform: scaleY(1)
                     .header-basket
                         background-color: $gray-c
                         display: flex
@@ -414,8 +423,12 @@ header
         //     color: $primary !important
         .cat-cont:hover + .hover-con-cat, .hover-con-cat:hover
             display: block !important
+            // visibility: visible !important
+            // opacity: 1 !important
             @include media-md
-                display: none !important
+                transform: scaleX(0)
+                transform-origin: right
+                opacity: 0
         .cat-cont:hover + .hover-con-cat > .cat-scroll > div:first-child
             background-color: $primary
             @include media-md 
@@ -441,6 +454,9 @@ header
             width: 40rem 
             height: auto
             display: none
+            // visibility: hidden
+            // opacity: 0
+            // transition: visibility 0s, opacity 0.3s linear
             z-index: 9
             .cat-scroll
                 height: 75vh
@@ -524,11 +540,15 @@ header
 // Responsive  
 @include media-md
     header
+        height: auto
         &.active
-            height: 100vh 
+            height: 100vh
+            transition: 0s
         .main-line 
             height: 6rem
             background-color: $dark-gray !important
+            z-index: 9
+            position: relative
             .wrapper
                 padding: 0 0 0 2rem !important
                 .burgur-menu
@@ -550,12 +570,15 @@ header
             position: absolute
             top: 6rem
             bottom: 0
-            right: -100rem
             transition: all 0.3s
+            opacity: 0 
+            transform-origin: top
+            transform: scaleY(0)
             &.active
-                right: auto
-                left: 0
+                transform: scaleY(1)
                 z-index: 9
+                opacity: 1
+                left: 0
             .container
                 flex-direction: column
                 align-items: flex-start
@@ -569,6 +592,7 @@ header
                     width: 100vw
                     background-color: $dark-gray
                     border-top: 1px solid $black
+                    opacity: 1
                     a
                         color: $white !important
                     .arrow
@@ -617,7 +641,7 @@ header
                             margin: 0 2rem 
             .loggedin-con        
                 position: absolute
-                bottom: 0rem
+                bottom: -21rem
                 width: 100vw
                 transition: all 0.3s
                 &.show
@@ -628,8 +652,7 @@ header
                         -webkit-transform: rotate(45deg) !important
                     .account-dropdown
                         padding: 1px 2rem
-                        height: auto
-
+                        opacity: 1
                 .loggedin, .login
                     display: flex !important
                     align-items: center
@@ -656,18 +679,19 @@ header
                     width: 100%
                     padding: 0 2rem
                     justify-content: center
-                    height: 0px
                     overflow: hidden
                     transition: all 0.3s
+                    opacity: 0
                     a
                         margin: 1em 0
                         display: flex
-            .cat-cont
             .hover-con-cat
                 top: 0 !important
                 width: 100vw
                 height: 100%
                 overflow-y: scroll
+                transform: scaleY(0)
+                transition: all 0.3s
                 .category-listing
                     position: relative
                 .close-category
@@ -688,12 +712,20 @@ header
                 .category
                     flex-direction: column
                     align-items: flex-start
-                    height: 6rem 
+                    height: auto
+                    max-height: 6rem
                     overflow: hidden
                     padding: 2rem 4rem 2rem 2rem
+                    transition: all 0.3s
                     &.active
                         height: auto
+                        max-height: 40rem
                         padding-bottom: 0
+                        transition: all 0.3s
+                        .cat-btn
+                            i
+                                transform: rotate(-45deg) !important
+                                -webkit-transform: rotate(-45deg) !important
                     .cat-btn
                         display: flex
                         img 
@@ -701,6 +733,7 @@ header
                         a 
                             order: 2
                             margin: 0 0 0 1.5rem
+
                     .category-listing
                         left: 0
                         padding: 2rem 0 0 0
@@ -710,8 +743,9 @@ header
                         >a 
                             font-size: 2rem !important
             .cat-cont.active + .hover-con-cat
-                display: block !important
+                transform: scaleX(1)
                 z-index: 1
+                opacity: 1
         .search-mobile        
             height: 5rem 
             background-color: $secondary
