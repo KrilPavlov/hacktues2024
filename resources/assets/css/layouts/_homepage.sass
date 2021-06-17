@@ -170,9 +170,9 @@
                     font-size: 6rem !important
                     font-family: 'BebasNeueBold' !important
                     color: $dark-gray
-        
     .brands-carousel
         margin-bottom: 6rem
+        margin-right: -1px
         .img-cont
             display: flex
             flex-wrap: wrap
@@ -203,6 +203,15 @@
                     height: 100%
                     top: 0
                     left: 50%
+                    background-color: $secondary
+            .img-cont
+                &::before
+                    content: ''
+                    position: absolute
+                    width: 1px
+                    height: 100%
+                    top: 0
+                    right: 100%
                     background-color: $secondary
         .slick-dots
             display: inline-flex
