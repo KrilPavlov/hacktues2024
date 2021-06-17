@@ -8524,6 +8524,7 @@ header .main-line .wrapper .basket-login .login-con .loggedin .name {
 header .main-line .wrapper .basket-login .login-con .loggedin .arrow {
   margin-left: 1rem;
   border-color: #C50026;
+  transition: all 0.3s;
 }
 header .main-line .wrapper .basket-login .login-con .account-dropdown {
   position: absolute;
@@ -8547,7 +8548,7 @@ header .main-line .wrapper .basket-login .login-con .loggedin.show {
 header .main-line .wrapper .basket-login .login-con .loggedin.show .arrow {
   transform: rotate(-45deg) !important;
   -webkit-transform: rotate(-45deg) !important;
-  margin-top: 0.5rem;
+  margin-bottom: 0.2rem !important;
 }
 header .main-line .wrapper .basket-login .login-con .loggedin.show + .account-dropdown {
   display: flex;
@@ -8785,12 +8786,6 @@ header nav .container .cat-cont .arrow {
 }
 header nav .container .cat-cont:hover a {
   color: #C50026 !important;
-}
-header nav .container .cat-cont:hover .arrow {
-  transform: rotate(-45deg);
-  -webkit-transform: rotate(-45deg);
-  border-color: #C50026;
-  margin-top: 0.3rem;
 }
 header nav .container .discounts {
   height: 100%;

@@ -188,6 +188,7 @@
                     </div>
                 </div>
             </div>
+            
             @endforeach
             <div class="discounts">
                 <a class="primary-btn" href="#">Промоции <i class="arrow right d-block d-lg-none"></i> </a>

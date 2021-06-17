@@ -156,6 +156,7 @@ header
                         .arrow 
                             margin-left: 1rem
                             border-color: $primary
+                            transition: all 0.3s
                     .account-dropdown
                         position: absolute     
                         display: flex
@@ -175,7 +176,7 @@ header
                         .arrow 
                             transform: rotate(-45deg) !important
                             -webkit-transform: rotate(-45deg) !important
-                            margin-top: 0.5rem
+                            margin-bottom: 0.2rem !important
                     .loggedin.show + .account-dropdown
                         display: flex
                 .basket-button-con
@@ -369,11 +370,11 @@ header
                 &:hover
                     a
                         color: $primary !important
-                    .arrow
-                        transform: rotate(-45deg)
-                        -webkit-transform: rotate(-45deg)
-                        border-color: $primary
-                        margin-top: 0.3rem
+                    // .arrow
+                    //     transform: rotate(-45deg)
+                    //     -webkit-transform: rotate(-45deg)
+                    //     border-color: $primary
+                    //     margin-top: 0.3rem
             .discounts
                 height: 100%
                 display: flex
@@ -409,11 +410,13 @@ header
                 background: url('/images/icons.png') -180px -254px
                 @include media-md 
                     background: url('/images/icons.png')  -20px -254px
+        // .hover-con-cat:hover:nth-child(1) ~ .cat-cont:nth-child(1) > a 
+        //     color: $primary !important
         .cat-cont:hover + .hover-con-cat, .hover-con-cat:hover
             display: block !important
             @include media-md
                 display: none !important
-        .cat-cont:hover + .hover-con-cat > .cat-scroll >div:first-child
+        .cat-cont:hover + .hover-con-cat > .cat-scroll > div:first-child
             background-color: $primary
             @include media-md 
                 background-color: $white !important
