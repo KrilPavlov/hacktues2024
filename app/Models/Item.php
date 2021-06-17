@@ -39,6 +39,6 @@ class Item extends Model
     // Helper functions
     public function getImage()
     {
-        return $this->media()->orderBy('sort')->first()->image;
+        return $this->media->sortBy('sort')->first()->image;
     }
 }

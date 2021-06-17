@@ -27,7 +27,7 @@ class ViewServiceProvider extends ServiceProvider
     public function boot()
     {
         View::composer('partials.header', function ($view) {
-            $types = Type::published()->orderBy('sort')->get();
+            $types = Type::published()->orderBy('sort')->with('parentCategories.children')->get();
             $phones = Setting::where('name', 'phone')->first();
             $phones = unserialize($phones->value);
             $social = Setting::where('name', 'social')->first();

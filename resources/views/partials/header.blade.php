@@ -188,7 +188,7 @@
                     </div>
                 </div>
             </div>
-            
+
             @endforeach
             <div class="discounts">
                 <a class="primary-btn" href="#">Промоции <i class="arrow right d-block d-lg-none"></i> </a>
@@ -238,6 +238,6 @@
         </div>
     </nav>
     <div class="search-mobile">
-        <search class=" d-flex d-lg-none"></search>
+        <search class="d-flex d-lg-none"></search>
     </div>
 </header>

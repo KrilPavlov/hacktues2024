@@ -14,11 +14,19 @@ class Item extends JsonResource
      */
     public function toArray($request)
     {
+        $category = '-';
+
+        if ($this->categories->count()) {
+            $category = $this->categories->first()->name;
+        }
+
         return [
             'image' => $this->getImage(),
             'name' => $this->name,
             'url' => route('items.show', $this->url),
-            'price' => $this->price
+            'price' => $this->price,
+            'code' => $this->code,
+            'category' => $category
         ];
     }
 }
