@@ -8415,64 +8415,68 @@ header .main-line .wrapper .search-input input {
   }
 }
 header .main-line .wrapper .search-input .autocomplete {
-  position: absolute;
+  max-height: 0;
+  transition: all 0.3s;
   background-color: #ffffff;
   width: 68rem;
-  max-height: 48rem;
   overflow-y: scroll;
+  position: absolute;
   z-index: 1;
-  display: none;
+  opacity: 0;
 }
 header .main-line .wrapper .search-input .autocomplete.show {
-  display: block;
+  opacity: 1;
+  height: auto;
+  max-height: 48rem;
 }
-header .main-line .wrapper .search-input .autocomplete .autocomplete-item {
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 2.5rem;
   height: 12rem;
+  border-bottom: 1px solid #DCDCDC;
 }
-header .main-line .wrapper .search-input .autocomplete .autocomplete-item .image-container {
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .image-container {
   width: 10%;
   width: 7rem;
   height: 7rem;
   border: 1px solid #505050;
   margin-right: 2rem;
 }
-header .main-line .wrapper .search-input .autocomplete .autocomplete-item .image-container img {
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .image-container img {
   width: 100%;
   height: 100%;
 }
-header .main-line .wrapper .search-input .autocomplete .autocomplete-item .details {
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .details {
   width: 60%;
 }
-header .main-line .wrapper .search-input .autocomplete .autocomplete-item .details a {
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .details a {
   font-weight: bold;
   font-size: 1.8rem !important;
   display: block;
   margin-bottom: 0.5rem;
 }
-header .main-line .wrapper .search-input .autocomplete .autocomplete-item .details div {
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .details div {
   display: flex;
 }
-header .main-line .wrapper .search-input .autocomplete .autocomplete-item .details div div {
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .details div div {
   margin-right: 1rem;
 }
-header .main-line .wrapper .search-input .autocomplete .autocomplete-item .details div div p {
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .details div div p {
   margin-right: 1rem;
   color: #505050 !important;
 }
-header .main-line .wrapper .search-input .autocomplete .autocomplete-item .details div div span {
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .details div div span {
   font-weight: bold;
   color: #505050;
 }
-header .main-line .wrapper .search-input .autocomplete .autocomplete-item .price-container {
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .price-container {
   width: 30% !important;
   display: flex;
   justify-content: flex-end;
 }
-header .main-line .wrapper .search-input .autocomplete .autocomplete-item .price-container span {
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .price-container span {
   color: #C50026;
   font-weight: bold;
   font-size: 2rem !important;
@@ -9288,12 +9292,19 @@ header nav .hover-con-cat .category:hover div {
     right: 1.5rem;
     top: 1.3rem;
   }
-  header .search-mobile .autocomplete.show {
+  header .search-mobile .autocomplete {
     position: absolute;
-    top: 4rem;
-    background-color: #ffffff;
-    height: 80vh;
     overflow-y: scroll;
+    background-color: #ffffff;
+    max-height: 0;
+    top: 4rem;
+    transition: all 0.3s;
+    opacity: 0;
+  }
+  header .search-mobile .autocomplete.show {
+    height: auto;
+    max-height: 80vh;
+    opacity: 1;
   }
   header .search-mobile .autocomplete.show .autocomplete-item {
     display: flex;

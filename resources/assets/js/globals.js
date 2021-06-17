@@ -64,12 +64,17 @@ $(document).ready( function() {
 
     // Close modal 
   $(document).on('click', 'body', function(e) {
-    if ( $(e.target).closest('.basket, .basket-btn-m, .basket-btn').length === 0 ) {
-      if ($(".basket").hasClass('show')) {
-        $(".basket").removeClass('show')
+      if ( $(e.target).closest('.basket, .basket-btn-m, .basket-btn').length === 0 ) {
+        if ($(".basket").hasClass('show')) {
+          $(".basket").removeClass('show')
+        }
       }
-    }
-  });
+      if ( $(e.target).closest('.autocomplete, .search-input').length === 0 ) {
+        if ($(".autocomplete").hasClass('show')) {
+          $(".autocomplete").removeClass('show')
+        }
+      }
+});
   $(document).on('click', 'body', function(e) {
     if ( $(e.target).closest('.loggedin, .account-dropdown').length === 0 ) {
       if ($(".loggedin").hasClass('show')) {

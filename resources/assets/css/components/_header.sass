@@ -67,21 +67,25 @@ header
                     @include media-xl
                         width: 40rem !important
                 .autocomplete
-                    position: absolute
+                    max-height: 0
+                    transition: all 0.3s
                     background-color: $white
                     width: 68rem
-                    max-height: 48rem
                     overflow-y: scroll
+                    position: absolute
                     z-index: 1
-                    display: none
-                    &.show
-                        display: block
+                    opacity: 0
+                .autocomplete.show
+                    opacity: 1
+                    height: auto
+                    max-height: 48rem
                     .autocomplete-item
                         display: flex
                         align-items: center
                         justify-content: space-between
                         padding: 0 2.5rem
                         height: 12rem
+                        border-bottom: 1px solid $secondary
                         .image-container
                             width: 10%
                             width: 7rem 
@@ -768,12 +772,18 @@ header
                     z-index: 1
                     right: 1.5rem
                     top: 1.3rem
-            .autocomplete.show
+            .autocomplete
                 position: absolute
-                top: 4rem
-                background-color: $white 
-                height: 80vh
                 overflow-y: scroll
+                background-color: $white
+                max-height: 0
+                top: 4rem
+                transition: all 0.3s
+                opacity: 0
+            .autocomplete.show
+                height: auto
+                max-height: 80vh
+                opacity: 1
                 .autocomplete-item
                     display: flex
                     align-items: center
