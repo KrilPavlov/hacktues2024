@@ -184,19 +184,26 @@
                     height: 100%
                     width: 100%
                     object-fit: cover
-        // .img-cont
-        //     a:first-child
-        //         img
-        //             border-right: 1px solid $secondary
-        //     a:nth-child(2)
-        //         img
-        //             border-bottom: 1px solid $secondary
-        //     a:nth-child(3)
-        //         img
-        //             border-top: 1px solid $secondary
-        //     a:nth-child(4)
-        //         img
-        //             border-left: 1px solid $secondary
+        .slick-list
+            position: relative
+            &::after
+                content: ''
+                position: absolute
+                width: 100%
+                height: 1px
+                top: 50%
+                left: 0
+                background-color: $secondary
+            .img-cont
+                position: relative
+                &::after
+                    content: ''
+                    position: absolute
+                    width: 1px
+                    height: 100%
+                    top: 0
+                    left: 50%
+                    background-color: $secondary
         .slick-dots
             display: inline-flex
             align-items: center

@@ -58,7 +58,7 @@ header
                     width: 2rem
                     height: 2rem
                     background-image: url('/images/icons.png')
-                    background-position: -238px -455px
+                    background-position: -622px -20px
                     z-index: 1
                     right: 3rem
                     top: 1.6rem
@@ -99,19 +99,25 @@ header
                             width: 60%
                             a 
                                 font-weight: bold
-                                font-size: 1.8rem !important
+                                font-size: 1.6rem !important
                                 display: block
                                 margin-bottom: 0.5rem
                             div
                                 display: flex
                                 div
                                     margin-right: 1rem
+                                    display: flex
+                                    flex-direction: column
                                     p
                                         margin-right: 1rem
                                         color: $gray  !important
+                                        font-size: 1.6rem
                                     span 
                                         font-weight: bold
                                         color: $gray 
+                                        font-size: 1.6rem
+                                div:first-child
+                                    margin-right: 3rem
                         .price-container
                             width: 30% !important
                             display: flex
@@ -128,13 +134,19 @@ header
                 .login-con
                     position: relative
                     display: flex
+                    justify-content: center
                     align-items: center
                     height: 100%
                     cursor: pointer
+                    padding: 0 1rem
+                    border-left: 1px solid $secondary
                     .login
                         display: flex
                         align-items: center
-                        margin-right: 3rem
+                        justify-content: center
+                        &:hover
+                            p
+                                color: $primary
                         .user
                             margin-right: 1.5rem
                         p
@@ -147,7 +159,6 @@ header
                         min-width: 23rem
                         padding: 1rem
                         height: 100%
-                        border-left: 1px solid $secondary
                         &:hover
                             .name 
                                 p
@@ -423,8 +434,6 @@ header
                 background: url('/images/icons.png') -180px -254px
                 @include media-md 
                     background: url('/images/icons.png')  -20px -254px
-        // .hover-con-cat:hover:nth-child(1) ~ .cat-cont:nth-child(1) > a 
-        //     color: $primary !important
         .cat-cont:hover + .hover-con-cat, .hover-con-cat:hover
             display: block !important
             // visibility: visible !important
@@ -643,6 +652,20 @@ header
                         margin-bottom: 4rem
                         a
                             margin: 0 2rem 
+            .login-con
+                bottom: 0
+                position: absolute
+                width: 100vw
+                background-color: $secondary
+                display: flex
+                justify-content: center
+                padding: 1rem 0
+                .login
+                    display: flex !important
+                    align-items: center
+                    justify-content: center
+                    .user
+                        margin-right: 1.5rem
             .loggedin-con        
                 position: absolute
                 bottom: -21rem
@@ -657,7 +680,7 @@ header
                     .account-dropdown
                         padding: 1px 2rem
                         opacity: 1
-                .loggedin, .login
+                .loggedin
                     display: flex !important
                     align-items: center
                     justify-content: center
@@ -830,10 +853,7 @@ header
                             font-weight: bold
                             font-size: 1.6rem !important
 
-.instagram
-                
 // reusable css
-
 .facebook
     width: 2rem
     height: 2rem
@@ -882,7 +902,6 @@ header
     width: 4rem
     height: 1.9rem
     background: url('/images/icons.png') -143px -515px
-
 
 // Hamburger menu animation
 .menu-btn

@@ -206,19 +206,21 @@
                     <a href="{{ $social['facebook'] }}" target="_blank"><i class="instagram"></i></a>
                     <a href="{{ $social['twitter'] }}" target="_blank"><i class="twitter"></i></a>
                 </div>
+                
+                <!-- guest -->
+                <!-- <div class="login-con">
+                    <a href="#" class="login">
+                        <i class="user"></i>
+                        <p> Профил <br>
+                            <span>
+                                Вход или създай
+                            </span>
+                        </p>
+                    </a>
+                </div> -->
+
+                <!-- loggedin -->
                 <div class="loggedin-con">
-
-                    <!-- guest -->
-                    <!-- <a href="#" class="login">
-                    <i class="user"></i>
-                    <p> Профил <br>
-                        <span>
-                            Вход или създай
-                        </span>
-                    </p>
-                </a> -->
-
-                    <!-- loggedin -->
                     <a href="#" class="loggedin">
                         <i class="user"></i>
                         <div class="name">
@@ -226,7 +228,6 @@
                             <i class="arrow down"></i>
                         </div>
                     </a>
-
                     <div class="account-dropdown">
                         <a href=""><i class="profile"></i>Профил</a>
                         <a href=""><i class="vehicles"></i>Превозни средства</a>
@@ -234,6 +235,7 @@
                         <a href=""><i class="exit"></i>Изход</a>
                     </div>
                 </div>
+
             </div>
         </div>
     </nav>
