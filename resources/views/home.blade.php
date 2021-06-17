@@ -97,8 +97,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/stelki.png') }}" alt="">
                             <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         </div>
-                        <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         <div class="price-cont">
                             <span class="old-price">100.00лв. </span>
                             <span class="new-price">74.32 лв.</span>
@@ -116,8 +116,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/lepilo.png') }}" alt="">
                             <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
                         </div>
-                        <a class="title" href="">Лепило за реотани Visbella</a>
                         <div class="price-cont">
 
                             <!-- <span class="old-price">100.00лв. </span>
@@ -139,8 +139,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/stelki.png') }}" alt="">
                             <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         </div>
-                        <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         <div class="price-cont">
                             <span class="old-price">100.00лв. </span>
                             <span class="new-price">74.32 лв.</span>
@@ -158,8 +158,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/lepilo.png') }}" alt="">
                             <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
                         </div>
-                        <a class="title" href="">Лепило за реотани Visbella</a>
                         <div class="price-cont">
 
                             <!-- <span class="old-price">100.00лв. </span>
@@ -181,8 +181,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/stelki.png') }}" alt="">
                             <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         </div>
-                        <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         <div class="price-cont">
                             <span class="old-price">100.00лв. </span>
                             <span class="new-price">74.32 лв.</span>
@@ -200,8 +200,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/lepilo.png') }}" alt="">
                             <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
                         </div>
-                        <a class="title" href="">Лепило за реотани Visbella</a>
                         <div class="price-cont">
 
                             <!-- <span class="old-price">100.00лв. </span>
@@ -223,8 +223,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/stelki.png') }}" alt="">
                             <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         </div>
-                        <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         <div class="price-cont">
                             <span class="old-price">100.00лв. </span>
                             <span class="new-price">74.32 лв.</span>
@@ -244,8 +244,8 @@
 
                             <!-- <span class="label">-15%</span> -->
 
+                            <a class="title" href="">Лепило за реотани Visbella</a>
                         </div>
-                        <a class="title" href="">Лепило за реотани Visbella</a>
                         <div class="price-cont">
 
                             <!-- <span class="old-price">100.00лв. </span>
@@ -278,8 +278,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/stelki.png') }}" alt="">
                             <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         </div>
-                        <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         <div class="price-cont">
                             <span class="old-price">100.00лв. </span>
                             <span class="new-price">74.32 лв.</span>
@@ -297,8 +297,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/lepilo.png') }}" alt="">
                             <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
                         </div>
-                        <a class="title" href="">Лепило за реотани Visbella</a>
                         <div class="price-cont">
 
                             <!-- <span class="old-price">100.00лв. </span>
@@ -320,8 +320,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/stelki.png') }}" alt="">
                             <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         </div>
-                        <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         <div class="price-cont">
                             <span class="old-price">100.00лв. </span>
                             <span class="new-price">74.32 лв.</span>
@@ -339,8 +339,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/lepilo.png') }}" alt="">
                             <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
                         </div>
-                        <a class="title" href="">Лепило за реотани Visbella</a>
                         <div class="price-cont">
 
                             <!-- <span class="old-price">100.00лв. </span>
@@ -362,8 +362,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/stelki.png') }}" alt="">
                             <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         </div>
-                        <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         <div class="price-cont">
                             <span class="old-price">100.00лв. </span>
                             <span class="new-price">74.32 лв.</span>
@@ -381,8 +381,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/lepilo.png') }}" alt="">
                             <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
                         </div>
-                        <a class="title" href="">Лепило за реотани Visbella</a>
                         <div class="price-cont">
 
                             <!-- <span class="old-price">100.00лв. </span>
@@ -404,8 +404,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/stelki.png') }}" alt="">
                             <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         </div>
-                        <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         <div class="price-cont">
                             <span class="old-price">100.00лв. </span>
                             <span class="new-price">74.32 лв.</span>
@@ -423,8 +423,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/lepilo.png') }}" alt="">
                             <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
                         </div>
-                        <a class="title" href="">Лепило за реотани Visbella</a>
                         <div class="price-cont">
 
                             <!-- <span class="old-price">100.00лв. </span>
