@@ -43,5 +43,10 @@ class ViewServiceProvider extends ServiceProvider
             $items = Item::inRandomOrder()->limit(8)->get();
             $view->with('items', $items);
         });
+
+        View::composer('partials.home.new-offers', function ($view) {
+            $items = Item::limit(8)->orderByDesc('id')->get();
+            $view->with('items', $items);
+        });
     }
 }
