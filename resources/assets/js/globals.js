@@ -7,7 +7,7 @@ $(document).ready( function() {
         }else{
             $('.autocomplete').removeClass('show');
         }
-      })
+      }) 
 
     // Toggle classes
   $(".basket-btn").on( "click", function() {
@@ -15,9 +15,11 @@ $(document).ready( function() {
   })
   $(".basket-btn-m").on( "click", function() {
     $(".basket").toggleClass('show')
+    $('body').toggleClass('open-dropdown-m')
   })
   $(".close").on( "click", function() {
     $(".basket").removeClass('show')
+    $('body').removeClass('open-dropdown-m')
   })
   $(".loggedin-con").on( "click", function() {
     $(this).toggleClass('show')
@@ -30,6 +32,7 @@ $(document).ready( function() {
   })
   $(".burgur-menu").on( "click", function() {
     $('header').toggleClass('active')
+    $('body').toggleClass('open-dropdown-m')
   })
   $(".cat-cont").on( "click", function() {
     $(this).toggleClass('active')
@@ -40,7 +43,6 @@ $(document).ready( function() {
   $(".category").on( "click", function() {
     $(this).toggleClass('active')
   })
-
   // hamburger menu
   const menuBtn = document.querySelector('.menu-btn');
   let menuOpen = false;
@@ -61,15 +63,22 @@ $(document).ready( function() {
         $(".hero .slick-dots").css("left", containerMargin);
     })
 
-
     // Close modal 
   $(document).on('click', 'body', function(e) {
-    if ( $(e.target).closest('.basket, .basket-btn-m, .basket-btn').length === 0 ) {
-      if ($(".basket").hasClass('show')) {
-        $(".basket").removeClass('show')
+      if ( $(e.target).closest('.basket, .basket-btn-m, .basket-btn').length === 0 ) {
+        if ($(".basket").hasClass('show')) {
+          $(".basket").removeClass('show')
+          if ($(window).width() < 767) {
+            $('body').toggleClass('open-dropdown-m')
+          }
+        }
       }
-    }
-  });
+      if ( $(e.target).closest('.autocomplete, .search-input').length === 0 ) {
+        if ($(".autocomplete").hasClass('show')) {
+          $(".autocomplete").removeClass('show')
+        }
+      }
+});
   $(document).on('click', 'body', function(e) {
     if ( $(e.target).closest('.loggedin, .account-dropdown').length === 0 ) {
       if ($(".loggedin").hasClass('show')) {
@@ -87,7 +96,15 @@ $(document).ready( function() {
     }
   })
 
+$('.hover-con-cat').hover(function() {
+    $('body').toggleClass('open-dropdown')
+})
 
+$('.basket').hover(function() {
+    if ($(window).width() > 767) {
+        $('body').toggleClass('open-dropdown')
+    }
+})
 
 //   Slider
   $('.slider').slick({
@@ -100,7 +117,6 @@ $(document).ready( function() {
     nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
     prevArrow: '<div class="arrow-con prev"><i class="arrow left"></i> </div>',
   });
-
 
   $('.brands-carousel').slick({
     slidesToShow: 3,

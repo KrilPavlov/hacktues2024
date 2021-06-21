@@ -22,9 +22,11 @@ $(document).ready(function () {
   });
   $(".basket-btn-m").on("click", function () {
     $(".basket").toggleClass('show');
+    $('body').toggleClass('open-dropdown-m');
   });
   $(".close").on("click", function () {
     $(".basket").removeClass('show');
+    $('body').removeClass('open-dropdown-m');
   });
   $(".loggedin-con").on("click", function () {
     $(this).toggleClass('show');
@@ -37,6 +39,7 @@ $(document).ready(function () {
   });
   $(".burgur-menu").on("click", function () {
     $('header').toggleClass('active');
+    $('body').toggleClass('open-dropdown-m');
   });
   $(".cat-cont").on("click", function () {
     $(this).toggleClass('active');
@@ -71,6 +74,16 @@ $(document).ready(function () {
     if ($(e.target).closest('.basket, .basket-btn-m, .basket-btn').length === 0) {
       if ($(".basket").hasClass('show')) {
         $(".basket").removeClass('show');
+
+        if ($(window).width() < 767) {
+          $('body').toggleClass('open-dropdown-m');
+        }
+      }
+    }
+
+    if ($(e.target).closest('.autocomplete, .search-input').length === 0) {
+      if ($(".autocomplete").hasClass('show')) {
+        $(".autocomplete").removeClass('show');
       }
     }
   });
@@ -87,6 +100,14 @@ $(document).ready(function () {
       $(this).parent().addClass('has-content');
     } else {
       $(this).removeClass('has-content');
+    }
+  });
+  $('.hover-con-cat').hover(function () {
+    $('body').toggleClass('open-dropdown');
+  });
+  $('.basket').hover(function () {
+    if ($(window).width() > 767) {
+      $('body').toggleClass('open-dropdown');
     }
   }); //   Slider
 

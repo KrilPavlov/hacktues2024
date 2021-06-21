@@ -170,7 +170,6 @@
                     font-size: 6rem !important
                     font-family: 'BebasNeueBold' !important
                     color: $dark-gray
-        
     .brands-carousel
         margin-bottom: 6rem
         .img-cont
@@ -184,19 +183,36 @@
                     height: 100%
                     width: 100%
                     object-fit: cover
-        // .img-cont
-        //     a:first-child
-        //         img
-        //             border-right: 1px solid $secondary
-        //     a:nth-child(2)
-        //         img
-        //             border-bottom: 1px solid $secondary
-        //     a:nth-child(3)
-        //         img
-        //             border-top: 1px solid $secondary
-        //     a:nth-child(4)
-        //         img
-        //             border-left: 1px solid $secondary
+        .slick-list
+            position: relative
+            margin-left: 1px
+            &::after
+                content: ''
+                position: absolute
+                width: 100%
+                height: 1px
+                top: 50%
+                left: 0
+                background-color: $secondary
+            .img-cont
+                position: relative
+                &::after
+                    content: ''
+                    position: absolute
+                    width: 1px
+                    height: 100%
+                    top: 0
+                    left: 50%
+                    background-color: $secondary
+            .img-cont
+                &::before
+                    content: ''
+                    position: absolute
+                    width: 1px
+                    height: 100%
+                    top: 0
+                    right: 100%
+                    background-color: $secondary
         .slick-dots
             display: inline-flex
             align-items: center
@@ -383,8 +399,13 @@
             .container
                 &::after
                     display: none !important
-                h2
                 .form-container
                     form
                         .row
                             width: auto
+
+// footer
+//     img
+//         width: 100vw
+//         height: auto
+//         object-fit: cover

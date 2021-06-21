@@ -42,7 +42,262 @@
     </section>
     <section id="search-by-car">
         <search-by-car></search-by-car>
+{{--        <div class="container">
+            <h2>Потърсете всички налични <br> Части за вашата кола</h2>
+            <div class="form-container">
+                <form action="" method="GET">
+                    <div class="row row-col-padding">
+                        <div class="col-lg-3 col-md-3 col-sm-12">
+                            <div class="select-container">
+                                <select id="brand" name="brand">
+                                    <option value="" selected disabled hidden></option>
+                                    <option value="Audi">Audi</option>
+                                    <option value="BMW">BMW</option>
+                                </select>
+                                <label for="brand">Марка</label>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-12">
+                            <div class="select-container">
+                                <select id="model" name="model">
+                                    <option value="" selected disabled hidden></option>
+                                    <option value="1">А6</option>
+                                    <option value="1">А4</option>
+                                </select>
+                                <label for="model">Модел</label>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-12">
+                            <div class="select-container">
+                                <select id="year" name="year">
+                                    <option value="" selected disabled hidden></option>
+                                    <option value="1">2010</option>
+                                    <option value="2">2020</option>
+                                    <option value=3>2000</option>
+                                </select>
+                                <label for="year">Година</label>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-12">
+                            <button type="submit" class="primary-btn">Търси</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>--}}
     </section>
+    {{--<section id="special-offer">
+        <div class="container">
+            <div class="header-section">
+                <h2 class="h1">Актуални <span>предложения</span></h2>
+                <p>РАЗГЛЕДАЙТЕ НАШИТЕ СПЕЦИАЛНИ ПРЕДЛОЖЕНИЯ НА ПРИЯТЕЛСКИ ЦЕНИ</p>
+            </div>
+            <div class="row row-col-padding">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="item-container">
+                        <div class="img-cont">
+                            <img src="{{ asset('images/stelki.png') }}" alt="">
+                            <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
+                        </div>
+                        <div class="price-cont">
+                            <span class="old-price">100.00лв. </span>
+                            <span class="new-price">74.32 лв.</span>
+                            <p class="saving-m">Вие спестявате: <span>23.40 лв.</span> </p>
+                            <p class="in-stock">Налично</p>
+                        </div>
+                        <div class="btn-cont">
+                            <a class="primary-btn" href="#">Разгледай</a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="item-container">
+                        <div class="img-cont">
+                            <img src="{{ asset('images/lepilo.png') }}" alt="">
+                            <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
+                        </div>
+                        <div class="price-cont">
+
+                            <!-- <span class="old-price">100.00лв. </span>
+                            <span class="new-price">74.32 лв.</span>
+                            <p class="saving-m">Вие спестявате: <span>23.40 лв.</span> </p> -->
+
+                            <span class="price">11.99 лв.</span>
+
+                            <p class="in-stock">Налично</p>
+                        </div>
+                        <div class="btn-cont">
+                            <a class="primary-btn" href="#">Разгледай</a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="item-container">
+                        <div class="img-cont">
+                            <img src="{{ asset('images/stelki.png') }}" alt="">
+                            <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
+                        </div>
+                        <div class="price-cont">
+                            <span class="old-price">100.00лв. </span>
+                            <span class="new-price">74.32 лв.</span>
+                            <p class="saving-m">Вие спестявате: <span>23.40 лв.</span> </p>
+                            <p class="in-stock">Налично</p>
+                        </div>
+                        <div class="btn-cont">
+                            <a class="primary-btn" href="#">Разгледай</a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="item-container">
+                        <div class="img-cont">
+                            <img src="{{ asset('images/lepilo.png') }}" alt="">
+                            <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
+                        </div>
+                        <div class="price-cont">
+
+                            <!-- <span class="old-price">100.00лв. </span>
+                            <span class="new-price">74.32 лв.</span>
+                            <p class="saving-m">Вие спестявате: <span>23.40 лв.</span> </p> -->
+
+                            <span class="price">11.99 лв.</span>
+
+                            <p class="in-stock">Налично</p>
+                        </div>
+                        <div class="btn-cont">
+                            <a class="primary-btn" href="#">Разгледай</a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="item-container">
+                        <div class="img-cont">
+                            <img src="{{ asset('images/stelki.png') }}" alt="">
+                            <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
+                        </div>
+                        <div class="price-cont">
+                            <span class="old-price">100.00лв. </span>
+                            <span class="new-price">74.32 лв.</span>
+                            <p class="saving-m">Вие спестявате: <span>23.40 лв.</span> </p>
+                            <p class="in-stock">Налично</p>
+                        </div>
+                        <div class="btn-cont">
+                            <a class="primary-btn" href="#">Разгледай</a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="item-container">
+                        <div class="img-cont">
+                            <img src="{{ asset('images/lepilo.png') }}" alt="">
+                            <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
+                        </div>
+                        <div class="price-cont">
+
+                            <!-- <span class="old-price">100.00лв. </span>
+                            <span class="new-price">74.32 лв.</span>
+                            <p class="saving-m">Вие спестявате: <span>23.40 лв.</span> </p> -->
+
+                            <span class="price">11.99 лв.</span>
+
+                            <p class="in-stock">Налично</p>
+                        </div>
+                        <div class="btn-cont">
+                            <a class="primary-btn" href="#">Разгледай</a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="item-container">
+                        <div class="img-cont">
+                            <img src="{{ asset('images/stelki.png') }}" alt="">
+                            <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
+                        </div>
+                        <div class="price-cont">
+                            <span class="old-price">100.00лв. </span>
+                            <span class="new-price">74.32 лв.</span>
+                            <p class="saving-m">Вие спестявате: <span>23.40 лв.</span> </p>
+                            <p class="in-stock">Налично</p>
+                        </div>
+                        <div class="btn-cont">
+                            <a class="primary-btn" href="#">Разгледай</a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="item-container">
+                        <div class="img-cont">
+                            <img src="{{ asset('images/lepilo.png') }}" alt="">
+
+                            <!-- <span class="label">-15%</span> -->
+
+                            <a class="title" href="">Лепило за реотани Visbella</a>
+                        </div>
+                        <div class="price-cont">
+
+                            <!-- <span class="old-price">100.00лв. </span>
+                            <span class="new-price">74.32 лв.</span>
+                            <p class="saving-m">Вие спестявате: <span>23.40 лв.</span> </p> -->
+
+                            <span class="price">11.99 лв.</span>
+
+                            <p class="in-stock">Налично</p>
+                        </div>
+                        <div class="btn-cont">
+                            <a class="primary-btn" href="#">Разгледай</a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>--}}
     @include('partials.home.special-offers')
     <section id="new-offer">
         <div class="container">
@@ -56,8 +311,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/stelki.png') }}" alt="">
                             <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         </div>
-                        <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         <div class="price-cont">
                             <span class="old-price">100.00лв. </span>
                             <span class="new-price">74.32 лв.</span>
@@ -66,7 +321,11 @@
                         </div>
                         <div class="btn-cont">
                             <a class="primary-btn" href="#">Разгледай</a>
-                            <a class="primary-btn outline" href=""><i class="cart"></i></a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -75,8 +334,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/lepilo.png') }}" alt="">
                             <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
                         </div>
-                        <a class="title" href="">Лепило за реотани Visbella</a>
                         <div class="price-cont">
 
                             <!-- <span class="old-price">100.00лв. </span>
@@ -89,7 +348,11 @@
                         </div>
                         <div class="btn-cont">
                             <a class="primary-btn" href="#">Разгледай</a>
-                            <a class="primary-btn outline" href=""><i class="cart"></i></a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -98,8 +361,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/stelki.png') }}" alt="">
                             <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         </div>
-                        <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         <div class="price-cont">
                             <span class="old-price">100.00лв. </span>
                             <span class="new-price">74.32 лв.</span>
@@ -108,7 +371,11 @@
                         </div>
                         <div class="btn-cont">
                             <a class="primary-btn" href="#">Разгледай</a>
-                            <a class="primary-btn outline" href=""><i class="cart"></i></a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -117,8 +384,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/lepilo.png') }}" alt="">
                             <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
                         </div>
-                        <a class="title" href="">Лепило за реотани Visbella</a>
                         <div class="price-cont">
 
                             <!-- <span class="old-price">100.00лв. </span>
@@ -131,7 +398,11 @@
                         </div>
                         <div class="btn-cont">
                             <a class="primary-btn" href="#">Разгледай</a>
-                            <a class="primary-btn outline" href=""><i class="cart"></i></a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -140,8 +411,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/stelki.png') }}" alt="">
                             <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         </div>
-                        <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         <div class="price-cont">
                             <span class="old-price">100.00лв. </span>
                             <span class="new-price">74.32 лв.</span>
@@ -150,7 +421,11 @@
                         </div>
                         <div class="btn-cont">
                             <a class="primary-btn" href="#">Разгледай</a>
-                            <a class="primary-btn outline" href=""><i class="cart"></i></a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -159,8 +434,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/lepilo.png') }}" alt="">
                             <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
                         </div>
-                        <a class="title" href="">Лепило за реотани Visbella</a>
                         <div class="price-cont">
 
                             <!-- <span class="old-price">100.00лв. </span>
@@ -173,7 +448,11 @@
                         </div>
                         <div class="btn-cont">
                             <a class="primary-btn" href="#">Разгледай</a>
-                            <a class="primary-btn outline" href=""><i class="cart"></i></a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -182,8 +461,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/stelki.png') }}" alt="">
                             <span class="label">-15%</span>
+                            <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         </div>
-                        <a class="title" href="">Гумена стелка за багажник Frogum - BMW e61 - (2004-2010)</a>
                         <div class="price-cont">
                             <span class="old-price">100.00лв. </span>
                             <span class="new-price">74.32 лв.</span>
@@ -192,7 +471,11 @@
                         </div>
                         <div class="btn-cont">
                             <a class="primary-btn" href="#">Разгледай</a>
-                            <a class="primary-btn outline" href=""><i class="cart"></i></a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -201,8 +484,8 @@
                         <div class="img-cont">
                             <img src="{{ asset('images/lepilo.png') }}" alt="">
                             <!-- <span class="label">-15%</span> -->
+                            <a class="title" href="">Лепило за реотани Visbella</a>
                         </div>
-                        <a class="title" href="">Лепило за реотани Visbella</a>
                         <div class="price-cont">
 
                             <!-- <span class="old-price">100.00лв. </span>
@@ -215,7 +498,11 @@
                         </div>
                         <div class="btn-cont">
                             <a class="primary-btn" href="#">Разгледай</a>
-                            <a class="primary-btn outline" href=""><i class="cart"></i></a>
+                            <a class="primary-btn outline" href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 </div>

@@ -39,3 +39,15 @@ body::-webkit-scrollbar-thumb
   box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2)
 .cat-scroll::-webkit-scrollbar-thumb
   background-color: $primary
+
+body.open-dropdown, body.open-dropdown-m
+  height: 100vh
+  overflow-y: hidden
+  main, header
+    padding-right: 0.6rem
+    @include media-md
+      padding-right: 0
+
+.cat-btn 
+  i
+    pointer-events: none
