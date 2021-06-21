@@ -11,10 +11,7 @@ class ItemController extends Controller
 {
     public function search($query)
     {
-        // TODO optimize this
-        $showStatuses = [1, 2 ,3];
-
-        $items = Item::where('name', 'like', '%'.$query.'%')->published()->whereIn('visibility', [0, 1])->whereIn('status', $showStatuses)->orderBy('status')->orderBy('sort')->with('categories', 'media')->limit(50)->get();
+        $items = Item::where('name', 'like', '%'.$query.'%')->with('categories', 'media')->limit(50)->get();
 
         return ItemResource::collection($items);
     }

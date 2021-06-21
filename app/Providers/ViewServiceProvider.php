@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Item;
 use App\Models\Setting;
 use App\Models\Type;
 use Illuminate\Support\Facades\View;
@@ -36,6 +37,11 @@ class ViewServiceProvider extends ServiceProvider
             $view->with('types', $types);
             $view->with('phones', $phones);
             $view->with('social', $social);
+        });
+
+        View::composer('partials.home.special-offers', function ($view) {
+            $items = Item::inRandomOrder()->limit(8)->get();
+            $view->with('items', $items);
         });
     }
 }

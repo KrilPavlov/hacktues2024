@@ -56,6 +56,7 @@
 
     <!-- Main vue -->
     <script src="{{ asset('js/app.js') }}"></script>
+    @stack('vue-scripts')
 
     <!-- jQuery and bootstrap -->
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>

@@ -2,12 +2,25 @@
 
 namespace App\Models;
 
+use App\Scopes\ItemSortScope;
+use App\Scopes\ItemStatusScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Item extends Model
 {
     use HasFactory;
+
+    /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        static::addGlobalScope(new ItemStatusScope());
+        static::addGlobalScope(new ItemSortScope());
+    }
 
     public function getRouteKeyName()
     {

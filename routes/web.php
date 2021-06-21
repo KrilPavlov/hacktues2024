@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\Data\BrandController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
@@ -24,4 +25,7 @@ Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*
 
 Route::name('data.')->prefix('data')->group(function() {
     Route::get('/items/{query}', [DataItemController::class, 'search']);
+    Route::get('/brands', [BrandController::class, 'getBrands']);
+    Route::get('/brands/{brand}/models', [BrandController::class, 'getModels']);
+    Route::get('/models/{brand_model}/years', [BrandController::class, 'getYears']);
 });

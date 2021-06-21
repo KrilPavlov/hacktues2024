@@ -1907,6 +1907,115 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/SearchByCar.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/SearchByCar.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  name: "SearchByCar",
+  data: function data() {
+    return {
+      selectedBrand: null,
+      brands: [],
+      selectedModel: null,
+      models: [],
+      years: []
+    };
+  },
+  watch: {
+    selectedBrand: function selectedBrand(newv, oldv) {
+      this.getModels(newv);
+    },
+    selectedModel: function selectedModel(newv, oldv) {
+      this.getYears(newv);
+    }
+  },
+  created: function created() {
+    this.getBrands();
+  },
+  methods: {
+    getBrands: function getBrands() {
+      var _this = this;
+
+      axios.get('/data/brands').then(function (res) {
+        console.log(res.data);
+        _this.brands = res.data;
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    getModels: function getModels(brand) {
+      var _this2 = this;
+
+      axios.get('/data/brands/' + brand + '/models').then(function (res) {
+        _this2.models = res.data;
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    getYears: function getYears(model) {
+      var _this3 = this;
+
+      axios.get('/data/models/' + model + '/years').then(function (res) {
+        _this3.years = res.data;
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./resources/js/bootstrap.js":
 /*!***********************************!*\
   !*** ./resources/js/bootstrap.js ***!
@@ -19383,6 +19492,45 @@ component.options.__file = "resources/js/components/Search.vue"
 
 /***/ }),
 
+/***/ "./resources/js/components/SearchByCar.vue":
+/*!*************************************************!*\
+  !*** ./resources/js/components/SearchByCar.vue ***!
+  \*************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _SearchByCar_vue_vue_type_template_id_4a0558cc_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./SearchByCar.vue?vue&type=template&id=4a0558cc&scoped=true& */ "./resources/js/components/SearchByCar.vue?vue&type=template&id=4a0558cc&scoped=true&");
+/* harmony import */ var _SearchByCar_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SearchByCar.vue?vue&type=script&lang=js& */ "./resources/js/components/SearchByCar.vue?vue&type=script&lang=js&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+;
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__.default)(
+  _SearchByCar_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__.default,
+  _SearchByCar_vue_vue_type_template_id_4a0558cc_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render,
+  _SearchByCar_vue_vue_type_template_id_4a0558cc_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  "4a0558cc",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/SearchByCar.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
 /***/ "./resources/js/components/Search.vue?vue&type=script&lang=js&":
 /*!*********************************************************************!*\
   !*** ./resources/js/components/Search.vue?vue&type=script&lang=js& ***!
@@ -19399,6 +19547,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/SearchByCar.vue?vue&type=script&lang=js&":
+/*!**************************************************************************!*\
+  !*** ./resources/js/components/SearchByCar.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SearchByCar_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./SearchByCar.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/SearchByCar.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SearchByCar_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__.default); 
+
+/***/ }),
+
 /***/ "./resources/js/components/Search.vue?vue&type=template&id=5026ffd3&":
 /*!***************************************************************************!*\
   !*** ./resources/js/components/Search.vue?vue&type=template&id=5026ffd3& ***!
@@ -19412,6 +19576,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Search_vue_vue_type_template_id_5026ffd3___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
 /* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Search_vue_vue_type_template_id_5026ffd3___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Search.vue?vue&type=template&id=5026ffd3& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/Search.vue?vue&type=template&id=5026ffd3&");
+
+
+/***/ }),
+
+/***/ "./resources/js/components/SearchByCar.vue?vue&type=template&id=4a0558cc&scoped=true&":
+/*!********************************************************************************************!*\
+  !*** ./resources/js/components/SearchByCar.vue?vue&type=template&id=4a0558cc&scoped=true& ***!
+  \********************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SearchByCar_vue_vue_type_template_id_4a0558cc_scoped_true___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SearchByCar_vue_vue_type_template_id_4a0558cc_scoped_true___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SearchByCar_vue_vue_type_template_id_4a0558cc_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./SearchByCar.vue?vue&type=template&id=4a0558cc&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/SearchByCar.vue?vue&type=template&id=4a0558cc&scoped=true&");
 
 
 /***/ }),
@@ -19503,6 +19684,181 @@ var render = function() {
   ])
 }
 var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/SearchByCar.vue?vue&type=template&id=4a0558cc&scoped=true&":
+/*!***********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/SearchByCar.vue?vue&type=template&id=4a0558cc&scoped=true& ***!
+  \***********************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render),
+/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("div", { staticClass: "container" }, [
+    _vm._m(0),
+    _vm._v(" "),
+    _c("div", { staticClass: "form-container" }, [
+      _c("form", { attrs: { action: "", method: "GET" } }, [
+        _c("div", { staticClass: "row row-col-padding" }, [
+          _c("div", { staticClass: "col-lg-3 col-md-3 col-sm-12" }, [
+            _c("div", { staticClass: "select-container" }, [
+              _c(
+                "select",
+                {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.selectedBrand,
+                      expression: "selectedBrand"
+                    }
+                  ],
+                  attrs: { id: "brand", name: "brand" },
+                  on: {
+                    change: function($event) {
+                      var $$selectedVal = Array.prototype.filter
+                        .call($event.target.options, function(o) {
+                          return o.selected
+                        })
+                        .map(function(o) {
+                          var val = "_value" in o ? o._value : o.value
+                          return val
+                        })
+                      _vm.selectedBrand = $event.target.multiple
+                        ? $$selectedVal
+                        : $$selectedVal[0]
+                    }
+                  }
+                },
+                [
+                  _c("option", {
+                    attrs: { value: "", selected: "", disabled: "", hidden: "" }
+                  }),
+                  _vm._v(" "),
+                  _vm._l(_vm.brands, function(brand) {
+                    return _c("option", { domProps: { value: brand.id } }, [
+                      _vm._v(_vm._s(brand.name))
+                    ])
+                  })
+                ],
+                2
+              ),
+              _vm._v(" "),
+              _c("label", { attrs: { for: "brand" } }, [_vm._v("Марка")])
+            ])
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "col-lg-3 col-md-3 col-sm-12" }, [
+            _c("div", { staticClass: "select-container" }, [
+              _c(
+                "select",
+                {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.selectedModel,
+                      expression: "selectedModel"
+                    }
+                  ],
+                  attrs: { id: "model", name: "model" },
+                  on: {
+                    change: function($event) {
+                      var $$selectedVal = Array.prototype.filter
+                        .call($event.target.options, function(o) {
+                          return o.selected
+                        })
+                        .map(function(o) {
+                          var val = "_value" in o ? o._value : o.value
+                          return val
+                        })
+                      _vm.selectedModel = $event.target.multiple
+                        ? $$selectedVal
+                        : $$selectedVal[0]
+                    }
+                  }
+                },
+                [
+                  _c("option", {
+                    attrs: { value: "", selected: "", disabled: "", hidden: "" }
+                  }),
+                  _vm._v(" "),
+                  _vm._l(_vm.models, function(model) {
+                    return _c("option", { domProps: { value: model.id } }, [
+                      _vm._v(_vm._s(model.name))
+                    ])
+                  })
+                ],
+                2
+              ),
+              _vm._v(" "),
+              _c("label", { attrs: { for: "model" } }, [_vm._v("Модел")])
+            ])
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "col-lg-3 col-md-3 col-sm-12" }, [
+            _c("div", { staticClass: "select-container" }, [
+              _c(
+                "select",
+                { attrs: { id: "year", name: "year" } },
+                [
+                  _c("option", {
+                    attrs: { value: "", selected: "", disabled: "", hidden: "" }
+                  }),
+                  _vm._v(" "),
+                  _vm._l(_vm.years, function(year) {
+                    return _c("option", { domProps: { value: year.id } }, [
+                      _vm._v(_vm._s(year.year))
+                    ])
+                  })
+                ],
+                2
+              ),
+              _vm._v(" "),
+              _c("label", { attrs: { for: "year" } }, [_vm._v("Година")])
+            ])
+          ]),
+          _vm._v(" "),
+          _vm._m(1)
+        ])
+      ])
+    ])
+  ])
+}
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("h2", [
+      _vm._v("Потърсете всички налични "),
+      _c("br"),
+      _vm._v(" Части за вашата кола")
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-lg-3 col-md-3 col-sm-12" }, [
+      _c("button", { staticClass: "primary-btn", attrs: { type: "submit" } }, [
+        _vm._v("Търси")
+      ])
+    ])
+  }
+]
 render._withStripped = true
 
 
@@ -31759,8 +32115,12 @@ __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
 
 vue__WEBPACK_IMPORTED_MODULE_0__.default.component('search', __webpack_require__(/*! ./components/Search */ "./resources/js/components/Search.vue").default);
+vue__WEBPACK_IMPORTED_MODULE_0__.default.component('search-by-car', __webpack_require__(/*! ./components/SearchByCar */ "./resources/js/components/SearchByCar.vue").default);
 var header = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
   el: '#header'
+});
+var searchByCar = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
+  el: '#search-by-car'
 });
 })();
 
