@@ -15,6 +15,11 @@ header
             .social-m
                 a
                     padding-right: 2.5rem
+                    &:hover
+                        svg
+                            path 
+                                transition: all 0.3s
+                                fill: $primary !important
             .contacts
                 display: flex
                 align-items: center
@@ -29,12 +34,8 @@ header
                 p
                     color: $white !important
                     margin-right: 1.5rem
-                    font-family: 'OpenSansBold'
-                .phone
-                    width: 1.5rem
-                    height: 1.5rem
-                    display: inline-block
-                    background: url('/images/icons.png') -622px -303px
+                    font-family: 'OpenSansBold' 
+                svg
                     margin-right: 1rem
                 a.mr
                     margin-right: 2.5rem
@@ -57,8 +58,9 @@ header
                     position: absolute
                     width: 2rem
                     height: 2rem
-                    background-image: url('/images/icons.png')
-                    background-position: -622px -20px
+                    background-image: url('/images/search-red.svg')
+                    background-position: center
+                    background-repeat: no-repeat
                     z-index: 1
                     right: 3rem
                     top: 1.6rem
@@ -83,7 +85,7 @@ header
                         display: flex
                         align-items: center
                         justify-content: space-between
-                        padding: 0 2.5rem
+                        padding: 0 1.5rem
                         height: 12rem
                         border-bottom: 1px solid $secondary
                         .image-container
@@ -119,13 +121,22 @@ header
                                 div:first-child
                                     margin-right: 3rem
                         .price-container
-                            width: 30% !important
+                            width: 20% !important
                             display: flex
                             justify-content: flex-end
+                            margin-right: 2.5rem
                             span
                                 color: $primary 
                                 font-weight: bold
                                 font-size: 2rem !important
+                        .primary-btn.outline
+                            background-color: $primary !important
+                            padding: 1rem
+                            &:hover
+                                background-color: $white !important 
+                                svg 
+                                    path 
+                                        fill: $primary
             .basket-login
                 display: flex
                 align-items: center
@@ -146,7 +157,7 @@ header
                         &:hover
                             p
                                 color: $primary
-                        .user
+                        svg
                             margin-right: 1.5rem
                         p
                             line-height: 1.2
@@ -162,7 +173,7 @@ header
                             .name 
                                 p
                                     color: $primary !important
-                        .user
+                        svg
                             margin-right: 1.5rem
                         .name
                             display: flex
@@ -188,6 +199,11 @@ header
                         a
                             margin: 1rem 0
                             display: flex
+                            i
+                                width: 4rem
+                                display: flex
+                                align-items: center
+                                justify-content: center
                     .loggedin.show
                         display: flex !important
                         .arrow 
@@ -221,15 +237,15 @@ header
                         @include media-md
                             top: 1.4rem
                             right: 1.8rem
-                    .basket-btn
-                        width: 3rem
-                        height: 3rem
-                        display: inline-block
-                        background: url('/images/icons.png') -475px -146px
-                    .basket-btn-m
-                        width: 2.3rem
-                        height: 2.3rem
-                        background: url(/images/icons.png) -555px -156px
+                    // .basket-btn
+                    //     width: 3rem
+                    //     height: 3rem
+                    //     display: inline-block
+                    //     background: url('/images/icons.png') -475px -146px
+                    // .basket-btn-m
+                    //     width: 2.3rem
+                    //     height: 2.3rem
+                    //     background: url(/images/icons.png) -555px -156px
                 .basket
                     position: absolute
                     background-color: $white
@@ -253,10 +269,13 @@ header
                         align-items: center
                         height: 6rem 
                         padding: 0 1.5rem
-                        .basket-icon
-                            width:  2.2rem
-                            height: 2.2rem
-                            background: url('/images/icons.png') -555px -219px
+                        svg
+                            width: 1.5rem
+                            height: 1.5rem
+                            // .basket-icon
+                            //     width:  2.2rem
+                            //     height: 2.2rem
+                            //     background: url('/images/icons.png') -555px -219px
                         h3
                             color: $primary !important
                             font-size: 2rem !important
@@ -300,30 +319,35 @@ header
                                             display: flex
                                             align-items: center
                                             justify-content: center
-                                            &::after
-                                                position: absolute
-                                                content: ''
-                                                height: 2rem
-                                                width: 2rem
-                                                top: 50%
-                                                left: 50%
-                                                transform: translate(-50%, -50%)
-                                                border-radius: 100%
-                                                background-color: $primary
-                                                z-index: -1
+                                            // &::after
+                                            //     position: absolute
+                                            //     content: ''
+                                            //     height: 2rem
+                                            //     width: 2rem
+                                            //     top: 50%
+                                            //     left: 50%
+                                            //     transform: translate(-50%, -50%)
+                                            //     border-radius: 100%
+                                            //     background-color: $primary
+                                            //     z-index: 0
                                         span
                                             display: block
-                                            margin: 0 1rem 
+                                            margin: 0 1rem
+                                        i
+                                            background-color: $white !important
+                                            position: relative
+                                            z-index: 1 
+                                            height: 1.7rem 
+                                            width: 1.7rem 
+                                            border-radius: 100%
                                         .minus
-                                            width:  1rem
-                                            height: 0.1rem
+                                          
                                             display: block
                                             background: url('/images/icons.png') -555px -466px
                                         .plus
-                                            width:  1rem
-                                            height: 1rem
                                             display: block
                                             background: url('/images/icons.png') -622px -522px
+                                            
                                     .delete-btn
                                         background-color: $secondary
                                         height: 4rem
@@ -468,9 +492,6 @@ header
             width: 40rem 
             height: auto
             display: none
-            // visibility: hidden
-            // opacity: 0
-            // transition: visibility 0s, opacity 0.3s linear
             z-index: 9
             .cat-scroll
                 height: 75vh
@@ -577,9 +598,28 @@ header
                     border-left: none !important
                 .basket-login
                     .basket
+                        display: flex !important    
+                        flex-direction: column
+                        justify-content: space-between  
                         width: 100vw
-                        height: 100vh
+                        height: 92vh
                         z-index: 99
+                        background-color: $gray-c
+                        padding-bottom: 5rem
+                        @media screen and ( max-width: 375px )
+                            height: 91vh
+                        .header-basket
+                            padding: 1.5rem 1.5rem
+                            svg
+                                width: 1.5rem
+                                height: 1.5rem
+                        .items-container
+                            background-color: $white
+                            max-height: fit-content !important
+                        .primary-btn
+                            position: absolute
+                            bottom: 0rem
+
         nav
             height: auto
             position: absolute
@@ -644,11 +684,7 @@ header
                                 color: $primary !important 
                                 font-family: "OpenSansBold" !important
                                 margin: 0 1.5rem
-                                .phone
-                                    width: 1.5rem
-                                    height: 1.5rem
-                                    display: inline-block
-                                    background: url('/images/icons.png') -622px -248px
+                                svg
                                     margin-right: 1rem
                     .social-m
                         margin-bottom: 4rem
@@ -666,7 +702,7 @@ header
                     display: flex !important
                     align-items: center
                     justify-content: center
-                    .user
+                    svg
                         margin-right: 1.5rem
             .loggedin-con        
                 position: absolute
@@ -690,7 +726,7 @@ header
                     width: 100vw
                     background-color: $secondary
                     height: 7rem
-                    .user
+                    svg
                         margin-right: 1.5rem
                     .name
                         display: flex
@@ -714,6 +750,11 @@ header
                     a
                         margin: 1em 0
                         display: flex
+                        i
+                            width: 4rem
+                            display: flex
+                            align-items: center
+                            justify-content: center
             .hover-con-cat
                 top: 0 !important
                 width: 100vw
@@ -792,8 +833,9 @@ header
                     position: absolute
                     width: 2rem
                     height: 2rem
-                    background-image: url('/images/icons.png')
-                    background-position: -622px -20px
+                    background-image: url('/images/search-red.svg')
+                    background-position: center
+                    background-repeat: no-repeat
                     z-index: 1
                     right: 1.5rem
                     top: 1.3rem
@@ -850,60 +892,66 @@ header
                         width: 25% !important
                         display: flex
                         justify-content: flex-end
+                        margin-right: 1rem
                         span
                             color: $primary 
                             font-weight: bold
-                            font-size: 1.6rem !important
-
+                            font-size: 1.4rem !important
+                    .primary-btn.outline
+                        background-color: $primary !important
+                        padding: 0.5rem
+                        svg 
+                            width: 1.5rem 
+                            height: 1.5rem
 // reusable css
-.facebook
-    width: 2rem
-    height: 2rem
-    display: inline-block
-    background: url('/images/icons.png') -622px -358px
-    @include media-md 
-        width: 2rem
-        height: 2.7rem
-        background: url('/images/icons.png') -555px -341px
-.instagram
-    width: 2rem
-    height: 2rem
-    display: inline-block
-    background: url('/images/icons.png') -90px -515px
-    @include media-md 
-        width: 2.7rem
-        height: 2.7rem
-        background: url('/images/icons.png') -555px -89px
-.twitter
-    width: 2rem
-    height: 2rem
-    display: inline-block
-    background: url('/images/icons.png') -208px -515px
-    @include media-md 
-        width: 3rem
-        height: 2.4rem
-        background: url('/images/icons.png') -20px -515px
-.user
-    width: 1.7rem
-    height: 1.7rem
-    display: block
-    background: url('/images/icons.png') -622px -136px
-.profile
-    width: 4rem
-    height: 1.7rem
-    background: url('/images/icons.png') -617px -136px
-.vehicles
-    width: 4rem
-    height: 2rem
-    background: url('/images/icons.png') -180px -455px 
-.fav
-    width: 4rem
-    height: 1.8rem
-    background: url('/images/icons.png') -552px -408px
-.exit
-    width: 4rem
-    height: 1.9rem
-    background: url('/images/icons.png') -143px -515px
+// .facebook
+//     width: 2rem
+//     height: 2rem
+//     display: inline-block
+//     background: url('/images/icons.png') -622px -358px
+//     @include media-md 
+//         width: 2rem
+//         height: 2.7rem
+//         background: url('/images/icons.png') -555px -341px
+// .instagram
+//     width: 2rem
+//     height: 2rem
+//     display: inline-block
+//     background: url('/images/icons.png') -90px -515px
+//     @include media-md 
+//         width: 2.7rem
+//         height: 2.7rem
+//         background: url('/images/icons.png') -555px -89px
+// .twitter
+//     width: 2rem
+//     height: 2rem
+//     display: inline-block
+//     background: url('/images/icons.png') -208px -515px
+//     @include media-md 
+//         width: 3rem
+//         height: 2.4rem
+//         background: url('/images/icons.png') -20px -515px
+// .user
+//     width: 1.7rem
+//     height: 1.7rem
+//     display: block
+//     background: url('/images/icons.png') -622px -136px
+// .profile
+//     width: 4rem
+//     height: 1.7rem
+//     background: url('/images/icons.png') -617px -136px
+// .vehicles
+//     width: 4rem
+//     height: 2rem
+//     background: url('/images/icons.png') -180px -455px 
+// .fav
+//     width: 4rem
+//     height: 1.8rem
+//     background: url('/images/icons.png') -552px -408px
+// .exit
+//     width: 4rem
+//     height: 1.9rem
+//     background: url('/images/icons.png') -143px -515px
 
 // Hamburger menu animation
 .menu-btn

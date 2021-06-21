@@ -8352,6 +8352,10 @@ header .top-line .container {
 header .top-line .container .social-m a {
   padding-right: 2.5rem;
 }
+header .top-line .container .social-m a:hover svg path {
+  transition: all 0.3s;
+  fill: #C50026 !important;
+}
 header .top-line .container .contacts {
   display: flex;
   align-items: center;
@@ -8370,11 +8374,7 @@ header .top-line .container .contacts p {
   margin-right: 1.5rem;
   font-family: "OpenSansBold";
 }
-header .top-line .container .contacts .phone {
-  width: 1.5rem;
-  height: 1.5rem;
-  display: inline-block;
-  background: url("/images/icons.png") -622px -303px;
+header .top-line .container .contacts svg {
   margin-right: 1rem;
 }
 header .top-line .container .contacts a.mr {
@@ -8400,8 +8400,9 @@ header .main-line .wrapper .search-input .search {
   position: absolute;
   width: 2rem;
   height: 2rem;
-  background-image: url("/images/icons.png");
-  background-position: -622px -20px;
+  background-image: url("/images/search-red.svg");
+  background-position: center;
+  background-repeat: no-repeat;
   z-index: 1;
   right: 3rem;
   top: 1.6rem;
@@ -8433,7 +8434,7 @@ header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2.5rem;
+  padding: 0 1.5rem;
   height: 12rem;
   border-bottom: 1px solid #DCDCDC;
 }
@@ -8479,14 +8480,25 @@ header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .
   margin-right: 3rem;
 }
 header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .price-container {
-  width: 30% !important;
+  width: 20% !important;
   display: flex;
   justify-content: flex-end;
+  margin-right: 2.5rem;
 }
 header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .price-container span {
   color: #C50026;
   font-weight: bold;
   font-size: 2rem !important;
+}
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .primary-btn.outline {
+  background-color: #C50026 !important;
+  padding: 1rem;
+}
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .primary-btn.outline:hover {
+  background-color: #ffffff !important;
+}
+header .main-line .wrapper .search-input .autocomplete.show .autocomplete-item .primary-btn.outline:hover svg path {
+  fill: #C50026;
 }
 header .main-line .wrapper .basket-login {
   display: flex;
@@ -8511,7 +8523,7 @@ header .main-line .wrapper .basket-login .login-con .login {
 header .main-line .wrapper .basket-login .login-con .login:hover p {
   color: #C50026;
 }
-header .main-line .wrapper .basket-login .login-con .login .user {
+header .main-line .wrapper .basket-login .login-con .login svg {
   margin-right: 1.5rem;
 }
 header .main-line .wrapper .basket-login .login-con .login p {
@@ -8529,7 +8541,7 @@ header .main-line .wrapper .basket-login .login-con .loggedin {
 header .main-line .wrapper .basket-login .login-con .loggedin:hover .name p {
   color: #C50026 !important;
 }
-header .main-line .wrapper .basket-login .login-con .loggedin .user {
+header .main-line .wrapper .basket-login .login-con .loggedin svg {
   margin-right: 1.5rem;
 }
 header .main-line .wrapper .basket-login .login-con .loggedin .name {
@@ -8559,6 +8571,12 @@ header .main-line .wrapper .basket-login .login-con .account-dropdown {
 header .main-line .wrapper .basket-login .login-con .account-dropdown a {
   margin: 1rem 0;
   display: flex;
+}
+header .main-line .wrapper .basket-login .login-con .account-dropdown a i {
+  width: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 header .main-line .wrapper .basket-login .login-con .loggedin.show {
   display: flex !important;
@@ -8601,17 +8619,6 @@ header .main-line .wrapper .basket-login .basket-button-con .cart-label {
     right: 1.8rem;
   }
 }
-header .main-line .wrapper .basket-login .basket-button-con .basket-btn {
-  width: 3rem;
-  height: 3rem;
-  display: inline-block;
-  background: url("/images/icons.png") -475px -146px;
-}
-header .main-line .wrapper .basket-login .basket-button-con .basket-btn-m {
-  width: 2.3rem;
-  height: 2.3rem;
-  background: url(/images/icons.png) -555px -156px;
-}
 header .main-line .wrapper .basket-login .basket {
   position: absolute;
   background-color: #ffffff;
@@ -8641,10 +8648,9 @@ header .main-line .wrapper .basket-login .basket .header-basket {
   height: 6rem;
   padding: 0 1.5rem;
 }
-header .main-line .wrapper .basket-login .basket .header-basket .basket-icon {
-  width: 2.2rem;
-  height: 2.2rem;
-  background: url("/images/icons.png") -555px -219px;
+header .main-line .wrapper .basket-login .basket .header-basket svg {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 header .main-line .wrapper .basket-login .basket .header-basket h3 {
   color: #C50026 !important;
@@ -8700,31 +8706,23 @@ header .main-line .wrapper .basket-login .basket .items-container .single-item .
   align-items: center;
   justify-content: center;
 }
-header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .quantity a::after {
-  position: absolute;
-  content: "";
-  height: 2rem;
-  width: 2rem;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 100%;
-  background-color: #C50026;
-  z-index: -1;
-}
 header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .quantity span {
   display: block;
   margin: 0 1rem;
 }
+header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .quantity i {
+  background-color: #ffffff !important;
+  position: relative;
+  z-index: 1;
+  height: 1.7rem;
+  width: 1.7rem;
+  border-radius: 100%;
+}
 header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .quantity .minus {
-  width: 1rem;
-  height: 0.1rem;
   display: block;
   background: url("/images/icons.png") -555px -466px;
 }
 header .main-line .wrapper .basket-login .basket .items-container .single-item .details .buttons .quantity .plus {
-  width: 1rem;
-  height: 1rem;
   display: block;
   background: url("/images/icons.png") -622px -522px;
 }
@@ -9063,10 +9061,45 @@ header nav .hover-con-cat .category:hover div {
     border-left: none !important;
   }
   header .main-line .wrapper .basket-login .basket {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
     width: 100vw;
-    height: 100vh;
+    height: 92vh;
     z-index: 99;
+    background-color: #CCCCCC;
+    padding-bottom: 5rem;
   }
+}
+@media screen and (max-width: 769px) and (max-width: 375px) {
+  header .main-line .wrapper .basket-login .basket {
+    height: 91vh;
+  }
+}
+@media (max-width: 769px) {
+  header .main-line .wrapper .basket-login .basket .header-basket {
+    padding: 1.5rem 1.5rem;
+  }
+  header .main-line .wrapper .basket-login .basket .header-basket svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+@media (max-width: 769px) {
+  header .main-line .wrapper .basket-login .basket .items-container {
+    background-color: #ffffff;
+    max-height: -webkit-fit-content !important;
+    max-height: -moz-fit-content !important;
+    max-height: fit-content !important;
+  }
+}
+@media (max-width: 769px) {
+  header .main-line .wrapper .basket-login .basket .primary-btn {
+    position: absolute;
+    bottom: 0rem;
+  }
+}
+@media (max-width: 769px) {
   header nav {
     height: auto;
     position: absolute;
@@ -9140,11 +9173,7 @@ header nav .hover-con-cat .category:hover div {
     font-family: "OpenSansBold" !important;
     margin: 0 1.5rem;
   }
-  header nav .container .contacts-mobile .contacts div a .phone {
-    width: 1.5rem;
-    height: 1.5rem;
-    display: inline-block;
-    background: url("/images/icons.png") -622px -248px;
+  header nav .container .contacts-mobile .contacts div a svg {
     margin-right: 1rem;
   }
   header nav .container .contacts-mobile .social-m {
@@ -9167,7 +9196,7 @@ header nav .hover-con-cat .category:hover div {
     align-items: center;
     justify-content: center;
   }
-  header nav .login-con .login .user {
+  header nav .login-con .login svg {
     margin-right: 1.5rem;
   }
   header nav .loggedin-con {
@@ -9197,7 +9226,7 @@ header nav .hover-con-cat .category:hover div {
     background-color: #DCDCDC;
     height: 7rem;
   }
-  header nav .loggedin-con .loggedin .user {
+  header nav .loggedin-con .loggedin svg {
     margin-right: 1.5rem;
   }
   header nav .loggedin-con .loggedin .name {
@@ -9225,6 +9254,12 @@ header nav .hover-con-cat .category:hover div {
   header nav .loggedin-con .account-dropdown a {
     margin: 1em 0;
     display: flex;
+  }
+  header nav .loggedin-con .account-dropdown a i {
+    width: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   header nav .hover-con-cat {
     top: 0 !important;
@@ -9300,6 +9335,8 @@ header nav .hover-con-cat .category:hover div {
     z-index: 1;
     opacity: 1;
   }
+}
+@media (max-width: 769px) {
   header .search-mobile {
     height: 5rem;
     background-color: #DCDCDC;
@@ -9320,8 +9357,9 @@ header nav .hover-con-cat .category:hover div {
     position: absolute;
     width: 2rem;
     height: 2rem;
-    background-image: url("/images/icons.png");
-    background-position: -622px -20px;
+    background-image: url("/images/search-red.svg");
+    background-position: center;
+    background-repeat: no-repeat;
     z-index: 1;
     right: 1.5rem;
     top: 1.3rem;
@@ -9390,86 +9428,22 @@ header nav .hover-con-cat .category:hover div {
     width: 25% !important;
     display: flex;
     justify-content: flex-end;
+    margin-right: 1rem;
   }
   header .search-mobile .autocomplete.show .autocomplete-item .price-container span {
     color: #C50026;
     font-weight: bold;
-    font-size: 1.6rem !important;
+    font-size: 1.4rem !important;
+  }
+  header .search-mobile .autocomplete.show .autocomplete-item .primary-btn.outline {
+    background-color: #C50026 !important;
+    padding: 0.5rem;
+  }
+  header .search-mobile .autocomplete.show .autocomplete-item .primary-btn.outline svg {
+    width: 1.5rem;
+    height: 1.5rem;
   }
 }
-.facebook {
-  width: 2rem;
-  height: 2rem;
-  display: inline-block;
-  background: url("/images/icons.png") -622px -358px;
-}
-@media (max-width: 769px) {
-  .facebook {
-    width: 2rem;
-    height: 2.7rem;
-    background: url("/images/icons.png") -555px -341px;
-  }
-}
-
-.instagram {
-  width: 2rem;
-  height: 2rem;
-  display: inline-block;
-  background: url("/images/icons.png") -90px -515px;
-}
-@media (max-width: 769px) {
-  .instagram {
-    width: 2.7rem;
-    height: 2.7rem;
-    background: url("/images/icons.png") -555px -89px;
-  }
-}
-
-.twitter {
-  width: 2rem;
-  height: 2rem;
-  display: inline-block;
-  background: url("/images/icons.png") -208px -515px;
-}
-@media (max-width: 769px) {
-  .twitter {
-    width: 3rem;
-    height: 2.4rem;
-    background: url("/images/icons.png") -20px -515px;
-  }
-}
-
-.user {
-  width: 1.7rem;
-  height: 1.7rem;
-  display: block;
-  background: url("/images/icons.png") -622px -136px;
-}
-
-.profile {
-  width: 4rem;
-  height: 1.7rem;
-  background: url("/images/icons.png") -617px -136px;
-}
-
-.vehicles {
-  width: 4rem;
-  height: 2rem;
-  background: url("/images/icons.png") -180px -455px;
-}
-
-.fav {
-  width: 4rem;
-  height: 1.8rem;
-  background: url("/images/icons.png") -552px -408px;
-}
-
-.exit {
-  width: 4rem;
-  height: 1.9rem;
-  background: url("/images/icons.png") -143px -515px;
-}
-
 .menu-btn {
   position: relative;
   display: flex !important;
@@ -9693,17 +9667,18 @@ header nav .hover-con-cat .category:hover div {
   padding: 1.2rem 1.8rem;
   width: 28%;
 }
-.item-container .btn-cont .primary-btn.outline .cart {
+.item-container .btn-cont .primary-btn.outline:hover svg path {
+  fill: #ffffff !important;
+}
+.item-container .btn-cont .primary-btn.outline svg {
   width: 2.2rem;
   height: 2.2rem;
   display: inline-block;
-  background: url("/images/icons.png") -555px -219px;
 }
 @media (max-width: 576px) {
-  .item-container .btn-cont .primary-btn.outline .cart {
+  .item-container .btn-cont .primary-btn.outline svg {
     width: 1.2rem;
     height: 1.2rem;
-    background: url("/images/icons.png") -622px -417px;
   }
 }
 
@@ -10071,7 +10046,6 @@ input, select {
 }
 #brands-sliders .brands-carousel {
   margin-bottom: 6rem;
-  margin-right: -1px;
 }
 #brands-sliders .brands-carousel .img-cont {
   display: flex;
@@ -10429,4 +10403,21 @@ body::-webkit-scrollbar-thumb {
 
 .cat-scroll::-webkit-scrollbar-thumb {
   background-color: #C50026;
+}
+
+body.open-dropdown, body.open-dropdown-m {
+  height: 100vh;
+  overflow-y: hidden;
+}
+body.open-dropdown main, body.open-dropdown header, body.open-dropdown-m main, body.open-dropdown-m header {
+  padding-right: 0.6rem;
+}
+@media (max-width: 769px) {
+  body.open-dropdown main, body.open-dropdown header, body.open-dropdown-m main, body.open-dropdown-m header {
+    padding-right: 0;
+  }
+}
+
+.cat-btn i {
+  pointer-events: none;
 }

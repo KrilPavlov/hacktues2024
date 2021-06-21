@@ -128,16 +128,18 @@
     .primary-btn.outline
       padding: 1.2rem 1.8rem
       width: 28%
-      .cart
+      &:hover
+        svg
+          path
+            fill: $white !important 
+      svg
         width: 2.2rem
         height: 2.2rem
         display: inline-block
-        background: url('/images/icons.png') -555px -219px
+          
         @include media-sm
           width: 1.2rem
           height: 1.2rem
-          background: url('/images/icons.png') -622px -417px
-
 @include media-sm
   .item-container
     padding: 2rem 0
