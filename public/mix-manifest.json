@@ -2,5 +2,7 @@
     "/js/globals.js": "/js/globals.js",
     "/js/app.js": "/js/app.js",
     "/css/maxauto.css": "/css/maxauto.css",
-    "/css/app.css": "/css/app.css"
+    "/css/app.css": "/css/app.css",
+    "/css/footer.css": "/css/footer.css",
+    "/css/header.css": "/css/header.css"
 }

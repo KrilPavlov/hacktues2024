@@ -11,6 +11,8 @@ const mix = require('laravel-mix');
  |
  */
 mix.sass('resources/assets/css/maxauto.sass', 'public/css')
+mix.sass('resources/assets/css/components/header.sass', 'public/css')
+mix.sass('resources/assets/css/components/footer.scss', 'public/css')
 mix.js('resources/assets/js/globals.js', 'public/js')
 
 

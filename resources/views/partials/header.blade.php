@@ -1,3 +1,6 @@
+<!-- Header css -->
+<link rel="stylesheet" href="{{ asset('css/header.css') }}">
+
 <header id="header">
     <div class="top-line d-none d-lg-flex">
         <div class="container">

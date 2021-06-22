@@ -1,0 +1,478 @@
+/*! CSS Used from: https://maxauto24.com/Styles/style.css */
+* {
+  outline: none;
+  padding: 0;
+  margin: 0;
+}
+
+.clear {
+  height: 0;
+  display: block;
+  clear: left;
+  font-size: 0;
+  line-height: 0;
+}
+
+.cleall {
+  height: 0;
+  display: block;
+  clear: both;
+  font-size: 0;
+  line-height: 0;
+}
+
+a {
+  color: #c30027;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a:hover {
+  color: #c30027;
+  text-decoration: underline;
+}
+
+span.clever-link {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+span.count {
+  width: -o-calc(100% - 30px);
+  width: calc(100% - 30px);
+  max-width: 1280px;
+  display: block;
+  position: relative;
+  padding: 0 15px;
+  margin: 0 auto;
+}
+
+footer {
+  width: 100%;
+  display: block;
+  position: relative;
+  background-color: #222;
+  font-size: 12px;
+  color: #999;
+  text-decoration: none;
+  text-align: center;
+  line-height: 16px;
+  padding: 70px 0 0;
+  margin: 0;
+}
+
+footer div.title {
+  display: block;
+  border-bottom: 1px solid #696969;
+  font-family: "OpenSansSemiBold";
+  font-size: 13px !important;
+  color: #CCC;
+  text-decoration: none;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  padding: 0 0 5px;
+  margin: 0 0 10px;
+}
+
+footer em {
+  color: #666;
+  text-decoration: none;
+  font-style: normal;
+}
+
+footer strong {
+  color: #FFF;
+  text-decoration: none;
+  font-style: normal;
+}
+
+footer div.small {
+  width: -o-calc(20% - 30px);
+  width: calc(20% - 30px);
+  float: left;
+  font-family: "OpenSansLight";
+  font-size: 13px !important;
+  color: #7a7a7a;
+  text-decoration: none;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 18px;
+  text-align: left;
+  padding: 0 15px;
+  margin: 0 0 30px;
+}
+
+footer div.small a {
+  width: 33px;
+  height: 33px;
+  display: inline-block;
+  position: relative;
+  background-image: url(https://maxauto24.com/Images/Icons/all.png);
+  background-repeat: no-repeat;
+  vertical-align: middle;
+  text-indent: -9999px;
+  padding: 0;
+  margin: 0 5px 5px 0;
+  opacity: 0.75;
+  transition: all 0.3s ease-in-out;
+}
+
+footer div.small a:hover {
+  opacity: 1;
+}
+
+footer div.small a.facebook {
+  background-position: 0 -23px;
+}
+
+footer div.small a.twitter {
+  background-position: -133px -23px;
+}
+
+footer div.small a.instagram {
+  background-position: -458px -190px;
+}
+
+footer div.menu {
+  width: -o-calc(20% - 30px);
+  width: calc(20% - 30px);
+  float: left;
+  text-align: left;
+  padding: 0 15px;
+  margin: 0 0 30px;
+}
+
+footer div.menu a {
+  display: block;
+  font-family: "OpenSans";
+  font-size: 13px !important;
+  color: #7a7a7a !important;
+  text-decoration: none;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 18px;
+  padding: 0;
+  margin: 0;
+}
+
+footer div.menu a span {
+  font-size: 13px;
+}
+
+footer div.menu a:hover {
+  color: #e2e200 !important;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+footer div.menu a.active {
+  color: #c30027 !important;
+  text-decoration: none;
+}
+
+footer div.long {
+  width: -o-calc(40% - 30px);
+  width: calc(40% - 30px);
+  float: left;
+  text-align: left;
+  padding: 0 15px;
+  margin: 0 0 30px;
+}
+
+footer div.long em {
+  display: inline-block;
+  background-image: url(https://maxauto24.com/Images/Icons/all.png);
+  background-repeat: no-repeat;
+  vertical-align: middle;
+  padding: 0;
+  margin: 0 10px 5px 0;
+}
+
+footer div.long em.visa {
+  width: 44px;
+  height: 15px;
+  background-position: 0 -85px;
+}
+
+footer div.long em.mastercard {
+  width: 44px;
+  height: 26px;
+  background-position: 0 -100px;
+}
+
+footer div.long em.easypay {
+  width: 29px;
+  height: 29px;
+  background-position: -3px -56px;
+}
+
+footer div.long em.bank {
+  width: 45px;
+  height: 29px;
+  background-position: -32px -56px;
+}
+
+footer div.long em.cache {
+  width: 36px;
+  height: 29px;
+  background-position: -77px -98px;
+}
+
+footer div.long em.paypal {
+  width: 62px;
+  height: 20px;
+  background-position: -167px -100px;
+}
+
+footer div.long em.americanexpress {
+  width: 54px;
+  height: 19px;
+  background-position: -113px -102px;
+}
+
+footer div.long span {
+  display: inline-block;
+  position: relative;
+  background-image: url(https://maxauto24.com/Images/Icons/all.png);
+  background-repeat: no-repeat;
+  text-indent: -9999px;
+  vertical-align: middle;
+  padding: 0;
+  margin: 0 10px 5px 0;
+  transition: all 0.3s ease-in-out;
+}
+
+footer div.long span:hover {
+  opacity: 0.65;
+}
+
+footer div.long .emag {
+  width: 82px;
+  height: 33px;
+  background-position: -263px -78px;
+}
+
+footer div.long .olx {
+  width: 33px;
+  height: 33px;
+  background-position: -44px -85px;
+}
+
+footer div.socket {
+  background-color: #0c0c0c;
+  text-align: left;
+  padding: 30px 0;
+  margin: 40px 0 0;
+}
+
+footer div.socket .apps {
+  float: right;
+  padding: 0;
+  margin: 0;
+}
+
+footer div.socket .apps p {
+  display: inline-block;
+  font-family: "OpenSansLight";
+  font-size: 12px;
+  color: #a9a9a9;
+  text-decoration: none;
+  font-weight: 400;
+  font-style: normal;
+  vertical-align: middle;
+  padding: 0;
+  margin: 0;
+}
+
+footer div.socket .apps span {
+  display: inline-block;
+  position: relative;
+  background-image: url(https://maxauto24.com/Images/Icons/all.png);
+  background-repeat: no-repeat;
+  vertical-align: middle;
+  text-indent: -99999px;
+  padding: 0;
+  margin: 0 0 0 15px;
+  transition: all 0.3s ease-in-out;
+}
+
+footer div.socket .apps span:hover {
+  opacity: 0.5;
+}
+
+footer div.socket .apps .googleplay {
+  width: 140px;
+  height: 42px;
+  background-position: -263px 0;
+}
+
+footer div.socket .apps .appstore {
+  width: 140px;
+  height: 26px;
+  background-position: -263px -42px;
+}
+
+footer div.socket .copyright {
+  float: left;
+  font-family: "OpenSansLight";
+  font-size: 12px;
+  color: #999;
+  text-decoration: none;
+  font-weight: 400;
+  font-style: normal;
+  text-align: left;
+  line-height: 16px;
+  padding: 0;
+  margin: 6px 0;
+}
+
+footer div.socket .copyright em {
+  color: #666;
+  font-style: normal;
+}
+
+footer div.socket .copyright strong {
+  display: block;
+  color: #FFF;
+  font-weight: 400;
+}
+
+footer div.socket a.ssl {
+  width: 97px;
+  height: 30px;
+  display: block;
+  float: left;
+  position: relative;
+  background-image: url(https://maxauto24.com/Images/Icons/all.png);
+  background-position: -166px -22px;
+  background-repeat: no-repeat;
+  text-indent: -9999px;
+  padding: 0;
+  margin: 7px 0 7px 20px;
+  transition: all 0.3s ease-in-out;
+}
+
+footer div.socket a.ssl:hover {
+  opacity: 0.5;
+}
+
+/*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
+@media only screen and (max-width: 1100px) {
+  footer div.menu {
+    width: -o-calc(25% - 10px);
+    width: calc(25% - 10px);
+    padding: 0 5px;
+  }
+
+  footer div.long {
+    width: -o-calc(50% - 10px);
+    width: calc(50% - 10px);
+    padding: 0 5px;
+  }
+
+  footer div.small {
+    display: none;
+  }
+}
+@media only screen and (max-width: 900px) {
+  footer {
+    padding: 30px 0 0;
+  }
+}
+@media only screen and (max-width: 850px) {
+  footer div.menu {
+    width: -o-calc(50% - 10px);
+    width: calc(50% - 10px);
+  }
+
+  footer div.long {
+    width: -o-calc(100% - 10px);
+    width: calc(100% - 10px);
+    float: none;
+  }
+
+  footer div.socket {
+    text-align: center;
+  }
+
+  footer div.socket .apps {
+    float: none;
+    margin: 0 0 15px;
+  }
+
+  footer div.socket .apps p {
+    display: block;
+    margin: 0 0 5px;
+  }
+
+  footer div.socket a.ssl {
+    display: inline-block;
+    float: none;
+    vertical-align: middle;
+    margin: 15px 0 0 15px;
+  }
+
+  footer div.socket .copyright {
+    display: inline-block;
+    float: none;
+    vertical-align: middle;
+    margin: 15px 0 0;
+  }
+}
+@media only screen and (max-width: 450px) {
+  footer div.menu {
+    width: auto;
+    float: none;
+    padding: 0;
+  }
+
+  footer div.long {
+    display: none;
+  }
+
+  footer div.socket {
+    padding: 15px 0;
+    margin: 15px 0 0;
+  }
+}
+@media only screen and (max-width: 400px) {
+  footer div.socket a.ssl {
+    display: block;
+    margin: 15px auto 0;
+  }
+
+  footer div.socket .apps {
+    display: none;
+  }
+
+  footer div.socket .copyright {
+    text-align: center;
+    margin: 0;
+  }
+}
+/*! CSS Used fontfaces */
+@font-face {
+  font-family: "OpenSansSemiBold";
+  src: url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.eot);
+  src: url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.eot#iefix) format("embedded-opentype"), url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.woff2) format("woff2"), url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.woff) format("woff"), url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.ttf) format("truetype"), url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.svg#open_sanssemibold) format("svg");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenSansLight";
+  src: url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot);
+  src: url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot#iefix) format("embedded-opentype"), url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff2) format("woff2"), url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff) format("woff"), url(https://maxauto24.com/Styles/Fonts/OpenSansLight.ttf) format("truetype"), url(https://maxauto24.com/Styles/Fonts/OpenSansLight.svg#open_sanslight) format("svg");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenSans";
+  src: url(https://maxauto24.com/Styles/Fonts/OpenSans.eot);
+  src: url(https://maxauto24.com/Styles/Fonts/OpenSans.eot#iefix) format("embedded-opentype"), url(https://maxauto24.com/Styles/Fonts/OpenSans.woff2) format("woff2"), url(https://maxauto24.com/Styles/Fonts/OpenSans.woff) format("woff"), url(https://maxauto24.com/Styles/Fonts/OpenSans.ttf) format("truetype"), url(https://maxauto24.com/Styles/Fonts/OpenSans.svg#open_sansregular) format("svg");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
