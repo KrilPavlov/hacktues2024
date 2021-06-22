@@ -1,6 +1,35 @@
-<!-- Header css -->
+<!-- Footer css -->
 <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
 
+<section class="newsletter">
+    <span class="count">
+        <div class="title">Е-бюлетин</div>
+        <p>Запиши своя e-mail адрес за да получаваш известия за нови продукти,<br>горещи оферти и ще получиш отстъпка за бъдещи покупки</p>
+        <input type="text" id="newsletter" placeholder="Вашият e-mail адрес">
+        <a id="nsend" class="button">
+            <p></p>Изпрати
+        </a>
+        <div class="clear"></div>
+        <small id="nresults"></small>
+    </span>
+</section>
+<section class="bottom">
+    <span class="count">
+        <div class="box">
+            <p class="icon1"></p><strong>Бърза доставка</strong>за всички извършени поръчки
+        </div>
+        <div class="box">
+            <p class="icon2"></p><strong>Възможност за връщане</strong>в срок от 14 дни съгласно ЗЗП
+        </div>
+        <div class="box">
+            <p class="icon3"></p><strong>Гарантирано качество</strong>в зависимост от ценовия клас
+        </div>
+        <div class="box">
+            <p class="icon4"></p><strong>Помощен център</strong>отговор на всеки Ваш въпрос
+        </div>
+        <div class="clear"></div>
+    </span>
+</section>
 <footer itemscope="" itemtype="http://schema.org/WPFooter">
     <span class="count">
         <div id="why" class="small">

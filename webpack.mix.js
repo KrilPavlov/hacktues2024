@@ -12,9 +12,14 @@ const mix = require('laravel-mix');
  */
 mix.sass('resources/assets/css/maxauto.sass', 'public/css')
 mix.sass('resources/assets/css/components/header.sass', 'public/css')
+mix.sass('resources/assets/css/layouts/pages/category.scss', 'public/css')
+mix.sass('resources/assets/css/layouts/pages/headline.scss', 'public/css')
 mix.sass('resources/assets/css/components/footer.scss', 'public/css')
-mix.js('resources/assets/js/globals.js', 'public/js')
 
+
+
+mix.js('resources/assets/js/globals.js', 'public/js')
+mix.js('resources/assets/js/category.js', 'public/js')
 
 mix.js('resources/js/app.js', 'public/js')
     .vue();
