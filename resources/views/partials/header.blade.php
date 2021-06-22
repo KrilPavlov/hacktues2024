@@ -399,7 +399,7 @@
                     <div class="category">
                         <div class="cat-btn">
                             <a>{{ $category->name }}</a>
-                            <img src="{{ asset('images/insoles.svg') }}" alt="">
+                            <!-- <img src="{{ asset('images/insoles.svg') }}" alt=""> -->
                             <i class="arrow right"></i>
                         </div>
                         <div class="category-listing">
