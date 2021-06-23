@@ -1,3 +1,6 @@
+<!-- Header css -->
+<link rel="stylesheet" href="{{ asset('css/header.css') }}">
+
 <header id="header">
     <div class="top-line d-none d-lg-flex">
         <div class="container">
@@ -399,7 +402,7 @@
                     <div class="category">
                         <div class="cat-btn">
                             <a>{{ $category->name }}</a>
-                            <img src="{{ asset('images/insoles.svg') }}" alt="">
+                            <!-- <img src="{{ asset('images/insoles.svg') }}" alt=""> -->
                             <i class="arrow right"></i>
                         </div>
                         <div class="category-listing">

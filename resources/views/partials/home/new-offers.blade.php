@@ -1,4 +1,4 @@
-<section id="new-offer">
+<section id="new-offers">
     <div class="container">
         <div class="header-section">
             <h2 class="h1">НОВИ <span>ПРОДУКТИ</span></h2>
