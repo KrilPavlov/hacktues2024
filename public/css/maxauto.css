@@ -8602,11 +8602,42 @@ a:hover {
 
 input, select {
   height: 5rem;
-  border: 1px solid #DCDCDC !important;
-  padding: 2rem;
+  border: 1px solid #DCDCDC;
   font-size: 1.6rem !important;
   margin: 0 !important;
   background-color: #ffffff !important;
+  transition: all 0.3s;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 2rem;
+}
+.form-group label:not(.checkbox) {
+  position: absolute;
+  top: 50%;
+  left: 2rem;
+  transform: translateY(-50%);
+  color: #505050;
+  cursor: initial;
+  transition: all 0.15s;
+  font-weight: 400;
+}
+.form-group textarea ~ label:not(.checkbox) {
+  top: 20%;
+}
+.form-group input:focus ~ label,
+.form-group input.has-content ~ label,
+.form-group input.hasContent ~ label,
+.form-group textarea:focus ~ label,
+.form-group textarea.has-content ~ label,
+.form-group textarea.hasContent ~ label,
+.form-group label.small {
+  top: 1.7rem;
+  font-size: 1.2rem !important;
+  left: 2rem;
+  transition: all 0.15s;
+  color: #C50026;
 }
 
 .select-container, .select-con {
@@ -8677,8 +8708,9 @@ input, select {
 [type=radio]:not(:checked) + label:before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
   width: 18px;
   height: 18px;
   border: 1px solid #ddd;
@@ -8686,15 +8718,20 @@ input, select {
   background: #fff;
 }
 
+[type=radio]:checked + label {
+  border: 1px solid #C50026 !important;
+}
+
 [type=radio]:checked + label:after,
 [type=radio]:not(:checked) + label:after {
   content: "";
   width: 12px;
   height: 12px;
-  background: #F87DA9;
+  background: #C50026;
   position: absolute;
-  top: 4px;
-  left: 4px;
+  left: 2.3rem;
+  top: 46%;
+  transform: translateY(-50%);
   border-radius: 100%;
   transition: all 0.2s ease;
 }
@@ -9298,4 +9335,98 @@ body.open-dropdown main, body.open-dropdown header, body.open-dropdown-m main, b
 
 .cat-btn i {
   pointer-events: none;
+}
+
+.headline {
+  margin-bottom: 4rem !important;
+}
+
+#checkout-form .form-wrapper {
+  background-color: #f3f3f3;
+  padding: 4rem;
+}
+#checkout-form .form-wrapper h3 {
+  margin-bottom: 2rem !important;
+  font-family: "OpenSansBold" !important;
+}
+#checkout-form .form-wrapper .delivery-meth-cont {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#checkout-form .form-wrapper .delivery-meth-cont label {
+  background-color: #ffffff;
+  width: 49%;
+  margin-bottom: 1rem;
+  padding: 1.5rem 3rem 1.5rem 6rem;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+}
+#checkout-form .form-wrapper .delivery-meth-cont label h5 {
+  font-family: "OpenSansBold" !important;
+  color: #C50026 !important;
+  margin-bottom: 1rem !important;
+}
+#checkout-form .form-wrapper .delivery-meth-cont label p {
+  font-size: 1.4rem;
+  margin-bottom: 1rem !important;
+  color: #666666;
+}
+#checkout-form .form-wrapper .delivery-meth-cont label div {
+  display: flex;
+}
+#checkout-form .form-wrapper .delivery-meth-cont label div p {
+  margin-right: 0.5rem;
+}
+#checkout-form .form-wrapper .delivery-meth-cont label div span {
+  font-family: "OpenSansBold" !important;
+  color: #C50026 !important;
+}
+#checkout-form .form-wrapper .form-con {
+  display: flex;
+}
+#checkout-form .form-wrapper .form-con .form-group, #checkout-form .form-wrapper .form-con .select-container {
+  width: 50%;
+}
+#checkout-form .form-wrapper .form-con .form-group input, #checkout-form .form-wrapper .form-con .form-group select, #checkout-form .form-wrapper .form-con .select-container input, #checkout-form .form-wrapper .form-con .select-container select {
+  height: 5rem;
+  font-size: 1.4rem !important;
+  padding: 3.2rem 2rem 2rem 2rem;
+  border: 1px solid transparent;
+}
+#checkout-form .form-wrapper .form-con .form-group input:focus, #checkout-form .form-wrapper .form-con .form-group select:focus, #checkout-form .form-wrapper .form-con .select-container input:focus, #checkout-form .form-wrapper .form-con .select-container select:focus {
+  border: 1px solid #C50026 !important;
+}
+#checkout-form .form-wrapper .form-con .form-group label, #checkout-form .form-wrapper .form-con .select-container label {
+  font-size: 1.4rem;
+}
+#checkout-form .form-wrapper .form-con .form-group:nth-child(odd), #checkout-form .form-wrapper .form-con .select-container:nth-child(odd) {
+  margin-right: 0.7rem !important;
+}
+#checkout-form .form-wrapper .form-con .form-group:nth-child(even), #checkout-form .form-wrapper .form-con .select-container:nth-child(even) {
+  margin-left: 0.7rem !important;
+}
+#checkout-form .form-wrapper .form-con .select-container {
+  height: 5.4rem;
+  position: relative;
+  position: relative;
+}
+#checkout-form .form-wrapper .form-con .select-container.has-content label {
+  top: 1.5rem;
+  font-size: 1.2rem;
+  color: #C50026;
+}
+#checkout-form .form-wrapper .form-con .select-container label {
+  position: absolute;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all 0.3s;
+  font-family: "OpenSans" !important;
+}
+#checkout-form .form-wrapper .form-con .select-container select {
+  background-color: transparent !important;
+  position: absolute;
+  height: 5.4rem;
+  padding: 2.2rem 2rem 1rem 2rem;
 }

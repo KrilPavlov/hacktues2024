@@ -9,6 +9,15 @@ $(document).ready( function() {
         }
       }) 
 
+    // Input labels
+    $(".form-group input, textarea").focusout(function(){
+      if($(this).val() != ""){
+          $(this).addClass("has-content");
+      }else{
+          $(this).removeClass("has-content");
+      }
+  }); 
+
     // Toggle classes
   $(".basket-btn").on( "click", function() {
     $(".basket").toggleClass('show')

@@ -1,40 +1,68 @@
 input, select
     height: 5rem
-    border: 1px solid $secondary !important
-    padding: 2rem
+    border: 1px solid $secondary 
     font-size: 1.6rem !important
     margin: 0 !important
     background-color: $white !important
+    transition: all 0.3s
 
+.form-group
+    position: relative
+    margin-bottom: 2rem 
+    label:not(.checkbox)
+        position: absolute
+        top: 50%
+        left: 2rem
+        transform: translateY(-50%)
+        color: $gray
+        cursor: initial
+        transition: all .15s
+        font-weight: 400
+    textarea ~ label:not(.checkbox)
+        top: 20%
+
+    input:focus ~ label,
+    input.has-content ~ label,
+    input.hasContent ~ label,
+    textarea:focus ~ label,  
+    textarea.has-content ~ label, 
+    textarea.hasContent ~ label, 
+    label.small
+        top: 1.7rem
+        font-size: 1.2rem !important
+        left: 2rem
+        transition: all .15s
+        color: $primary 
+        
 // Custom arrow - select 
 .select-container, .select-con
-  position: relative
-  background-color: $white
-  &::after
-    position: absolute
-    content: ""
-    border: solid $primary
-    border-width: 0 2px 2px 0
-    display: inline-block
-    padding: 3.5px
-    transition: all 0.3s
-    right: 2rem
-    z-index: 1
-    top: 40%
-    color: $secondary
-    transition: all 0.3s
-    transform: rotate(45deg) 
-    -webkit-transform: rotate(45deg)
-  select
-    padding: 0 2rem
-    height: 2rem
-    font-size: 1.6rem
-    width: 100%
-    cursor: pointer
-    position: relative
-    padding-right: 3rem
-    z-index: 2
-    background-color: transparent
+    position: relative  
+    background-color: $white
+    &::after
+        position: absolute
+        content: ""
+        border: solid $primary
+        border-width: 0 2px 2px 0
+        display: inline-block
+        padding: 3.5px
+        transition: all 0.3s
+        right: 2rem
+        z-index: 1
+        top: 40%
+        color: $secondary
+        transition: all 0.3s
+        transform: rotate(45deg) 
+        -webkit-transform: rotate(45deg)
+    select
+        padding: 0 2rem
+        height: 2rem
+        font-size: 1.6rem
+        width: 100%
+        cursor: pointer
+        position: relative
+        padding-right: 3rem
+        z-index: 2
+        background-color: transparent
 .select-container:focus-within
     select
         outline: 1px solid $primary !important
@@ -56,7 +84,6 @@ input, select
 
 [type="radio"]:checked + label,
 [type="radio"]:not(:checked) + label
-
     position: relative
     padding-left: 28px
     cursor: pointer
@@ -68,23 +95,27 @@ input, select
 [type="radio"]:not(:checked) + label:before 
     content: ''
     position: absolute
-    left: 0
-    top: 0
+    left: 2rem
+    top: 50%
+    transform: translateY(-50%)
     width: 18px
     height: 18px
     border: 1px solid #ddd
     border-radius: 100%
     background: #fff
 
+[type="radio"]:checked + label
+    border: 1px solid $primary !important
 [type="radio"]:checked + label:after,
 [type="radio"]:not(:checked) + label:after 
     content: ''
     width: 12px
     height: 12px
-    background: #F87DA9
+    background: $primary
     position: absolute
-    top: 4px
-    left: 4px
+    left: 2.3rem
+    top: 46%
+    transform: translateY(-50%)
     border-radius: 100%
     -webkit-transition: all 0.2s ease
     transition: all 0.2s ease

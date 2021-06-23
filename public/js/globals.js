@@ -15,6 +15,14 @@ $(document).ready(function () {
     } else {
       $('.autocomplete').removeClass('show');
     }
+  }); // Input labels
+
+  $(".form-group input, textarea").focusout(function () {
+    if ($(this).val() != "") {
+      $(this).addClass("has-content");
+    } else {
+      $(this).removeClass("has-content");
+    }
   }); // Toggle classes
 
   $(".basket-btn").on("click", function () {

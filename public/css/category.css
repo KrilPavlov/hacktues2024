@@ -933,6 +933,7 @@ a.button.max {
 
   div.filters strong, div.filters a.button {
     display: block;
+    color: #ffffff !important;
   }
 
   div.filters .content {
@@ -1235,6 +1236,7 @@ section.page article a.item:nth-of-type(4n + 1) {
 @media only screen and (max-width: 850px) {
   section.page a.filters {
     display: block;
+    color: #FFF !important;
   }
 
   section.page aside {

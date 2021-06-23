@@ -54,7 +54,7 @@
             <div class="image-container">
                 <a href="/">
                     <img class="d-none d-lg-flex" src="{{ asset('images/maxauto.png') }}" alt="">
-                    <img class="d-block d-lg-none" src="{{ asset('images/logo-mobile.png') }}" alt="">
+                    <img class="d-block d-lg-none" style="height: 2.5rem" src="{{ asset('images/logo-mobile.png') }}" alt="">
                 </a>
             </div>
             <search class="d-none d-lg-block"></search>

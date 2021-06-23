@@ -8602,11 +8602,42 @@ a:hover {
 
 input, select {
   height: 5rem;
-  border: 1px solid #DCDCDC !important;
-  padding: 2rem;
+  border: 1px solid #DCDCDC;
   font-size: 1.6rem !important;
   margin: 0 !important;
   background-color: #ffffff !important;
+  transition: all 0.3s;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 2rem;
+}
+.form-group label:not(.checkbox) {
+  position: absolute;
+  top: 50%;
+  left: 2rem;
+  transform: translateY(-50%);
+  color: #505050;
+  cursor: initial;
+  transition: all 0.15s;
+  font-weight: 400;
+}
+.form-group textarea ~ label:not(.checkbox) {
+  top: 20%;
+}
+.form-group input:focus ~ label,
+.form-group input.has-content ~ label,
+.form-group input.hasContent ~ label,
+.form-group textarea:focus ~ label,
+.form-group textarea.has-content ~ label,
+.form-group textarea.hasContent ~ label,
+.form-group label.small {
+  top: 1.7rem;
+  font-size: 1.2rem !important;
+  left: 2rem;
+  transition: all 0.15s;
+  color: #C50026;
 }
 
 .select-container, .select-con {
@@ -8677,8 +8708,9 @@ input, select {
 [type=radio]:not(:checked) + label:before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
   width: 18px;
   height: 18px;
   border: 1px solid #ddd;
@@ -8686,15 +8718,20 @@ input, select {
   background: #fff;
 }
 
+[type=radio]:checked + label {
+  border: 1px solid #C50026 !important;
+}
+
 [type=radio]:checked + label:after,
 [type=radio]:not(:checked) + label:after {
   content: "";
   width: 12px;
   height: 12px;
-  background: #F87DA9;
+  background: #C50026;
   position: absolute;
-  top: 4px;
-  left: 4px;
+  left: 2.3rem;
+  top: 46%;
+  transform: translateY(-50%);
   border-radius: 100%;
   transition: all 0.2s ease;
 }
@@ -8876,6 +8913,7 @@ header .main-line .wrapper .search-input .search {
 header .main-line .wrapper .search-input input {
   width: 68rem;
   height: 5rem !important;
+  border: 1px solid #DCDCDC;
 }
 @media (max-width: 1200px) {
   header .main-line .wrapper .search-input input {
@@ -9136,6 +9174,7 @@ header .main-line .wrapper .basket-login .basket .items-container .single-item {
   display: flex;
   align-items: center;
   padding: 2rem 3rem;
+  border-bottom: 1px solid #DCDCDC;
 }
 header .main-line .wrapper .basket-login .basket .items-container .single-item .image-container {
   height: 9.5rem;

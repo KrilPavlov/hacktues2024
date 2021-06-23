@@ -137,7 +137,7 @@ section.page{padding:15px 0;}
 div.filters .show,div.filters .type{width:-moz-calc(50% - 20px);width:-webkit-calc(50% - 20px);width:-o-calc(50% - 20px);width:calc(50% - 20px);}
 div.filters .order{width:-moz-calc(100% - 20px);width:-webkit-calc(100% - 20px);width:-o-calc(100% - 20px);width:calc(100% - 20px);clear:left;float:none;padding:0 10px 10px;}
 div.filters .order span.slct{max-width:none;display:block;float:none;padding:0;margin:0;}
-div.filters strong,div.filters a.button{display:block;}
+div.filters strong,div.filters a.button{display:block; color: #ffffff !important}
 div.filters .content{display:none;}
 }
 @media only screen and (max-width: 550px){
@@ -190,7 +190,7 @@ section.page article a.item:nth-of-type(5n + 1),section.page article a.item:nth-
 section.page article a.item:nth-of-type(3n + 1){clear:left;margin:0 0 24px;}
 }
 @media only screen and (max-width: 850px){
-section.page a.filters{display:block;}
+section.page a.filters{display:block; color: #FFF !important;}
 section.page aside{width:auto;float:none;display:none;margin:0 0 15px;}
 section.page article{width:auto;float:none;margin:0 0 30px;}
 section.page article a.item{width:-moz-calc(25% - 7px);width:-webkit-calc(25% - 7px);width:-o-calc(25% - 7px);width:calc(25% - 7px);margin:0 0 30px 9px;}
