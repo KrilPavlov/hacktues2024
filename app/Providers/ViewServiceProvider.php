@@ -52,7 +52,14 @@ class ViewServiceProvider extends ServiceProvider
 
         View::composer('partials.home.brands-slider', function ($view) {
             $brands = Brand::where([['type', 1], ['class', 0]])->orderBy('name')->get();
+
+            $brandsGrouped = Brand::where([['type', 1], ['class', 1]])->orderBy('name')->get();
+            $brandsGrouped = $brandsGrouped->groupBy(function ($brand, $key) {
+                return mb_substr($brand->name, 0, 1, "UTF-8");
+            });
+
             $view->with('brands', $brands);
+            $view->with('brandsGrouped', $brandsGrouped);
         });
     }
 }
