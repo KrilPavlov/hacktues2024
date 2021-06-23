@@ -1973,6 +1973,7 @@ __webpack_require__.r(__webpack_exports__);
       brands: [],
       selectedModel: null,
       models: [],
+      selectedYear: null,
       years: []
     };
   },
@@ -2015,6 +2016,23 @@ __webpack_require__.r(__webpack_exports__);
       })["catch"](function (err) {
         console.log(err);
       });
+    },
+    submit: function submit() {
+      var url = '';
+
+      if (this.selectedBrand) {
+        url += this.selectedBrand;
+      }
+
+      if (this.selectedModel) {
+        url += '/' + this.selectedModel;
+      }
+
+      if (this.selectedYear) {
+        url += '/' + this.selectedYear;
+      }
+
+      window.location.href = '/savmestimost/' + url;
     }
   }
 });
@@ -19783,7 +19801,7 @@ var render = function() {
                   }),
                   _vm._v(" "),
                   _vm._l(_vm.brands, function(brand) {
-                    return _c("option", { domProps: { value: brand.id } }, [
+                    return _c("option", { domProps: { value: brand.url } }, [
                       _vm._v(_vm._s(brand.name))
                     ])
                   })
@@ -19831,7 +19849,7 @@ var render = function() {
                   }),
                   _vm._v(" "),
                   _vm._l(_vm.models, function(model) {
-                    return _c("option", { domProps: { value: model.id } }, [
+                    return _c("option", { domProps: { value: model.url } }, [
                       _vm._v(_vm._s(model.name))
                     ])
                   })
@@ -19847,14 +19865,39 @@ var render = function() {
             _c("div", { staticClass: "select-container" }, [
               _c(
                 "select",
-                { attrs: { id: "year", name: "year" } },
+                {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.selectedYear,
+                      expression: "selectedYear"
+                    }
+                  ],
+                  attrs: { id: "year", name: "year" },
+                  on: {
+                    change: function($event) {
+                      var $$selectedVal = Array.prototype.filter
+                        .call($event.target.options, function(o) {
+                          return o.selected
+                        })
+                        .map(function(o) {
+                          var val = "_value" in o ? o._value : o.value
+                          return val
+                        })
+                      _vm.selectedYear = $event.target.multiple
+                        ? $$selectedVal
+                        : $$selectedVal[0]
+                    }
+                  }
+                },
                 [
                   _c("option", {
                     attrs: { value: "", selected: "", disabled: "", hidden: "" }
                   }),
                   _vm._v(" "),
                   _vm._l(_vm.years, function(year) {
-                    return _c("option", { domProps: { value: year.id } }, [
+                    return _c("option", { domProps: { value: year.url } }, [
                       _vm._v(_vm._s(year.year))
                     ])
                   })
@@ -19866,7 +19909,22 @@ var render = function() {
             ])
           ]),
           _vm._v(" "),
-          _vm._m(1)
+          _c("div", { staticClass: "col-lg-3 col-md-3 col-sm-12" }, [
+            _c(
+              "button",
+              {
+                staticClass: "primary-btn",
+                attrs: { type: "submit" },
+                on: {
+                  click: function($event) {
+                    $event.preventDefault()
+                    return _vm.submit.apply(null, arguments)
+                  }
+                }
+              },
+              [_vm._v("Търси")]
+            )
+          ])
         ])
       ])
     ])
@@ -19881,16 +19939,6 @@ var staticRenderFns = [
       _vm._v("Потърсете всички налични "),
       _c("br"),
       _vm._v(" Части за вашата кола")
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "col-lg-3 col-md-3 col-sm-12" }, [
-      _c("button", { staticClass: "primary-btn", attrs: { type: "submit" } }, [
-        _vm._v("Търси")
-      ])
     ])
   }
 ]

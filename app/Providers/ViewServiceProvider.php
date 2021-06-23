@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Brand;
 use App\Models\Item;
 use App\Models\Setting;
 use App\Models\Type;
@@ -47,6 +48,11 @@ class ViewServiceProvider extends ServiceProvider
         View::composer('partials.home.new-offers', function ($view) {
             $items = Item::limit(8)->orderByDesc('id')->get();
             $view->with('items', $items);
+        });
+
+        View::composer('partials.home.brands-slider', function ($view) {
+            $brands = Brand::where([['type', 1], ['class', 0]])->orderBy('name')->get();
+            $view->with('brands', $brands);
         });
     }
 }
