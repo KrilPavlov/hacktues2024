@@ -9,15 +9,21 @@
                 <div class="col-lg-3 col-md-6 col-sm-6">
                     <div class="item-container">
                         <div class="img-cont">
-                            <img src="{{ asset('images/stelki.png') }}" alt="">
-                            <span class="label">-15%</span>
+                            <img src="{{ asset('images/stelki.png') }}" alt="{!! $item->name !!}">
+                            @if($item->hasPromo())
+                                <span class="label">-{{ $item->getPromoPercent() }}%</span>
+                            @endif
                         </div>
-                        <a class="title" href="{{ route('items.show', $item->url) }}">{{ $item->name }}</a>
+                        <a class="title" href="{{ route('items.show', $item->url) }}">{!! $item->name !!}</a>
                         <div class="price-cont">
-                            <span class="old-price">100.00лв. </span>
-                            <span class="new-price">{{ $item->price }} лв.</span>
-                            <p class="saving-m">Вие спестявате: <span>23.40 лв.</span> </p>
-                            <p class="in-stock">Налично</p>
+                            @if($item->hasPromo())
+                                <span class="old-price">{{ $item->price }}лв. </span>
+                                <span class="new-price">{{ $item->promo }} лв.</span>
+                                <p class="saving-m">Вие спестявате: <span>{{ $item->getPromoDifference() }} лв.</span> </p>
+                            @else
+                                <span class="new-price">{{ $item->price }} лв.</span>
+                            @endif
+                            {!! $item->getStatusHtml() !!}
                         </div>
                         <div class="btn-cont">
                             <a class="primary-btn" href="{{ route('items.show', $item->url) }}">Разгледай</a>

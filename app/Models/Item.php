@@ -54,4 +54,42 @@ class Item extends Model
     {
         return $this->media->sortBy('sort')->first()->image;
     }
+
+    public function hasPromo()
+    {
+        if (filled($this->promo)) {
+            $now = time();
+            if (filled($this->fdate) || filled($this->tdate)) {
+                if ($now >= $this->fdate && $now <= $this->tdate) {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function getPromoDifference()
+    {
+        return number_format($this->price - $this->promo, 2);
+    }
+
+    public function getPromoPercent()
+    {
+        return round(100 - (($this->promo / $this->price) * 100));
+    }
+
+    public function getStatusHtml()
+    {
+        $statuses = [
+            1 => '<p class="in-stock">Налично</p>',
+            2 => '<p class="in-stock">На изчерпване</p>',
+            3 => '<p class="in-stock">Временно изчерпан</p>',
+            4 => '<p class="in-stock">Изчерпан</p>'
+        ];
+
+        return $statuses[$this->status];
+    }
 }
