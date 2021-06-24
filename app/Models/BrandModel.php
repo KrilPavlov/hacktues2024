@@ -11,6 +11,11 @@ class BrandModel extends Model
 
     protected $table = 'brands_models';
 
+    public function getRouteKeyName()
+    {
+        return 'url';
+    }
+
     // Relations
     public function brand()
     {

@@ -9,6 +9,11 @@ class Brand extends Model
 {
     use HasFactory;
 
+    public function getRouteKeyName()
+    {
+        return 'url';
+    }
+
     // Relations
     public function models()
     {
