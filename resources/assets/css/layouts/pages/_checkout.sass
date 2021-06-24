@@ -2,13 +2,14 @@
 .headline
     margin-bottom: 4rem !important
 #checkout-form
+    margin-bottom: 7rem
     .form-wrapper
         background-color: $light-bg
         padding: 4rem
         h3
             margin-bottom: 2rem !important
             font-family: 'OpenSansBold' !important
-        .delivery-meth-cont
+        .delivery-meth-cont, .payment-method, .invoice-info
             display: flex
             flex-wrap: wrap 
             justify-content:  space-between
@@ -34,6 +35,34 @@
                     span
                         font-family: 'OpenSansBold' !important
                         color: $primary !important
+        .payment-method, .invoice-info
+            label 
+                h5
+                    margin-bottom: 0rem !important
+                p
+                    margin-bottom: 0rem !important
+        .invoice-info
+            [type="radio"]:checked + label:after,
+            [type="radio"]:not(:checked) + label:after 
+                top: 38% !important
+        .payment-method
+            label
+                height: 9rem
+                eight: 9rem
+                display: flex
+                flex-direction: column
+                justify-content: center
+                h5
+                    color: $black 
+            [type="radio"]:checked + label
+                h5
+                    color: $black !important
+            [type="radio"]:checked + label:after,
+            [type="radio"]:not(:checked) + label:after 
+                top: 43% !important
+        textarea
+            width: 100%
+            height: 9.5rem
         .form-con
             display: flex
             .form-group, .select-container
@@ -72,4 +101,191 @@
                     position: absolute
                     height: 5.4rem 
                     padding: 2.2rem 2rem 1rem 2rem
+    .basket
+        margin-bottom: 2rem
+        .header-basket 
+            background: $secondary
+            h4 
+                color: $primary !important
+                font-family: 'OpenSansBold' !important
+                padding: 1.5rem 3rem
+        .items-container
+            background-color: $light-bg
+            max-height: 32rem
+            overflow-y: scroll
+            .single-item
+                display: flex
+                align-items: center
+                padding: 2rem
+                border-bottom: 1px solid $secondary
+                .image-container   
+                    margin-right: 2rem                 
+                    img 
+                        height: 9rem 
+                        width: 9rem 
+                        object-fit: cover
+                .details
+                    >p
+                        font-size: 1.4rem
+                        margin-bottom: 1rem !important
+                .quantity
+                    margin-bottom: 1rem
+                    span
+                        margin: 0 0.5rem
+                .price
+                    display: flex
+                    align-items: flex-end
+                    p
+                        color: $text-dark-gray !important
+                        font-size: 1.4rem !important
+                        margin-right: 0.5rem
+                    span
+                        font-size: 1.6rem !important
+                        color: $primary
+                        font-family: 'OpenSansBold' !important
+    .slider-products
+        margin-bottom: 2rem
+        background-color: $light-bg
+        .single-item
+            padding: 2rem 3rem 4rem 3rem
+            >div
+                display: flex
+                align-items: center
+                margin-bottom: 1rem
+                .image-container   
+                    margin-right: 2rem                 
+                    img 
+                        height: 9rem 
+                        width: 9rem 
+                        object-fit: cover
+                .details
+                    >p
+                        font-size: 1.2rem
+                        margin-bottom: 1rem !important
+                .quantity
+                    margin-bottom: 1rem
+                    span
+                        margin: 0 0.5rem
+                .price
+                    display: flex
+                    align-items: flex-end
+                    p
+                        color: $text-dark-gray !important
+                        font-size: 1.4rem !important
+                        margin-right: 0.5rem
+                    span
+                        font-size: 1.6rem !important
+                        color: $primary
+                        font-family: 'OpenSansBold' !important
+            .primary-btn.outline
+                color: $primary !important
+                padding: 0.5rem 4rem 
+                border: 1px solid $primary !important
+                &:hover
+                    color: $white !important
+                    
 
+        .arrow-con  
+            height: 10rem
+            width: 3rem
+            transition: all 0.3s 
+            &.next
+                display: flex
+                align-items: center
+                justify-content: center
+                position: absolute
+                top: 3rem
+                right: 0
+                cursor: pointer
+                i
+                    border-color: $primary
+                    padding: 0.7rem
+                    margin-top: 0.8rem
+                    margin-right: 0.6rem
+            &.prev
+                display: flex
+                align-items: center
+                justify-content: center
+                position: absolute
+                top: 3rem
+                left: 0
+                z-index: 1
+                cursor: pointer
+                i
+                    border-color: $primary
+                    padding: 0.7rem
+                    margin-top: 0.6rem
+                    margin-left: 0.6rem    
+        .slick-dots
+            display: inline-flex
+            align-items: center
+            padding: 1.5rem 1rem
+            position: absolute
+            bottom: -2rem
+            left: 44%
+            transform: translateX(-50%)
+            border-radius: 100%
+            .slick-active
+                background-color: $primary !important
+                height: 1.4rem 
+                width: 1.4rem
+                border-radius: 100%
+            li 
+                height: 1.2rem
+                width: 1.2rem
+                background-color: $secondary!important
+                margin: 0 0.5rem
+                transition: all 0.3s
+                border-radius: 100% 
+
+                button
+                    opacity: 0
+    .purchase-details
+        background-color: $light-bg
+        padding: 2.5rem
+        .sum, .vat, .total-price
+            display: flex
+            align-items: baseline
+            margin-bottom: 1.5rem
+            p
+                margin-right: 0.5rem
+            span 
+                font-family: 'OpenSansBold' !important
+                font-size: 2rem !important
+        .delivery-price
+            margin-bottom: 1.5rem
+            p
+                margin-right: 0.5rem
+            .sm-text
+                font-size: 1.2rem !important
+                color: $text-dark-gray !important
+            div 
+                display: flex
+                align-items: baseline
+                span
+                    font-family: 'OpenSansBold' !important
+        .total-price
+            align-items: center !important
+            span 
+                font-size: 3rem !important
+                color: $primary
+        .border-line
+            width: 100%
+            height: 0.2rem
+            background-color: $secondary
+            display: block
+            margin: 1rem 0
+        label
+            font-size: 1.2rem !important
+            font-family: 'OpenSans' !important
+        .checkbox-cont
+            display: flex
+            margin-bottom: 2.5rem
+            margin-top: 2.5rem
+            label
+                margin-left: 1rem
+            input 
+                margin-top: 0.4rem !important
+        button
+            border: 1px solid transparent
+            width: 100%

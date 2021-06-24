@@ -23,6 +23,8 @@
     },
     "dependencies": {
         "bootstrap": "^3.4.1",
+        "bxslider": "^4.2.14",
+        "jquery-lazy": "^1.7.11",
         "vue": "^2.6.14"
     }
 }

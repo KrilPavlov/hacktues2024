@@ -8600,13 +8600,21 @@ a:hover {
   color: #C50026 !important;
 }
 
-input, select {
+input, select, textarea {
   height: 5rem;
   border: 1px solid #DCDCDC;
   font-size: 1.6rem !important;
   margin: 0 !important;
   background-color: #ffffff !important;
   transition: all 0.3s;
+  font-family: "OpenSans" !important;
+  color: #111111;
+}
+
+textarea {
+  font-size: 1.4rem !important;
+  font-family: "OpenSans" !important;
+  padding: 2.5rem 2rem 2rem 2rem;
 }
 
 .form-group {
@@ -8625,6 +8633,8 @@ input, select {
 }
 .form-group textarea ~ label:not(.checkbox) {
   top: 20%;
+  font-size: 1.4rem;
+  font-family: "OpenSans" !important;
 }
 .form-group input:focus ~ label,
 .form-group input.has-content ~ label,
@@ -8744,6 +8754,51 @@ input, select {
 [type=radio]:checked + label:after {
   opacity: 1;
   transform: scale(1);
+}
+
+/* custom checkbox */
+input[type=checkbox] {
+  height: 20px;
+  width: 20px;
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  position: relative;
+  margin-right: 10px;
+  border: 1px solid #C50026;
+  display: inline-table;
+}
+
+input[type=checkbox]:checked {
+  background: #C50026;
+}
+
+input[type=checkbox]:checked:before, input[type=checkbox]:checked:after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  background: #C50026;
+}
+
+input[type=checkbox]:checked:before {
+  width: 8px;
+  top: 10px;
+  left: 2px;
+  transform: rotate(44deg);
+}
+
+input[type=checkbox]:checked:after {
+  width: 14px;
+  top: 7px;
+  left: 5px;
+  transform: rotate(-55deg);
+}
+
+input[type=checkbox]:focus {
+  outline: none;
 }
 
 main {

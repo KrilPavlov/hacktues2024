@@ -116,6 +116,15 @@ $('.basket').hover(function() {
 })
 
 //   Slider
+
+
+$('.slider-products').slick({
+  nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
+  prevArrow: '<div class="arrow-con prev"><i class="arrow left"></i> </div>',
+  dots: true
+});
+
+
   $('.slider').slick({
     slidesToShow: 1,
     slidesToScroll: 1,

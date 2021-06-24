@@ -126,7 +126,6 @@ section.headline h1 {
   font-weight: 400;
 }
 
-/*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
 @media only screen and (max-width: 600px) {
   section.headline {
     padding: 15px 0;
@@ -148,7 +147,6 @@ section.headline h1 {
     line-height: 28px;
   }
 }
-/*! CSS Used fontfaces */
 @font-face {
   font-family: "OpenSansLight";
   src: url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot);
