@@ -40,6 +40,9 @@ textarea
         left: 2rem
         transition: all .15s
         color: $primary 
+        @include media-sm 
+            top: 1.3rem
+
         
 // Custom arrow - select 
 .select-container, .select-con
@@ -126,6 +129,8 @@ textarea
     border-radius: 100%
     -webkit-transition: all 0.2s ease
     transition: all 0.2s ease
+    @include media-sm 
+        top: 45%
 
 [type="radio"]:not(:checked) + label:after 
     opacity: 0

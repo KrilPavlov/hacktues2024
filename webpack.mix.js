@@ -17,10 +17,18 @@ mix.sass('resources/assets/css/layouts/pages/product.scss', 'public/css')
 mix.sass('resources/assets/css/layouts/pages/headline.scss', 'public/css')
 mix.sass('resources/assets/css/components/footer.scss', 'public/css')
 
-
+// .babel([
+//     'resources/assets/js/old-js/category.js',
+//     'resources/assets/js/old-js/slider.js',
+//     'resources/assets/js/old-js/functions.js',
+//     'resources/assets/js/old-js/responsive.js',
+//     'resources/assets/js/old-js/popup.js',
+//     'resources/assets/js/old-js/others.js',
+//     'resources/assets/js/old-js/lib.min.js',
+// ], 'public/js/oldscripts.js')
 
 mix.js('resources/assets/js/globals.js', 'public/js')
-mix.js('resources/assets/js/category.js', 'public/js')
+mix.js('resources/assets/js/sliders.js', 'public/js')
 
 mix.js('resources/js/app.js', 'public/js')
     .vue();

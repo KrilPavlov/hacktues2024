@@ -35,7 +35,7 @@ section.headline h1{font-size:24px;line-height:28px;}
 // LISTING 
 *{outline:none;padding:0;margin:0;}
 .clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
-.cleall{height:0;display:block;clear:both;font-size:0;line-height:0;}
+.cleall{height:0;display:block;clear:both;font-size:0;line-height:0;} 
 img{max-width:100%;height:auto;border:none;}
 a{color:#c30027;text-decoration:none;cursor:pointer;}
 a:hover{color:#c30027;text-decoration:underline;}
@@ -115,6 +115,14 @@ div.categorydescription.cut{height:250px;overflow:hidden;}
 div.categorydescription.cut::after{width:100%;height:70px;position:absolute;bottom:0;left:0;content:"";background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,1.00) 100%);}
 div.categorydescription h2{display:block;font-family:'BebasNeueLight';font-size:38px;color:#000;text-decoration:none;font-weight:400;font-style:normal;line-height:44px;padding:0;margin:15px 0;}
 a.button.max{max-width:240px;text-align:center;margin:50px auto 0; color: #FFF !important;}
+#morebrands span {display: none !important; font-size: 12px !important;} 
+#morebrands { display: flex !important; align-items: baseline;}
+#morebrands .show-m.show {display: block !important;} 
+#morebrands .hide-m.hide {display: block !important;} 
+#morecatdesc span { display: none !important; font-size: 12px !important;} 
+#morecatdesc .show-mes.show {display: block !important;} 
+#morecatdesc .hide-mes.hide {display: block !important;} 
+ 
 /*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
 @media only screen and (max-width: 1000px){
 a.item{width:-moz-calc(25% - 9px);width:-webkit-calc(25% - 9px);width:-o-calc(25% - 9px);width:calc(25% - 9px);margin:0 0 24px 12px;}

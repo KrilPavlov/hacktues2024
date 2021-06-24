@@ -1,16 +1,18 @@
 @extends('layouts.master')
 @section('content')
+
+<!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
 <link rel="stylesheet" href="{{ asset('css/product.css') }}">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.css">
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script>
-
-<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.min.js"></script>
-<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.plugins.min.js"></script>
-                
-<script src="{{ asset('js/category.js') }}"></script>
+<!-- jQuery and bootstrap -->
+<script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lazyload@2.0.0-rc.2/lazyload.js"></script> 
+ 
+<!-- Custom js  -->
+<script src="{{ asset('js/sliders.js') }}"></script>
 
 <main>
     <section class="headline">
@@ -193,39 +195,14 @@
             <article>
                 <div class="h3">
                     <p></p>Най-продавани продукти<span>
-                        <div id="nprev" class="prevs"><a class="bx-prev" href="">‹</a></div> / <div id="nnext" class="nexts"><a class="bx-next" href="">›</a></div>
+                        <div id="nprev" class="prevs"><a class="bx-prev" href="javascript:;"></a></div> / <div id="nnext" class="nexts"><a class="bx-next" href="javascript:;"></a></div>
                     </span>
                 </div>
                 <div class="bx-wrapper" style="max-width: 632px;">
                     <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: 466px;">
                         <ul class="new" style="width: 6215%; position: relative; transition-duration: 0s; transform: translate3d(-632px, 0px, 0px);">
-                            <li style="float: left; list-style: none; position: relative; width: 316px;" class="bx-clone" aria-hidden="true"><a href="https://maxauto24.com/pr-zadna-chistachka-s-ramo-pl23-11-za-volvo-xc70-2008/" id="item514" class="item"><img data-src="https://maxauto24.com/Images/Items/Medium/2040.jpg" width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 15" title="Гумени стелки Frogum за Nissan HB 200 2013- - 15 - MaxAuto24.com" itemprop="image" class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
-                                    <div class="info">
-                                        <div class="name">Задна чистачка с рамо PL23-11 за Volvo XC70 2008-</div>
-                                        <p>Номер на артикул: <strong>65130</strong></p>
-                                    </div>
-                                    <div class="price">21.99<sub> лв.</sub></div>
-                                    <div class="status"><em class="available"></em>в наличност</div>
-                                    <div class="reating"><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em></div>
-                                    <div class="cleall"></div>
-                                    <div class="buy" data-id="514" data-name="Задна чистачка с рамо PL23-11 за Volvo XC70 2008-" data-price="21.99">Закупи</div>
-                                </a></li>
-                            <li style="float: left; list-style: none; position: relative; width: 316px;" class="bx-clone" aria-hidden="true"><a href="https://maxauto24.com/pr-stelka-polietilenova-za-bagazhnik-rezaw-plast-za-volvo-xc90-2002-2014/" id="item8562" class="item">
-                                    <div class="promotion">-15<sub>%</sub></div>
-                                    <div class="label"><span class="promo">намален</span></div><img data-src="https://maxauto24.com/Images/Items/Medium/31128.jpg" width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 16" title="Гумени стелки Frogum за Nissan HB 200 2013- - 16 - MaxAuto24.com" itemprop="image" class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
-                                    <div class="info">
-                                        <div class="name">Стелка полиетиленова за багажник Rezaw-Plast за VOLVO XC90 2002-2014</div>
-                                        <p>Номер на артикул: <strong>020507</strong></p>
-                                    </div>
-                                    <div class="price">41.05<sub> лв.</sub>
-                                        <p>Вие спестявате <strong>7.24 лв.</strong></p>
-                                    </div>
-                                    <div class="status"><em class="available"></em>в наличност</div>
-                                    <div class="reating"><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em></div>
-                                    <div class="cleall"></div>
-                                    <div class="buy" data-id="8562" data-name="Стелка полиетиленова за багажник Rezaw-Plast за VOLVO XC90 2002-2014" data-price="41.05">Закупи</div>
-                                </a></li>
-                            <li style="float: left; list-style: none; position: relative; width: 316px;" aria-hidden="false"><a href="https://maxauto24.com/pr-magnitna-postavka-za-telefon-1604/" id="item2493" class="item"><img width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 11" title="Гумени стелки Frogum за Nissan HB 200 2013- - 11 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/8684.jpg" style="">
+                           
+                            <li style="float: left; list-style: none; position: relative; width: 300px;  max-width: 316px" aria-hidden="false"><a href="https://maxauto24.com/pr-magnitna-postavka-za-telefon-1604/" id="item2493" class="item"><img width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 11" title="Гумени стелки Frogum за Nissan HB 200 2013- - 11 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/8684.jpg" style="">
                                     <div class="info">
                                         <div class="name">Магнитна поставка за телефон - 1604</div>
                                         <p>Номер на артикул: <strong>44047</strong></p>
@@ -236,7 +213,7 @@
                                     <div class="cleall"></div>
                                     <div class="buy" data-id="2493" data-name="Магнитна поставка за телефон - 1604" data-price="6.99">Закупи</div>
                                 </a></li>
-                            <li style="float: left; list-style: none; position: relative; width: 316px;" aria-hidden="true"><a href="https://maxauto24.com/pr-otvertka-udarna-krastata-d0903/" id="item5107" class="item">
+                            <li style="float: left; list-style: none; position: relative; width: 300px; max-width: 316px" aria-hidden="true"><a href="https://maxauto24.com/pr-otvertka-udarna-krastata-d0903/" id="item5107" class="item">
                                     <div class="promotion">-22<sub>%</sub></div>
                                     <div class="label"><span class="promo">намален</span></div><img width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 12" title="Гумени стелки Frogum за Nissan HB 200 2013- - 12 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/28480.jpg" style="">
                                     <div class="info">
@@ -251,7 +228,7 @@
                                     <div class="cleall"></div>
                                     <div class="buy" data-id="5107" data-name="Отвертка ударна кръстата - D0903" data-price="7.99">Закупи</div>
                                 </a></li>
-                            <li style="float: left; list-style: none; position: relative; width: 316px;" aria-hidden="true"><a href="https://maxauto24.com/pr-gumeni-stelki-frogum-proline-3d-audi-a5-ii-f5-coupe-2016-4-chasti/" id="item7960" class="item">
+                            <li style="float: left; list-style: none; position: relative; width: 300px; max-width: 316px" aria-hidden="true"><a href="https://maxauto24.com/pr-gumeni-stelki-frogum-proline-3d-audi-a5-ii-f5-coupe-2016-4-chasti/" id="item7960" class="item">
                                     <div class="promotion">-15<sub>%</sub></div>
                                     <div class="label"><span class="promo">намален</span></div><img width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 13" title="Гумени стелки Frogum за Nissan HB 200 2013- - 13 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/28785.jpg" style="">
                                     <div class="info">
@@ -266,7 +243,7 @@
                                     <div class="cleall"></div>
                                     <div class="buy" data-id="7960" data-name="Гумени стелки Frogum Proline 3D AUDI A5 II F5 COUPE 2016- 4 ЧАСТИ" data-price="121.032">Закупи</div>
                                 </a></li>
-                            <li style="float: left; list-style: none; position: relative; width: 316px;" aria-hidden="true"><a href="https://maxauto24.com/pr-tasove-za-dzhanti-15-versaco-smart-black/" id="item4798" class="item"><img width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 14" title="Гумени стелки Frogum за Nissan HB 200 2013- - 14 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/18701.jpg" style="">
+                            <li style="float: left; list-style: none; position: relative; width: 300px;  max-width: 316px" aria-hidden="true"><a href="https://maxauto24.com/pr-tasove-za-dzhanti-15-versaco-smart-black/" id="item4798" class="item"><img width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 14" title="Гумени стелки Frogum за Nissan HB 200 2013- - 14 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/18701.jpg" style="">
                                     <div class="info">
                                         <div class="name">Тасове за джанти 15" Versaco Smart - Black</div>
                                         <p>Номер на артикул: <strong>56169</strong></p>
@@ -276,7 +253,7 @@
                                     <div class="reating"><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em></div>
                                     <div class="cleall"></div>
                                 </a></li>
-                            <li style="float: left; list-style: none; position: relative; width: 316px;" aria-hidden="true"><a href="https://maxauto24.com/pr-zadna-chistachka-s-ramo-pl23-11-za-volvo-xc70-2008/" id="item514" class="item"><img width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 15" title="Гумени стелки Frogum за Nissan HB 200 2013- - 15 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/2040.jpg" style="">
+                            <li style="float: left; list-style: none; position: relative; width: 300px;  max-width: 316px" aria-hidden="true"><a href="https://maxauto24.com/pr-zadna-chistachka-s-ramo-pl23-11-za-volvo-xc70-2008/" id="item514" class="item"><img width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 15" title="Гумени стелки Frogum за Nissan HB 200 2013- - 15 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/2040.jpg" style="">
                                     <div class="info">
                                         <div class="name">Задна чистачка с рамо PL23-11 за Volvo XC70 2008-</div>
                                         <p>Номер на артикул: <strong>65130</strong></p>
@@ -287,7 +264,7 @@
                                     <div class="cleall"></div>
                                     <div class="buy" data-id="514" data-name="Задна чистачка с рамо PL23-11 за Volvo XC70 2008-" data-price="21.99">Закупи</div>
                                 </a></li>
-                            <li style="float: left; list-style: none; position: relative; width: 316px;" aria-hidden="true"><a href="https://maxauto24.com/pr-stelka-polietilenova-za-bagazhnik-rezaw-plast-za-volvo-xc90-2002-2014/" id="item8562" class="item">
+                            <li style="float: left; list-style: none; position: relative; width: 300px;  max-width: 316px" aria-hidden="true"><a href="https://maxauto24.com/pr-stelka-polietilenova-za-bagazhnik-rezaw-plast-za-volvo-xc90-2002-2014/" id="item8562" class="item">
                                     <div class="promotion">-15<sub>%</sub></div>
                                     <div class="label"><span class="promo">намален</span></div><img width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 16" title="Гумени стелки Frogum за Nissan HB 200 2013- - 16 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/31128.jpg" style="">
                                     <div class="info">
@@ -302,7 +279,7 @@
                                     <div class="cleall"></div>
                                     <div class="buy" data-id="8562" data-name="Стелка полиетиленова за багажник Rezaw-Plast за VOLVO XC90 2002-2014" data-price="41.05">Закупи</div>
                                 </a></li>
-                            <li style="float: left; list-style: none; position: relative; width: 316px;" class="bx-clone" aria-hidden="true"><a href="https://maxauto24.com/pr-magnitna-postavka-za-telefon-1604/" id="item2493" class="item"><img data-src="https://maxauto24.com/Images/Items/Medium/8684.jpg" width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 11" title="Гумени стелки Frogum за Nissan HB 200 2013- - 11 - MaxAuto24.com" itemprop="image" class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
+                            <li style="float: left; list-style: none; position: relative; width: 300px;  max-width: 316px" class="bx-clone" aria-hidden="true"><a href="https://maxauto24.com/pr-magnitna-postavka-za-telefon-1604/" id="item2493" class="item"><img data-src="https://maxauto24.com/Images/Items/Medium/8684.jpg" width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 11" title="Гумени стелки Frogum за Nissan HB 200 2013- - 11 - MaxAuto24.com" itemprop="image" class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
                                     <div class="info">
                                         <div class="name">Магнитна поставка за телефон - 1604</div>
                                         <p>Номер на артикул: <strong>44047</strong></p>
@@ -313,7 +290,7 @@
                                     <div class="cleall"></div>
                                     <div class="buy" data-id="2493" data-name="Магнитна поставка за телефон - 1604" data-price="6.99">Закупи</div>
                                 </a></li>
-                            <li style="float: left; list-style: none; position: relative; width: 316px;" class="bx-clone" aria-hidden="true"><a href="https://maxauto24.com/pr-otvertka-udarna-krastata-d0903/" id="item5107" class="item">
+                            <li style="float: left; list-style: none; position: relative; width: 300px; max-width: 316px" class="bx-clone" aria-hidden="true"><a href="https://maxauto24.com/pr-otvertka-udarna-krastata-d0903/" id="item5107" class="item">
                                     <div class="promotion">-22<sub>%</sub></div>
                                     <div class="label"><span class="promo">намален</span></div><img data-src="https://maxauto24.com/Images/Items/Medium/28480.jpg" width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 12" title="Гумени стелки Frogum за Nissan HB 200 2013- - 12 - MaxAuto24.com" itemprop="image" class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
                                     <div class="info">
@@ -332,7 +309,7 @@
                     </div>
                     <div class="bx-controls"></div>
                 </div>
-            </article>
+            </article> 
             <div class="cleall"></div>
         </span>
     </section>

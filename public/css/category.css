@@ -860,6 +860,37 @@ a.button.max {
   color: #FFF !important;
 }
 
+#morebrands span {
+  display: none !important;
+  font-size: 12px !important;
+}
+
+#morebrands {
+  display: flex !important;
+  align-items: baseline;
+}
+
+#morebrands .show-m.show {
+  display: block !important;
+}
+
+#morebrands .hide-m.hide {
+  display: block !important;
+}
+
+#morecatdesc span {
+  display: none !important;
+  font-size: 12px !important;
+}
+
+#morecatdesc .show-mes.show {
+  display: block !important;
+}
+
+#morecatdesc .hide-mes.hide {
+  display: block !important;
+}
+
 /*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
 @media only screen and (max-width: 1000px) {
   a.item {
