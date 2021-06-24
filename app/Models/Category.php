@@ -31,6 +31,11 @@ class Category extends Model
         return $this->belongsTo(Type::class, 'type');
     }
 
+    public function parent()
+    {
+        return $this->belongsTo(Category::class, 'sub');
+    }
+
     public function children()
     {
         return $this->hasMany(Category::class, 'sub')->published()->orderBy('sort');
