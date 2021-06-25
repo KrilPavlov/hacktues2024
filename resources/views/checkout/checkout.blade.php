@@ -170,12 +170,39 @@
                                                     </div>
                                 </div>
                     </div>
+
+                    <div class="purchase-details d-block d-md-none mt-5">
+                        <div class="sum">
+                            <p>Обща сума:</p>
+                            <span>9.99 лв.</span>
+                        </div>
+                        <div class="delivery-price">
+                            <div>
+                                <p>Доставка:</p>
+                                <span>6.50 лв.</span>
+                            </div>
+                            <p class="sm-text">Доставка до адрес от Speedy </p>
+                        </div>
+                        <div class="vat">
+                            <p>ДДС 20% (включено):</p>
+                            <span>4.50 лв.</span>
+                        </div>
+                        <span class="border-line"></span>
+                        <div class="total-price">
+                            <p>Крайно салдо:</p>
+                            <span>32.50 лв.</span>
+                        </div>
+                        <div class="checkbox-cont">
+                            <input type="checkbox" id="privacy-policy">
+                            <label for="privacy-policy">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
+                        </div>
+                        <button class="primary-btn" type="submit">Финализирай поръчката</button>
+                    </div>
                 </div>
                 <div class="col-lg-4">
                     <div class="basket">
                         <div class="header-basket">
                             <h4>Преглед на количката</h4>
-                            <i class="close d-block d-lg-none"></i>
                         </div>
                         <div class="items-container">
                             <div class="single-item">
@@ -306,51 +333,49 @@
                     <div class="slider-products">
 
                         <div class="single-item">
-                        <div>
-                            <div class="image-container">
-                                <img src="{{ asset('images/cart-image.png') }}" alt="">
-                            </div>
-                            <div class="details">
-                                <p>Комплект Ветробрани за BMW x3 e83 5 врати (2003-2010) - 4 броя в комплект</p>
-                                <div class="price">
-                                    <p>Цена: </p><span> 9.99</span>
+                            <div>
+                                <div class="image-container">
+                                    <img src="{{ asset('images/cart-image.png') }}" alt="">
+                                </div>
+                                <div class="details">
+                                    <p>Комплект Ветробрани за BMW x3 e83 5 врати (2003-2010) - 4 броя в комплект</p>
+                                    <div class="price">
+                                        <p>Цена: </p><span> 9.99</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
                             <a class="primary-btn outline" href="javascript:;">Добави</a>
                         </div>
                         <div class="single-item">
-                        <div>
-                            <div class="image-container">
-                                <img src="{{ asset('images/cart-image.png') }}" alt="">
-                            </div>
-                            <div class="details">
-                                <p>Комплект Ветробрани за BMW x3 e83 5 врати (2003-2010) - 4 броя в комплект</p>
-                                <div class="price">
-                                    <p>Цена: </p><span> 9.99</span>
+                            <div>
+                                <div class="image-container">
+                                    <img src="{{ asset('images/cart-image.png') }}" alt="">
+                                </div>
+                                <div class="details">
+                                    <p>Комплект Ветробрани за BMW x3 e83 5 врати (2003-2010) - 4 броя в комплект</p>
+                                    <div class="price">
+                                        <p>Цена: </p><span> 9.99</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
                             <a class="primary-btn outline" href="javascript:;">Добави</a>
                         </div>
                         <div class="single-item">
-                        <div>
-                            <div class="image-container">
-                                <img src="{{ asset('images/cart-image.png') }}" alt="">
-                            </div>
-                            <div class="details">
-                                <p>Комплект Ветробрани за BMW x3 e83 5 врати (2003-2010) - 4 броя в комплект</p>
-                                <div class="price">
-                                    <p>Цена: </p><span> 9.99</span>
+                            <div>
+                                <div class="image-container">
+                                    <img src="{{ asset('images/cart-image.png') }}" alt="">
+                                </div>
+                                <div class="details">
+                                    <p>Комплект Ветробрани за BMW x3 e83 5 врати (2003-2010) - 4 броя в комплект</p>
+                                    <div class="price">
+                                        <p>Цена: </p><span> 9.99</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
                             <a class="primary-btn outline" href="javascript:;">Добави</a>
                         </div>
-
                     </div>
-
-                    <div class="purchase-details">
+                    <div class="purchase-details d-none d-md-block">
                         <div class="sum">
                             <p>Обща сума:</p>
                             <span>9.99 лв.</span>

@@ -52,6 +52,22 @@ $(document).ready( function() {
   $(".category").on( "click", function() {
     $(this).toggleClass('active')
   })
+
+  $("#morecatdesc").on( "click", function() {
+    $(".categorydescription").toggleClass('cut')
+    $('.hide-mes').toggleClass('hide')
+    $('.show-mes').toggleClass('show')
+  })
+  $("#morebrands").on( "click", function() {
+    $('.height').toggleClass('cut')
+    $('.hide-m').toggleClass('hide')
+    $('.show-m').toggleClass('show')
+  })
+
+  
+
+
+
   // hamburger menu
   const menuBtn = document.querySelector('.menu-btn');
   let menuOpen = false;
@@ -115,9 +131,15 @@ $('.basket').hover(function() {
     }
 })
 
+// Tabs 
+  if ($(".tabs").length > 0) {
+      var b = $(".content").length > 0 ? $(".content:first").attr("data-id") : "";
+      b.length > 0 ? $("#lastab").length > 0 ? actualWidth > 800 && $("#tabtn" + b).addClass("select") : $("#tabtn" + b).addClass("select") : $("#lastab").length > 0 ? actualWidth > 800 && $(".tabs a:first").addClass("select") : $(".tabs a:first").addClass("select"), $("#lastab").length > 0 ? actualWidth > 800 && $(".content:first").show() : $(".content:first").show(), $(".tabs a").click(function () {
+          return $(".tabs a").removeClass("select"), $(".content").hide(), $(this).addClass("select"), $($(this).attr("href")).fadeIn(), !1
+      })
+  }
+
 //   Slider
-
-
 $('.slider-products').slick({
   nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
   prevArrow: '<div class="arrow-con prev"><i class="arrow left"></i> </div>',

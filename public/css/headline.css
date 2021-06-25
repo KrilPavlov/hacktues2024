@@ -146,6 +146,10 @@ section.headline h1 {
     font-size: 24px;
     line-height: 28px;
   }
+
+  section.headline {
+    margin-bottom: 1rem !important;
+  }
 }
 @font-face {
   font-family: "OpenSansLight";

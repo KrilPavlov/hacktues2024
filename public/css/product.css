@@ -4,6 +4,25 @@
   margin: 0;
 }
 
+#details input:not([type=checkbox]), textarea {
+  width: calc(100% - 30px);
+  height: 38px;
+  display: block;
+  position: relative;
+  background-color: #E6E6E6 !important;
+  border: none;
+  font-family: "OpenSansLight" !important;
+  font-size: 12px !important;
+  color: #666;
+  text-decoration: none;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: none;
+  line-height: 38px !important;
+  padding: 0 15px !important;
+  margin: 0 0 15px !important;
+}
+
 .clear {
   height: 0;
   display: block;
@@ -51,7 +70,7 @@ a.button {
   background-color: #c30027;
   font-family: "OpenSansLight";
   font-size: 12px;
-  color: #FFF;
+  color: #FFF !important;
   text-decoration: none;
   text-transform: uppercase;
   font-weight: 400;
@@ -96,7 +115,7 @@ ul {
 }
 
 ul li {
-  list-style-image: url(https://maxauto24.com/Images/Icons/ulli.png);
+  list-style-image: url(https://maxauto24.com/Images/Icons/ulli.png) !important;
   padding: 0;
   margin: 0;
 }
@@ -198,10 +217,10 @@ div.checkbox label:after {
   width: 12px;
   height: 8px;
   position: absolute;
-  top: 5px;
-  left: 5px;
+  top: 6px;
+  left: 7px;
   background: transparent;
-  border: 3px solid #333;
+  border: 3px solid #c30027;
   border-top: none;
   border-right: none;
   -ms-filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
@@ -268,7 +287,7 @@ a.item:nth-of-type(5n + 1) {
 }
 
 a.item img {
-  width: 100%;
+  width: 95%;
   max-width: 100%;
   display: block;
   padding: 0;
@@ -788,6 +807,9 @@ section.page div.rside span.sku {
 section.page div.rside div.description {
   padding: 0;
   margin: 15px 0 0;
+  font-family: "OpenSansLight";
+  font-size: 14px;
+  color: #666;
 }
 
 section.page span.status {
@@ -833,6 +855,8 @@ section.page a.reviews p {
   vertical-align: middle;
   padding: 0;
   margin: 0 0 0 5px;
+  color: #666;
+  font-size: 12px;
 }
 
 section.page a.reviews em {
@@ -870,6 +894,8 @@ section.page div.rside .price span {
   float: left;
   padding: 0;
   margin: 0;
+  font-size: 12px;
+  color: #666;
 }
 
 section.page div.rside .price span.actual {
@@ -934,6 +960,7 @@ section.page div.brand p {
   line-height: 16px;
   padding: 20px 0 0;
   margin: 0;
+  color: #666;
 }
 
 section.page div.brand p a {
@@ -941,6 +968,8 @@ section.page div.brand p a {
   color: #c30027;
   padding: 0;
   margin: 0 0 0 5px;
+  font-size: 12px;
+  color: #c30027 !important;
 }
 
 section.page div.brand p a em {
@@ -976,7 +1005,7 @@ section.page div.action a.btn {
   background-color: #d12549;
   font-family: "OpenSansSemiBold";
   font-size: 14px;
-  color: #FFF;
+  color: #FFF !important;
   text-decoration: none;
   font-weight: 400;
   font-style: normal;
@@ -991,6 +1020,7 @@ section.page div.action a.btn {
 section.page div.action a.btn:hover {
   background-color: #c30027;
   text-decoration: none;
+  color: #FFF;
 }
 
 section.page div.action a.button {
@@ -1000,7 +1030,7 @@ section.page div.action a.button {
   background-color: #079124;
   font-family: "OpenSansSemiBold";
   font-size: 14px;
-  color: #FFF;
+  color: #FFF !important;
   text-decoration: none;
   font-weight: 400;
   font-style: normal;
@@ -1040,7 +1070,7 @@ section.page a.like em {
 }
 
 section.page a.like.no {
-  color: #000;
+  color: #666 !important;
   text-decoration: none;
 }
 
@@ -1050,7 +1080,7 @@ section.page a.like.no em {
 }
 
 section.page a.like:hover {
-  color: #c30027;
+  color: #c30027 !important;
   text-decoration: none;
 }
 
@@ -1065,6 +1095,7 @@ section.page a.share {
   text-align: center;
   padding: 0;
   margin: 15px 0 0;
+  color: #666 !important;
 }
 
 section.page a.share em {
@@ -1079,7 +1110,7 @@ section.page a.share em {
 }
 
 section.page a.share:hover {
-  color: #c30027;
+  color: #c30027 !important;
   text-decoration: none;
 }
 
@@ -1090,6 +1121,7 @@ section.page div.support {
   line-height: 16px;
   padding: 15px 0 0;
   margin: 15px 0 0;
+  color: #666;
 }
 
 section.page div.support p {
@@ -1098,6 +1130,8 @@ section.page div.support p {
   vertical-align: middle;
   padding: 0;
   margin: 0 5px;
+  color: #666;
+  font-size: 12px;
 }
 
 section.page div.support img {
@@ -1281,6 +1315,7 @@ section.page div.help article.three p {
 section.page div.help article span {
   display: inline-block;
   vertical-align: middle;
+  font-size: 12px;
 }
 
 section.page div.help article.one strong {
@@ -1384,12 +1419,12 @@ section.page article div.h3 span .prevs, section.page article div.h3 span .nexts
 
 section.page article div.h3 span .prevs a, section.page article div.h3 span .nexts a {
   font-size: 26px;
-  color: #9e9e9e;
+  color: #9e9e9e !important;
   text-decoration: none;
 }
 
 section.page article div.h3 span .prevs a:hover, section.page article div.h3 span .nexts a:hover {
-  color: #a90e13;
+  color: #a90e13 !important;
   text-decoration: none;
 }
 
@@ -1626,6 +1661,17 @@ div.tellpopup label.txt {
   section.page article div.h3 {
     font-size: 16px;
   }
+
+  section.page div.lside .box .bx-wrapper .bx-viewport {
+    width: 100%;
+    height: 100% !important;
+  }
+
+  .bx-viewport ul li {
+    width: 100% !important;
+    max-width: 360px !important;
+    margin: 0 !important;
+  }
 }
 @media only screen and (max-width: 550px) {
   section.page div.lside .box {
@@ -1670,7 +1716,7 @@ div.tellpopup label.txt {
   section.page div.tabs a.select {
     background-color: #c30027;
     border-bottom: none;
-    color: #FFF;
+    color: #FFF !important;
   }
 }
 @media only screen and (max-width: 450px) {
@@ -1763,4 +1809,176 @@ div.tellpopup label.txt {
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+}
+/* CSS Document */
+.bx-wrapper {
+  position: relative;
+  padding: 0;
+  touch-action: pan-y;
+}
+
+.bx-wrapper img {
+  max-width: 100%;
+  display: block;
+}
+
+.bxslider {
+  margin: 0;
+  padding: 0;
+}
+
+ul.bxslider {
+  list-style: none;
+}
+
+.bx-viewport {
+  transform: translatez(0);
+}
+
+.bx-wrapper .bx-controls-auto,
+.bx-wrapper .bx-pager {
+  position: absolute;
+  bottom: -30px;
+  width: 100%;
+}
+
+.bx-wrapper .bx-loading {
+  min-height: 50px;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+}
+
+.bx-wrapper .bx-pager {
+  text-align: center;
+  font-size: 0.85em;
+  font-family: Arial;
+  font-weight: 700;
+  color: #666;
+  padding-top: 20px;
+}
+
+.bx-wrapper .bx-pager.bx-default-pager a {
+  background: #666;
+  text-indent: -9999px;
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+  outline: 0;
+  border-radius: 5px;
+}
+
+.bx-wrapper .bx-pager.bx-default-pager a.active,
+.bx-wrapper .bx-pager.bx-default-pager a:focus,
+.bx-wrapper .bx-pager.bx-default-pager a:hover {
+  background: #000;
+}
+
+.bx-wrapper .bx-controls-auto .bx-controls-auto-item,
+.bx-wrapper .bx-pager-item {
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.bx-wrapper .bx-pager-item {
+  font-size: 0;
+  line-height: 0;
+}
+
+.bx-wrapper .bx-prev {
+  left: 10px;
+}
+
+.bx-wrapper .bx-prev:focus,
+.bx-wrapper .bx-prev:hover {
+  background-position: 0 0;
+}
+
+.bx-wrapper .bx-next {
+  right: 10px;
+}
+
+.bx-wrapper .bx-next:focus,
+.bx-wrapper .bx-next:hover {
+  background-position: -43px 0;
+}
+
+.bx-wrapper .bx-controls-direction a {
+  position: absolute;
+  top: 50%;
+  margin-top: -16px;
+  outline: 0;
+  width: 32px;
+  height: 32px;
+  text-indent: -9999px;
+  z-index: 9999;
+}
+
+.bx-wrapper .bx-controls-direction a.disabled {
+  display: none;
+}
+
+.bx-wrapper .bx-controls-auto {
+  text-align: center;
+}
+
+.bx-wrapper .bx-controls-auto .bx-start {
+  display: block;
+  text-indent: -9999px;
+  width: 10px;
+  height: 11px;
+  outline: 0;
+  margin: 0 3px;
+}
+
+.bx-wrapper .bx-controls-auto .bx-start.active,
+.bx-wrapper .bx-controls-auto .bx-start:focus,
+.bx-wrapper .bx-controls-auto .bx-start:hover {
+  background-position: -86px 0;
+}
+
+.bx-wrapper .bx-controls-auto .bx-stop {
+  display: block;
+  text-indent: -9999px;
+  width: 9px;
+  height: 11px;
+  outline: 0;
+  margin: 0 3px;
+}
+
+.bx-wrapper .bx-controls-auto .bx-stop.active,
+.bx-wrapper .bx-controls-auto .bx-stop:focus,
+.bx-wrapper .bx-controls-auto .bx-stop:hover {
+  background-position: -86px -33px;
+}
+
+.bx-wrapper .bx-controls.bx-has-controls-auto.bx-has-pager .bx-pager {
+  text-align: left;
+  width: 80%;
+}
+
+.bx-wrapper .bx-controls.bx-has-controls-auto.bx-has-pager .bx-controls-auto {
+  right: 0;
+  width: 35px;
+}
+
+.bx-wrapper .bx-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #666;
+  background: rgba(80, 80, 80, 0.75);
+  width: 100%;
+}
+
+.bx-wrapper .bx-caption span {
+  color: #fff;
+  font-family: Arial;
+  display: block;
+  font-size: 0.85em;
+  padding: 10px;
 }
