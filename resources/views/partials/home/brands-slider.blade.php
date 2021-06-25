@@ -23,7 +23,7 @@
                         </div>
                         <div class="listing">
                             @foreach($brandsGroup as $brand)
-                                <a href="#">{{ $brand->name }}</a>
+                                <a href="{{ route('compatibility', ['brand' => $brand->url]) }}">{{ $brand->name }}</a>
                             @endforeach
                         </div>
                     </div>

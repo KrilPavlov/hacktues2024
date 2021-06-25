@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/savmestimost/{brand?}/{brand_model?}/{brand_model_year?}', [CompatabilityController::class, 'index']);
+Route::get('/savmestimost/{brand?}/{brand_model?}/{brand_model_year?}', [CompatabilityController::class, 'index'])->name('compatibility');
 
 Route::get('/checkout', function () {
     return view('checkout.checkout');
