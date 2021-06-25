@@ -9,8 +9,8 @@
 <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/lazyload@2.0.0-rc.2/lazyload.js"></script> 
- 
+<script src="https://cdn.jsdelivr.net/npm/lazyload@2.0.0-rc.2/lazyload.js"></script>
+
 <!-- Custom js  -->
 <script src="{{ asset('js/sliders.js') }}"></script>
 
@@ -19,33 +19,45 @@
         <div class="breadcrumbs">
             <span class="count">
                 <ul>
-                    <li><a href="https://maxauto24.com/">Начало</a>
+                    <li>
+                        <a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
-                    <li><a href="https://maxauto24.com/produkti/">Продукти</a>
+                    <li>
+                        <a href="{{ route('products') }}">Продукти</a>
                         <p></p>
                     </li>
-                    <li>Гумени стелки Frogum за Nissan HB 200 2013-</li>
+                    <li>{{ $item->name }}</li>
                 </ul>
             </span>
         </div>
         <span class="count">
-            <h1><strong>Гумени стелки Frogum за Nissan HB 200 2013-</strong></h1>
+            <h1><strong>{{ $item->name }}</strong></h1>
         </span>
     </section>
     <section class="page" itemscope="">
-        <meta content="https://maxauto24.com/pr-gumeni-stelki-frogum-za-nissan-hb-200-2013/" itemprop="url">
+        <meta content="{{ url()->current() }}" itemprop="url">
         <span class="count">
             <div class="lside">
                 <div class="box">
-                    <div class="label"><span class="promo">намален</span><span class="top" style="background-color:#FFFFFF;"></span></div>
+                    <div class="label">
+                        <span class="promo">намален</span>
+                        <span class="top" style="background-color:#FFFFFF;"></span></div>
                     <div class="bx-wrapper" style="max-width: 100%;">
                         <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: 597px;">
                             <ul id="images" style="width: 4215%; position: relative; transition-duration: 0s; transform: translate3d(0px, 0px, 0px);">
-                                <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="false"><img width="700px" height="700px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 1" title="Гумени стелки Frogum за Nissan HB 200 2013- - 1 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Big/35269.jpg" style=""></li>
-                                <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="true"><img width="700px" height="700px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 3" title="Гумени стелки Frogum за Nissan HB 200 2013- - 3 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Big/35270.jpg" style=""></li>
-                                <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="true"><img width="700px" height="700px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 5" title="Гумени стелки Frogum за Nissan HB 200 2013- - 5 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Big/35271.jpg" style=""></li>
-                                <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="true"><img data-src="https://maxauto24.com/Images/Items/Big/35272.jpg" width="700px" height="700px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 7" title="Гумени стелки Frogum за Nissan HB 200 2013- - 7 - MaxAuto24.com" itemprop="image" class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="></li>
+                                <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="false">
+                                    <img width="700px" height="700px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 1" title="Гумени стелки Frogum за Nissan HB 200 2013- - 1 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Big/35269.jpg" style="">
+                                </li>
+                                <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="true">
+                                    <img width="700px" height="700px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 3" title="Гумени стелки Frogum за Nissan HB 200 2013- - 3 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Big/35270.jpg" style="">
+                                </li>
+                                <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="true">
+                                    <img width="700px" height="700px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 5" title="Гумени стелки Frogum за Nissan HB 200 2013- - 5 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Big/35271.jpg" style="">
+                                </li>
+                                <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="true">
+                                    <img data-src="https://maxauto24.com/Images/Items/Big/35272.jpg" width="700px" height="700px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 7" title="Гумени стелки Frogum за Nissan HB 200 2013- - 7 - MaxAuto24.com" itemprop="image" class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
+                                </li>
                             </ul>
                         </div>
                         <div class="bx-controls"></div>
@@ -64,28 +76,52 @@
                     </a></div>
                 <div class="cleall"></div>
             </div>
-            <div class="rside"><span class="sku" itemprop="sku">515275</span>
-                <div class="fb-like fb_iframe_widget" data-href="https://maxauto24.com/pr-gumeni-stelki-frogum-za-nissan-hb-200-2013/" data-layout="button" data-action="like" data-size="small" data-show-faces="true" fb-xfbml-state="rendered" fb-iframe-plugin-query="action=like&amp;app_id=570833946803966&amp;container_width=465&amp;href=https%3A%2F%2Fmaxauto24.com%2Fpr-gumeni-stelki-frogum-za-nissan-hb-200-2013%2F&amp;layout=button&amp;locale=en_US&amp;sdk=joey&amp;show_faces=true&amp;size=small"><span style="vertical-align: bottom; width: 60px; height: 28px;"><iframe name="f3074e3cde986d8" width="1000px" height="1000px" data-testid="fb:like Facebook Social Plugin" title="fb:like Facebook Social Plugin" frameborder="0" allowtransparency="true" allowfullscreen="true" scrolling="no" allow="encrypted-media" src="https://www.facebook.com/v5.0/plugins/like.php?action=like&amp;app_id=570833946803966&amp;channel=https%3A%2F%2Fstaticxx.facebook.com%2Fx%2Fconnect%2Fxd_arbiter%2F%3Fversion%3D46%23cb%3Dfd889aaaf22f1%26domain%3Dmaxauto24.com%26origin%3Dhttps%253A%252F%252Fmaxauto24.com%252Ff2754dc3947105%26relation%3Dparent.parent&amp;container_width=465&amp;href=https%3A%2F%2Fmaxauto24.com%2Fpr-gumeni-stelki-frogum-za-nissan-hb-200-2013%2F&amp;layout=button&amp;locale=en_US&amp;sdk=joey&amp;show_faces=true&amp;size=small" style="border: none; visibility: visible; width: 60px; height: 28px;" class=""></iframe></span></div><span class="status"><em class="available"></em>в наличност</span><a class="reviews"><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><br>
+            <div class="rside">
+                <span class="sku" itemprop="sku">{{ $item->code }}</span>
+                <div class="fb-like" data-href="{{ url()->current() }}" data-layout="button" data-action="like" data-size="small" data-show-faces="true"></div>
+                <span class="status">
+                    <em class="available"></em>в наличност
+                </span>
+                <a class="reviews">
+                    <em class="null"></em>
+                    <em class="null"></em>
+                    <em class="null"></em>
+                    <em class="null"></em>
+                    <em class="null"></em>
+                    <br>
                     <p>Оценка 0 от 0 гласа.</p>
                 </a>
                 <div class="cleall"></div>
                 <div class="price">
-                    <input type="hidden" id="price" value="42"><input type="hidden" id="promo" value="35.7">
-                    <meta itemprop="price" content="35.70">
-                    <span id="p1" class="actual">35.70 лв.</span>
+                    <input type="hidden" id="price" value="{{ $item->price }}">
+                    @if($item->hasPromo())
+                    <input type="hidden" id="promo" value="{{ $item->promo }}">
+                    <meta itemprop="price" content="{{ number_format($item->promo, 2) }}">
+                    <span id="p1" class="actual">{{ number_format($item->promo, 2) }} лв.</span>
                     <span id="p2" class="old">
-                        <p></p>42.00 лв.
+                        <p></p>{{ number_format($item->price, 2) }} лв.
                     </span>
-                    <span id="p3" class="discount">Отстъпка: <strong>15%</strong><br>Спестявате: <strong>6.30 лв.</strong></span>
+                    <span id="p3" class="discount">Отстъпка: <strong>{{ $item->getPromoPercent() }}%</strong><br>Спестявате: <strong>{{ $item->getPromoDifference() }} лв.</strong></span>
+                    @else
+                        <meta itemprop="price" content="{{ number_format($item->price, 2) }}" />
+                        <span id="p1" class="actual">{{ number_format($item->price, 2) }} лв.</span>
+                    @endif
                     <div class="clear"></div>
                 </div>
-                <div class="brand"><img width="170px" height="95px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 9" title="Гумени стелки Frogum за Nissan HB 200 2013- - 9 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Brands/2.png" style="">
-                    <p><strong>Frogum</strong>FROGUM е производител на аксесоари за леки, лекотоварни автомобили и ...<a href="https://maxauto24.com/proizvoditeli/frogum-2/">виж<em></em></a></p>
+                @if($item->brand)
+                <div class="brand">
+                    <img width="170px" height="95px" alt="{{ $item->name }} - 9" title="{{ $item->name }} - 9 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Brands/2.png" style="">
+                    <p><strong>{{ $item->brand->name }}</strong>{{ $item->brand->getTextCutted() }}<a href="{{ route('manufacturers.show', $item->brand->url) }}">виж<em></em></a></p>
                     <div class="clear"></div>
                 </div>
-                <div class="description">Гумени стелки за Nissan HB 200 2013-. Изключително добро качество на изработка и перфектно пасване за Вашият модел автомобил.</div><small id="result"></small>
-                <div class="action"><a id="call" dir="9737" data-name="Гумени стелки Frogum за Nissan HB 200 2013-" class="btn">Бърза поръчка</a>
-                    <a id="buy" dir="9737" data-name="Гумени стелки Frogum за Nissan HB 200 2013-" class="button">Закупи</a>
+                @endif
+                @if($item->text)
+                <div class="description">{{ $item->text }}</div>
+                @endif
+                <small id="result"></small>
+                <div class="action">
+                    <a id="call" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn">Бърза поръчка</a>
+                    <a id="buy" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button">Закупи</a>
                     <div class="clear"></div>
                 </div>
                 <div id="tellform" class="tellpopup">
@@ -95,13 +131,20 @@
                         <input type="text" id="tellmail" placeholder="E-mail">
                         <hr>
                         <strong>Общи условия: </strong><br>
-                        <div class="checkbox"><input type="checkbox" id="tellaccept" name="check"><label id="checkbox" for="tellaccept"></label></div>
+                        <div class="checkbox">
+                            <input type="checkbox" id="tellaccept" name="check">
+                            <label id="checkbox" for="tellaccept"></label>
+                        </div>
                         <label for="tellaccept" class="txt">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за вътрешно ползване.<br>Съгласявам се със законовите норми съгласно ЗЗП и GDPR.</label>
                         <div class="clear"></div>
                         <small id="tellresult"></small>
-                        <a id="tellsend" rel="9737" class="btn">Изпрати</a>
+                        <a id="tellsend" rel="{{ $item->id }}" class="btn">Изпрати</a>
                     </div>
-                </div><a rev="9737" class="like no"><em></em>Харесай продукта</a><a href="javascript:;" class="share" data-fancybox="share" data-src="#share"><em></em>Сподели продукта</a>
+                </div>
+                <a rev="{{ $item->id }}" class="like no"><em></em>Харесай продукта</a>
+                <a href="javascript:;" class="share" data-fancybox="share" data-src="#share">
+                    <em></em>Сподели продукта
+                </a>
                 <div id="share" class="shere">
                     <span data-link="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fmaxauto24.com%2Fpr-gumeni-stelki-frogum-za-nissan-hb-200-2013%2F&amp;t=%D0%93%D1%83%D0%BC%D0%B5%D0%BD%D0%B8%20%D1%81%D1%82%D0%B5%D0%BB%D0%BA%D0%B8%20Frogum%20%D0%B7%D0%B0%20Nissan%20HB%20200%202013-" target="_blank" class="social-link facebook">
                         <p></p>Facebook
@@ -118,9 +161,12 @@
                 </div>
                 <div class="clear"></div>
                 <div class="support">
-                    <img width="65px" height="65px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 10" title="Гумени стелки Frogum за Nissan HB 200 2013- - 10 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Support/5.jpg" style="">
-                    <strong>Имате въпроси?</strong>Попитайте специалистите ни:<br><a href="tel:070050006" class="telephone">070050006</a>
-                    <p>или</p><a href="//www.facebook.com/MaxAuto24/" target="_blank" class="facebook">Facebook</a><a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Massenger</a>
+                    <img width="65px" height="65px" alt="{{ $item->name }} - 10" title="{{ $item->name }} - 10 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Support/5.jpg" style="">
+                    <strong>Имате въпроси?</strong>Попитайте специалистите ни:<br>
+                    <a href="tel:070050006" class="telephone">070050006</a>
+                    <p>или</p>
+                    <a href="//www.facebook.com/MaxAuto24/" target="_blank" class="facebook">Facebook</a>
+                    <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Massenger</a>
                 </div>
             </div>
             <div class="cleall"></div>
@@ -201,7 +247,7 @@
                 <div class="bx-wrapper" style="max-width: 632px;">
                     <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: 466px;">
                         <ul class="new" style="width: 6215%; position: relative; transition-duration: 0s; transform: translate3d(-632px, 0px, 0px);">
-                           
+
                             <li style="float: left; list-style: none; position: relative; width: 300px;  max-width: 316px" aria-hidden="false"><a href="https://maxauto24.com/pr-magnitna-postavka-za-telefon-1604/" id="item2493" class="item"><img width="244px" height="244px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 11" title="Гумени стелки Frogum за Nissan HB 200 2013- - 11 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/8684.jpg" style="">
                                     <div class="info">
                                         <div class="name">Магнитна поставка за телефон - 1604</div>
@@ -309,7 +355,7 @@
                     </div>
                     <div class="bx-controls"></div>
                 </div>
-            </article> 
+            </article>
             <div class="cleall"></div>
         </span>
     </section>

@@ -49,7 +49,7 @@ class Item extends Model
         return $this->hasMany(ItemMedia::class, 'item');
     }
 
-    public function manufacturer()
+    public function brand()
     {
         return $this->belongsTo(Brand::class, 'manufacturer');
     }

@@ -28,6 +28,11 @@ Route::get('/checkout', function () {
 })->name('checkout');
 
 
+Route::get('/produkti', [ItemController::class, 'index'])->name('products');
+Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufacturers.index');
+Route::get('/proizvoditeli/{brand?}', [BrandController::class, 'show'])->name('manufacturers.show');
+
+
 Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
 Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*')->name('items.show');
 
