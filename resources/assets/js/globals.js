@@ -53,6 +53,15 @@ $(document).ready( function() {
     $(this).toggleClass('active')
   })
 
+
+  $("#more").on( "click", function() {
+    $(this).toggleClass('active')
+    $("#all.content").toggleClass('active')
+  })
+  $("#scount").on( "click", function() {
+    $("#content.content").toggleClass('active')
+  })
+
   $("#morecatdesc").on( "click", function() {
     $(".categorydescription").toggleClass('cut')
     $('.hide-mes').toggleClass('hide')

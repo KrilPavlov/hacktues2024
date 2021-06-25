@@ -9045,9 +9045,10 @@ input[type=checkbox]:focus {
 }
 #brands-sliders .brands-carousel .img-cont a img {
   height: 100%;
-  width: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  width: 90%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  margin: 0 auto;
 }
 #brands-sliders .brands-carousel .slick-list {
   position: relative;

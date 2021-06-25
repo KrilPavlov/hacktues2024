@@ -27,6 +27,18 @@ Route::get('/checkout', function () {
     return view('checkout.checkout');
 })->name('checkout');
 
+Route::get('/index', function () {
+    return view('brands.index');
+})->name('index');
+
+Route::get('/models', function () {
+    return view('brands.models');
+})->name('models');
+
+Route::get('/years', function () {
+    return view('brands.years');
+})->name('years');
+
 
 Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
 Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*')->name('items.show');
