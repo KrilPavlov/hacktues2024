@@ -86,6 +86,47 @@
 
     <!-- Custom JS -->
     <script src="{{ asset('js/globals.js') }}"></script>
+
+    <script>
+        @if(true)
+            document.oncontextmenu = new Function("return false;");
+        @endif
+        var loadDeferredStyles = function(){
+            var addStylesNode = document.getElementById("deferred-styles");
+            var replacement = document.createElement("div");
+            replacement.innerHTML = addStylesNode.textContent;
+            document.body.appendChild(replacement)
+            addStylesNode.parentElement.removeChild(addStylesNode);
+        };
+
+        var raf = window.requestAnimationFrame || window.mozRequestAnimationFrame || window.webkitRequestAnimationFrame || window.msRequestAnimationFrame;
+        if(raf) raf(function(){ window.setTimeout(loadDeferredStyles, 0); });
+        else window.addEventListener("load", loadDeferredStyles);
+    </script>
+
+    <script src="https://jobboxpro.com/js/counter.js"></script>
+    <script>
+        $(document).ready(function() {
+            setTimeout(loadFb, 5000)
+
+            function loadFb() {
+                window.fbAsyncInit = function(){
+                    FB.init({ appId : "570833946803966", cookie : true, xfbml : true, version : "v5.0" });
+                    FB.AppEvents.logPageView();
+                };
+
+                (function(d, s, id){
+                    var js, fjs = d.getElementsByTagName(s)[0];
+                    if (d.getElementById(id)) {return;}
+                    js = d.createElement(s); js.id = id;
+                    js.src = "https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js";
+                    js.async = true;
+                    fjs.parentNode.insertBefore(js, fjs);
+                }(document, "script", "facebook-jssdk"));
+            }
+        })
+
+    </script>
 </body>
 
 </html>

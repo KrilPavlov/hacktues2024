@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Brand;
 use App\Models\Category;
+use App\Models\Item;
+use App\Scopes\ItemSortScope;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class CategoryController extends Controller
 {
@@ -46,9 +50,24 @@ class CategoryController extends Controller
      */
     public function show(Category $category)
     {
-        $items = $category->items()->paginate(20)->withQueryString();
+        $categoryIds = $category->children->pluck('id')->toArray();
+        $categoryIds[] = $category->id;
 
-        return view('categories.show', compact("category", "items"));
+        $allItems = Item::whereNotNull('manufacturer')->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->get(['manufacturer', 'id']);
+
+        $manufacturers = $allItems->pluck('manufacturer')->unique()->toArray();
+        $manufacturers = Brand::whereIn('id', $manufacturers)->get();
+
+        $brands = DB::table('items_compatibles')->whereIn('item', $allItems->pluck('id')->toArray())->get();
+        $brands = $brands->pluck('brand')->unique();
+        $brands = Brand::whereIn('id', $brands->toArray())->get();
+
+        $items = Item::whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->paginate(20)
+            ->withQueryString();
+
+        return view('categories.show', compact("category", "items", "manufacturers", "brands"));
     }
 
     /**
