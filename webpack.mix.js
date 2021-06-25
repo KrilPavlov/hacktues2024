@@ -14,6 +14,7 @@ mix.sass('resources/assets/css/maxauto.sass', 'public/css')
 mix.sass('resources/assets/css/components/header.sass', 'public/css')
 mix.sass('resources/assets/css/layouts/pages/category.scss', 'public/css')
 mix.sass('resources/assets/css/layouts/pages/product.scss', 'public/css')
+mix.sass('resources/assets/css/layouts/pages/brands.scss', 'public/css')
 mix.sass('resources/assets/css/layouts/pages/headline.scss', 'public/css')
 mix.sass('resources/assets/css/components/footer.scss', 'public/css')
 

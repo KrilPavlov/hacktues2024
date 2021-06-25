@@ -27,6 +27,18 @@ Route::get('/checkout', function () {
     return view('checkout.checkout');
 })->name('checkout');
 
+Route::get('/index', function () {
+    return view('brands.index');
+})->name('index');
+
+Route::get('/models', function () {
+    return view('brands.models');
+})->name('models');
+
+Route::get('/years', function () {
+    return view('brands.years');
+})->name('years');
+
 
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');
 Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufacturers.index');
