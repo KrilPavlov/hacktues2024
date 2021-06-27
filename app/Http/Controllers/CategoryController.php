@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Brand;
+use App\Models\BrandModel;
 use App\Models\Category;
 use App\Models\Item;
 use App\Scopes\ItemSortScope;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 
 class CategoryController extends Controller
@@ -48,8 +50,22 @@ class CategoryController extends Controller
      * @param  \App\Models\Category  $category
      * @return \Illuminate\Http\Response
      */
-    public function show(Category $category)
+    public function show(Request $request, Category $category, $page = 1)
     {
+        $showOptions = [20, 40, 60];
+        $show = Cookie::get('shows') ?? 20;
+        $offset = $page - 1;
+
+        $filterBrands = [];
+        if (Cookie::has('brand')) {
+            $filterBrands = json_decode(Cookie::get('brand'), true);
+        }
+
+        $filterModels = [];
+        if (Cookie::has('model')) {
+            $filterModels = json_decode(Cookie::get('model'), true);
+        }
+
         $categoryIds = $category->children->pluck('id')->toArray();
         $categoryIds[] = $category->id;
 
@@ -61,13 +77,47 @@ class CategoryController extends Controller
 
         $brands = DB::table('items_compatibles')->whereIn('item', $allItems->pluck('id')->toArray())->get();
         $brands = $brands->pluck('brand')->unique();
-        $brands = Brand::whereIn('id', $brands->toArray())->get();
+        $brands = Brand::whereIn('id', $brands->toArray())->orderBy('name')->get();
+
+        $models = BrandModel::whereIn('brand', $filterBrands)->orderBy('name')->get();
+
+        $itemsOnPages = Item::whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->whereHas('brandCompatibles', function($query) use ($filterBrands) {
+                if (!empty($filterBrands)) {
+                    $query->whereIn('brands.id', $filterBrands);
+                }
+            })
+            ->whereHas('modelCompatibles', function($query) use ($filterModels) {
+                if (!empty($filterModels)) {
+                    $query->whereIn('brands_models.id', $filterModels);
+                }
+            })
+            ->count();
+        $allPages = ceil($itemsOnPages / $show);
+
+        if(in_array($page, array(1,2))) $pages = array(1,5);
+        elseif($page >= $allPages-2) $pages = array($allPages-4, $allPages);
+        else $pages = array($page-2, $page+2);
+
+        if($pages[0] < 1) $pages[0] = 1;
+        if($pages[1] > $allPages) $pages[1] = $allPages;
 
         $items = Item::whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
-            ->paginate(20)
-            ->withQueryString();
+            ->whereHas('brandCompatibles', function($query) use ($filterBrands) {
+                if (!empty($filterBrands)) {
+                    $query->whereIn('brands.id', $filterBrands);
+                }
+            })
+            ->whereHas('modelCompatibles', function($query) use ($filterModels) {
+                if (!empty($filterModels)) {
+                    $query->whereIn('brands_models.id', $filterModels);
+                }
+            })
+            ->offset($offset)
+            ->limit($show)
+            ->get();
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterBrands", "models", "filterModels", "page", "pages", "allPages"));
     }
 
     /**

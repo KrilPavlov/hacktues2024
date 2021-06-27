@@ -58,7 +58,7 @@
                     @foreach($brands as $brand)
                     <li>
                         <div class="checkbox">
-                            <input type="checkbox" id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
+                            <input type="checkbox" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
                             <label id="checkbox" for="b{{ $brand->id }}"></label>
                         </div>
                         <label class="txt" for="b{{ $brand->id }}">{{ $brand->name }}</label>
@@ -66,6 +66,21 @@
                     @endforeach
                 </ul>
                 <a id="morebrands" class="more" style="display: block;"><p>+</p>покажи всички</a>
+                @if($models->count())
+                <div class="h3">Модел</div>
+                <ul class="height cut" data-button="moremodels">
+                    @foreach($models as $model)
+                        <li>
+                        <div class="checkbox">
+                            <input type="checkbox" {{ in_array($model->id, $filterModels) ? 'checked' : '' }} id="m{{ $model->id }}" name="model" value="{{ $model->id }}">
+                            <label id="checkbox" for="m{{ $model->id }}"></label>
+                        </div>
+                        <label class="txt" for="m{{ $model->id }}">{{ $model->name }}</label>
+                    </li>
+                    @endforeach
+                </ul>
+                <a id="moremodels" class="more" style="display: block;"><p>+</p>покажи всички</a>
+                @endif
                 <div class="h3">Оценка</div>
             {{--<aside id="filters"><div class="h3">производители</div>
                     <ul class="height" data-button="moremanufacturer"><li><div class="checkbox"><input type="checkbox" id="m2" name="manufacturer" value="2"><label id="checkbox" for="m2"></label></div><label class="txt" for="m2">Frogum</label></li><li><div class="checkbox"><input type="checkbox" id="m153" name="manufacturer" value="153"><label id="checkbox" for="m153"></label></div><label class="txt" for="m153">Geyer &amp; Hosaja</label></li><li><div class="checkbox"><input type="checkbox" id="m143" name="manufacturer" value="143"><label id="checkbox" for="m143"></label></div><label class="txt" for="m143">Rezaw-plast</label></li><li><div class="checkbox"><input type="checkbox" id="m151" name="manufacturer" value="151"><label id="checkbox" for="m151"></label></div><label class="txt" for="m151">Rizline</label></li></ul>
@@ -111,9 +126,9 @@
                     <div id="content" class="content">
                         <div class="show">
                             <strong>Продукта: </strong>
-                            <a dir="20" class="shows">20</a>
-                            <a dir="40" class="shows">40</a>
-                            <a dir="60" class="shows select">60</a>
+                            @foreach($showOptions as $showOption)
+                                <a dir="{{ $showOption }}" class="shows {{ $showOption == $show ? 'select' : '' }}">{{ $showOption }}</a>
+                            @endforeach
                         </div>
                         <div class="type">
                             <strong>Покажи: </strong>
@@ -146,7 +161,7 @@
                     @endif
                     <img width="244px" height="244px" alt="Гумени стелки - 1" title="Гумени стелки - 1 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/35269.jpg" style="">
                     <div class="info">
-                        <div class="name" itemprop="name">{{ $item->name }}</div>
+                        <div class="name" itemprop="name">{!! $item->name !!}</div>
                         <p>Номер на артикул: <strong>515275</strong></p>
                     </div>
                     <div class="price">
@@ -170,14 +185,24 @@
                 </a>
                 @endforeach
                 <div class="cleall"></div>
+                @if($allPages > 1)
                 <div class="pagination">
-                    <a href="https://maxauto24.com/gumeni-stelki/" class="current">1</a>
+                    @if($page > 1)
+                        <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                    @endif
+                    @for($i = $pages[0]; $i <= $pages[1]; $i++)
+                        <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                    @endfor
+                    {{--<a href="https://maxauto24.com/gumeni-stelki/" class="current">1</a>
                     <a href="https://maxauto24.com/gumeni-stelki/stranitsa/2/" class="page">2</a>
                     <a href="https://maxauto24.com/gumeni-stelki/stranitsa/3/" class="page">3</a>
                     <a href="https://maxauto24.com/gumeni-stelki/stranitsa/4/" class="page">4</a>
-                    <a href="https://maxauto24.com/gumeni-stelki/stranitsa/5/" class="page">5</a>
-                    <a href="https://maxauto24.com/gumeni-stelki/stranitsa/2/" class="next">Следваща</a>
+                    <a href="https://maxauto24.com/gumeni-stelki/stranitsa/5/" class="page">5</a>--}}
+                    @if($page < $allPages)
+                        <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page+1]) }}" class="next">Следваща</a>
+                    @endif
                 </div>
+                @endif
             </article>
             <div class="cleall"></div>
             <div class="categorydescription height cut" data-button="morecatdesc" data-height="450">{!! $category->text !!}</div>
@@ -186,3 +211,7 @@
  </main>
 
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/category.js') }}"></script>
+@endpush

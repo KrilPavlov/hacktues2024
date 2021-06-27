@@ -46,6 +46,7 @@ Route::get('/proizvoditeli/{brand?}', [BrandController::class, 'show'])->name('m
 
 
 Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
+Route::get('/{category}/stranitsa/{page}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.page');
 Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*')->name('items.show');
 
 Route::name('data.')->prefix('data')->group(function() {

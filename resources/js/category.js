@@ -1,0 +1,37 @@
+function setCookie(a, b, c) {
+    "use strict";
+    ("" == c || null == c || void 0 == c || "undefined" == c) && (c = 365);
+    var d = new Date;
+    d.setDate(d.getDate() + c), document.cookie = a + "=" + escape(b) + (null === c ? "" : "; expires=" + d.toUTCString()) + ";path=/"
+}
+
+function getCookie(a) {
+    "use strict";
+    var b, c, d, e = document.cookie.split(";");
+    for (b = 0; b < e.length; b++) if (c = e[b].substr(0, e[b].indexOf("=")), d = e[b].substr(e[b].indexOf("=") + 1), c = c.replace(/^\s+|\s+$/g, ""), c === a) return unescape(d)
+}
+
+function deleteCookie(a) {
+    "use strict";
+    getCookie(a) && (document.cookie = a + "=;path=/;Max-Age=-99999999;expires=Thu, 01 Jan 1970 00:00:01 GMT")
+}
+
+$(document).ready(function() {
+    $('a.shows').click(function(event) {
+        event.preventDefault();
+
+        "null" == $(this).attr("dir") ? deleteCookie("shows") : setCookie("shows", encodeURIComponent($(this).attr("dir"))), window.location.reload(!0)
+    })
+
+    $("#filters input[type=checkbox]").click(function () {
+        var a = getCookie(this.name), b = [];
+        if (a) {
+            var c = a ? JSON.parse(a) : null;
+            $.isArray(c) && (b = c)
+        }
+        if (this.checked) b.push(this.value); else for (var d = 0; d < b.length; d++) b[d] === this.value && b.splice(d, 1);
+        setCookie(this.name, JSON.stringify(b)), window.location.reload(!0)
+    })
+})
+
+

@@ -29,7 +29,8 @@ mix.sass('resources/assets/css/components/footer.scss', 'public/css')
 // ], 'public/js/oldscripts.js')
 
 mix.js('resources/assets/js/globals.js', 'public/js')
-mix.js('resources/assets/js/sliders.js', 'public/js')
+    .js('resources/assets/js/sliders.js', 'public/js')
+    .js('resources/js/category.js', 'public/js')
 
 mix.js('resources/js/app.js', 'public/js')
     .vue();
