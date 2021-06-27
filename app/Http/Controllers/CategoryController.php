@@ -54,7 +54,7 @@ class CategoryController extends Controller
     {
         $showOptions = [20, 40, 60];
         $show = Cookie::get('shows') ?? 20;
-        $offset = $page - 1;
+        $offset = ($page - 1) * $show;
 
         $filterBrands = [];
         if (Cookie::has('brand')) {
