@@ -9,24 +9,28 @@
         <div class="breadcrumbs">
             <span class="count">
                 <ul>
-                    <li><a href="https://maxauto24.com/">Начало</a>
+                    <li><a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
-                    <li><a href="https://maxauto24.com/savmestimost/">Съвместимост</a>
+                    <li><a href="{{ route('compatibility') }}">Съвместимост</a>
                         <p></p>
                     </li>
-                    <li>Audi</li>
+                    <li>{{ $brand->name }}</li>
                 </ul>
             </span>
         </div>
         <span class="count">
-            <h1><strong>Производител </strong>Audi</h1>
+            <h1><strong>Производител </strong>{{ $brand->name }}</h1>
         </span>
     </section>
     <section class="warning">
         <span class="count">
             <div class="title"><strong>Налични </strong>модели<a id="more" class="button"> <span class="show">виж</span> <span class="hide">скрий</span></a></div>
-            <div id="all" class="content"><a href="https://maxauto24.com/savmestimost/audi/100/" class="model">100</a><a href="https://maxauto24.com/savmestimost/audi/80-b1/" class="model">80 B1</a><a href="https://maxauto24.com/savmestimost/audi/80-b2/" class="model">80 B2</a><a href="https://maxauto24.com/savmestimost/audi/80-b3/" class="model">80 B3</a><a href="https://maxauto24.com/savmestimost/audi/80-b4/" class="model">80 B4</a><a href="https://maxauto24.com/savmestimost/audi/a2/" class="model">A2</a><a href="https://maxauto24.com/savmestimost/audi/a3-8l/" class="model">A3 (8L)</a><a href="https://maxauto24.com/savmestimost/audi/a3-8p/" class="model">A3 (8P)</a><a href="https://maxauto24.com/savmestimost/audi/a3-8v/" class="model">A3 (8V)</a><a href="https://maxauto24.com/savmestimost/audi/a4/" class="model">A4</a><a href="https://maxauto24.com/savmestimost/audi/a4-b5/" class="model">A4 (B5)</a><a href="https://maxauto24.com/savmestimost/audi/a4-b6/" class="model">A4 (B6)</a><a href="https://maxauto24.com/savmestimost/audi/a4-b7/" class="model">A4 (B7)</a><a href="https://maxauto24.com/savmestimost/audi/a4-b8/" class="model">A4 (B8)</a><a href="https://maxauto24.com/savmestimost/audi/a4-b9/" class="model">A4 (B9)</a><a href="https://maxauto24.com/savmestimost/audi/a4-avant/" class="model">A4 Avant</a><a href="https://maxauto24.com/savmestimost/audi/a4-avant-b5/" class="model">A4 Avant (B5)</a><a href="https://maxauto24.com/savmestimost/audi/a4-avant-b6/" class="model">A4 Avant (B6)</a><a href="https://maxauto24.com/savmestimost/audi/a4-avant-b7/" class="model">A4 Avant (B7)</a><a href="https://maxauto24.com/savmestimost/audi/a4-avant-b8/" class="model">A4 Avant (B8)</a><a href="https://maxauto24.com/savmestimost/audi/a4-avant-b9/" class="model">A4 Avant (B9)</a><a href="https://maxauto24.com/savmestimost/audi/a4-cabrio/" class="model">A4 Cabrio</a><a href="https://maxauto24.com/savmestimost/audi/a4-offroad/" class="model">A4 Offroad</a><a href="https://maxauto24.com/savmestimost/audi/a5-8t-8f/" class="model">A5 8T/8F</a><a href="https://maxauto24.com/savmestimost/audi/a5-8w6/" class="model">A5 8W6</a><a href="https://maxauto24.com/savmestimost/audi/a5-ii-f5/" class="model">A5 II F5</a><a href="https://maxauto24.com/savmestimost/audi/a5-sportback/" class="model">A5 Sportback</a><a href="https://maxauto24.com/savmestimost/audi/a6/" class="model">A6</a><a href="https://maxauto24.com/savmestimost/audi/a6-c4/" class="model">A6 (C4)</a><a href="https://maxauto24.com/savmestimost/audi/a6-c5/" class="model">A6 (C5)</a><a href="https://maxauto24.com/savmestimost/audi/a6-c6/" class="model">A6 (C6)</a><a href="https://maxauto24.com/savmestimost/audi/a6-c7/" class="model">A6 (C7)</a><a href="https://maxauto24.com/savmestimost/audi/a6-c8/" class="model">A6 (C8)</a><a href="https://maxauto24.com/savmestimost/audi/a6-avant-c5/" class="model">A6 Avant (C5)</a><a href="https://maxauto24.com/savmestimost/audi/a6-avant-c6/" class="model">A6 Avant (C6)</a><a href="https://maxauto24.com/savmestimost/audi/a6-avant-c7/" class="model">A6 Avant (C7)</a><a href="https://maxauto24.com/savmestimost/audi/a6-avant-c8/" class="model">A6 Avant (C8)</a><a href="https://maxauto24.com/savmestimost/audi/a7-g8/" class="model">A7 G8</a><a href="https://maxauto24.com/savmestimost/audi/a7-k8/" class="model">A7 K8</a><a href="https://maxauto24.com/savmestimost/audi/a7-sportback/" class="model">A7 Sportback</a><a href="https://maxauto24.com/savmestimost/audi/a8-d2/" class="model">A8 (D2)</a><a href="https://maxauto24.com/savmestimost/audi/a8-d3/" class="model">A8 (D3)</a><a href="https://maxauto24.com/savmestimost/audi/a8-d4/" class="model">A8 (D4)</a><a href="https://maxauto24.com/savmestimost/audi/a8-d5/" class="model">A8 (D5)</a><a href="https://maxauto24.com/savmestimost/audi/a8-restayling-4d/" class="model">A8 Restayling (4D)</a><a href="https://maxauto24.com/savmestimost/audi/f26-x4-i/" class="model">F26 X4 I</a><a href="https://maxauto24.com/savmestimost/audi/pikes-peak-quattro/" class="model">Pikes Peak Quattro</a><a href="https://maxauto24.com/savmestimost/audi/q2/" class="model">Q2</a><a href="https://maxauto24.com/savmestimost/audi/q3/" class="model">Q3</a><a href="https://maxauto24.com/savmestimost/audi/q3-sportback/" class="model">Q3 Sportback</a><a href="https://maxauto24.com/savmestimost/audi/q5-8r/" class="model">Q5 (8R)</a><a href="https://maxauto24.com/savmestimost/audi/q5-i/" class="model">Q5 I</a><a href="https://maxauto24.com/savmestimost/audi/q5-ii/" class="model">Q5 II</a><a href="https://maxauto24.com/savmestimost/audi/q7-i/" class="model">Q7 I</a><a href="https://maxauto24.com/savmestimost/audi/q7-ii/" class="model">Q7 II</a><a href="https://maxauto24.com/savmestimost/audi/q8/" class="model">Q8</a><a href="https://maxauto24.com/savmestimost/audi/s4-b8/" class="model">S4 B8</a><a href="https://maxauto24.com/savmestimost/audi/s5/" class="model">S5</a><a href="https://maxauto24.com/savmestimost/audi/tt-i/" class="model">TT I</a><a href="https://maxauto24.com/savmestimost/audi/tt-ii/" class="model">TT II</a><a href="https://maxauto24.com/savmestimost/audi/a1/" class="model">А1</a><a href="https://maxauto24.com/savmestimost/audi/a1-sportback/" class="model">А1 Sportback</a></div>
+            <div id="all" class="content">
+                @foreach($brand->models->sortBy('name') as $model)
+                    <a href="{{ route('compatibility', ['brand' => $brand->url, 'brand_model' => $model->url]) }}" class="model">{{ $model->name }}</a>
+                @endforeach
+            </div>
             <div class="clear"></div>
         </span>
     </section>

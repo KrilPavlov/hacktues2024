@@ -17,6 +17,11 @@ class CompatabilityController extends Controller
             return view('brands.models', compact("brand", "brandModel", "brandModelYear"));
         }
 
-        return view('brands.index', compact("brand", "brandModel", "brandModelYear"));
+        $brands = Brand::where([
+            ['type', 1],
+            ['class', 1]
+        ])->orderBy('name')->get();
+
+        return view('brands.index', compact("brands", "brand", "brandModel", "brandModelYear"));
     }
 }

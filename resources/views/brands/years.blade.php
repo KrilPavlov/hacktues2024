@@ -10,35 +10,39 @@
         <div class="breadcrumbs">
             <span class="count">
                 <ul>
-                    <li><a href="https://maxauto24.com/">Начало</a>
+                    <li><a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
-                    <li><a href="https://maxauto24.com/savmestimost/">Съвместимост</a>
+                    <li><a href="{{ route('compatibility') }}">Съвместимост</a>
                         <p></p>
                     </li>
-                    <li><a href="https://maxauto24.com/savmestimost/audi/">Audi</a>
+                    <li><a href="{{ route('compatibility', ['brand' => $brand->url]) }}">Audi</a>
                         <p></p>
                     </li>
-                    <li>A4</li>
+                    <li>{{ $brandModel->name }}</li>
                 </ul>
             </span>
         </div>
         <span class="count">
-            <h1>Автоаксесоари и консумативи за Audi A4</h1>
+            <h1>Автоаксесоари и консумативи за {{ $brand->name }} {{ $brandModel->name }}</h1>
         </span>
     </section>
 
     <section class="warning">
         <span class="count">
             <div class="title"><strong>Година </strong>на модела<a id="more" class="button">виж</a></div>
-            <div id="all" class="content"><a href="https://maxauto24.com/savmestimost/audi/a4/1999-2010-968/" class="year">1999-2010</a></div>
+            <div id="all" class="content">
+                @foreach($brandModel->years as $year)
+                <a href="{{ route('compatibility', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url]) }}" class="year">{{ $year->year }}</a>
+                @endforeach
+            </div>
             <div class="clear"></div>
         </span>
     </section>
 
     <section class="page" itemscope="" itemtype="http://schema.org/ItemList">
 			<meta itemprop="numberOfItems" content="21">
-			
+
 			<span class="count"><div class="filters">
 						<a id="scount" class="button">Подредба</a>
 						<div id="content" class="content">
