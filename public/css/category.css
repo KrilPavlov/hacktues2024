@@ -643,7 +643,7 @@ div.filters strong {
   display: inline-block;
   font-family: "OpenSansLight";
   font-size: 12px;
-  color: #111;
+  color: #111 !important;
   text-decoration: none;
   font-weight: 400;
   font-style: normal;
@@ -865,16 +865,33 @@ a.button.max {
   font-size: 12px !important;
 }
 
+#moremodels span {
+  display: none !important;
+  font-size: 12px !important;
+}
+
 #morebrands {
   display: flex !important;
   align-items: baseline;
 }
 
-#morebrands .show-m.show {
+#moremodels {
+  display: flex !important;
+}
+
+#morebrands .show-m-b.show {
   display: block !important;
 }
 
-#morebrands .hide-m.hide {
+#morebrands .hide-m-b.hide {
+  display: block !important;
+}
+
+#moremodels span.show-m-m.show {
+  display: block !important;
+}
+
+#moremodels span.hide-m-m.hide {
   display: block !important;
 }
 
@@ -952,6 +969,8 @@ a.button.max {
     clear: left;
     float: none;
     padding: 0 10px 10px;
+    display: flex;
+    flex-direction: column;
   }
 
   div.filters .order span.slct {
@@ -962,13 +981,26 @@ a.button.max {
     margin: 0;
   }
 
-  div.filters strong, div.filters a.button {
+  div.filters a.button {
     display: block;
     color: #ffffff !important;
   }
 
+  div.filters strong {
+    display: block;
+  }
+
   div.filters .content {
-    display: none;
+    height: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 1s;
+  }
+
+  div.filters #content.content.active {
+    height: auto !important;
+    max-height: 100rem;
+    transition: all 1s;
   }
 }
 @media only screen and (max-width: 550px) {

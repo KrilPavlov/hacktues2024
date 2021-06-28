@@ -71,9 +71,17 @@ $(document).ready(function () {
     $('.show-mes').toggleClass('show');
   });
   $("#morebrands").on("click", function () {
-    $('.height').toggleClass('cut');
-    $('.hide-m').toggleClass('hide');
-    $('.show-m').toggleClass('show');
+    $('.height.brands').toggleClass('cut');
+    $('.hide-m-b').toggleClass('hide');
+    $('.show-m-b').toggleClass('show');
+  });
+  $("#moremodels").on("click", function () {
+    $('.height.models').toggleClass('cut');
+    $('.hide-m-m').toggleClass('hide');
+    $('.show-m-m').toggleClass('show');
+  });
+  $("a.filters").on("click", function () {
+    $('aside#filters').toggleClass('show');
   }); // hamburger menu
 
   var menuBtn = document.querySelector('.menu-btn');
