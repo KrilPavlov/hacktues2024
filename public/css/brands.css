@@ -303,7 +303,7 @@ section.warning a.model {
 
 section.warning a.model:hover {
   background-color: #000;
-  color: #FFF;
+  color: #FFF !important;
 }
 
 section.warning a.model:nth-of-type(6n + 1) {
@@ -880,12 +880,12 @@ div.filters .show a {
 
 div.filters .show a:hover {
   background-color: #2e2e2e;
-  color: #FFF;
+  color: #FFF !important;
 }
 
 div.filters .show a.select {
   background-color: #c30027;
-  color: #FFF;
+  color: #FFF !important;
 }
 
 div.filters .order {
