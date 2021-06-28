@@ -253,6 +253,7 @@ section.warning div.title a.button{display:none;float:right;background-color:#2e
 section.warning div.title a.button:hover{background-color:#FFF;color:#2e2e2e;}
 section.warning a.year{min-width:30px;display:inline-block;position:relative;background-color:#e1e1e1;font-family:'OpenSans';font-size:12px;color:#000;text-decoration:none;font-weight:400;font-style:normal;text-align:center;padding:5px 10px;margin:0 7px 10px 0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 section.warning a.year:hover{color:#c30027;text-decoration:none;}
+section.warning a.year.select{color: #fff !important; background-color: #000 !important; }
 @media only screen and (max-width: 650px){
 section.warning div.title a.button{display:block;}
 }

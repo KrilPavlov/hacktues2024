@@ -8786,7 +8786,6 @@ input[type=checkbox] {
   position: relative;
   margin-right: 10px;
   border: 1px solid #C50026;
-  display: inline-table;
 }
 
 input[type=checkbox]:checked {
@@ -9476,10 +9475,10 @@ body.open-dropdown main, body.open-dropdown header, body.open-dropdown-m main, b
   justify-content: center;
 }
 #checkout-form .form-wrapper .payment-method label h5 {
-  color: #111111;
+  color: #111111 !important;
 }
 #checkout-form .form-wrapper .payment-method [type=radio]:checked + label h5 {
-  color: #111111 !important;
+  color: #C50026 !important;
 }
 #checkout-form .form-wrapper .payment-method [type=radio]:checked + label:after,
 #checkout-form .form-wrapper .payment-method [type=radio]:not(:checked) + label:after {
@@ -9781,6 +9780,7 @@ body.open-dropdown main, body.open-dropdown header, body.open-dropdown-m main, b
 }
 #checkout-form .purchase-details .checkbox-cont label {
   margin-left: 1rem;
+  width: 90%;
 }
 #checkout-form .purchase-details .checkbox-cont input {
   margin-top: 0.4rem !important;

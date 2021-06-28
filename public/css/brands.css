@@ -1324,6 +1324,11 @@ section.warning a.year:hover {
   text-decoration: none;
 }
 
+section.warning a.year.select {
+  color: #fff !important;
+  background-color: #000 !important;
+}
+
 @media only screen and (max-width: 650px) {
   section.warning div.title a.button {
     display: block;

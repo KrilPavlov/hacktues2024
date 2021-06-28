@@ -53,10 +53,10 @@
                 flex-direction: column
                 justify-content: center
                 h5
-                    color: $black 
+                    color: $black !important
             [type="radio"]:checked + label
                 h5
-                    color: $black !important
+                    color: $primary !important
             [type="radio"]:checked + label:after,
             [type="radio"]:not(:checked) + label:after 
                 top: 43% !important
@@ -290,6 +290,7 @@
             margin-top: 2.5rem
             label
                 margin-left: 1rem
+                width: 90%
             input 
                 margin-top: 0.4rem !important
         button
