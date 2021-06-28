@@ -176,31 +176,7 @@
                     <div class="clear"></div>
                 </div>
                 <div id="tab1" data-id="1" class="content witout" style="display: block;">
-                    <ul>
-                        <li style="text-align: left;"><strong><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Модел:515275 - 547587.</span></strong></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Автомобилни гумени стелки за<em><strong> Nissan HB 200 2013-.</strong></em></span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Анти плъзгащи гумени пъпчета осигуряващи комфортно и приятно пътуване.</span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Стелките на<em> "el Toro"</em> са с клетъчна структура и висок праг, предотвъртяващ разливането на вода върху мокета.</span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Директно се поставят без никакви допълнителни корекции.</span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Перфектно пасване на предните и задните стелки.</span></li>
-                        <li><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Възможност за монтаж на щипки за по-добро закрепване.</span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Не съдържат PVC.</span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Не съдържат токсични елементи.</span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Контрол на качеството.</span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Цвят на гумата: Черен.</span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Лесни за почистване.</span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Без неприятна миризма на гума.</span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Изключително подходящи за зимния сезон.</span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Стелките са с лек и приятен аромат на ванилия.</span></li>
-                        <li style="text-align: left;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Произведени в Европа.</span></li>
-                    </ul>
-                    <strong><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;"><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;">Стелките притежават- <span class="st">TÜV Certificate <span class="st"> № </span>TM 610</span><span class="st">00170</span></span></span></strong><br>
-                    &nbsp;
-                    <p>&nbsp;</p>
-
-                    <p><br>
-                        <span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;"><span class="st"><img alt="" height="69" src="https://maxauto24.com/pr-gumeni-stelki-frogum-za-nissan-hb-200-2013/images/certyfikat.png" style="float: left;" width="231"></span></span>
-                    </p>
+                    {!! $item->description !!}
                 </div>
                 <div id="tab4" data-id="4" class="content">
                     <input type="text" id="persone" placeholder="Вашето име">
