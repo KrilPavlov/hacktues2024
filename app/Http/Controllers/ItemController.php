@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Item;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
 
 class ItemController extends Controller
 {
@@ -12,9 +13,17 @@ class ItemController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index($page = 1)
     {
-        return view('items.index');
+        $showOptions = [20, 40, 60];
+        $show = Cookie::get('shows') ?? 20;
+        $offset = ($page - 1) * $show;
+
+        $items = Item::offset($offset)
+            ->limit($show)
+            ->get();
+
+        return view('items.index', compact("items", "showOptions"));
     }
 
     /**

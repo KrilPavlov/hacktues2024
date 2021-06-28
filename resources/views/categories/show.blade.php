@@ -162,10 +162,10 @@
                     <img width="244px" height="244px" alt="Гумени стелки - 1" title="Гумени стелки - 1 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/35269.jpg" style="">
                     <div class="info">
                         <div class="name" itemprop="name">{!! $item->name !!}</div>
-                        <p>Номер на артикул: <strong>515275</strong></p>
+                        <p>Номер на артикул: <strong>{{ $item->code }}</strong></p>
                     </div>
                     <div class="price">
-                        {{ $item->price }}<sub> лв.</sub>
+                        {{ $item->getFinalPrice() }}<sub> лв.</sub>
                         @if($item->hasPromo())
                             <p>Вие спестявате <strong>{{ $item->getPromoDifference() }} лв.</strong></p>
                         @endif
