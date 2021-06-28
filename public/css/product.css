@@ -1488,7 +1488,7 @@ div.shere .social-link p {
   position: relative;
   background-image: url(https://maxauto24.com/Images/Icons/all.png);
   background-repeat: no-repeat;
-  margin: 0 auto 10px;
+  margin: 0 auto 10px !important;
 }
 
 div.shere .social-link.facebook p {
@@ -1521,6 +1521,11 @@ div.shere .social-link.pinterest:hover {
 
 div.shere .social-link.linkedin:hover {
   color: #096c9b;
+}
+
+div.shere.fancybox-content {
+  display: inline-flex !important;
+  justify-content: center;
 }
 
 div.tellpopup {
@@ -1693,6 +1698,11 @@ div.tellpopup label.txt {
 
   section.page div.lside .thumbs span a.active p {
     display: none;
+  }
+
+  div.shere .social-link {
+    width: -o-calc(30% - 10px);
+    width: calc(30% - 10px);
   }
 }
 @media only screen and (max-width: 500px) {

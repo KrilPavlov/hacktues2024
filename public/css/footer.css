@@ -254,6 +254,7 @@ section.bottom div.box {
   text-align: center;
   padding: 0;
   margin: 0;
+  font-size: 12px;
 }
 
 section.bottom div.box strong {
@@ -266,7 +267,7 @@ section.bottom div.box strong {
   font-style: normal;
   text-transform: uppercase;
   padding: 0;
-  margin: 0;
+  margin: 15px 0 0 0 !important;
 }
 
 section.bottom div.box p {
@@ -705,8 +706,8 @@ footer div.small a.instagram {
 }
 
 footer div.menu {
-  width: -o-calc(22% - 30px);
-  width: calc(22% - 30px);
+  width: -o-calc(20% - 1px);
+  width: calc(20% - 1px);
   float: left;
   text-align: left;
   padding: 0 15px;

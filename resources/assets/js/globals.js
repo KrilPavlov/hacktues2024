@@ -80,9 +80,10 @@ $(document).ready( function() {
     $('aside#filters').toggleClass('show')
   })
 
-  
-
-
+// FAQ 
+$("a.question").length > 0 && $(document).on("click", "a.question", function () {
+    $(this).hasClass("active") ? $(this).removeClass("active").next().slideUp("normal") : $(this).addClass("active").next().slideDown("normal")
+})
 
   // hamburger menu
   const menuBtn = document.querySelector('.menu-btn');

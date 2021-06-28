@@ -10,5 +10,8 @@
     "/css/app.css": "/css/app.css",
     "/css/footer.css": "/css/footer.css",
     "/css/headline.css": "/css/headline.css",
+    "/css/blog.css": "/css/blog.css",
+    "/css/manufacturers.css": "/css/manufacturers.css",
+    "/css/infoPages.css": "/css/infoPages.css",
     "/css/brands.css": "/css/brands.css"
 }

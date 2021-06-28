@@ -205,7 +205,7 @@ section.page article ul.new,section.page article ul.new li{display:block;list-st
 section.page article ul.new li a.item{width:auto;max-width:300px;float:none;margin:0;}
 div.shere{width:100%;max-width:640px;display:none;position:static;background-color:transparent;padding:0;margin:0 auto;}
 div.shere .social-link{width:-moz-calc(20% - 10px);width:-webkit-calc(20% - 10px);width:-o-calc(20% - 10px);width:calc(20% - 10px);display:block;float:left;color:#FFF;text-decoration:none;text-align:center;font-weight:300;text-transform:uppercase;padding:5px;margin:0;cursor:pointer;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
-div.shere .social-link p{width:24px;height:24px;display:block;position:relative;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-repeat:no-repeat;margin:0 auto 10px;}
+div.shere .social-link p{width:24px;height:24px;display:block;position:relative;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-repeat:no-repeat;margin:0 auto 10px !important;}
 div.shere .social-link.facebook p{background-position:-403px 0;}
 div.shere .social-link.twitter p{background-position:-427px 0;}
 div.shere .social-link.pinterest p{background-position:-451px 0;}
@@ -214,6 +214,7 @@ div.shere .social-link.facebook:hover{color:#3660a0;}
 div.shere .social-link.twitter:hover{color:#2daae2;}
 div.shere .social-link.pinterest:hover{color:#cc232b;}
 div.shere .social-link.linkedin:hover{color:#096c9b;}
+div.shere.fancybox-content {display: inline-flex !important; justify-content: center;}
 div.tellpopup{width:100%;max-width:355px;display:none;padding:15px;}
 div.tellpopup hr{margin:15px 0;}
 div.tellpopup .title{display:block;position:relative;font-family:'OpenSansSemiBold';font-size:19px;color:#333;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;padding:0;margin:0 0 15px;}
@@ -268,6 +269,7 @@ section.page div.lside .box{width:auto;float:none;}
 section.page div.lside .thumbs{width:auto;float:none;margin:15px 0 0;}
 section.page div.lside .thumbs span a{display:inline-block;vertical-align:middle;margin:0 1px 5px 0;}
 section.page div.lside .thumbs span a.active p{display:none;}
+div.shere .social-link{width:-moz-calc(30% - 10px);width:-webkit-calc(30% - 10px);width:-o-calc(30% - 10px);width:calc(30% - 10px); }
 }
 @media only screen and (max-width: 500px){
 section.page div.tabs a{float:none;background-color:#efefef;border-bottom:none;font-size:16px;line-height:30px;text-align:left;padding:0 10px;margin:0 0 1px;}

@@ -40,8 +40,8 @@ input{background-color:#E6E6E6;}
 .clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 section.bottom{display:block;position:relative;background-color:#383838;font-family:'OpenSans';font-size:13px;color:#7a7a7a;text-decoration:none;text-align:center;padding:45px 0;margin:0;}
-section.bottom div.box{width:25%;float:left;text-align:center;padding:0;margin:0;}
-section.bottom div.box strong{display:block;font-family:'OpenSansSemiBold';font-size:13px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;padding:0;margin:0;}
+section.bottom div.box{width:25%;float:left;text-align:center;padding:0;margin:0; font-size: 12px;}
+section.bottom div.box strong{display:block;font-family:'OpenSansSemiBold';font-size:13px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;padding:0;margin: 15px 0 0 0 !important;}
 section.bottom div.box p{display:block;position:relative;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-repeat:no-repeat;padding:0;}
 section.bottom div.box p.icon1{width:48px;height:42px;background-position:-77px -56px;margin:6px auto 15px;}
 section.bottom div.box p.icon2{width:53px;height:48px;background-position:-210px -52px;margin:0 auto 15px;}
@@ -124,7 +124,7 @@ footer div.small a:hover{opacity:1;}
 footer div.small a.facebook{background-position:0 -23px;}
 footer div.small a.twitter{background-position:-133px -23px;}
 footer div.small a.instagram{background-position:-458px -190px;}
-footer div.menu{width:-moz-calc(22% - 30px);width:-webkit-calc(22% - 30px);width:-o-calc(22% - 30px);width:calc(22% - 30px);float:left;text-align:left;padding:0 15px;margin:0 0 30px;}
+footer div.menu{width:-moz-calc(20% - 1px);width:-webkit-calc(20% - 1px);width:-o-calc(20% - 1px);width:calc(20% - 1px);float:left;text-align:left;padding:0 15px;margin:0 0 30px;}
 footer div.menu a{display:block;font-family:'OpenSans';font-size:13px !important; color:#7a7a7a !important;text-decoration:none;font-weight:400;font-style:normal;line-height:18px;padding:0;margin:0;}
 footer div.menu a span {font-size:13px}
 footer div.menu a:hover{color:rgb(226, 226, 0) !important; text-decoration:none; transition: all 0.3s;}

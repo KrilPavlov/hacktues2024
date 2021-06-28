@@ -82,6 +82,10 @@ $(document).ready(function () {
   });
   $("a.filters").on("click", function () {
     $('aside#filters').toggleClass('show');
+  }); // FAQ 
+
+  $("a.question").length > 0 && $(document).on("click", "a.question", function () {
+    $(this).hasClass("active") ? $(this).removeClass("active").next().slideUp("normal") : $(this).addClass("active").next().slideDown("normal");
   }); // hamburger menu
 
   var menuBtn = document.querySelector('.menu-btn');
@@ -229,6 +233,45 @@ $(document).ready(function () {
 /*!********************************************************!*\
   !*** ./resources/assets/css/layouts/pages/brands.scss ***!
   \********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/infoPages.scss":
+/*!***********************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/infoPages.scss ***!
+  \***********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/manufacturers.scss":
+/*!***************************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/manufacturers.scss ***!
+  \***************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/blog.scss":
+/*!******************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/blog.scss ***!
+  \******************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -422,6 +465,9 @@ __webpack_require__.r(__webpack_exports__);
 /******/ 			"css/app": 0,
 /******/ 			"css/footer": 0,
 /******/ 			"css/headline": 0,
+/******/ 			"css/blog": 0,
+/******/ 			"css/manufacturers": 0,
+/******/ 			"css/infoPages": 0,
 /******/ 			"css/brands": 0
 /******/ 		};
 /******/ 		
@@ -470,15 +516,18 @@ __webpack_require__.r(__webpack_exports__);
 /******/ 	// startup
 /******/ 	// Load entry module and return exports
 /******/ 	// This entry module depends on other loaded chunks and execution need to be delayed
-/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/brands"], () => (__webpack_require__("./resources/assets/js/globals.js")))
-/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/brands"], () => (__webpack_require__("./resources/assets/css/maxauto.sass")))
-/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/brands"], () => (__webpack_require__("./resources/assets/css/components/header.sass")))
-/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/category.scss")))
-/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/product.scss")))
-/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/brands.scss")))
-/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/headline.scss")))
-/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/brands"], () => (__webpack_require__("./resources/assets/css/components/footer.scss")))
-/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/brands"], () => (__webpack_require__("./resources/css/app.css")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/js/globals.js")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/maxauto.sass")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/components/header.sass")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/category.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/product.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/brands.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/infoPages.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/manufacturers.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/blog.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/headline.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/components/footer.scss")))
+/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/css/app.css")))
 /******/ 	__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
 /******/ 	
 /******/ })()

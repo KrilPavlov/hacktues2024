@@ -30,14 +30,55 @@ Route::get('/checkout', function () {
 Route::get('/index', function () {
     return view('brands.index');
 })->name('index');
-
 Route::get('/models', function () {
     return view('brands.models');
 })->name('models');
-
 Route::get('/years', function () {
     return view('brands.years');
 })->name('years');
+
+Route::get('/return', function () {
+    return view('infoPages.return');
+})->name('return');
+Route::get('/guarantee', function () {
+    return view('infoPages.guarantee');
+})->name('guarantee');
+Route::get('/delivery', function () {
+    return view('infoPages.delivery');
+})->name('delivery');
+Route::get('/payments', function () {
+    return view('infoPages.payments');
+})->name('payments');
+Route::get('/info', function () {
+    return view('infoPages.info');
+})->name('info');
+Route::get('/faq', function () {
+    return view('infoPages.faq');
+})->name('faq');
+
+
+
+
+Route::get('/blog', function () {
+    return view('blog.index');
+})->name('blog');
+Route::get('/article', function () {
+    return view('blog.show');
+})->name('article');
+
+Route::get('/replacement', function () {
+    return view('infoPages.replacement');
+})->name('replacement');
+
+Route::get('/manufacturers', function () {
+    return view('manufacturers.index');
+})->name('manufacturers');
+Route::get('/manufacturer', function () { 
+    return view('manufacturers.show');
+})->name('manufacturer');
+
+
+
 
 
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');
