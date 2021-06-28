@@ -87,7 +87,7 @@ a.item div.buy{display:none;background-color:#eee;color:#333;text-align:center;t
 a.item div.buy:hover{background-color:#c30027;color:#FFF;text-decoration:none;}
 a.item:hover{text-decoration:none;}
 div.filters{position:relative;background-color:#f3f3f3;padding:0;margin:0 0 15px;}
-div.filters strong{display:inline-block;font-family:'OpenSansLight';font-size:12px;color:#111;text-decoration:none;font-weight:400;font-style:normal;vertical-align:middle;padding:0;margin:0;}
+div.filters strong{display:inline-block;font-family:'OpenSansLight';font-size:12px; color:#111!important;text-decoration:none;font-weight:400;font-style:normal;vertical-align:middle;padding:0;margin:0;}
 div.filters a.button{display:none;background-color:#2e2e2e;text-align:center;}
 div.filters a.button:hover{background-color:#fab607;color:#2e2e2e;}
 div.filters .show{position:relative;float:left;line-height:26px;padding:10px;margin:0;}
@@ -95,7 +95,7 @@ div.filters .show a{width:24px;height:24px;display:inline-block;background-color
 div.filters .show a:hover{background-color:#2e2e2e !important; color:#FFF !important;}
 div.filters .show a.select{background-color:#c30027;color:#FFF !important;} 
 div.filters .order{min-width:260px;position:relative;float:none;line-height:26px;padding:10px;margin:0; display: inline-flex;}
-div.filters .order span.slct{max-width:150px;height:26px;display:inline-block;vertical-align:middle;margin:0 0 0 3px;cursor:pointer;}
+div.filters .order span.slct{max-width:150px;height:26px;display:inline-block;vertical-align:middle;margin:0 0 0 3px;cursor:pointer; }
 div.filters .order span.slct select{padding:6px 3px 10px 5px;cursor:pointer; height: 30px !important; font-size: 1.2rem !important;}
 div.filters .type{position:relative;float:right;line-height:26px;padding:10px;margin:0;}
 div.filters .type a{width:22px;height:22px;display:inline-block;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-repeat:no-repeat;text-indent:-9999px;vertical-align:middle;padding:0;margin:0 0 0 5px;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
@@ -116,9 +116,13 @@ div.categorydescription.cut::after{width:100%;height:70px;position:absolute;bott
 div.categorydescription h2{display:block;font-family:'BebasNeueLight';font-size:38px;color:#000;text-decoration:none;font-weight:400;font-style:normal;line-height:44px;padding:0;margin:15px 0;}
 a.button.max{max-width:240px;text-align:center;margin:50px auto 0; color: #FFF !important;}
 #morebrands span {display: none !important; font-size: 12px !important;} 
+#moremodels span {display: none !important; font-size: 12px !important;} 
 #morebrands { display: flex !important; align-items: baseline;}
-#morebrands .show-m.show {display: block !important;} 
-#morebrands .hide-m.hide {display: block !important;} 
+#moremodels {display: flex !important;} 
+#morebrands .show-m-b.show {display: block !important;} 
+#morebrands .hide-m-b.hide {display: block !important;} 
+#moremodels span.show-m-m.show {display: block !important;} 
+#moremodels span.hide-m-m.hide {display: block !important;} 
 #morecatdesc span { display: none !important; font-size: 12px !important;} 
 #morecatdesc .show-mes.show {display: block !important;} 
 #morecatdesc .hide-mes.hide {display: block !important;} 
@@ -143,10 +147,12 @@ a.item div.buy{display:block;}
 @media only screen and (max-width: 600px){
 section.page{padding:15px 0;}
 div.filters .show,div.filters .type{width:-moz-calc(50% - 20px);width:-webkit-calc(50% - 20px);width:-o-calc(50% - 20px);width:calc(50% - 20px);}
-div.filters .order{width:-moz-calc(100% - 20px);width:-webkit-calc(100% - 20px);width:-o-calc(100% - 20px);width:calc(100% - 20px);clear:left;float:none;padding:0 10px 10px;}
+div.filters .order{width:-moz-calc(100% - 20px);width:-webkit-calc(100% - 20px);width:-o-calc(100% - 20px);width:calc(100% - 20px);clear:left;float:none;padding:0 10px 10px; display: flex; flex-direction: column;}
 div.filters .order span.slct{max-width:none;display:block;float:none;padding:0;margin:0;}
-div.filters strong,div.filters a.button{display:block; color: #ffffff !important}
-div.filters .content{display:none;}
+div.filters a.button{display:block; color: #ffffff !important}
+div.filters strong {display: block;}
+div.filters .content{height: 0; max-height: 0; overflow: hidden; transition: all 1s;}
+div.filters #content.content.active {height: auto !important; max-height: 100rem; transition: all 1s;}
 }
 @media only screen and (max-width: 550px){
 a.item{width:-moz-calc(50% - 8px);width:-webkit-calc(50% - 8px);width:-o-calc(50% - 8px);width:calc(50% - 8px);margin:0 0 20px 16px;}
