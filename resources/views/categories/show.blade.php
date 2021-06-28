@@ -53,6 +53,7 @@
                     @endforeach
                 </ul>
                 <a id="moremanufacturer" class="more" style="display: none;"><p>+</p>покажи всички</a>
+                @if($brands->count())
                 <div class="h3">Марка</div>
                 <ul class="height cut brands" data-button="morebrands">
                     @foreach($brands as $brand)
@@ -66,6 +67,7 @@
                     @endforeach
                 </ul>
                 <a id="morebrands" class="more" style="display: block;"><p>+</p><span class="show-m-b show">покажи всички</span><span class="hide-m-b">покажи по-малко</span>  </a>
+                @endif
                 @if($models->count())
                 <div class="h3">Модел</div>
                 <ul class="height cut models" data-button="moremodels">
@@ -81,6 +83,21 @@
                 </ul>
                 <a id="moremodels" class="more" style="display: block;"><p>+</p><span class="show-m-m show">покажи всички</span><span class="hide-m-m">покажи по-малко</span></a>
                 @endif
+                @foreach($additionalFilters as $filterName => $additionalFilterValues)
+                    <div class="h3">{{ $filterName }}</div>
+                    <ul class="height cut models" data-button="moremodels">
+                        @foreach($additionalFilterValues as $additionalFilterValue)
+                        <li>
+                            <div class="checkbox">
+                                <input type="checkbox" name="f{{ $additionalFilterValue->id }}" value="{{ $additionalFilterValue->name }}">
+                                <label id="checkbox" for="f{{ $additionalFilterValue->id }}"></label>
+                            </div>
+                            <label class="txt" for="m{{ $additionalFilterValue->id }}">{{ $additionalFilterValue->name }}</label>
+                        </li>
+                        @endforeach
+                    </ul>
+                    <a id="moremodels" class="more" style="display: block;"><p>+</p><span class="show-m-m show">покажи всички</span><span class="hide-m-m">покажи по-малко</span></a>
+                @endforeach
                 <div class="h3">Оценка</div>
             {{--<aside id="filters"><div class="h3">производители</div>
                     <ul class="height" data-button="moremanufacturer"><li><div class="checkbox"><input type="checkbox" id="m2" name="manufacturer" value="2"><label id="checkbox" for="m2"></label></div><label class="txt" for="m2">Frogum</label></li><li><div class="checkbox"><input type="checkbox" id="m153" name="manufacturer" value="153"><label id="checkbox" for="m153"></label></div><label class="txt" for="m153">Geyer &amp; Hosaja</label></li><li><div class="checkbox"><input type="checkbox" id="m143" name="manufacturer" value="143"><label id="checkbox" for="m143"></label></div><label class="txt" for="m143">Rezaw-plast</label></li><li><div class="checkbox"><input type="checkbox" id="m151" name="manufacturer" value="151"><label id="checkbox" for="m151"></label></div><label class="txt" for="m151">Rizline</label></li></ul>
@@ -89,28 +106,88 @@
                     <a id="morebrands" class="more" style="display: block;"><p>+</p><span class="show-m show">Покажи всички</span><span class="hide-m">скрий</span></a><div class="h3">Оценка</div>--}}
                 <ul>
                     <li>
-                        <div class="checkbox"><input type="checkbox" id="r5" name="reating" value="5"><label id="checkbox" for="r5"></label></div>
-                        <label class="txt" for="r5"><em class="full"></em><em class="full"></em><em class="full"></em><em class="full"></em><em class="full"></em><p>5 / отлично /</p></label>
+                        <div class="checkbox">
+                            <input type="checkbox" {{ in_array(5, $filterRating) ? 'checked' : '' }} id="r5" name="reating" value="5">
+                            <label id="checkbox" for="r5"></label>
+                        </div>
+                        <label class="txt" for="r5">
+                            <em class="full"></em>
+                            <em class="full"></em>
+                            <em class="full"></em>
+                            <em class="full"></em>
+                            <em class="full"></em>
+                            <p>5 / отлично /</p>
+                        </label>
                     </li>
                     <li>
-                        <div class="checkbox"><input type="checkbox" id="r4" name="reating" value="4"><label id="checkbox" for="r4"></label></div>
-                        <label class="txt" for="r4"><em class="full"></em><em class="full"></em><em class="full"></em><em class="full"></em><em class="null"></em><p>4 / много добро /</p></label>
+                        <div class="checkbox">
+                            <input type="checkbox" {{ in_array(4, $filterRating) ? 'checked' : '' }} id="r4" name="reating" value="4">
+                            <label id="checkbox" for="r4"></label>
+                        </div>
+                        <label class="txt" for="r4">
+                            <em class="full"></em>
+                            <em class="full"></em>
+                            <em class="full"></em>
+                            <em class="full"></em>
+                            <em class="null"></em>
+                            <p>4 / много добро /</p>
+                        </label>
                     </li>
                     <li>
-                        <div class="checkbox"><input type="checkbox" id="r3" name="reating" value="3"><label id="checkbox" for="r3"></label></div>
-                        <label class="txt" for="r3"><em class="full"></em><em class="full"></em><em class="full"></em><em class="null"></em><em class="null"></em><p>3 / добро /</p></label>
+                        <div class="checkbox">
+                            <input type="checkbox" {{ in_array(3, $filterRating) ? 'checked' : '' }} id="r3" name="reating" value="3">
+                            <label id="checkbox" for="r3"></label>
+                        </div>
+                        <label class="txt" for="r3">
+                            <em class="full"></em>
+                            <em class="full"></em>
+                            <em class="full"></em>
+                            <em class="null"></em>
+                            <em class="null"></em>
+                            <p>3 / добро /</p>
+                        </label>
                     </li>
                     <li>
-                        <div class="checkbox"><input type="checkbox" id="r2" name="reating" value="2"><label id="checkbox" for="r2"></label></div>
-                        <label class="txt" for="r2"><em class="full"></em><em class="full"></em><em class="null"></em><em class="null"></em><em class="null"></em><p>2 / приемливо /</p></label>
+                        <div class="checkbox">
+                            <input type="checkbox" {{ in_array(2, $filterRating) ? 'checked' : '' }} id="r2" name="reating" value="2">
+                            <label id="checkbox" for="r2"></label>
+                        </div>
+                        <label class="txt" for="r2">
+                            <em class="full"></em>
+                            <em class="full"></em>
+                            <em class="null"></em>
+                            <em class="null"></em>
+                            <em class="null"></em>
+                            <p>2 / приемливо /</p>
+                        </label>
                     </li>
                     <li>
-                        <div class="checkbox"><input type="checkbox" id="r1" name="reating" value="1"><label id="checkbox" for="r1"></label></div>
-                        <label class="txt" for="r1"><em class="full"></em><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><p>1 / лошо /</p></label>
+                        <div class="checkbox">
+                            <input type="checkbox" {{ in_array(1, $filterRating) ? 'checked' : '' }} id="r1" name="reating" value="1">
+                            <label id="checkbox" for="r1"></label>
+                        </div>
+                        <label class="txt" for="r1">
+                            <em class="full"></em>
+                            <em class="null"></em>
+                            <em class="null"></em>
+                            <em class="null"></em>
+                            <em class="null"></em>
+                            <p>1 / лошо /</p>
+                        </label>
                     </li>
                     <li>
-                        <div class="checkbox"><input type="checkbox" id="r0" name="reating" value="0"><label id="checkbox" for="r0"></label></div>
-                        <label class="txt" for="r0"><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><p>0 / неоценени /</p></label>
+                        <div class="checkbox">
+                            <input type="checkbox" {{ in_array(0, $filterRating) ? 'checked' : '' }} id="r0" name="reating" value="0">
+                            <label id="checkbox" for="r0"></label>
+                        </div>
+                        <label class="txt" for="r0">
+                            <em class="null"></em>
+                            <em class="null"></em>
+                            <em class="null"></em>
+                            <em class="null"></em>
+                            <em class="null"></em>
+                            <p>0 / неоценени /</p>
+                        </label>
                     </li>
                 </ul>
                 <div class="h3">Цена</div>
@@ -174,14 +251,16 @@
                         <em class="available"></em>в наличност
                     </div>
                     <div class="reating">
-                        <em class="null"></em>
-                        <em class="null"></em>
-                        <em class="null"></em>
-                        <em class="null"></em>
-                        <em class="null"></em>
+                        @for($i = 5; $i > 0; $i--)
+                            @if($i > $item->reating)
+                                <em class="null"></em>
+                            @else
+                                <em class="full"></em>
+                            @endif
+                        @endfor
                     </div>
                     <div class="cleall"></div>
-                    <div class="buy" data-id="9737" data-name="Гумени стелки Frogum за Nissan HB 200 2013-" data-price="35.7">Закупи</div>
+                    <div class="buy" data-id="{{ $item->id }}" data-name="{{ $item->name }}" data-price="{{ $item->getFinalPrice() }}">Закупи</div>
                 </a>
                 @endforeach
                 <div class="cleall"></div>

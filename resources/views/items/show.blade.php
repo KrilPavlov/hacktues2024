@@ -197,7 +197,7 @@
                     </div>
                     <div class="cleall"></div><br><br>
                     <small id="itemresult"></small>
-                    <a id="itemsend" rel="9737" class="button">Изпрати</a>
+                    <a id="itemsend" rel="{{ $item->id }}" class="button">Изпрати</a>
                 </div>
                 <div id="tab5" data-id="5" class="content"></div>
             </div>

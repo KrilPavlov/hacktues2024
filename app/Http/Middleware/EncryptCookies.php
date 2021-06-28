@@ -15,6 +15,7 @@ class EncryptCookies extends Middleware
         'shows',
         'manufacturer',
         'brand',
-        'model'
+        'model',
+        'reating'
     ];
 }

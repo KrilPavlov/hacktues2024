@@ -6,6 +6,7 @@ use App\Models\Brand;
 use App\Models\BrandModel;
 use App\Models\Category;
 use App\Models\Item;
+use App\Models\ItemType;
 use App\Scopes\ItemSortScope;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
@@ -66,20 +67,46 @@ class CategoryController extends Controller
             $filterModels = json_decode(Cookie::get('model'), true);
         }
 
+        $filterRating = [];
+        if (Cookie::has('reating')) {
+            $filterRating = json_decode(Cookie::get('reating'), true);
+        }
+
         $categoryIds = $category->children->pluck('id')->toArray();
         $categoryIds[] = $category->id;
 
         $allItems = Item::whereNotNull('manufacturer')->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
             ->get(['manufacturer', 'id']);
+        $allItemIds = $allItems->pluck('id')->toArray();
 
         $manufacturers = $allItems->pluck('manufacturer')->unique()->toArray();
         $manufacturers = Brand::whereIn('id', $manufacturers)->get();
 
-        $brands = DB::table('items_compatibles')->whereIn('item', $allItems->pluck('id')->toArray())->get();
+        $brands = DB::table('items_compatibles')->whereIn('item', $allItemIds)->get();
         $brands = $brands->pluck('brand')->unique();
         $brands = Brand::whereIn('id', $brands->toArray())->orderBy('name')->get();
 
         $models = BrandModel::whereIn('brand', $filterBrands)->orderBy('name')->get();
+
+        $types = DB::table('items_types')
+            ->select('value')
+            ->whereIn('item', $allItemIds)
+            ->where('class', '!=', 1)
+            ->orderBy('value')
+            ->groupBy('value')
+            ->get();
+
+        $additionalFilters = [];
+        foreach ($types as $type) {
+            $filters = DB::table('items_types')
+                ->whereIn('item', $allItemIds)
+                ->where('class', '!=', 1)
+                ->where('value', $type->value)
+                ->orderBy('name')
+                ->get();
+
+            $additionalFilters[$type->value] = $filters;
+        }
 
         $itemsOnPages = Item::whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
             ->whereHas('brandCompatibles', function($query) use ($filterBrands) {
@@ -113,11 +140,14 @@ class CategoryController extends Controller
                     $query->whereIn('brands_models.id', $filterModels);
                 }
             })
+            ->when(!empty($filterRating), function($query) use ($filterRating) {
+                return $query->whereIn('reating', $filterRating);
+            })
             ->offset($offset)
             ->limit($show)
             ->get();
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterBrands", "models", "filterModels", "page", "pages", "allPages"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters"));
     }
 
     /**
