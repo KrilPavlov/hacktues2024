@@ -8786,7 +8786,6 @@ input[type=checkbox] {
   position: relative;
   margin-right: 10px;
   border: 1px solid #C50026;
-  display: inline-table;
 }
 
 input[type=checkbox]:checked {
