@@ -96,6 +96,15 @@ class Item extends Model
         return round(100 - (($this->promo / $this->price) * 100));
     }
 
+    public function getFinalPrice()
+    {
+        if ($this->hasPromo()) {
+            return number_format($this->promo, 2);
+        }
+
+        return $this->price;
+    }
+
     public function getStatusHtml()
     {
         $statuses = [
