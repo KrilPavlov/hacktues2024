@@ -18,6 +18,8 @@ mix.sass('resources/assets/css/layouts/pages/brands.scss', 'public/css')
 mix.sass('resources/assets/css/layouts/pages/infoPages.scss', 'public/css')
 mix.sass('resources/assets/css/layouts/pages/manufacturers.scss', 'public/css')
 mix.sass('resources/assets/css/layouts/pages/blog.scss', 'public/css')
+mix.sass('resources/assets/css/layouts/pages/profile.scss', 'public/css')
+mix.sass('resources/assets/css/layouts/pages/login.scss', 'public/css')
 mix.sass('resources/assets/css/layouts/pages/headline.scss', 'public/css')
 mix.sass('resources/assets/css/components/footer.scss', 'public/css')
 

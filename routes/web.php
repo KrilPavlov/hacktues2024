@@ -77,8 +77,28 @@ Route::get('/manufacturer', function () {
     return view('manufacturers.show');
 })->name('manufacturer');
 
+Route::get('/login', function () { 
+    return view('auth.login ');
+})->name('login');
+Route::get('/profile', function () { 
+    return view('auth.profile ');
+})->name('profile');
 
-
+Route::get('/bulletin', function () { 
+    return view('auth.bulletin ');
+})->name('bulletin');
+Route::get('/password', function () { 
+    return view('auth.password ');
+})->name('password');
+Route::get('/favorite', function () { 
+    return view('auth.favorite ');
+})->name('favorite');
+Route::get('/personal_info', function () { 
+    return view('auth.personal_info ');
+})->name('personal_info');
+Route::get('/address', function () { 
+    return view('auth.address ');
+})->name('address');
 
 
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');

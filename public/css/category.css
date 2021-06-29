@@ -1400,10 +1400,6 @@ div.pagination a.next:hover {
   div.filters strong, div.filters a.button {
     display: block;
   }
-
-  div.filters .content {
-    display: none;
-  }
 }
 @media only screen and (max-width: 550px) {
   a.item {
@@ -2020,7 +2016,7 @@ section.page aside ul li em.null {
 }
 
 section.page aside ul li em.full {
-  background-position: -252px 0;
+  background-position: -252px 0 !important;
 }
 
 section.page article {
