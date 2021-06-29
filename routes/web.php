@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CompatabilityController;
 use App\Http\Controllers\Data\BrandController;
 use App\Http\Controllers\HomeController;
@@ -22,10 +24,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/savmestimost/{brand?}/{brand_model?}/{brand_model_year?}', [CompatabilityController::class, 'index'])->name('compatibility');
-
-Route::get('/checkout', function () {
-    return view('checkout.checkout');
-})->name('checkout');
 
 Route::get('/index', function () {
     return view('brands.index');
@@ -73,7 +71,7 @@ Route::get('/replacement', function () {
 Route::get('/manufacturers', function () {
     return view('manufacturers.index');
 })->name('manufacturers');
-Route::get('/manufacturer', function () { 
+Route::get('/manufacturer', function () {
     return view('manufacturers.show');
 })->name('manufacturer');
 
@@ -85,6 +83,13 @@ Route::get('/produkti', [ItemController::class, 'index'])->name('products');
 Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufacturers.index');
 Route::get('/proizvoditeli/{brand?}', [BrandController::class, 'show'])->name('manufacturers.show');
 
+Route::get('/cart', [CartController::class, 'get']);
+Route::post('/cart/add/{item}', [CartController::class, 'add'])->name('cart.add');
+Route::delete('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
+Route::put('/cart/remove-quantity', [CartController::class, 'removeQty'])->name('cart.remove-qty');
+Route::put('/cart/add-quantity', [CartController::class, 'addQty'])->name('cart.add-qty');
+
+Route::get('/porachvane', [CheckoutController::class, 'index'])->name('checkout');
 
 Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
 Route::get('/{category}/stranitsa/{page}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.page');

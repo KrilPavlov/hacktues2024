@@ -29,7 +29,7 @@
       }
     }
 </script>
-<main>
+<main id="products-app">
     <section id="hero">
         <div class="container-fluid">
             <div class="slider hero">

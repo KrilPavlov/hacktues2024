@@ -2,7 +2,7 @@
     <div>
         <div class="basket-button-con">
             <a href="javascript:;">
-                <span class="cart-label">3</span>
+                <span class="cart-label">{{ productsCount }}</span>
                 <i class="basket-btn d-none d-lg-flex"><svg id="cart" xmlns="http://www.w3.org/2000/svg" width="29.654" height="28.513" viewBox="0 0 29.654 28.513">
                     <g id="Group_80" data-name="Group 80" transform="translate(0 0)">
                         <g id="Group_79" data-name="Group 79" transform="translate(0 0)">
@@ -51,19 +51,20 @@
                         </g>
                     </g>
                 </svg>
-                <h3>Моята количка</h3>(<p><span>2 </span> Продукта)</p>
+                <h3>Моята количка</h3>(<p><span>{{ productsCount }} </span> Продукта)</p>
                 <i class="close d-block d-lg-none"></i>
             </div>
             <div class="items-container">
-                <div class="single-item">
+                <div v-for="product in products" class="single-item">
                     <div class="image-container">
-                        <img src="images/cart-image.png" alt="">
+                        <img :src="product.options.image" :alt="product.name">
                     </div>
                     <div class="details">
-                        <p>Комплект Ветробрани за BMW x3 e83 5 врати (2003-2010) - 4 броя в комплект</p>
+                        <p>{{ product.name }}</p>
                         <div class="buttons">
                             <div class="quantity">
-                                <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+                                <a href="javascript:;" @click.prevent="removeOne(product.rowId)">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                                     <g id="Group_252" data-name="Group 252" transform="translate(0 0.081)">
                                         <g id="Group_251" data-name="Group 251">
                                             <g id="Group_250" data-name="Group 250">
@@ -75,112 +76,10 @@
                                             </g>
                                         </g>
                                     </g>
-                                </svg></a> <span>2</span> <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
-                                <g id="Group_253" data-name="Group 253" transform="translate(-164 -77.919)">
-                                    <g id="Ellipse_5" data-name="Ellipse 5" transform="translate(164 77.919)" fill="#fff" stroke="#c30026" stroke-width="1">
-                                        <circle cx="10" cy="10" r="10" stroke="none" />
-                                        <circle cx="10" cy="10" r="9.5" fill="none" />
-                                    </g>
-                                    <g id="Union_4" data-name="Union 4" transform="translate(5746.646 920)" fill="#fff">
-                                        <path d="M -5568.79150390625 -831.9282836914062 L -5572.146484375 -831.9282836914062 L -5572.6455078125 -831.9282836914062 L -5573.1455078125 -831.9282836914062 L -5576.50048828125 -831.9282836914062 L -5576.50048828125 -832.234130859375 L -5573.1455078125 -832.234130859375 L -5572.646484375 -832.234130859375 L -5572.146484375 -832.234130859375 L -5568.79150390625 -832.234130859375 L -5568.79150390625 -831.9282836914062 Z" stroke="none" />
-                                        <path d="M -5572.146484375 -828.080322265625 L -5573.1455078125 -828.080322265625 L -5573.1455078125 -831.4282836914062 L -5577.00048828125 -831.4282836914062 L -5577.00048828125 -832.734130859375 L -5573.1455078125 -832.734130859375 L -5573.1455078125 -836.0806884765625 L -5572.146484375 -836.0806884765625 L -5572.146484375 -832.734130859375 L -5568.29150390625 -832.734130859375 L -5568.29150390625 -831.4282836914062 L -5572.146484375 -831.4282836914062 L -5572.146484375 -828.080322265625 Z" stroke="none" fill="#c30026" />
-                                    </g>
-                                </g>
-                            </svg>
-
-                            </a>
-                            </div>
-                            <div class="delete-btn">
-                                <a href="javascript:;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="15.19" height="22.484" viewBox="0 0 15.19 22.484">
-                                        <g id="trash-can" transform="translate(-83.057)">
-                                            <path id="XMLID_1089_" d="M98.22,92.5l-.49-1.47a.725.725,0,0,0-.687-.5H84.262a.725.725,0,0,0-.687.5l-.49,1.47a.514.514,0,0,0,.488.677h14.16a.514.514,0,0,0,.488-.677Z" transform="translate(0 -86.555)" fill="#c50026" />
-                                            <path id="XMLID_835_" d="M102.568,194.351a1,1,0,0,0,.993.889h8.507a1,1,0,0,0,.993-.889l1.518-13.661H101.05Z" transform="translate(-17.203 -172.755)" fill="#c50026" />
-                                            <path id="XMLID_831_" d="M197.207,1.888a.571.571,0,0,1,.571-.571h1.941a.571.571,0,0,1,.571.571v.77h1.317v-.77A1.89,1.89,0,0,0,199.719,0h-1.941a1.89,1.89,0,0,0-1.888,1.888v.77h1.317Z" transform="translate(-107.878)" fill="#c50026" />
-                                        </g>
-                                    </svg>
-
+                                </svg>
                                 </a>
-                            </div>
-                        </div>
-                        <div class="price">
-                            <p>Цена: </p><span> 9.99</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-item">
-                    <div class="image-container">
-                        <img src="/images/cart-image.png" alt="">
-                    </div>
-                    <div class="details">
-                        <p>Комплект Ветробрани за BMW</p>
-                        <div class="buttons">
-                            <div class="quantity">
-                                <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
-                                    <g id="Group_252" data-name="Group 252" transform="translate(0 0.081)">
-                                        <g id="Group_251" data-name="Group 251">
-                                            <g id="Group_250" data-name="Group 250">
-                                                <g id="Ellipse_4" data-name="Ellipse 4" transform="translate(0 -0.081)" fill="none" stroke="#c30026" stroke-width="1">
-                                                    <circle cx="10" cy="10" r="10" stroke="none" />
-                                                    <circle cx="10" cy="10" r="9.5" fill="none" />
-                                                </g>
-                                                <rect id="Rectangle_11" data-name="Rectangle 11" width="1.306" height="8.708" transform="translate(5.646 10.653) rotate(-90)" fill="#c30026" />
-                                            </g>
-                                        </g>
-                                    </g>
-                                </svg></a> <span>3</span> <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
-                                <g id="Group_253" data-name="Group 253" transform="translate(-164 -77.919)">
-                                    <g id="Ellipse_5" data-name="Ellipse 5" transform="translate(164 77.919)" fill="#fff" stroke="#c30026" stroke-width="1">
-                                        <circle cx="10" cy="10" r="10" stroke="none" />
-                                        <circle cx="10" cy="10" r="9.5" fill="none" />
-                                    </g>
-                                    <g id="Union_4" data-name="Union 4" transform="translate(5746.646 920)" fill="#fff">
-                                        <path d="M -5568.79150390625 -831.9282836914062 L -5572.146484375 -831.9282836914062 L -5572.6455078125 -831.9282836914062 L -5573.1455078125 -831.9282836914062 L -5576.50048828125 -831.9282836914062 L -5576.50048828125 -832.234130859375 L -5573.1455078125 -832.234130859375 L -5572.646484375 -832.234130859375 L -5572.146484375 -832.234130859375 L -5568.79150390625 -832.234130859375 L -5568.79150390625 -831.9282836914062 Z" stroke="none" />
-                                        <path d="M -5572.146484375 -828.080322265625 L -5573.1455078125 -828.080322265625 L -5573.1455078125 -831.4282836914062 L -5577.00048828125 -831.4282836914062 L -5577.00048828125 -832.734130859375 L -5573.1455078125 -832.734130859375 L -5573.1455078125 -836.0806884765625 L -5572.146484375 -836.0806884765625 L -5572.146484375 -832.734130859375 L -5568.29150390625 -832.734130859375 L -5568.29150390625 -831.4282836914062 L -5572.146484375 -831.4282836914062 L -5572.146484375 -828.080322265625 Z" stroke="none" fill="#c30026" />
-                                    </g>
-                                </g>
-                            </svg>
-                            </a>
-                            </div>
-                            <div class="delete-btn">
-                                <a href="javascript:;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="15.19" height="22.484" viewBox="0 0 15.19 22.484">
-                                        <g id="trash-can" transform="translate(-83.057)">
-                                            <path id="XMLID_1089_" d="M98.22,92.5l-.49-1.47a.725.725,0,0,0-.687-.5H84.262a.725.725,0,0,0-.687.5l-.49,1.47a.514.514,0,0,0,.488.677h14.16a.514.514,0,0,0,.488-.677Z" transform="translate(0 -86.555)" fill="#c50026" />
-                                            <path id="XMLID_835_" d="M102.568,194.351a1,1,0,0,0,.993.889h8.507a1,1,0,0,0,.993-.889l1.518-13.661H101.05Z" transform="translate(-17.203 -172.755)" fill="#c50026" />
-                                            <path id="XMLID_831_" d="M197.207,1.888a.571.571,0,0,1,.571-.571h1.941a.571.571,0,0,1,.571.571v.77h1.317v-.77A1.89,1.89,0,0,0,199.719,0h-1.941a1.89,1.89,0,0,0-1.888,1.888v.77h1.317Z" transform="translate(-107.878)" fill="#c50026" />
-                                        </g>
-                                    </svg>
-
-                                </a>
-                            </div>
-                        </div>
-                        <div class="price">
-                            <p>Цена: </p><span> 9.99</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-item">
-                    <div class="image-container">
-                        <img src="/images/cart-image.png" alt="">
-                    </div>
-                    <div class="details">
-                        <p>4 броя в комплект</p>
-                        <div class="buttons">
-                            <div class="quantity">
-                                <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
-                                    <g id="Group_252" data-name="Group 252" transform="translate(0 0.081)">
-                                        <g id="Group_251" data-name="Group 251">
-                                            <g id="Group_250" data-name="Group 250">
-                                                <g id="Ellipse_4" data-name="Ellipse 4" transform="translate(0 -0.081)" fill="none" stroke="#c30026" stroke-width="1">
-                                                    <circle cx="10" cy="10" r="10" stroke="none" />
-                                                    <circle cx="10" cy="10" r="9.5" fill="none" />
-                                                </g>
-                                                <rect id="Rectangle_11" data-name="Rectangle 11" width="1.306" height="8.708" transform="translate(5.646 10.653) rotate(-90)" fill="#c30026" />
-                                            </g>
-                                        </g>
-                                    </g>
-                                </svg></a> <span>1</span> <a href="">
+                                <span>{{ product.qty }}</span>
+                                <a href="javascript:;" @click.prevent="addOne(product.rowId)">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                                     <g id="Group_253" data-name="Group 253" transform="translate(-164 -77.919)">
                                         <g id="Ellipse_5" data-name="Ellipse 5" transform="translate(164 77.919)" fill="#fff" stroke="#c30026" stroke-width="1">
@@ -193,48 +92,118 @@
                                         </g>
                                     </g>
                                 </svg>
-
-                            </a>
+                                </a>
                             </div>
                             <div class="delete-btn">
-                                <a href="javascript:;"><svg xmlns="http://www.w3.org/2000/svg" width="15.19" height="22.484" viewBox="0 0 15.19 22.484">
-                                    <g id="trash-can" transform="translate(-83.057)">
-                                        <path id="XMLID_1089_" d="M98.22,92.5l-.49-1.47a.725.725,0,0,0-.687-.5H84.262a.725.725,0,0,0-.687.5l-.49,1.47a.514.514,0,0,0,.488.677h14.16a.514.514,0,0,0,.488-.677Z" transform="translate(0 -86.555)" fill="#c50026" />
-                                        <path id="XMLID_835_" d="M102.568,194.351a1,1,0,0,0,.993.889h8.507a1,1,0,0,0,.993-.889l1.518-13.661H101.05Z" transform="translate(-17.203 -172.755)" fill="#c50026" />
-                                        <path id="XMLID_831_" d="M197.207,1.888a.571.571,0,0,1,.571-.571h1.941a.571.571,0,0,1,.571.571v.77h1.317v-.77A1.89,1.89,0,0,0,199.719,0h-1.941a1.89,1.89,0,0,0-1.888,1.888v.77h1.317Z" transform="translate(-107.878)" fill="#c50026" />
-                                    </g>
-                                </svg>
+                                <a href="javascript:;" @click.prevent="remove(product.rowId)">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15.19" height="22.484" viewBox="0 0 15.19 22.484">
+                                        <g id="trash-can" transform="translate(-83.057)">
+                                            <path id="XMLID_1089_" d="M98.22,92.5l-.49-1.47a.725.725,0,0,0-.687-.5H84.262a.725.725,0,0,0-.687.5l-.49,1.47a.514.514,0,0,0,.488.677h14.16a.514.514,0,0,0,.488-.677Z" transform="translate(0 -86.555)" fill="#c50026" />
+                                            <path id="XMLID_835_" d="M102.568,194.351a1,1,0,0,0,.993.889h8.507a1,1,0,0,0,.993-.889l1.518-13.661H101.05Z" transform="translate(-17.203 -172.755)" fill="#c50026" />
+                                            <path id="XMLID_831_" d="M197.207,1.888a.571.571,0,0,1,.571-.571h1.941a.571.571,0,0,1,.571.571v.77h1.317v-.77A1.89,1.89,0,0,0,199.719,0h-1.941a1.89,1.89,0,0,0-1.888,1.888v.77h1.317Z" transform="translate(-107.878)" fill="#c50026" />
+                                        </g>
+                                    </svg>
+
                                 </a>
                             </div>
                         </div>
                         <div class="price">
-                            <p>Цена: </p><span> 9.99</span>
+                            <p>Цена: </p><span>{{ product.price }}</span>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="price-details">
-                <div class="sum">
+<!--                <div class="sum">
                     <p>Обща сума:</p>
                     <span>9.99 лв.</span>
                 </div>
                 <div class="dds">
                     <p>Обща сума:</p>
                     <span>4.49 лв.</span>
-                </div>
+                </div>-->
                 <div class="total">
                     <p>Крайно салдо:</p>
-                    <span class="total-sum">132.50 лв.</span>
+                    <span class="total-sum">{{ total }} лв.</span>
                 </div>
             </div>
-            <a class="primary-btn" href="javascript:;">Преглед на количката</a>
+            <a class="primary-btn" href="/porachvane">Преглед на количката</a>
         </div>
     </div>
 </template>
 
 <script>
 export default {
-    name: "Cart"
+    name: "Cart",
+    data: function () {
+        return {
+
+        }
+    },
+    computed: {
+        products: function() {
+            return this.$store.state.products
+        },
+        total: function() {
+            return this.$store.state.total
+        },
+        productsCount: function() {
+            return Object.keys(this.products).length
+        }
+    },
+    created: function() {
+        this.getCart()
+    },
+    methods: {
+        getCart: function() {
+            axios.get('/cart')
+                .then(res => {
+                    this.$store.commit('products', res.data.products)
+                    this.$store.commit('total', res.data.total)
+                })
+                .catch(err => {
+                    console.log(err)
+                })
+        },
+        remove: function(row_id) {
+            axios.delete('/cart/remove', {
+                data: {
+                    row_id: row_id
+                }
+            })
+                .then(res => {
+                    this.$store.commit('products', res.data.products)
+                    this.$store.commit('total', res.data.total)
+                })
+                .catch(err => {
+                    console.log(err)
+                })
+        },
+        removeOne: function(row_id) {
+            axios.put('/cart/remove-quantity', {
+                row_id: row_id
+            })
+                .then(res => {
+                    this.$store.commit('products', res.data.products)
+                    this.$store.commit('total', res.data.total)
+                })
+                .catch(err => {
+                    console.log(err)
+                })
+        },
+        addOne: function(row_id) {
+            axios.put('/cart/add-quantity', {
+                row_id: row_id
+            })
+                .then(res => {
+                    this.$store.commit('products', res.data.products)
+                    this.$store.commit('total', res.data.total)
+                })
+                .catch(err => {
+                    console.log(err)
+                })
+        }
+    }
 }
 </script>
 
