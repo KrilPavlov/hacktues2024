@@ -76,6 +76,11 @@ $(document).ready( function() {
     $('.hide-m-m').toggleClass('hide')
     $('.show-m-m').toggleClass('show')
   })
+  $("#morecategories").on( "click", function() {
+    $('.height.category').toggleClass('cut')
+    $('.hide-m-c').toggleClass('hide')
+    $('.show-m-c').toggleClass('show')
+  })
   $("a.filters").on( "click", function() { 
     $('aside#filters').toggleClass('show')
   })
