@@ -608,7 +608,10 @@ div.filters .type a.list.select {
   background-position: -469px -56px;
 }
 
-/*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
+em.full {
+  background-position: -252px 0 !important;
+}
+
 @media only screen and (max-width: 1000px) {
   a.item {
     width: -o-calc(25% - 9px);

@@ -210,7 +210,7 @@ section.warning #all.active {height: auto !important; max-height: 140rem; transi
 
 div.filters .content{height: 0; max-height: 0; overflow: hidden; transition: all 1s;}
 div.filters #content.content.active {height: auto !important; max-height: 100rem; transition: all 1s;}
-
+em.full{background-position:-252px 0 !important;}
 }
 @media only screen and (max-width: 550px){
 a.item{width:-moz-calc(50% - 8px);width:-webkit-calc(50% - 8px);width:-o-calc(50% - 8px);width:calc(50% - 8px);margin:0 0 20px 16px;}
