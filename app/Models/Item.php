@@ -64,6 +64,11 @@ class Item extends Model
         return $this->belongsToMany(BrandModel::class, 'items_compatibles', 'item', 'model');
     }
 
+    public function yearCompatibles()
+    {
+        return $this->belongsToMany(BrandModelYear::class, 'items_compatibles', 'item', 'year');
+    }
+
     // Helper functions
     public function getImage()
     {

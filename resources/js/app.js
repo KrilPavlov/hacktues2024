@@ -29,9 +29,9 @@ const header = new Vue({
     store: store
 });
 
-const searchByCar = new Vue({
+/*const searchByCar = new Vue({
     el: '#search-by-car'
-});
+});*/
 
 const products_app = new Vue({
     el: '#products-app',

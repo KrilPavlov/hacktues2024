@@ -34407,9 +34407,10 @@ var header = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
   el: '#header',
   store: store
 });
-var searchByCar = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
-  el: '#search-by-car'
-});
+/*const searchByCar = new Vue({
+    el: '#search-by-car'
+});*/
+
 var products_app = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
   el: '#products-app',
   store: store,
