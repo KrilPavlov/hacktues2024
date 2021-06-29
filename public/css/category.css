@@ -2019,6 +2019,10 @@ section.page aside ul li em.full {
   background-position: -252px 0 !important;
 }
 
+em.full {
+  background-position: -252px 0 !important;
+}
+
 section.page article {
   width: -o-calc(100% - 245px);
   width: calc(100% - 245px);

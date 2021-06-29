@@ -340,6 +340,7 @@ section.page aside ul li p{display:inline-block;font-size:12px;vertical-align:mi
 section.page aside ul li em{width:11px;height:11px;display:inline-block;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-repeat:no-repeat;vertical-align:middle;padding:0;margin:0 3px 0 0 !important;}
 section.page aside ul li em.null{background-position:-252px -11px;}
 section.page aside ul li em.full{background-position:-252px 0 !important;}
+em.full{background-position:-252px 0 !important;}
 section.page article{width:-moz-calc(100% - 245px);width:-webkit-calc(100% - 245px);width:-o-calc(100% - 245px);width:calc(100% - 245px);position:relative;float:left;padding:0;margin:0 0 30px;}
 section.page article a.item{width:-moz-calc(25% - 7px);width:-webkit-calc(25% - 7px);width:-o-calc(25% - 7px);width:calc(25% - 7px);display:block;float:left;padding:0;margin:0 0 30px 9px;}
 section.page article a.item:nth-of-type(5n + 1){clear:none;margin:0 0 30px 9px;}

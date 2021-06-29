@@ -499,6 +499,10 @@ section.page div.social a.linkedin big {
   background-position: -475px 0;
 }
 
+em.full {
+  background-position: -252px 0 !important;
+}
+
 @media only screen and (max-width: 750px) {
   section.page div.h3 {
     font-size: 36px;

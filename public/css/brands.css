@@ -1110,6 +1110,10 @@ div.pagination a.next:hover {
     max-height: 100rem;
     transition: all 1s;
   }
+
+  em.full {
+    background-position: -252px 0 !important;
+  }
 }
 @media only screen and (max-width: 550px) {
   a.item {

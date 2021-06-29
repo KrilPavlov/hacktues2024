@@ -18,5 +18,9 @@
 		</div>
         <span class="count"><h1><strong>Вашите  </strong>поръчки</h1></span>
     </section>
+	<section class="page">
+        <span class="count"><div align="center"><strong>Нямате извършени поръчки!</strong><br>Може, да направите първата си покупка във всеки един момент.</div><div class="clear"></div>
+        </span>
+    </section>
 </main>
 @endsection
