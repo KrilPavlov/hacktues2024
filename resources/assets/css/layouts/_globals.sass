@@ -40,14 +40,13 @@ body::-webkit-scrollbar-thumb
 .cat-scroll::-webkit-scrollbar-thumb
   background-color: $primary
 
-body.open-dropdown, body.open-dropdown-m
-  height: 100vh
+body.open-dropdown, body.open-dropdown-m, html.open-dropdown, html.open-dropdown-m 
   overflow-y: hidden
-  main, header
+  main, header, footer, section.newsletter, section.bottom 
     padding-right: 0.6rem
     @include media-md
       padding-right: 0
 
 .cat-btn 
   i
-    pointer-events: none
+    pointer-events: none 

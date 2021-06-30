@@ -911,6 +911,26 @@ section.page a.question.active span {
   section.page a.box big.icon4 {
     margin: 0 37px 0 21px;
   }
+
+  section.page.terms span {
+    font-size: 12px !important;
+  }
+
+  section.page.terms span a {
+    font-size: 12px !important;
+  }
+
+  section.page.cookies span {
+    font-size: 12px !important;
+  }
+
+  section.page.privacy_policy span {
+    font-size: 12px !important;
+  }
+
+  section.page.privacy_policy span a {
+    font-size: 12px !important;
+  }
 }
 @media only screen and (max-width: 400px) {
   section.page div.h3 {
@@ -1365,4 +1385,275 @@ em.full {
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+}
+section.page.terms span, section.page.cookies span, section.page.privacy_policy span {
+  font-family: "OpenSansLight" !important;
+}
+
+section.page.terms h5, section.page.cookies h5 {
+  margin-bottom: 1rem !important;
+  font-family: "OpenSansLight" !important;
+}
+
+section.page.terms h4, section.page.cookies h4 {
+  margin-bottom: 1rem !important;
+  font-family: "OpenSans" !important;
+  font-size: 20px !important;
+}
+
+section.page.terms ul li, section.page.cookies ul li, section.page.privacy_policy ul li {
+  list-style-image: url(https://maxauto24.com/Images/Icons/ulli.png) !important;
+  font-family: "OpenSansLight" !important;
+}
+
+section.page.terms span a, section.page.privacy_policy span a {
+  color: #c30027 !important;
+}
+
+section.page.terms span a:hover {
+  text-decoration: underline !important;
+}
+
+* {
+  outline: none;
+  padding: 0;
+  margin: 0;
+}
+
+.clear {
+  height: 0;
+  display: block;
+  clear: left;
+  font-size: 0;
+  line-height: 0;
+}
+
+hr {
+  height: 1px;
+  background-color: #CCC;
+  border: none;
+  color: #CCC;
+  margin: 30px 0;
+}
+
+a {
+  color: #c30027;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+section.page.sitemap a {
+  color: #c30027 !important;
+  font-family: "OpenSansLight" !important;
+  font-size: 14px !important;
+}
+
+section.page.sitemap a span {
+  font-family: "OpenSansLight" !important;
+  font-size: 14px !important;
+}
+
+section.page.sitemap h4 {
+  font-family: "OpenSans" !important;
+  font-size: 20px !important;
+}
+
+section.page.sitemap h3 {
+  font-family: "BebasNeueLight" !important;
+  font-size: 38px !important;
+}
+
+a:hover {
+  color: #c30027;
+  text-decoration: underline;
+}
+
+ul {
+  display: block;
+  padding: 0;
+  margin: 15px 0 15px 20px;
+}
+
+ul li {
+  list-style-image: url(https://maxauto24.com/Images/Icons/ulli.png);
+  padding: 0;
+  margin: 0;
+}
+
+span.count {
+  width: -o-calc(100% - 30px);
+  width: calc(100% - 30px);
+  max-width: 1280px;
+  display: block;
+  position: relative;
+  padding: 0 15px;
+  margin: 0 auto;
+}
+
+section.page h3 {
+  display: block;
+  font-family: "BebasNeueLight";
+  font-size: 38px;
+  color: #000;
+  text-decoration: none;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 42px;
+  padding: 0;
+  margin: 0;
+}
+
+section.page h4 {
+  display: block;
+  font-family: "OpenSans";
+  font-size: 20px;
+  color: #222;
+  text-decoration: none;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  line-height: 24px;
+  padding: 0;
+  margin: 0 0 15px;
+}
+
+div.pagination {
+  position: relative;
+  border-top: 1px solid #dbdbdb;
+  text-align: center;
+  padding: 0;
+  margin: 30px 0;
+  display: flex;
+  justify-content: center;
+}
+
+div.pagination a {
+  display: inline-block;
+  position: relative;
+  background-color: transparent;
+  border-top: 3px solid rgba(255, 255, 255, 0);
+  font-family: "OpenSans";
+  font-size: 14px;
+  color: #333;
+  text-decoration: none;
+  line-height: 18px;
+  font-weight: 400;
+  font-style: normal;
+  vertical-align: middle;
+  padding: 13px 10px 5px;
+  margin: -2px 3px 0;
+  transition: all 0.3s ease-in-out;
+}
+
+div.pagination a.page {
+  padding: 13px 10px 5px;
+  margin: -2px 3px 0;
+}
+
+div.pagination a.page:hover {
+  border-top: 3px solid #c30027;
+  color: #c30027;
+  text-decoration: none;
+}
+
+div.pagination a.current {
+  border-top: 3px solid #f59d1f;
+  color: #f59d1f;
+  text-decoration: none;
+  padding: 13px 10px 5px;
+  margin: -2px 3px 0;
+}
+
+div.pagination a.next {
+  padding: 13px 10px 5px;
+  border: none;
+}
+
+div.pagination a.next:hover {
+  color: #c30027;
+}
+
+section.sitemap article {
+  width: -o-calc(25% - 15px);
+  width: calc(25% - 15px);
+  display: block;
+  float: left;
+  padding: 0 0 0 20px;
+  margin: 0 0 30px;
+}
+
+section.sitemap article:nth-of-type(4n + 1) {
+  clear: left;
+  padding: 0;
+}
+
+.tree {
+  margin: 0 0 0 1em;
+  padding: 0;
+  list-style: none;
+  color: #666;
+  position: relative;
+}
+
+.tree:before {
+  content: "";
+  display: block;
+  width: 0;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-left: 1px solid;
+}
+
+.tree li {
+  margin: 0;
+  padding: 0 1.5em;
+  line-height: 2em;
+  list-style: none;
+  position: relative;
+}
+
+.tree li:before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 0;
+  border-top: 1px solid;
+  margin-top: -1px;
+  position: absolute;
+  top: 1em;
+  left: 0;
+}
+
+.tree li:last-child:before {
+  background: #fff;
+  height: auto;
+  top: 1em;
+  bottom: 0;
+}
+
+@media only screen and (max-width: 900px) {
+  section.page {
+    padding: 30px 0;
+  }
+}
+@media only screen and (max-width: 600px) {
+  section.page {
+    padding: 15px 0;
+  }
+
+  section.page.sitemap .links {
+    display: flex;
+    flex-direction: column;
+  }
+
+  section.sitemap .links article {
+    width: calc(100% - 15px) !important;
+  }
+}
+@media only screen and (max-width: 500px) {
+  div.pagination a.next {
+    display: none;
+  }
 }

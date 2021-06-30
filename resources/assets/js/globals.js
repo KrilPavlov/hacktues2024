@@ -168,11 +168,18 @@ $(document).ready(function () {
 
   $('.hover-con-cat').hover(function () {
     $('body').toggleClass('open-dropdown')
+    $('html').toggleClass('open-dropdown')
   })
 
   $('.basket').hover(function () {
     if ($(window).width() > 767) {
       $('body').toggleClass('open-dropdown')
+      $('html').toggleClass('open-dropdown')
+    }
+  })
+  $( "#theme").on("change", function () {
+    if($("#theme").length > 0) {
+      $(".slct").removeClass("hide")
     }
   })
 

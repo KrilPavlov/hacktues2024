@@ -151,10 +151,12 @@ a.button{display:inline-block;position:relative;background-color:#c30027;font-fa
 a.button:hover{background-color:#2e2e2e;text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 .slct{width:100%;height:38px;display:inline-block;overflow:hidden;background-color:#FFF;background-image:url(https://maxauto24.com/Images/Icons/select.png);background-position:calc(100% - 10px) 50%;background-repeat:no-repeat;border:none;vertical-align:middle;padding:0;margin:0 0 15px;}
-.slct select{width:-moz-calc(100% + 24px);width:-webkit-calc(100% + 24px);width:-o-calc(100% + 24px);width:calc(100% + 24px);background:transparent;border:0;line-height:1;font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;padding:13px 3px;margin:0;border-radius:0;-webkit-appearance:none;}
+.slct select{width:-moz-calc(100% - 20px);width:-webkit-calc(100% - 20px);width:-o-calc(100% - 20px);width:calc(100% - 20px);background:transparent;border:0;line-height:1;font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;padding:13px 3px;margin:0;border-radius:0;-webkit-appearance:none;}
 .slct select option{color:#666;padding:0 10px;}
 .slct select:disabled,.slct select:disabled option{color:#CCC;}
-section.page em{color:#999;}
+section.page em{color:#999; font-size: 12px;}
+section.page tr a {display: flex;}
+section.page tr span{font-size: 12px;}
 section.page strong{color:#2e2e2e;}
 a.item{width:-moz-calc(20% - 12px);width:-webkit-calc(20% - 12px);width:-o-calc(20% - 12px);width:calc(20% - 12px);max-width:244px;display:block;position:relative;float:left;padding:0;margin:0 0 30px 15px;}
 a.item:nth-of-type(5n + 1){clear:left;margin:0 0 30px;}
@@ -255,7 +257,7 @@ a.button{display:inline-block;position:relative;background-color:#c30027;font-fa
 a.button:hover{background-color:#2e2e2e;text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 .slct{width:100%;height:38px;display:inline-block;overflow:hidden;background-color:#FFF;background-image:url(https://maxauto24.com/Images/Icons/select.png);background-position:calc(100% - 10px) 50%;background-repeat:no-repeat;border:none;vertical-align:middle;padding:0;margin:0 0 15px;}
-.slct select{width:-moz-calc(100% + 24px);width:-webkit-calc(100% + 24px);width:-o-calc(100% + 24px);width:calc(100% + 24px);background:transparent;border:0;line-height:1;font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;padding:13px 3px;margin:0;border-radius:0;-webkit-appearance:none;}
+.slct select{width:-moz-calc(100% - 20px);width:-webkit-calc(100% - 20px);width:-o-calc(100% - 20px);width:calc(100% - 20px);background:transparent;border:0;line-height:1;font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;padding:13px 3px;margin:0;border-radius:0;-webkit-appearance:none;}
 .slct select option{color:#666;padding:0 10px;}
 .slct select:disabled,.slct select:disabled option{color:#CCC;}
 section.page em{color:#999;} 
@@ -346,7 +348,7 @@ div.radio input[type=radio]:checked + label {border: none !important;}
 [type=radio]:checked + label:after, [type=radio]:not(:checked) + label:after { left: 0.6rem; top: 27%; background: #000 !important;}
 textarea{width:-moz-calc(100% - 0px);width:-webkit-calc(100% - 0px);width:-o-calc(100% - 0px);width:calc(100% - 0px);height:168px;display:block;position:relative;background-color:#E6E6E6 !important;border:none;font-family:'OpenSansLight';font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;text-transform:none;line-height:16px;padding:15px;margin:0 0 15px !important;}
 .slct{width:100%;height:38px;display:inline-block;overflow:hidden;background-color:#FFF;background-image:url(https://maxauto24.com/Images/Icons/select.png);background-position:calc(100% - 10px) 50%;background-repeat:no-repeat;border:none;vertical-align:middle;padding:0;margin:0 0 15px;}
-.slct select{width:-moz-calc(100% + 24px);width:-webkit-calc(100% + 24px);width:-o-calc(100% + 24px);width:calc(100% + 24px);background:#E6E6E6 !important;border:0;line-height:1;font-size:12px !important;color:#666;text-decoration:none;font-weight:400;font-style:normal;padding:13px 15px 25px;margin:0;border-radius:0;-webkit-appearance:none;}
+.slct select{width:-moz-calc(100% - 20px);width:-webkit-calc(100% - 20px);width:-o-calc(100% - 20px);width:calc(100% - 20px);background:#E6E6E6 !important;border:0;line-height:1;font-size:12px !important;color:#666;text-decoration:none;font-weight:400;font-style:normal;padding:13px 15px 25px;margin:0;border-radius:0;-webkit-appearance:none;}
 .slct select option{color:#666;padding:0 10px;}
 .slct select:disabled,.slct select:disabled option{color:#CCC;}
 label{cursor:pointer;}
@@ -407,4 +409,70 @@ div.radio{margin:10px 4px 0 0;}
 @media only screen and (max-width: 350px){
 div.radio{display:block;float:left;margin:10px 10px 0 0;}
 section.page div.form .label{width:-moz-calc(100% - 25px);width:-webkit-calc(100% - 25px);width:-o-calc(100% - 25px);width:calc(100% - 25px);display:block;margin:10px 0 0;}
+}
+
+// Purchase blade 
+
+*{outline:none;padding:0;margin:0;}
+.clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
+a{color:#c30027;text-decoration:none;cursor:pointer;}
+a:hover{color:#c30027;text-decoration:underline;}
+span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
+section.page em{color:#999;}
+section.page strong{color:#2e2e2e;}
+section.page div.h5{display:block;font-family:'OpenSansLight';font-size:16px;color:#000;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;line-height:20px;padding:0;margin:0 0 10px;}
+table{border:none;border-right:1px solid #CCC;border-top:1px solid #CCC;border-collapse:collapse;padding:0;margin:0;}
+table tr{background-color:#FFF;}
+table tr th{background-color:#525252;border-collapse:collapse;font-family:Gotham,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;color:#FFF;text-decoration:none;font-weight:400;padding:5px 10px;margin:0;-webkit-transition:all .2s ease-in-out;-moz-transition:all .2s ease-in-out;-o-transition:all .2s ease-in-out;transition:all .2s ease-in-out;}
+table tr td{border:none;border-left:1px solid #CCC;border-bottom:1px solid #CCC;border-collapse:collapse;font-size:14px;color:#666;text-decoration:none;padding:5px 10px;margin:0;}
+table tr:hover{background-color:#fff8e6;}
+
+/*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
+@media only screen and (max-width: 900px){
+section.page{padding:30px 0;}
+}
+@media only screen and (max-width: 750px){
+section.page div.h5{font-size:14px;line-height:18px;}
+}
+@media only screen and (max-width: 600px){
+section.page{padding:15px 0;}
+}
+@media only screen and (max-width: 500px){
+section.page div.h5{font-size:12px;line-height:16px;}
+}
+/*! CSS Used from: https://maxauto24.com/Styles/Pages/account.css */
+section.page{font-size:14px;}
+section.page table{margin:30px 0 0;}
+table tr td p{font-size:11px;}
+table tr td strong{font-family:'OpenSansSemiBold';color:#222;text-decoration:none;font-weight:400;padding:0;margin:0;}
+table tr td.trc1{color:#000;text-decoration:none;}
+table tr td.trc4{color:#000;text-decoration:none ;font-weight:700;}
+table tr td.trc5,table tr td.trc6{font-size:12px;}
+table tr td a p{width:16px;height:16px;display:inline-block;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-position:-265px -111px;background-repeat:no-repeat;vertical-align:middle;padding:0;margin:0 5px 0 0;}
+table tr td a em{color:#999;text-decoration:none;}
+table tr td a:hover{text-decoration:none;}
+table tr td a:hover em{color:#329ff1;text-decoration:none;}
+@media only screen and (max-width: 850px){
+table tr th.trc4,table tr td.trc4{display:none;}
+}
+@media only screen and (max-width: 750px){
+table tr td a p{margin:0;}
+table tr td a em{display:none;}
+table tr th.trc6,table tr td.trc6{width:20px;}
+}
+@media only screen and (max-width: 550px){
+table tr th{display:none;}
+table tr td{width:auto;display:block;text-align:left;}
+table tr td.trc1,table tr td.trc2{border-bottom:1px dotted #ccc;}
+table tr th.trc4,table tr td.trc4,table tr th.trc5,table tr td.trc5,table tr th.trc6{display:none;}
+table tr td.trc6{width:auto;background-color:#E9E9E9;border-bottom:1px solid #ccc;}
+table tr td.trc6 a{width:100px;display:block;}
+table tr td a p{margin:0 5px 0 0;}
+table tr td a em{display:inline;}
+}
+@media only screen and (max-width: 450px){
+section.page div.h5{font-size:14px;}
+table tr{display:block;margin:0 0 5px;}
+table tr th{display:none;}
+table tr td{display:block;text-align:left;}
 }

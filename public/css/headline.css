@@ -45,7 +45,7 @@ section.headline {
   margin: 0;
 }
 
-section.headline.brands {
+section.headline.brands, section.headline.about-us, section.headline.contacts {
   margin-bottom: 0 !important;
 }
 
@@ -130,6 +130,7 @@ section.headline h1 {
   font-family: "BebasNeueLight" !important;
   font-weight: 400;
   font-size: 3.8rem !important;
+  padding: 15px 0 10px 0 !important;
 }
 
 @media only screen and (max-width: 600px) {
@@ -151,7 +152,7 @@ section.headline h1 {
 }
 @media only screen and (max-width: 400px) {
   section.headline h1 {
-    font-size: 24px;
+    font-size: 24px !important;
     line-height: 28px;
   }
 
@@ -248,7 +249,7 @@ section.headline {
   display: block;
   position: relative;
   background-color: #f3f3f3;
-  padding: 0 0 20px;
+  padding: 0 0 10px;
   margin: 0;
 }
 
@@ -364,6 +365,11 @@ section.headline a.cat:hover {
   text-decoration: none;
 }
 
+section.headline p.MsoNormal {
+  color: #999 !important;
+  font-family: "OpenSansLight" !important;
+}
+
 @media only screen and (max-width: 850px) {
   section.headline a.cat {
     display: none;
@@ -382,11 +388,5 @@ section.headline a.cat:hover {
 
   section.headline ul li p {
     margin: 0 2px 0 4px;
-  }
-}
-@media only screen and (max-width: 400px) {
-  section.headline h1 {
-    font-size: 24px;
-    line-height: 28px;
   }
 }

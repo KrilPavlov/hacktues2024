@@ -299,8 +299,8 @@ input:disabled {
 }
 
 .slct select {
-  width: -o-calc(100% + 24px);
-  width: calc(100% + 24px);
+  width: -o-calc(100% - 20px);
+  width: calc(100% - 20px);
   background: transparent;
   border: 0;
   line-height: 1;
@@ -995,8 +995,8 @@ a.button:hover {
 }
 
 .slct select {
-  width: -o-calc(100% + 24px);
-  width: calc(100% + 24px);
+  width: -o-calc(100% - 20px);
+  width: calc(100% - 20px);
   background: transparent;
   border: 0;
   line-height: 1;

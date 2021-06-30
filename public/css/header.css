@@ -8889,15 +8889,14 @@ body::-webkit-scrollbar-thumb {
   background-color: #C50026;
 }
 
-body.open-dropdown, body.open-dropdown-m {
-  height: 100vh;
+body.open-dropdown, body.open-dropdown-m, html.open-dropdown, html.open-dropdown-m {
   overflow-y: hidden;
 }
-body.open-dropdown main, body.open-dropdown header, body.open-dropdown-m main, body.open-dropdown-m header {
+body.open-dropdown main, body.open-dropdown header, body.open-dropdown footer, body.open-dropdown section.newsletter, body.open-dropdown section.bottom, body.open-dropdown-m main, body.open-dropdown-m header, body.open-dropdown-m footer, body.open-dropdown-m section.newsletter, body.open-dropdown-m section.bottom, html.open-dropdown main, html.open-dropdown header, html.open-dropdown footer, html.open-dropdown section.newsletter, html.open-dropdown section.bottom, html.open-dropdown-m main, html.open-dropdown-m header, html.open-dropdown-m footer, html.open-dropdown-m section.newsletter, html.open-dropdown-m section.bottom {
   padding-right: 0.6rem;
 }
 @media (max-width: 769px) {
-  body.open-dropdown main, body.open-dropdown header, body.open-dropdown-m main, body.open-dropdown-m header {
+  body.open-dropdown main, body.open-dropdown header, body.open-dropdown footer, body.open-dropdown section.newsletter, body.open-dropdown section.bottom, body.open-dropdown-m main, body.open-dropdown-m header, body.open-dropdown-m footer, body.open-dropdown-m section.newsletter, body.open-dropdown-m section.bottom, html.open-dropdown main, html.open-dropdown header, html.open-dropdown footer, html.open-dropdown section.newsletter, html.open-dropdown section.bottom, html.open-dropdown-m main, html.open-dropdown-m header, html.open-dropdown-m footer, html.open-dropdown-m section.newsletter, html.open-dropdown-m section.bottom {
     padding-right: 0;
   }
 }

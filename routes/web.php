@@ -106,6 +106,29 @@ Route::get('/garage', function () {
     return view('auth.garage ');
 })->name('garage');
 
+Route::get('/partners', function () { 
+    return view('about.partners ');
+})->name('partners');
+Route::get('/about_us', function () { 
+    return view('about.about_us ');
+})->name('about_us');
+Route::get('/contacts', function () { 
+    return view('contacts.contacts ');
+})->name('contacts');
+
+Route::get('/sitemap', function () { 
+    return view('infoPages.sitemap');
+})->name('sitemap');
+Route::get('/cookies', function () { 
+    return view('infoPages.cookies');
+})->name('cookies');
+Route::get('/terms', function () { 
+    return view('infoPages.terms');
+})->name('terms');
+Route::get('/privacy_policy', function () { 
+    return view('infoPages.privacy_policy');
+})->name('privacy_policy');
+
 
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');
 Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufacturers.index');
