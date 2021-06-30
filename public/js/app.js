@@ -1979,108 +1979,79 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: "Cart"
+  name: "Cart",
+  data: function data() {
+    return {};
+  },
+  computed: {
+    products: function products() {
+      return this.$store.state.products;
+    },
+    total: function total() {
+      return this.$store.state.total;
+    },
+    productsCount: function productsCount() {
+      return Object.keys(this.products).length;
+    }
+  },
+  created: function created() {
+    this.getCart();
+  },
+  methods: {
+    getCart: function getCart() {
+      var _this = this;
+
+      axios.get('/cart').then(function (res) {
+        _this.$store.commit('products', res.data.products);
+
+        _this.$store.commit('total', res.data.total);
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    remove: function remove(row_id) {
+      var _this2 = this;
+
+      axios["delete"]('/cart/remove', {
+        data: {
+          row_id: row_id
+        }
+      }).then(function (res) {
+        _this2.$store.commit('products', res.data.products);
+
+        _this2.$store.commit('total', res.data.total);
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    removeOne: function removeOne(row_id) {
+      var _this3 = this;
+
+      axios.put('/cart/remove-quantity', {
+        row_id: row_id
+      }).then(function (res) {
+        _this3.$store.commit('products', res.data.products);
+
+        _this3.$store.commit('total', res.data.total);
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
+    addOne: function addOne(row_id) {
+      var _this4 = this;
+
+      axios.put('/cart/add-quantity', {
+        row_id: row_id
+      }).then(function (res) {
+        _this4.$store.commit('products', res.data.products);
+
+        _this4.$store.commit('total', res.data.total);
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    }
+  }
 });
 
 /***/ }),
@@ -19962,7 +19933,9 @@ var render = function() {
   return _c("div", [
     _c("div", { staticClass: "basket-button-con" }, [
       _c("a", { attrs: { href: "javascript:;" } }, [
-        _c("span", { staticClass: "cart-label" }, [_vm._v("3")]),
+        _c("span", { staticClass: "cart-label" }, [
+          _vm._v(_vm._s(_vm.productsCount))
+        ]),
         _vm._v(" "),
         _c("i", { staticClass: "basket-btn d-none d-lg-flex" }, [
           _c(
@@ -20228,43 +20201,50 @@ var render = function() {
         _vm._v(" "),
         _c("h3", [_vm._v("Моята количка")]),
         _vm._v("("),
-        _vm._m(0),
+        _c("p", [
+          _c("span", [_vm._v(_vm._s(_vm.productsCount) + " ")]),
+          _vm._v(" Продукта)")
+        ]),
         _vm._v(" "),
         _c("i", { staticClass: "close d-block d-lg-none" })
       ]),
       _vm._v(" "),
-      _c("div", { staticClass: "items-container" }, [
-        _c("div", { staticClass: "single-item" }, [
-          _vm._m(1),
-          _vm._v(" "),
-          _c("div", { staticClass: "details" }, [
-            _c("p", [
-              _vm._v(
-                "Комплект Ветробрани за BMW x3 e83 5 врати (2003-2010) - 4 броя в комплект"
-              )
+      _c(
+        "div",
+        { staticClass: "items-container" },
+        _vm._l(_vm.products, function(product) {
+          return _c("div", { staticClass: "single-item" }, [
+            _c("div", { staticClass: "image-container" }, [
+              _c("img", {
+                attrs: { src: product.options.image, alt: product.name }
+              })
             ]),
             _vm._v(" "),
-            _c("div", { staticClass: "buttons" }, [
-              _c("div", { staticClass: "quantity" }, [
-                _c("a", { attrs: { href: "" } }, [
+            _c("div", { staticClass: "details" }, [
+              _c("p", [_vm._v(_vm._s(product.name))]),
+              _vm._v(" "),
+              _c("div", { staticClass: "buttons" }, [
+                _c("div", { staticClass: "quantity" }, [
                   _c(
-                    "svg",
+                    "a",
                     {
-                      attrs: {
-                        xmlns: "http://www.w3.org/2000/svg",
-                        width: "20",
-                        height: "20",
-                        viewBox: "0 0 20 20"
+                      attrs: { href: "javascript:;" },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          return _vm.removeOne(product.rowId)
+                        }
                       }
                     },
                     [
                       _c(
-                        "g",
+                        "svg",
                         {
                           attrs: {
-                            id: "Group_252",
-                            "data-name": "Group 252",
-                            transform: "translate(0 0.081)"
+                            xmlns: "http://www.w3.org/2000/svg",
+                            width: "20",
+                            height: "20",
+                            viewBox: "0 0 20 20"
                           }
                         },
                         [
@@ -20272,8 +20252,9 @@ var render = function() {
                             "g",
                             {
                               attrs: {
-                                id: "Group_251",
-                                "data-name": "Group 251"
+                                id: "Group_252",
+                                "data-name": "Group 252",
+                                transform: "translate(0 0.081)"
                               }
                             },
                             [
@@ -20281,8 +20262,8 @@ var render = function() {
                                 "g",
                                 {
                                   attrs: {
-                                    id: "Group_250",
-                                    "data-name": "Group 250"
+                                    id: "Group_251",
+                                    "data-name": "Group 251"
                                   }
                                 },
                                 [
@@ -20290,43 +20271,158 @@ var render = function() {
                                     "g",
                                     {
                                       attrs: {
-                                        id: "Ellipse_4",
-                                        "data-name": "Ellipse 4",
-                                        transform: "translate(0 -0.081)",
-                                        fill: "none",
-                                        stroke: "#c30026",
-                                        "stroke-width": "1"
+                                        id: "Group_250",
+                                        "data-name": "Group 250"
                                       }
                                     },
                                     [
-                                      _c("circle", {
-                                        attrs: {
-                                          cx: "10",
-                                          cy: "10",
-                                          r: "10",
-                                          stroke: "none"
-                                        }
-                                      }),
+                                      _c(
+                                        "g",
+                                        {
+                                          attrs: {
+                                            id: "Ellipse_4",
+                                            "data-name": "Ellipse 4",
+                                            transform: "translate(0 -0.081)",
+                                            fill: "none",
+                                            stroke: "#c30026",
+                                            "stroke-width": "1"
+                                          }
+                                        },
+                                        [
+                                          _c("circle", {
+                                            attrs: {
+                                              cx: "10",
+                                              cy: "10",
+                                              r: "10",
+                                              stroke: "none"
+                                            }
+                                          }),
+                                          _vm._v(" "),
+                                          _c("circle", {
+                                            attrs: {
+                                              cx: "10",
+                                              cy: "10",
+                                              r: "9.5",
+                                              fill: "none"
+                                            }
+                                          })
+                                        ]
+                                      ),
                                       _vm._v(" "),
-                                      _c("circle", {
+                                      _c("rect", {
                                         attrs: {
-                                          cx: "10",
-                                          cy: "10",
-                                          r: "9.5",
-                                          fill: "none"
+                                          id: "Rectangle_11",
+                                          "data-name": "Rectangle 11",
+                                          width: "1.306",
+                                          height: "8.708",
+                                          transform:
+                                            "translate(5.646 10.653) rotate(-90)",
+                                          fill: "#c30026"
                                         }
                                       })
                                     ]
-                                  ),
-                                  _vm._v(" "),
-                                  _c("rect", {
+                                  )
+                                ]
+                              )
+                            ]
+                          )
+                        ]
+                      )
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _c("span", [_vm._v(_vm._s(product.qty))]),
+                  _vm._v(" "),
+                  _c(
+                    "a",
+                    {
+                      attrs: { href: "javascript:;" },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          return _vm.addOne(product.rowId)
+                        }
+                      }
+                    },
+                    [
+                      _c(
+                        "svg",
+                        {
+                          attrs: {
+                            xmlns: "http://www.w3.org/2000/svg",
+                            width: "20",
+                            height: "20",
+                            viewBox: "0 0 20 20"
+                          }
+                        },
+                        [
+                          _c(
+                            "g",
+                            {
+                              attrs: {
+                                id: "Group_253",
+                                "data-name": "Group 253",
+                                transform: "translate(-164 -77.919)"
+                              }
+                            },
+                            [
+                              _c(
+                                "g",
+                                {
+                                  attrs: {
+                                    id: "Ellipse_5",
+                                    "data-name": "Ellipse 5",
+                                    transform: "translate(164 77.919)",
+                                    fill: "#fff",
+                                    stroke: "#c30026",
+                                    "stroke-width": "1"
+                                  }
+                                },
+                                [
+                                  _c("circle", {
                                     attrs: {
-                                      id: "Rectangle_11",
-                                      "data-name": "Rectangle 11",
-                                      width: "1.306",
-                                      height: "8.708",
-                                      transform:
-                                        "translate(5.646 10.653) rotate(-90)",
+                                      cx: "10",
+                                      cy: "10",
+                                      r: "10",
+                                      stroke: "none"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _c("circle", {
+                                    attrs: {
+                                      cx: "10",
+                                      cy: "10",
+                                      r: "9.5",
+                                      fill: "none"
+                                    }
+                                  })
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "g",
+                                {
+                                  attrs: {
+                                    id: "Union_4",
+                                    "data-name": "Union 4",
+                                    transform: "translate(5746.646 920)",
+                                    fill: "#fff"
+                                  }
+                                },
+                                [
+                                  _c("path", {
+                                    attrs: {
+                                      d:
+                                        "M -5568.79150390625 -831.9282836914062 L -5572.146484375 -831.9282836914062 L -5572.6455078125 -831.9282836914062 L -5573.1455078125 -831.9282836914062 L -5576.50048828125 -831.9282836914062 L -5576.50048828125 -832.234130859375 L -5573.1455078125 -832.234130859375 L -5572.646484375 -832.234130859375 L -5572.146484375 -832.234130859375 L -5568.79150390625 -832.234130859375 L -5568.79150390625 -831.9282836914062 Z",
+                                      stroke: "none"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _c("path", {
+                                    attrs: {
+                                      d:
+                                        "M -5572.146484375 -828.080322265625 L -5573.1455078125 -828.080322265625 L -5573.1455078125 -831.4282836914062 L -5577.00048828125 -831.4282836914062 L -5577.00048828125 -832.734130859375 L -5573.1455078125 -832.734130859375 L -5573.1455078125 -836.0806884765625 L -5572.146484375 -836.0806884765625 L -5572.146484375 -832.734130859375 L -5568.29150390625 -832.734130859375 L -5568.29150390625 -831.4282836914062 L -5572.146484375 -831.4282836914062 L -5572.146484375 -828.080322265625 Z",
+                                      stroke: "none",
                                       fill: "#c30026"
                                     }
                                   })
@@ -20340,27 +20436,27 @@ var render = function() {
                   )
                 ]),
                 _vm._v(" "),
-                _c("span", [_vm._v("2")]),
-                _vm._v(" "),
-                _c("a", { attrs: { href: "" } }, [
+                _c("div", { staticClass: "delete-btn" }, [
                   _c(
-                    "svg",
+                    "a",
                     {
-                      attrs: {
-                        xmlns: "http://www.w3.org/2000/svg",
-                        width: "20",
-                        height: "20",
-                        viewBox: "0 0 20 20"
+                      attrs: { href: "javascript:;" },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          return _vm.remove(product.rowId)
+                        }
                       }
                     },
                     [
                       _c(
-                        "g",
+                        "svg",
                         {
                           attrs: {
-                            id: "Group_253",
-                            "data-name": "Group 253",
-                            transform: "translate(-164 -77.919)"
+                            xmlns: "http://www.w3.org/2000/svg",
+                            width: "15.19",
+                            height: "22.484",
+                            viewBox: "0 0 15.19 22.484"
                           }
                         },
                         [
@@ -20368,60 +20464,38 @@ var render = function() {
                             "g",
                             {
                               attrs: {
-                                id: "Ellipse_5",
-                                "data-name": "Ellipse 5",
-                                transform: "translate(164 77.919)",
-                                fill: "#fff",
-                                stroke: "#c30026",
-                                "stroke-width": "1"
-                              }
-                            },
-                            [
-                              _c("circle", {
-                                attrs: {
-                                  cx: "10",
-                                  cy: "10",
-                                  r: "10",
-                                  stroke: "none"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _c("circle", {
-                                attrs: {
-                                  cx: "10",
-                                  cy: "10",
-                                  r: "9.5",
-                                  fill: "none"
-                                }
-                              })
-                            ]
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "g",
-                            {
-                              attrs: {
-                                id: "Union_4",
-                                "data-name": "Union 4",
-                                transform: "translate(5746.646 920)",
-                                fill: "#fff"
+                                id: "trash-can",
+                                transform: "translate(-83.057)"
                               }
                             },
                             [
                               _c("path", {
                                 attrs: {
+                                  id: "XMLID_1089_",
                                   d:
-                                    "M -5568.79150390625 -831.9282836914062 L -5572.146484375 -831.9282836914062 L -5572.6455078125 -831.9282836914062 L -5573.1455078125 -831.9282836914062 L -5576.50048828125 -831.9282836914062 L -5576.50048828125 -832.234130859375 L -5573.1455078125 -832.234130859375 L -5572.646484375 -832.234130859375 L -5572.146484375 -832.234130859375 L -5568.79150390625 -832.234130859375 L -5568.79150390625 -831.9282836914062 Z",
-                                  stroke: "none"
+                                    "M98.22,92.5l-.49-1.47a.725.725,0,0,0-.687-.5H84.262a.725.725,0,0,0-.687.5l-.49,1.47a.514.514,0,0,0,.488.677h14.16a.514.514,0,0,0,.488-.677Z",
+                                  transform: "translate(0 -86.555)",
+                                  fill: "#c50026"
                                 }
                               }),
                               _vm._v(" "),
                               _c("path", {
                                 attrs: {
+                                  id: "XMLID_835_",
                                   d:
-                                    "M -5572.146484375 -828.080322265625 L -5573.1455078125 -828.080322265625 L -5573.1455078125 -831.4282836914062 L -5577.00048828125 -831.4282836914062 L -5577.00048828125 -832.734130859375 L -5573.1455078125 -832.734130859375 L -5573.1455078125 -836.0806884765625 L -5572.146484375 -836.0806884765625 L -5572.146484375 -832.734130859375 L -5568.29150390625 -832.734130859375 L -5568.29150390625 -831.4282836914062 L -5572.146484375 -831.4282836914062 L -5572.146484375 -828.080322265625 Z",
-                                  stroke: "none",
-                                  fill: "#c30026"
+                                    "M102.568,194.351a1,1,0,0,0,.993.889h8.507a1,1,0,0,0,.993-.889l1.518-13.661H101.05Z",
+                                  transform: "translate(-17.203 -172.755)",
+                                  fill: "#c50026"
+                                }
+                              }),
+                              _vm._v(" "),
+                              _c("path", {
+                                attrs: {
+                                  id: "XMLID_831_",
+                                  d:
+                                    "M197.207,1.888a.571.571,0,0,1,.571-.571h1.941a.571.571,0,0,1,.571.571v.77h1.317v-.77A1.89,1.89,0,0,0,199.719,0h-1.941a1.89,1.89,0,0,0-1.888,1.888v.77h1.317Z",
+                                  transform: "translate(-107.878)",
+                                  fill: "#c50026"
                                 }
                               })
                             ]
@@ -20433,677 +20507,33 @@ var render = function() {
                 ])
               ]),
               _vm._v(" "),
-              _c("div", { staticClass: "delete-btn" }, [
-                _c("a", { attrs: { href: "javascript:;" } }, [
-                  _c(
-                    "svg",
-                    {
-                      attrs: {
-                        xmlns: "http://www.w3.org/2000/svg",
-                        width: "15.19",
-                        height: "22.484",
-                        viewBox: "0 0 15.19 22.484"
-                      }
-                    },
-                    [
-                      _c(
-                        "g",
-                        {
-                          attrs: {
-                            id: "trash-can",
-                            transform: "translate(-83.057)"
-                          }
-                        },
-                        [
-                          _c("path", {
-                            attrs: {
-                              id: "XMLID_1089_",
-                              d:
-                                "M98.22,92.5l-.49-1.47a.725.725,0,0,0-.687-.5H84.262a.725.725,0,0,0-.687.5l-.49,1.47a.514.514,0,0,0,.488.677h14.16a.514.514,0,0,0,.488-.677Z",
-                              transform: "translate(0 -86.555)",
-                              fill: "#c50026"
-                            }
-                          }),
-                          _vm._v(" "),
-                          _c("path", {
-                            attrs: {
-                              id: "XMLID_835_",
-                              d:
-                                "M102.568,194.351a1,1,0,0,0,.993.889h8.507a1,1,0,0,0,.993-.889l1.518-13.661H101.05Z",
-                              transform: "translate(-17.203 -172.755)",
-                              fill: "#c50026"
-                            }
-                          }),
-                          _vm._v(" "),
-                          _c("path", {
-                            attrs: {
-                              id: "XMLID_831_",
-                              d:
-                                "M197.207,1.888a.571.571,0,0,1,.571-.571h1.941a.571.571,0,0,1,.571.571v.77h1.317v-.77A1.89,1.89,0,0,0,199.719,0h-1.941a1.89,1.89,0,0,0-1.888,1.888v.77h1.317Z",
-                              transform: "translate(-107.878)",
-                              fill: "#c50026"
-                            }
-                          })
-                        ]
-                      )
-                    ]
-                  )
-                ])
+              _c("div", { staticClass: "price" }, [
+                _c("p", [_vm._v("Цена: ")]),
+                _c("span", [_vm._v(_vm._s(product.price))])
               ])
-            ]),
-            _vm._v(" "),
-            _vm._m(2)
+            ])
           ])
-        ]),
-        _vm._v(" "),
-        _c("div", { staticClass: "single-item" }, [
-          _vm._m(3),
+        }),
+        0
+      ),
+      _vm._v(" "),
+      _c("div", { staticClass: "price-details" }, [
+        _c("div", { staticClass: "total" }, [
+          _c("p", [_vm._v("Крайно салдо:")]),
           _vm._v(" "),
-          _c("div", { staticClass: "details" }, [
-            _c("p", [_vm._v("Комплект Ветробрани за BMW")]),
-            _vm._v(" "),
-            _c("div", { staticClass: "buttons" }, [
-              _c("div", { staticClass: "quantity" }, [
-                _c("a", { attrs: { href: "" } }, [
-                  _c(
-                    "svg",
-                    {
-                      attrs: {
-                        xmlns: "http://www.w3.org/2000/svg",
-                        width: "20",
-                        height: "20",
-                        viewBox: "0 0 20 20"
-                      }
-                    },
-                    [
-                      _c(
-                        "g",
-                        {
-                          attrs: {
-                            id: "Group_252",
-                            "data-name": "Group 252",
-                            transform: "translate(0 0.081)"
-                          }
-                        },
-                        [
-                          _c(
-                            "g",
-                            {
-                              attrs: {
-                                id: "Group_251",
-                                "data-name": "Group 251"
-                              }
-                            },
-                            [
-                              _c(
-                                "g",
-                                {
-                                  attrs: {
-                                    id: "Group_250",
-                                    "data-name": "Group 250"
-                                  }
-                                },
-                                [
-                                  _c(
-                                    "g",
-                                    {
-                                      attrs: {
-                                        id: "Ellipse_4",
-                                        "data-name": "Ellipse 4",
-                                        transform: "translate(0 -0.081)",
-                                        fill: "none",
-                                        stroke: "#c30026",
-                                        "stroke-width": "1"
-                                      }
-                                    },
-                                    [
-                                      _c("circle", {
-                                        attrs: {
-                                          cx: "10",
-                                          cy: "10",
-                                          r: "10",
-                                          stroke: "none"
-                                        }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("circle", {
-                                        attrs: {
-                                          cx: "10",
-                                          cy: "10",
-                                          r: "9.5",
-                                          fill: "none"
-                                        }
-                                      })
-                                    ]
-                                  ),
-                                  _vm._v(" "),
-                                  _c("rect", {
-                                    attrs: {
-                                      id: "Rectangle_11",
-                                      "data-name": "Rectangle 11",
-                                      width: "1.306",
-                                      height: "8.708",
-                                      transform:
-                                        "translate(5.646 10.653) rotate(-90)",
-                                      fill: "#c30026"
-                                    }
-                                  })
-                                ]
-                              )
-                            ]
-                          )
-                        ]
-                      )
-                    ]
-                  )
-                ]),
-                _vm._v(" "),
-                _c("span", [_vm._v("3")]),
-                _vm._v(" "),
-                _c("a", { attrs: { href: "" } }, [
-                  _c(
-                    "svg",
-                    {
-                      attrs: {
-                        xmlns: "http://www.w3.org/2000/svg",
-                        width: "20",
-                        height: "20",
-                        viewBox: "0 0 20 20"
-                      }
-                    },
-                    [
-                      _c(
-                        "g",
-                        {
-                          attrs: {
-                            id: "Group_253",
-                            "data-name": "Group 253",
-                            transform: "translate(-164 -77.919)"
-                          }
-                        },
-                        [
-                          _c(
-                            "g",
-                            {
-                              attrs: {
-                                id: "Ellipse_5",
-                                "data-name": "Ellipse 5",
-                                transform: "translate(164 77.919)",
-                                fill: "#fff",
-                                stroke: "#c30026",
-                                "stroke-width": "1"
-                              }
-                            },
-                            [
-                              _c("circle", {
-                                attrs: {
-                                  cx: "10",
-                                  cy: "10",
-                                  r: "10",
-                                  stroke: "none"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _c("circle", {
-                                attrs: {
-                                  cx: "10",
-                                  cy: "10",
-                                  r: "9.5",
-                                  fill: "none"
-                                }
-                              })
-                            ]
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "g",
-                            {
-                              attrs: {
-                                id: "Union_4",
-                                "data-name": "Union 4",
-                                transform: "translate(5746.646 920)",
-                                fill: "#fff"
-                              }
-                            },
-                            [
-                              _c("path", {
-                                attrs: {
-                                  d:
-                                    "M -5568.79150390625 -831.9282836914062 L -5572.146484375 -831.9282836914062 L -5572.6455078125 -831.9282836914062 L -5573.1455078125 -831.9282836914062 L -5576.50048828125 -831.9282836914062 L -5576.50048828125 -832.234130859375 L -5573.1455078125 -832.234130859375 L -5572.646484375 -832.234130859375 L -5572.146484375 -832.234130859375 L -5568.79150390625 -832.234130859375 L -5568.79150390625 -831.9282836914062 Z",
-                                  stroke: "none"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _c("path", {
-                                attrs: {
-                                  d:
-                                    "M -5572.146484375 -828.080322265625 L -5573.1455078125 -828.080322265625 L -5573.1455078125 -831.4282836914062 L -5577.00048828125 -831.4282836914062 L -5577.00048828125 -832.734130859375 L -5573.1455078125 -832.734130859375 L -5573.1455078125 -836.0806884765625 L -5572.146484375 -836.0806884765625 L -5572.146484375 -832.734130859375 L -5568.29150390625 -832.734130859375 L -5568.29150390625 -831.4282836914062 L -5572.146484375 -831.4282836914062 L -5572.146484375 -828.080322265625 Z",
-                                  stroke: "none",
-                                  fill: "#c30026"
-                                }
-                              })
-                            ]
-                          )
-                        ]
-                      )
-                    ]
-                  )
-                ])
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "delete-btn" }, [
-                _c("a", { attrs: { href: "javascript:;" } }, [
-                  _c(
-                    "svg",
-                    {
-                      attrs: {
-                        xmlns: "http://www.w3.org/2000/svg",
-                        width: "15.19",
-                        height: "22.484",
-                        viewBox: "0 0 15.19 22.484"
-                      }
-                    },
-                    [
-                      _c(
-                        "g",
-                        {
-                          attrs: {
-                            id: "trash-can",
-                            transform: "translate(-83.057)"
-                          }
-                        },
-                        [
-                          _c("path", {
-                            attrs: {
-                              id: "XMLID_1089_",
-                              d:
-                                "M98.22,92.5l-.49-1.47a.725.725,0,0,0-.687-.5H84.262a.725.725,0,0,0-.687.5l-.49,1.47a.514.514,0,0,0,.488.677h14.16a.514.514,0,0,0,.488-.677Z",
-                              transform: "translate(0 -86.555)",
-                              fill: "#c50026"
-                            }
-                          }),
-                          _vm._v(" "),
-                          _c("path", {
-                            attrs: {
-                              id: "XMLID_835_",
-                              d:
-                                "M102.568,194.351a1,1,0,0,0,.993.889h8.507a1,1,0,0,0,.993-.889l1.518-13.661H101.05Z",
-                              transform: "translate(-17.203 -172.755)",
-                              fill: "#c50026"
-                            }
-                          }),
-                          _vm._v(" "),
-                          _c("path", {
-                            attrs: {
-                              id: "XMLID_831_",
-                              d:
-                                "M197.207,1.888a.571.571,0,0,1,.571-.571h1.941a.571.571,0,0,1,.571.571v.77h1.317v-.77A1.89,1.89,0,0,0,199.719,0h-1.941a1.89,1.89,0,0,0-1.888,1.888v.77h1.317Z",
-                              transform: "translate(-107.878)",
-                              fill: "#c50026"
-                            }
-                          })
-                        ]
-                      )
-                    ]
-                  )
-                ])
-              ])
-            ]),
-            _vm._v(" "),
-            _vm._m(4)
-          ])
-        ]),
-        _vm._v(" "),
-        _c("div", { staticClass: "single-item" }, [
-          _vm._m(5),
-          _vm._v(" "),
-          _c("div", { staticClass: "details" }, [
-            _c("p", [_vm._v("4 броя в комплект")]),
-            _vm._v(" "),
-            _c("div", { staticClass: "buttons" }, [
-              _c("div", { staticClass: "quantity" }, [
-                _c("a", { attrs: { href: "" } }, [
-                  _c(
-                    "svg",
-                    {
-                      attrs: {
-                        xmlns: "http://www.w3.org/2000/svg",
-                        width: "20",
-                        height: "20",
-                        viewBox: "0 0 20 20"
-                      }
-                    },
-                    [
-                      _c(
-                        "g",
-                        {
-                          attrs: {
-                            id: "Group_252",
-                            "data-name": "Group 252",
-                            transform: "translate(0 0.081)"
-                          }
-                        },
-                        [
-                          _c(
-                            "g",
-                            {
-                              attrs: {
-                                id: "Group_251",
-                                "data-name": "Group 251"
-                              }
-                            },
-                            [
-                              _c(
-                                "g",
-                                {
-                                  attrs: {
-                                    id: "Group_250",
-                                    "data-name": "Group 250"
-                                  }
-                                },
-                                [
-                                  _c(
-                                    "g",
-                                    {
-                                      attrs: {
-                                        id: "Ellipse_4",
-                                        "data-name": "Ellipse 4",
-                                        transform: "translate(0 -0.081)",
-                                        fill: "none",
-                                        stroke: "#c30026",
-                                        "stroke-width": "1"
-                                      }
-                                    },
-                                    [
-                                      _c("circle", {
-                                        attrs: {
-                                          cx: "10",
-                                          cy: "10",
-                                          r: "10",
-                                          stroke: "none"
-                                        }
-                                      }),
-                                      _vm._v(" "),
-                                      _c("circle", {
-                                        attrs: {
-                                          cx: "10",
-                                          cy: "10",
-                                          r: "9.5",
-                                          fill: "none"
-                                        }
-                                      })
-                                    ]
-                                  ),
-                                  _vm._v(" "),
-                                  _c("rect", {
-                                    attrs: {
-                                      id: "Rectangle_11",
-                                      "data-name": "Rectangle 11",
-                                      width: "1.306",
-                                      height: "8.708",
-                                      transform:
-                                        "translate(5.646 10.653) rotate(-90)",
-                                      fill: "#c30026"
-                                    }
-                                  })
-                                ]
-                              )
-                            ]
-                          )
-                        ]
-                      )
-                    ]
-                  )
-                ]),
-                _vm._v(" "),
-                _c("span", [_vm._v("1")]),
-                _vm._v(" "),
-                _c("a", { attrs: { href: "" } }, [
-                  _c(
-                    "svg",
-                    {
-                      attrs: {
-                        xmlns: "http://www.w3.org/2000/svg",
-                        width: "20",
-                        height: "20",
-                        viewBox: "0 0 20 20"
-                      }
-                    },
-                    [
-                      _c(
-                        "g",
-                        {
-                          attrs: {
-                            id: "Group_253",
-                            "data-name": "Group 253",
-                            transform: "translate(-164 -77.919)"
-                          }
-                        },
-                        [
-                          _c(
-                            "g",
-                            {
-                              attrs: {
-                                id: "Ellipse_5",
-                                "data-name": "Ellipse 5",
-                                transform: "translate(164 77.919)",
-                                fill: "#fff",
-                                stroke: "#c30026",
-                                "stroke-width": "1"
-                              }
-                            },
-                            [
-                              _c("circle", {
-                                attrs: {
-                                  cx: "10",
-                                  cy: "10",
-                                  r: "10",
-                                  stroke: "none"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _c("circle", {
-                                attrs: {
-                                  cx: "10",
-                                  cy: "10",
-                                  r: "9.5",
-                                  fill: "none"
-                                }
-                              })
-                            ]
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "g",
-                            {
-                              attrs: {
-                                id: "Union_4",
-                                "data-name": "Union 4",
-                                transform: "translate(5746.646 920)",
-                                fill: "#fff"
-                              }
-                            },
-                            [
-                              _c("path", {
-                                attrs: {
-                                  d:
-                                    "M -5568.79150390625 -831.9282836914062 L -5572.146484375 -831.9282836914062 L -5572.6455078125 -831.9282836914062 L -5573.1455078125 -831.9282836914062 L -5576.50048828125 -831.9282836914062 L -5576.50048828125 -832.234130859375 L -5573.1455078125 -832.234130859375 L -5572.646484375 -832.234130859375 L -5572.146484375 -832.234130859375 L -5568.79150390625 -832.234130859375 L -5568.79150390625 -831.9282836914062 Z",
-                                  stroke: "none"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _c("path", {
-                                attrs: {
-                                  d:
-                                    "M -5572.146484375 -828.080322265625 L -5573.1455078125 -828.080322265625 L -5573.1455078125 -831.4282836914062 L -5577.00048828125 -831.4282836914062 L -5577.00048828125 -832.734130859375 L -5573.1455078125 -832.734130859375 L -5573.1455078125 -836.0806884765625 L -5572.146484375 -836.0806884765625 L -5572.146484375 -832.734130859375 L -5568.29150390625 -832.734130859375 L -5568.29150390625 -831.4282836914062 L -5572.146484375 -831.4282836914062 L -5572.146484375 -828.080322265625 Z",
-                                  stroke: "none",
-                                  fill: "#c30026"
-                                }
-                              })
-                            ]
-                          )
-                        ]
-                      )
-                    ]
-                  )
-                ])
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "delete-btn" }, [
-                _c("a", { attrs: { href: "javascript:;" } }, [
-                  _c(
-                    "svg",
-                    {
-                      attrs: {
-                        xmlns: "http://www.w3.org/2000/svg",
-                        width: "15.19",
-                        height: "22.484",
-                        viewBox: "0 0 15.19 22.484"
-                      }
-                    },
-                    [
-                      _c(
-                        "g",
-                        {
-                          attrs: {
-                            id: "trash-can",
-                            transform: "translate(-83.057)"
-                          }
-                        },
-                        [
-                          _c("path", {
-                            attrs: {
-                              id: "XMLID_1089_",
-                              d:
-                                "M98.22,92.5l-.49-1.47a.725.725,0,0,0-.687-.5H84.262a.725.725,0,0,0-.687.5l-.49,1.47a.514.514,0,0,0,.488.677h14.16a.514.514,0,0,0,.488-.677Z",
-                              transform: "translate(0 -86.555)",
-                              fill: "#c50026"
-                            }
-                          }),
-                          _vm._v(" "),
-                          _c("path", {
-                            attrs: {
-                              id: "XMLID_835_",
-                              d:
-                                "M102.568,194.351a1,1,0,0,0,.993.889h8.507a1,1,0,0,0,.993-.889l1.518-13.661H101.05Z",
-                              transform: "translate(-17.203 -172.755)",
-                              fill: "#c50026"
-                            }
-                          }),
-                          _vm._v(" "),
-                          _c("path", {
-                            attrs: {
-                              id: "XMLID_831_",
-                              d:
-                                "M197.207,1.888a.571.571,0,0,1,.571-.571h1.941a.571.571,0,0,1,.571.571v.77h1.317v-.77A1.89,1.89,0,0,0,199.719,0h-1.941a1.89,1.89,0,0,0-1.888,1.888v.77h1.317Z",
-                              transform: "translate(-107.878)",
-                              fill: "#c50026"
-                            }
-                          })
-                        ]
-                      )
-                    ]
-                  )
-                ])
-              ])
-            ]),
-            _vm._v(" "),
-            _vm._m(6)
+          _c("span", { staticClass: "total-sum" }, [
+            _vm._v(_vm._s(_vm.total) + " лв.")
           ])
         ])
       ]),
       _vm._v(" "),
-      _vm._m(7),
-      _vm._v(" "),
-      _c("a", { staticClass: "primary-btn", attrs: { href: "javascript:;" } }, [
+      _c("a", { staticClass: "primary-btn", attrs: { href: "/porachvane" } }, [
         _vm._v("Преглед на количката")
       ])
     ])
   ])
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("p", [_c("span", [_vm._v("2 ")]), _vm._v(" Продукта)")])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "image-container" }, [
-      _c("img", { attrs: { src: "images/cart-image.png", alt: "" } })
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "price" }, [
-      _c("p", [_vm._v("Цена: ")]),
-      _c("span", [_vm._v(" 9.99")])
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "image-container" }, [
-      _c("img", { attrs: { src: "/images/cart-image.png", alt: "" } })
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "price" }, [
-      _c("p", [_vm._v("Цена: ")]),
-      _c("span", [_vm._v(" 9.99")])
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "image-container" }, [
-      _c("img", { attrs: { src: "/images/cart-image.png", alt: "" } })
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "price" }, [
-      _c("p", [_vm._v("Цена: ")]),
-      _c("span", [_vm._v(" 9.99")])
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "price-details" }, [
-      _c("div", { staticClass: "sum" }, [
-        _c("p", [_vm._v("Обща сума:")]),
-        _vm._v(" "),
-        _c("span", [_vm._v("9.99 лв.")])
-      ]),
-      _vm._v(" "),
-      _c("div", { staticClass: "dds" }, [
-        _c("p", [_vm._v("Обща сума:")]),
-        _vm._v(" "),
-        _c("span", [_vm._v("4.49 лв.")])
-      ]),
-      _vm._v(" "),
-      _c("div", { staticClass: "total" }, [
-        _c("p", [_vm._v("Крайно салдо:")]),
-        _vm._v(" "),
-        _c("span", { staticClass: "total-sum" }, [_vm._v("132.50 лв.")])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -34962,22 +34392,44 @@ vue__WEBPACK_IMPORTED_MODULE_0__.default.component('cart', __webpack_require__(/
 var store = new vuex__WEBPACK_IMPORTED_MODULE_1__.default.Store({
   state: {
     products: [],
-    open: false
+    total: 0
   },
   mutations: {
     products: function products(state, _products) {
       state.products = _products;
     },
-    open: function open(state, _open) {
-      state.open = _open;
+    total: function total(state, _total) {
+      state.total = _total;
     }
   }
 });
 var header = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
-  el: '#header'
+  el: '#header',
+  store: store
 });
-var searchByCar = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
-  el: '#search-by-car'
+/*const searchByCar = new Vue({
+    el: '#search-by-car'
+});*/
+
+var products_app = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
+  el: '#products-app',
+  store: store,
+  data: {},
+  created: function created() {},
+  methods: {
+    addToCart: function addToCart(route) {
+      var _this = this;
+
+      axios.post(route).then(function (res) {
+        _this.$store.commit('products', res.data.products);
+
+        _this.$store.commit('total', res.data.total); // this.$store.commit('open', true)
+
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    }
+  }
 });
 })();
 

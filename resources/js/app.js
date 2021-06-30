@@ -12,22 +12,46 @@ Vue.component('cart', require('./components/Cart').default)
 const store = new Vuex.Store({
     state: {
         products: [],
-        open: false
+        total: 0
     },
     mutations: {
         products: function (state, products) {
             state.products = products
         },
-        open: function (state, open) {
-            state.open = open
+        total: function (state, total) {
+            state.total = total
         }
     }
 })
 
 const header = new Vue({
-    el: '#header'
+    el: '#header',
+    store: store
 });
 
-const searchByCar = new Vue({
+/*const searchByCar = new Vue({
     el: '#search-by-car'
-});
+});*/
+
+const products_app = new Vue({
+    el: '#products-app',
+    store: store,
+    data: {
+    },
+    created: function() {
+
+    },
+    methods: {
+        addToCart: function(route) {
+            axios.post(route)
+                .then(res => {
+                    this.$store.commit('products', res.data.products)
+                    this.$store.commit('total', res.data.total)
+                    // this.$store.commit('open', true)
+                })
+                .catch(err => {
+                    console.log(err)
+                })
+        }
+    }
+})
