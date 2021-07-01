@@ -115,23 +115,36 @@ div.categorydescription.cut{height:250px;overflow:hidden;}
 div.categorydescription.cut::after{width:100%;height:70px;position:absolute;bottom:0;left:0;content:"";background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,1.00) 100%);}
 div.categorydescription h2{display:block;font-family:'BebasNeueLight';font-size:38px;color:#000;text-decoration:none;font-weight:400;font-style:normal;line-height:44px;padding:0;margin:15px 0;}
 a.button.max{max-width:240px;text-align:center;margin:50px auto 0; color: #FFF !important;}
+
 #morebrands span {display: none !important; font-size: 12px !important;} 
 #moremodels span {display: none !important; font-size: 12px !important;} 
 #morecategories span {display: none !important; font-size: 12px !important;} 
+#showmore span {font-size: 12px !important;} 
+
 #morebrands { display: flex !important; align-items: baseline;}
 #moremodels {display: flex !important;} 
 #morecategories {display: flex !important;} 
+
 #morebrands .show-m-b.show {display: block !important;} 
 #morebrands .hide-m-b.hide {display: block !important;} 
+
 #moremodels span.show-m-m.show {display: block !important;} 
 #moremodels span.hide-m-m.hide {display: block !important;} 
+
 #morecategories span.show-m-c.show {display: block !important;} 
-#morecategories span.hide-m-c.hide {display: block !important;} 
+#morecategories span.hide-m-c.hide {display: block !important;}
+
+#showmore {display: flex !important; align-items: baseline;} 
+#showmore.more.hide { display: none !important}
+#showmore.show span.show-m-f {display: none !important;} 
+#showmore span.hide-m-f {display: none !important;} 
+#showmore.show span.hide-m-f {display: block !important;} 
+
+
 #morecatdesc span { display: none !important; font-size: 12px !important;} 
 #morecatdesc .show-mes.show {display: block !important;} 
 #morecatdesc .hide-mes.hide {display: block !important;} 
  
-
 
 /*! CSS Used from: https://maxauto24.com/Styles/style.css */
 *{outline:none;padding:0;margin:0;}

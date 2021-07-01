@@ -97,12 +97,15 @@ Route::get('/personal_info', function () {
 Route::get('/address', function () { 
     return view('auth.address ');
 })->name('address');
-Route::get('/purchase', function () { 
-    return view('auth.purchase ');
-})->name('purchase');
 Route::get('/garage', function () { 
     return view('auth.garage ');
 })->name('garage');
+Route::get('/purchases', function () { 
+    return view('auth.purchases');
+})->name('purchases');
+Route::get('/purchase', function () { 
+    return view('auth.purchase ');
+})->name('purchase');
 
 Route::get('/partners', function () { 
     return view('about.partners ');

@@ -875,6 +875,10 @@ a.button.max {
   font-size: 12px !important;
 }
 
+#showmore span {
+  font-size: 12px !important;
+}
+
 #morebrands {
   display: flex !important;
   align-items: baseline;
@@ -909,6 +913,27 @@ a.button.max {
 }
 
 #morecategories span.hide-m-c.hide {
+  display: block !important;
+}
+
+#showmore {
+  display: flex !important;
+  align-items: baseline;
+}
+
+#showmore.more.hide {
+  display: none !important;
+}
+
+#showmore.show span.show-m-f {
+  display: none !important;
+}
+
+#showmore span.hide-m-f {
+  display: none !important;
+}
+
+#showmore.show span.hide-m-f {
   display: block !important;
 }
 
