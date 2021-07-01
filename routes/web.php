@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
@@ -8,6 +9,8 @@ use App\Http\Controllers\Data\BrandController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -57,12 +60,8 @@ Route::get('/faq', function () {
 
 
 
-Route::get('/blog', function () {
-    return view('blog.index');
-})->name('blog');
-Route::get('/article', function () {
-    return view('blog.show');
-})->name('article');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+Route::get('/blog/{blog}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::get('/replacement', function () {
     return view('infoPages.replacement');
@@ -75,58 +74,54 @@ Route::get('/manufacturer', function () {
     return view('manufacturers.show');
 })->name('manufacturer');
 
-Route::get('/login', function () { 
+Route::get('/login', function () {
     return view('auth.login ');
 })->name('login');
-Route::get('/profile', function () { 
+Route::get('/profile', function () {
     return view('auth.profile ');
 })->name('profile');
 
-Route::get('/bulletin', function () { 
+Route::get('/bulletin', function () {
     return view('auth.bulletin ');
 })->name('bulletin');
-Route::get('/password', function () { 
+Route::get('/password', function () {
     return view('auth.password ');
 })->name('password');
-Route::get('/favorite', function () { 
+Route::get('/favorite', function () {
     return view('auth.favorite ');
 })->name('favorite');
-Route::get('/personal_info', function () { 
+Route::get('/personal_info', function () {
     return view('auth.personal_info ');
 })->name('personal_info');
-Route::get('/address', function () { 
+Route::get('/address', function () {
     return view('auth.address ');
 })->name('address');
-Route::get('/garage', function () { 
+Route::get('/garage', function () {
     return view('auth.garage ');
 })->name('garage');
-Route::get('/purchases', function () { 
+Route::get('/purchases', function () {
     return view('auth.purchases');
 })->name('purchases');
-Route::get('/purchase', function () { 
+Route::get('/purchase', function () {
     return view('auth.purchase ');
 })->name('purchase');
 
-Route::get('/partners', function () { 
-    return view('about.partners ');
-})->name('partners');
-Route::get('/about_us', function () { 
+Route::get('/partnyorstvo', [PageController::class, 'partners'])->name('partners');
+Route::get('/about_us', function () {
     return view('about.about_us ');
 })->name('about_us');
-Route::get('/contacts', function () { 
+Route::get('/contacts', function () {
     return view('contacts.contacts ');
 })->name('contacts');
 
-Route::get('/sitemap', function () { 
-    return view('infoPages.sitemap');
-})->name('sitemap');
-Route::get('/cookies', function () { 
+Route::get('/kartanasaita', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/cookies', function () {
     return view('infoPages.cookies');
 })->name('cookies');
-Route::get('/terms', function () { 
+Route::get('/terms', function () {
     return view('infoPages.terms');
 })->name('terms');
-Route::get('/privacy_policy', function () { 
+Route::get('/privacy_policy', function () {
     return view('infoPages.privacy_policy');
 })->name('privacy_policy');
 

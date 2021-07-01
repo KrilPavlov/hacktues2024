@@ -40,7 +40,7 @@
             <div class="title">Меню</div><a href="https://maxauto24.com/" class="active" itemprop="url"><span itemprop="name">Начало</span></a>
             <a href="https://maxauto24.com/za-nas/" itemprop="url"><span itemprop="name">За нас</span></a>
             <a href="https://maxauto24.com/partnyorstvo/" itemprop="url"><span itemprop="name">Партньорство</span></a>
-            <a href="https://maxauto24.com/blog/" itemprop="url"><span itemprop="name">Блог</span></a>
+            <a href="{{ route('blog') }}" itemprop="url"><span itemprop="name">Блог</span></a>
             <a href="https://maxauto24.com/kontakti/" itemprop="url"><span itemprop="name">Контакти</span></a>
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
@@ -59,7 +59,7 @@
             <a href="https://maxauto24.com/polezno/vaprosi/" itemprop="url"><span itemprop="name">Често задавани въпроси</span></a>
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
-            <div class="title">Информация</div><a href="https://maxauto24.com/kartanasaita/" itemprop="url"><span itemprop="name">Карта на сайта</span></a>
+            <div class="title">Информация</div><a href="{{ route('sitemap') }}" itemprop="url"><span itemprop="name">Карта на сайта</span></a>
             <a href="https://maxauto24.com/obshti-usloviya/" itemprop="url"><span itemprop="name">Общи условия</span></a>
             <a href="https://maxauto24.com/biskvitki/" itemprop="url"><span itemprop="name">Бисквитки</span></a>
             <a href="https://maxauto24.com/poveritelnost/" itemprop="url"><span itemprop="name">Политика на поверителност</span></a>

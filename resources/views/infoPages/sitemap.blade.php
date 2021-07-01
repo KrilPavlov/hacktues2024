@@ -10,7 +10,7 @@
         <div class="breadcrumbs">
             <span class="count">
                 <ul>
-                    <li><a href="https://maxauto24.com/">Начало</a>
+                    <li><a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
                     <li>Карта на сайта</li>
@@ -27,9 +27,9 @@
                 <article>
                     <h4>Меню</h4>
                     <ul class="tree">
-                        <li><a href="https://maxauto24.com/" itemprop="url"><span itemprop="name">Начало</span></a></li>
-                        <li><a href="https://maxauto24.com/za-nas/" itemprop="url"><span itemprop="name">За нас</span></a></li>
-                        <li><a href="https://maxauto24.com/partnyorstvo/" itemprop="url"><span itemprop="name">Партньорство</span></a></li>
+                        <li><a href="{{ route('home') }}" itemprop="url"><span itemprop="name">Начало</span></a></li>
+                        <li><a href="{{ route('about_us') }}" itemprop="url"><span itemprop="name">За нас</span></a></li>
+                        <li><a href="{{ route('partners') }}" itemprop="url"><span itemprop="name">Партньорство</span></a></li>
                         <li><a href="https://maxauto24.com/blog/" itemprop="url"><span itemprop="name">Блог</span></a></li>
                         <li><a href="https://maxauto24.com/kontakti/" itemprop="url"><span itemprop="name">Контакти</span></a></li>
                         <li><a href="https://maxauto24.com/profil/" itemprop="url"><span itemprop="name">Профил</span></a></li>
@@ -74,7 +74,7 @@
                 <h3 align="center">Производители</h3>
             </a>
             <hr>
-            <div> 
+            <div>
                 <article>
                     <ul>
                         <li><a href="https://maxauto24.com/proizvoditeli/bmw-173/" itemprop="url"><span itemprop="name">BMW</span></a></li>
