@@ -3,15 +3,49 @@
 <!-- Custom CSS  -->
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}">
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
+
+<script type="application/ld+json">
+    {
+     "@context": "http://schema.org",
+     "@type": "BlogPosting",
+      "mainEntityOfPage": {
+             "@type": "WebPage",
+             "@id": "{{ url()->current() }}"
+          },
+     "headline": "{{ $blog->name }}",
+     "image": [
+        {{-- TODO --}}
+       "https://maxauto24.com/Images/Blog/Big/"
+      ],
+     "datePublished": "{{ date('Y-m-d', $blog->date) }}",
+     "dateModified":"{{ date('Y-m-d', $blog->date) }}",
+     "author": {
+       "@type": "Person",
+       "name": "Maxauto24"
+     },
+      "publisher": {
+       "@type": "Organization",
+       "name": "MaxAuto24",
+       "logo": {
+         "@type": "ImageObject",
+         "url": "https://maxauto24.com/Images/Buttons/logo.png"
+       }
+     },
+     "description": "{{ $blog->name }} и още много полезна информация в блога на 【MaxAuto24】 Всичко, което трябва да знаете за автомобилите."
+    }
+</script>
+
 <main>
     <section class="headline">
         <div class="breadcrumbs">
             <span class="count">
                 <ul>
-                    <li><a href="{{ route('home') }}">Начало</a>
+                    <li>
+                        <a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
-                    <li><a href="{{ route('blog') }}">Блог</a>
+                    <li>
+                        <a href="{{ route('blog') }}">Блог</a>
                         <p></p>
                     </li>
                     <li>{{ $blog->name }}</li>
