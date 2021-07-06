@@ -38,29 +38,29 @@ Route::get('/years', function () {
     return view('brands.years');
 })->name('years');
 
-Route::get('/return', function () {
-    return view('infoPages.return');
-})->name('return');
-Route::get('/guarantee', function () {
-    return view('infoPages.guarantee');
-})->name('guarantee');
-Route::get('/delivery', function () {
-    return view('infoPages.delivery');
-})->name('delivery');
-Route::get('/payments', function () {
-    return view('infoPages.payments');
-})->name('payments');
-Route::get('/info', function () {
-    return view('infoPages.info');
-})->name('info');
-Route::get('/faq', function () {
-    return view('infoPages.faq');
-})->name('faq');
-
-
-
+Route::group(['prefix' => 'polezno'], function() {
+    Route::get('/', function () {
+        return view('infoPages.info');
+    })->name('info');
+    Route::get('/plashtaniya', function () {
+        return view('infoPages.payments');
+    })->name('payments');
+    Route::get('/dostavki', function () {
+        return view('infoPages.delivery');
+    })->name('delivery');
+    Route::get('/zamyana', function () {
+        return view('infoPages.return');
+    })->name('return');
+    Route::get('/garantsii', function () {
+        return view('infoPages.guarantee');
+    })->name('guarantee');
+    Route::get('/vaprosi', function () {
+        return view('infoPages.faq');
+    })->name('faq');
+});
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+Route::get('/blog/stranitsa/{page}', [BlogController::class, 'index'])->name('blog.page');
 Route::get('/blog/{blog}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::get('/replacement', function () {
@@ -115,6 +115,7 @@ Route::get('/contacts', function () {
 })->name('contacts');
 
 Route::get('/kartanasaita', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/kartanasaita/stranitsa/{page}', [SitemapController::class, 'index'])->name('sitemap.page');
 Route::get('/cookies', function () {
     return view('infoPages.cookies');
 })->name('cookies');

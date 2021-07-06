@@ -64,6 +64,8 @@
         gtag('js', new Date());
         gtag('config', 'AW-803551334');
     </script>
+
+    @stack('head_scripts')
 </head>
 
 <body>

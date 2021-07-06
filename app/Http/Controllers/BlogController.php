@@ -17,9 +17,19 @@ class BlogController extends Controller
         $show = 20;
         $from = ($page - 1) * $show;
 
+        $allPosts = Blog::where('type', 1)->where('published', 1)->orderByDesc('date')->count();
+        $allPages = ceil($allPosts / $show);
+
+        if(in_array($page, array(1,2))) $pages = array(1,5);
+        elseif($page >= $allPages-2) $pages = array($allPages-4, $allPages);
+        else $pages = array($page-2, $page+2);
+
+        if($pages[0] < 1) $pages[0] = 1;
+        if($pages[1] > $allPages) $pages[1] = $allPages;
+
         $posts = Blog::where('type', 1)->where('published', 1)->orderByDesc('date')->offset($from)->limit($show)->get();
 
-        return view('blog.index', compact("posts"));
+        return view('blog.index', compact("posts", "pages", "page", "allPages"));
     }
 
     /**

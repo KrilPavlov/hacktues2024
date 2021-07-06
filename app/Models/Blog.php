@@ -15,4 +15,10 @@ class Blog extends Model
     {
         return 'url';
     }
+
+    // Helpers
+    public function getTextCutted()
+    {
+        return substr(strip_tags($this->text), 0, 130).'...';
+    }
 }

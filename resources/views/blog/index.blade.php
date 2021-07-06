@@ -1,4 +1,9 @@
 @extends('layouts.master')
+
+@push('head_scripts')
+    <script>fbq("track", "PageView");</script>
+@endpush
+
 @section('content')
 <!-- Custom CSS  -->
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}">
@@ -16,7 +21,7 @@
             </span>
         </div>
         <span class="count">
-            <h1><strong>Актуални </strong>публикации</h1>
+            <h1><strong>Актуални </strong>публикации {{ $page > 1 ? ' - Страница ' . $page : '' }}</h1>
         </span>
     </section>
     <section class="page">
@@ -26,14 +31,23 @@
                 <img width="100px" height="100px" alt="Актуални публикации - {{ $loop->iteration }}" title="Актуални публикации - {{ $loop->iteration }} - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Blog/Small/42.jpg" style="">
                 <div>{!! strftime("<strong>%d</strong>%m / %Y", $post->date) !!}</div>
                 <span class="title">{{ $post->name }}</span>
-                Изборът на фарове за автомобила има както естетическо значение, така и е основна предпоставка за безопасността ни по време на шофиране. ...
+                {{ $post->getTextCutted() }}
             </a>
             @endforeach
             <div class="cleall"></div>
-            <div class="pagination">
-                <a href="https://maxauto24.com/blog/stranitsa/1/" class="current">1</a>
-                <a href="https://maxauto24.com/blog/stranitsa/2/" class="page">2</a>
-                <a href="https://maxauto24.com/blog/stranitsa/2/" class="next">Следваща</a></div>
+                @if($allPages > 1)
+                <div class="pagination">
+                    @if($page > 1)
+                        <a href="{{ route('blog.page', ['page' => $page-1]) }}" class="prev">Предишна</a>
+                    @endif
+                    @for($i = $pages[0]; $i <= $pages[1]; $i++)
+                        <a href="{{ route('blog.page', ['page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                    @endfor
+                    @if($page < $allPages)
+                        <a href="{{ route('blog.page', ['page' => $page+1]) }}" class="next">Следваща</a>
+                    @endif
+				</div>
+                @endif
             <div class="clear"></div>
         </span>
     </section>

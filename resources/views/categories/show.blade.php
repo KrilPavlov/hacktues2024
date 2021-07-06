@@ -28,31 +28,50 @@
 		<div class="breadcrumbs">
 			<span class="count">
 				<ul>
-					<li><a href="https://maxauto24.com/">Начало</a>
+					<li><a href="{{ route('home') }}">Начало</a>
 						<p></p>
 					</li>
-					<li>Стелки</li>
+					<li>{{ $category->name }}</li>
 				</ul>
 			</span>
 		</div>
 		<span class="count">
-			<h1><strong>Стелки</strong></h1><a href="https://maxauto24.com/gumeni-stelki/" class="cat"><img width="225px" height="160px" alt="Стелки - 1" title="Стелки - 1 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/17.jpg" style="">Гумени стелки</a><a href="https://maxauto24.com/moketni-stelki/" class="cat"><img width="225px" height="160px" alt="Стелки - 2" title="Стелки - 2 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/206.jpg" style="">Мокетни стелки</a><a href="https://maxauto24.com/universalni-stelki/" class="cat"><img width="225px" height="160px" alt="Стелки - 3" title="Стелки - 3 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/207.jpg" style="">Универсални стелки</a><a href="https://maxauto24.com/luksozni-stelki/" class="cat"><img width="225px" height="160px" alt="Стелки - 4" title="Стелки - 4 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/18.jpg" style="">Луксозни стелки</a><a href="https://maxauto24.com/stelki-za-bagazhnik/" class="cat"><img width="225px" height="160px" alt="Стелки - 5" title="Стелки - 5 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/20.jpg" style="">Стелки за багажник</a>
+            <h1><strong>{{ $category->name }}</strong></h1>
+            <a href="https://maxauto24.com/gumeni-stelki/" class="cat">
+                <img width="225px" height="160px" alt="Стелки - 1" title="Стелки - 1 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/17.jpg" style="">
+                Гумени стелки
+            </a>
+            <a href="https://maxauto24.com/moketni-stelki/" class="cat"><img width="225px" height="160px" alt="Стелки - 2" title="Стелки - 2 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/206.jpg" style="">
+                Мокетни стелки
+            </a>
+            <a href="https://maxauto24.com/universalni-stelki/" class="cat"><img width="225px" height="160px" alt="Стелки - 3" title="Стелки - 3 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/207.jpg" style="">
+                Универсални стелки
+            </a>
+            <a href="https://maxauto24.com/luksozni-stelki/" class="cat"><img width="225px" height="160px" alt="Стелки - 4" title="Стелки - 4 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/18.jpg" style="">
+                Луксозни стелки
+            </a>
+            <a href="https://maxauto24.com/stelki-za-bagazhnik/" class="cat">
+                <img width="225px" height="160px" alt="Стелки - 5" title="Стелки - 5 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/20.jpg" style="">
+                Стелки за багажник
+            </a>
 			<div class="clear"></div>
 		</span>
 	</section>
 
 	<!-- ||||||||||||||||||||||||||||||||||||||||||||| -->
-	
+
 
 	<!-- <section class="headline">
 		<div class="breadcrumbs">
 			<span class="count">
 				<ul>
-					<li><a href="{{ route('home') }}">Начало</a>
+					<li>
+					    <a href="{{ route('home') }}">Начало</a>
 						<p></p>
 					</li>
 					@if($category->parent)
-					<li><a href="{{ route('categories.show', $category->parent->url) }}">{{ $category->parent->name }}</a>
+					<li>
+					    <a href="{{ route('categories.show', $category->parent->url) }}">{{ $category->parent->name }}</a>
 						<p></p>
 					</li>
 					@endif
@@ -321,11 +340,11 @@
 					</div>
 					<div class="reating">
 						@for($i = 5; $i > 0; $i--)
-						@if($i > $item->reating)
-						<em class="null"></em>
-						@else
-						<em class="full"></em>
-						@endif
+                            @if($i > $item->reating)
+                            <em class="null"></em>
+                            @else
+                            <em class="full"></em>
+                            @endif
 						@endfor
 					</div>
 					<div class="cleall"></div>
@@ -336,21 +355,18 @@
 				@if($allPages > 1)
 				<div class="pagination">
 					@if($page > 1)
-					<a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+					    <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
 					@endif
-					@for($i = $pages[0]; $i <= $pages[1]; $i++) <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
-						@endfor
-						{{--<a href="https://maxauto24.com/gumeni-stelki/" class="current">1</a>
-                    <a href="https://maxauto24.com/gumeni-stelki/stranitsa/2/" class="page">2</a>
-                    <a href="https://maxauto24.com/gumeni-stelki/stranitsa/3/" class="page">3</a>
-                    <a href="https://maxauto24.com/gumeni-stelki/stranitsa/4/" class="page">4</a>
-                    <a href="https://maxauto24.com/gumeni-stelki/stranitsa/5/" class="page">5</a>--}}
-						@if($page < $allPages) <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page+1]) }}" class="next">Следваща</a>
-							@endif
+					@for($i = $pages[0]; $i <= $pages[1]; $i++)
+                            <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                    @endfor
+                    @if($page < $allPages)
+                        <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page+1]) }}" class="next">Следваща</a>
+                    @endif
 				</div>
 				@endif
 
-					
+
 					<!-- Row listing -->
 
 					<a href="https://maxauto24.com/pr-tekstilen-organayzer-za-sedalka-2204-siv/" id="item10344" class="item list">
@@ -415,11 +431,11 @@
 					</a>
 
 				<!-- ||||||||||||||||||||||||||||||||||||||||||||| -->
-					
+
 
 			</article>
 			<div class="cleall"></div>
-			
+
 			<div class="categorydescription height cut" data-button="morecatdesc" data-height="450">{!! $category->text !!}</div>
 			<a id="morecatdesc" class="button max" style="display: block;"><span class="show-mes show">Виж още</span><span class="hide-mes">Скрий</span></a>
 		</span>
