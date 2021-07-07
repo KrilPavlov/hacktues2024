@@ -128,7 +128,7 @@ Route::get('/privacy_policy', function () {
 
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');
 Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufacturers.index');
-Route::get('/proizvoditeli/{brand?}', [BrandController::class, 'show'])->name('manufacturers.show');
+Route::get('/proizvoditeli/{brand}', [BrandController::class, 'show'])->name('manufacturers.show');
 
 Route::get('/cart', [CartController::class, 'get']);
 Route::post('/cart/add/{item}', [CartController::class, 'add'])->name('cart.add');

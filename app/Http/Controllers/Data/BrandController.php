@@ -9,6 +9,21 @@ use Illuminate\Http\Request;
 
 class BrandController extends Controller
 {
+    public function index()
+    {
+        $brands = Brand::where([
+            ['type', 1],
+            ['class', 0]
+        ])->orderBy('name')->get();
+
+        return view('manufacturers.index', compact("brands"));
+    }
+
+    public function show(Brand $brand)
+    {
+        return view('manufacturers.show', compact("brand"));
+    }
+
     public function getBrands()
     {
         return Brand::where([
