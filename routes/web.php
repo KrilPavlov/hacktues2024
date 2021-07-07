@@ -5,6 +5,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CompatabilityController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Data\BrandController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
@@ -110,9 +111,7 @@ Route::get('/partnyorstvo', [PageController::class, 'partners'])->name('partners
 Route::get('/about_us', function () {
     return view('about.about_us ');
 })->name('about_us');
-Route::get('/contacts', function () {
-    return view('contacts.contacts ');
-})->name('contacts');
+Route::get('/kontakti', [ContactController::class, 'index'])->name('contacts');
 
 Route::get('/kartanasaita', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/kartanasaita/stranitsa/{page}', [SitemapController::class, 'index'])->name('sitemap.page');

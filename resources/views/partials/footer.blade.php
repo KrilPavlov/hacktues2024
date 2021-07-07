@@ -41,14 +41,14 @@
             <a href="https://maxauto24.com/za-nas/" itemprop="url"><span itemprop="name">За нас</span></a>
             <a href="https://maxauto24.com/partnyorstvo/" itemprop="url"><span itemprop="name">Партньорство</span></a>
             <a href="{{ route('blog') }}" itemprop="url"><span itemprop="name">Блог</span></a>
-            <a href="https://maxauto24.com/kontakti/" itemprop="url"><span itemprop="name">Контакти</span></a>
+            <a href="{{ route('contacts') }}" itemprop="url"><span itemprop="name">Контакти</span></a>
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
             <div class="title">Пазаруване</div><a href="https://maxauto24.com/produkti/novi-predlozheniya/" itemprop="url"><span itemprop="name">Нови предложения</span></a>
             <a href="https://maxauto24.com/produkti/promotsii/" itemprop="url"><span itemprop="name">Намалени продукти</span></a>
             <a href="https://maxauto24.com/proizvoditeli/" itemprop="url"><span itemprop="name">Производители</span></a>
             <a href="https://maxauto24.com/savmestimost/" itemprop="url"><span itemprop="name">Съвместимост</span></a>
-            <a href="https://maxauto24.com/produkti/" itemprop="url"><span itemprop="name">Всички категории и продукти</span></a>
+            <a href="{{ route('products') }}" itemprop="url"><span itemprop="name">Всички категории и продукти</span></a>
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
             <div class="title">Полезно</div><a href="https://maxauto24.com/polezno/plashtaniya/" itemprop="url"><span itemprop="name">Методи на плащане</span></a>
