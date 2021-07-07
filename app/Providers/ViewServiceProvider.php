@@ -6,6 +6,7 @@ use App\Models\Brand;
 use App\Models\Item;
 use App\Models\Setting;
 use App\Models\Type;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -61,5 +62,13 @@ class ViewServiceProvider extends ServiceProvider
             $view->with('brands', $brands);
             $view->with('brandsGrouped', $brandsGrouped);
         });
+
+        /*View::composer('partials.products.sorting', function ($view) {
+            $showOptions = [20, 40, 60];
+            $show = Cookie::get('shows') ?? 20;
+
+            $view->with('showOptions', $showOptions);
+            $view->with('show', $show);
+        });*/
     }
 }

@@ -22,8 +22,8 @@
 
 <main>
 
+    @if($category->children->count())
 	<!-- main category header  -->
-
 	<section class="headline main-category">
 		<div class="breadcrumbs">
 			<span class="count">
@@ -37,87 +37,57 @@
 		</div>
 		<span class="count">
             <h1><strong>{{ $category->name }}</strong></h1>
-            <a href="https://maxauto24.com/gumeni-stelki/" class="cat">
-                <img width="225px" height="160px" alt="Стелки - 1" title="Стелки - 1 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/17.jpg" style="">
-                Гумени стелки
+            @foreach($category->children as $child)
+            <a href="{{ route('categories.show', $child->url) }}" class="cat">
+                <img width="225px" height="160px" alt="{{ $category->name }} - {{ $loop->iteration }}" title="{{ $category->name }} - {{ $loop->iteration }} - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/17.jpg" style="">
+                {{ $child->name }}
             </a>
-            <a href="https://maxauto24.com/moketni-stelki/" class="cat"><img width="225px" height="160px" alt="Стелки - 2" title="Стелки - 2 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/206.jpg" style="">
-                Мокетни стелки
-            </a>
-            <a href="https://maxauto24.com/universalni-stelki/" class="cat"><img width="225px" height="160px" alt="Стелки - 3" title="Стелки - 3 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/207.jpg" style="">
-                Универсални стелки
-            </a>
-            <a href="https://maxauto24.com/luksozni-stelki/" class="cat"><img width="225px" height="160px" alt="Стелки - 4" title="Стелки - 4 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/18.jpg" style="">
-                Луксозни стелки
-            </a>
-            <a href="https://maxauto24.com/stelki-za-bagazhnik/" class="cat">
-                <img width="225px" height="160px" alt="Стелки - 5" title="Стелки - 5 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/20.jpg" style="">
-                Стелки за багажник
-            </a>
+            @endforeach
 			<div class="clear"></div>
 		</span>
 	</section>
-
-	<!-- ||||||||||||||||||||||||||||||||||||||||||||| -->
-
-
-	<!-- <section class="headline">
-		<div class="breadcrumbs">
-			<span class="count">
-				<ul>
-					<li>
-					    <a href="{{ route('home') }}">Начало</a>
-						<p></p>
-					</li>
-					@if($category->parent)
-					<li>
-					    <a href="{{ route('categories.show', $category->parent->url) }}">{{ $category->parent->name }}</a>
-						<p></p>
-					</li>
-					@endif
-					<li>{{ $category->name }}</li>
-				</ul>
-			</span>
-		</div>
-		<span class="count">
-			<h1><strong>{{ $category->name }}</strong></h1>
+    @else
+    <section class="headline">
+        <div class="breadcrumbs">
+            <span class="count">
+                <ul>
+                    <li>
+                        <a href="{{ route('home') }}">Начало</a>
+                        <p></p>
+                    </li>
+                    @if($category->parent)
+                        <li>
+                        <a href="{{ route('categories.show', $category->parent->url) }}">{{ $category->parent->name }}</a>
+                        <p></p>
+                    </li>
+                    @endif
+                    <li>{{ $category->name }}</li>
+                </ul>
+            </span>
+        </div>
+        <span class="count">
+        <h1><strong>{{ $category->name }}</strong></h1>
 		</span>
-	</section> -->
+    </section>
+    @endif
 
 	<section class="page">
 		<span class="count">
 			<a class="filters">Филтри</a>
 			<aside id="filters">
 
+                @if($category->children->count())
 				<!-- main category filter -->
 				<div class="h3">Категория</div>
 				<ul class="height cut category" data-button="morecategories">
-					<li><a href="https://maxauto24.com/avtoalarmi/">Автоаларми</a></li>
-					<li><a href="https://maxauto24.com/moduli-za-tsentralno/">Модули за централно</a></li>
-					<li><a href="https://maxauto24.com/topki-za-skorosten-lost/">Топки за скоростен лост</a></li>
-					<li><a href="https://maxauto24.com/topki-i-bastuni-za-volan/">Топки и бастуни за волан</a></li>
-					<li><a href="https://maxauto24.com/podlakatnitsi/">Подлакътници</a></li>
-					<li><a href="https://maxauto24.com/sportni-volani/">Спортни волани</a></li>
-					<li><a href="https://maxauto24.com/protektori-za-kolan/">Протектори за колан</a></li>
-					<li><a href="https://maxauto24.com/kalafi-za-volani/">Калъфи за волани</a></li>
-					<li><a href="https://maxauto24.com/shieshti-kalafi-za-volan/">Шиещи калъфи за волан</a></li>
-					<li><a href="https://maxauto24.com/kapatsi-za-air-bag/">Капаци за air bag</a></li>
-					<li><a href="https://maxauto24.com/sennitsi-za-kola/">Сенници</a></li>
-					<li><a href="https://maxauto24.com/shtori-za-kola/">Щори</a></li>
-					<li><a href="https://maxauto24.com/podlozhki-za-sedalki/">Подложки за седалки</a></li>
-					<li><a href="https://maxauto24.com/kalafi-za-sedalki/">Калъфи за седалки</a></li>
-					<li><a href="https://maxauto24.com/tapitserii-za-kola/">Тапицерии за кола</a></li>
-					<li><a href="https://maxauto24.com/sportni-sedalki/">Спортни седалки</a></li>
-					<li><a href="https://maxauto24.com/organayzeri/">Органайзери</a></li>
-					<li><a href="https://maxauto24.com/zakopchalki-za-kolani/">Закопчалки за колани</a></li>
-					<li><a href="https://maxauto24.com/gumichki-za-pedali/">Гумички за педали</a></li>
+                    @foreach($category->children as $child)
+                        <li><a href="{{ route('categories.show', $child->url) }}">{{ $child->name }}</a></li>
+                    @endforeach
 				</ul>
 				<a id="morecategories" class="more" style="display: block;">
 					<p>+</p><span class="show-m-c show">покажи всички</span><span class="hide-m-c">покажи по-малко</span>
 				</a>
-
-				<!-- ||||||||||||||||||||||||||||||||||||||||||||| -->
-
+                @endif
 
 				<div class="h3">производители</div>
 				<ul class="height" data-button="moremanufacturer">
@@ -286,37 +256,8 @@
 				<a id="go" class="button">Филтрирай</a>
 			</aside>
 			<article>
-				<div class="filters">
-					<a id="scount" class="button">Подредба</a>
-					<div id="content" class="content">
-						<div class="show">
-							<strong>Продукта: </strong>
-							@foreach($showOptions as $showOption)
-							<a dir="{{ $showOption }}" class="shows {{ $showOption == $show ? 'select' : '' }}">{{ $showOption }}</a>
-							@endforeach
-						</div>
-						<div class="type">
-							<strong>Покажи: </strong>
-							<a dir="0" class="types grile select">Решетка</a>
-							<a dir="1" class="types list">Списък</a>
-						</div>
-						<div class="order">
-							<strong>Подреди по: </strong>
-							<span class="slct">
-								<select id="order">
-									<option value="0" selected="">Подразбиране</option>
-									<option value="1">А-Я възходящо</option>
-									<option value="2">Я-А низходящо</option>
-									<option value="3">Цена възходящо</option>
-									<option value="4">Цена низходящо</option>
-									<option value="5">Нови продукти</option>
-									<option value="6">Намелени продукти</option>
-								</select>
-							</span>
-						</div>
-					</div>
-					<div class="cleall"></div>
-				</div>
+				@include('partials.products.sorting')
+
 				@foreach($items as $item)
 				<a href="{{ route('items.show', $item->url) }}" id="item{{ $item->id }}" class="item">
 					<meta itemprop="position" content="1">
