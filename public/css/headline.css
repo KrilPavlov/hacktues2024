@@ -60,6 +60,16 @@ section.headline div.breadcrumbs ul {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+section.headline div.breadcrumbs ul li:first-child a {
+  font-family: "OpenSansBold" !important;
+}
+
+section.headline div.breadcrumbs ul li:not(:first-child) a {
+  font-family: "OpenSansLight" !important;
 }
 
 section.headline div.breadcrumbs ul li {
@@ -93,6 +103,7 @@ section.headline div.breadcrumbs ul li a {
   vertical-align: middle;
   padding: 0;
   margin: 0;
+  font-size: 12px !important;
 }
 
 section.headline div.breadcrumbs ul li:first-child a {

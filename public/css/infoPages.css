@@ -1463,6 +1463,10 @@ section.page.sitemap h3 {
   font-size: 38px !important;
 }
 
+section.page.sitemap article.manufac ul li {
+  list-style-image: url(https://maxauto24.com/Images/Icons/ulli.png) !important;
+}
+
 a:hover {
   color: #c30027;
   text-decoration: underline;
