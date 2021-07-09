@@ -195,47 +195,56 @@ $(document).ready(function () {
       $(".slct").removeClass("hide")
     }
   })
-
-//   $("a.remove").length > 0 && $(document).on("click", "a.remove", function () {
-//     var a = $(this).attr("rev"), b = $(this).attr("rel");
-//     swal({
-//         title: "\u0421\u0438\u0433\u0443\u0440\u043d\u0438 \u043b\u0438 \u0441\u0442\u0435?",
-//         text: "\u041d\u044f\u043c\u0430 \u0434\u0430 \u043c\u043e\u0436\u0435 \u0434\u0430 \u0433\u043e \u0432\u044a\u0437\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435 \u0441\u043b\u0435\u0434 \u0438\u0437\u0442\u0440\u0438\u0432\u0430\u043d\u0435\u0442\u043e!",
-//         type: "warning",
-//         showCancelButton: !0,
-//         confirmButtonColor: "#2bae21",
-//         confirmButtonText: "\u0414\u0430, \u0441\u0438\u0433\u0443\u0440\u0435\u043d \u0441\u044a\u043c!",
-//         cancelButtonText: "\u041d\u0435, \u0441\u0433\u0440\u0435\u0448\u0438\u0445!",
-//         closeOnConfirm: !1
-//     }, function () {
-//         $.ajax({
-//             url: siteDir + "Functions/Requests/addres.php",
-//             type: "POST",
-//             data: {operation: "delete", id: a, type: b},
-//             success: function (a) {
-//                 "success" == a ? window.location.reload(!0) : swal({
-//                     title: "\u0413\u0440\u0435\u0448\u043a\u0430!",
-//                     text: "\u041c\u043e\u043b\u044f, \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e.",
-//                     type: "error",
-//                     showCancelButton: !1,
-//                     showConfirmButton: !1,
-//                     allowOutsideClick: !0
-//                 })
-//             },
-//             error: function () {
-//                 swal({
-//                     title: "\u0413\u0440\u0435\u0448\u043a\u0430!",
-//                     text: "\u041c\u043e\u043b\u044f, \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e.",
-//                     type: "error",
-//                     showCancelButton: !1,
-//                     showConfirmButton: !1,
-//                     allowOutsideClick: !0
-//                 })
-//             }
-//         })
-//     })
-// })
-
+ 
+// Contact form - theme select 
+$("#theme").on("change", function () {
+  $("#subject").html('');
+  $("#other").addClass("hide")
+  var a = $(this).val();
+  if ($(".slct").removeClass("hide"), 1 == a) var b = {
+      0: "\u0414\u0435\u0442\u0430\u0439\u043b\u0438 \u043e\u0442\u043d\u043e\u0441\u043d\u043e \u0442\u0435\u043c\u0430\u0442\u0430",
+      1: "\u0417\u0430\u043f\u0438\u0442\u0432\u0430\u043d\u0435 \u0437\u0430 \u043f\u0440\u043e\u0434\u0443\u043a\u0442",
+      2: "\u041f\u0440\u043e\u043c\u043e\u0446\u0438\u043e\u043d\u0430\u043b\u043d\u0438 \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u0438",
+      3: "\u041d\u043e\u0432\u0438 \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u0438",
+      4: "\u041f\u043e\u0440\u044a\u0447\u0432\u0430\u043d\u0435 \u043d\u0430 \u043f\u0440\u043e\u0434\u0443\u043a\u0442",
+      other: "\u0414\u0440\u0443\u0433\u043e"
+  }; else if (2 == a) var b = {
+      0: "\u0414\u0435\u0442\u0430\u0439\u043b\u0438 \u043e\u0442\u043d\u043e\u0441\u043d\u043e \u0442\u0435\u043c\u0430\u0442\u0430",
+      1: "\u0417\u0430\u043f\u0438\u0442\u0432\u0430\u043d\u0435 \u0437\u0430 \u043f\u043e\u0440\u044a\u0447\u043a\u0430",
+      2: "\u0417\u0430\u043f\u0438\u0442\u0432\u0430\u043d\u0435 \u0437\u0430 \u0434\u043e\u0441\u0442\u0430\u0432\u043a\u0430",
+      3: "\u041f\u0440\u043e\u0431\u043b\u0435\u043c \u0441 \u043f\u043e\u0440\u044a\u0447\u043a\u0430",
+      4: "\u041f\u0440\u043e\u0431\u043b\u0435\u043c \u0441 \u0434\u043e\u0441\u0442\u0430\u0432\u043a\u0430",
+      other: "\u0414\u0440\u0443\u0433\u043e"
+  }; else if (3 == a) var b = {
+      0: "\u0414\u0435\u0442\u0430\u0439\u043b\u0438 \u043e\u0442\u043d\u043e\u0441\u043d\u043e \u0442\u0435\u043c\u0430\u0442\u0430",
+      1: "\u041f\u0440\u043e\u0431\u043b\u0435\u043c\u0438 \u0441 \u043f\u0440\u043e\u0444\u0438\u043b\u0430",
+      2: "\u0417\u0430\u043a\u0440\u0438\u0432\u0430\u043d\u0435 \u043d\u0430 \u043f\u0440\u043e\u0444\u0438\u043b",
+      3: "\u041e\u0442\u043a\u0440\u0430\u0434\u043d\u0430\u0442 \u043f\u0440\u043e\u0444\u0438\u043b",
+      4: "\u041f\u043e\u043c\u043e\u0449 \u0437\u0430 \u043f\u0440\u043e\u0444\u0438\u043b\u0430",
+      other: "\u0414\u0440\u0443\u0433\u043e"
+  }; else if (4 == a) var b = {
+      0: "\u0414\u0435\u0442\u0430\u0439\u043b\u0438 \u043e\u0442\u043d\u043e\u0441\u043d\u043e \u0442\u0435\u043c\u0430\u0442\u0430",
+      1: "\u041f\u043e\u0432\u0440\u0435\u0434\u0435\u043d \u043f\u0440\u043e\u0434\u0443\u043a\u0442",
+      2: "\u041e\u0431\u044a\u0440\u043a\u0430\u043d \u043f\u0440\u043e\u0434\u0443\u043a\u0442",
+      3: "\u0417\u0430\u043c\u044f\u043d\u0430 \u043d\u0430 \u043f\u0440\u043e\u0434\u0443\u043a\u0442",
+      4: "\u0412\u0440\u044a\u0449\u0430\u043d\u0435 \u043d\u0430 \u043f\u0440\u043e\u0434\u0443\u043a\u0442",
+      other: "\u0414\u0440\u0443\u0433\u043e"
+  }; else if (5 == a) var b = {
+      0: "\u0414\u0435\u0442\u0430\u0439\u043b\u0438 \u043e\u0442\u043d\u043e\u0441\u043d\u043e \u0442\u0435\u043c\u0430\u0442\u0430",
+      1: "\u0421 \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u0438\u0442\u0435",
+      2: "\u0421 \u043f\u043e\u0440\u044a\u0447\u043a\u0430",
+      3: "\u0421 \u043f\u0440\u043e\u0444\u0438\u043b\u0430",
+      4: "\u0421\u044a\u0441 \u0441\u0430\u0439\u0442\u0430",
+      other: "\u0414\u0440\u0443\u0433\u043e"
+  }; else $("#subject").parent(".slct").addClass("hide"), $("#other").addClass("hide");
+  $.each(b, function (a, b) {
+      $("#subject").append("<option value=" + a + ">" + b + "</option>")
+    })
+  })
+  $("#subject").length > 0 && $(document).on("change", "#subject", function () {
+    "other" === $(this).val() ? $("#other").removeClass("hide") : $("#other").addClass("hide")
+  })
+  
   // Tabs 
   if ($(".tabs").length > 0) {
     var b = $(".content").length > 0 ? $(".content:first").attr("data-id") : "";
