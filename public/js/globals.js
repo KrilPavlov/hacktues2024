@@ -8,7 +8,10 @@
 /***/ (() => {
 
 $(document).ready(function () {
-  // Form
+  $(function () {
+    $('.lazy').Lazy();
+  }); // Form
+
   $("input").keyup(function () {
     if ($(this).val() != "") {
       $('.autocomplete').addClass('show');

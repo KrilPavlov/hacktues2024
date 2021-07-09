@@ -1,5 +1,9 @@
 $(document).ready(function () {
 
+  $(function() {
+    $('.lazy').Lazy();
+  })
+
   // Form
   $("input").keyup(function () {
     if ($(this).val() != "") {
@@ -244,7 +248,7 @@ $("#theme").on("change", function () {
   $("#subject").length > 0 && $(document).on("change", "#subject", function () {
     "other" === $(this).val() ? $("#other").removeClass("hide") : $("#other").addClass("hide")
   })
-  
+
   // Tabs 
   if ($(".tabs").length > 0) {
     var b = $(".content").length > 0 ? $(".content:first").attr("data-id") : "";
