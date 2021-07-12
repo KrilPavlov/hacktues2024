@@ -10,6 +10,7 @@ use App\Http\Controllers\Data\BrandController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
+use App\Http\Controllers\LegacyController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
@@ -129,6 +130,7 @@ Route::get('/privacy_policy', function () {
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');
 Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufacturers.index');
 Route::get('/proizvoditeli/{brand}', [BrandController::class, 'show'])->name('manufacturers.show');
+Route::get('/proizvoditeli/{brand}/stranitsa/{page}', [BrandController::class, 'show'])->name('manufacturers.show.page');
 
 Route::get('/cart', [CartController::class, 'get']);
 Route::post('/cart/add/{item}', [CartController::class, 'add'])->name('cart.add');

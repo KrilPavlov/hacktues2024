@@ -56,7 +56,7 @@
             <a href="https://maxauto24.com/polezno/garantsii/" itemprop="url"><span itemprop="name">Гаранции и качество</span></a>
             <a href="https://maxauto24.com/polezno/otkaz/" itemprop="url"><span itemprop="name">Право на отказ</span></a>
             <a href="https://maxauto24.com/polezno/zamyana/" itemprop="url"><span itemprop="name">Замяна и връщане</span></a>
-            <a href="https://maxauto24.com/polezno/vaprosi/" itemprop="url"><span itemprop="name">Често задавани въпроси</span></a>
+            <a href="{{ route('faq') }}" itemprop="url"><span itemprop="name">Често задавани въпроси</span></a>
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
             <div class="title">Информация</div><a href="{{ route('sitemap') }}" itemprop="url"><span itemprop="name">Карта на сайта</span></a>

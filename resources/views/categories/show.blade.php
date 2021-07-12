@@ -3,23 +3,6 @@
 <!-- Header css -->
 <link rel="stylesheet" href="{{ asset('css/category.css') }}">
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
-
-<!--
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script> -->
-
-
-<!-- jQuery and bootstrap -->
-<script src="https://code.jquery.com/jquery-1.12.4.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/lazyload@2.0.0-rc.2/lazyload.js"></script>
-
-<!-- <script src="{{ asset('js/oldscripts.js') }}"></script> -->
-<script src="{{ asset('js/category.js') }}"></script>
-
 <main>
 
     @if($category->children->count())
@@ -259,17 +242,26 @@
 				@include('partials.products.sorting')
 
 				@foreach($items as $item)
-				<a href="{{ route('items.show', $item->url) }}" id="item{{ $item->id }}" class="item">
+				<a href="{{ route('items.show', $item->url) }}" id="item{{ $item->id }}" class="item {{ $listType == 1 ? 'list' : '' }}">
 					<meta itemprop="position" content="1">
+                    @if($listType == 1)
+                        <div class="img">
+                    @endif
 					@if($item->hasPromo())
 					<div class="promotion">-{{ $item->getPromoPercent() }}<sub>%</sub></div>
 					<div class="label"><span class="promo">намален</span></div>
 					@endif
 					<img width="244px" height="244px" alt="Гумени стелки - 1" title="Гумени стелки - 1 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/35269.jpg" style="">
-					<div class="info">
+					@if($listType == 1)
+                        </div>
+                    @endif
+                    <div class="info">
 						<div class="name" itemprop="name">{!! $item->name !!}</div>
 						<p>Номер на артикул: <strong>{{ $item->code }}</strong></p>
 					</div>
+                    @if($listType == 1)
+                        <div class="descrition">{{ $item->getTextCutted() }}</div>
+                    @endif
 					<div class="price">
 						{{ $item->getFinalPrice() }}<sub> лв.</sub>
 						@if($item->hasPromo())
@@ -279,15 +271,7 @@
 					<div class="status">
 						<em class="available"></em>в наличност
 					</div>
-					<div class="reating">
-						@for($i = 5; $i > 0; $i--)
-                            @if($i > $item->reating)
-                            <em class="null"></em>
-                            @else
-                            <em class="full"></em>
-                            @endif
-						@endfor
-					</div>
+					{!! $item->getRatingHtml() !!}
 					<div class="cleall"></div>
 					<div class="buy" data-id="{{ $item->id }}" data-name="{{ $item->name }}" data-price="{{ $item->getFinalPrice() }}">Закупи</div>
 				</a>
@@ -306,74 +290,6 @@
                     @endif
 				</div>
 				@endif
-
-
-					<!-- Row listing -->
-
-					<a href="https://maxauto24.com/pr-tekstilen-organayzer-za-sedalka-2204-siv/" id="item10344" class="item list">
-						<meta itemprop="position" content="1">
-						<div class="img">
-							<div class="label"><span class="new">ново</span></div><img width="244px" height="244px" alt="Интериор - 20" title="Интериор - 20 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/36975.jpg" style="">
-						</div>
-						<div class="info">
-							<div class="name" itemprop="name">Текстилен органайзер за седалка - 2204 - сив</div>
-							<p>Номер на артикул: <strong>185136</strong></p>
-						</div>
-						<div class="descrition"></div>
-						<div class="price">11.99<sub> лв.</sub></div>
-						<div class="status"><em class="available"></em>в наличност</div>
-						<div class="reating"><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em></div>
-						<div class="cleall"></div>
-						<div class="buy" data-id="10344" data-name="Текстилен органайзер за седалка - 2204 - сив" data-price="11.99">Закупи</div>
-					</a><a href="https://maxauto24.com/pr-komplekt-universalni-kalafi-za-sedalki-na-mps-2br-k-t-cherno-s-cherveno/" id="item9626" class="item list">
-						<meta itemprop="position" content="2">
-						<div class="img">
-							<div class="promotion">-13<sub>%</sub></div>
-							<div class="label"><span class="promo">намален</span></div><img width="244px" height="244px" alt="Интериор - 21" title="Интериор - 21 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/35225.jpg" style="">
-						</div>
-						<div class="info">
-							<div class="name" itemprop="name">Комплект универсални калъфи за седалки на МПС - 2бр/к-т - черно с червено</div>
-							<p>Номер на артикул: <strong>31035</strong></p>
-						</div>
-						<div class="descrition"></div>
-						<div class="price">39.99<sub> лв.</sub>
-							<p>Вие спестявате <strong>6.00 лв.</strong></p>
-						</div>
-						<div class="status"><em class="available"></em>в наличност</div>
-						<div class="reating"><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em></div>
-						<div class="cleall"></div>
-						<div class="buy" data-id="9626" data-name="Комплект универсални калъфи за седалки на МПС - 2бр/к-т - черно с червено" data-price="39.99">Закупи</div>
-					</a><a href="https://maxauto24.com/pr-vazglavnitsa-za-vrat-momo-nsccbr/" id="item9910" class="item list">
-						<meta itemprop="position" content="3">
-						<div class="img"><img width="244px" height="244px" alt="Интериор - 22" title="Интериор - 22 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/35780.jpg" style=""></div>
-						<div class="info">
-							<div class="name" itemprop="name">Възглавница за врат МОМО NSCCBR</div>
-							<p>Номер на артикул: <strong>185086</strong></p>
-						</div>
-						<div class="descrition"></div>
-						<div class="price">44.99<sub> лв.</sub></div>
-						<div class="status"><em class="available"></em>в наличност</div>
-						<div class="reating"><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em></div>
-						<div class="cleall"></div>
-						<div class="buy" data-id="9910" data-name="Възглавница за врат МОМО NSCCBR" data-price="44.99">Закупи</div>
-					</a><a href="https://maxauto24.com/pr-modul-za-tsentralno-2185-9372/" id="item9372" class="item list">
-						<meta itemprop="position" content="4">
-						<div class="img"><img width="244px" height="244px" alt="Интериор - 23" title="Интериор - 23 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/33873.jpg" style=""></div>
-						<div class="info">
-							<div class="name" itemprop="name">Модул за централно - 2185</div>
-							<p>Номер на артикул: <strong>64015</strong></p>
-						</div>
-						<div class="descrition">Модул централно заключване/отключване. Универсален модел съвместим с всички фабрични и нефабрични централни системи.</div>
-						<div class="price">29.99<sub> лв.</sub></div>
-						<div class="status"><em class="available"></em>в наличност</div>
-						<div class="reating"><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em></div>
-						<div class="cleall"></div>
-						<div class="buy" data-id="9372" data-name="Модул за централно - 2185" data-price="29.99">Закупи</div>
-					</a>
-
-				<!-- ||||||||||||||||||||||||||||||||||||||||||||| -->
-
-
 			</article>
 			<div class="cleall"></div>
 

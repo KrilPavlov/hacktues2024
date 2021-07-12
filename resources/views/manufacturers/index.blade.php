@@ -28,7 +28,7 @@
         <span class="count">
             @foreach($brands as $brand)
             <a href="{{ route('manufacturers.show', $brand->url) }}" class="logo">
-                <img width="170px" height="95px" alt="Всички производители - {{ $loop->iteration }}" title="Всички производители - {{ $loop->iteration }} - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Brands/173.jpg" style="">
+                <img width="170px" height="95px" alt="Всички производители - {{ $loop->iteration }}" title="Всички производители - {{ $loop->iteration }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Brands/'.$brand->image) }}" style="">
             </a>
             @endforeach
             <div class="cleall"></div>

@@ -78,6 +78,8 @@ class CategoryController extends Controller
      */
     public function show(Request $request, Category $category, $page = 1)
     {
+        $listType = Cookie::get('types');
+
         $showOptions = [20, 40, 60];
         $show = Cookie::get('shows') ?? 20;
         $offset = ($page - 1) * $show;
@@ -121,7 +123,7 @@ class CategoryController extends Controller
             ->limit($show)
             ->get();
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType"));
     }
 
     /**

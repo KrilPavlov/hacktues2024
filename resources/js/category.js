@@ -23,6 +23,13 @@ $(document).ready(function() {
         "null" == $(this).attr("dir") ? deleteCookie("shows") : setCookie("shows", encodeURIComponent($(this).attr("dir"))), window.location.reload(!0)
     })
 
+    $('a.types').click(function(event) {
+        event.preventDefault();
+
+        "null" == $(this).attr("dir") ? deleteCookie("types") : setCookie("types", encodeURIComponent($(this).attr("dir"))), window.location.reload(!0)
+    })
+
+
     $("#filters input[type=checkbox]").click(function () {
         var a = getCookie(this.name), b = [];
         if (a) {

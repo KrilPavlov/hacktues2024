@@ -20,6 +20,7 @@ class Brand extends Model
         return $this->hasMany(BrandModel::class, 'brand');
     }
 
+    // Helper functions
     public function getTextCutted()
     {
         return substr(strip_tags($this->text), 0, 130).'...';

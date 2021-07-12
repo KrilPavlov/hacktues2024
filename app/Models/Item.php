@@ -121,4 +121,26 @@ class Item extends Model
 
         return $statuses[$this->status];
     }
+
+    public function getRatingHtml()
+    {
+        $rating = '<div class="reating">';
+
+        for ($i = 5; $i > 0; $i--) {
+            if ($i > $this->reating) {
+                $rating .= '<em class="null"></em>';
+            } else {
+                $rating .= '<em class="full"></em>';
+            }
+        }
+
+        $rating .= '</div>';
+
+        return $rating;
+    }
+
+    public function getTextCutted()
+    {
+        return substr(strip_tags($this->text), 0, 860).'...';
+    }
 }
