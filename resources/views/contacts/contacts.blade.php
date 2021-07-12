@@ -119,60 +119,6 @@
 						</div>
 						<div class="slct hide">
                             <select id="subject" name="subject">
-                                <option value="0">Детайли относно темата</option>
-                                <option value="1">Запитване за продукт</option>
-                                <option value="2">Промоционални продукти</option>
-                                <option value="3">Нови продукти</option>
-                                <option value="4">Поръчване на продукт</option>
-                                <option value="other">Друго</option>
-                                <option value="0">Детайли относно темата</option>
-                                <option value="1">Запитване за поръчка</option>
-                                <option value="2">Запитване за доставка</option>
-                                <option value="3">Проблем с поръчка</option>
-                                <option value="4">Проблем с доставка</option>
-                                <option value="other">Друго</option>
-                                <option value="0">Детайли относно темата</option>
-                                <option value="1">С продуктите</option>
-                                <option value="2">С поръчка</option>
-                                <option value="3">С профила</option>
-                                <option value="4">Със сайта</option>
-                                <option value="other">Друго</option>
-                                <option value="0">Детайли относно темата</option>
-                                <option value="1">Проблеми с профила</option>
-                                <option value="2">Закриване на профил</option>
-                                <option value="3">Откраднат профил</option>
-                                <option value="4">Помощ за профила</option>
-                                <option value="other">Друго</option>
-                                <option value="0">Детайли относно темата</option>
-                                <option value="1">Запитване за поръчка</option>
-                                <option value="2">Запитване за доставка</option>
-                                <option value="3">Проблем с поръчка</option>
-                                <option value="4">Проблем с доставка</option>
-                                <option value="other">Друго</option>
-                                <option value="0">Детайли относно темата</option>
-                                <option value="1">Запитване за продукт</option>
-                                <option value="2">Промоционални продукти</option>
-                                <option value="3">Нови продукти</option>
-                                <option value="4">Поръчване на продукт</option>
-                                <option value="other">Друго</option>
-                                <option value="0">Детайли относно темата</option>
-                                <option value="1">Запитване за поръчка</option>
-                                <option value="2">Запитване за доставка</option>
-                                <option value="3">Проблем с поръчка</option>
-                                <option value="4">Проблем с доставка</option>
-                                <option value="other">Друго</option>
-                                <option value="0">Детайли относно темата</option>
-                                <option value="1">С продуктите</option>
-                                <option value="2">С поръчка</option>
-                                <option value="3">С профила</option>
-                                <option value="4">Със сайта</option>
-                                <option value="other">Друго</option>
-                                <option value="0">Детайли относно темата</option>
-                                <option value="1">Запитване за продукт</option>
-                                <option value="2">Промоционални продукти</option>
-                                <option value="3">Нови продукти</option>
-                                <option value="4">Поръчване на продукт</option>
-                                <option value="other">Друго</option>
                             </select>
                         </div>
 						<input type="text" id="other" name="other" placeholder="Посочете тема на запитването" class="hide">
