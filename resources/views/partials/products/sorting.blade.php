@@ -16,13 +16,10 @@
             <strong>Подреди по: </strong>
             <span class="slct">
                 <select id="order">
-                    <option value="0" selected="">Подразбиране</option>
-                    <option value="1">А-Я възходящо</option>
-                    <option value="2">Я-А низходящо</option>
-                    <option value="3">Цена възходящо</option>
-                    <option value="4">Цена низходящо</option>
-                    <option value="5">Нови продукти</option>
-                    <option value="6">Намелени продукти</option>
+                    <option value="0" {{ $sort == 0 ? 'selected' : '' }}>Подразбиране</option>
+                    @foreach($sortOptions as $value => $sortOption)
+                        <option value="{{ $value }}" {{ $value == $sort ? 'selected' : '' }}>{{ $sortOption }}</option>
+                    @endforeach
                 </select>
             </span>
         </div>

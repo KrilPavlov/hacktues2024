@@ -23,6 +23,11 @@ $(document).ready(function() {
         "null" == $(this).attr("dir") ? deleteCookie("shows") : setCookie("shows", encodeURIComponent($(this).attr("dir"))), window.location.reload(!0)
     })
 
+    $("#order").length > 0 && $(document).on("change", "#order", function () {
+        var a = $(this).val();
+        0 == a ? deleteCookie("order") : setCookie("order", a), window.location.reload(!0)
+    })
+
     $('a.types').click(function(event) {
         event.preventDefault();
 

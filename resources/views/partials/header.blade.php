@@ -199,7 +199,7 @@
 
             @endforeach
             <div class="discounts">
-                <a class="primary-btn" href="javascript:;">Промоции <i class="arrow right d-block d-lg-none"></i> </a>
+                <a class="primary-btn" href="{{ route('categories.show', 'promotsii') }}">Промоции <i class="arrow right d-block d-lg-none"></i> </a>
             </div>
             <div class="contacts-mobile d-flex d-lg-none">
                 <div class="contacts">

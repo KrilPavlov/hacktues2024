@@ -16,7 +16,6 @@ use Illuminate\Support\Facades\DB;
 
 class CategoryController extends Controller
 {
-
     /**
      * The item model service layer.
      *
@@ -84,16 +83,31 @@ class CategoryController extends Controller
         $show = Cookie::get('shows') ?? 20;
         $offset = ($page - 1) * $show;
 
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти'
+        ];
+
+        if ($category->url != 'promotsii') {
+            $sortOptions[6] = 'Намалени продукти';
+        }
+
+        $sort = Cookie::get('order') ?? 0;
+
         // Filter data
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
+        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
-//        $categoryIds = $category->children->pluck('id')->toArray();
+        $categoryIds = $category->children->pluck('id')->toArray();
         $categoryIds[] = $category->id;
 
-        $allItems = Item::whereNotNull('manufacturer')->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+        $allItems = Item::whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
             ->get(['manufacturer', 'id']);
         $allItemIds = $allItems->pluck('id')->toArray();
 
@@ -102,28 +116,47 @@ class CategoryController extends Controller
         $models = $this->itemService->getModels($filterBrands);
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
-        $allPages = $this->itemService->getAllPages($categoryIds, $filterBrands, $filterModels, $show);
+        $filterAdditional = [];
+        $filterAdditionalValues = [];
+        foreach ($additionalFilters as $additionalFilter) {
+            foreach ($additionalFilter as $filterValue) {
+                if (Cookie::has('f'.$filterValue->id)) {
+                    $filterAdditional[] = $filterValue->id;
+                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                }
+            }
+        }
+
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterBrands, $filterModels, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = Item::whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
-            ->whereHas('brandCompatibles', function($query) use ($filterBrands) {
-                if (!empty($filterBrands)) {
+            ->when(!empty($filterBrands), function($query) use ($filterBrands) {
+                return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
                     $query->whereIn('brands.id', $filterBrands);
-                }
+                });
             })
-            ->whereHas('modelCompatibles', function($query) use ($filterModels) {
-                if (!empty($filterModels)) {
-                    $query->whereIn('brands_models.id', $filterModels);
-                }
+            ->when(!empty($filterModels), function ($query) use ($filterModels) {
+                 return $query->whereHas('modelCompatibles', function($query) use ($filterModels) {
+                     $query->whereIn('brands_models.id', $filterModels);
+                 });
             })
             ->when(!empty($filterRating), function($query) use ($filterRating) {
                 return $query->whereIn('reating', $filterRating);
             })
+            ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
+                return $query->whereHas('itemTypes', function($query) use ($filterAdditionalValues) {
+                    $values = array_keys($filterAdditionalValues);
+
+                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
+                });
+            })
             ->offset($offset)
             ->limit($show)
+            ->customOrder($sort)
             ->get();
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional"));
     }
 
     /**

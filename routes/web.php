@@ -128,6 +128,7 @@ Route::get('/privacy_policy', function () {
 
 
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');
+Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
 Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufacturers.index');
 Route::get('/proizvoditeli/{brand}', [BrandController::class, 'show'])->name('manufacturers.show');
 Route::get('/proizvoditeli/{brand}/stranitsa/{page}', [BrandController::class, 'show'])->name('manufacturers.show.page');

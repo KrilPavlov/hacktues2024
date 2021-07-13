@@ -42,6 +42,17 @@ class ItemService
         return $filterRating;
     }
 
+    public function getFilterAdditional()
+    {
+        $filterAdditional = [];
+
+        if (Cookie::has('f*')) {
+            $filterAdditional = json_decode(Cookie::get('f+'), true);
+        }
+
+        return $filterAdditional;
+    }
+
     public function getManufacturers($allItems)
     {
         $manufacturers = $allItems->pluck('manufacturer')->unique()->toArray();
@@ -81,7 +92,8 @@ class ItemService
                 ->where('class', '!=', 1)
                 ->where('value', $type->value)
                 ->orderBy('name')
-                ->get();
+                ->get()
+                ->unique('name');
 
             $additionalFilters[$type->value] = $filters;
         }
@@ -89,18 +101,25 @@ class ItemService
         return $additionalFilters;
     }
 
-    public function getAllPages($categoryIds, $filterBrands, $filterModels, $show)
+    public function getAllPages($categoryIds, $filterBrands, $filterModels, $filterAdditionalValues, $show)
     {
         $itemsOnPages = Item::whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
-            ->whereHas('brandCompatibles', function($query) use ($filterBrands) {
-                if (!empty($filterBrands)) {
+            ->when(!empty($filterBrands), function($query) use ($filterBrands) {
+                return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
                     $query->whereIn('brands.id', $filterBrands);
-                }
+                });
             })
-            ->whereHas('modelCompatibles', function($query) use ($filterModels) {
-                if (!empty($filterModels)) {
+            ->when(!empty($filterModels), function ($query) use ($filterModels) {
+                return $query->whereHas('modelCompatibles', function($query) use ($filterModels) {
                     $query->whereIn('brands_models.id', $filterModels);
-                }
+                });
+            })
+            ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
+                return $query->whereHas('itemTypes', function($query) use ($filterAdditionalValues) {
+                    $values = array_keys($filterAdditionalValues);
+
+                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
+                });
             })
             ->count();
         $allPages = ceil($itemsOnPages / $show);

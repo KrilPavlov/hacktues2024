@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Item;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
@@ -15,6 +16,8 @@ class ItemController extends Controller
      */
     public function index($page = 1)
     {
+        $title = 'Продукти';
+
         $showOptions = [20, 40, 60];
         $show = Cookie::get('shows') ?? 20;
         $offset = ($page - 1) * $show;
@@ -23,7 +26,34 @@ class ItemController extends Controller
             ->limit($show)
             ->get();
 
-        return view('items.index', compact("items", "showOptions"));
+        return view('items.index', compact("items", "showOptions", "title"));
+    }
+
+    public function new(Request $request, $page = 1)
+    {
+        $title = 'Нови предложения';
+
+        $showOptions = [20, 40, 60];
+        $show = Cookie::get('shows') ?? 20;
+        $offset = ($page - 1) * $show;
+
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти',
+            6 => 'Намалени продукти'
+        ];
+        $sort = Cookie::get('order') ?? 0;
+
+        $items = Item::published()
+            ->new()
+            ->offset($offset)
+            ->limit($show)
+            ->get();
+
+        return view('items.index', compact("items", "showOptions", "title", "sortOptions", "sort"));
     }
 
     /**

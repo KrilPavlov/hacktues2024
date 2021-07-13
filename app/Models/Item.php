@@ -38,6 +38,47 @@ class Item extends Model
         return $query->where('published', 1);
     }
 
+    /**
+     * Scope a query to only include new items.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeNew($query)
+    {
+        return $query->where('new', '>', 0);
+    }
+
+    /**
+     * Scope a query to order items based on value.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  mixed  $value
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeCustomORder($query, $value)
+    {
+        switch ($value) {
+            case 1:
+                return $query->orderBy('name', 'asc')->orderBy('status');
+                break;
+            case 2:
+                return $query->orderBy('name', 'desc')->orderBy('status');
+                break;
+            case 3:
+                return $query->orderBy('total', 'asc')->orderBy('status');
+                break;
+            case 4:
+                return $query->orderBy('total', 'desc')->orderBy('status');
+                break;
+            case 5:
+                return $query->orderBy('name')->orderBy('status');
+                break;
+            default:
+                return $query;
+        }
+    }
+
     // Relations
     public function categories()
     {
@@ -67,6 +108,11 @@ class Item extends Model
     public function yearCompatibles()
     {
         return $this->belongsToMany(BrandModelYear::class, 'items_compatibles', 'item', 'year');
+    }
+
+    public function itemTypes()
+    {
+        return $this->hasMany(ItemType::class, 'item');
     }
 
     // Helper functions
