@@ -14,7 +14,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        app()->bind('types_helper', function(){
+            return new \App\Facades\TypesHelper;
+        });
     }
 
     /**

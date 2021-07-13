@@ -173,7 +173,7 @@
                     @foreach($type->parentCategories as $category)
                     <div class="category">
                         <div class="cat-btn">
-                            <a>{{ $category->name }}</a>
+                            <a href="{{ TypesHelper::getTypeUrl(null, 'categories.show') }}">{{ $category->name }}</a>
                             <!-- <img src="{{ asset('images/insoles.svg') }}" alt=""> -->
                             <i class="arrow right"></i>
                         </div>
