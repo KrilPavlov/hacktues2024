@@ -17,7 +17,7 @@ class BrandModel extends Model
     }
 
     // Relations
-    public function brand()
+    public function brandRelation()
     {
         return $this->belongsTo(Brand::class, 'brand');
     }

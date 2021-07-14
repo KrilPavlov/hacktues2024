@@ -1996,3 +1996,83 @@ ul.bxslider {
   font-size: 0.85em;
   padding: 10px;
 }
+
+#tab2 table {
+  font-family: "OpenSansLight";
+  font-size: 14px;
+  color: #666;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 20px;
+  width: 100%;
+  -webkit-border-horizontal-spacing: 0px;
+  -webkit-border-vertical-spacing: 0px;
+  outline: none;
+  border: none;
+  border-right: 1px solid #CCC;
+  border-top: 1px solid #CCC;
+  border-collapse: collapse;
+  padding: 0;
+  margin: 0;
+}
+
+#tab2 table tbody {
+  font-family: "OpenSansLight";
+  font-size: 14px;
+  color: #666;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 20px;
+  border-collapse: collapse;
+  outline: none;
+  padding: 0;
+  margin: 0;
+}
+
+#tab2 table tbody tr {
+  font-family: "OpenSansLight";
+  font-size: 14px;
+  color: #666;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 20px;
+  border-collapse: collapse;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  background-color: #FFF;
+}
+
+#tab2 table tbody tr th {
+  font-style: normal;
+  line-height: 20px;
+  outline: none;
+  background-color: #525252;
+  border-collapse: collapse;
+  font-family: Gotham, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: #FFF;
+  text-decoration: none;
+  font-weight: 400;
+  padding: 5px 10px;
+  margin: 0;
+  transition: all 0.2s ease-in-out;
+  text-align: center;
+}
+
+#tab2 table tr td {
+  font-family: "OpenSansLight";
+  font-weight: 400;
+  font-style: normal;
+  line-height: 20px;
+  outline: none;
+  border: none;
+  border-left: 1px solid #CCC;
+  border-bottom: 1px solid #CCC;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: #666;
+  text-decoration: none;
+  padding: 5px 10px;
+  margin: 0;
+}

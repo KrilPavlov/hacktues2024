@@ -11,9 +11,16 @@
 		<div class="breadcrumbs">
 			<span class="count">
 				<ul>
-					<li><a href="{{ route('home') }}">Начало</a>
+					<li>
+                        <a href="{{ route('home') }}">Начало</a>
 						<p></p>
 					</li>
+                    @foreach($category->getParents() as $parent)
+                        <li>
+                            <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
+                            <p></p>
+                        </li>
+                    @endforeach
 					<li>{{ $category->name }}</li>
 				</ul>
 			</span>
@@ -22,8 +29,9 @@
             <h1><strong>{{ $category->name }}</strong></h1>
             @foreach($category->children as $child)
             <a href="{{ route('categories.show', $child->url) }}" class="cat">
-                <img width="225px" height="160px" alt="{{ $category->name }} - {{ $loop->iteration }}" title="{{ $category->name }} - {{ $loop->iteration }} - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Categories/Images/17.jpg" style="">
+                <img width="225px" height="160px" alt="{{ $category->name }} - {{ $altCount }}" title="{{ $category->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ $child->getImagePath() }}" style="">
                 {{ $child->name }}
+                @php $altCount++ @endphp
             </a>
             @endforeach
 			<div class="clear"></div>
@@ -38,12 +46,12 @@
                         <a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
-                    @if($category->parent)
+                    @foreach($category->getParents() as $parent)
                         <li>
-                        <a href="{{ route('categories.show', $category->parent->url) }}">{{ $category->parent->name }}</a>
-                        <p></p>
-                    </li>
-                    @endif
+                            <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
+                            <p></p>
+                        </li>
+                    @endforeach
                     <li>{{ $category->name }}</li>
                 </ul>
             </span>
@@ -251,7 +259,8 @@
 					<div class="promotion">-{{ $item->getPromoPercent() }}<sub>%</sub></div>
 					<div class="label"><span class="promo">намален</span></div>
 					@endif
-					<img width="244px" height="244px" alt="Гумени стелки - 1" title="Гумени стелки - 1 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/35269.jpg" style="">
+					<img width="244px" height="244px" alt="{{ $category->name }} - {{ $page > 1 ? 'Страница '.$page.' - ' : '' }}{{ $altCount }}" title="{{ $category->name }} - {{ $page > 1 ? 'Страница '.$page.' - ' : '' }}{{ $altCount }} - MaxAuto24.com" itemprop="image" class="lazy" src="{{ $item->getImagePath() }}" style="">
+                    @php $altCount++ @endphp
 					@if($listType == 1)
                         </div>
                     @endif

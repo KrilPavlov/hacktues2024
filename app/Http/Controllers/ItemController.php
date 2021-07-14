@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Brand;
+use App\Models\BrandModel;
 use App\Models\Category;
 use App\Models\Item;
+use App\Models\ItemCompatible;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 
@@ -85,7 +88,19 @@ class ItemController extends Controller
      */
     public function show(Item $item)
     {
-        return view('items.show', compact("item"));
+        $altCount = 0;
+
+        $compatibles = ItemCompatible::where('item', $item->id)->get()
+            ->groupBy(['brandRelation.name', 'modelRelation.id', 'yearRelation.year'])
+            ->mapWithKeys(function($compatibleGroup, $brandName) {
+                $comp = $compatibleGroup->mapWithKeys(function($compGroup, $model) {
+                    $model = BrandModel::find($model);
+                    return [$model->name => ['years' => $compGroup->keys()->implode(', '), 'link' => route('compatibility', ['brand' => $model->brandRelation->url, 'brand_model' => $model->url])]];
+                });
+                return [$brandName => $comp];
+            });
+
+        return view('items.show', compact("item", "altCount", "compatibles"));
     }
 
     /**

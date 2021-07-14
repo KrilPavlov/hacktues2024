@@ -115,10 +115,20 @@ class Item extends Model
         return $this->hasMany(ItemType::class, 'item');
     }
 
+    public function compatibles()
+    {
+        return $this->hasMany(ItemCompatible::class, 'item');
+    }
+
     // Helper functions
     public function getImage()
     {
         return $this->media->sortBy('sort')->first()->image;
+    }
+
+    public function getImagePath()
+    {
+        return asset('Images/Items/Medium/'.$this->getImage());
     }
 
     public function hasPromo()

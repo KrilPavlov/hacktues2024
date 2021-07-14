@@ -28,7 +28,6 @@ class BrandController extends Controller
     public function index()
     {
         $brands = Brand::where([
-            ['type', 1],
             ['class', 0]
         ])->orderBy('name')->get();
 

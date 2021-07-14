@@ -32,7 +32,11 @@
             <div class="title"><strong>Година </strong>на модела<a id="more" class="button">виж</a></div>
             <div id="all" class="content">
                 @foreach($brandModel->years as $year)
-                <a href="{{ route('compatibility', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url]) }}" class="year {{ $year->year == $brandModelYear->year ? 'select' : '' }}">{{ $year->year }}</a>
+                    @if($brandModel->year)
+                        <a href="{{ route('compatibility', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url]) }}" class="year {{ $year->year == $brandModelYear->year ? 'select' : '' }}">{{ $year->year }}</a>
+                    @else
+                        <a href="{{ route('compatibility', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url]) }}" class="year">{{ $year->year }}</a>
+                    @endif
                 @endforeach
             </div>
             <div class="clear"></div>

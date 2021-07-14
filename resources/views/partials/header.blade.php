@@ -162,7 +162,7 @@
             @foreach($types as $type)
             <div class="cat-cont">
                 <i class="{{ $type->icon_class }}"></i>
-                <a href="{{ $type->url }}">{{ $type->name }}</a>
+                <a href="javascript:;">{{ $type->name }}</a>
                 <i class="arrow down"></i>
             </div>
             <div class="hover-con-cat">
@@ -173,14 +173,14 @@
                     @foreach($type->parentCategories as $category)
                     <div class="category">
                         <div class="cat-btn">
-                            <a href="{{ TypesHelper::getTypeUrl(null, 'categories.show') }}">{{ $category->name }}</a>
+                            <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}</a>
                             <!-- <img src="{{ asset('images/insoles.svg') }}" alt=""> -->
                             <i class="arrow right"></i>
                         </div>
                         <div class="category-listing">
                             <ul>
                                 @foreach($category->children as $child)
-                                <li><a href="{{ route('categories.show', $child->url) }}">{{ $child->name }}</a> </li>
+                                <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
                                 @endforeach
                             </ul>
                         </div>

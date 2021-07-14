@@ -5,13 +5,6 @@
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
 <link rel="stylesheet" href="{{ asset('css/product.css') }}">
 
-<!-- jQuery and bootstrap -->
-<script src="https://code.jquery.com/jquery-1.12.4.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-<!-- Custom js  -->
-<script src="{{ asset('js/sliders.js') }}"></script>
-
 <main>
     <section class="headline">
         <div class="breadcrumbs">
@@ -44,34 +37,31 @@
                     <div class="bx-wrapper" style="max-width: 100%;">
                         <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: 597px;">
                             <ul id="images" style="width: 4215%; position: relative; transition-duration: 0s; transform: translate3d(0px, 0px, 0px);">
+                                @foreach($item->media->sortBy('sort') as $image)
                                 <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="false">
-                                    <img width="700px" height="700px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 1" title="Гумени стелки Frogum за Nissan HB 200 2013- - 1 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Big/35269.jpg" style="">
+                                    <img width="700px" height="700px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" itemprop="image" class="lazy" src="{{ asset('Images/Items/Big/'.$image->image) }}" style="">
                                 </li>
-                                <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="true">
-                                    <img width="700px" height="700px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 3" title="Гумени стелки Frogum за Nissan HB 200 2013- - 3 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Big/35270.jpg" style="">
-                                </li>
-                                <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="true">
-                                    <img width="700px" height="700px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 5" title="Гумени стелки Frogum за Nissan HB 200 2013- - 5 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Big/35271.jpg" style="">
-                                </li>
-                                <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="true">
-                                    <img src="https://maxauto24.com/Images/Items/Big/35272.jpg" width="700px" height="700px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 7" title="Гумени стелки Frogum за Nissan HB 200 2013- - 7 - MaxAuto24.com" itemprop="image" class="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
-                                </li>
+                                @php $altCount++ @endphp
+                                @endforeach
                             </ul>
                         </div>
                         <div class="bx-controls"></div>
                     </div>
                 </div>
-                <div id="thumbs" class="thumbs"><span id="theight"><a data-slide-index="0" href="" class="active">
-                            <p></p><img width="120px" height="120px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 2" title="Гумени стелки Frogum за Nissan HB 200 2013- - 2 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Items/Small/35269.jpg" style="">
-                        </a><a data-slide-index="1" href="">
-                            <p></p><img width="120px" height="120px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 4" title="Гумени стелки Frogum за Nissan HB 200 2013- - 4 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Items/Small/35270.jpg" style="">
-                        </a><a data-slide-index="2" href="">
-                            <p></p><img width="120px" height="120px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 6" title="Гумени стелки Frogum за Nissan HB 200 2013- - 6 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Items/Small/35271.jpg" style="">
-                        </a><a data-slide-index="3" href="">
-                            <p></p><img width="120px" height="120px" alt="Гумени стелки Frogum за Nissan HB 200 2013- - 8" title="Гумени стелки Frogum за Nissan HB 200 2013- - 8 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Items/Small/35272.jpg" style="">
-                        </a></span><a class="all" style="display: none;">
+                <div id="thumbs" class="thumbs">
+                    <span id="theight">
+                        @foreach($item->media->sortBy('sort') as $image)
+                        <a data-slide-index="{{ $loop->index }}" href="" class="active">
+                            <p></p>
+                            <img width="120px" height="120px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Items/Small/'.$image->image) }}" style="">
+                        </a>
+                        @php $altCount++ @endphp
+                        @endforeach
+                    </span>
+                    <a class="all" style="display: none;">
                         <p></p>
-                    </a></div>
+                    </a>
+                </div>
                 <div class="cleall"></div>
             </div>
             <div class="rside">
@@ -108,7 +98,8 @@
                 </div>
                 @if($item->brand)
                 <div class="brand">
-                    <img width="170px" height="95px" alt="{{ $item->name }} - 9" title="{{ $item->name }} - 9 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Brands/2.png" style="">
+                    <img width="170px" height="95px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Brands/'.$item->brand->image) }}" style="">
+                    @php $altCount++ @endphp
                     <p><strong>{{ $item->brand->name }}</strong>{{ $item->brand->getTextCutted() }}<a href="{{ route('manufacturers.show', $item->brand->url) }}">виж<em></em></a></p>
                     <div class="clear"></div>
                 </div>
@@ -169,13 +160,37 @@
             </div>
             <div class="cleall"></div>
             <div id="details" class="lside full">
-                <div class="tabs"><a href="#tab1" id="tabtn1" class="select">Описание</a><a href="#tab4" id="tabtn4">Въпроси за продукта</a>
+                <div class="tabs">
+                    <a href="#tab1" id="tabtn1" class="select">Описание</a>
+                    @if($item->compatibles->count())
+                    <a href="#tab2" id="tabtn2">Съвместимост</a>
+                    @endif
+                    <a href="#tab4" id="tabtn4">Въпроси за продукта</a>
                     <a href="#tab5" id="tabtn5">Отзиви</a>
                     <div class="clear"></div>
                 </div>
                 <div id="tab1" data-id="1" class="content witout" style="display: block;">
                     {!! $item->description !!}
                 </div>
+               <div id="tab2" data-id="2" class="content">
+                    @if($compatibles->count())
+                       <table width="100%" border="0px" cellpadding="0px" cellspacing="0px">
+                        @foreach($compatibles as $brandName => $compatible)
+                           <tr>
+                               <th colspan="2">{{ $brandName }}</th>
+                           </tr>
+                               @foreach($compatible as $model => $comp)
+                               <tr>
+                                    <td>
+                                        <a href="{{ $comp['link'] }}">{{ $model }}</a>
+                                    </td>
+                                    <td>{{ $comp['years'] }}</td
+                               </tr>
+                               @endforeach
+                           @endforeach
+                    </table>
+                   @endif
+               </div>
                 <div id="tab4" data-id="4" class="content">
                     <input type="text" id="persone" placeholder="Вашето име">
                     <input type="text" id="mail" placeholder="Вашият e-mail адрес">
@@ -336,3 +351,7 @@
 </main>
 
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/sliders.js') }}"></script>
+@endpush

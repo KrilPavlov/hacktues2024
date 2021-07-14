@@ -5,33 +5,29 @@ namespace App\Facades;
 
 
 use App\Models\Type;
-use Illuminate\Routing\RouteCollection;
+use URL;
 
 class TypesHelper
 {
     private $app;
     private $request;
     private $url;
+    private $routeNames;
 
     public function __construct()
     {
         $this->app = app();
         $this->request = $this->app['request'];
         $this->url = $this->app['url'];
+        $this->routeNames = [
+            'categories.show',
+            'categories.show.page'
+        ];
     }
 
-    public function setType($type = null)
+    public function setType()
     {
-        if (empty($type) || !\is_string($type)) {
-            // If the type has not been passed through the function
-            // it tries to get it from the first segment of the url
-            $type = $this->request->segment(1);
-
-            // Default type
-            if (!$type) {
-                $type = null;
-            }
-        }
+        $type = $this->request->segment(1);
 
         $types = Type::published()->get()->pluck('url')->toArray();
 
@@ -46,21 +42,12 @@ class TypesHelper
         return null;
     }
 
-    public function getTypeUrl($type = null, $route = null, $params = [])
+    public function getTypeUrl($type, $category)
     {
-        $routeCollection = new RouteCollection();
-        $url = $routeCollection->getByName($route);
+        if (is_null($type)) {
+            return URL::to("/{$category}");
+        }
 
-        return $url;
-
-        /*if (empty($url)) {
-            if (!empty($this->routeName)) {
-                return $this->getURLFromRouteNameTranslated($locale, $this->routeName, $attributes, $forceDefaultLocation);
-            }
-
-            $url = $this->request->fullUrl();
-        } else {
-            $url = $this->url->to($url);
-        }*/
+        return URL::to("/{$type}/{$category}");
     }
 }

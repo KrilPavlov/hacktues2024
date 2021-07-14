@@ -45,4 +45,24 @@ class Category extends Model
     {
         return $this->belongsToMany(Item::class, 'items_categories', 'category', 'item');
     }
+
+    // Helper functions
+    public function getImagePath()
+    {
+        return asset('Images/Categories/Images/'.$this->image);
+    }
+
+    public function getParents()
+    {
+        $parents = collect([]);
+
+        $parent = $this->parent;
+
+        while(!is_null($parent)) {
+            $parents->push($parent);
+            $parent = $parent->parent;
+        }
+
+        return $parents->reverse();
+    }
 }

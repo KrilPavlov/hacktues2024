@@ -135,17 +135,18 @@ Route::put('/cart/add-quantity', [CartController::class, 'addQty'])->name('cart.
 
 Route::get('/porachvane', [CheckoutController::class, 'index'])->name('checkout');
 
-Route::group(['prefix' => TypesHelper::setType()], function() {
-    Route::get('/produkti', [ItemController::class, 'index'])->name('products');
-    Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
-    Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufacturers.index');
-    Route::get('/proizvoditeli/{brand}', [BrandController::class, 'show'])->name('manufacturers.show');
-    Route::get('/proizvoditeli/{brand}/stranitsa/{page}', [BrandController::class, 'show'])->name('manufacturers.show.page');
+Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufacturers.index');
+Route::get('/proizvoditeli/{brand}', [BrandController::class, 'show'])->name('manufacturers.show');
+Route::get('/proizvoditeli/{brand}/stranitsa/{page}', [BrandController::class, 'show'])->name('manufacturers.show.page');
+Route::get('/produkti', [ItemController::class, 'index'])->name('products');
+Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
 
+Route::group(['prefix' => TypesHelper::setType()], function() {
     Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
     Route::get('/{category}/stranitsa/{page}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.page');
-    Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*')->name('items.show');
 });
+
+Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*')->name('items.show');
 
 Route::name('data.')->prefix('data')->group(function() {
     Route::get('/items/{query}', [DataItemController::class, 'search']);
