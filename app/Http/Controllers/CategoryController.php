@@ -25,7 +25,7 @@ class CategoryController extends Controller
     protected $itemService;
 
     /**
-     * The item model service layer.
+     * The pagination service layer.
      *
      * @var App\Services\PaginationService
      *
@@ -77,6 +77,10 @@ class CategoryController extends Controller
      */
     public function show(Request $request, Category $category, $page = 1)
     {
+        if (session('find') != $category->id) {
+            cleanFilters($category->id);
+        }
+
         $listType = Cookie::get('types');
 
         $showOptions = [20, 40, 60];
@@ -120,7 +124,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if (Cookie::has('f'.$filterValue->id)) {
+                if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     $filterAdditionalValues[$filterValue->value] = $filterValue->name;
                 }

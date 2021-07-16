@@ -2,6 +2,7 @@ function setCookie(a, b, c) {
     "use strict";
     ("" == c || null == c || void 0 == c || "undefined" == c) && (c = 365);
     var d = new Date;
+    console.log(escape(b))
     d.setDate(d.getDate() + c), document.cookie = a + "=" + escape(b) + (null === c ? "" : "; expires=" + d.toUTCString()) + ";path=/"
 }
 
@@ -42,7 +43,8 @@ $(document).ready(function() {
             $.isArray(c) && (b = c)
         }
         if (this.checked) b.push(this.value); else for (var d = 0; d < b.length; d++) b[d] === this.value && b.splice(d, 1);
-        setCookie(this.name, JSON.stringify(b)), window.location.reload(!0)
+        setCookie(this.name, JSON.stringify(b))
+        window.location.reload(!0)
     })
 
     ($("#fprice").length > 0 || $("#tprice").length > 0) && ($(document).on("click", "#go", function () {

@@ -28,17 +28,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/savmestimost/{brand?}/{brand_model?}/{brand_model_year?}', [CompatabilityController::class, 'index'])->name('compatibility');
-
-Route::get('/index', function () {
-    return view('brands.index');
-})->name('index');
-Route::get('/models', function () {
-    return view('brands.models');
-})->name('models');
-Route::get('/years', function () {
-    return view('brands.years');
-})->name('years');
+Route::get('/savmestimost', [CompatabilityController::class, 'index'])->name('compatibility');
+Route::get('/savmestimost/{brand}', [CompatabilityController::class, 'brand'])->name('compatibility.brand');
+Route::get('/savmestimost/{brand}/stranitsa/{page}', [CompatabilityController::class, 'brand'])->name('compatibility.brand.page');
+Route::get('/savmestimost/{brand}/{brand_model}', [CompatabilityController::class, 'brandModel'])->name('compatibility.model');
+Route::get('/savmestimost/{brand}/{brand_model}/stranitsa/{page}', [CompatabilityController::class, 'brandModel'])->name('compatibility.model.page');
+Route::get('/savmestimost/{brand}/{brand_model}/{brand_model_year}', [CompatabilityController::class, 'year'])->name('compatibility.year');
+Route::get('/savmestimost/{brand}/{brand_model}/{brand_model_year}/stranitsa/{page}', [CompatabilityController::class, 'year'])->name('compatibility.year.page');
 
 Route::group(['prefix' => 'polezno'], function() {
     Route::get('/', function () {
@@ -68,13 +64,6 @@ Route::get('/blog/{blog}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/replacement', function () {
     return view('infoPages.replacement');
 })->name('replacement');
-
-Route::get('/manufacturers', function () {
-    return view('manufacturers.index');
-})->name('manufacturers');
-Route::get('/manufacturer', function () {
-    return view('manufacturers.show');
-})->name('manufacturer');
 
 Route::get('/login', function () {
     return view('auth.login ');

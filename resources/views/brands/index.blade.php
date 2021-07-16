@@ -20,7 +20,7 @@
     <section class="page">
         <span class="count wdt">
             @foreach($brands as $singleBrand)
-            <a href="{{ route('compatibility', ['brand' => $singleBrand->url]) }}" class="manufacturer">{{ $singleBrand->name }}<p></p></a>
+            <a href="{{ route('compatibility.brand', ['brand' => $singleBrand->url]) }}" class="manufacturer">{{ $singleBrand->name }}<p></p></a>
             @endforeach
             <div class="cleall"></div>
         </span>

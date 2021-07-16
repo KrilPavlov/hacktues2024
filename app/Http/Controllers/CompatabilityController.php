@@ -6,34 +6,151 @@ use App\Models\Brand;
 use App\Models\BrandModel;
 use App\Models\BrandModelYear;
 use App\Models\Item;
+use App\Services\PaginationService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
 
 class CompatabilityController extends Controller
 {
-    public function index(Brand $brand = null, BrandModel $brandModel = null, BrandModelYear $brandModelYear = null)
+    /**
+     * The pagination service layer.
+     *
+     * @var App\Services\PaginationService
+     *
+     */
+    protected $paginationService;
+
+    public function __construct(PaginationService $paginationService)
     {
-        if (filled($brand) && filled($brandModel)) {
-            if (filled($brandModelYear)) {
-                $items = Item::whereHas('yearCompatibles', function($query) use ($brandModelYear) {
-                    $query->where('brands_models_years.id', $brandModelYear->id);
-                })->get();
-            } else {
-                $items = Item::whereHas('modelCompatibles', function($query) use ($brandModel) {
-                    $query->where('brands_models.id', $brandModel->id);
-                })->get();
-            }
+        $this->paginationService = $paginationService;
+    }
 
-
-            return view('brands.years', compact("brand", "brandModel", "brandModelYear", "items"));
-        } else if (filled($brand) && blank($brandModel)) {
-            return view('brands.models', compact("brand", "brandModel", "brandModelYear"));
-        }
-
+    public function index()
+    {
         $brands = Brand::where([
             ['type', 1],
             ['class', 1]
         ])->orderBy('name')->get();
 
-        return view('brands.index', compact("brands", "brand", "brandModel", "brandModelYear"));
+        return view('brands.index', compact("brands"));
+    }
+
+    public function brand(Brand $brand, $page = 1)
+    {
+        $listType = Cookie::get('types');
+
+        $showOptions = [20, 40, 60];
+        $show = Cookie::get('shows') ?? 20;
+        $offset = ($page - 1) * $show;
+
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти',
+            6 => 'Намалени продукти'
+        ];
+
+        $sort = Cookie::get('order') ?? 0;
+
+        $itemsOnPages = Item::whereHas('brandCompatibles', function($query) use ($brand) {
+            $query->where('brands.id', $brand->id);
+        })->count();
+        $allPages = ceil($itemsOnPages / $show);
+
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        $items = Item::whereHas('brandCompatibles', function($query) use ($brand) {
+            $query->where('brands.id', $brand->id);
+        })
+        ->offset($offset)
+        ->limit($show)
+        ->customOrder($sort)
+        ->get();
+
+        $altCount = 1;
+
+        return view('brands.models', compact("brand", "items", "page", "pages", "allPages", "sortOptions", "showOptions", "show", "sort", "listType", "altCount"));
+    }
+
+    public function brandModel(Brand $brand, BrandModel $brandModel, $page = 1)
+    {
+        $listType = Cookie::get('types');
+
+        $showOptions = [20, 40, 60];
+        $show = Cookie::get('shows') ?? 20;
+        $offset = ($page - 1) * $show;
+
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти',
+            6 => 'Намалени продукти'
+        ];
+
+        $sort = Cookie::get('order') ?? 0;
+
+        $itemsOnPages = Item::whereHas('modelCompatibles', function($query) use ($brandModel) {
+            $query->where('brands_models.id', $brandModel->id);
+        })->count();
+        $allPages = ceil($itemsOnPages / $show);
+
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        $items = Item::whereHas('modelCompatibles', function($query) use ($brandModel) {
+            $query->where('brands_models.id', $brandModel->id);
+        })
+        ->offset($offset)
+        ->limit($show)
+        ->customOrder($sort)
+        ->get();
+
+        $altCount = 1;
+
+        $brandModelYear = null;
+
+        return view('brands.years', compact("brand", "brandModel", "items", "brandModelYear", "page", "pages", "allPages", "sortOptions", "sort", "showOptions", "show", "listType", "altCount"));
+    }
+
+    public function year(Brand $brand, BrandModel $brandModel, BrandModelYear $brandModelYear, $page = 1)
+    {
+        $listType = Cookie::get('types');
+
+        $showOptions = [20, 40, 60];
+        $show = Cookie::get('shows') ?? 20;
+        $offset = ($page - 1) * $show;
+
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти',
+            6 => 'Намалени продукти'
+        ];
+
+        $sort = Cookie::get('order') ?? 0;
+
+        $itemsOnPages = Item::whereHas('yearCompatibles', function($query) use ($brandModelYear) {
+            $query->where('brands_models_years.id', $brandModelYear->id);
+        })->count();
+        $allPages = ceil($itemsOnPages / $show);
+
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        $items = Item::whereHas('yearCompatibles', function($query) use ($brandModelYear) {
+            $query->where('brands_models_years.id', $brandModelYear->id);
+        })
+        ->offset($offset)
+        ->limit($show)
+        ->customOrder($sort)
+        ->get();
+
+        $altCount = 1;
+
+        return view('brands.years', compact("brand", "page", "pages", "allPages", "sortOptions", "sort", "showOptions", "show", "listType", "brandModel", "brandModelYear", "items", "altCount"));
     }
 }

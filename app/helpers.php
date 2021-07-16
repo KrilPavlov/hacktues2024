@@ -1,6 +1,7 @@
 <?php
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Cookie;
 
 function isOpen() {
     $isWorkday = (now()->dayOfWeekIso <= 5);
@@ -12,4 +13,34 @@ function isOpen() {
 
 function alt($str){
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
+
+function cleanFilters($set){
+    \Cookie::queue(\Cookie::forget('manufacturer'));
+    \Cookie::queue(\Cookie::forget('color'));
+    \Cookie::queue(\Cookie::forget('brand'));
+    \Cookie::queue(\Cookie::forget('model'));
+    \Cookie::queue(\Cookie::forget('reating'));
+    \Cookie::queue(\Cookie::forget('fprice'));
+    \Cookie::queue(\Cookie::forget('tprice'));
+    \Cookie::queue(\Cookie::forget('order'));
+
+    /*setcookie("manufacturer", null, -1, '/');
+    setcookie("color", null, -1, '/');
+    setcookie("brand", null, -1, '/');
+    setcookie("model", null, -1, '/');
+    setcookie("reating", null, -1, '/');
+    setcookie("fprice", null, -1, '/');
+    setcookie("tprice", null, -1, '/');
+    setcookie("order", null, -1, '/');*/
+
+    foreach(Cookie::get() as $name => $content){
+        if(substr($name, 0, 1) === "f"){
+            \Cookie::forget($name);
+//            setcookie($name, null, -1, '/');
+        }
+    }
+
+    session('find', $set);
+    $_SESSION['find'] = $set;
 }

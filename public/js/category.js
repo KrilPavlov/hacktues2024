@@ -8,6 +8,7 @@ function setCookie(a, b, c) {
 
   ("" == c || null == c || void 0 == c || "undefined" == c) && (c = 365);
   var d = new Date();
+  console.log(escape(b));
   d.setDate(d.getDate() + c), document.cookie = a + "=" + escape(b) + (null === c ? "" : "; expires=" + d.toUTCString()) + ";path=/";
 }
 
@@ -55,7 +56,8 @@ $(document).ready(function () {
     if (this.checked) b.push(this.value);else for (var d = 0; d < b.length; d++) {
       b[d] === this.value && b.splice(d, 1);
     }
-    setCookie(this.name, JSON.stringify(b)), window.location.reload(!0);
+    setCookie(this.name, JSON.stringify(b));
+    window.location.reload(!0);
   })($("#fprice").length > 0 || $("#tprice").length > 0) && ($(document).on("click", "#go", function () {
     $("#fprice").val() <= 0 ? deleteCookie("fprice") : setCookie("fprice", encodeURIComponent($("#fprice").val())), $("#tprice").val() <= 0 ? deleteCookie("tprice") : setCookie("tprice", encodeURIComponent($("#tprice").val())), window.location.reload(!0);
   }), $("#fprice").keypress(function (a) {
