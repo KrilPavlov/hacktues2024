@@ -10,6 +10,7 @@ use App\Models\ItemType;
 use App\Scopes\ItemSortScope;
 use App\Services\ItemService;
 use App\Services\PaginationService;
+use App\Services\SeoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
@@ -31,11 +32,16 @@ class CategoryController extends Controller
      *
      */
     protected $paginationService;
+    /**
+     * @var SeoService
+     */
+    private $seoService;
 
-     public function __construct(ItemService $itemService, PaginationService $paginationService)
+    public function __construct(ItemService $itemService, PaginationService $paginationService, SeoService $seoService)
      {
          $this->itemService = $itemService;
          $this->paginationService = $paginationService;
+         $this->seoService = $seoService;
      }
 
     /**
@@ -111,8 +117,10 @@ class CategoryController extends Controller
         $categoryIds = $category->children->pluck('id')->toArray();
         $categoryIds[] = $category->id;
 
-        $allItems = Item::whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
-            ->get(['manufacturer', 'id']);
+        $allItems = DB::table('items')
+            ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
+            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->get(['manufacturer', 'id', 'total']);
         $allItemIds = $allItems->pluck('id')->toArray();
 
         $manufacturers = $this->itemService->getManufacturers($allItems);
@@ -162,7 +170,11 @@ class CategoryController extends Controller
 
         $altCount = 1;
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount"));
+        $min = $allItems->min('total');
+        $max = $allItems->max('total');
+        $seo = $this->seoService->getCategorySeo($category, $page, $min, $max);
+
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo"));
     }
 
     /**

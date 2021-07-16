@@ -16,8 +16,8 @@
         })(window,document,'script','dataLayer','GTM-NVZLHD4');</script>
     <!-- End Google Tag Manager -->
 
-    <title>{{ $title }}</title>
-    <meta name="description" content="{{ config('website.description') }}">
+    <title>@yield('title', $title)</title>
+    <meta name="description" content="@yield('description', config('website.description'))">
     <meta name="keywords" content="{{ config('website.keywords') }}">
     <meta name="classification" content="{{ config('website.classification') }}">
     <meta name="allow-search" content="YES" />
@@ -32,14 +32,18 @@
     <meta name="robots" content="{{ app()->environment() == 'prod' ? 'index' : 'noindex' }}, follow" />
     <meta name="revisit-after" content="7 days" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@MaxAuto24" />
-    <meta name="twitter:creator" content="@MaxAuto24" />
-    <meta name="twitter:title" content="{{ $title }}" />
-    <meta name="twitter:image:alt" content="{{ $title }}" />
-    <meta property="fb:app_id" content="570833946803966" />
+    <meta name="twitter:site" content="{{ '@'.config('app.name') }}" />
+    <meta name="twitter:creator" content="{{ '@'.config('app.name') }}" />
+    <meta name="twitter:title" content="@yield('title', $title)" />
+    <meta name="twitter:description" content="@yield('description', config('website.description'))" />
+    <meta name="twitter:image:alt" content="@yield('title', $title)" />
+    <meta name="twitter:image" content="{{ asset('Images/Others/social.jpg') }}" />
+    <meta property="fb:app_id" content="{{ config('website.fb_app_id') }}" />
     <meta property="og:locale" content="bg_BG" />
-    <meta property="og:title" content="{{ $title }}" />
+    <meta property="og:title" content="@yield('title', $title)" />
+    <meta property="og:description" content="@yield('description', config('website.description'))" />
     <meta property="og:url" content="{{ url()->current() }}" />
+    <meta property="og:image" content="{{ asset('Images/Others/social.jpg') }}" />
 
     <meta name="msvalidate.01" content="B835F4CF3DC94C611B35ABB08F442039" />
     <meta name="yandex-verification" content="8e3cc3c71181bdfb" />

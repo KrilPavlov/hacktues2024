@@ -1,4 +1,12 @@
 @extends('layouts.master')
+
+@if($title)
+    @section('title', $title)
+@endif
+@if($description)
+    @section('description', $description)
+@endif
+
 @section('content')
 <!-- Custom CSS  -->
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}">

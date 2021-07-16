@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Blog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class BlogController extends Controller
 {
@@ -61,7 +62,26 @@ class BlogController extends Controller
      */
     public function show(Blog $blog)
     {
-        return view('blog.show', compact("blog"));
+        $seo = DB::table('seo')
+            ->join('blog', 'seo.value', '=', 'blog.id')
+            ->where([
+                ['seo.type', 2],
+                ['blog.url', $blog->url]
+            ])
+            ->first();
+
+        $title = null;
+
+        if ($seo) {
+            if (empty($seo->seot) && !empty($seo->name)) {
+                $title = $seo->name . ' | '. config('app.name');
+            }
+            if (empty($seo->seod) && !empty($seo->name)) {
+                $description = $seo->name . ' и още много полезна информация в блога на 【MaxAuto24】 Всичко, което трябва да знаете за автомобилите.';
+            }
+        }
+
+        return view('blog.show', compact("blog", "title", "description"));
     }
 
     /**
