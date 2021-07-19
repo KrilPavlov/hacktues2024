@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
@@ -65,11 +66,9 @@ Route::get('/replacement', function () {
     return view('infoPages.replacement');
 })->name('replacement');
 
-Route::get('/login', function () {
-    return view('auth.login ');
-})->name('login');
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::get('/profile', function () {
-    return view('auth.profile ');
+    return view('auth.profile');
 })->name('profile');
 
 Route::get('/bulletin', function () {

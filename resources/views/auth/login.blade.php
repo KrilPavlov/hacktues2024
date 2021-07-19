@@ -10,7 +10,7 @@
         <div class="breadcrumbs">
             <span class="count">
                 <ul>
-                    <li><a href="https://maxauto24.com/">Начало</a>
+                    <li><a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
                     <li>Профил</li>
@@ -52,7 +52,7 @@
 						<input type="password" id="password" placeholder="Парола">
 						<input type="password" id="again" placeholder="Повтори паролата">
 						<div class="checkbox"><input type="checkbox" id="subscrib" name="check"><label for="subscrib"></label></div><label for="subscrib" class="txt">Запиши се за e-бюлетина ни</label>
-						<div class="cleall"></div><br>				
+						<div class="cleall"></div><br>
 						<div class="checkbox"><input type="checkbox" id="accept" name="check"><label for="accept"></label></div>
 						<label class="accept" for="accept">Прочетох и приемам <a href="https://maxauto24.com/obshti-usloviya/">Общи условия</a>, <a href="https://maxauto24.com/biskvitki/">Бисквитки</a> и <a href="https://maxauto24.com/poveritelnost/">Политика на поверителност</a></label>
 						<div class="clear"></div><br>
