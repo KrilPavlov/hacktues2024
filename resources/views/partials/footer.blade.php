@@ -39,7 +39,7 @@
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
             <div class="title">Меню</div><a href="https://maxauto24.com/" class="active" itemprop="url"><span itemprop="name">Начало</span></a>
             <a href="{{ route('about_us') }}" itemprop="url"><span itemprop="name">За нас</span></a>
-            <a href="https://maxauto24.com/partnyorstvo/" itemprop="url"><span itemprop="name">Партньорство</span></a>
+            <a href="{{ route('partners') }}" itemprop="url"><span itemprop="name">Партньорство</span></a>
             <a href="{{ route('blog') }}" itemprop="url"><span itemprop="name">Блог</span></a>
             <a href="{{ route('contacts') }}" itemprop="url"><span itemprop="name">Контакти</span></a>
         </div>
