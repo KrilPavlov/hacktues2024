@@ -37,33 +37,18 @@ Route::get('/savmestimost/{brand}/{brand_model}/{brand_model_year}', [Compatabil
 Route::get('/savmestimost/{brand}/{brand_model}/{brand_model_year}/stranitsa/{page}', [CompatabilityController::class, 'year'])->name('compatibility.year.page');
 
 Route::group(['prefix' => 'polezno'], function() {
-    Route::get('/', function () {
-        return view('infoPages.info');
-    })->name('info');
-    Route::get('/plashtaniya', function () {
-        return view('infoPages.payments');
-    })->name('payments');
-    Route::get('/dostavki', function () {
-        return view('infoPages.delivery');
-    })->name('delivery');
-    Route::get('/zamyana', function () {
-        return view('infoPages.return');
-    })->name('return');
-    Route::get('/garantsii', function () {
-        return view('infoPages.guarantee');
-    })->name('guarantee');
-    Route::get('/vaprosi', function () {
-        return view('infoPages.faq');
-    })->name('faq');
+    Route::view('/', 'infoPages.info')->name('info');
+    Route::view('/plashtaniya', 'infoPages.payments')->name('payments');
+    Route::view('/dostavki', 'infoPages.delivery')->name('delivery');
+    Route::view('/otkaz', 'infoPages.return')->name('return');
+    Route::view('/garantsii', 'infoPages.guarantee')->name('guarantee');
+    Route::view('/vaprosi', 'infoPages.faq')->name('faq');
+    Route::view('/zamyana', 'infoPages.replacement')->name('replacement');
 });
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
 Route::get('/blog/stranitsa/{page}', [BlogController::class, 'index'])->name('blog.page');
 Route::get('/blog/{blog}', [BlogController::class, 'show'])->name('blog.show');
-
-Route::get('/replacement', function () {
-    return view('infoPages.replacement');
-})->name('replacement');
 
 Route::get('/login', function () {
     return view('auth.login ');
@@ -98,9 +83,7 @@ Route::get('/purchase', function () {
 })->name('purchase');
 
 Route::get('/partnyorstvo', [PageController::class, 'partners'])->name('partners');
-Route::get('/about_us', function () {
-    return view('about.about_us ');
-})->name('about_us');
+Route::view('/za-nas', 'about.about_us ')->name('about_us');
 Route::get('/kontakti', [ContactController::class, 'index'])->name('contacts');
 
 Route::get('/kartanasaita', [SitemapController::class, 'index'])->name('sitemap');
@@ -128,6 +111,7 @@ Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufactu
 Route::get('/proizvoditeli/{brand}', [BrandController::class, 'show'])->name('manufacturers.show');
 Route::get('/proizvoditeli/{brand}/stranitsa/{page}', [BrandController::class, 'show'])->name('manufacturers.show.page');
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');
+Route::get('/produkti/stranitsa/{page}', [ItemController::class, 'index'])->name('products.page');
 Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
 
 Route::group(['prefix' => TypesHelper::setType()], function() {

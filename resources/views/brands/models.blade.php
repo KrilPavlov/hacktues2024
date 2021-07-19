@@ -1,4 +1,8 @@
 @extends('layouts.master')
+
+@section('title', 'Автоаксесоари за '.$brand->name.' | '.config('app.name'))
+@section('description', 'Открийте търсените автомобилни аксесоари за '.$brand->name.' в 【MaxAuto24】 Поръчайте на ✆ 0700 50 006 с ✈ доставка до 48 часа.')
+
 @section('content')
 <!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
@@ -61,11 +65,19 @@
             <div class="cleall"></div>
             @if($allPages > 1)
                 <div class="pagination">
-                        @if($page > 1)
-                        <a href="{{ route('compatibility.brand.page', ['brand' => $brand->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                    @if($page > 1)
+                        @if($page-1 == 1)
+                            <a href="{{ route('compatibility.brand', ['brand' => $brand->url]) }}" class="prev">Предишна</a>
+                        @else
+                            <a href="{{ route('compatibility.brand.page', ['brand' => $brand->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                        @endif
                     @endif
                     @for($i = $pages[0]; $i <= $pages[1]; $i++)
-                        <a href="{{ route('compatibility.brand.page', ['brand' => $brand->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                        @if($i == 1)
+                            <a href="{{ route('compatibility.brand', ['brand' => $brand->url]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                        @else
+                            <a href="{{ route('compatibility.brand.page', ['brand' => $brand->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                        @endif
                     @endfor
                     @if($page < $allPages)
                         <a href="{{ route('compatibility.brand.page', ['brand' => $brand->url, 'page' => $page+1]) }}" class="next">Следваща</a>

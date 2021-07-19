@@ -5,16 +5,17 @@
 <link rel="stylesheet" href="{{ asset('css/page404.css') }}">
 
 <main>
-<section class="page e404"> 
+<section class="page e404">
     <span class="count">
         <div class="error">
-			<img width="580px" height="268px" alt="404" title="404 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Others/404.jpg" style=""><br><br><br>
-			<strong>Опа!</strong>Изглежда, че това, което търсиш не е тук.<br>Защо не опиташ с търсачката?<br><a href="https://maxauto24.com/" class="button">Начало</a>
+			<img width="580px" height="268px" alt="404" title="404 - MaxAuto24.com" class="lazy" src="{{ asset('Images/Others/404.jpg') }}" style=""><br><br><br>
+			<strong>Опа!</strong>Изглежда, че това, което търсиш не е тук.<br>Защо не опиташ с търсачката?<br><a href="{{ route('home') }}" class="button">Начало</a>
 		</div>
-        <div calss="cleall"></div>
+        <div class="cleall"></div>
     </span>
 </section>
 <section class="other" itemscope="" itemtype="http://schema.org/ItemList">
+{{-- TODO --}}
         <span class="count">
 			<div class="title"><strong>Промоционални</strong> предложения</div><br><br><a href="https://maxauto24.com/pr-kalaf-za-rezervna-guma-241/" id="item7181" class="item list"><meta itemprop="position" content="1"><div class="img"><div class="promotion">-10<sub>%</sub></div><div class="label"><span class="promo">намален</span></div><img width="244px" height="244px" alt="Калъф за резервна гума - 241" title="Калъф за резервна гума - 241 - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/25662.jpg" style=""></div><div class="info"><div class="name" itemprop="name">Калъф за резервна гума - 241</div><p>Номер на артикул: <strong>212110</strong></p></div><div class="descrition">Изработката отнема от 3-4 работни дни.</div><div class="price">44.99<sub> лв.</sub><p>Вие спестявате <strong>5.00 лв.</strong></p></div><div class="status"><em class="available"></em>в наличност</div><div class="reating"><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em></div>
        <div class="cleall"></div><div class="buy" data-id="7181" data-name="Калъф за резервна гума - 241" data-price="44.99">Закупи</div></a><a href="https://maxauto24.com/pr-gumena-stelka-za-bagazhnik-rezaw-plast-za-skoda-karoq-2017-za-versiya-sas-stranichen-dzhob-za-instrumenti/" id="item6927" class="item list"><meta itemprop="position" content="2"><div class="img"><div class="promotion">-15<sub>%</sub></div><div class="label"><span class="promo">намален</span></div><img width="244px" height="244px" alt="Гумена стелка за багажник Rezaw-Plast за Skoda Karoq 2017- за версия със страничен джоб за инструменти" title="Гумена стелка за багажник Rezaw-Plast за Skoda Karoq 2017- за версия със страничен джоб за инструменти - MaxAuto24.com" itemprop="image" class="lazy" src="https://maxauto24.com/Images/Items/Medium/24794.jpg" style=""></div><div class="info"><div class="name" itemprop="name">Гумена стелка за багажник Rezaw-Plast за Skoda Karoq 2017- за версия със страничен джоб за инструменти</div><p>Номер на артикул: <strong>12194</strong></p></div><div class="descrition"></div><div class="price">73.56<sub> лв.</sub><p>Вие спестявате <strong>12.98 лв.</strong></p></div><div class="status"><em class="available"></em>в наличност</div><div class="reating"><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em><em class="null"></em></div>

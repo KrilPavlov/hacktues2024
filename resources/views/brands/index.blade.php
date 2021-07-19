@@ -1,4 +1,8 @@
 @extends('layouts.master')
+
+@section('title', 'Автоаксесоари по Марка Автомобил | '.config('app.name'))
+@section('description', 'Изберете автоаксесоар по марка автомобил в 【MaxAuto24】 Обадете се на ✆ 0700 50 006 ✈ Сигурна и бърза доставка до 48 часа.')
+
 @section('content')
 
 <!-- Custom css  -->
