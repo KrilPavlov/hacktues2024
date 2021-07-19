@@ -8,7 +8,7 @@
                 @foreach($brands->chunk(4) as $brandRow)
                 <div class="img-cont">
                     @foreach($brandRow as $brand)
-                    <a href="#">
+                    <a href="{{ route('manufacturers.show', $brand->url) }}">
                         <img src="{{ asset('images/brands/'.$brand->image) }}" alt="{{ $brand->name }}">
                     </a>
                     @endforeach
@@ -23,7 +23,7 @@
                         </div>
                         <div class="listing">
                             @foreach($brandsGroup as $brand)
-                                <a href="{{ route('compatibility', ['brand' => $brand->url]) }}">{{ $brand->name }}</a>
+                                <a href="{{ route('compatibility.brand', ['brand' => $brand->url]) }}">{{ $brand->name }}</a>
                             @endforeach
                         </div>
                     </div>
