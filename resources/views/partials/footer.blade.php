@@ -62,9 +62,9 @@
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
             <div class="title">Информация</div>
             <a href="{{ route('sitemap') }}" itemprop="url"><span itemprop="name">Карта на сайта</span></a>
-            <a href="https://maxauto24.com/obshti-usloviya/" itemprop="url"><span itemprop="name">Общи условия</span></a>
-            <a href="https://maxauto24.com/biskvitki/" itemprop="url"><span itemprop="name">Бисквитки</span></a>
-            <a href="https://maxauto24.com/poveritelnost/" itemprop="url"><span itemprop="name">Политика на поверителност</span></a>
+            <a href="{{ route('terms') }}" itemprop="url"><span itemprop="name">Общи условия</span></a>
+            <a href="{{ route('cookies') }}" itemprop="url"><span itemprop="name">Бисквитки</span></a>
+            <a href="{{ route('privacy_policy') }}" itemprop="url"><span itemprop="name">Политика на поверителност</span></a>
             <a href="https://ec.europa.eu/consumers/odr/main/index.cfm?event=main.home2.show&amp;lng=BG" target="_blank" itemprop="url"><span itemprop="name">Online решаване на спорове</span></a>
         </div>
         <div class="clear"></div>

@@ -91,13 +91,13 @@ Route::get('/kontakti', [ContactController::class, 'index'])->name('contacts');
 
 Route::get('/kartanasaita', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/kartanasaita/stranitsa/{page}', [SitemapController::class, 'index'])->name('sitemap.page');
-Route::get('/cookies', function () {
+Route::get('/biskvitki', function () {
     return view('infoPages.cookies');
 })->name('cookies');
-Route::get('/terms', function () {
+Route::get('/obshti-usloviya', function () {
     return view('infoPages.terms');
 })->name('terms');
-Route::get('/privacy_policy', function () {
+Route::get('/poveritelnost', function () {
     return view('infoPages.privacy_policy');
 })->name('privacy_policy');
 
