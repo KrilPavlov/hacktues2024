@@ -16,6 +16,8 @@
         })(window,document,'script','dataLayer','GTM-NVZLHD4');</script>
     <!-- End Google Tag Manager -->
 
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <title>@yield('title', $title)</title>
     <meta name="description" content="@yield('description', config('website.description'))">
     <meta name="keywords" content="{{ config('website.keywords') }}">

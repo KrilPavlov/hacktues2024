@@ -8,6 +8,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CompatabilityController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Data\BrandController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
@@ -66,7 +67,8 @@ Route::get('/replacement', function () {
     return view('infoPages.replacement');
 })->name('replacement');
 
-Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::get('/profil', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login'])->name('login');
 Route::get('/profile', function () {
     return view('auth.profile');
 })->name('profile');
@@ -77,9 +79,7 @@ Route::get('/bulletin', function () {
 Route::get('/password', function () {
     return view('auth.password ');
 })->name('password');
-Route::get('/favorite', function () {
-    return view('auth.favorite ');
-})->name('favorite');
+Route::get('/lyubimi', [FavoriteController::class, 'index'])->name('favorite');
 Route::get('/personal_info', function () {
     return view('auth.personal_info ');
 })->name('personal_info');

@@ -38,5 +38,9 @@ class User extends Authenticatable
      */
     public $timestamps = false;
 
-
+    // Relations
+    public function favoriteItems()
+    {
+        return $this->belongsToMany(Item::class, 'users_likes', 'user', 'item');
+    }
 }

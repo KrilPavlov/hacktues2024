@@ -9,7 +9,7 @@
                 <div class="col-lg-3 col-md-6 col-sm-6">
                     <div class="item-container">
                         <div class="img-cont">
-                            <img src="{{ asset('images/stelki.png') }}" alt="{!! $item->name !!}">
+                            <img src="{{ $item->getImagePath() }}" alt="{!! $item->name !!}">
                             @if($item->hasPromo())
                             <span class="label">-{{ $item->getPromoPercent() }}%</span>
                             @endif

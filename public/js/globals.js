@@ -7,6 +7,11 @@
   \****************************************/
 /***/ (() => {
 
+$.ajaxSetup({
+  headers: {
+    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+  }
+});
 $(document).ready(function () {
   $(function () {
     $('.lazy').Lazy();
@@ -67,7 +72,7 @@ $(document).ready(function () {
   });
   $("#scount").on("click", function () {
     $("#content.content").toggleClass('active');
-  }); // Aside filters listing page 
+  }); // Aside filters listing page
 
   $("#morecatdesc").on("click", function () {
     $(".categorydescription").toggleClass('cut');
@@ -92,7 +97,7 @@ $(document).ready(function () {
   $("#showmore").on("click", function () {
     $(this).prev().toggleClass('cut');
     $(this).toggleClass('show');
-  }); // Dynamic filters 
+  }); // Dynamic filters
 
   $(".height.filter").each(function () {
     if ($(this).height() > 250) {
@@ -100,11 +105,11 @@ $(document).ready(function () {
     } else {
       $(this).next().toggleClass('hide');
     }
-  }); // Filter on mobile 
+  }); // Filter on mobile
 
   $("a.filters").on("click", function () {
     $('aside#filters').toggleClass('show');
-  }); // Profile address edit 
+  }); // Profile address edit
 
   $("#addresend").length > 0 && ($("input[name=type]").change(function () {
     1 == $("input[name=type]:checked").val() ? $("#company, #vat").show() : $("#company, #vat").hide();
@@ -112,7 +117,7 @@ $(document).ready(function () {
     $("#addresadd").is(":hidden") ? $("#addresadd").animate({
       height: "toggle"
     }) : sendAddres();
-  })), // Login 
+  })), // Login
   $("a.forgot").length > 0 && $(document).on("click", "a.forgot", function () {
     $("#forgot").is(":hidden") && ($("#forgot").animate({
       height: "toggle"
@@ -130,7 +135,7 @@ $(document).ready(function () {
 
   $(".social-link").length > 0 && $(".social-link").click(function () {
     return window.open($(this).data("link"), "_blank"), !1;
-  }); // FAQ 
+  }); // FAQ
 
   $("a.question").length > 0 && $(document).on("click", "a.question", function () {
     $(this).hasClass("active") ? $(this).removeClass("active").next().slideUp("normal") : $(this).addClass("active").next().slideDown("normal");
@@ -146,14 +151,14 @@ $(document).ready(function () {
       menuBtn.classList.remove('open');
       menuOpen = false;
     }
-  }); // Dynamic margin 
+  }); // Dynamic margin
 
   var container = $('.container');
   var containerMargin = container.css('margin-left');
   $(".slogan-cont").css("left", containerMargin);
   $('.slider').ready(function () {
     $(".hero .slick-dots").css("left", containerMargin);
-  }); // Close modal 
+  }); // Close modal
 
   $(document).on('click', 'body', function (e) {
     if ($(e.target).closest('.basket, .basket-btn-m, .basket-btn').length === 0) {
@@ -178,7 +183,7 @@ $(document).ready(function () {
         $(".loggedin").removeClass('show');
       }
     }
-  }); //   Form 
+  }); //   Form
 
   $("select, input").change(function () {
     if ($(this).val() != "") {
@@ -201,7 +206,7 @@ $(document).ready(function () {
     if ($("#theme").length > 0) {
       $(".slct").removeClass("hide");
     }
-  }); // Contact form - theme select 
+  }); // Contact form - theme select
 
   $("#theme").on("change", function () {
     $("#subject").html('');
@@ -249,7 +254,7 @@ $(document).ready(function () {
   });
   $("#subject").length > 0 && $(document).on("change", "#subject", function () {
     "other" === $(this).val() ? $("#other").removeClass("hide") : $("#other").addClass("hide");
-  }); // Tabs 
+  }); // Tabs
 
   if ($(".tabs").length > 0) {
     var b = $(".content").length > 0 ? $(".content:first").attr("data-id") : "";
@@ -328,6 +333,69 @@ $(document).ready(function () {
       }
     }]
   });
+
+  if ($("#lsend").length > 0) {
+    $(document).on("click", "#lsend", sendLogin);
+    $("#user, #pass").keypress(function (a) {
+      13 == a.which && sendLogin();
+    });
+  }
+
+  if ($("#psend").length > 0) {
+    $(document).on("click", "#psend", sendPassword);
+  }
+
+  var siteDir = document.location.protocol + "//" + self.location.hostname + (location.port ? ":" + location.port + "/" : "/");
+  var loadIcon = '<img src="' + siteDir + "Images/Icons/load.gif\" width=\"16px\" height=\"16px\" alt=\"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043D\u0435 ...\" />";
+  var sendIcon = '<img src="' + siteDir + "Images/Icons/send.gif\" width=\"16px\" height=\"16px\" alt=\"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043D\u0435 ...\" />";
+  var errorIcon = '<img src="' + siteDir + "Images/Icons/error.png\" width=\"18px\" height=\"16px\" alt=\"\u0413\u0440\u0435\u0448\u043A\u0430: \" />";
+  var successIcon = '<img src="' + siteDir + "Images/Icons/success.png\" width=\"18px\" height=\"16px\" alt=\"\u0423\u0441\u043F\u0435\u0445: \" />";
+  var cartIcon = '<img src="' + siteDir + "Images/Icons/loader.gif\" width=\"32px\" height=\"32px\" alt=\"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043D\u0435 ...\" />";
+  var wrongIcon = '<img src="' + siteDir + "Images/Icons/wrong.png\" width=\"32px\" height=\"32px\" alt=\"\u0413\u0440\u0435\u0448\u043A\u0430!\" />";
+
+  function sendLogin() {
+    var a = !1,
+        b = $("#user").val(),
+        c = $("#pass").val();
+    "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#user").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length ? (a = !0, $("#user").addClass("error")) : $("#user").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#pass").addClass("error")) : $("#pass").removeClass("error"), a ? $("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+      url: siteDir + "login",
+      type: "POST",
+      data: {
+        type: "Login",
+        mail: b,
+        pass: c
+      },
+      success: function success(a) {
+        if (a == 'success') {
+          window.location.reload(!0);
+        } else {
+          $("#lresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+        }
+      },
+      error: function error() {
+        $("#lresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      }
+    }));
+  }
+
+  function sendPassword() {
+    "use strict";
+
+    var a = $("#email").val();
+    "" === a || null === a || void 0 === a || "undefined" === a ? ($("#email").removeClass("error").addClass("error"), $("#fresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u0432\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u0432\u0430\u0448\u0438\u044F\u0442 e-mail \u0430\u0434\u0440\u0435\u0441!")) : a.indexOf("@") < 1 || a.lastIndexOf(".") < a.indexOf("@") + 2 || a.lastIndexOf(".") + 2 >= a.length ? ($("#email").removeClass("error").addClass("error"), $("#fresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u043A\u043E\u0440\u0435\u043A\u0442\u0435\u043D e-mail \u0430\u0434\u0440\u0435\u0441!")) : ($("#email").removeClass("error"), $("#fresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+      url: siteDir + "Functions/Requests/password.php",
+      type: "POST",
+      data: {
+        mail: a
+      },
+      success: function success(a) {
+        "success" === a ? ($("#email").val(""), $("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("success").html(successIcon + "\u041F\u0430\u0440\u043E\u043B\u0430\u0442\u0430 \u0412\u0438 \u0435 \u0441\u043C\u0435\u043D\u0435\u043D\u0430 \u0438 \u0438\u0437\u043F\u0440\u0430\u0442\u0435\u043D\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u043E!")) : $("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      },
+      error: function error() {
+        $("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      }
+    }));
+  }
 });
 
 /***/ }),
