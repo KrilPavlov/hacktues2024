@@ -1,6 +1,12 @@
 @extends('layouts.master')
 
-@yield('title', )
+@if($seo['title'])
+    @section('title', $seo['title'])
+@endif
+
+@if($seo['description'])
+    @section('description', $seo['description'])
+@endif
 
 @section('content')
 <!-- Header css -->
@@ -269,10 +275,18 @@
 				@if($allPages > 1)
                     <div class="pagination">
                         @if($page > 1)
-                            <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                            @if($page - 1 == 1)
+                                <a href="{{ route('categories.show', ['category' => $category->url]) }}" class="prev">Предишна</a>
+                            @else
+                                <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                            @endif
                         @endif
                         @for($i = $pages[0]; $i <= $pages[1]; $i++)
-                            <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                            @if($i == 1)
+                                <a href="{{ route('categories.show', ['category' => $category->url]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                            @else
+                                <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                            @endif
                         @endfor
                         @if($page < $allPages)
                             <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page+1]) }}" class="next">Следваща</a>

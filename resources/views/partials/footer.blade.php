@@ -38,8 +38,8 @@
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
             <div class="title">Меню</div><a href="https://maxauto24.com/" class="active" itemprop="url"><span itemprop="name">Начало</span></a>
-            <a href="https://maxauto24.com/za-nas/" itemprop="url"><span itemprop="name">За нас</span></a>
-            <a href="https://maxauto24.com/partnyorstvo/" itemprop="url"><span itemprop="name">Партньорство</span></a>
+            <a href="{{ route('about_us') }}" itemprop="url"><span itemprop="name">За нас</span></a>
+            <a href="{{ route('partners') }}" itemprop="url"><span itemprop="name">Партньорство</span></a>
             <a href="{{ route('blog') }}" itemprop="url"><span itemprop="name">Блог</span></a>
             <a href="{{ route('contacts') }}" itemprop="url"><span itemprop="name">Контакти</span></a>
         </div>
@@ -51,18 +51,20 @@
             <a href="{{ route('products') }}" itemprop="url"><span itemprop="name">Всички категории и продукти</span></a>
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
-            <div class="title">Полезно</div><a href="https://maxauto24.com/polezno/plashtaniya/" itemprop="url"><span itemprop="name">Методи на плащане</span></a>
-            <a href="https://maxauto24.com/polezno/dostavki/" itemprop="url"><span itemprop="name">Доставки и срокове</span></a>
-            <a href="https://maxauto24.com/polezno/garantsii/" itemprop="url"><span itemprop="name">Гаранции и качество</span></a>
-            <a href="https://maxauto24.com/polezno/otkaz/" itemprop="url"><span itemprop="name">Право на отказ</span></a>
-            <a href="https://maxauto24.com/polezno/zamyana/" itemprop="url"><span itemprop="name">Замяна и връщане</span></a>
+            <div class="title">Полезно</div>
+            <a href="{{ route('payments') }}" itemprop="url"><span itemprop="name">Методи на плащане</span></a>
+            <a href="{{ route('delivery') }}" itemprop="url"><span itemprop="name">Доставки и срокове</span></a>
+            <a href="{{ route('guarantee') }}" itemprop="url"><span itemprop="name">Гаранции и качество</span></a>
+            <a href="{{ route('return') }}" itemprop="url"><span itemprop="name">Право на отказ</span></a>
+            <a href="{{ route('replacement') }}" itemprop="url"><span itemprop="name">Замяна и връщане</span></a>
             <a href="{{ route('faq') }}" itemprop="url"><span itemprop="name">Често задавани въпроси</span></a>
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
-            <div class="title">Информация</div><a href="{{ route('sitemap') }}" itemprop="url"><span itemprop="name">Карта на сайта</span></a>
-            <a href="https://maxauto24.com/obshti-usloviya/" itemprop="url"><span itemprop="name">Общи условия</span></a>
-            <a href="https://maxauto24.com/biskvitki/" itemprop="url"><span itemprop="name">Бисквитки</span></a>
-            <a href="https://maxauto24.com/poveritelnost/" itemprop="url"><span itemprop="name">Политика на поверителност</span></a>
+            <div class="title">Информация</div>
+            <a href="{{ route('sitemap') }}" itemprop="url"><span itemprop="name">Карта на сайта</span></a>
+            <a href="{{ route('terms') }}" itemprop="url"><span itemprop="name">Общи условия</span></a>
+            <a href="{{ route('cookies') }}" itemprop="url"><span itemprop="name">Бисквитки</span></a>
+            <a href="{{ route('privacy_policy') }}" itemprop="url"><span itemprop="name">Политика на поверителност</span></a>
             <a href="https://ec.europa.eu/consumers/odr/main/index.cfm?event=main.home2.show&amp;lng=BG" target="_blank" itemprop="url"><span itemprop="name">Online решаване на спорове</span></a>
         </div>
         <div class="clear"></div>

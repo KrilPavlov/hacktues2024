@@ -111,7 +111,7 @@ class CategoryController extends Controller
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
-        $filterAdditional = $this->itemService->getFilterAdditional();
+//        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
         $categoryIds = $category->children->pluck('id')->toArray();
@@ -120,6 +120,8 @@ class CategoryController extends Controller
         $allItems = DB::table('items')
             ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
             ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->where('published', 1)
+            ->whereIn('visibility', [0, 1])
             ->get(['manufacturer', 'id', 'total']);
         $allItemIds = $allItems->pluck('id')->toArray();
 

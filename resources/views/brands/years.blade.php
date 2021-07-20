@@ -1,6 +1,14 @@
 @extends('layouts.master')
-@section('content')
 
+@if($brandModelYear)
+    @section('title', $brand->name.' '.$brandModel->name.' • '.$brandModelYear->year.' ≫ Аксесоари | MaxAuto24')
+    @section('description', $brand->name.' '.$brandModel->name.', '.$brandModelYear->year.' - аксесоари и консумативи от 【MaxAuto24】 Вземете на ✆ 0700 50 006 с ✈ доставка до 48 часа.')
+@else
+    @section('title', $brand->name.' '.$brandModel->name.' ≫ Автоаксесоари | '.config('app.name'))
+    @section('description', 'Аксесоари и консумативи за '.$brand->name.' '.$brandModel->name.' в 【MaxAuto24】 Купете на цени, започващи от [най-ниска цена на страницата] лв. ✆ 0700 50 006 с ✈ доставка до 48 часа.')
+@endif
+
+@section('content')
 <!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
 <link rel="stylesheet" href="{{ asset('css/brands.css') }}">
@@ -26,7 +34,11 @@
             </span>
         </div>
         <span class="count">
-            <h1>Автоаксесоари и консумативи за {{ $brand->name }} {{ $brandModel->name }}</h1>
+            @if($brandModelYear->year)
+                <h1>Автоаксесоари и консумативи за {{ $brand->name }} {{ $brandModel->name }} {{ $brandModelYear->year }}</h1>
+            @else
+                <h1>Автоаксесоари и консумативи за {{ $brand->name }} {{ $brandModel->name }}</h1>
+            @endif
         </span>
     </section>
 
@@ -67,11 +79,19 @@
             <div class="cleall"></div>
             @if($allPages > 1)
                 <div class="pagination">
-                        @if($page > 1)
-                        <a href="{{ route('compatibility.year.page', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                    @if($page > 1)
+                        @if($page-1 == 1)
+                            <a href="{{ route('compatibility.year', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url]) }}" class="prev">Предишна</a>
+                        @else
+                            <a href="{{ route('compatibility.year.page', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                        @endif
                     @endif
                     @for($i = $pages[0]; $i <= $pages[1]; $i++)
-                        <a href="{{ route('compatibility.year.page', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                        @if($i == 1)
+                            <a href="{{ route('compatibility.year', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                        @else
+                            <a href="{{ route('compatibility.year.page', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                        @endif
                     @endfor
                     @if($page < $allPages)
                         <a href="{{ route('compatibility.year.page', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url, 'page' => $page+1]) }}" class="next">Следваща</a>

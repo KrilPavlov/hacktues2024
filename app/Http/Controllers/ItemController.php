@@ -7,11 +7,29 @@ use App\Models\BrandModel;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\ItemCompatible;
+use App\Services\ItemService;
+use App\Services\PaginationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\DB;
 
 class ItemController extends Controller
 {
+    /**
+     * @var PaginationService
+     */
+    private $paginationService;
+    /**
+     * @var ItemService
+     */
+    private $itemService;
+
+    public function __construct(PaginationService $paginationService, ItemService $itemService)
+    {
+        $this->paginationService = $paginationService;
+        $this->itemService = $itemService;
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -19,17 +37,87 @@ class ItemController extends Controller
      */
     public function index($page = 1)
     {
-        $title = 'Продукти';
+        if (session('find') != 'all-products') {
+            cleanFilters('all-products');
+        }
+
+        $listType = Cookie::get('types');
 
         $showOptions = [20, 40, 60];
         $show = Cookie::get('shows') ?? 20;
         $offset = ($page - 1) * $show;
 
-        $items = Item::offset($offset)
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти',
+            6 => 'Намалени продукти'
+        ];
+        $sort = Cookie::get('order') ?? 0;
+
+        $itemsOnPages = Item::count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        // Filter data
+        $filterBrands = $this->itemService->getFilterBrands();
+        $filterModels = $this->itemService->getFilterModels();
+        $filterRating = $this->itemService->getFilterRating();
+
+        $categories = Category::published()->doesntHave('parent')->orderBy('sort')->get();
+
+        $allItems = DB::table('items')
+            ->where('published', 1)
+            ->whereIn('visibility', [0, 1])
+            ->get(['manufacturer', 'id']);
+        $allItemIds = $allItems->pluck('id')->toArray();
+
+        $manufacturers = $this->itemService->getManufacturers($allItems);
+        $brands = $this->itemService->getBrands($allItemIds);
+        $models = $this->itemService->getModels($filterBrands);
+        $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
+
+        $filterAdditional = [];
+        $filterAdditionalValues = [];
+        foreach ($additionalFilters as $additionalFilter) {
+            foreach ($additionalFilter as $filterValue) {
+                if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                    $filterAdditional[] = $filterValue->id;
+                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                }
+            }
+        }
+
+        $items = Item::when(!empty($filterBrands), function($query) use ($filterBrands) {
+                return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
+                    $query->whereIn('brands.id', $filterBrands);
+                });
+            })
+            ->when(!empty($filterModels), function ($query) use ($filterModels) {
+                return $query->whereHas('modelCompatibles', function($query) use ($filterModels) {
+                    $query->whereIn('brands_models.id', $filterModels);
+                });
+            })
+            ->when(!empty($filterRating), function($query) use ($filterRating) {
+                return $query->whereIn('reating', $filterRating);
+            })
+            ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
+                return $query->whereHas('itemTypes', function($query) use ($filterAdditionalValues) {
+                    $values = array_keys($filterAdditionalValues);
+
+                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
+                });
+            })
+            ->offset($offset)
             ->limit($show)
+            ->customOrder($sort)
             ->get();
 
-        return view('items.index', compact("items", "showOptions", "title"));
+        $altCount = 1;
+
+        return view('items.index', compact("items", "showOptions", "show", "listType", "altCount", "sort", "sortOptions", "categories", "page", "pages", "allPages", "filterBrands", "filterModels", "filterRating", "filterAdditional", "additionalFilters", "manufacturers", "brands", "models"));
     }
 
     public function new(Request $request, $page = 1)
@@ -54,9 +142,12 @@ class ItemController extends Controller
             ->new()
             ->offset($offset)
             ->limit($show)
+            ->customOrder($sort)
             ->get();
 
-        return view('items.index', compact("items", "showOptions", "title", "sortOptions", "sort"));
+        $altCount = 1;
+
+        return view('items.index', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount"));
     }
 
     /**
@@ -95,7 +186,10 @@ class ItemController extends Controller
             ->mapWithKeys(function($compatibleGroup, $brandName) {
                 $comp = $compatibleGroup->mapWithKeys(function($compGroup, $model) {
                     $model = BrandModel::find($model);
-                    return [$model->name => ['years' => $compGroup->keys()->implode(', '), 'link' => route('compatibility', ['brand' => $model->brandRelation->url, 'brand_model' => $model->url])]];
+                    if ($model) {
+                        return [$model->name => ['years' => $compGroup->keys()->implode(', '), 'link' => route('compatibility', ['brand' => $model->brandRelation->url, 'brand_model' => $model->url])]];
+                    }
+                    return [];
                 });
                 return [$brandName => $comp];
             });

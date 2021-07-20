@@ -71,11 +71,14 @@ class BlogController extends Controller
             ->first();
 
         $title = null;
+        $description = null;
 
         if ($seo) {
+            $title = $seo->seot;
             if (empty($seo->seot) && !empty($seo->name)) {
                 $title = $seo->name . ' | '. config('app.name');
             }
+            $description = $seo->seod;
             if (empty($seo->seod) && !empty($seo->name)) {
                 $description = $seo->name . ' и още много полезна информация в блога на 【MaxAuto24】 Всичко, което трябва да знаете за автомобилите.';
             }
