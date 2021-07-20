@@ -345,6 +345,13 @@ $(document).ready(function () {
     $(document).on("click", "#psend", sendPassword);
   }
 
+  if ($("div.sigin a.button").length > 0) {
+    $(document).on("click", "div.sigin a.button", sendRegistration);
+    $("#name, #mail, #phone, #password, #again").keypress(function (a) {
+      13 == a.which && sendRegistration();
+    });
+  }
+
   var siteDir = document.location.protocol + "//" + self.location.hostname + (location.port ? ":" + location.port + "/" : "/");
   var loadIcon = '<img src="' + siteDir + "Images/Icons/load.gif\" width=\"16px\" height=\"16px\" alt=\"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043D\u0435 ...\" />";
   var sendIcon = '<img src="' + siteDir + "Images/Icons/send.gif\" width=\"16px\" height=\"16px\" alt=\"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043D\u0435 ...\" />";
@@ -383,7 +390,7 @@ $(document).ready(function () {
 
     var a = $("#email").val();
     "" === a || null === a || void 0 === a || "undefined" === a ? ($("#email").removeClass("error").addClass("error"), $("#fresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u0432\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u0432\u0430\u0448\u0438\u044F\u0442 e-mail \u0430\u0434\u0440\u0435\u0441!")) : a.indexOf("@") < 1 || a.lastIndexOf(".") < a.indexOf("@") + 2 || a.lastIndexOf(".") + 2 >= a.length ? ($("#email").removeClass("error").addClass("error"), $("#fresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u043A\u043E\u0440\u0435\u043A\u0442\u0435\u043D e-mail \u0430\u0434\u0440\u0435\u0441!")) : ($("#email").removeClass("error"), $("#fresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
-      url: siteDir + "Functions/Requests/password.php",
+      url: siteDir + "forgot-password",
       type: "POST",
       data: {
         mail: a
@@ -395,6 +402,41 @@ $(document).ready(function () {
         $("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
       }
     }));
+  }
+
+  function sendRegistration() {
+    if ($("#registration").is(":hidden")) $("#registration").animate({
+      height: "toggle"
+    }), $(this).html("\u0421\u044A\u0437\u0434\u0430\u0439 \u0430\u043A\u0430\u0443\u043D\u0442");else {
+      var a = !1,
+          b = $("#name").val(),
+          c = $("#mail").val(),
+          d = $("#phone").val(),
+          e = $("#password").val(),
+          f = $("#again").val();
+      "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#name").addClass("error")) : $("#name").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#mail").addClass("error")) : c.indexOf("@") < 1 || c.lastIndexOf(".") < c.indexOf("@") + 2 || c.lastIndexOf(".") + 2 >= c.length ? (a = !0, $("#mail").addClass("error")) : $("#mail").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#phone").addClass("error")) : $("#phone").removeClass("error"), "" === e || null === e || void 0 === e || "undefined" === e ? (a = !0, $("#password").addClass("error")) : $("#password").removeClass("error"), "" === f || null === f || void 0 === f || "undefined" === f ? (a = !0, $("#again").addClass("error")) : $("#again").removeClass("error"), e.length > 0 && f.length > 0 && (e !== f ? (a = !0, $("#password").addClass("error"), $("#again").addClass("error")) : ($("#password").removeClass("error"), $("#again").removeClass("error"))), a ? $("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+        url: siteDir + "register",
+        type: "POST",
+        data: {
+          name: b,
+          mail: c,
+          phone: d,
+          password: e,
+          newsletter: $("#subscrib").is(":checked") ? "add" : ""
+        },
+        success: function success(a) {
+          "success" === a ? (fbq("track", "CompleteRegistration", {
+            value: 0,
+            currency: "EUR",
+            content_name: "Signup",
+            status: "complete"
+          }), window.location.reload(!0)) : $("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html("registered" === a ? errorIcon + "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0442\u0435 \u0441\u044A\u0437\u0434\u0430\u0434\u0435\u043D \u043F\u0440\u043E\u0444\u0438\u043B \u0432 \u043D\u0430\u0448\u0438\u044F \u0441\u0430\u0439\u0442!" : errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+        },
+        error: function error() {
+          $("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+        }
+      }));
+    }
   }
 });
 

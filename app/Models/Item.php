@@ -69,7 +69,7 @@ class Item extends Model
                 return $query->orderBy('total', 'asc')->orderBy('status');
                 break;
             case 4:
-                return $query->orderBy('total', 'desc')->orderBy('status');
+                return $query->selectRaw('coalesce(promo, price) as total')->orderBy('total', 'desc')->orderBy('status');
                 break;
             case 5:
                 return $query->orderBy('name')->orderBy('status');

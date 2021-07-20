@@ -3,12 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Models\Item;
+use App\Services\PaginationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 
 class FavoriteController extends Controller
 {
+    /**
+     * @var PaginationService
+     */
+    private $paginationService;
+
+    public function __construct(PaginationService $paginationService)
+    {
+        $this->paginationService = $paginationService;
+    }
+
     public function index($page = 1)
     {
         $listType = Cookie::get('types');
@@ -27,6 +38,11 @@ class FavoriteController extends Controller
         ];
         $sort = Cookie::get('order') ?? 0;
 
+        $itemsOnPages = Auth::user()->favoriteItems()->count();
+        $allPages = ceil($itemsOnPages / $show);
+
+        $pages = $this->paginationService->getPages($page, $allPages);
+
         $items = Auth::user()
             ->favoriteItems()
             ->offset($offset)
@@ -36,6 +52,6 @@ class FavoriteController extends Controller
 
         $altCount = 1;
 
-        return view('auth.favorite', compact("items", "showOptions", "sortOptions", "show", "sort", "listType", "altCount", "page"));
+        return view('auth.favorite', compact("items", "showOptions", "sortOptions", "show", "sort", "listType", "altCount", "page", "allPages", "pages"));
     }
 }

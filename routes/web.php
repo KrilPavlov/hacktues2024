@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
@@ -56,8 +57,10 @@ Route::get('/blog/{blog}', [BlogController::class, 'show'])->name('blog.show');
     return view('infoPages.replacement');
 })->name('replacement');*/
 
-Route::get('/profil', [LoginController::class, 'showLoginForm'])->name('login');
+Route::get('/profil', [LoginController::class, 'showLoginForm'])->name('login.form');
 Route::post('/login', [LoginController::class, 'login'])->name('login');
+Route::post('/register', [RegisterController::class, 'register'])->name('login');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/profile', function () {
     return view('auth.profile');
 })->name('profile');
@@ -69,6 +72,7 @@ Route::get('/password', function () {
     return view('auth.password ');
 })->name('password');
 Route::get('/lyubimi', [FavoriteController::class, 'index'])->name('favorite');
+Route::get('/lyubimi/stranitsa/{page}', [FavoriteController::class, 'index'])->name('favorite.page');
 Route::get('/personal_info', function () {
     return view('auth.personal_info ');
 })->name('personal_info');

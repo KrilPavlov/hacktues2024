@@ -37,7 +37,27 @@
             @endphp
             @component('components.item', ['alt' => $alt, 'listType' => $listType, 'item' => $item])@endcomponent
         @endforeach
-
+        @if($allPages > 1)
+            <div class="pagination">
+                @if($page > 1)
+                    @if($page - 1 == 1)
+                        <a href="{{ route('favorite') }}" class="prev">Предишна</a>
+                    @else
+                        <a href="{{ route('favorite.page', ['page' => $page-1]) }}" class="prev">Предишна</a>
+                    @endif
+                @endif
+                @for($i = $pages[0]; $i <= $pages[1]; $i++)
+                    @if($i == 1)
+                        <a href="{{ route('favorite') }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                    @else
+                        <a href="{{ route('favorite.page', ['page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                    @endif
+                @endfor
+                @if($page < $allPages)
+                    <a href="{{ route('favorite.page', ['page' => $page+1]) }}" class="next">Следваща</a>
+                @endif
+            </div>
+        @endif
         <div class="cleall"></div>
     </span>
 </section>
