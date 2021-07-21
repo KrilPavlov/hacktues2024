@@ -25,7 +25,7 @@
     <span class="count">
         <strong>Здравей, {{ Auth::user()->name }} !</strong><br><br>От потребителския профил на твоя акаунт имаш възможност да видиш и редактираш потребителските си данни, харесаните от теб продукти, а също така да следиш направените от теб поръчки и техния текущ статус.<br><br>
         <small id="outresult"></small>
-        <a id="logout" class="button">Изход</a><br><br>
+        <a id="logout" class="button" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Изход</a><br><br>
         <hr>
         <aside>
             <div class="h4">Гараж</div>

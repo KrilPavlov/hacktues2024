@@ -367,14 +367,14 @@ $("#theme").on("change", function () {
     let siteDir = document.location.protocol + "//" + self.location.hostname + (location.port ? ":" + location.port + "/" : "/");
     let loadIcon = '<img src="' + siteDir + 'Images/Icons/load.gif" width="16px" height="16px"  alt="\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043d\u0435 ..." />'
     let sendIcon = '<img src="' + siteDir + 'Images/Icons/send.gif" width="16px" height="16px" alt="\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043d\u0435 ..." />'
-    let errorIcon = '<img src="' + siteDir + 'images/error.png" width="18px" height="16px" alt="\u0413\u0440\u0435\u0448\u043a\u0430: " />'
+    let errorIcon = '<img src="' + siteDir + 'Images/Icons/error.png" width="18px" height="16px" alt="\u0413\u0440\u0435\u0448\u043a\u0430: " />'
     let successIcon = '<img src="' + siteDir + 'Images/Icons/success.png" width="18px" height="16px" alt="\u0423\u0441\u043f\u0435\u0445: " />'
     let cartIcon = '<img src="' + siteDir + 'Images/Icons/loader.gif" width="32px" height="32px" alt="\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043d\u0435 ..." />'
     let wrongIcon = '<img src="' + siteDir + 'Images/Icons/wrong.png" width="32px" height="32px" alt="\u0413\u0440\u0435\u0448\u043a\u0430!" />'
 
     function sendLogin() {
         var a = !1, b = $("#user").val(), c = $("#pass").val();
-        "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#user").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length ? (a = !0, $("#user").addClass("error")) : $("#user").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#pass").addClass("error")) : $("#pass").removeClass("error"), a ? $("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f, \u043a\u043e\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!") : ($("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041c\u043e\u043b\u044f \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."), 
+        "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#user").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length ? (a = !0, $("#user").addClass("error")) : $("#user").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#pass").addClass("error")) : $("#pass").removeClass("error"), a ? $("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f, \u043a\u043e\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!") : ($("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041c\u043e\u043b\u044f \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."),
         $.ajax({
             url: siteDir + "login",
             type: "POST",
@@ -427,3 +427,9 @@ $("#theme").on("change", function () {
         }
     }
 })
+
+window.dataLayer = window.dataLayer || [], gtag("js", new Date), gtag("config", "UA-23386526-23"), !function (a, b, c, d, e, f, g) {
+    a.fbq || (e = a.fbq = function () {
+        e.callMethod ? e.callMethod.apply(e, arguments) : e.queue.push(arguments)
+    }, a._fbq || (a._fbq = e), e.push = e, e.loaded = !0, e.version = "2.0", e.queue = [], f = b.createElement(c), f.async = !0, f.src = d, g = b.getElementsByTagName(c)[0], g.parentNode.insertBefore(f, g))
+}(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js"), fbq("init", "872783643158228"), fbq("track", "PageView");
