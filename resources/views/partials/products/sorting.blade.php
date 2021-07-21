@@ -1,5 +1,5 @@
 <div class="filters">
-    <a id="scount" class="button">Подредба</a>
+    <a id="scount" class="button d-block d-md-none">Подредба</a>
     <div id="content" class="content">
         <div class="show">
             <strong>Продукта: </strong>

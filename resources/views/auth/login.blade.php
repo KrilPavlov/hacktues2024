@@ -27,14 +27,14 @@
 					<div class="h3">Регистрирани клиенти</div>Имате регистриран акаунт в нашия сайт, моля влезте в него.<br><br>
 					<input type="text" id="user" placeholder="E-mail адрес">
 					<input type="password" id="pass" placeholder="Парола">
-					<small id="lresult"></small>
+					<span id="lresult"></span>
 					<a id="lsend" class="button">Вход</a>
 					<a class="forgot">Забравена парола за достъп?</a>
 					<div class="clear"></div>
 					<div id="forgot" class="password">
 						<div class="h3">Забравен достъп</div>Въведете вашия E-mail адрес от регистрацията и ще получите новата си парола за достъп на него.
 						<input type="text" id="email" placeholder="Вашият e-mail адрес">
-						<small id="fresult"></small>
+						<span id="fresult"></span>
 						<a id="psend" class="button">Изпрати</a>
 					</div>
 				</div>
