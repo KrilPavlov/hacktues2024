@@ -10,10 +10,10 @@
         <div class="breadcrumbs">
             <span class="count">
                 <ul>
-                    <li><a href="https://maxauto24.com/">Начало</a>
+                    <li><a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
-                    <li><a href="https://maxauto24.com/profil/">Профил</a>
+                    <li><a href="{{ route('profile') }}">Профил</a>
                         <p></p>
                     </li>
                     <li>Лични данни</li>
@@ -27,12 +27,15 @@
     <section class="page">
 		<span class="count">Можете да влизате и да променяте личните данни (име, телефонен номер и т.н.), за да ускорите бъдещите си покупки и да ни уведомите за промени в данните Ви за контакт.<br><br>
 			<div class="login">
-				<input type="text" id="name" placeholder="Име" value="Weband">
-				<input type="text" id="surname" placeholder="Фамилия" value="">
-				<input type="text" id="mail" placeholder="E-mail адрес" value="a.miladinov.97@gmail.com" disabled="">
-				<input type="text" id="phone" placeholder="Телефон за връзка" value="08888888">
-				<small id="cresult"></small>
-				<a id="edit" class="button">Редактирай</a>
+				<form action="{{ route('profile.update') }}" method="POST" id="profile-form">
+                    @csrf
+                    <input type="text" id="name" name="name" placeholder="Име" value="{{ Auth::user()->name }}">
+                    <input type="text" id="surname" name="surname" placeholder="Фамилия" value="{{ Auth::user()->surname }}">
+                    <input type="text" id="mail" name="mail" placeholder="E-mail адрес" value="{{ Auth::user()->email }}" disabled="">
+                    <input type="text" id="phone" name="phone" placeholder="Телефон за връзка" value="{{ Auth::user()->phone }}">
+                    <small id="cresult"></small>
+                    <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('profile-form').submit();" id="edit" class="button">Редактирай</a>
+                </form>
 			</div>
 			<div class="clear"></div>
 		</span>

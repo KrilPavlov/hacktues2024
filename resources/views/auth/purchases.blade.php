@@ -10,10 +10,10 @@
 		<div class="breadcrumbs">
 			<span class="count">
 				<ul>
-					<li><a href="https://maxauto24.com/">Начало</a>
+					<li><a href="{{ route('home') }}">Начало</a>
 						<p></p>
 					</li>
-					<li><a href="https://maxauto24.com/profil/">Профил</a>
+					<li><a href="{{ route('profile') }}">Профил</a>
 						<p></p>
 					</li>
 					<li>Поръчки и връщания</li>
@@ -25,17 +25,9 @@
 		</span>
 	</section>
 
-<!-- Without purchase  -->
-
-	<!-- <section class="page">
+    <section class="page">
 		<span class="count">
-			<div align="center"><strong>Нямате извършени поръчки!</strong><br>Може, да направите първата си покупка във всеки един момент.</div>
-			<div class="clear"></div>
-		</span>
-	</section> -->
-
-	<section class="page">
-		<span class="count">
+        @forelse($orders as $order)
 			<div class="h5">Последно извършени поръчки</div>Вижте информацията и статуса на Вашите поръчки. Освен това можете да изтеглите фактурата за всяка от Вашите покупки в PDF формат.<br>
 			<table width="100%" border="0" cellpadding="0" cellspacing="0">
 				<tbody>
@@ -48,19 +40,25 @@
 						<th width="90px" class="trc6">&nbsp;</th>
 					</tr>
 					<tr>
-						<td align="center" valign="middle" class="trc1"><strong>129749612</strong></td>
-						<td align="center" valign="middle" class="trc2">30/06/21 09:49</td>
-						<td align="left" valign="middle" class="trc3">Велзиар Делянов</td>
-						<td align="center" valign="middle" class="trc4">36.49 лв.</td>
-						<td align="center" valign="middle" class="trc5"><span style="color:#0040ff">нова</span></td>
-						<td align="center" valign="middle" class="trc6"><a href="https://maxauto24.com/profil/porachki/129749612/">
+						<td align="center" valign="middle" class="trc1"><strong>{{ $order->number }}</strong></td>
+						<td align="center" valign="middle" class="trc2">{{ strftime("%d/%m/%y %H:%M", $order->date) }}</td>
+						<td align="left" valign="middle" class="trc3">{!! $order->getClientNameHtml() !!}</td>
+						<td align="center" valign="middle" class="trc4">{{ number_format($order->amount, 2) }} лв.</td>
+						<td align="center" valign="middle" class="trc5"><span style="color:{{ $order->statusRelation->color }}">{{ $order->statusRelation->name }}</span></td>
+						<td align="center" valign="middle" class="trc6">
+                            <a href="{{ route('profile.orders.show', $order->number) }}">
 								<p></p><em>разгледай</em>
-							</a></td>
+							</a>
+                        </td>
 					</tr>
 				</tbody>
 			</table>
 			<div class="clear"></div>
+        @empty
+			<div align="center"><strong>Нямате извършени поръчки!</strong><br>Може, да направите първата си покупка във всеки един момент.</div>
+			<div class="clear"></div>
+        @endforelse
 		</span>
-	</section>
+    </section>
 </main>
 @endsection

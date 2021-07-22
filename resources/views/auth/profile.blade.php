@@ -45,7 +45,7 @@
             <div class="h4">Поръчки и връщания</div>
             Вижте информацията и статуса на Вашите поръчки. Освен това можете да анулирате поръчката, да ги заявите за връщане или да изтеглите фактурата за всяка от Вашите покупки в PDF формат.
         </aside>
-        <a href="https://maxauto24.com/profil/porachki/" class="button">Управление</a>
+        <a href="{{ route('profile.orders') }}" class="button">Управление</a>
         <div class="cleall"></div>
         <hr>
         <aside>
@@ -59,7 +59,7 @@
             <div class="h4">Лични данни</div>
             Можете да влизате и да променяте личните данни (име, телефонен номер и т.н.), за да ускорите бъдещите си покупки и да ни уведомите за промени в данните Ви за контакт.
         </aside>
-        <a href="https://maxauto24.com/profil/danni/" class="button">Редактирай</a>
+        <a href="{{ route('personal_info') }}" class="button">Редактирай</a>
         <div class="cleall"></div>
         <hr>
         <aside>

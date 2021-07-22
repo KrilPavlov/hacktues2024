@@ -15,6 +15,8 @@ use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
 use App\Http\Controllers\LegacyController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProfileOrderController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
@@ -58,12 +60,11 @@ Route::get('/blog/{blog}', [BlogController::class, 'show'])->name('blog.show');
 })->name('replacement');*/
 
 Route::get('/profil', [LoginController::class, 'showLoginForm'])->name('login.form');
+Route::get('/profil', [LoginController::class, 'showLoginForm'])->name('profile');
 Route::post('/login', [LoginController::class, 'login'])->name('login');
 Route::post('/register', [RegisterController::class, 'register'])->name('login');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-Route::get('/profile', function () {
-    return view('auth.profile');
-})->name('profile');
+//Route::get('/profil', [ProfileController::class, 'index'])->name('profile');
 
 Route::get('/bulletin', function () {
     return view('auth.bulletin ');
@@ -73,21 +74,17 @@ Route::get('/password', function () {
 })->name('password');
 Route::get('/lyubimi', [FavoriteController::class, 'index'])->name('favorite');
 Route::get('/lyubimi/stranitsa/{page}', [FavoriteController::class, 'index'])->name('favorite.page');
-Route::get('/personal_info', function () {
-    return view('auth.personal_info ');
-})->name('personal_info');
+Route::get('/profil/danni', [ProfileController::class, 'personalInfo'])->name('personal_info');
+Route::post('/profil/update', [ProfileController::class, 'update'])->name('profile.update');
+
 Route::get('/address', function () {
     return view('auth.address ');
 })->name('address');
 Route::get('/garage', function () {
     return view('auth.garage ');
 })->name('garage');
-Route::get('/purchases', function () {
-    return view('auth.purchases');
-})->name('purchases');
-Route::get('/purchase', function () {
-    return view('auth.purchase ');
-})->name('purchase');
+Route::get('/profil/porachki', [ProfileOrderController::class, 'index'])->name('profile.orders');
+Route::get('/profil/porachki/{order}', [ProfileOrderController::class, 'show'])->name('profile.orders.show');
 
 Route::get('/partnyorstvo', [PageController::class, 'partners'])->name('partners');
 Route::view('/za-nas', 'about.about_us ')->name('about_us');

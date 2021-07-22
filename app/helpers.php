@@ -44,3 +44,10 @@ function cleanFilters($set){
     session('find', $set);
     $_SESSION['find'] = $set;
 }
+
+function convert($str){
+    $en = array('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','January','February','March','April','May','June','July','August','September','October','November','December');
+    $bg = array('Понеделник','Вторник','Сряда','Четвъртък','Петък','Събота','Неделя','Януари','Февруари','Март','Април','Май','Юни','Юли','Август','Септември','Октомври','Ноември','Декември');
+
+    return str_replace($en, $bg, $str);
+}

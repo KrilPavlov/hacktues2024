@@ -43,4 +43,15 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Item::class, 'users_likes', 'user', 'item');
     }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'user');
+    }
+
+    // Helper functions
+    public function getFullName()
+    {
+        return "{$this->name} {$this->surname}";
+    }
 }

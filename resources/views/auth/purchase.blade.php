@@ -10,16 +10,16 @@
 		<div class="breadcrumbs">
 			<span class="count">
 				<ul>
-					<li><a href="https://maxauto24.com/">Начало</a>
+					<li><a href="{{ route('home') }}">Начало</a>
 						<p></p>
 					</li>
-					<li><a href="https://maxauto24.com/profil/">Профил</a>
+					<li><a href="{{ route('profile') }}">Профил</a>
 						<p></p>
 					</li>
-					<li><a href="https://maxauto24.com/profil/porachki/">Поръчки и връщания</a>
+					<li><a href="{{ route('profile.orders') }}">Поръчки и връщания</a>
 						<p></p>
 					</li>
-					<li>Поръчка 129749612</li>
+					<li>Поръчка {{ $order->number }}</li>
 				</ul>
 			</span>
 		</div>
@@ -31,15 +31,87 @@
 	</section>
 	<section class="page purchase">
 		<span class="count">
-			<strong>Дата: </strong>30 Юни 2021 в 09:49<br>
-			<strong>Статус: </strong><span style="color:#05abe8;">предадена на куриер</span><hr>
+			<strong>Дата: </strong>{{ convert(strftime("%d %B %Y" . ' в ' . "%H:%M", $order->date)) }}<br>
+			<strong>Статус: </strong><span style="color:{{ $order->statusRelation->color }};">{{ $order->statusRelation->name }}</span><hr>
 			<article>
-				<div class="h4">Данни за фактуриране</div><hr><div class="h5">Метод на плащане: </div><br>Плащане при доставка<br>Моля, палатете на доставчика в момента на пристигане на Вашата поръчка.</article>
+				<div class="h4">Данни за фактуриране</div>
+                <hr>
+                @if($order->billing->company)
+                    <strong>Фирма: </strong>{{ $order->billing->company }}<br />
+                @endif
+                @if($order->billing->vat)
+                    <strong>ЕИК: </strong>{{ $order->billing->vat }}<br /><br />
+                @endif
+                @if($order->billing->stateRelation)
+                    <strong>Област: </strong>{{ $order->billing->stateRelation->name }}<br />
+                @endif
+                @if($order->billing->city)
+                    <strong>Населено място: </strong>{{ $order->billing->city }}<br />
+                @endif
+                @if($order->billing->zip)
+                    <strong>Пощенски код: </strong>{{ $order->billing->zip }}<br />
+                @endif
+                @if($order->billing->address)
+                    <strong>Адрес: </strong>{{ $order->billing->address }}<br />
+                @endif
+                <div class="h5">Метод на плащане: </div>
+                <br>
+                @if($order->payment == 1)
+                    Плащане при доставка<br>
+
+                    @if($order->status > 4)
+                        Моля, палатете на доставчика в момента на пристигане на Вашата поръчка.
+                    @endif
+                @elseif($order->payment == 2)
+                    <strong>Банков превод</strong><br>
+
+                    @if($order->status > 5)
+                        Моля осъществете Вашето плащане посредством избрания метод използвайки следните данни: <br><br>
+                        <strong>Титуляр: </strong>{{ config('app.name') }} <br>
+                        <strong>IBAN: </strong>{{ config('website.iban') }} <br>
+                        <strong>Основание: </strong>{{ $order->number }} <br>
+                    @endif
+                @elseif($order->payment == 3)
+                    Чрез системата на PayPal <br>
+
+                    @if($order->status != 2)
+                        Моля, финализирайте успешно Вашето плащане: <br><br>
+                        {{-- TODO --}}
+                        {{--<ul>
+							<li><a href="' . DIR . $url[15] . '/8/' . $row['id'] . '/">посредством Вашия акаун в PayPal</a><br /></li>
+							<li><a href="' . DIR . $url[15] . '/8/' . $row['id'] . '/">чрез кредитна или дебитна карта през системата на PayPal</a><br /></li>
+						</ul>--}}
+                    @endif
+                @elseif($order->payment == 4)
+                    Кредитна или дебитна карта <br>
+
+                    @if($order->bank != '00')
+                        Моля, осъществете Вашето плащане: <a href="javascript:;">посредством Борика</a>
+                    @endif
+                @elseif($order->payment == 5)
+                    През офис на EasyPay <br>
+
+                    @if($order->status > 4)
+                        Клиентски номер (КИН): {{ config('website.kin') }} <br>
+                        Клиент: {{ config('app.name') }} <br>
+                        Необходимо е да посочите номера на поръчката като основание на плащането.
+                    @endif
+                @endif
+            </article>
 			<article>
-				<div class="h4">Данни за доставка</div><strong>До офис на EKONT: </strong><br>СОФИЯ - МЛАДОСТ 1 (ЖК), гр. СОФИЯ жк МЛАДОСТ 1 бл. 12А МАГАЗИН 14, СТОЛИЧНА, СОФИЯ (СТОЛИЦА)<br><br><hr><div class="h5">Тип на доставка: </div><br>
-				<strong>Speedy до офис</strong><br>Вашата поръчка трябва да пристигне до 1-2 работни дни след извършване на плащането.<br><br>Може да проследите пратката на страницата на доставчика: <a href="https://www.speedy.bg/bg/track-shipment?shipmentNumber=61449162426" target="_blank">Speedy</a><br>Номер за проследяване: <strong>61449162426</strong></article>
+				<div class="h4">Данни за доставка</div>
+                <strong>До офис на EKONT: </strong><br>
+                СОФИЯ - МЛАДОСТ 1 (ЖК), гр. СОФИЯ жк МЛАДОСТ 1 бл. 12А МАГАЗИН 14, СТОЛИЧНА, СОФИЯ (СТОЛИЦА)<br><br>
+                <hr>
+                <div class="h5">Тип на доставка: </div><br>
+				<strong>Speedy до офис</strong><br>
+                Вашата поръчка трябва да пристигне до 1-2 работни дни след извършване на плащането.<br><br>
+                Може да проследите пратката на страницата на доставчика: <a href="https://www.speedy.bg/bg/track-shipment?shipmentNumber=61449162426" target="_blank">Speedy</a><br>Н
+                омер за проследяване: <strong>61449162426</strong>
+            </article>
 			<div class="clear"></div>
 			<div class="h4">Закупени продукти</div>
+
 			<table width="100%" border="0" cellpadding="0" cellspacing="0">
 				<tbody><tr>
 					<th align="left" valign="middle" class="trci1">Наименование на продукта</th>
