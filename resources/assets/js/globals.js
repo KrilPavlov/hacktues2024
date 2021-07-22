@@ -394,6 +394,7 @@ $(document).ready(function () {
       }))
   }
 
+
   function sendPassword() {
     "use strict";
     var a = $("#email").val();
@@ -462,9 +463,14 @@ function sendWarranty() {
             $("#result").removeClass("error").removeClass("loading").removeClass("success"), "success" === a ? ($("#name, #company, #phone, #mail, #date, #number, #item, #codenumber, #text").removeClass("error").val(""), $("#accept").prop("checked", !1), $("#result").addClass("success").html(successIcon + "\u0417\u0430\u044f\u0432\u043a\u0430\u0442\u0430 \u0437\u0430 \u0432\u0440\u044a\u0449\u0430\u043d\u0435 \u043d\u0430 \u0437\u0430\u043a\u0443\u043f\u0435\u043d\u0438\u044f \u043f\u0440\u043e\u0434\u0443\u043a\u0442 \u0435 \u0438\u0437\u043f\u0440\u0430\u0442\u0435\u043d\u0430 \u0443\u0441\u043f\u0435\u0448\u043d\u043e!")) : $("result").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
         },
         error: function () {
-          alert('kur')
             $("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
         }
     }))
   }
 })
+
+window.dataLayer = window.dataLayer || [], gtag("js", new Date), gtag("config", "UA-23386526-23"), !function (a, b, c, d, e, f, g) {
+    a.fbq || (e = a.fbq = function () {
+        e.callMethod ? e.callMethod.apply(e, arguments) : e.queue.push(arguments)
+    }, a._fbq || (a._fbq = e), e.push = e, e.loaded = !0, e.version = "2.0", e.queue = [], f = b.createElement(c), f.async = !0, f.src = d, g = b.getElementsByTagName(c)[0], g.parentNode.insertBefore(f, g))
+}(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js"), fbq("init", "872783643158228"), fbq("track", "PageView");

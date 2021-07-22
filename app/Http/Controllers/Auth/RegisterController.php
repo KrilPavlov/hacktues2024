@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Newsletter;
 use App\Models\User;
 use App\Notifications\NewRegistrationNotification;
 use App\Notifications\WelcomeNotification;
@@ -10,6 +11,7 @@ use App\Traits\Settings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Validator;
 
 class RegisterController extends Controller
 {
@@ -17,18 +19,44 @@ class RegisterController extends Controller
 
     public function register(Request $request)
     {
-        dd($request->all());
+        $validator = Validator::make($request->all(), [
+            'mail' => 'required|string|email|unique:users,email|max:250',
+            'password' => 'required|string|max:250',
+            'name' => 'required|string|max:250',
+            'phone' => 'required|string|max:20'
+        ]);
+
+        if ($validator->fails()) {
+            return 'error 1';
+        }
 
         $pass = md5($request->mail . md5($request->password));
+
+        list($name, $surname) = explode(" ", $request->name, 2);
 
         $user = new User;
         $user->email = $request->mail;
         $user->password = $pass;
-        $user->name = $request->name;
-        $user->surname = $request->surname;
+        $user->name = $name;
+        $user->surname = $surname;
         $user->phone = $request->phone;
         $user->date = time();
         $user->save();
+
+        // Register for newsletter
+        if ($request->newsletter == 'add') {
+            $newsletter = Newsletter::where('email', $request->mail)->first();
+            if ($newsletter) {
+                if ($newsletter->status != 1) {
+                    $newsletter->active = 1;
+                    $newsletter->save();
+                }
+            } else {
+                $newsletter = new Newsletter;
+                $newsletter->email = $request->mail;
+                $newsletter->save();
+            }
+        }
 
         Auth::login($user);
 
@@ -36,5 +64,7 @@ class RegisterController extends Controller
         Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewRegistrationNotification($user));
         // Mail to user
         $user->notify(new WelcomeNotification($request->password));
+
+        return 'success';
     }
 }
