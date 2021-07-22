@@ -8605,7 +8605,7 @@ input, select, textarea {
   border: 1px solid #DCDCDC;
   font-size: 1.6rem !important;
   margin: 0 !important;
-  background-color: #ffffff !important;
+  background-color: #ffffff;
   transition: all 0.3s;
   font-family: "OpenSans" !important;
   color: #111111;

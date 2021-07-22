@@ -184,7 +184,7 @@
                     <hr>
 					<strong id="scode">Код за сигурност: </strong>
                     <div class="g-recaptcha" data-sitekey="6Lddt9AUAAAAAA0ZtXJEG2FxmFBa4Flqu9k8nHfV"><div style="width: 304px; height: 78px;"><div><iframe title="reCAPTCHA" src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6Lddt9AUAAAAAA0ZtXJEG2FxmFBa4Flqu9k8nHfV&amp;co=aHR0cHM6Ly9tYXhhdXRvMjQuY29tOjQ0Mw..&amp;hl=en&amp;v=eKRIyK-9MtX6JxeZcNZIkfUq&amp;size=normal&amp;cb=xjvo9zuhw79f" width="304" height="78" role="presentation" name="a-o32i44ak1ju0" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox"></iframe></div><textarea id="g-recaptcha-response" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div><iframe style="display: none;"></iframe></div><div class="cleall"></div><br><br>
-					<a id="csend" class="button">Изпрати запитването</a><small id="result"></small><div class="clear"></div>
+					<a id="csend" class="button">Изпрати запитването</a><span id="result"></span><div class="clear"></div>
 				</form>
 			</div>
 		</span>
