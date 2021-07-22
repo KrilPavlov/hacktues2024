@@ -232,7 +232,7 @@ label.accept a {
   display: block !important;
 }
 
-#lresult {
+#lresult, #sresult, #fresult {
   display: block;
   margin: 2rem 0;
   font-size: 1.2rem;
@@ -246,8 +246,16 @@ label.accept a {
   margin-right: 1rem;
 }
 
+#sresult img {
+  margin-right: 1rem;
+}
+
+#fresult img {
+  margin-right: 1rem;
+}
+
 input.error {
-  background-color: #FCD0C7;
+  background-color: #FCD0C7 !important;
 }
 
 @media only screen and (max-width: 900px) {
@@ -443,7 +451,7 @@ section.page {
 
 section.page input {
   max-width: 680px;
-  background-color: #E6E6E6 !important;
+  background-color: #E6E6E6;
   margin: 0 0 15px !important;
 }
 

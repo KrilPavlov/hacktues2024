@@ -1,6 +1,7 @@
 {
     "/js/globals.js": "/js/globals.js",
     "/js/sliders.js": "/js/sliders.js",
+    "/js/functions.js": "/js/functions.js",
     "/js/category.js": "/js/category.js",
     "/js/app.js": "/js/app.js",
     "/css/header.css": "/css/header.css",

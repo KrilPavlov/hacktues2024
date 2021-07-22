@@ -104,7 +104,7 @@
     <script src="{{ asset('js/globals.js') }}"></script>
 
     @stack('scripts')
-
+ 
     <script>
         @if(true)
             document.oncontextmenu = new Function("return false;");
