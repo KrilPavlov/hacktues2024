@@ -10,7 +10,8 @@
         <div class="breadcrumbs">
             <span class="count">
                 <ul>
-                    <li><a href="{{ route('profile') }}">Начало</a>
+                    <li>
+                        <a href="{{ route('login') }}">Начало</a>
                         <p></p>
                     </li>
                     <li>Профил</li>
@@ -73,7 +74,7 @@
             <div class="h4">Е-бюлетин</div>
             Задайте бюлетините, които желаете да получавате на своя имейл адрес.
         </aside>
-        <a href="https://maxauto24.com/profil/e-byuletin/" class="button">Промени</a>
+        <a href="{{ route('newsletter.edit') }}" class="button">Промени</a>
         <div class="cleall"></div>
     </span>
 </section>

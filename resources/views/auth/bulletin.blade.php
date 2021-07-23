@@ -10,10 +10,10 @@
         <div class="breadcrumbs">
             <span class="count">
                 <ul>
-                    <li><a href="https://maxauto24.com/">Начало</a>
+                    <li><a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
-                    <li><a href="https://maxauto24.com/profil/">Профил</a>
+                    <li><a href="{{ route('login') }}">Профил</a>
                         <p></p>
                     </li>
                     <li>Е-бюлетин</li>
@@ -27,25 +27,29 @@
     <section class="page">
 		<span class="count">
 			<div class="h5">Задайте бюлетините, които желаете да получавате на своя имейл адрес.</div>
-			<div class="login">
+			<form action="{{ route('newsletter.update') }}" method="POST" id="newsletter-profile-form">
+                @csrf
+                @method('PUT')
+                <div class="login">
 				<div class="checkbox">
-					<input type="checkbox" id="news1" name="check">
+					<input type="checkbox" id="news1" value="1" name="check[]">
 					<label for="news1"></label>
 				</div>
 				<label for="news1" class="txt">Оферти и акции</label><br>
 				<div class="checkbox">
-					<input type="checkbox" id="news2" name="check">
+					<input type="checkbox" id="news2" value="2" name="check[]">
 					<label for="news2"></label>
 				</div>
 				<label for="news2" class="txt">Нови продукти</label><br>
 				<div class="checkbox">
-					<input type="checkbox" id="news3" name="check">
+					<input type="checkbox" id="news3" value="3" name="check[]">
 					<label for="news3"></label>
 				</div>
 				<label for="news3" class="txt">Други</label><br><br>
 				<small id="newsresult"></small>
-				<a id="news" class="button">Редактирай</a>
-			</div>
+				<a id="news" href="javascript:;" onclick="event.preventDefault(); document.getElementById('newsletter-profile-form').submit()" class="button">Редактирай</a>
+			    </div>
+            </form>
 			<div class="clear"></div>
 		</span>
 	</section>

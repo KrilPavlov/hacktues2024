@@ -62,7 +62,7 @@
                 <div class="login-con d-none d-lg-flex">
                     <!-- guest -->
                     @guest
-                    <a href="{{ route('login.form') }}" class="login">
+                    <a href="{{ route('login') }}" class="login">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16.813" height="16.813" viewBox="0 0 16.813 16.813">
                             <path id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#c50026"/>
                         </svg>
@@ -87,7 +87,7 @@
                     </a>
 
                     <div class="account-dropdown">
-                        <a href=""> <i> <svg xmlns="http://www.w3.org/2000/svg" width="16.813" height="16.813" viewBox="0 0 16.813 16.813">
+                        <a href="{{ route('login') }}"> <i> <svg xmlns="http://www.w3.org/2000/svg" width="16.813" height="16.813" viewBox="0 0 16.813 16.813">
                                     <path id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#c50026" />
                                 </svg> </i>
                             Профил</a>

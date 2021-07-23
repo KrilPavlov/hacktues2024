@@ -14,6 +14,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
 use App\Http\Controllers\LegacyController;
+use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfileOrderController;
@@ -59,16 +60,14 @@ Route::get('/blog/{blog}', [BlogController::class, 'show'])->name('blog.show');
     return view('infoPages.replacement');
 })->name('replacement');*/
 
-Route::get('/profil', [LoginController::class, 'showLoginForm'])->name('login.form');
-Route::get('/profil', [LoginController::class, 'showLoginForm'])->name('profile');
-Route::post('/login', [LoginController::class, 'login'])->name('login');
-Route::post('/register', [RegisterController::class, 'register'])->name('login');
+Route::get('/profil', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/profil', [LoginController::class, 'login'])->name('login');
+Route::post('/register', [RegisterController::class, 'register'])->name('register');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 //Route::get('/profil', [ProfileController::class, 'index'])->name('profile');
 
-Route::get('/bulletin', function () {
-    return view('auth.bulletin ');
-})->name('bulletin');
+Route::get('/profil/e-byuletin/', [NewsletterController::class, 'edit'])->name('newsletter.edit');
+Route::put('/profil/e-byuletin/', [NewsletterController::class, 'update'])->name('newsletter.update');
 Route::get('/password', function () {
     return view('auth.password ');
 })->name('password');

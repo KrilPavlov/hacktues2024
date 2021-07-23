@@ -32,13 +32,16 @@ class RegisterController extends Controller
 
         $pass = md5($request->mail . md5($request->password));
 
-        list($name, $surname) = explode(" ", $request->name, 2);
+//        list($name, $surname) = explode(" ", $request->name, 2);
+        $names = explode(' ', $request->name, 2);
 
         $user = new User;
         $user->email = $request->mail;
         $user->password = $pass;
-        $user->name = $name;
-        $user->surname = $surname;
+        $user->name = $names[0];
+        if (array_key_exists(1, $names)) {
+            $user->surname = $names[1];
+        }
         $user->phone = $request->phone;
         $user->date = time();
         $user->save();

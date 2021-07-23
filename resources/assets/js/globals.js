@@ -461,7 +461,7 @@ $(document).ready(function () {
 
   ($(document).on("click", "#csend", sendContactSend), $("#theme, #subject, #other, #name, #company, #phone, #email, #state, #city, #zip, #address").keypress(function (a) {
       13 == a.which && sendContactSend()
-      alert('kur')
+      // alert('kur')
   }))
   $("#gsend").length > 0 && ($(document).on("click", "#gsend", sendWarranty), $("#name, #company, #phone, #mail, #date, #number, #item, #codenumber, #text").keypress(function (a) {
     13 == a.which && sendWarranty()
