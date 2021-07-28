@@ -160,7 +160,6 @@ section.newsletter a.button:hover {
   color: #ffffff !important;
 }
 
-/*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
 @media only screen and (max-width: 650px) {
   section.newsletter p {
     font-size: 12px;
@@ -189,28 +188,10 @@ section.newsletter a.button:hover {
     line-height: 16px;
   }
 }
-/*! CSS Used from: https://maxauto24.com/Styles/Pages/category.css */
 input {
   background-color: #E6E6E6;
 }
 
-/*! CSS Used fontfaces */
-@font-face {
-  font-family: "OpenSansLight";
-  src: url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot);
-  src: url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot#iefix) format("embedded-opentype"), url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff2) format("woff2"), url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff) format("woff"), url(https://maxauto24.com/Styles/Fonts/OpenSansLight.ttf) format("truetype"), url(https://maxauto24.com/Styles/Fonts/OpenSansLight.svg#open_sanslight) format("svg");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "BebasNeueBold";
-  src: url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.eot);
-  src: url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.eot#iefix) format("embedded-opentype"), url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.woff2) format("woff2"), url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.woff) format("woff"), url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.ttf) format("truetype"), url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.svg#bebas_neuebold) format("svg");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 * {
   outline: none;
   padding: 0;
@@ -306,7 +287,6 @@ section.bottom div.box p.icon4 {
   margin: 1px auto 15px;
 }
 
-/*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
 @media only screen and (max-width: 850px) {
   section.bottom {
     padding: 20px 0;
@@ -420,7 +400,6 @@ section.bottom div.box p.icon4 {
   margin: 1px auto 15px;
 }
 
-/*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
 @media only screen and (max-width: 850px) {
   section.bottom {
     padding: 20px 0;
@@ -439,7 +418,6 @@ section.bottom div.box p.icon4 {
     display: none;
   }
 }
-/*! CSS Used from: https://maxauto24.com/Styles/style.css */
 * {
   outline: none;
   padding: 0;
@@ -534,7 +512,6 @@ section.bottom div.box p.icon4 {
   margin: 1px auto 15px;
 }
 
-/*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
 @media only screen and (max-width: 850px) {
   section.bottom {
     padding: 20px 0;
@@ -552,23 +529,6 @@ section.bottom div.box p.icon4 {
   section.bottom {
     display: none;
   }
-}
-/*! CSS Used fontfaces */
-@font-face {
-  font-family: "OpenSans";
-  src: url(https://maxauto24.com/Styles/Fonts/OpenSans.eot);
-  src: url(https://maxauto24.com/Styles/Fonts/OpenSans.eot#iefix) format("embedded-opentype"), url(https://maxauto24.com/Styles/Fonts/OpenSans.woff2) format("woff2"), url(https://maxauto24.com/Styles/Fonts/OpenSans.woff) format("woff"), url(https://maxauto24.com/Styles/Fonts/OpenSans.ttf) format("truetype"), url(https://maxauto24.com/Styles/Fonts/OpenSans.svg#open_sansregular) format("svg");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "OpenSansSemiBold";
-  src: url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.eot);
-  src: url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.eot#iefix) format("embedded-opentype"), url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.woff2) format("woff2"), url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.woff) format("woff"), url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.ttf) format("truetype"), url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.svg#open_sanssemibold) format("svg");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
 }
 * {
   outline: none;
@@ -1024,29 +984,4 @@ footer div.socket a.ssl:hover {
     text-align: center;
     margin: 0;
   }
-}
-/*! CSS Used fontfaces */
-@font-face {
-  font-family: "OpenSansSemiBold";
-  src: url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.eot);
-  src: url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.eot#iefix) format("embedded-opentype"), url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.woff2) format("woff2"), url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.woff) format("woff"), url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.ttf) format("truetype"), url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.svg#open_sanssemibold) format("svg");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "OpenSansLight";
-  src: url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot);
-  src: url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot#iefix) format("embedded-opentype"), url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff2) format("woff2"), url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff) format("woff"), url(https://maxauto24.com/Styles/Fonts/OpenSansLight.ttf) format("truetype"), url(https://maxauto24.com/Styles/Fonts/OpenSansLight.svg#open_sanslight) format("svg");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "OpenSans";
-  src: url(https://maxauto24.com/Styles/Fonts/OpenSans.eot);
-  src: url(https://maxauto24.com/Styles/Fonts/OpenSans.eot#iefix) format("embedded-opentype"), url(https://maxauto24.com/Styles/Fonts/OpenSans.woff2) format("woff2"), url(https://maxauto24.com/Styles/Fonts/OpenSans.woff) format("woff"), url(https://maxauto24.com/Styles/Fonts/OpenSans.ttf) format("truetype"), url(https://maxauto24.com/Styles/Fonts/OpenSans.svg#open_sansregular) format("svg");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
 }
