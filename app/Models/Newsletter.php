@@ -10,4 +10,6 @@ class Newsletter extends Model
     use HasFactory;
 
     protected $table = 'newsletter';
+
+    public $timestamps = false;
 }

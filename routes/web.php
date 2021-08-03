@@ -61,6 +61,7 @@ Route::get('/blog/{blog}', [BlogController::class, 'show'])->name('blog.show');
 })->name('replacement');*/
 
 Route::get('/profil', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
 Route::post('/profil', [LoginController::class, 'login'])->name('login');
 Route::post('/register', [RegisterController::class, 'register'])->name('register');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
@@ -84,6 +85,9 @@ Route::get('/garage', function () {
 })->name('garage');
 Route::get('/profil/porachki', [ProfileOrderController::class, 'index'])->name('profile.orders');
 Route::get('/profil/porachki/{order}', [ProfileOrderController::class, 'show'])->name('profile.orders.show');
+
+Route::post('/items/like', [FavoriteController::class, 'like'])->name('item.like');
+Route::post('/newsletter', [NewsletterController::class, 'store'])->name('newsletter.store');
 
 Route::get('/partnyorstvo', [PageController::class, 'partners'])->name('partners');
 Route::view('/za-nas', 'about.about_us ')->name('about_us');

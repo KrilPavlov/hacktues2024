@@ -371,6 +371,36 @@ $(document).ready(function () {
   let cartIcon = '<img src="' + siteDir + 'Images/Icons/loader.gif" width="32px" height="32px" alt="\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043d\u0435 ..." />'
   let wrongIcon = '<img src="' + siteDir + 'Images/Icons/wrong.png" width="32px" height="32px" alt="\u0413\u0440\u0435\u0448\u043a\u0430!" />'
 
+    $(document).on("click", "a.like", function () {
+        var a = $(this).attr("rev"), b = $(this).attr("data-name");
+        $(this).removeClass("yes").removeClass("no").html(loadIcon)
+        $.ajax({
+            url: siteDir + "items/like", type: "POST", data: {id: a}, success: function (c) {
+                "no" == c || "yes" == c ? "yes" == c ? ($("a.like").removeClass("yes").removeClass("no").addClass(c).html("<em></em>\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044a\u0442 \u0435 \u0445\u0430\u0440\u0435\u0441\u0430\u043d"), fbq("track", "AddToWishlist", {
+                    content_name: b,
+                    content_ids: [a],
+                    content_type: "product"
+                })) : $("a.like").removeClass("yes").removeClass("no").addClass(c).html("<em></em>\u0425\u0430\u0440\u0435\u0441\u0430\u0439 \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u0430") : swal({
+                    title: "\u0413\u0440\u0435\u0448\u043a\u0430!",
+                    text: "\u041c\u043e\u043b\u044f, \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e.",
+                    type: "error",
+                    showCancelButton: !1,
+                    showConfirmButton: !1,
+                    allowOutsideClick: !0
+                })
+            }, error: function () {
+                swal({
+                    title: "\u0413\u0440\u0435\u0448\u043a\u0430!",
+                    text: "\u041c\u043e\u043b\u044f, \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e.",
+                    type: "error",
+                    showCancelButton: !1,
+                    showConfirmButton: !1,
+                    allowOutsideClick: !0
+                })
+            }
+        })
+    })
+
   function sendLogin() {
     var a = !1, b = $("#user").val(), c = $("#pass").val();
     "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#user").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length
@@ -455,6 +485,23 @@ $(document).ready(function () {
             },
             error: function () {
                 $("#cresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0413\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
+            }
+        }))
+    }
+
+    $("#newsletter").keypress(function (a) {
+        13 === a.which && sendNewsletter()
+    })
+    $(document).on("click", "#nsend", sendNewsletter)
+
+    function sendNewsletter() {
+        "use strict";
+        var a = !1, b = $("#newsletter").val();
+        "" === b && null === b && void 0 === b && "undefined" === b ? (a = !0, $("#newsletter").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length ? (a = !0, $("#newsletter").addClass("error")) : $("#newsletter").removeClass("error"), a ? $("#nresults").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f, \u043a\u043e\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!") : ($("#nresults").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(sendIcon + "\u041c\u043e\u043b\u044f, \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."), $.ajax({
+            url: siteDir + "newsletter", type: "POST", data: {mail: b}, success: function (a) {
+                "success" === a ? ($("#newsletter").val(""), $("#nresults").removeClass("error").removeClass("loading").removeClass("success").addClass("success").html(successIcon + "\u0423\u0441\u043f\u0435\u0448\u043d\u043e \u0437\u0430\u043f\u0438\u0441\u0432\u0430\u043d\u0435 \u0437\u0430 \u0435-\u0431\u044e\u043b\u0435\u0442\u0438\u043d!")) : $("#nresults").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html("duplicate" === a ? errorIcon + "\u0412\u0435\u0447\u0435 \u0441\u0442\u0435 \u0437\u0430\u043f\u0438\u0441\u0430\u043d \u0437\u0430 \u0435-\u0431\u044e\u043b\u0435\u0442\u0438\u043d!" : errorIcon + "\u0413\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
+            }, error: function () {
+                $("#nresults").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0413\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
             }
         }))
     }

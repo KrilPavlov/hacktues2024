@@ -1,6 +1,3 @@
-<!-- Footer css -->
-<link rel="stylesheet" href="{{ asset('css/footer.css') }}">
-
 <section class="newsletter">
     <span class="count">
         <div class="title">Е-бюлетин</div>

@@ -18,6 +18,7 @@ class FavoriteController extends Controller
     public function __construct(PaginationService $paginationService)
     {
         $this->paginationService = $paginationService;
+        $this->middleware('auth')->only('index');
     }
 
     public function index($page = 1)
@@ -53,5 +54,38 @@ class FavoriteController extends Controller
         $altCount = 1;
 
         return view('auth.favorite', compact("items", "showOptions", "sortOptions", "show", "sort", "listType", "altCount", "page", "allPages", "pages"));
+    }
+
+    public function like(Request $request)
+    {
+        if ($request->has('id')) {
+            if (Auth::check()) {
+                if (Auth::user()->favoriteItems->contains('id', $request->id)) {
+                    Auth::user()->favoriteItems()->detach($request->id);
+                    return 'no';
+                } else {
+                    Auth::user()->favoriteItems()->attach($request->id);
+                    return 'yes';
+                }
+            }
+
+            if ($request->session()->has('likes')) {
+                $likes = $request->session()->get('likes');
+                if (is_array($likes) && array_key_exists($request->id, $likes)) {
+                    unset($likes[$request->id]);
+                    $request->session()->put('likes', $likes);
+                    return 'no';
+                }
+
+                $likes[$request->id] = 1;
+                $request->session()->put('likes', $likes);
+                return 'yes';
+            }
+
+            $request->session()->get('likes', [$request->id => 1]);
+            return 'yes';
+        }
+
+        return 'error 1';
     }
 }

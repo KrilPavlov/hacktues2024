@@ -134,7 +134,19 @@
                         <a id="tellsend" rel="{{ $item->id }}" class="btn">Изпрати</a>
                     </div>
                 </div>
-                <a rev="{{ $item->id }}" class="like no"><em></em>Харесай продукта</a>
+                @if(Auth::check())
+                    @if(Auth::user()->favoriteItems->contains($item))
+                        <a rev="{{ $item->id }}" class="like yes"><em></em>Продуктът е харесан</a>
+                    @else
+                        <a rev="{{ $item->id }}" class="like no"><em></em>Харесай продукта</a>
+                    @endif
+                @else
+                    @if(session()->has('likes') && array_key_exists($item->id, session('likes')))
+                        <a rev="{{ $item->id }}" class="like yes"><em></em>Продуктът е харесан</a>
+                    @else
+                        <a rev="{{ $item->id }}" class="like no"><em></em>Харесай продукта</a>
+                    @endif
+                @endif
                 <a href="javascript:;" class="share" data-fancybox="share" data-src="#share">
                     <em></em>Сподели продукта
                 </a>
@@ -154,7 +166,7 @@
                 </div>
                 <div class="clear"></div>
                 <div class="support">
-                    <img width="65px" height="65px" alt="{{ $item->name }} - 10" title="{{ $item->name }} - 10 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Support/5.jpg" style="">
+                    <img width="65px" height="65px" alt="{{ $item->name }} - 10" title="{{ $item->name }} - 10 - MaxAuto24.com" class="lazy" src="{{ asset('Images/Support/'.mt_rand(1, 5).'.jpg') }}" style="">
                     <strong>Имате въпроси?</strong>Попитайте специалистите ни:<br>
                     <a href="tel:070050006" class="telephone">070050006</a>
                     <p>или</p>

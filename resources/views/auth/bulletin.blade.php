@@ -32,17 +32,17 @@
                 @method('PUT')
                 <div class="login">
 				<div class="checkbox">
-					<input type="checkbox" id="news1" value="1" name="check[]">
+					<input type="checkbox" id="news1" value="1" name="check1" {{ in_array($newsletter->active, [1,2,3,5]) ? 'checked' : '' }}>
 					<label for="news1"></label>
 				</div>
 				<label for="news1" class="txt">Оферти и акции</label><br>
 				<div class="checkbox">
-					<input type="checkbox" id="news2" value="2" name="check[]">
+					<input type="checkbox" id="news2" value="2" name="check2" {{ in_array($newsletter->active, [1,2,4,6]) ? 'checked' : '' }}>
 					<label for="news2"></label>
 				</div>
 				<label for="news2" class="txt">Нови продукти</label><br>
 				<div class="checkbox">
-					<input type="checkbox" id="news3" value="3" name="check[]">
+					<input type="checkbox" id="news3" value="3" name="check3" {{ in_array($newsletter->active, [1,3,4,7]) ? 'checked' : '' }}>
 					<label for="news3"></label>
 				</div>
 				<label for="news3" class="txt">Други</label><br><br>
