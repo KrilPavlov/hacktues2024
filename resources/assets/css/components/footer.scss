@@ -82,6 +82,29 @@ section.bottom div.box p.icon1{width:48px;height:42px;background-position:-77px 
 section.bottom div.box p.icon2{width:53px;height:48px;background-position:-210px -52px;margin:0 auto 15px;}
 section.bottom div.box p.icon3{width:41px;height:46px;background-position:-125px -56px;margin:2px auto 15px;}
 section.bottom div.box p.icon4{width:44px;height:47px;background-position:-166px -52px;margin:1px auto 15px;}
+
+section.newsletter #newsletter.error {background-color: #FCD0C7}
+section.newsletter #nresults.error {
+    font-size: 1.2rem;
+    font-family: "OpenSans", sans-serif;
+    color: #FCD0C7;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin: 1rem 0;
+}
+section.newsletter #nresults.success {
+    font-size: 1.2rem;
+    font-family: "OpenSans", sans-serif;
+    color: #A4D086;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin: 1rem 0;
+}
+section.newsletter #nresults img {
+    margin-right: 1rem;
+}
 @media only screen and (max-width: 850px){
 section.bottom{padding:20px 0;}
 section.bottom div.box{width:50%;}
