@@ -1,4 +1,3 @@
-/*! CSS Used from: https://maxauto24.com/Styles/style.css */
 *{outline:none;padding:0;margin:0;}
 .cleall{height:0;display:block;clear:both;font-size:0;line-height:0;}
 section.headline h1 { margin: 20px 0 0 0 !important;}
@@ -13,7 +12,6 @@ small{display:none;font-family:Gotham,"Helvetica Neue",Helvetica,Arial,sans-seri
 section.page{display:block;position:relative;padding:10px 0 60px 0;margin:0;}
 section.page strong{color:#2e2e2e;}
 section.page div.h4{display:block;font-family:'OpenSans';font-size:20px;color:#222;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;line-height:24px;padding:0;margin:0 0 15px;}
-/*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
 #logout.button {
     max-width: 2rem 0;
 }
@@ -29,7 +27,6 @@ section.page{padding:15px 0;}
 @media only screen and (max-width: 500px){
 section.page div.h4{font-size:16px;line-height:20px;}
 }
-/*! CSS Used from: https://maxauto24.com/Styles/Pages/account.css */
 section.page div.h4{display:block;font-family:'OpenSans';font-size:18px;color:#222;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;margin:30px 0 15px;}
 section.page{font-size:14px;}
 section.page aside{width:-moz-calc(100% - 170px);width:-webkit-calc(100% - 170px);width:-o-calc(100% - 170px);width:calc(100% - 170px);display:block;position:relative;float:left;padding:0;margin:0 30px 0 0; font-family: "OpenSansLight" !important; color: #666; font-size: 14px !important;}
@@ -48,13 +45,8 @@ section.page a.button{width:100% !important;float:none;margin:15px 0 0;}
 @media only screen and (max-width: 450px){
 section.page div.h4{font-size:14px;line-height:14px;}
 }
-/*! CSS Used fontfaces */
-@font-face{font-family:'OpenSansLight';src:url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.svg#open_sanslight) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'OpenSans';src:url(https://maxauto24.com/Styles/Fonts/OpenSans.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSans.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSans.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSans.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSans.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSans.svg#open_sansregular) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-
 
 // Bulletin
-/*! CSS Used from: https://maxauto24.com/Styles/style.css */
 *{outline:none;padding:0;margin:0;}
 .clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
 a{color:#c30027;text-decoration:none;cursor:pointer;}
@@ -427,7 +419,6 @@ table tr th{background-color:#525252;border-collapse:collapse;font-family:Gotham
 table tr td{border:none;border-left:1px solid #CCC;border-bottom:1px solid #CCC;border-collapse:collapse;font-size:14px;color:#666;text-decoration:none;padding:5px 10px;margin:0;}
 table tr:hover{background-color:#fff8e6;}
 
-/*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
 @media only screen and (max-width: 900px){
 section.page{padding:30px 0;}
 }
@@ -440,7 +431,6 @@ section.page{padding:15px 0;}
 @media only screen and (max-width: 500px){
 section.page div.h5{font-size:12px;line-height:16px;}
 }
-/*! CSS Used from: https://maxauto24.com/Styles/Pages/account.css */
 section.page{font-size:14px;}
 section.page table{margin:30px 0 0;}
 table tr td p{font-size:11px;}

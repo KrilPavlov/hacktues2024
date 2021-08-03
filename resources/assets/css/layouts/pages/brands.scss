@@ -1,18 +1,15 @@
-/*! CSS Used from: https://maxauto24.com/Styles/style.css */
 *{outline:none;padding:0;margin:0;}
 .cleall{height:0;display:block;clear:both;font-size:0;line-height:0;}
 a{color:#c30027;text-decoration:none;cursor:pointer;}
 a:hover{color:#c30027;text-decoration:underline;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 section.page{display:block;position:relative;padding:10px 0 60px 0;margin:0;}
-/*! CSS Used from: https://maxauto24.com/Styles/mobile.css */
 @media only screen and (max-width: 900px){
 section.page{padding:0 0 60px 0;}
 }
 @media only screen and (max-width: 600px){
 section.page{padding:15px 0;}
 }
-/*! CSS Used from: https://maxauto24.com/Styles/Pages/inner.css */
 span.count.wdt {width:-moz-calc(100% - 15px) !important;width:-webkit-calc(100% - 15px) !important;width:-o-calc(100% - 15px) !important;width:calc(100% - 15px) !important }
 section.page a.manufacturer{width:-moz-calc(20% - 17px);width:-webkit-calc(20% - 17px);width:-o-calc(20% - 17px);width:calc(20% - 17px);display:block;position:relative;float:left;border:2px solid #f1f1f1;font-family:'OpenSans';font-size:14px;color:#414141;text-decoration:none;font-weight:400;font-style:normal;padding:15px;margin:0 0 15px 15px;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 section.page a.manufacturer:nth-of-type(5n + 1){clear:left;margin:0 0 15px;}
@@ -36,16 +33,7 @@ section.page a.manufacturer:nth-of-type(2n + 1){clear:left;margin:0 0 10px;}
 @media only screen and (max-width: 350px){
 section.page a.manufacturer,section.page a.manufacturer:nth-of-type(5n + 1),section.page a.manufacturer:nth-of-type(4n + 1),section.page a.manufacturer:nth-of-type(3n + 1),section.page a.manufacturer:nth-of-type(2n + 1){width:auto;float:none;clear:left;margin:0 0 10px;}
 }
-/*! CSS Used fontfaces */
-@font-face{font-family:'OpenSans';src:url(https://maxauto24.com/Styles/Fonts/OpenSans.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSans.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSans.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSans.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSans.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSans.svg#open_sansregular) format("svg");font-weight:400;font-style:normal;font-display:swap;}
 
-
-
-
-
-
-
-/*! CSS Used from: https://maxauto24.com/Styles/style.css */
 *{outline:none;padding:0;margin:0;}
 .clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
 a{color:#c30027;text-decoration:none;cursor:pointer;}
@@ -53,7 +41,6 @@ a:hover{color:#c30027;text-decoration:underline;}
 a.button{display:inline-block;position:relative;background-color:#c30027;font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 a.button:hover{background-color:#2e2e2e;text-decoration:none;}
 span.count{width:-moz-calc(100% - 15px);width:-webkit-calc(100% - 15px);width:-o-calc(100% - 15px);width:calc(100% - 15px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
-/*! CSS Used from: https://maxauto24.com/Styles/Pages/inner.css */
 section.warning{display:block;position:relative;background-color:#c30027;color:#FFF;padding:20px 0 30px 0;margin:0;}
 section.warning div.content{position:relative;margin:15px 0 0;}
 section.warning strong{font-family:'OpenSansBold';color:#f26581;font-weight:400;}
@@ -102,20 +89,7 @@ section.warning a.model:nth-of-type(2n + 1){clear:left;margin:0 0 10px;}
 @media only screen and (max-width: 350px){
 section.warning a.model,section.warning a.model:nth-of-type(6n + 1),section.warning a.model:nth-of-type(5n + 1),section.warning a.model:nth-of-type(4n + 1),section.warning a.model:nth-of-type(3n + 1),section.warning a.model:nth-of-type(2n + 1){width:auto;float:none;clear:left;margin:0 0 10px;}
 }
-/*! CSS Used fontfaces */
-@font-face{font-family:'OpenSansLight';src:url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.svg#open_sanslight) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'OpenSansBold';src:url(https://maxauto24.com/Styles/Fonts/OpenSansBold.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSansBold.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.svg#open_sansbold) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'BebasNeueLight';src:url(https://maxauto24.com/Styles/Fonts/BebasNeueLight.eot);src:url(https://maxauto24.com/Styles/Fonts/BebasNeueLight.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/BebasNeueLight.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/BebasNeueLight.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/BebasNeueLight.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/BebasNeueLight.svg#bebas_neuelight) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'BebasNeueBold';src:url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.eot);src:url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.svg#bebas_neuebold) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'OpenSans';src:url(https://maxauto24.com/Styles/Fonts/OpenSans.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSans.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSans.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSans.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSans.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSans.svg#open_sansregular) format("svg");font-weight:400;font-style:normal;font-display:swap;}
 
-
-
-
-
-
-
-/*! CSS Used from: https://maxauto24.com/Styles/style.css */
 *{outline:none;padding:0;margin:0;}
 .cleall{height:0;display:block;clear:both;font-size:0;line-height:0;}
 img{max-width:100%;height:auto;border:none;}
@@ -224,18 +198,7 @@ div.pagination a.next{display:none;}
 a.item{width:auto;max-width:none;float:none;margin:0 0 15px;}
 a.item:nth-of-type(5n + 1),a.item:nth-of-type(4n + 1),a.item:nth-of-type(3n + 1),a.item:nth-of-type(2n + 1){clear:none;margin:0 0 15px;}
 }
-/*! CSS Used fontfaces */
-@font-face{font-family:'OpenSansLight';src:url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.svg#open_sanslight) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'BebasNeueBold';src:url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.eot);src:url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.svg#bebas_neuebold) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'OpenSansSemiBold';src:url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.svg#open_sanssemibold) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'OpenSansBold';src:url(https://maxauto24.com/Styles/Fonts/OpenSansBold.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSansBold.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.svg#open_sansbold) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'OpenSans';src:url(https://maxauto24.com/Styles/Fonts/OpenSans.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSans.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSans.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSans.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSans.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSans.svg#open_sansregular) format("svg");font-weight:400;font-style:normal;font-display:swap;}
 
-
-
- 
-
-/*! CSS Used from: https://maxauto24.com/Styles/style.css */
 *{outline:none;padding:0;margin:0;}
 .clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
 a{color:#c30027;text-decoration:none;cursor:pointer;}
@@ -243,7 +206,6 @@ a:hover{color:#c30027;text-decoration:underline;}
 a.button{display:inline-block;position:relative;background-color:#c30027;font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 a.button:hover{background-color:#2e2e2e;text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
-/*! CSS Used from: https://maxauto24.com/Styles/Pages/inner.css */
 section.warning{display:block;position:relative;background-color:#c30027;color:#FFF;padding:30px 0;margin:0; margin-bottom: 6rem !important;}
 section.warning div.content{position:relative;margin:15px 0 0;}
 section.warning strong{font-family:'OpenSansBold';color:#f26581;font-weight:400;}
@@ -262,9 +224,3 @@ section.warning{padding:15px 0; margin-bottom: 0 !important;}
 section.warning div.title{font-size:24px;line-height:28px;}
 section.warning div.title a.button{text-transform:lowercase;padding:1px 8px 3px;margin:4px 0 0;}
 }
-/*! CSS Used fontfaces */
-@font-face{font-family:'OpenSansLight';src:url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.svg#open_sanslight) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'OpenSansBold';src:url(https://maxauto24.com/Styles/Fonts/OpenSansBold.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSansBold.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.svg#open_sansbold) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'BebasNeueLight';src:url(https://maxauto24.com/Styles/Fonts/BebasNeueLight.eot);src:url(https://maxauto24.com/Styles/Fonts/BebasNeueLight.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/BebasNeueLight.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/BebasNeueLight.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/BebasNeueLight.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/BebasNeueLight.svg#bebas_neuelight) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'BebasNeueBold';src:url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.eot);src:url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.svg#bebas_neuebold) format("svg");font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'OpenSans';src:url(https://maxauto24.com/Styles/Fonts/OpenSans.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSans.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSans.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSans.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSans.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSans.svg#open_sansregular) format("svg");font-weight:400;font-style:normal;font-display:swap;}
