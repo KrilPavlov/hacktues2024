@@ -7,7 +7,7 @@
             <p></p>Изпрати
         </a>
         <div class="clear"></div>
-        <small id="nresults"></small>
+        <span id="nresults"></span>
     </span>
 </section>
 <section class="bottom">
