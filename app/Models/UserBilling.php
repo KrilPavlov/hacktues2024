@@ -10,6 +10,7 @@ class UserBilling extends Model
     use HasFactory;
 
     protected $table = 'users_billings';
+    public $timestamps = false;
 
     // Relations
     public function userRelation()

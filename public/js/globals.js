@@ -116,13 +116,64 @@ $(document).ready(function () {
   } // Profile address edit
 
 
-  $("#addresend").length > 0 && ($("input[name=type]").change(function () {
+  $("input[name=type]").change(function () {
     1 == $("input[name=type]:checked").val() ? $("#company, #vat").show() : $("#company, #vat").hide();
-  }), $(document).on("click", "#addresend", function () {
+  });
+  $(document).on("click", "#addresend", function () {
     $("#addresadd").is(":hidden") ? $("#addresadd").animate({
       height: "toggle"
     }) : sendAddres();
-  })), // Login
+  });
+
+  if ($("a.remove").length > 0) {
+    $(document).on("click", "a.remove", function () {
+      var a = $(this).attr("rev"),
+          b = $(this).attr("rel");
+      swal({
+        title: "\u0421\u0438\u0433\u0443\u0440\u043D\u0438 \u043B\u0438 \u0441\u0442\u0435?",
+        text: "\u041D\u044F\u043C\u0430 \u0434\u0430 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0433\u043E \u0432\u044A\u0437\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 \u0441\u043B\u0435\u0434 \u0438\u0437\u0442\u0440\u0438\u0432\u0430\u043D\u0435\u0442\u043E!",
+        type: "warning",
+        showCancelButton: !0,
+        confirmButtonColor: "#2bae21",
+        confirmButtonText: "\u0414\u0430, \u0441\u0438\u0433\u0443\u0440\u0435\u043D \u0441\u044A\u043C!",
+        cancelButtonText: "\u041D\u0435, \u0441\u0433\u0440\u0435\u0448\u0438\u0445!",
+        closeOnConfirm: !1
+      }, function () {
+        $.ajax({
+          url: siteDir + "profil/adresi/delete/" + b + "/" + a,
+          type: "POST",
+          data: {
+            operation: "delete",
+            _method: "DELETE",
+            id: a,
+            type: b
+          },
+          success: function success(a) {
+            "success" == a ? window.location.reload(!0) : swal({
+              title: "\u0413\u0440\u0435\u0448\u043A\u0430!",
+              text: "\u041C\u043E\u043B\u044F, \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E.",
+              type: "error",
+              showCancelButton: !1,
+              showConfirmButton: !1,
+              allowOutsideClick: !0
+            });
+          },
+          error: function error() {
+            swal({
+              title: "\u0413\u0440\u0435\u0448\u043A\u0430!",
+              text: "\u041C\u043E\u043B\u044F, \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E.",
+              type: "error",
+              showCancelButton: !1,
+              showConfirmButton: !1,
+              allowOutsideClick: !0
+            });
+          }
+        });
+      });
+    });
+  } // Login
+
+
   $("a.forgot").length > 0 && $(document).on("click", "a.forgot", function () {
     $("#forgot").is(":hidden") && ($("#forgot").animate({
       height: "toggle"

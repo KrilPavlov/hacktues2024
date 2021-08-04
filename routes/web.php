@@ -81,6 +81,7 @@ Route::get('/profil/adresi', [AddressController::class, 'index'])->name('profile
 Route::post('/profil/adresi', [AddressController::class, 'store'])->name('profile.address.store');
 Route::get('/profil/adresi/redaktiray/{type}/{address}', [AddressController::class, 'edit'])->name('profile.address.edit');
 Route::put('/profil/adresi/redaktiray/{type}/{address}', [AddressController::class, 'update'])->name('profile.address.update');
+Route::delete('/profil/adresi/delete/{type}/{address}', [AddressController::class, 'destroy'])->name('profile.address.destroy');
 
 Route::get('/garage', function () {
     return view('auth.garage ');

@@ -10,6 +10,7 @@ class UserShipping extends Model
     use HasFactory;
 
     protected $table = 'users_shippings';
+    public $timestamps = false;
 
     // Relations
     public function userRelation()

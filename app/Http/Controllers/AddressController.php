@@ -64,6 +64,28 @@ class AddressController extends Controller
 
     public function update(Request $request, $type, $address)
     {
-        dd($request->all());
+        if ($type == 1) {
+            $address = UserBilling::findOrFail($address);
+            $address->company = $request->company;
+            $address->vat = $request->vat;
+        } else {
+            $address = UserShipping::findOrFail($address);
+        }
+
+        $address->state = $request->state;
+        $address->city = $request->city;
+        $address->zip = $request->zip;
+        $address->address = $request->address;
+        $address->save();
+
+        return redirect()->back()->with('success', 'Адресът беше редактиран');
+    }
+
+    public function destroy(Request $request, $type, $address)
+    {
+
+        if ($request->ajax()) {
+
+        }
     }
 }

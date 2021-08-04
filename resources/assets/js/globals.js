@@ -114,13 +114,54 @@ $(document).ready(function () {
     }
 
   // Profile address edit
-  $("#addresend").length > 0 && ($("input[name=type]").change(function () {
+  $("input[name=type]").change(function () {
     1 == $("input[name=type]:checked").val() ? $("#company, #vat").show() : $("#company, #vat").hide()
-  }), $(document).on("click", "#addresend", function () {
+  })
+    $(document).on("click", "#addresend", function () {
     $("#addresadd").is(":hidden") ? $("#addresadd").animate({ height: "toggle" }) : sendAddres()
-  })),
+  })
 
-
+    if ($("a.remove").length > 0) {
+        $(document).on("click", "a.remove", function () {
+            var a = $(this).attr("rev"), b = $(this).attr("rel");
+            swal({
+                title: "\u0421\u0438\u0433\u0443\u0440\u043d\u0438 \u043b\u0438 \u0441\u0442\u0435?",
+                text: "\u041d\u044f\u043c\u0430 \u0434\u0430 \u043c\u043e\u0436\u0435 \u0434\u0430 \u0433\u043e \u0432\u044a\u0437\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435 \u0441\u043b\u0435\u0434 \u0438\u0437\u0442\u0440\u0438\u0432\u0430\u043d\u0435\u0442\u043e!",
+                type: "warning",
+                showCancelButton: !0,
+                confirmButtonColor: "#2bae21",
+                confirmButtonText: "\u0414\u0430, \u0441\u0438\u0433\u0443\u0440\u0435\u043d \u0441\u044a\u043c!",
+                cancelButtonText: "\u041d\u0435, \u0441\u0433\u0440\u0435\u0448\u0438\u0445!",
+                closeOnConfirm: !1
+            }, function () {
+                $.ajax({
+                    url: siteDir + "profil/adresi/delete/"+b+"/"+a,
+                    type: "POST",
+                    data: {operation: "delete", _method:"DELETE", id: a, type: b},
+                    success: function (a) {
+                        "success" == a ? window.location.reload(!0) : swal({
+                            title: "\u0413\u0440\u0435\u0448\u043a\u0430!",
+                            text: "\u041c\u043e\u043b\u044f, \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e.",
+                            type: "error",
+                            showCancelButton: !1,
+                            showConfirmButton: !1,
+                            allowOutsideClick: !0
+                        })
+                    },
+                    error: function () {
+                        swal({
+                            title: "\u0413\u0440\u0435\u0448\u043a\u0430!",
+                            text: "\u041c\u043e\u043b\u044f, \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e.",
+                            type: "error",
+                            showCancelButton: !1,
+                            showConfirmButton: !1,
+                            allowOutsideClick: !0
+                        })
+                    }
+                })
+            })
+        })
+    }
 
     // Login
     $("a.forgot").length > 0 && $(document).on("click", "a.forgot", function () {
