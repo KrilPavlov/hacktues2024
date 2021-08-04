@@ -109,12 +109,18 @@ $(document).ready(function () {
     $('aside#filters').toggleClass('show')
   })
 
+    function sendAddres() {
+        document.getElementById('add-address-form').submit();
+    }
+
   // Profile address edit
   $("#addresend").length > 0 && ($("input[name=type]").change(function () {
     1 == $("input[name=type]:checked").val() ? $("#company, #vat").show() : $("#company, #vat").hide()
   }), $(document).on("click", "#addresend", function () {
     $("#addresadd").is(":hidden") ? $("#addresadd").animate({ height: "toggle" }) : sendAddres()
   })),
+
+
 
     // Login
     $("a.forgot").length > 0 && $(document).on("click", "a.forgot", function () {

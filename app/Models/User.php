@@ -49,6 +49,16 @@ class User extends Authenticatable
         return $this->hasMany(Order::class, 'user');
     }
 
+    public function shippings()
+    {
+        return $this->hasMany(UserShipping::class, 'user');
+    }
+
+    public function billings()
+    {
+        return $this->hasMany(UserBilling::class, 'user');
+    }
+
     // Helper functions
     public function getFullName()
     {

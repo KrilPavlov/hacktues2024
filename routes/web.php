@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AddressController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BlogController;
@@ -76,10 +77,11 @@ Route::get('/lyubimi', [FavoriteController::class, 'index'])->name('favorite');
 Route::get('/lyubimi/stranitsa/{page}', [FavoriteController::class, 'index'])->name('favorite.page');
 Route::get('/profil/danni', [ProfileController::class, 'personalInfo'])->name('personal_info');
 Route::post('/profil/update', [ProfileController::class, 'update'])->name('profile.update');
+Route::get('/profil/adresi', [AddressController::class, 'index'])->name('profile.address');
+Route::post('/profil/adresi', [AddressController::class, 'store'])->name('profile.address.store');
+Route::get('/profil/adresi/redaktiray/{type}/{address}', [AddressController::class, 'edit'])->name('profile.address.edit');
+Route::put('/profil/adresi/redaktiray/{type}/{address}', [AddressController::class, 'update'])->name('profile.address.update');
 
-Route::get('/address', function () {
-    return view('auth.address ');
-})->name('address');
 Route::get('/garage', function () {
     return view('auth.garage ');
 })->name('garage');
