@@ -83,9 +83,18 @@ class AddressController extends Controller
 
     public function destroy(Request $request, $type, $address)
     {
+        if ($type == 1) {
+            $address = UserBilling::findOrFail($address);
+        } else {
+            $address = UserShipping::findOrFail($address);
+        }
+
+        $address->delete();
 
         if ($request->ajax()) {
-
+            return 'success';
         }
+
+        return redirect()->back()->with('success', 'Адресът беше изтрит');
     }
 }
