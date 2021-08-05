@@ -2821,3 +2821,12 @@ table tr td a:hover em {
     padding: 0;
   }
 }
+#add-address-form input {
+  width: calc(100% - 0px) !important;
+}
+
+#addresend {
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+}

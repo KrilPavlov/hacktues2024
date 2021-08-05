@@ -545,3 +545,9 @@ table tr td{display:block;text-align:left;}
 @media print{
 section.page{padding:0;}
 }
+#add-address-form input {
+  width: calc(100% - 0px) !important
+}
+#addresend {
+    width: fit-content;
+}
