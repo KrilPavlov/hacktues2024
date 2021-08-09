@@ -16,6 +16,7 @@ use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
 use App\Http\Controllers\LegacyController;
 use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfileOrderController;
@@ -123,6 +124,8 @@ Route::get('/proizvoditeli/{brand}/stranitsa/{page}', [BrandController::class, '
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');
 Route::get('/produkti/stranitsa/{page}', [ItemController::class, 'index'])->name('products.page');
 Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
+
+Route::post('/orders/fast', [OrderController::class, 'fast'])->name('orders.fast');
 
 Route::group(['prefix' => TypesHelper::setType()], function() {
     Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');

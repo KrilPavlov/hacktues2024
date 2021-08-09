@@ -171,6 +171,67 @@ $(document).ready(function () {
         });
       });
     });
+  }
+
+  function sendSms() {
+    "use strict";
+
+    var a = !1,
+        b = $("#call").attr("dir"),
+        c = $("#person").val(),
+        d = $("#sms").val(),
+        e = Array();
+    $("#color").length > 0 && e.push($("#color").val()), $("input.types").length > 0 && $("input.types").each(function () {
+      e.push($(this).val());
+    }), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#person").addClass("error")) : $("#person").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#sms").addClass("error")) : $("#sms").removeClass("error"), a ? $("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+      url: siteDir + "orders/fast",
+      type: "POST",
+      data: {
+        id: b,
+        person: c,
+        number: d,
+        options: JSON.stringify(e)
+      },
+      success: function success(a) {
+        "success" === a ? ($("#person,#sms").val(""), fbq("track", "Purchase", {
+          content_ids: [b],
+          content_type: "product",
+          value: $("#price").val(),
+          currency: "BGN"
+        }), $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("success").html(successIcon + "\u041F\u0440\u0438\u0435\u0442\u0430, \u043E\u0447\u0430\u043A\u0432\u0430\u0439\u0442\u0435 \u0441\u0432\u044A\u0440\u0437\u0432\u0430\u043D\u0435 \u043E\u0442 \u043E\u043F\u0435\u0440\u0430\u0442\u043E\u0440!")) : $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      },
+      error: function error() {
+        $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      }
+    })), $.fancybox.update();
+  }
+
+  if ($("#call").length > 0) {
+    $(document).on("click", "#call", function () {
+      var a = !1;
+
+      if ($("#color").length > 0) {
+        var b = $("#color").val();
+        "" == b || null == b || void 0 == b || "undefined" == b || 0 == b || "0" == b ? (a = !0, $("#cresult").css("color", "#c30027")) : $("#cresult").css("color", "#000000");
+      }
+
+      $("input.types").length > 0 && $("input.types").each(function () {
+        var b = "#name" + $(this).attr("data-id").replace("#", ""),
+            c = $(this).val();
+        "" == c || null == c || void 0 == c || "undefined" == c || 0 == c || "0" == c ? (a = !0, $(b).css("color", "#c30027")) : $(b).css("color", "#000000");
+      }), a ? $("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043E\u0442\u0441\u0442\u0440\u0430\u043D\u0435\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.fancybox.open({
+        src: "<div class=\"sms\"><div class=\"title\">\u0411\u044A\u0440\u0437\u0430 \u043F\u043E\u0440\u044A\u0447\u043A\u0430</div>\u0412\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u0412\u0430\u0448\u0438\u044F \u0442\u0435\u043B\u0435\u0444\u043E\u043D, \u043A\u043B\u0438\u043A\u043D\u0435\u0442\u0435 \u0432\u044A\u0440\u0445\u0443 \u0431\u0443\u0442\u043E\u043D\u0430 \u041F\u043E\u0440\u044A\u0447\u0430\u0439 \u0438 \u043D\u0438\u0435 \u0449\u0435 \u0412\u0438 \u0441\u0435 \u043E\u0431\u0430\u0434\u0438\u043C!<br /><input type=\"text\" id=\"person\" placeholder=\"\u0412\u0430\u0448\u0435\u0442\u043E \u0438\u043C\u0435\" /><input type=\"text\" id=\"sms\" placeholder=\"\u0422\u0435\u043B\u0435\u0444\u043E\u043D \u0437\u0430 \u0432\u0440\u044A\u0437\u043A\u0430\" /><small id=\"smsresult\"></small><a id=\"now\" class=\"btn\">\u041F\u043E\u0440\u044A\u0447\u0430\u0439</a></div>",
+        type: "html",
+        opts: {
+          afterLoad: function afterLoad() {
+            $("#result").removeClass("error").removeClass("loading").removeClass("success").html("");
+          }
+        }
+      })), $("#sms").keypress(function (a) {
+        13 === a.which && sendSms();
+      });
+    });
+    $(document).on("click", "#now", sendSms);
   } // Login
 
 
