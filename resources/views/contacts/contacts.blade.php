@@ -1,5 +1,9 @@
 @extends('layouts.master')
 
+@push('head_scripts')
+    <script src="https://www.google.com/recaptcha/api.js"></script>
+@endpush
+
 @section('content')
 
 <!-- Custom CSS  -->
@@ -96,16 +100,41 @@
                 <div class="info"><div class="title">Бъди част от нашата социална мрежа</div><p>чети, гледай, споделяй, харесвай, препоръчвай, последвай</p></div>
                 <div class="links">
                     {{-- TODO replace with settings vars --}}
-                    <a href="//www.facebook.com/MaxAuto24/" target="_blank" class="facebook">Facebook</a>
-                    <a href="//twitter.com/MaxAuto24" target="_blank" class="twitter">Twitter</a>
-                    <a href="//www.instagram.com/maxauto24com/" target="_blank" class="instagram">Instagram</a>
+                    @if(!empty($social['facebook']))
+                    <a href="{{ $social['facebook'] }}" target="_blank" class="facebook">Facebook</a>
+                    @endif
+                    @if(!empty($social['linkedin']))
+                        <a href="{{ $social['linkedin'] }}" target="_blank" class="linkedin">LinkedIn</a>
+                    @endif
+                    @if(!empty($social['pinterest']))
+                        <a href="{{ $social['pinterest'] }}" target="_blank" class="pinterest">Pinterest</a>
+                    @endif
+                    @if(!empty($social['youtube']))
+                        <a href="{{ $social['youtube'] }}" target="_blank" class="youtube">YouTube</a>
+                    @endif
+                    @if(!empty($social['twitter']))
+                        <a href="{{ $social['twitter'] }}" target="_blank" class="twitter">Twitter</a>
+                    @endif
+                    @if(!empty($social['instagram']))
+                        <a href="{{ $social['instagram'] }}" target="_blank" class="instagram">Instagram</a>
+                    @endif
+                    @if(!empty($social['vimeo']))
+                        <a href="{{ $social['vimeo'] }}" target="_blank" class="vimeo">Vimeo</a>
+                    @endif
+                    @if(!empty($social['flicker']))
+                        <a href="{{ $social['flicker'] }}" target="_blank" class="flicker">Flicker</a>
+                    @endif
+                    @if(!empty($social['vk']))
+                        <a href="{{ $social['vk'] }}" target="_blank" class="vk">VK</a>
+                    @endif
                 </div>
                 <div class="cleall"></div>
             </div>
 			<div class="contacts">
 				<div class="h3">Форма за контакт<big class="icon5"></big></div>При въпроси във връзка с вашите поръчки, информация относно продукти, плащанията или замяната и връщането на стока, моля, не се колебайте да се свържете с нас:<br><br>
-				<form action="https://maxauto24.com/kontakti/" id="contactform" class="cform" method="POST" enctype="application/x-www-form-urlencoded">
-					<aside>
+				<form action="{{ route('contacts.store') }}" id="contactform" class="cform" method="POST" enctype="application/x-www-form-urlencoded">
+					@csrf
+                    <aside>
 						<strong>Тема на запитването: </strong>
 						<div class="slct">
 							<select id="theme" name="theme">
@@ -125,53 +154,28 @@
 					</aside>
 					<aside>
 						<strong>Вашите данни: </strong>
-						<input type="text" id="name" name="name" placeholder="Име и Фамилия">
-						<input type="text" id="company" name="company" placeholder="Наименование на фирмата">
-						<input type="text" id="phone" name="phone" placeholder="Телефон за връзка">
-						<input type="text" id="email" name="email" placeholder="E-mail адрес">
+						<input type="text" id="name" name="name" placeholder="Име и Фамилия" value="{{ old('name') }}">
+						<input type="text" id="company" name="company" placeholder="Наименование на фирмата" value="{{ old('company') }}">
+						<input type="text" id="phone" name="phone" placeholder="Телефон за връзка" value="{{ old('phone') }}">
+						<input type="text" id="email" name="email" placeholder="E-mail адрес" value="{{ old('email') }}">
 					</aside>
 					<aside>
 						<strong>Адрес: </strong>
 						<div class="slct">
 							<select id="state" name="state">
 								<option value="">Област</option>
-                                <option value="1">Благоевград</option>
-                                <option value="2">Бургас</option>
-                                <option value="3">Варна</option>
-                                <option value="4">Велико Търново</option>
-                                <option value="5">Видин</option>
-                                <option value="6">Враца</option>
-                                <option value="7">Габрово</option>
-                                <option value="8">Добрич</option>
-                                <option value="9">Кърджали</option>
-                                <option value="10">Кюстендил</option>
-                                <option value="11">Ловеч</option>
-                                <option value="12">Монтана</option>
-                                <option value="13">Пазарджик</option>
-                                <option value="14">Перник</option>
-                                <option value="15">Плевен</option>
-                                <option value="16">Пловдив</option>
-                                <option value="17">Разград</option>
-                                <option value="18">Русе</option>
-                                <option value="19">Силистра</option>
-                                <option value="20">Сливен</option>
-                                <option value="21">Смолян</option>
-                                <option value="22">Софийска област</option>
-                                <option value="23">София</option>
-                                <option value="24">Стара Загора</option>
-                                <option value="25">Търговище</option>
-                                <option value="26">Хасково</option>
-                                <option value="27">Шумен</option>
-                                <option value="28">Ямбол</option>
+                                @foreach($states as $state)
+                                    <option value="{{ $state->id }}">{{ $state->name }}</option>
+                                @endforeach
                             </select>
 						</div>
-						<input type="text" id="city" name="city" placeholder="Населено място">
-						<input type="text" id="zip" name="zip" placeholder="Пощенски код">
-						<input type="text" id="address" name="address" placeholder="Адрес">
+						<input type="text" id="city" name="city" placeholder="Населено място" value="{{ old('city') }}">
+						<input type="text" id="zip" name="zip" placeholder="Пощенски код" value="{{ old('zip') }}">
+						<input type="text" id="address" name="address" placeholder="Адрес" value="{{ old('address') }}">
 					</aside>
 					<aside>
                         <strong>Запитване: </strong>
-                        <textarea id="text" name="text" placeholder="Вашето съобщение"></textarea>
+                        <textarea id="text" name="text" placeholder="Вашето съобщение">{{ old('text') }}</textarea>
                     </aside>
 					<div class="clear"></div><hr>
 					<strong>Общи условия: </strong><br>
@@ -183,9 +187,14 @@
                     <div class="clear"></div>
                     <hr>
 					<strong id="scode">Код за сигурност: </strong>
-                    <div class="g-recaptcha" data-sitekey="6Lddt9AUAAAAAA0ZtXJEG2FxmFBa4Flqu9k8nHfV"><div style="width: 304px; height: 78px;"><div><iframe title="reCAPTCHA" src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6Lddt9AUAAAAAA0ZtXJEG2FxmFBa4Flqu9k8nHfV&amp;co=aHR0cHM6Ly9tYXhhdXRvMjQuY29tOjQ0Mw..&amp;hl=en&amp;v=eKRIyK-9MtX6JxeZcNZIkfUq&amp;size=normal&amp;cb=xjvo9zuhw79f" width="304" height="78" role="presentation" name="a-o32i44ak1ju0" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox"></iframe></div><textarea id="g-recaptcha-response" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div><iframe style="display: none;"></iframe></div><div class="cleall"></div><br><br>
+                    <div class="g-recaptcha" data-sitekey="6LejLfAbAAAAAODNn18hgXR47jAEkWEiBmoXNaD_"></div>
+                    <div class="cleall"></div><br><br>
 					<a id="csend" class="button">Изпрати запитването</a><span id="result"></span><div class="clear"></div>
-				</form>
+
+                    @if(Session::has('success'))
+                        <small id="result" class="success"><img data-src="{{ asset('Images/Icons/success.png') }}" width="18px" height="16px" alt="За връзка с MaxAuto24 - 1" title="За връзка с MaxAuto24 - 1 - MaxAuto24.com" class="lazy" />Запитването е успешно изпратено!</small>
+				    @endif
+                </form>
 			</div>
 		</span>
 	</section>

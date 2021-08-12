@@ -126,9 +126,9 @@ class Item extends Model
         return $this->media->sortBy('sort')->first()->image;
     }
 
-    public function getImagePath()
+    public function getImagePath($size = 'Medium')
     {
-        return asset('Images/Items/Medium/'.$this->getImage());
+        return asset('Images/Items/'.$size.'/'.$this->getImage());
     }
 
     public function hasPromo()

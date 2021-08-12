@@ -10,6 +10,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CompatabilityController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Data\BrandController;
+use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
@@ -96,6 +97,7 @@ Route::post('/newsletter', [NewsletterController::class, 'store'])->name('newsle
 Route::get('/partnyorstvo', [PageController::class, 'partners'])->name('partners');
 Route::view('/za-nas', 'about.about_us ')->name('about_us');
 Route::get('/kontakti', [ContactController::class, 'index'])->name('contacts');
+Route::post('/kontakti', [ContactController::class, 'store'])->name('contacts.store');
 
 Route::get('/kartanasaita', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/kartanasaita/stranitsa/{page}', [SitemapController::class, 'index'])->name('sitemap.page');
@@ -117,6 +119,9 @@ Route::put('/cart/remove-quantity', [CartController::class, 'removeQty'])->name(
 Route::put('/cart/add-quantity', [CartController::class, 'addQty'])->name('cart.add-qty');
 
 Route::get('/porachvane', [CheckoutController::class, 'index'])->name('checkout');
+Route::get('/deliveries', [DeliveryController::class, 'getDeliveries'])->name('deliveries');
+Route::get('/deliveries/speedy-offices', [DeliveryController::class, 'getSpeedyOffices'])->name('deliveries.speedy-offices');
+Route::post('/porachvane/deliveries', [CheckoutController::class, 'deliveries'])->name('checkout.deliveries');
 
 Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufacturers.index');
 Route::get('/proizvoditeli/{brand}', [BrandController::class, 'show'])->name('manufacturers.show');

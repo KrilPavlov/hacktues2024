@@ -133,75 +133,14 @@
 </template>
 
 <script>
+import cartMixin from '../mixins/cartMixin'
+
 export default {
     name: "Cart",
+    mixins: [cartMixin],
     data: function () {
         return {
 
-        }
-    },
-    computed: {
-        products: function() {
-            return this.$store.state.products
-        },
-        total: function() {
-            return this.$store.state.total
-        },
-        productsCount: function() {
-            return Object.keys(this.products).length
-        }
-    },
-    created: function() {
-        this.getCart()
-    },
-    methods: {
-        getCart: function() {
-            axios.get('/cart')
-                .then(res => {
-                    this.$store.commit('products', res.data.products)
-                    this.$store.commit('total', res.data.total)
-                })
-                .catch(err => {
-                    console.log(err)
-                })
-        },
-        remove: function(row_id) {
-            axios.delete('/cart/remove', {
-                data: {
-                    row_id: row_id
-                }
-            })
-                .then(res => {
-                    this.$store.commit('products', res.data.products)
-                    this.$store.commit('total', res.data.total)
-                })
-                .catch(err => {
-                    console.log(err)
-                })
-        },
-        removeOne: function(row_id) {
-            axios.put('/cart/remove-quantity', {
-                row_id: row_id
-            })
-                .then(res => {
-                    this.$store.commit('products', res.data.products)
-                    this.$store.commit('total', res.data.total)
-                })
-                .catch(err => {
-                    console.log(err)
-                })
-        },
-        addOne: function(row_id) {
-            axios.put('/cart/add-quantity', {
-                row_id: row_id
-            })
-                .then(res => {
-                    this.$store.commit('products', res.data.products)
-                    this.$store.commit('total', res.data.total)
-                })
-                .catch(err => {
-                    console.log(err)
-                })
         }
     }
 }

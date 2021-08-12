@@ -32,16 +32,16 @@
                         <li><a href="{{ route('about_us') }}" itemprop="url"><span itemprop="name">За нас</span></a></li>
                         <li><a href="{{ route('partners') }}" itemprop="url"><span itemprop="name">Партньорство</span></a></li>
                         <li><a href="{{ route('blog') }}" itemprop="url"><span itemprop="name">Блог</span></a></li>
-                        <li><a href="https://maxauto24.com/kontakti/" itemprop="url"><span itemprop="name">Контакти</span></a></li>
-                        <li><a href="https://maxauto24.com/profil/" itemprop="url"><span itemprop="name">Профил</span></a></li>
+                        <li><a href="{{ route('contacts') }}" itemprop="url"><span itemprop="name">Контакти</span></a></li>
+                        <li><a href="{{ route('login') }}" itemprop="url"><span itemprop="name">Профил</span></a></li>
                         <li><a href="https://maxauto24.com/garazh/" itemprop="url"><span itemprop="name">Гараж</span></a></li>
-                        <li><a href="https://maxauto24.com/lyubimi/" itemprop="url"><span itemprop="name">Любими</span></a></li>
+                        <li><a href="{{ route('favorite') }}" itemprop="url"><span itemprop="name">Любими</span></a></li>
                     </ul>
                 </article>
                 <article>
                     <h4>Пазаруване</h4>
                     <ul class="tree">
-                        <li><a href="https://maxauto24.com/produkti/novi-predlozheniya/" itemprop="url"><span itemprop="name">Нови предложения</span></a></li>
+                        <li><a href="{{ route('products.new') }}" itemprop="url"><span itemprop="name">Нови предложения</span></a></li>
                         <li><a href="https://maxauto24.com/produkti/promotsii/" itemprop="url"><span itemprop="name">Намалени продукти</span></a></li>
                         <li><a href="{{ route('products') }}" itemprop="url"><span itemprop="name">Всички категории и продукти</span></a></li>
                         <li><a href="{{ route('checkout') }}" itemprop="url"><span itemprop="name">Поръчване</span></a></li>
@@ -56,17 +56,17 @@
                         <li><a href="{{ route('payments') }}" itemprop="url"><span itemprop="name">Методи на плащане</span></a></li>
                         <li><a href="{{ route('delivery') }}" itemprop="url"><span itemprop="name">Доставки и срокове</span></a></li>
                         <li><a href="{{ route('guarantee') }}" itemprop="url"><span itemprop="name">Гаранции и качество</span></a></li>
-                        <li><a href="#" itemprop="url"><span itemprop="name">Право на отказ</span></a></li>
-                        <li><a href="{{ route('return') }}" itemprop="url"><span itemprop="name">Замяна и връщане</span></a></li>
+                        <li><a href="{{ route('return') }}" itemprop="url"><span itemprop="name">Право на отказ</span></a></li>
+                        <li><a href="{{ route('replacement') }}" itemprop="url"><span itemprop="name">Замяна и връщане</span></a></li>
                         <li><a href="{{ route('faq') }}" itemprop="url"><span itemprop="name">Често задавани въпроси</span></a></li>
                     </ul>
                 </article>
                 <article>
                     <h4>Информация</h4>
                     <ul class="tree">
-                        <li><a href="https://maxauto24.com/obshti-usloviya/" itemprop="url"><span itemprop="name">Общи условия</span></a></li>
-                        <li><a href="https://maxauto24.com/biskvitki/" itemprop="url"><span itemprop="name">Бисквитки</span></a></li>
-                        <li><a href="https://maxauto24.com/poveritelnost/" itemprop="url"><span itemprop="name">Политика на поверителност</span></a></li>
+                        <li><a href="{{ route('terms') }}" itemprop="url"><span itemprop="name">Общи условия</span></a></li>
+                        <li><a href="{{ route('cookies') }}" itemprop="url"><span itemprop="name">Бисквитки</span></a></li>
+                        <li><a href="{{ route('privacy_policy') }}" itemprop="url"><span itemprop="name">Политика на поверителност</span></a></li>
                     </ul>
                 </article>
                 <div class="clear"></div>

@@ -92,10 +92,6 @@
 
     @include('partials.footer')
 
-    <!-- Main vue -->
-    <script src="{{ asset('js/app.js') }}"></script>
-    @stack('vue-scripts')
-
     <!-- jQuery and bootstrap -->
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
@@ -116,16 +112,23 @@
 
     @stack('scripts')
 
+        <!-- Main vue -->
+        <script src="{{ asset('js/app.js') }}"></script>
+        @stack('vue-scripts')
+
     <script>
         @if(true)
             document.oncontextmenu = new Function("return false;");
         @endif
         var loadDeferredStyles = function(){
             var addStylesNode = document.getElementById("deferred-styles");
-            var replacement = document.createElement("div");
-            replacement.innerHTML = addStylesNode.textContent;
-            document.body.appendChild(replacement)
-            addStylesNode.parentElement.removeChild(addStylesNode);
+
+            if (addStylesNode) {
+                var replacement = document.createElement("div");
+                replacement.innerHTML = addStylesNode.textContent;
+                document.body.appendChild(replacement)
+                addStylesNode.parentElement.removeChild(addStylesNode);
+            }
         };
 
         var raf = window.requestAnimationFrame || window.mozRequestAnimationFrame || window.webkitRequestAnimationFrame || window.msRequestAnimationFrame;
@@ -157,7 +160,7 @@
                     fjs.parentNode.insertBefore(js, fjs);
                 }(document, "script", "facebook-jssdk"));
 
-                console.log('load fb')
+                // console.log('load fb')
             }
         })
 

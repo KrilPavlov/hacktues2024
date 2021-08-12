@@ -1,0 +1,79 @@
+export default {
+    computed: {
+        products: function() {
+            return this.$store.state.products
+        },
+        total: function() {
+            return this.$store.state.total
+        },
+        productsCount: function() {
+            return Object.keys(this.products).length
+        }
+    },
+    /*watch: {
+        products: function(newv, oldv) {
+            this.$emit('products', newv)
+        },
+        total: function(newv, oldv) {
+            this.$emit('total', newv)
+        },
+        productsCount: function(newv, oldv) {
+            this.$emit('productsCount', newv)
+        }
+    },*/
+    created: function() {
+        this.getCart()
+    },
+    methods: {
+        getCart: function() {
+            axios.get('/cart')
+                .then(res => {
+                    this.updateStore(res)
+                })
+                .catch(err => {
+                    console.log(err)
+                })
+        },
+        remove: function(row_id) {
+            axios.delete('/cart/remove', {
+                data: {
+                    row_id: row_id
+                }
+            })
+                .then(res => {
+                    this.updateStore(res)
+                })
+                .catch(err => {
+                    console.log(err)
+                })
+        },
+        removeOne: function(row_id) {
+            axios.put('/cart/remove-quantity', {
+                row_id: row_id
+            })
+                .then(res => {
+                    this.updateStore(res)
+                })
+                .catch(err => {
+                    console.log(err)
+                })
+        },
+        addOne: function(row_id) {
+            axios.put('/cart/add-quantity', {
+                row_id: row_id
+            })
+                .then(res => {
+                    this.updateStore(res)
+                })
+                .catch(err => {
+                    console.log(err)
+                })
+        },
+        updateStore: function(res) {
+            this.$store.commit('products', res.data.products)
+            this.$store.commit('total', res.data.total)
+            this.$store.commit('tax', res.data.tax)
+            this.$store.commit('weight', res.data.weight)
+        }
+    }
+}

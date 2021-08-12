@@ -15,7 +15,7 @@ class CartController extends Controller
 
     public function add(Item $item)
     {
-        Cart::add($item->id, $item->name, 1, $item->getFinalPrice(), 0, ['image' => asset('images/cart-image.png')]);
+        Cart::add($item->id, $item->name, 1, $item->getFinalPrice(), 0, ['image' => $item->getImagePath('Small'), 'weight' => $item->delivery]);
 
         return $this->cartResponse();
     }
@@ -47,9 +47,26 @@ class CartController extends Controller
 
     private function cartResponse()
     {
+        // Calculate VAT
+        $vat = Cart::total() / 120;
+        $vat *= 20;
+        $vat = number_format(round($vat, 2), 2, '.', '');
+
+        // Delivery prices
+        $weight = round($this->getTotalWeight(), 2);
+
         return [
             'products' => Cart::content(),
-            'total' => Cart::total()
+            'total' => Cart::total(),
+            'tax' => $vat,
+            'weight' => $weight
         ];
+    }
+
+    private function getTotalWeight()
+    {
+        return Cart::content()->sum(function($item) {
+            return $item->options->weight * $item->qty;
+        });
     }
 }

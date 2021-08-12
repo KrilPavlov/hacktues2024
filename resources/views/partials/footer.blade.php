@@ -41,7 +41,7 @@
             <a href="{{ route('contacts') }}" itemprop="url"><span itemprop="name">Контакти</span></a>
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
-            <div class="title">Пазаруване</div><a href="https://maxauto24.com/produkti/novi-predlozheniya/" itemprop="url"><span itemprop="name">Нови предложения</span></a>
+            <div class="title">Пазаруване</div><a href="{{ route('products.new') }}" itemprop="url"><span itemprop="name">Нови предложения</span></a>
             <a href="{{ route('categories.show', 'promotsii') }}" itemprop="url"><span itemprop="name">Намалени продукти</span></a>
             <a href="{{ route('manufacturers.index') }}" itemprop="url"><span itemprop="name">Производители</span></a>
             <a href="{{ route('compatibility') }}" itemprop="url"><span itemprop="name">Съвместимост</span></a>

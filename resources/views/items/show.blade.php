@@ -30,7 +30,7 @@
             <h1><strong>{{ $item->name }}</strong></h1>
         </span>
     </section>
-    <section class="page" itemscope="">
+    <section id="products-app" class="page" itemscope="">
         <meta content="{{ url()->current() }}" itemprop="url">
         <span class="count">
             <div class="lside">
@@ -114,7 +114,7 @@
                 <small id="result"></small>
                 <div class="action">
                     <a id="call" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn">Бърза поръчка</a>
-                    <a id="buy" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button">Закупи</a>
+                    <a id="buy" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button" @click="addToCart('{{ route('cart.add', $item->url) }}')">Закупи</a>
                     <div class="clear"></div>
                 </div>
                 <div id="tellform" class="tellpopup">
