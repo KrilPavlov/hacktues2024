@@ -609,7 +609,7 @@ $(document).ready(function () {
   $("#gsend").length > 0 && ($(document).on("click", "#gsend", sendWarranty), $("#name, #company, #phone, #mail, #date, #number, #item, #codenumber, #text").keypress(function (a) {
     13 == a.which && sendWarranty()
   }))
-
+ 
   function sendContactSend() {
     var a = !1, b = $("#theme").val(), c = $("#subject").val(), d = $("#other").val(), e = $("#name").val(),
         h = ($("#company").val(), $("#phone").val(), $("#email").val()),
