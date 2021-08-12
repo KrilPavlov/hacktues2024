@@ -74,7 +74,16 @@ const checkout_cart = new Vue({
         all_delivery_methods: [],
         delivery_methods: [],
         selected_delivery_method: null,
-        invoice: null
+        invoice: null,
+        postCode: '',
+        postCode2: '',
+        addr: '',
+        addr2: '',
+        place: '',
+        place2: '',
+        area: '',
+        eik: '',
+        comp: '',
     },
     computed: {
         total: function() {

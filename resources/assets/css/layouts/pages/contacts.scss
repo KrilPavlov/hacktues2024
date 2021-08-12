@@ -108,3 +108,32 @@ section.page div.contacts aside{width:auto;float:none;margin:0 0 15px;}
 section.page div.social .info p{font-size:12px;line-height:16px;}
 section.page div.social .info .title{font-size:18px;line-height:22px;}
 }
+.btn-cont {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: baseline;
+    #result.error {
+        margin-bottom: 2rem;
+        display: block;
+        font-size: 1.2rem;
+        font-family: "OpenSansLight", sans-serif;
+        color: #c30027;
+        display: flex;
+        align-items: center; 
+        img {
+            margin-right: 0.5rem;
+        }
+    }
+}
+
+#result.success {
+    display: flex;
+    align-items: center;
+    margin-top: 2rem;
+    font-size: 1.2rem;
+    font-family: "OpenSans", sans-serif;
+    color: #A4D086;
+    img {
+        margin-right: 0.5rem;
+    }
+}

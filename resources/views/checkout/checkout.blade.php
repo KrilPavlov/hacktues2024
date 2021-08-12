@@ -71,42 +71,43 @@
                                 <label for="email">E-mail *</label>
                             </div>
                         </div>
-                        <h3>Данни за доставка</h3>
                         <template v-if="selected_delivery_method_object">
                             <template v-if="selected_delivery_method_object.type == 0">
+                                <h3>Данни за доставка</h3>
                                 <div class="form-con">
                                     <div class="select-container">
                                         <select id="state" name="state">
-                                            <option value="" selected disabled hidden></option>
+                                            <option value="" selected disabled hidden>Област *</option>
                                             @foreach($states as $state)
                                                 <option value="{{ $state->id }}">{{ $state->name }}</option>
                                             @endforeach
                                         </select>
-                                        <label for="state">Област *</label>
+                                        <!-- <label for="state">Област *</label> -->
                                     </div>
                                     <div class="form-group">
-                                        <input type="text" id="city" name="city" value="" required>
+                                        <input :class="{ hasContent: place }" v-model="place" type="text" id="city" name="city" value="" required>
                                         <label for="city">Населено място *</label>
                                     </div>
                                 </div>
                                 <div class="form-con">
                                     <div class="form-group">
-                                        <input type="text" id="address" name="address" value="" required>
+                                        <input :class="{ hasContent: addr }" v-model="addr" type="text" id="address" name="address" value="" required>
                                         <label for="address">Адрес *</label>
                                     </div>
                                     <div class="form-group">
-                                        <input type="text" id="postcode" name="post_code" value="" required>
+                                        <input :class="{ hasContent: postCode }" type="text" v-model=postCode id="postcode" name="post_code" value="" required>
                                         <label for="postcode">Пощенски код *</label>
                                     </div>
                                 </div>
                             </template>
-                            <template v-else>
-                                <div class="form-con">
-                                    <div class="select-container">
-                                        <select v-if="selected_delivery_method_object.courier == 2" id="office" class="select2" data-ajax-url="{{ route('deliveries.speedy-offices') }}" name="office">
+                            <template v-if="selected_delivery_method_object.type == 1 && selected_delivery_method_object.courier == '2'"> 
+                            <h3>Данни за доставка</h3> 
+                                <div class="form-con mb-5">
+                                    <div class="select-container n-aft">
+                                        <select id="office" class="select2" data-ajax-url="{{ route('deliveries.speedy-offices') }}" name="office">
                                             <option value="" selected disabled hidden></option>
                                         </select>
-                                        <label for="office">Офис *</label>
+                                        <!-- <label for="office">Офис *</label> -->
                                     </div>
                                 </div>
                             </template>
@@ -131,36 +132,37 @@
                             <template v-if="invoice == 1">
                                 <div class="form-con">
                                     <div class="form-group">
-                                        <input type="text" id="invoice-company" name="invoice_company" value="" required>
+                                        <input :class="{ hasContent: comp }" v-model="comp"  type="text" id="invoice-company" name="invoice_company" value="" required>
                                         <label for="invoice-company">Фирма *</label>
                                     </div>
                                     <div class="form-group">
-                                        <input type="text" id="invoice-uic" name="invoice_uic" value="" required>
+                                        <input :class="{ hasContent: eik }" v-model="eik" type="text" id="invoice-uic" name="invoice_uic" value="" required>
                                         <label for="invoice-uic">ЕИК *</label>
                                     </div>
                                 </div>
                                 <div class="form-con">
                                     <div class="select-container">
                                         <select id="invoice-state" name="invoice_state">
-                                            <option value="" selected disabled hidden></option>
+                                            <option value="" selected disabled hidden>Област *</option>
                                             @foreach($states as $state)
                                                 <option value="{{ $state->id }}">{{ $state->name }}</option>
                                             @endforeach
                                         </select>
-                                        <label for="state">Област *</label>
+                                        <!-- <label for="state">Област *</label> -->
                                     </div>
+
                                     <div class="form-group">
-                                        <input type="text" id="invoice-city" name="invoice_city" value="" required>
+                                        <input :class="{ hasContent: place2 }" v-model="place2" type="text" id="invoice-city" name="invoice_city" value="" required>
                                         <label for="invoice-city">Населено място *</label>
                                     </div>
                                 </div>
                                 <div class="form-con">
                                     <div class="form-group">
-                                        <input type="text" id="invoice-address" name="invoice_address" value="" required>
+                                        <input :class="{ hasContent: addr2 }" v-model="addr2" type="text" id="invoice-address" name="invoice_address" value="" required>
                                         <label for="invoice-address">Адрес *</label>
                                     </div>
                                     <div class="form-group">
-                                        <input type="text" id="invoice-postcode" name="invoice_post_code" value="" required>
+                                        <input :class="{ hasContent: postCode2 }" v-model="postCode2" type="text" id="invoice-postcode" name="invoice_post_code" value="" required>
                                         <label for="invoice-postcode">Пощенски код *</label>
                                     </div>
                                 </div>

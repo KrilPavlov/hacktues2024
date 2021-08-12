@@ -570,3 +570,32 @@ section.page div.social .links a.instagram {
     line-height: 22px;
   }
 }
+.btn-cont {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: baseline;
+}
+.btn-cont #result.error {
+  margin-bottom: 2rem;
+  display: block;
+  font-size: 1.2rem;
+  font-family: "OpenSansLight", sans-serif;
+  color: #c30027;
+  display: flex;
+  align-items: center;
+}
+.btn-cont #result.error img {
+  margin-right: 0.5rem;
+}
+
+#result.success {
+  display: flex;
+  align-items: center;
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  font-family: "OpenSans", sans-serif;
+  color: #A4D086;
+}
+#result.success img {
+  margin-right: 0.5rem;
+}
