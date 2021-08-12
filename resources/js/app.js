@@ -168,24 +168,3 @@ const checkout_cart = new Vue({
         }
     }
 })
-
-// $(document).ready(function() {
-//     $('select#office').select2({
-//         allowClear: true,
-//         placeholder: 'Изберете офис',
-//         language: "bg",
-//         ajax: {
-//             processResults: function (data) {
-//                 return {
-//                     results: $.map(data, function (item) {
-//                         return {
-//                             text: item.name,
-//                             id: JSON.stringify(item),
-//                             disabled: item.disabled
-//                         }
-//                     })
-//                 };
-//             }
-//         }
-//     });
-// });
