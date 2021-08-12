@@ -34995,26 +34995,7 @@ var checkout_cart = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
     },
     loadSpeedyOffices: function loadSpeedyOffices() {}
   }
-}); // $(document).ready(function() {
-//     $('select#office').select2({
-//         allowClear: true,
-//         placeholder: 'Изберете офис',
-//         language: "bg",
-//         ajax: {
-//             processResults: function (data) {
-//                 return {
-//                     results: $.map(data, function (item) {
-//                         return {
-//                             text: item.name,
-//                             id: JSON.stringify(item),
-//                             disabled: item.disabled
-//                         }
-//                     })
-//                 };
-//             }
-//         }
-//     });
-// });
+});
 })();
 
 /******/ })()
