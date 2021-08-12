@@ -37,4 +37,9 @@ class CheckoutController extends Controller
 
         return response()->json($deliveries);
     }
+
+    public function store(Request $request)
+    {
+        dd($request->all());
+    }
 }

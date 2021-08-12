@@ -34902,7 +34902,8 @@ var checkout_cart = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
   data: {
     all_delivery_methods: [],
     delivery_methods: [],
-    selected_delivery_method: null
+    selected_delivery_method: null,
+    invoice: null
   },
   computed: {
     total: function total() {
@@ -34941,6 +34942,13 @@ var checkout_cart = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
       }
 
       return {};
+    },
+    final_price: function final_price() {
+      if (this.selected_delivery_method_object.hasOwnProperty('price')) {
+        return parseFloat(this.total) + parseFloat(this.selected_delivery_method_object.price);
+      }
+
+      return parseFloat(this.total);
     }
   },
   watch: {

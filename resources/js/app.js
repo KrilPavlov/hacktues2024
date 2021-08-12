@@ -73,7 +73,8 @@ const checkout_cart = new Vue({
     data: {
         all_delivery_methods: [],
         delivery_methods: [],
-        selected_delivery_method: null
+        selected_delivery_method: null,
+        invoice: null
     },
     computed: {
         total: function() {
@@ -112,6 +113,13 @@ const checkout_cart = new Vue({
             }
 
             return {}
+        },
+        final_price: function() {
+            if (this.selected_delivery_method_object.hasOwnProperty('price')) {
+                return parseFloat(this.total) + parseFloat(this.selected_delivery_method_object.price)
+            }
+
+            return parseFloat(this.total)
         }
     },
     watch: {

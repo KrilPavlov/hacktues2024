@@ -6,6 +6,8 @@
 @endpush
 
 @section('content')
+<script>fbq("track", "InitiateCheckout");</script>
+
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
 <main>
     <section class="headline">
@@ -24,7 +26,7 @@
         </span>
     </section>
     <section id="checkout-form">
-        <form action="" method="POST">
+        <form action="{{ route('checkout.store') }}" method="POST">
             @csrf
         <div class="container">
             <div class="row">
@@ -51,22 +53,22 @@
                         <h3>Данни за контакт</h3>
                         <div class="form-con">
                             <div class="form-group">
-                                <input type="text" id="fname" name="f_name" value="" required>
-                                <label for="">Име *</label>
+                                <input type="text" id="fname" name="name" value="" required>
+                                <label for="fname">Име *</label>
                             </div>
                             <div class="form-group">
-                                <input type="text" id="lname" name="l_name" value="" required>
+                                <input type="text" id="lname" name="surname" value="" required>
                                 <label for="lname">Фамилия *</label>
                             </div>
                         </div>
                         <div class="form-con">
                             <div class="form-group">
-                                <input type="text" id="fname" name="f_name" value="" required>
-                                <label for="">Телефон *</label>
+                                <input type="text" id="phone" name="phone" value="" required>
+                                <label for="phone">Телефон *</label>
                             </div>
                             <div class="form-group">
-                                <input type="text" id="lname" name="l_name" value="" required>
-                                <label for="lname">E-mail *</label>
+                                <input type="email" id="email" name="mail" value="" required>
+                                <label for="email">E-mail *</label>
                             </div>
                         </div>
                         <h3>Данни за доставка</h3>
@@ -94,7 +96,7 @@
                                     </div>
                                     <div class="form-group">
                                         <input type="text" id="postcode" name="post_code" value="" required>
-                                        <label for="postcode">Пощенски коде *</label>
+                                        <label for="postcode">Пощенски код *</label>
                                     </div>
                                 </div>
                             </template>
@@ -113,19 +115,56 @@
                         <h3>Данни за фактуриране</h3>
                         <div>
                             <div class='invoice-info'>
-                                <input type="radio" name="invoice" id="new-addr">
+                                <input v-model="invoice" type="radio" name="invoice" value="1" id="new-addr">
                                 <label for="new-addr">
                                     <div>
                                         <p>Добави нов адрес</p>
                                     </div>
                                 </label>
-                                <input type="radio" name="invoice" id="old-addr">
+<!--                                <input v-model="invoice" type="radio" name="invoice" value="2" id="old-addr">
                                 <label for="old-addr">
                                     <div>
                                         <p>Използвай данните за доставка</p>
                                     </div>
-                                </label>
+                                </label>-->
                             </div>
+                            <template v-if="invoice == 1">
+                                <div class="form-con">
+                                    <div class="form-group">
+                                        <input type="text" id="invoice-company" name="invoice_company" value="" required>
+                                        <label for="invoice-company">Фирма *</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" id="invoice-uic" name="invoice_uic" value="" required>
+                                        <label for="invoice-uic">ЕИК *</label>
+                                    </div>
+                                </div>
+                                <div class="form-con">
+                                    <div class="select-container">
+                                        <select id="invoice-state" name="invoice_state">
+                                            <option value="" selected disabled hidden></option>
+                                            @foreach($states as $state)
+                                                <option value="{{ $state->id }}">{{ $state->name }}</option>
+                                            @endforeach
+                                        </select>
+                                        <label for="state">Област *</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" id="invoice-city" name="invoice_city" value="" required>
+                                        <label for="invoice-city">Населено място *</label>
+                                    </div>
+                                </div>
+                                <div class="form-con">
+                                    <div class="form-group">
+                                        <input type="text" id="invoice-address" name="invoice_address" value="" required>
+                                        <label for="invoice-address">Адрес *</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" id="invoice-postcode" name="invoice_post_code" value="" required>
+                                        <label for="invoice-postcode">Пощенски код *</label>
+                                    </div>
+                                </div>
+                            </template>
                             <h3>Начин на плащане</h3>
                             <div class='payment-method'>
                                 <input type="radio" name="payment-method" id="in-cash">
@@ -152,7 +191,7 @@
                             </div>
                             <h3>Коментар към поръчката</h3>
                             <div class="form-group">
-                                <textarea name="" id="comment"></textarea>
+                                <textarea name="comment" id="comment"></textarea>
                                 <label for="comment">Вашият Коментар</label>
                             </div>
                         </div>
@@ -161,23 +200,23 @@
                     <div class="purchase-details d-block d-md-none mt-5">
                         <div class="sum">
                             <p>Обща сума:</p>
-                            <span>9.99 лв.</span>
+                            <span>@{{ total }} лв.</span>
                         </div>
-                        <div class="delivery-price">
+                        <div v-if="selected_delivery_method_object.hasOwnProperty('price')" class="delivery-price">
                             <div>
                                 <p>Доставка:</p>
-                                <span>6.50 лв.</span>
+                                <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
                             </div>
                             <p class="sm-text">Доставка до адрес от Speedy </p>
                         </div>
                         <div class="vat">
                             <p>ДДС 20% (включено):</p>
-                            <span>4.50 лв.</span>
+                            <span>@{{ tax }} лв.</span>
                         </div>
                         <span class="border-line"></span>
                         <div class="total-price">
                             <p>Крайно салдо:</p>
-                            <span>32.50 лв.</span>
+                            <span>@{{ final_price.toFixed(2) }} лв.</span>
                         </div>
                         <div class="checkbox-cont">
                             <input type="checkbox" id="privacy-policy-m">
@@ -194,10 +233,10 @@
                             <p>Обща сума:</p>
                             <span>@{{ total }} лв.</span>
                         </div>
-                        <div class="delivery-price">
+                        <div v-if="selected_delivery_method_object.hasOwnProperty('price')" class="delivery-price">
                             <div>
                                 <p>Доставка:</p>
-                                <span>6.50 лв.</span>
+                                <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
                             </div>
                             <p class="sm-text">Доставка до адрес от Speedy </p>
                         </div>
@@ -208,10 +247,10 @@
                         <span class="border-line"></span>
                         <div class="total-price">
                             <p>Крайно салдо:</p>
-                            <span>@{{ total }} лв.</span>
+                            <span>@{{ final_price.toFixed(2) }} лв.</span>
                         </div>
                         <div class="checkbox-cont">
-                            <input type="checkbox" id="privacy-policy">
+                            <input type="checkbox" name="privacy_policy_accept" id="privacy-policy">
                             <label for="privacy-policy">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
                         </div>
                         <button class="primary-btn" type="submit">Финализирай поръчката</button>
