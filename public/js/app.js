@@ -21075,7 +21075,10 @@ var render = function() {
               _vm._v(" "),
               _c(
                 "a",
-                { staticClass: "primary-btn outline", attrs: { href: "" } },
+                {
+                  staticClass: "primary-btn outline",
+                  attrs: { href: "javascript:;" }
+                },
                 [
                   _c(
                     "svg",

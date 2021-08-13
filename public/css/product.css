@@ -2087,6 +2087,31 @@ div.sms #smsresult img {
   margin-right: 1rem;
 }
 
+section.page div.type {
+  position: relative;
+  padding: 0;
+  margin: 15px 0 0;
+}
+
+section.page div.type strong {
+  font-family: "OpenSansSemiBold";
+  font-size: 1.4rem !important;
+  color: #000;
+  font-weight: 400;
+}
+
+section.page div.type .slct {
+  margin: 5px 0 0;
+}
+
+section.page div.type #acddf {
+  background-color: #E6E6E6 !important;
+  width: 100%;
+  padding: 0 2rem;
+  font-size: 1.4rem !important;
+  height: 4rem;
+}
+
 section.page div.color {
   position: relative;
   padding: 0;
@@ -2110,6 +2135,10 @@ section.page div.color a {
   padding: 0;
   margin: 5px 5px 0 0;
   transition: all 0.3s ease-in-out;
+}
+
+section.page div.color a.active {
+  border-color: red;
 }
 
 section.page div.color a:hover {

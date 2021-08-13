@@ -50,8 +50,8 @@
         <div class="container-fluid wrapper">
             <div class="image-container">
                 <a href="/">
-                    <img class="d-none d-lg-flex" src="{{ asset('images/maxauto.png') }}" alt="">
-                    <img class="d-block d-lg-none" style="height: 2.5rem" src="{{ asset('images/logo-mobile.png') }}" alt="">
+                    <img class="d-none d-lg-flex" src="{{ asset('images/maxauto.png') }}" alt="Logo">
+                    <img class="d-block d-lg-none" style="height: 2.5rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
                 </a>
             </div>
             <search class="d-none d-lg-block"></search>
@@ -183,7 +183,7 @@
                     <div class="category">
                         <div class="cat-btn">
                             <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}</a>
-                            <!-- <img src="{{ asset('images/insoles.svg') }}" alt=""> -->
+                            <!-- <img src="{{ asset('images/insoles.svg') }}" alt="Arrow"> -->
                             <i class="arrow right"></i>
                         </div>
                         <div class="category-listing">
@@ -198,10 +198,10 @@
                 </div>
                 <div class="images">
                     <div class="image-container">
-                        <img src="{{ asset('images/add.jpg') }}" alt="">
+                        <img src="{{ asset('images/add.jpg') }}" alt="Add">
                     </div>
                     <div class="image-container">
-                        <img src="{{ asset('images/add2.jpg') }}" alt="">
+                        <img src="{{ asset('images/add2.jpg') }}" alt="Add">
                     </div>
                 </div>
             </div>
