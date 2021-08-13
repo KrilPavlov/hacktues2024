@@ -134,14 +134,15 @@ section.newsletter input {
   max-width: 365px;
   display: inline-block;
   border: none;
-  margin: 0 5px 0 0;
-  height: 38.8px;
+  margin: 0 5px 0 0 !important;
+  height: 40px;
 }
 
 section.newsletter a.button {
   background-color: #898989;
   padding: 1px 10px !important;
   color: #ffffff !important;
+  height: 40px;
 }
 
 section.newsletter a.button p {
@@ -158,6 +159,12 @@ section.newsletter a.button p {
 section.newsletter a.button:hover {
   background-color: #D5657C;
   color: #ffffff !important;
+}
+
+.bnt-cont {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @media only screen and (max-width: 650px) {
@@ -180,6 +187,10 @@ section.newsletter a.button:hover {
 
   span.count {
     width: 100% !important;
+  }
+
+  .bnt-cont {
+    flex-direction: column;
   }
 }
 @media only screen and (max-width: 350px) {

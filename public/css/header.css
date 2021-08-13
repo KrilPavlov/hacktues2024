@@ -9174,7 +9174,6 @@ header .main-line .wrapper .basket-login .basket-button-con {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
   position: relative;
 }
 header .main-line .wrapper .basket-login .basket-button-con .cart-label {
@@ -9188,12 +9187,13 @@ header .main-line .wrapper .basket-login .basket-button-con .cart-label {
   justify-content: center;
   font-size: 1rem;
   color: #ffffff;
-  top: -0.5rem;
+  top: -0.8rem;
   right: 1.6rem;
 }
 @media (max-width: 769px) {
   header .main-line .wrapper .basket-login .basket-button-con .cart-label {
     right: 1.8rem;
+    top: -0.8rem;
   }
 }
 header .main-line .wrapper .basket-login .basket {

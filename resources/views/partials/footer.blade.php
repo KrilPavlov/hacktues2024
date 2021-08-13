@@ -2,10 +2,12 @@
     <span class="count">
         <div class="title">Е-бюлетин</div>
         <p>Запиши своя e-mail адрес за да получаваш известия за нови продукти,<br>горещи оферти и ще получиш отстъпка за бъдещи покупки</p>
-        <input type="text" id="newsletter" placeholder="Вашият e-mail адрес">
-        <a id="nsend" class="button">
-            <p></p>Изпрати
-        </a>
+        <div class="bnt-cont">
+            <input type="text" id="newsletter" placeholder="Вашият e-mail адрес">
+            <a id="nsend" class="button">
+                <p></p>Изпрати
+            </a>
+        </div>
         <div class="clear"></div>
         <span id="nresults"></span>
     </span>
