@@ -109,7 +109,26 @@
                 </div>
                 @endif
                 @if($item->text)
-                <div class="description">{{ $item->text }}</div>
+                <div class="description">{!! $item->text !!}</div>
+                @endif
+                @if($itemTypes->count())
+                    @foreach($itemTypes as $itemType)
+                        @php
+                            $setid = substr(md5($itemType->value), 0, 5);
+                        @endphp
+                    <div class="type">
+                        <input type="hidden" data-id="#{{ $setid }}" data-name="{{ $itemType->value }}" class="types">
+                        <strong id="name{{ $setid }}">{{ $itemType->value }}:</strong>
+                        <div class="slct">
+                            <select id="{{ $setid }}">
+                                <option value="0">Моля посочете вариация</option>
+                                @foreach($itemType->getSubTypes($item->id, false) as $subType)
+                                <option value="{{ $subType->id }}" rel="0">{{ $subType->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    @endforeach
                 @endif
                 <small id="result"></small>
                 <div class="action">

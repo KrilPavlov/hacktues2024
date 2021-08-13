@@ -120,6 +120,11 @@ class Item extends Model
         return $this->hasMany(ItemCompatible::class, 'item');
     }
 
+    public function types()
+    {
+        return $this->hasMany(ItemType::class, 'item');
+    }
+
     // Helper functions
     public function getImage()
     {

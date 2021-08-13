@@ -10,6 +10,7 @@ class OrderBilling extends Model
     use HasFactory;
 
     protected $table = 'orders_billings';
+    public $timestamps = false;
 
     // Relations
     public function stateRelation()

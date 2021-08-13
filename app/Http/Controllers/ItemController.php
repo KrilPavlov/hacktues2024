@@ -7,6 +7,7 @@ use App\Models\BrandModel;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\ItemCompatible;
+use App\Models\ItemType;
 use App\Services\ItemService;
 use App\Services\PaginationService;
 use Illuminate\Http\Request;
@@ -194,7 +195,10 @@ class ItemController extends Controller
                 return [$brandName => $comp];
             });
 
-        return view('items.show', compact("item", "altCount", "compatibles"));
+        $itemColors = $item->types()->where('class', 1)->orderBy('value')->get()->unique('value');
+        $itemTypes = $item->types()->where('class', '!=', 1)->orderBy('value')->get()->unique('value');
+
+        return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes"));
     }
 
     /**
