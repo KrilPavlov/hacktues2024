@@ -2,12 +2,12 @@
     <div class="top-line d-none d-lg-flex">
         <div class="container">
             <div class="social-m">
-                <a href="{{ $social['facebook'] }}" target="_blank">
+                <a href="{{ $social['facebook'] }}" rel="noreferrer" target="_blank">
                     <svg id="facebook-logo" xmlns="http://www.w3.org/2000/svg" width="10.327" height="19.101" viewBox="0 0 10.327 19.101">
                         <path id="Path_120" data-name="Path 120" d="M32.015,0,29.538,0a4.35,4.35,0,0,0-4.581,4.7V6.868h-2.49a.39.39,0,0,0-.389.39V10.4a.389.389,0,0,0,.389.389h2.49v7.924a.389.389,0,0,0,.389.389H28.6a.389.389,0,0,0,.389-.389V10.787H31.9a.389.389,0,0,0,.389-.389V7.258a.39.39,0,0,0-.39-.39H28.985V5.031c0-.883.21-1.331,1.361-1.331h1.669a.389.389,0,0,0,.389-.389V.393A.39.39,0,0,0,32.015,0Z" transform="translate(-22.077)" fill="#fff" />
                     </svg>
                     </i></a>
-                <a href="{{ $social['facebook'] }}" target="_blank"><svg id="instagram" xmlns="http://www.w3.org/2000/svg" width="19.101" height="19.101" viewBox="0 0 19.101 19.101">
+                <a href="{{ $social['facebook'] }}" rel="noreferrer" target="_blank"><svg id="instagram" xmlns="http://www.w3.org/2000/svg" width="19.101" height="19.101" viewBox="0 0 19.101 19.101">
                         <g id="Group_167" data-name="Group 167" transform="translate(0)">
                             <g id="Group_166" data-name="Group 166">
                                 <path id="Path_122" data-name="Path 122" d="M13.132,0H5.969A5.97,5.97,0,0,0,0,5.969v7.163A5.97,5.97,0,0,0,5.969,19.1h7.163A5.97,5.97,0,0,0,19.1,13.132V5.969A5.97,5.97,0,0,0,13.132,0ZM17.31,13.132a4.183,4.183,0,0,1-4.178,4.178H5.969a4.183,4.183,0,0,1-4.178-4.178V5.969A4.183,4.183,0,0,1,5.969,1.791h7.163A4.183,4.183,0,0,1,17.31,5.969Z" fill="#fff" />
@@ -25,7 +25,7 @@
                         </g>
                     </svg>
                 </a>
-                <a href="{{ $social['twitter'] }}" target="_blank"><svg id="twitter" xmlns="http://www.w3.org/2000/svg" width="20.814" height="16.911" viewBox="0 0 20.814 16.911">
+                <a href="{{ $social['twitter'] }}" rel="noreferrer" target="_blank"><svg id="twitter" xmlns="http://www.w3.org/2000/svg" width="20.814" height="16.911" viewBox="0 0 20.814 16.911">
                         <g id="Group_165" data-name="Group 165" transform="translate(0)">
                             <path id="Path_121" data-name="Path 121" d="M20.814,50a8.9,8.9,0,0,1-2.459.674,4.243,4.243,0,0,0,1.877-2.358,8.528,8.528,0,0,1-2.706,1.033,4.267,4.267,0,0,0-7.381,2.918,4.394,4.394,0,0,0,.1.973,12.078,12.078,0,0,1-8.8-4.463,4.268,4.268,0,0,0,1.311,5.7,4.214,4.214,0,0,1-1.928-.526V54a4.287,4.287,0,0,0,3.419,4.193,4.259,4.259,0,0,1-1.119.14,3.773,3.773,0,0,1-.808-.073,4.308,4.308,0,0,0,3.987,2.972,8.574,8.574,0,0,1-5.291,1.82A7.99,7.99,0,0,1,0,63a12.013,12.013,0,0,0,6.546,1.915A12.061,12.061,0,0,0,18.691,52.769c0-.189-.007-.371-.016-.552A8.513,8.513,0,0,0,20.814,50Z" transform="translate(0 -48)" fill="#fff" />
                         </g>
@@ -225,11 +225,11 @@
                     </div>
                 </div>
                 <div class="social-m">
-                    <a href="{{ $social['facebook'] }}" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="14.768" height="27.314" viewBox="0 0 14.768 27.314">
+                    <a href="{{ $social['facebook'] }}" rel="noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="14.768" height="27.314" viewBox="0 0 14.768 27.314">
                             <path id="Path_120" data-name="Path 120" d="M36.288.006,32.746,0C28.767,0,26.2,2.638,26.2,6.722v3.1H22.634a.557.557,0,0,0-.557.557v4.491a.557.557,0,0,0,.557.557H26.2V26.757a.557.557,0,0,0,.557.557H31.4a.557.557,0,0,0,.557-.557V15.426H36.12a.557.557,0,0,0,.557-.557l0-4.491a.557.557,0,0,0-.557-.557H31.956V7.194c0-1.263.3-1.9,1.946-1.9h2.386a.557.557,0,0,0,.557-.557V.563A.557.557,0,0,0,36.288.006Z" transform="translate(-22.077)" fill="#fff" />
                         </svg>
                     </a>
-                    <a href="{{ $social['facebook'] }}" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="27.314" height="27.314" viewBox="0 0 27.314 27.314">
+                    <a href="{{ $social['facebook'] }}" rel="noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="27.314" height="27.314" viewBox="0 0 27.314 27.314">
                             <defs>
                                 <clipPath id="clip-path">
                                     <rect width="27.314" height="27.314" fill="none" />
@@ -255,7 +255,7 @@
                                 </g>
                             </g>
                         </svg></a>
-                    <a href="{{ $social['twitter'] }}" target="_blank"><svg id="twitter" xmlns="http://www.w3.org/2000/svg" width="29.764" height="24.183" viewBox="0 0 29.764 24.183">
+                    <a href="{{ $social['twitter'] }}" rel="noreferrer target="_blank"><svg id="twitter" xmlns="http://www.w3.org/2000/svg" width="29.764" height="24.183" viewBox="0 0 29.764 24.183">
                             <g id="Group_165" data-name="Group 165" transform="translate(0)">
                                 <path id="Path_121" data-name="Path 121" d="M29.764,50.863a12.722,12.722,0,0,1-3.516.964,6.068,6.068,0,0,0,2.684-3.373,12.2,12.2,0,0,1-3.869,1.477A6.1,6.1,0,0,0,14.508,54.1,6.283,6.283,0,0,0,14.65,55.5,17.272,17.272,0,0,1,2.072,49.112a6.1,6.1,0,0,0,1.875,8.155,6.026,6.026,0,0,1-2.757-.752v.067a6.13,6.13,0,0,0,4.889,6,6.09,6.09,0,0,1-1.6.2,5.4,5.4,0,0,1-1.155-.1,6.16,6.16,0,0,0,5.7,4.251,12.261,12.261,0,0,1-7.566,2.6A11.427,11.427,0,0,1,0,69.445a17.178,17.178,0,0,0,9.361,2.738c11.229,0,17.367-9.3,17.367-17.364,0-.27-.009-.53-.022-.789A12.173,12.173,0,0,0,29.764,50.863Z" transform="translate(0 -48)" fill="#fff" />
                             </g>

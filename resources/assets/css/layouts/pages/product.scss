@@ -600,3 +600,11 @@ div.sms {
         }
     }
 }
+
+section.page div.color{position:relative;padding:0;margin:15px 0 0;}
+section.page div.color strong{font-family:'OpenSansSemiBold';color:#000;font-weight:400;}
+section.page div.color a{width:30px;height:30px;display:inline-block;position:relative;border:1px solid #DEDEDE;text-indent:-9999px;vertical-align:middle;padding:0;margin:5px 5px 0 0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
+section.page div.color a:hover{opacity:.5;}
+section.page div.color #cresult {font-size: 14px !important}
+section.page div.color #setcolor {font-family:'OpenSanslight'; font-size: 14px !important}
+

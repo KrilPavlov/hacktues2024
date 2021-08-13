@@ -64,11 +64,11 @@
             <a href="{{ route('terms') }}" itemprop="url"><span itemprop="name">Общи условия</span></a>
             <a href="{{ route('cookies') }}" itemprop="url"><span itemprop="name">Бисквитки</span></a>
             <a href="{{ route('privacy_policy') }}" itemprop="url"><span itemprop="name">Политика на поверителност</span></a>
-            <a href="https://ec.europa.eu/consumers/odr/main/index.cfm?event=main.home2.show&amp;lng=BG" target="_blank" itemprop="url"><span itemprop="name">Online решаване на спорове</span></a>
+            <a href="https://ec.europa.eu/consumers/odr/main/index.cfm?event=main.home2.show&amp;lng=BG" rel="noreferrer" target="_blank" itemprop="url"><span itemprop="name">Online решаване на спорове</span></a>
         </div>
         <div class="clear"></div>
         <div class="small">
-            <div class="title">Последвайте ни в</div><a href="//www.facebook.com/MaxAuto24/" target="_blank" class="facebook">Facebook</a><a href="//twitter.com/MaxAuto24" target="_blank" class="twitter">Twitter</a><a href="//www.instagram.com/maxauto24com/" target="_blank" class="instagram">Instagram</a>
+            <div class="title">Последвайте ни в</div><a href="//www.facebook.com/MaxAuto24/" rel="noreferrer" target="_blank" class="facebook">Facebook</a><a href="//twitter.com/MaxAuto24" rel="noreferrer"  target="_blank" class="twitter">Twitter</a><a href="//www.instagram.com/maxauto24com/" rel="noreferrer" target="_blank" class="instagram">Instagram</a>
         </div>
         <div class="long">
             <div class="title">Може да платите с</div>
@@ -91,7 +91,7 @@
                 <p>Доставяме с:</p><span class="googleplay clever-link" data-link="//www.speedy.bg">Speedy</span><span class="appstore clever-link" data-link="//www.econt.com">EKONT</span>
             </div>
             <div class="copyright"><strong><span itemprop="copyrightYear">2021</span> © <span itemprop="copyrightHolder" itemscope="" itemtype="http://schema.org/Organization"><span itemprop="name">MaxAuto24</span></span></strong>Всички права запазени. <em>BG126622996</em></div>
-            <a href="#" target="_blank" class="ssl">Comodo SSL защита на сайта</a>
+            <a href="#" rel="noreferrer" target="_blank" class="ssl">Comodo SSL защита на сайта</a>
             <div class="cleall"></div>
         </span>
     </div>

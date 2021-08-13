@@ -108,6 +108,17 @@
                     <div class="clear"></div>
                 </div>
                 @endif
+
+
+                <div class="color">
+                    <input type="hidden" id="color" rel="0">
+                    <strong id="cresult">Цвят: </strong> <span id="setcolor"></span><br><meta itemprop="color" content="Сив">		
+                    <a dir="768" rel="Сив" rev="0" style="background-color:#858285;"></a><meta itemprop="color" content="Син">		
+                    <a dir="769" rel="Син" rev="0" style="background-color:#2f00ff;"></a><meta itemprop="color" content="Черен">		
+                    <a dir="2131" rel="Черен" rev="0" style="background-color:#000000;"></a><meta itemprop="color" content="Червен">		
+                    <a dir="2132" rel="Червен" rev="0" style="background-color:#ff0000;"></a><div class="clear"></div>
+                </div>
+                
                 @if($item->text)
                 <div class="description">{{ $item->text }}</div>
                 @endif
