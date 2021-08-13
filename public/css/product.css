@@ -2137,6 +2137,10 @@ section.page div.color a {
   transition: all 0.3s ease-in-out;
 }
 
+section.page div.color a.active {
+  border-color: red;
+}
+
 section.page div.color a:hover {
   opacity: 0.5;
 }
