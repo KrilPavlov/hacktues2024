@@ -3,7 +3,7 @@
     <div class="single-item">
         <div>
             <div class="image-container">
-                <img src="{{ asset('images/cart-image.png') }}" alt="">
+                <img src="{{ asset('images/cart-image.png') }}" alt="Cart">
             </div>
             <div class="details">
                 <p>Комплект Ветробрани за BMW x3 e83 5 врати (2003-2010) - 4 броя в комплект</p>
@@ -17,7 +17,7 @@
     <div class="single-item">
         <div>
             <div class="image-container">
-                <img src="{{ asset('images/cart-image.png') }}" alt="">
+                <img src="{{ asset('images/cart-image.png') }}" alt="Cart">
             </div>
             <div class="details">
                 <p>Комплект Ветробрани за BMW x3 e83 5 врати (2003-2010) - 4 броя в комплект</p>
@@ -31,7 +31,7 @@
     <div class="single-item">
         <div>
             <div class="image-container">
-                <img src="{{ asset('images/cart-image.png') }}" alt="">
+                <img src="{{ asset('images/cart-image.png') }}" alt="Cart">
             </div>
             <div class="details">
                 <p>Комплект Ветробрани за BMW x3 e83 5 врати (2003-2010) - 4 броя в комплект</p>

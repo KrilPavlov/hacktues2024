@@ -1,1 +1,1095 @@
-(()=>{var e,s={8454:()=>{var e,s,r,o,a,l;$.ajaxSetup({headers:{"X-CSRF-TOKEN":$('meta[name="csrf-token"]').attr("content")}}),$(document).ready((function(){function e(){"use strict";var e=!1,s=$("#call").attr("dir"),r=$("#person").val(),o=$("#sms").val(),a=Array();$("#color").length>0&&a.push($("#color").val()),$("input.types").length>0&&$("input.types").each((function(){a.push($(this).val())})),""===r||null==r||"undefined"===r?(e=!0,$("#person").addClass("error")):$("#person").removeClass("error"),""===o||null==o||"undefined"===o?(e=!0,$("#sms").addClass("error")):$("#sms").removeClass("error"),e?$("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(c+"Моля, корегирайте възникналите грешки!"):($("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(t+"Моля, изчакайте ..."),$.ajax({url:l+"orders/fast",type:"POST",data:{id:s,person:r,number:o,options:JSON.stringify(a)},success:function(e){"success"===e?($("#person,#sms").val(""),fbq("track","Purchase",{content_ids:[s],content_type:"product",value:$("#price").val(),currency:"BGN"}),$("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("success").html(i+"Приета, очаквайте свързване от оператор!")):$("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(c+"Възникна грешка, моля опитайте отново!")},error:function(){$("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(c+"Възникна грешка, моля опитайте отново!")}})),$.fancybox.update()}$((function(){$(".lazy").Lazy()})),$("input").keyup((function(){""!=$(this).val()?$(".autocomplete").addClass("show"):$(".autocomplete").removeClass("show")})),$(".form-group input, textarea").focusout((function(){""!=$(this).val()?$(this).addClass("has-content"):$(this).removeClass("has-content")})),$(".basket-btn").on("click",(function(){$(".basket").toggleClass("show")})),$(".basket-btn-m").on("click",(function(){$(".basket").toggleClass("show"),$("body").toggleClass("open-dropdown-m")})),$(".close").on("click",(function(){$(".basket").removeClass("show"),$("body").removeClass("open-dropdown-m")})),$(".loggedin-con").on("click",(function(){$(this).toggleClass("show")})),$(".loggedin").on("click",(function(){$(this).toggleClass("show")})),$(".burgur-menu").on("click",(function(){$("nav").toggleClass("active")})),$(".burgur-menu").on("click",(function(){$("header").toggleClass("active"),$("body").toggleClass("open-dropdown-m")})),$(".cat-cont").on("click",(function(){$(this).toggleClass("active")})),$(".close-category").on("click",(function(){$(".cat-cont").removeClass("active")})),$(".category").on("click",(function(){$(this).toggleClass("active")})),$("#more").on("click",(function(){$(this).toggleClass("active"),$("#all.content").toggleClass("active")})),$("#scount").on("click",(function(){$("#content.content").toggleClass("active")})),$("#morecatdesc").on("click",(function(){$(".categorydescription").toggleClass("cut"),$(".hide-mes").toggleClass("hide"),$(".show-mes").toggleClass("show")})),$("#morebrands").on("click",(function(){$(".height.brands").toggleClass("cut"),$(".hide-m-b").toggleClass("hide"),$(".show-m-b").toggleClass("show")})),$("#moremodels").on("click",(function(){$(".height.models").toggleClass("cut"),$(".hide-m-m").toggleClass("hide"),$(".show-m-m").toggleClass("show")})),$("#morecategories").on("click",(function(){$(".height.category").toggleClass("cut"),$(".hide-m-c").toggleClass("hide"),$(".show-m-c").toggleClass("show")})),$("#showmore").on("click",(function(){$(this).prev().toggleClass("cut"),$(this).toggleClass("show")})),$(".height.filter").each((function(){$(this).height()>250?$(this).addClass("cut"):$(this).next().toggleClass("hide")})),$("a.filters").on("click",(function(){$("aside#filters").toggleClass("show")})),$("input[name=type]").change((function(){1==$("input[name=type]:checked").val()?$("#company, #vat").show():$("#company, #vat").hide()})),$(document).on("click","#addresend",(function(){$("#addresadd").is(":hidden")?$("#addresadd").animate({height:"toggle"}):document.getElementById("add-address-form").submit()})),$("a.remove").length>0&&$(document).on("click","a.remove",(function(){var e=$(this).attr("rev"),s=$(this).attr("rel");swal({title:"Сигурни ли сте?",text:"Няма да може да го възтановите след изтриването!",type:"warning",showCancelButton:!0,confirmButtonColor:"#2bae21",confirmButtonText:"Да, сигурен съм!",cancelButtonText:"Не, сгреших!",closeOnConfirm:!1},(function(){$.ajax({url:l+"profil/adresi/delete/"+s+"/"+e,type:"POST",data:{operation:"delete",_method:"DELETE",id:e,type:s},success:function(e){"success"==e?window.location.reload(!0):swal({title:"Грешка!",text:"Моля, опитайте отново.",type:"error",showCancelButton:!1,showConfirmButton:!1,allowOutsideClick:!0})},error:function(){swal({title:"Грешка!",text:"Моля, опитайте отново.",type:"error",showCancelButton:!1,showConfirmButton:!1,allowOutsideClick:!0})}})}))})),$("#call").length>0&&($(document).on("click","#call",(function(){var s=!1;if($("#color").length>0){var r=$("#color").val();""==r||null==r||null==r||"undefined"==r||0==r||"0"==r?(s=!0,$("#cresult").css("color","#c30027")):$("#cresult").css("color","#000000")}$("input.types").length>0&&$("input.types").each((function(){var e="#name"+$(this).attr("data-id").replace("#",""),r=$(this).val();""==r||null==r||null==r||"undefined"==r||0==r||"0"==r?(s=!0,$(e).css("color","#c30027")):$(e).css("color","#000000")})),s?$("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(c+"Моля, отстранете възникналите грешки!"):($("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(t+"Моля изчакайте ..."),$.fancybox.open({src:'<div class="sms"><div class="title">Бърза поръчка</div>Въведете Вашия телефон, кликнете върху бутона Поръчай и ние ще Ви се обадим!<br /><input type="text" id="person" placeholder="Вашето име" /><input type="text" id="sms" placeholder="Телефон за връзка" /><span id="smsresult"></span><a id="now" class="btn">Поръчай</a></div>',type:"html",opts:{afterLoad:function(){$("#result").removeClass("error").removeClass("loading").removeClass("success").html("")}}})),$("#sms").keypress((function(s){13===s.which&&e()}))})),$(document).on("click","#now",e)),$("a.forgot").length>0&&$(document).on("click","a.forgot",(function(){$("#forgot").is(":hidden")&&($("#forgot").animate({height:"toggle"}),$("a.forgot").animate({opacity:0}))})),$("a.regist").on("click",(function(){$("#registration").is(":hidden")&&$("#registration").animate({height:"toggle"}),$(this).toggleClass("hide"),$("a.acc").toggleClass("show")})),$(".social-link").length>0&&$(".social-link").click((function(){return window.open($(this).data("link"),"_blank"),!1})),$("a.question").length>0&&$(document).on("click","a.question",(function(){$(this).hasClass("active")?$(this).removeClass("active").next().slideUp("normal"):$(this).addClass("active").next().slideDown("normal")}));var s=document.querySelector(".menu-btn"),r=!1;s.addEventListener("click",(function(){r?(s.classList.remove("open"),r=!1):(s.classList.add("open"),r=!0)}));var o=$(".container").css("margin-left");if($(".slogan-cont").css("left",o),$(".slider").ready((function(){$(".hero .slick-dots").css("left",o)})),$(document).on("click","body",(function(e){0===$(e.target).closest(".basket, .basket-btn-m, .basket-btn").length&&$(".basket").hasClass("show")&&($(".basket").removeClass("show"),$(window).width()<767&&$("body").toggleClass("open-dropdown-m")),0===$(e.target).closest(".autocomplete, .search-input").length&&$(".autocomplete").hasClass("show")&&$(".autocomplete").removeClass("show")})),$(document).on("click","body",(function(e){0===$(e.target).closest(".loggedin, .account-dropdown").length&&$(".loggedin").hasClass("show")&&$(".loggedin").removeClass("show")})),$("select, input").change((function(){""!=$(this).val()?$(this).parent().addClass("has-content"):$(this).removeClass("has-content")})),$(".hover-con-cat").hover((function(){$("body").toggleClass("open-dropdown"),$("html").toggleClass("open-dropdown")})),$(".basket").hover((function(){$(window).width()>767&&($("body").toggleClass("open-dropdown"),$("html").toggleClass("open-dropdown"))})),$("#theme").on("change",(function(){$("#theme").length>0&&$(".slct").removeClass("hide")})),$("#theme").on("change",(function(){$("#subject").html(""),$("#other").addClass("hide");var e=$(this).val();if($(".slct").removeClass("hide"),1==e)var s={0:"Детайли относно темата",1:"Запитване за продукт",2:"Промоционални продукти",3:"Нови продукти",4:"Поръчване на продукт",other:"Друго"};else if(2==e)s={0:"Детайли относно темата",1:"Запитване за поръчка",2:"Запитване за доставка",3:"Проблем с поръчка",4:"Проблем с доставка",other:"Друго"};else if(3==e)s={0:"Детайли относно темата",1:"Проблеми с профила",2:"Закриване на профил",3:"Откраднат профил",4:"Помощ за профила",other:"Друго"};else if(4==e)s={0:"Детайли относно темата",1:"Повреден продукт",2:"Объркан продукт",3:"Замяна на продукт",4:"Връщане на продукт",other:"Друго"};else if(5==e)s={0:"Детайли относно темата",1:"С продуктите",2:"С поръчка",3:"С профила",4:"Със сайта",other:"Друго"};else $("#subject").parent(".slct").addClass("hide"),$("#other").addClass("hide");$.each(s,(function(e,s){$("#subject").append("<option value="+e+">"+s+"</option>")}))})),$("#subject").length>0&&$(document).on("change","#subject",(function(){"other"===$(this).val()?$("#other").removeClass("hide"):$("#other").addClass("hide")})),$(".tabs").length>0){var a=$(".content").length>0?$(".content:first").attr("data-id"):"";a.length>0?$("#lastab").length>0?actualWidth>800&&$("#tabtn"+a).addClass("select"):$("#tabtn"+a).addClass("select"):$("#lastab").length>0?actualWidth>800&&$(".tabs a:first").addClass("select"):$(".tabs a:first").addClass("select"),$("#lastab").length>0?actualWidth>800&&$(".content:first").show():$(".content:first").show(),$(".tabs a").click((function(){return $(".tabs a").removeClass("select"),$(".content").hide(),$(this).addClass("select"),$($(this).attr("href")).fadeIn(),!1}))}$(".slider-products").slick({nextArrow:'<div class="arrow-con next"><i class="arrow right"></i> </div>',prevArrow:'<div class="arrow-con prev"><i class="arrow left"></i> </div>',dots:!0}),$(".slider").slick({slidesToShow:1,slidesToScroll:1,arrows:!0,infinite:!1,fade:!0,dots:!0,nextArrow:'<div class="arrow-con next"><i class="arrow right"></i> </div>',prevArrow:'<div class="arrow-con prev"><i class="arrow left"></i> </div>'}),$(".brands-carousel").slick({slidesToShow:3,slidesToScroll:3,dots:!0,arrows:!1,focusOnSelect:!0,responsive:[{breakpoint:1025,settings:{slidesToShow:2,slidesToScroll:2}},{breakpoint:769,settings:{slidesToShow:2,slidesToScroll:2}},{breakpoint:567,settings:{slidesToShow:1,slidesToScroll:1}}]}),$(".cars-carousel").slick({slidesToShow:9,slidesToScroll:3,arrows:!0,infinite:!1,centralMode:!0,nextArrow:'<div class="arrow-con next"><i class="arrow right"></i> </div>',prevArrow:'<div class="arrow-con prev"><i class="arrow left"></i> </div>',responsive:[{breakpoint:1024,settings:{slidesToShow:6,slidesToScroll:3}},{breakpoint:768,settings:{slidesToShow:6,slidesToScroll:3}},{breakpoint:567,settings:{slidesToShow:3,slidesToScroll:3}}]}),$("#lsend").length>0&&($(document).on("click","#lsend",d),$("#user, #pass").keypress((function(e){13==e.which&&d()}))),$("#psend").length>0&&$(document).on("click","#psend",(function(){"use strict";var e=$("#email").val();""===e||null==e||"undefined"===e?($("#email").removeClass("error").addClass("error"),$("#fresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(c+"Моля, въведете вашият e-mail адрес!")):e.indexOf("@")<1||e.lastIndexOf(".")<e.indexOf("@")+2||e.lastIndexOf(".")+2>=e.length?($("#email").removeClass("error").addClass("error"),$("#fresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(c+"Въведете коректен e-mail адрес!")):($("#email").removeClass("error"),$("#fresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(t+"Моля, изчакайте ..."),$.ajax({url:l+"forgot-password",type:"POST",data:{mail:e},success:function(e){"success"===e?($("#email").val(""),$("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("success").html(i+"Паролата Ви е сменена и изпратена успешно!")):$("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(c+"Възникна грешка, моля опитайте отново!")},error:function(){$("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(c+"Възникна грешка, моля опитайте отново!")}}))})),$("div.sigin a.button").length>0&&($(document).on("click","div.sigin a.button.acc",m),$("#name, #mail, #phone, #password, #again").keypress((function(e){13==e.which&&m()})));var l=document.location.protocol+"//"+self.location.hostname+(location.port?":"+location.port+"/":"/"),t='<img src="'+l+'Images/Icons/load.gif" width="16px" height="16px"  alt="Зареждане ..." />',n='<img src="'+l+'Images/Icons/send.gif" width="16px" height="16px" alt="Зареждане ..." />',c='<img src="'+l+'images/error.png" width="18px" height="16px" alt="Грешка: " />',i='<img src="'+l+'images/success.png" width="18px" height="16px" alt="Успех: " />';function d(){var e=!1,s=$("#user").val(),r=$("#pass").val();""===s||null==s||"undefined"===s||s.indexOf("@")<1||s.lastIndexOf(".")<s.indexOf("@")+2||s.lastIndexOf(".")+2>=s.length?(e=!0,$("#user").addClass("error")):$("#user").removeClass("error"),""===r||null==r||"undefined"===r?(e=!0,$("#pass").addClass("error")):$("#pass").removeClass("error"),e?$("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(c+"Моля, коригирайте възникналите грешки!"):($("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(t+"Моля изчакайте ..."),$.ajax({url:l+"login",type:"POST",data:{type:"Login",mail:s,pass:r},success:function(e){"success"==e?window.location.reload(!0):$("#lresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(c+"Възникна грешка, моля опитайте отново!")},error:function(){$("#lresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(c+"Възникна грешка, моля опитайте отново!")}}))}function m(){if($("#registration").is(":hidden"))$("#registration").animate({height:"toggle"}),$(this).html("Създай акаунт");else{var e=!1,s=$("#name").val(),r=$("#mail").val(),o=$("#phone").val(),a=$("#password").val(),n=$("#again").val();""===s||null==s||"undefined"===s?(e=!0,$("#name").addClass("error")):$("#name").removeClass("error"),""===r||null==r||"undefined"===r||r.indexOf("@")<1||r.lastIndexOf(".")<r.indexOf("@")+2||r.lastIndexOf(".")+2>=r.length?(e=!0,$("#mail").addClass("error")):$("#mail").removeClass("error"),""===o||null==o||"undefined"===o?(e=!0,$("#phone").addClass("error")):$("#phone").removeClass("error"),""===a||null==a||"undefined"===a?(e=!0,$("#password").addClass("error")):$("#password").removeClass("error"),""===n||null==n||"undefined"===n?(e=!0,$("#again").addClass("error")):$("#again").removeClass("error"),a.length>0&&n.length>0&&(a!==n?(e=!0,$("#password").addClass("error"),$("#again").addClass("error")):($("#password").removeClass("error"),$("#again").removeClass("error"))),e?$("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(c+"Моля, коригирайте възникналите грешки!"):($("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(t+"Моля изчакайте ..."),$.ajax({url:l+"register",type:"POST",data:{name:s,mail:r,phone:o,password:a,newsletter:$("#subscrib").is(":checked")?"add":""},success:function(e){"success"===e?(fbq("track","CompleteRegistration",{value:0,currency:"EUR",content_name:"Signup",status:"complete"}),window.location.reload(!0)):$("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html("registered"===e?c+"Вече имате създаден профил в нашия сайт!":c+"Възникна грешка, моля опитайте отново!")},error:function(){$("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(c+"Възникна грешка, моля опитайте отново!")}}))}$("#edit").length>0&&($(document).on("click","#edit",u),$("#name, #surname, #mail, #phone").keypress((function(e){13===e.which&&u()})))}function u(){"use strict";var e=!1,s=$("#name").val(),r=$("#surname").val(),o=$("#mail").val(),a=$("#phone").val();""===s||null==s||"undefined"===s?(e=!0,$("#name").addClass("error")):$("#name").removeClass("error"),""===o||null==o||"undefined"===o||o.indexOf("@")<1||o.lastIndexOf(".")<o.indexOf("@")+2||o.lastIndexOf(".")+2>=o.length?(e=!0,$("#mail").addClass("error")):$("#mail").removeClass("error"),""===a||null==a||"undefined"===a?(e=!0,$("#phone").addClass("error")):$("#phone").removeClass("error"),e?$("#cresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(c+"Моля, корегирайте възникналите грешки!"):($("#cresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(t+"Моля, изчакайте ..."),$.ajax({url:l+"Functions/Requests/edit.php",type:"POST",data:{name:s,surname:r,mail:o,phone:a},success:function(e){"success"===e?$("#cresult").removeClass("error").removeClass("loading").removeClass("success").addClass("success").html(i+"Вашите данни са успешно редактирани!"):$("#cresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html("registered"===e?c+"Въведеният e-mail се използва от друг потребител!":c+"Грешка, моля опитайте отново!")},error:function(){$("#cresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(c+"Грешка, моля опитайте отново!")}}))}function h(){"use strict";var e=!1,s=$("#newsletter").val();""===s&&null===s&&void 0===s&&"undefined"===s||s.indexOf("@")<1||s.lastIndexOf(".")<s.indexOf("@")+2||s.lastIndexOf(".")+2>=s.length?(e=!0,$("#newsletter").addClass("error")):$("#newsletter").removeClass("error"),e?$("#nresults").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(c+"Моля, корегирайте възникналите грешки!"):($("#nresults").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(n+"Моля, изчакайте ..."),$.ajax({url:l+"newsletter",type:"POST",data:{mail:s},success:function(e){"success"===e?($("#newsletter").val(""),$("#nresults").removeClass("error").removeClass("loading").removeClass("success").addClass("success").html(i+"Успешно записване за е-бюлетин!")):$("#nresults").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html("duplicate"===e?c+"Вече сте записан за е-бюлетин!":c+"Грешка, моля опитайте отново!")},error:function(){$("#nresults").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(c+"Грешка, моля опитайте отново!")}}))}function v(){var e=!1,s=$("#theme").val(),r=$("#subject").val(),o=$("#other").val(),a=$("#name").val(),l=($("#company").val(),$("#phone").val(),$("#email").val()),t=($("#state").val(),$("#city").val(),$("#zip").val(),$("#address").val(),$("#text").val());""===s||null==s||"undefined"===s?(e=!0,$("#theme").parent(".slct").addClass("error")):$("#theme").parent(".slct").removeClass("error"),""===r||null==r||"undefined"===r||0===r||"0"===r?(e=!0,$("#subject").parent(".slct").addClass("error")):$("#subject").parent(".slct").removeClass("error"),"other"===r&&(""===o||null==o||"undefined"===o||0===o||"0"===o?(e=!0,$("#other").addClass("error")):$("#other").removeClass("error")),""===a||null==a||"undefined"===a?(e=!0,$("#name").addClass("error")):$("#name").removeClass("error"),""===l||null==l||"undefined"===l||l.indexOf("@")<1||l.lastIndexOf(".")<l.indexOf("@")+2||l.lastIndexOf(".")+2>=l.length?(e=!0,$("#email").addClass("error")):$("#email").removeClass("error"),""===t||null==t||"undefined"===t?(e=!0,$("#text").addClass("error")):$("#text").removeClass("error"),$("#accept").is(":checked")?$("#accept").parent(".checkbox").removeClass("error"):(e=!0,$("#accept").parent(".checkbox").addClass("error")),""==grecaptcha.getResponse()?(e=!0,$("#scode").css("color","#c30027")):$("#scode").css("color","#222222"),e?$("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(c+"Моля коригирайте възникналите грешки!"):($("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(n+"Моля изчакайте ..."),$("#contactform").submit())}function C(){var e=!1,s=$("input[name=reason]:checked").val(),r=$("#name").val(),o=$("#company").val(),a=$("#phone").val(),n=$("#mail").val(),d=$("#date").val(),m=$("#number").val(),u=$("#item").val(),h=$("#codenumber").val(),v=$("#text").val();""===s||null==s||"undefined"===s?(e=!0,$("#reason").css("color","#c30027")):$("#reason").css("color","#111111"),""===r||null==r||"undefined"===r?(e=!0,$("#name").addClass("error")):$("#name").removeClass("error"),""===a||null==a||"undefined"===a?(e=!0,$("#phone").addClass("error")):$("#phone").removeClass("error"),""===n||null==n||"undefined"===n||n.indexOf("@")<1||n.lastIndexOf(".")<n.indexOf("@")+2||n.lastIndexOf(".")+2>=n.length?(e=!0,$("#mail").addClass("error")):$("#mail").removeClass("error"),""===d||null==d||"undefined"===d?(e=!0,$("#date").addClass("error")):$("#date").removeClass("error"),""===m||null==m||"undefined"===m?(e=!0,$("#number").addClass("error")):$("#number").removeClass("error"),""===u||null==u||"undefined"===u?(e=!0,$("#item").addClass("error")):$("#item").removeClass("error"),""===h||null==h||"undefined"===h?(e=!0,$("#codenumber").addClass("error")):$("#codenumber").removeClass("error"),""===v||null==v||"undefined"===v?(e=!0,$("#text").addClass("error")):$("#text").removeClass("error"),$("#accept").is(":checked")?$("#accept").parent(".checkbox").removeClass("error"):(e=!0,$("#accept").parent(".checkbox").addClass("error")),""==grecaptcha.getResponse()?(e=!0,$("#captcha").css("color","#c30027")):$("#captcha").css("color","#222222"),e?$("#result").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(c+"Моля, коригирайте възникналите грешки!"):($("#result").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(t+"Моля, изчакайте ..."),$.ajax({url:l+"Functions/Requests/guaranty.php",type:"POST",data:{reason:s,name:r,company:o,phone:a,mail:n,date:d,number:m,item:u,code:h,text:v},success:function(e){$("#result").removeClass("error").removeClass("loading").removeClass("success"),"success"===e?($("#name, #company, #phone, #mail, #date, #number, #item, #codenumber, #text").removeClass("error").val(""),$("#accept").prop("checked",!1),$("#result").addClass("success").html(i+"Заявката за връщане на закупения продукт е изпратена успешно!")):$("result").addClass("error").html(c+"Възникна грешка, моля опитайте отново!")},error:function(){$("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(c+"Възникна грешка, моля опитайте отново!")}}))}$(document).on("click","a.like",(function(){var e=$(this).attr("rev"),s=$(this).attr("data-name");$(this).removeClass("yes").removeClass("no").html(t),$.ajax({url:l+"items/like",type:"POST",data:{id:e},success:function(r){"no"==r||"yes"==r?"yes"==r?($("a.like").removeClass("yes").removeClass("no").addClass(r).html("<em></em>Продуктът е харесан"),fbq("track","AddToWishlist",{content_name:s,content_ids:[e],content_type:"product"})):$("a.like").removeClass("yes").removeClass("no").addClass(r).html("<em></em>Харесай продукта"):swal({title:"Грешка!",text:"Моля, опитайте отново.",type:"error",showCancelButton:!1,showConfirmButton:!1,allowOutsideClick:!0})},error:function(){swal({title:"Грешка!",text:"Моля, опитайте отново.",type:"error",showCancelButton:!1,showConfirmButton:!1,allowOutsideClick:!0})}})})),$("#newsletter").keypress((function(e){13===e.which&&h()})),$(document).on("click","#nsend",h),$(document).on("click","#csend",v),$("#theme, #subject, #other, #name, #company, #phone, #email, #state, #city, #zip, #address").keypress((function(e){13==e.which&&v()})),$("#gsend").length>0&&($(document).on("click","#gsend",C),$("#name, #company, #phone, #mail, #date, #number, #item, #codenumber, #text").keypress((function(e){13==e.which&&C()})))})),$("#color").length>0&&$(document).on("click","div.color a",(function(){$("#color").val($(this).attr("dir")).attr("rel",$(this).attr("rev")>0?$(this).attr("rev"):0),$("#setcolor").html($(this).attr("rel")),$("div.color a").removeClass("active"),$(this).addClass("active"),calculatePrice()})),window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","UA-23386526-23"),e=window,s=document,r="script",e.fbq||(o=e.fbq=function(){o.callMethod?o.callMethod.apply(o,arguments):o.queue.push(arguments)},e._fbq||(e._fbq=o),o.push=o,o.loaded=!0,o.version="2.0",o.queue=[],(a=s.createElement(r)).async=!0,a.src="https://connect.facebook.net/en_US/fbevents.js",(l=s.getElementsByTagName(r)[0]).parentNode.insertBefore(a,l)),fbq("init","872783643158228"),fbq("track","PageView")},1316:()=>{},116:()=>{},6815:()=>{},3334:()=>{},6087:()=>{},6091:()=>{},1415:()=>{},3660:()=>{},2114:()=>{},8441:()=>{},162:()=>{},1790:()=>{},2441:()=>{},727:()=>{},6081:()=>{},2696:()=>{}},r={};function o(e){var a=r[e];if(void 0!==a)return a.exports;var l=r[e]={exports:{}};return s[e](l,l.exports,o),l.exports}o.m=s,e=[],o.O=(s,r,a,l)=>{if(!r){var t=1/0;for(i=0;i<e.length;i++){for(var[r,a,l]=e[i],n=!0,c=0;c<r.length;c++)(!1&l||t>=l)&&Object.keys(o.O).every((e=>o.O[e](r[c])))?r.splice(c--,1):(n=!1,l<t&&(t=l));n&&(e.splice(i--,1),s=a())}return s}l=l||0;for(var i=e.length;i>0&&e[i-1][2]>l;i--)e[i]=e[i-1];e[i]=[r,a,l]},o.o=(e,s)=>Object.prototype.hasOwnProperty.call(e,s),(()=>{var e={870:0,379:0,644:0,112:0,761:0,170:0,767:0,827:0,662:0,680:0,246:0,532:0,930:0,518:0,915:0,475:0,288:0};o.O.j=s=>0===e[s];var s=(s,r)=>{var a,l,[t,n,c]=r,i=0;for(a in n)o.o(n,a)&&(o.m[a]=n[a]);if(c)var d=c(o);for(s&&s(r);i<t.length;i++)l=t[i],o.o(e,l)&&e[l]&&e[l][0](),e[t[i]]=0;return o.O(d)},r=self.webpackChunk=self.webpackChunk||[];r.forEach(s.bind(null,0)),r.push=s.bind(null,r.push.bind(r))})(),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(8454))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(2441))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(727))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(6081))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(2696))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(1316))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(116))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(6815))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(3334))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(6087))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(6091))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(1415))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(3660))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(2114))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(8441))),o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(162)));var a=o.O(void 0,[379,644,112,761,170,767,827,662,680,246,532,930,518,915,475,288],(()=>o(1790)));a=o.O(a)})();
+/******/ (() => { // webpackBootstrap
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "./resources/assets/js/globals.js":
+/*!****************************************!*\
+  !*** ./resources/assets/js/globals.js ***!
+  \****************************************/
+/***/ (() => {
+
+$.ajaxSetup({
+  headers: {
+    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+  }
+});
+$(document).ready(function () {
+  $(function () {
+    $('.lazy').Lazy();
+  }); // Form
+
+  $("input").keyup(function () {
+    if ($(this).val() != "") {
+      $('.autocomplete').addClass('show');
+    } else {
+      $('.autocomplete').removeClass('show');
+    }
+  }); // Input labels
+
+  $(".form-group input, textarea").focusout(function () {
+    if ($(this).val() != "") {
+      $(this).addClass("has-content");
+    } else {
+      $(this).removeClass("has-content");
+    }
+  }); // Toggle classes
+
+  $(".basket-btn").on("click", function () {
+    $(".basket").toggleClass('show');
+  });
+  $(".basket-btn-m").on("click", function () {
+    $(".basket").toggleClass('show');
+    $('body').toggleClass('open-dropdown-m');
+  });
+  $(".close").on("click", function () {
+    $(".basket").removeClass('show');
+    $('body').removeClass('open-dropdown-m');
+  });
+  $(".loggedin-con").on("click", function () {
+    $(this).toggleClass('show');
+  });
+  $(".loggedin").on("click", function () {
+    $(this).toggleClass('show');
+  });
+  $(".burgur-menu").on("click", function () {
+    $('nav').toggleClass('active');
+  });
+  $(".burgur-menu").on("click", function () {
+    $('header').toggleClass('active');
+    $('body').toggleClass('open-dropdown-m');
+  });
+  $(".cat-cont").on("click", function () {
+    $(this).toggleClass('active');
+  });
+  $(".close-category").on("click", function () {
+    $(".cat-cont").removeClass('active');
+  });
+  $(".category").on("click", function () {
+    $(this).toggleClass('active');
+  });
+  $("#more").on("click", function () {
+    $(this).toggleClass('active');
+    $("#all.content").toggleClass('active');
+  });
+  $("#scount").on("click", function () {
+    $("#content.content").toggleClass('active');
+  }); // Aside filters listing page
+
+  $("#morecatdesc").on("click", function () {
+    $(".categorydescription").toggleClass('cut');
+    $('.hide-mes').toggleClass('hide');
+    $('.show-mes').toggleClass('show');
+  });
+  $("#morebrands").on("click", function () {
+    $('.height.brands').toggleClass('cut');
+    $('.hide-m-b').toggleClass('hide');
+    $('.show-m-b').toggleClass('show');
+  });
+  $("#moremodels").on("click", function () {
+    $('.height.models').toggleClass('cut');
+    $('.hide-m-m').toggleClass('hide');
+    $('.show-m-m').toggleClass('show');
+  });
+  $("#morecategories").on("click", function () {
+    $('.height.category').toggleClass('cut');
+    $('.hide-m-c').toggleClass('hide');
+    $('.show-m-c').toggleClass('show');
+  });
+  $("#showmore").on("click", function () {
+    $(this).prev().toggleClass('cut');
+    $(this).toggleClass('show');
+  }); // Dynamic filters
+
+  $(".height.filter").each(function () {
+    if ($(this).height() > 250) {
+      $(this).addClass('cut');
+    } else {
+      $(this).next().toggleClass('hide');
+    }
+  }); // Filter on mobile
+
+  $("a.filters").on("click", function () {
+    $('aside#filters').toggleClass('show');
+  });
+
+  function sendAddres() {
+    document.getElementById('add-address-form').submit();
+  } // Profile address edit
+
+
+  $("input[name=type]").change(function () {
+    1 == $("input[name=type]:checked").val() ? $("#company, #vat").show() : $("#company, #vat").hide();
+  });
+  $(document).on("click", "#addresend", function () {
+    $("#addresadd").is(":hidden") ? $("#addresadd").animate({
+      height: "toggle"
+    }) : sendAddres();
+  });
+
+  if ($("a.remove").length > 0) {
+    $(document).on("click", "a.remove", function () {
+      var a = $(this).attr("rev"),
+          b = $(this).attr("rel");
+      swal({
+        title: "\u0421\u0438\u0433\u0443\u0440\u043D\u0438 \u043B\u0438 \u0441\u0442\u0435?",
+        text: "\u041D\u044F\u043C\u0430 \u0434\u0430 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0433\u043E \u0432\u044A\u0437\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 \u0441\u043B\u0435\u0434 \u0438\u0437\u0442\u0440\u0438\u0432\u0430\u043D\u0435\u0442\u043E!",
+        type: "warning",
+        showCancelButton: !0,
+        confirmButtonColor: "#2bae21",
+        confirmButtonText: "\u0414\u0430, \u0441\u0438\u0433\u0443\u0440\u0435\u043D \u0441\u044A\u043C!",
+        cancelButtonText: "\u041D\u0435, \u0441\u0433\u0440\u0435\u0448\u0438\u0445!",
+        closeOnConfirm: !1
+      }, function () {
+        $.ajax({
+          url: siteDir + "profil/adresi/delete/" + b + "/" + a,
+          type: "POST",
+          data: {
+            operation: "delete",
+            _method: "DELETE",
+            id: a,
+            type: b
+          },
+          success: function success(a) {
+            "success" == a ? window.location.reload(!0) : swal({
+              title: "\u0413\u0440\u0435\u0448\u043A\u0430!",
+              text: "\u041C\u043E\u043B\u044F, \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E.",
+              type: "error",
+              showCancelButton: !1,
+              showConfirmButton: !1,
+              allowOutsideClick: !0
+            });
+          },
+          error: function error() {
+            swal({
+              title: "\u0413\u0440\u0435\u0448\u043A\u0430!",
+              text: "\u041C\u043E\u043B\u044F, \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E.",
+              type: "error",
+              showCancelButton: !1,
+              showConfirmButton: !1,
+              allowOutsideClick: !0
+            });
+          }
+        });
+      });
+    });
+  }
+
+  function sendSms() {
+    "use strict";
+
+    var a = !1,
+        b = $("#call").attr("dir"),
+        c = $("#person").val(),
+        d = $("#sms").val(),
+        e = Array();
+    $("#color").length > 0 && e.push($("#color").val()), $("input.types").length > 0 && $("input.types").each(function () {
+      e.push($(this).val());
+    }), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#person").addClass("error")) : $("#person").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#sms").addClass("error")) : $("#sms").removeClass("error"), a ? $("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+      url: siteDir + "orders/fast",
+      type: "POST",
+      data: {
+        id: b,
+        person: c,
+        number: d,
+        options: JSON.stringify(e)
+      },
+      success: function success(a) {
+        "success" === a ? ($("#person,#sms").val(""), fbq("track", "Purchase", {
+          content_ids: [b],
+          content_type: "product",
+          value: $("#price").val(),
+          currency: "BGN"
+        }), $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("success").html(successIcon + "\u041F\u0440\u0438\u0435\u0442\u0430, \u043E\u0447\u0430\u043A\u0432\u0430\u0439\u0442\u0435 \u0441\u0432\u044A\u0440\u0437\u0432\u0430\u043D\u0435 \u043E\u0442 \u043E\u043F\u0435\u0440\u0430\u0442\u043E\u0440!")) : $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      },
+      error: function error() {
+        $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      }
+    })), $.fancybox.update();
+  }
+
+  if ($("#call").length > 0) {
+    $(document).on("click", "#call", function () {
+      var a = !1;
+
+      if ($("#color").length > 0) {
+        var b = $("#color").val();
+        "" == b || null == b || void 0 == b || "undefined" == b || 0 == b || "0" == b ? (a = !0, $("#cresult").css("color", "#c30027")) : $("#cresult").css("color", "#000000");
+      }
+
+      $("input.types").length > 0 && $("input.types").each(function () {
+        var b = "#name" + $(this).attr("data-id").replace("#", ""),
+            c = $(this).val();
+        "" == c || null == c || void 0 == c || "undefined" == c || 0 == c || "0" == c ? (a = !0, $(b).css("color", "#c30027")) : $(b).css("color", "#000000");
+      }), a ? $("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043E\u0442\u0441\u0442\u0440\u0430\u043D\u0435\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.fancybox.open({
+        src: "<div class=\"sms\"><div class=\"title\">\u0411\u044A\u0440\u0437\u0430 \u043F\u043E\u0440\u044A\u0447\u043A\u0430</div>\u0412\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u0412\u0430\u0448\u0438\u044F \u0442\u0435\u043B\u0435\u0444\u043E\u043D, \u043A\u043B\u0438\u043A\u043D\u0435\u0442\u0435 \u0432\u044A\u0440\u0445\u0443 \u0431\u0443\u0442\u043E\u043D\u0430 \u041F\u043E\u0440\u044A\u0447\u0430\u0439 \u0438 \u043D\u0438\u0435 \u0449\u0435 \u0412\u0438 \u0441\u0435 \u043E\u0431\u0430\u0434\u0438\u043C!<br /><input type=\"text\" id=\"person\" placeholder=\"\u0412\u0430\u0448\u0435\u0442\u043E \u0438\u043C\u0435\" /><input type=\"text\" id=\"sms\" placeholder=\"\u0422\u0435\u043B\u0435\u0444\u043E\u043D \u0437\u0430 \u0432\u0440\u044A\u0437\u043A\u0430\" /><span id=\"smsresult\"></span><a id=\"now\" class=\"btn\">\u041F\u043E\u0440\u044A\u0447\u0430\u0439</a></div>",
+        type: "html",
+        opts: {
+          afterLoad: function afterLoad() {
+            $("#result").removeClass("error").removeClass("loading").removeClass("success").html("");
+          }
+        }
+      })), $("#sms").keypress(function (a) {
+        13 === a.which && sendSms();
+      });
+    });
+    $(document).on("click", "#now", sendSms);
+  } // Login
+
+
+  $("a.forgot").length > 0 && $(document).on("click", "a.forgot", function () {
+    $("#forgot").is(":hidden") && ($("#forgot").animate({
+      height: "toggle"
+    }), $("a.forgot").animate({
+      opacity: 0
+    }));
+  });
+  $("a.regist").on("click", function () {
+    if ($("#registration").is(":hidden")) $("#registration").animate({
+      height: "toggle"
+    });
+    $(this).toggleClass('hide');
+    $("a.acc").toggleClass('show');
+  }); // Social media links
+
+  $(".social-link").length > 0 && $(".social-link").click(function () {
+    return window.open($(this).data("link"), "_blank"), !1;
+  }); // FAQ
+
+  $("a.question").length > 0 && $(document).on("click", "a.question", function () {
+    $(this).hasClass("active") ? $(this).removeClass("active").next().slideUp("normal") : $(this).addClass("active").next().slideDown("normal");
+  }); // hamburger menu
+
+  var menuBtn = document.querySelector('.menu-btn');
+  var menuOpen = false;
+  menuBtn.addEventListener('click', function () {
+    if (!menuOpen) {
+      menuBtn.classList.add('open');
+      menuOpen = true;
+    } else {
+      menuBtn.classList.remove('open');
+      menuOpen = false;
+    }
+  }); // Dynamic margin
+
+  var container = $('.container');
+  var containerMargin = container.css('margin-left');
+  $(".slogan-cont").css("left", containerMargin);
+  $('.slider').ready(function () {
+    $(".hero .slick-dots").css("left", containerMargin);
+  }); // Close modal
+
+  $(document).on('click', 'body', function (e) {
+    if ($(e.target).closest('.basket, .basket-btn-m, .basket-btn').length === 0) {
+      if ($(".basket").hasClass('show')) {
+        $(".basket").removeClass('show');
+
+        if ($(window).width() < 767) {
+          $('body').toggleClass('open-dropdown-m');
+        }
+      }
+    }
+
+    if ($(e.target).closest('.autocomplete, .search-input').length === 0) {
+      if ($(".autocomplete").hasClass('show')) {
+        $(".autocomplete").removeClass('show');
+      }
+    }
+  });
+  $(document).on('click', 'body', function (e) {
+    if ($(e.target).closest('.loggedin, .account-dropdown').length === 0) {
+      if ($(".loggedin").hasClass('show')) {
+        $(".loggedin").removeClass('show');
+      }
+    }
+  }); //   Form
+
+  $("select, input").change(function () {
+    if ($(this).val() != "") {
+      $(this).parent().addClass('has-content');
+    } else {
+      $(this).removeClass('has-content');
+    }
+  });
+  $('.hover-con-cat').hover(function () {
+    $('body').toggleClass('open-dropdown');
+    $('html').toggleClass('open-dropdown');
+  });
+  $('.basket').hover(function () {
+    if ($(window).width() > 767) {
+      $('body').toggleClass('open-dropdown');
+      $('html').toggleClass('open-dropdown');
+    }
+  });
+  $("#theme").on("change", function () {
+    if ($("#theme").length > 0) {
+      $(".slct").removeClass("hide");
+    }
+  }); // Contact form - theme select
+
+  $("#theme").on("change", function () {
+    $("#subject").html('');
+    $("#other").addClass("hide");
+    var a = $(this).val();
+    if ($(".slct").removeClass("hide"), 1 == a) var b = {
+      0: "\u0414\u0435\u0442\u0430\u0439\u043B\u0438 \u043E\u0442\u043D\u043E\u0441\u043D\u043E \u0442\u0435\u043C\u0430\u0442\u0430",
+      1: "\u0417\u0430\u043F\u0438\u0442\u0432\u0430\u043D\u0435 \u0437\u0430 \u043F\u0440\u043E\u0434\u0443\u043A\u0442",
+      2: "\u041F\u0440\u043E\u043C\u043E\u0446\u0438\u043E\u043D\u0430\u043B\u043D\u0438 \u043F\u0440\u043E\u0434\u0443\u043A\u0442\u0438",
+      3: "\u041D\u043E\u0432\u0438 \u043F\u0440\u043E\u0434\u0443\u043A\u0442\u0438",
+      4: "\u041F\u043E\u0440\u044A\u0447\u0432\u0430\u043D\u0435 \u043D\u0430 \u043F\u0440\u043E\u0434\u0443\u043A\u0442",
+      other: "\u0414\u0440\u0443\u0433\u043E"
+    };else if (2 == a) var b = {
+      0: "\u0414\u0435\u0442\u0430\u0439\u043B\u0438 \u043E\u0442\u043D\u043E\u0441\u043D\u043E \u0442\u0435\u043C\u0430\u0442\u0430",
+      1: "\u0417\u0430\u043F\u0438\u0442\u0432\u0430\u043D\u0435 \u0437\u0430 \u043F\u043E\u0440\u044A\u0447\u043A\u0430",
+      2: "\u0417\u0430\u043F\u0438\u0442\u0432\u0430\u043D\u0435 \u0437\u0430 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430",
+      3: "\u041F\u0440\u043E\u0431\u043B\u0435\u043C \u0441 \u043F\u043E\u0440\u044A\u0447\u043A\u0430",
+      4: "\u041F\u0440\u043E\u0431\u043B\u0435\u043C \u0441 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430",
+      other: "\u0414\u0440\u0443\u0433\u043E"
+    };else if (3 == a) var b = {
+      0: "\u0414\u0435\u0442\u0430\u0439\u043B\u0438 \u043E\u0442\u043D\u043E\u0441\u043D\u043E \u0442\u0435\u043C\u0430\u0442\u0430",
+      1: "\u041F\u0440\u043E\u0431\u043B\u0435\u043C\u0438 \u0441 \u043F\u0440\u043E\u0444\u0438\u043B\u0430",
+      2: "\u0417\u0430\u043A\u0440\u0438\u0432\u0430\u043D\u0435 \u043D\u0430 \u043F\u0440\u043E\u0444\u0438\u043B",
+      3: "\u041E\u0442\u043A\u0440\u0430\u0434\u043D\u0430\u0442 \u043F\u0440\u043E\u0444\u0438\u043B",
+      4: "\u041F\u043E\u043C\u043E\u0449 \u0437\u0430 \u043F\u0440\u043E\u0444\u0438\u043B\u0430",
+      other: "\u0414\u0440\u0443\u0433\u043E"
+    };else if (4 == a) var b = {
+      0: "\u0414\u0435\u0442\u0430\u0439\u043B\u0438 \u043E\u0442\u043D\u043E\u0441\u043D\u043E \u0442\u0435\u043C\u0430\u0442\u0430",
+      1: "\u041F\u043E\u0432\u0440\u0435\u0434\u0435\u043D \u043F\u0440\u043E\u0434\u0443\u043A\u0442",
+      2: "\u041E\u0431\u044A\u0440\u043A\u0430\u043D \u043F\u0440\u043E\u0434\u0443\u043A\u0442",
+      3: "\u0417\u0430\u043C\u044F\u043D\u0430 \u043D\u0430 \u043F\u0440\u043E\u0434\u0443\u043A\u0442",
+      4: "\u0412\u0440\u044A\u0449\u0430\u043D\u0435 \u043D\u0430 \u043F\u0440\u043E\u0434\u0443\u043A\u0442",
+      other: "\u0414\u0440\u0443\u0433\u043E"
+    };else if (5 == a) var b = {
+      0: "\u0414\u0435\u0442\u0430\u0439\u043B\u0438 \u043E\u0442\u043D\u043E\u0441\u043D\u043E \u0442\u0435\u043C\u0430\u0442\u0430",
+      1: "\u0421 \u043F\u0440\u043E\u0434\u0443\u043A\u0442\u0438\u0442\u0435",
+      2: "\u0421 \u043F\u043E\u0440\u044A\u0447\u043A\u0430",
+      3: "\u0421 \u043F\u0440\u043E\u0444\u0438\u043B\u0430",
+      4: "\u0421\u044A\u0441 \u0441\u0430\u0439\u0442\u0430",
+      other: "\u0414\u0440\u0443\u0433\u043E"
+    };else $("#subject").parent(".slct").addClass("hide"), $("#other").addClass("hide");
+    $.each(b, function (a, b) {
+      $("#subject").append("<option value=" + a + ">" + b + "</option>");
+    });
+  });
+  $("#subject").length > 0 && $(document).on("change", "#subject", function () {
+    "other" === $(this).val() ? $("#other").removeClass("hide") : $("#other").addClass("hide");
+  }); // Tabs
+
+  if ($(".tabs").length > 0) {
+    var b = $(".content").length > 0 ? $(".content:first").attr("data-id") : "";
+    b.length > 0 ? $("#lastab").length > 0 ? actualWidth > 800 && $("#tabtn" + b).addClass("select") : $("#tabtn" + b).addClass("select") : $("#lastab").length > 0 ? actualWidth > 800 && $(".tabs a:first").addClass("select") : $(".tabs a:first").addClass("select"), $("#lastab").length > 0 ? actualWidth > 800 && $(".content:first").show() : $(".content:first").show(), $(".tabs a").click(function () {
+      return $(".tabs a").removeClass("select"), $(".content").hide(), $(this).addClass("select"), $($(this).attr("href")).fadeIn(), !1;
+    });
+  } //   Slider
+
+
+  $('.slider-products').slick({
+    nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
+    prevArrow: '<div class="arrow-con prev"><i class="arrow left"></i> </div>',
+    dots: true
+  });
+  $('.slider').slick({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: true,
+    infinite: false,
+    fade: true,
+    dots: true,
+    nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
+    prevArrow: '<div class="arrow-con prev"><i class="arrow left"></i> </div>'
+  });
+  $('.brands-carousel').slick({
+    slidesToShow: 3,
+    slidesToScroll: 3,
+    dots: true,
+    arrows: false,
+    focusOnSelect: true,
+    responsive: [{
+      breakpoint: 1025,
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll: 2
+      }
+    }, {
+      breakpoint: 769,
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll: 2
+      }
+    }, {
+      breakpoint: 567,
+      settings: {
+        slidesToShow: 1,
+        slidesToScroll: 1
+      }
+    }]
+  });
+  $('.cars-carousel').slick({
+    slidesToShow: 9,
+    slidesToScroll: 3,
+    arrows: true,
+    infinite: false,
+    centralMode: true,
+    nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
+    prevArrow: '<div class="arrow-con prev"><i class="arrow left"></i> </div>',
+    responsive: [{
+      breakpoint: 1024,
+      settings: {
+        slidesToShow: 6,
+        slidesToScroll: 3
+      }
+    }, {
+      breakpoint: 768,
+      settings: {
+        slidesToShow: 6,
+        slidesToScroll: 3
+      }
+    }, {
+      breakpoint: 567,
+      settings: {
+        slidesToShow: 3,
+        slidesToScroll: 3
+      }
+    }]
+  });
+
+  if ($("#lsend").length > 0) {
+    $(document).on("click", "#lsend", sendLogin);
+    $("#user, #pass").keypress(function (a) {
+      13 == a.which && sendLogin();
+    });
+  }
+
+  if ($("#psend").length > 0) {
+    $(document).on("click", "#psend", sendPassword);
+  }
+
+  if ($("div.sigin a.button").length > 0) {
+    $(document).on("click", "div.sigin a.button.acc", sendRegistration);
+    $("#name, #mail, #phone, #password, #again").keypress(function (a) {
+      13 == a.which && sendRegistration();
+    });
+  }
+
+  var siteDir = document.location.protocol + "//" + self.location.hostname + (location.port ? ":" + location.port + "/" : "/");
+  var loadIcon = '<img src="' + siteDir + "Images/Icons/load.gif\" width=\"16px\" height=\"16px\"  alt=\"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043D\u0435 ...\" />";
+  var sendIcon = '<img src="' + siteDir + "Images/Icons/send.gif\" width=\"16px\" height=\"16px\" alt=\"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043D\u0435 ...\" />";
+  var errorIcon = '<img src="' + siteDir + "images/error.png\" width=\"18px\" height=\"16px\" alt=\"\u0413\u0440\u0435\u0448\u043A\u0430: \" />";
+  var successIcon = '<img src="' + siteDir + "images/success.png\" width=\"18px\" height=\"16px\" alt=\"\u0423\u0441\u043F\u0435\u0445: \" />";
+  var cartIcon = '<img src="' + siteDir + "Images/Icons/loader.gif\" width=\"32px\" height=\"32px\" alt=\"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043D\u0435 ...\" />";
+  var wrongIcon = '<img src="' + siteDir + "Images/Icons/wrong.png\" width=\"32px\" height=\"32px\" alt=\"\u0413\u0440\u0435\u0448\u043A\u0430!\" />";
+  $(document).on("click", "a.like", function () {
+    var a = $(this).attr("rev"),
+        b = $(this).attr("data-name");
+    $(this).removeClass("yes").removeClass("no").html(loadIcon);
+    $.ajax({
+      url: siteDir + "items/like",
+      type: "POST",
+      data: {
+        id: a
+      },
+      success: function success(c) {
+        "no" == c || "yes" == c ? "yes" == c ? ($("a.like").removeClass("yes").removeClass("no").addClass(c).html("<em></em>\u041F\u0440\u043E\u0434\u0443\u043A\u0442\u044A\u0442 \u0435 \u0445\u0430\u0440\u0435\u0441\u0430\u043D"), fbq("track", "AddToWishlist", {
+          content_name: b,
+          content_ids: [a],
+          content_type: "product"
+        })) : $("a.like").removeClass("yes").removeClass("no").addClass(c).html("<em></em>\u0425\u0430\u0440\u0435\u0441\u0430\u0439 \u043F\u0440\u043E\u0434\u0443\u043A\u0442\u0430") : swal({
+          title: "\u0413\u0440\u0435\u0448\u043A\u0430!",
+          text: "\u041C\u043E\u043B\u044F, \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E.",
+          type: "error",
+          showCancelButton: !1,
+          showConfirmButton: !1,
+          allowOutsideClick: !0
+        });
+      },
+      error: function error() {
+        swal({
+          title: "\u0413\u0440\u0435\u0448\u043A\u0430!",
+          text: "\u041C\u043E\u043B\u044F, \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E.",
+          type: "error",
+          showCancelButton: !1,
+          showConfirmButton: !1,
+          allowOutsideClick: !0
+        });
+      }
+    });
+  });
+
+  function sendLogin() {
+    var a = !1,
+        b = $("#user").val(),
+        c = $("#pass").val();
+    "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#user").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length ? (a = !0, $("#user").addClass("error")) : $("#user").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#pass").addClass("error")) : $("#pass").removeClass("error"), a ? $("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+      url: siteDir + "login",
+      type: "POST",
+      data: {
+        type: "Login",
+        mail: b,
+        pass: c
+      },
+      success: function success(a) {
+        if (a == 'success') {
+          window.location.reload(!0);
+        } else {
+          $("#lresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+        }
+      },
+      error: function error() {
+        $("#lresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      }
+    }));
+  }
+
+  function sendPassword() {
+    "use strict";
+
+    var a = $("#email").val();
+    "" === a || null === a || void 0 === a || "undefined" === a ? ($("#email").removeClass("error").addClass("error"), $("#fresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u0432\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u0432\u0430\u0448\u0438\u044F\u0442 e-mail \u0430\u0434\u0440\u0435\u0441!")) : a.indexOf("@") < 1 || a.lastIndexOf(".") < a.indexOf("@") + 2 || a.lastIndexOf(".") + 2 >= a.length ? ($("#email").removeClass("error").addClass("error"), $("#fresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u043A\u043E\u0440\u0435\u043A\u0442\u0435\u043D e-mail \u0430\u0434\u0440\u0435\u0441!")) : ($("#email").removeClass("error"), $("#fresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+      url: siteDir + "forgot-password",
+      type: "POST",
+      data: {
+        mail: a
+      },
+      success: function success(a) {
+        "success" === a ? ($("#email").val(""), $("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("success").html(successIcon + "\u041F\u0430\u0440\u043E\u043B\u0430\u0442\u0430 \u0412\u0438 \u0435 \u0441\u043C\u0435\u043D\u0435\u043D\u0430 \u0438 \u0438\u0437\u043F\u0440\u0430\u0442\u0435\u043D\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u043E!")) : $("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      },
+      error: function error() {
+        $("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      }
+    }));
+  }
+
+  function sendRegistration() {
+    if ($("#registration").is(":hidden")) $("#registration").animate({
+      height: "toggle"
+    }), $(this).html("\u0421\u044A\u0437\u0434\u0430\u0439 \u0430\u043A\u0430\u0443\u043D\u0442");else {
+      var a = !1,
+          b = $("#name").val(),
+          c = $("#mail").val(),
+          d = $("#phone").val(),
+          e = $("#password").val(),
+          f = $("#again").val();
+      "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#name").addClass("error")) : $("#name").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#mail").addClass("error")) : c.indexOf("@") < 1 || c.lastIndexOf(".") < c.indexOf("@") + 2 || c.lastIndexOf(".") + 2 >= c.length ? (a = !0, $("#mail").addClass("error")) : $("#mail").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#phone").addClass("error")) : $("#phone").removeClass("error"), "" === e || null === e || void 0 === e || "undefined" === e ? (a = !0, $("#password").addClass("error")) : $("#password").removeClass("error"), "" === f || null === f || void 0 === f || "undefined" === f ? (a = !0, $("#again").addClass("error")) : $("#again").removeClass("error"), e.length > 0 && f.length > 0 && (e !== f ? (a = !0, $("#password").addClass("error"), $("#again").addClass("error")) : ($("#password").removeClass("error"), $("#again").removeClass("error"))), a ? $("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+        url: siteDir + "register",
+        type: "POST",
+        data: {
+          name: b,
+          mail: c,
+          phone: d,
+          password: e,
+          newsletter: $("#subscrib").is(":checked") ? "add" : ""
+        },
+        success: function success(a) {
+          "success" === a ? (fbq("track", "CompleteRegistration", {
+            value: 0,
+            currency: "EUR",
+            content_name: "Signup",
+            status: "complete"
+          }), window.location.reload(!0)) : $("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html("registered" === a ? errorIcon + "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0442\u0435 \u0441\u044A\u0437\u0434\u0430\u0434\u0435\u043D \u043F\u0440\u043E\u0444\u0438\u043B \u0432 \u043D\u0430\u0448\u0438\u044F \u0441\u0430\u0439\u0442!" : errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+        },
+        error: function error() {
+          $("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+        }
+      }));
+    }
+
+    if ($("#edit").length > 0) {
+      $(document).on("click", "#edit", sendEdit);
+      $("#name, #surname, #mail, #phone").keypress(function (a) {
+        13 === a.which && sendEdit();
+      });
+    }
+  }
+
+  function sendEdit() {
+    "use strict";
+
+    var a = !1,
+        b = $("#name").val(),
+        c = $("#surname").val(),
+        d = $("#mail").val(),
+        e = $("#phone").val();
+    "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#name").addClass("error")) : $("#name").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#mail").addClass("error")) : d.indexOf("@") < 1 || d.lastIndexOf(".") < d.indexOf("@") + 2 || d.lastIndexOf(".") + 2 >= d.length ? (a = !0, $("#mail").addClass("error")) : $("#mail").removeClass("error"), "" === e || null === e || void 0 === e || "undefined" === e ? (a = !0, $("#phone").addClass("error")) : $("#phone").removeClass("error"), a ? $("#cresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#cresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+      url: siteDir + "Functions/Requests/edit.php",
+      type: "POST",
+      data: {
+        name: b,
+        surname: c,
+        mail: d,
+        phone: e
+      },
+      success: function success(a) {
+        "success" === a ? $("#cresult").removeClass("error").removeClass("loading").removeClass("success").addClass("success").html(successIcon + "\u0412\u0430\u0448\u0438\u0442\u0435 \u0434\u0430\u043D\u043D\u0438 \u0441\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u043E \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u0430\u043D\u0438!") : $("#cresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html("registered" === a ? errorIcon + "\u0412\u044A\u0432\u0435\u0434\u0435\u043D\u0438\u044F\u0442 e-mail \u0441\u0435 \u0438\u0437\u043F\u043E\u043B\u0437\u0432\u0430 \u043E\u0442 \u0434\u0440\u0443\u0433 \u043F\u043E\u0442\u0440\u0435\u0431\u0438\u0442\u0435\u043B!" : errorIcon + "\u0413\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      },
+      error: function error() {
+        $("#cresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0413\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      }
+    }));
+  }
+
+  $("#newsletter").keypress(function (a) {
+    13 === a.which && sendNewsletter();
+  });
+  $(document).on("click", "#nsend", sendNewsletter);
+
+  function sendNewsletter() {
+    "use strict";
+
+    var a = !1,
+        b = $("#newsletter").val();
+    "" === b && null === b && void 0 === b && "undefined" === b ? (a = !0, $("#newsletter").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length ? (a = !0, $("#newsletter").addClass("error")) : $("#newsletter").removeClass("error"), a ? $("#nresults").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#nresults").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(sendIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+      url: siteDir + "newsletter",
+      type: "POST",
+      data: {
+        mail: b
+      },
+      success: function success(a) {
+        "success" === a ? ($("#newsletter").val(""), $("#nresults").removeClass("error").removeClass("loading").removeClass("success").addClass("success").html(successIcon + "\u0423\u0441\u043F\u0435\u0448\u043D\u043E \u0437\u0430\u043F\u0438\u0441\u0432\u0430\u043D\u0435 \u0437\u0430 \u0435-\u0431\u044E\u043B\u0435\u0442\u0438\u043D!")) : $("#nresults").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html("duplicate" === a ? errorIcon + "\u0412\u0435\u0447\u0435 \u0441\u0442\u0435 \u0437\u0430\u043F\u0438\u0441\u0430\u043D \u0437\u0430 \u0435-\u0431\u044E\u043B\u0435\u0442\u0438\u043D!" : errorIcon + "\u0413\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      },
+      error: function error() {
+        $("#nresults").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0413\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      }
+    }));
+  }
+
+  $(document).on("click", "#csend", sendContactSend), $("#theme, #subject, #other, #name, #company, #phone, #email, #state, #city, #zip, #address").keypress(function (a) {
+    13 == a.which && sendContactSend(); // alert('kur')
+  });
+  $("#gsend").length > 0 && ($(document).on("click", "#gsend", sendWarranty), $("#name, #company, #phone, #mail, #date, #number, #item, #codenumber, #text").keypress(function (a) {
+    13 == a.which && sendWarranty();
+  }));
+
+  function sendContactSend() {
+    var a = !1,
+        b = $("#theme").val(),
+        c = $("#subject").val(),
+        d = $("#other").val(),
+        e = $("#name").val(),
+        h = ($("#company").val(), $("#phone").val(), $("#email").val()),
+        m = ($("#state").val(), $("#city").val(), $("#zip").val(), $("#address").val(), $("#text").val());
+    "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#theme").parent(".slct").addClass("error")) : $("#theme").parent(".slct").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c || 0 === c || "0" === c ? (a = !0, $("#subject").parent(".slct").addClass("error")) : $("#subject").parent(".slct").removeClass("error"), "other" === c && ("" === d || null === d || void 0 === d || "undefined" === d || 0 === d || "0" === d ? (a = !0, $("#other").addClass("error")) : $("#other").removeClass("error")), "" === e || null === e || void 0 === e || "undefined" === e ? (a = !0, $("#name").addClass("error")) : $("#name").removeClass("error"), "" === h || null === h || void 0 === h || "undefined" === h ? (a = !0, $("#email").addClass("error")) : h.indexOf("@") < 1 || h.lastIndexOf(".") < h.indexOf("@") + 2 || h.lastIndexOf(".") + 2 >= h.length ? (a = !0, $("#email").addClass("error")) : $("#email").removeClass("error"), "" === m || null === m || void 0 === m || "undefined" === m ? (a = !0, $("#text").addClass("error")) : $("#text").removeClass("error"), $("#accept").is(":checked") ? $("#accept").parent(".checkbox").removeClass("error") : (a = !0, $("#accept").parent(".checkbox").addClass("error")), "" == grecaptcha.getResponse() ? (a = !0, $("#scode").css("color", "#c30027")) : $("#scode").css("color", "#222222"), a ? $("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(sendIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $("#contactform").submit());
+  }
+
+  function sendWarranty() {
+    var a = !1,
+        b = $("input[name=reason]:checked").val(),
+        c = $("#name").val(),
+        d = $("#company").val(),
+        e = $("#phone").val(),
+        f = $("#mail").val(),
+        g = $("#date").val(),
+        h = $("#number").val(),
+        i = $("#item").val(),
+        j = $("#codenumber").val(),
+        k = $("#text").val();
+    "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#reason").css("color", "#c30027")) : $("#reason").css("color", "#111111"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#name").addClass("error")) : $("#name").removeClass("error"), "" === e || null === e || void 0 === e || "undefined" === e ? (a = !0, $("#phone").addClass("error")) : $("#phone").removeClass("error"), "" === f || null === f || void 0 === f || "undefined" === f ? (a = !0, $("#mail").addClass("error")) : f.indexOf("@") < 1 || f.lastIndexOf(".") < f.indexOf("@") + 2 || f.lastIndexOf(".") + 2 >= f.length ? (a = !0, $("#mail").addClass("error")) : $("#mail").removeClass("error"), "" === g || null === g || void 0 === g || "undefined" === g ? (a = !0, $("#date").addClass("error")) : $("#date").removeClass("error"), "" === h || null === h || void 0 === h || "undefined" === h ? (a = !0, $("#number").addClass("error")) : $("#number").removeClass("error"), "" === i || null === i || void 0 === i || "undefined" === i ? (a = !0, $("#item").addClass("error")) : $("#item").removeClass("error"), "" === j || null === j || void 0 === j || "undefined" === j ? (a = !0, $("#codenumber").addClass("error")) : $("#codenumber").removeClass("error"), "" === k || null === k || void 0 === k || "undefined" === k ? (a = !0, $("#text").addClass("error")) : $("#text").removeClass("error"), $("#accept").is(":checked") ? $("#accept").parent(".checkbox").removeClass("error") : (a = !0, $("#accept").parent(".checkbox").addClass("error")), "" == grecaptcha.getResponse() ? (a = !0, $("#captcha").css("color", "#c30027")) : $("#captcha").css("color", "#222222"), a ? $("#result").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#result").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+      url: siteDir + "Functions/Requests/guaranty.php",
+      type: "POST",
+      data: {
+        reason: b,
+        name: c,
+        company: d,
+        phone: e,
+        mail: f,
+        date: g,
+        number: h,
+        item: i,
+        code: j,
+        text: k
+      },
+      success: function success(a) {
+        $("#result").removeClass("error").removeClass("loading").removeClass("success"), "success" === a ? ($("#name, #company, #phone, #mail, #date, #number, #item, #codenumber, #text").removeClass("error").val(""), $("#accept").prop("checked", !1), $("#result").addClass("success").html(successIcon + "\u0417\u0430\u044F\u0432\u043A\u0430\u0442\u0430 \u0437\u0430 \u0432\u0440\u044A\u0449\u0430\u043D\u0435 \u043D\u0430 \u0437\u0430\u043A\u0443\u043F\u0435\u043D\u0438\u044F \u043F\u0440\u043E\u0434\u0443\u043A\u0442 \u0435 \u0438\u0437\u043F\u0440\u0430\u0442\u0435\u043D\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u043E!")) : $("result").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      },
+      error: function error() {
+        $("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      }
+    }));
+  }
+});
+$("#color").length > 0 && $(document).on("click", "div.color a", function () {
+  $("#color").val($(this).attr("dir")).attr("rel", $(this).attr("rev") > 0 ? $(this).attr("rev") : 0), $("#setcolor").html($(this).attr("rel")), $("div.color a").removeClass("active"), $(this).addClass("active"), calculatePrice();
+});
+window.dataLayer = window.dataLayer || [], gtag("js", new Date()), gtag("config", "UA-23386526-23"), !function (a, b, c, d, e, f, g) {
+  a.fbq || (e = a.fbq = function () {
+    e.callMethod ? e.callMethod.apply(e, arguments) : e.queue.push(arguments);
+  }, a._fbq || (a._fbq = e), e.push = e, e.loaded = !0, e.version = "2.0", e.queue = [], f = b.createElement(c), f.async = !0, f.src = d, g = b.getElementsByTagName(c)[0], g.parentNode.insertBefore(f, g));
+}(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js"), fbq("init", "872783643158228"), fbq("track", "PageView");
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/brands.scss":
+/*!********************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/brands.scss ***!
+  \********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/infoPages.scss":
+/*!***********************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/infoPages.scss ***!
+  \***********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/manufacturers.scss":
+/*!***************************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/manufacturers.scss ***!
+  \***************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/blog.scss":
+/*!******************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/blog.scss ***!
+  \******************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/success.scss":
+/*!*********************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/success.scss ***!
+  \*********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/about.scss":
+/*!*******************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/about.scss ***!
+  \*******************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/profile.scss":
+/*!*********************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/profile.scss ***!
+  \*********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/contacts.scss":
+/*!**********************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/contacts.scss ***!
+  \**********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/login.scss":
+/*!*******************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/login.scss ***!
+  \*******************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/headline.scss":
+/*!**********************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/headline.scss ***!
+  \**********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/components/footer.scss":
+/*!*****************************************************!*\
+  !*** ./resources/assets/css/components/footer.scss ***!
+  \*****************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/css/app.css":
+/*!*******************************!*\
+  !*** ./resources/css/app.css ***!
+  \*******************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/maxauto.sass":
+/*!*******************************************!*\
+  !*** ./resources/assets/css/maxauto.sass ***!
+  \*******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/components/header.sass":
+/*!*****************************************************!*\
+  !*** ./resources/assets/css/components/header.sass ***!
+  \*****************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/category.scss":
+/*!**********************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/category.scss ***!
+  \**********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./resources/assets/css/layouts/pages/product.scss":
+/*!*********************************************************!*\
+  !*** ./resources/assets/css/layouts/pages/product.scss ***!
+  \*********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ })
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/******/ 	// expose the modules object (__webpack_modules__)
+/******/ 	__webpack_require__.m = __webpack_modules__;
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/chunk loaded */
+/******/ 	(() => {
+/******/ 		var deferred = [];
+/******/ 		__webpack_require__.O = (result, chunkIds, fn, priority) => {
+/******/ 			if(chunkIds) {
+/******/ 				priority = priority || 0;
+/******/ 				for(var i = deferred.length; i > 0 && deferred[i - 1][2] > priority; i--) deferred[i] = deferred[i - 1];
+/******/ 				deferred[i] = [chunkIds, fn, priority];
+/******/ 				return;
+/******/ 			}
+/******/ 			var notFulfilled = Infinity;
+/******/ 			for (var i = 0; i < deferred.length; i++) {
+/******/ 				var [chunkIds, fn, priority] = deferred[i];
+/******/ 				var fulfilled = true;
+/******/ 				for (var j = 0; j < chunkIds.length; j++) {
+/******/ 					if ((priority & 1 === 0 || notFulfilled >= priority) && Object.keys(__webpack_require__.O).every((key) => (__webpack_require__.O[key](chunkIds[j])))) {
+/******/ 						chunkIds.splice(j--, 1);
+/******/ 					} else {
+/******/ 						fulfilled = false;
+/******/ 						if(priority < notFulfilled) notFulfilled = priority;
+/******/ 					}
+/******/ 				}
+/******/ 				if(fulfilled) {
+/******/ 					deferred.splice(i--, 1)
+/******/ 					result = fn();
+/******/ 				}
+/******/ 			}
+/******/ 			return result;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	(() => {
+/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__webpack_require__.r = (exports) => {
+/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/jsonp chunk loading */
+/******/ 	(() => {
+/******/ 		// no baseURI
+/******/ 		
+/******/ 		// object to store loaded and loading chunks
+/******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
+/******/ 		// [resolve, reject, Promise] = chunk loading, 0 = chunk loaded
+/******/ 		var installedChunks = {
+/******/ 			"/js/globals": 0,
+/******/ 			"css/header": 0,
+/******/ 			"css/maxauto": 0,
+/******/ 			"css/product": 0,
+/******/ 			"css/category": 0,
+/******/ 			"css/app": 0,
+/******/ 			"css/footer": 0,
+/******/ 			"css/headline": 0,
+/******/ 			"css/login": 0,
+/******/ 			"css/contacts": 0,
+/******/ 			"css/profile": 0,
+/******/ 			"css/about": 0,
+/******/ 			"css/success": 0,
+/******/ 			"css/blog": 0,
+/******/ 			"css/manufacturers": 0,
+/******/ 			"css/infoPages": 0,
+/******/ 			"css/brands": 0
+/******/ 		};
+/******/ 		
+/******/ 		// no chunk on demand loading
+/******/ 		
+/******/ 		// no prefetching
+/******/ 		
+/******/ 		// no preloaded
+/******/ 		
+/******/ 		// no HMR
+/******/ 		
+/******/ 		// no HMR manifest
+/******/ 		
+/******/ 		__webpack_require__.O.j = (chunkId) => (installedChunks[chunkId] === 0);
+/******/ 		
+/******/ 		// install a JSONP callback for chunk loading
+/******/ 		var webpackJsonpCallback = (parentChunkLoadingFunction, data) => {
+/******/ 			var [chunkIds, moreModules, runtime] = data;
+/******/ 			// add "moreModules" to the modules object,
+/******/ 			// then flag all "chunkIds" as loaded and fire callback
+/******/ 			var moduleId, chunkId, i = 0;
+/******/ 			for(moduleId in moreModules) {
+/******/ 				if(__webpack_require__.o(moreModules, moduleId)) {
+/******/ 					__webpack_require__.m[moduleId] = moreModules[moduleId];
+/******/ 				}
+/******/ 			}
+/******/ 			if(runtime) var result = runtime(__webpack_require__);
+/******/ 			if(parentChunkLoadingFunction) parentChunkLoadingFunction(data);
+/******/ 			for(;i < chunkIds.length; i++) {
+/******/ 				chunkId = chunkIds[i];
+/******/ 				if(__webpack_require__.o(installedChunks, chunkId) && installedChunks[chunkId]) {
+/******/ 					installedChunks[chunkId][0]();
+/******/ 				}
+/******/ 				installedChunks[chunkIds[i]] = 0;
+/******/ 			}
+/******/ 			return __webpack_require__.O(result);
+/******/ 		}
+/******/ 		
+/******/ 		var chunkLoadingGlobal = self["webpackChunk"] = self["webpackChunk"] || [];
+/******/ 		chunkLoadingGlobal.forEach(webpackJsonpCallback.bind(null, 0));
+/******/ 		chunkLoadingGlobal.push = webpackJsonpCallback.bind(null, chunkLoadingGlobal.push.bind(chunkLoadingGlobal));
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	// This entry module depends on other loaded chunks and execution need to be delayed
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/js/globals.js")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/maxauto.sass")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/components/header.sass")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/category.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/product.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/brands.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/infoPages.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/manufacturers.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/blog.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/success.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/about.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/profile.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/contacts.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/login.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/layouts/pages/headline.scss")))
+/******/ 	__webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/assets/css/components/footer.scss")))
+/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["css/header","css/maxauto","css/product","css/category","css/app","css/footer","css/headline","css/login","css/contacts","css/profile","css/about","css/success","css/blog","css/manufacturers","css/infoPages","css/brands"], () => (__webpack_require__("./resources/css/app.css")))
+/******/ 	__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
+/******/ 	
+/******/ })()
+;

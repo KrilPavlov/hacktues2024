@@ -109,7 +109,6 @@
                 </div>
                 @endif
 
-
                 <div class="color">
                     <input type="hidden" id="color" rel="0">
                     <strong id="cresult">Цвят: </strong> <span id="setcolor"></span><br><meta itemprop="color" content="Сив">		
