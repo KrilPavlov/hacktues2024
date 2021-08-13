@@ -10,4 +10,5 @@ class OrderUser extends Model
     use HasFactory;
 
     protected $table = 'orders_users';
+    public $timestamps = false;
 }
