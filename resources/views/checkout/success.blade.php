@@ -10,7 +10,8 @@
     <div class="breadcrumbs">
         <span class="count">
             <ul>
-                <li><a href="https://maxauto24.com/">Начало</a>
+                <li>
+                    <a href="{{ route('home') }}">Начало</a>
                     <p></p>
                 </li>
                 <li>Профил</li>

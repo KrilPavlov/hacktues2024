@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Item;
+use App\Models\ItemType;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class CartController extends Controller
 {
@@ -13,9 +15,17 @@ class CartController extends Controller
         return $this->cartResponse();
     }
 
-    public function add(Item $item)
+    public function add(Request $request, Item $item)
     {
-        Cart::add($item->id, $item->name, 1, $item->getFinalPrice(), 0, ['image' => $item->getImagePath('Small'), 'weight' => $item->delivery]);
+        $itemTypes = DB::table('items_types')->whereIn('id', $request->type)->get();
+        $itemColor = DB::table('items_types')->where('id', $request->color)->first();
+
+        Cart::add($item->id, $item->name, 1, $item->getFinalPrice(), $item->delivery, [
+            'image' => $item->getImagePath('Small'),
+            'weight' => $item->delivery,
+            'types' => $itemTypes,
+            'color' => $itemColor
+        ]);
 
         return $this->cartResponse();
     }
@@ -65,8 +75,9 @@ class CartController extends Controller
 
     private function getTotalWeight()
     {
-        return Cart::content()->sum(function($item) {
+        return Cart::weightFloat();
+        /*return Cart::content()->sum(function($item) {
             return $item->options->weight * $item->qty;
-        });
+        });*/
     }
 }

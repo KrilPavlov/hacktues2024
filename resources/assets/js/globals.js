@@ -609,7 +609,7 @@ $(document).ready(function () {
   $("#gsend").length > 0 && ($(document).on("click", "#gsend", sendWarranty), $("#name, #company, #phone, #mail, #date, #number, #item, #codenumber, #text").keypress(function (a) {
     13 == a.which && sendWarranty()
   }))
- 
+
   function sendContactSend() {
     var a = !1, b = $("#theme").val(), c = $("#subject").val(), d = $("#other").val(), e = $("#name").val(),
         h = ($("#company").val(), $("#phone").val(), $("#email").val()),
@@ -635,7 +635,7 @@ function sendWarranty() {
 })
 
 $("#color").length > 0 && $(document).on("click", "div.color a", function () {
-  $("#color").val($(this).attr("dir")).attr("rel", $(this).attr("rev") > 0 ? $(this).attr("rev") : 0), $("#setcolor").html($(this).attr("rel")), $("div.color a").removeClass("active"), $(this).addClass("active"), calculatePrice()
+  $("#color").val($(this).attr("dir")).attr("rel", $(this).attr("rev") > 0 ? $(this).attr("rev") : 0), $("#setcolor").html($(this).attr("rel")), $("div.color a").removeClass("active"), $(this).addClass("active")
 })
 
 window.dataLayer = window.dataLayer || [], gtag("js", new Date), gtag("config", "UA-23386526-23"), !function (a, b, c, d, e, f, g) {

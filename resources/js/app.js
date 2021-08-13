@@ -47,13 +47,42 @@ if (document.getElementById('products-app')) {
         el: '#products-app',
         store: store,
         data: {
+            types: [],
+            color: null,
+            errorTypes: false
         },
         created: function() {
 
         },
         methods: {
+            setColor: function(color_id) {
+                this.color = color_id
+            },
             addToCart: function(route) {
-                axios.post(route)
+                // Check if all types are selected
+                let typesCount = document.getElementsByClassName('types').length
+
+                let types = this.types.filter((type) => {
+                    return type
+                })
+
+                if (types.length < typesCount) {
+                    this.errorTypes = true;
+                    return;
+                }
+
+                // Check if color is selected
+                let colorCount = document.getElementById('color')
+
+                if (colorCount && !this.color) {
+                    this.errorTypes = true;
+                    return;
+                }
+
+                axios.post(route, {
+                    type: this.types,
+                    color: this.color
+                })
                     .then(res => {
                         this.$store.commit('products', res.data.products)
                         this.$store.commit('total', res.data.total)

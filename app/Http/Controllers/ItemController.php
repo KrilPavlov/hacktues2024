@@ -195,7 +195,7 @@ class ItemController extends Controller
                 return [$brandName => $comp];
             });
 
-        $itemColors = $item->types()->where('class', 1)->orderBy('value')->get()->unique('value');
+        $itemColors = $item->types()->where('class', 1)->where('quantity', '>', 0)->orderBy('sort')->get();
         $itemTypes = $item->types()->where('class', '!=', 1)->orderBy('value')->get()->unique('value');
 
         return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes"));
