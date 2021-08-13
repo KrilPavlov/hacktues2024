@@ -111,6 +111,10 @@ Route::get('/poveritelnost', function () {
     return view('infoPages.privacy_policy');
 })->name('privacy_policy');
 
+Route::get('/success', function () {
+    return view('checkout.success');
+})->name('success');
+
 
 Route::get('/cart', [CartController::class, 'get']);
 Route::post('/cart/add/{item}', [CartController::class, 'add'])->name('cart.add');

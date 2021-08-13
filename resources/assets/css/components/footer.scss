@@ -12,10 +12,15 @@ input:disabled{color:#999;}
 section.newsletter{height:260px;display:-webkit-flex;display:flex;position:relative;background-image:url(https://maxauto24.com/Images/Backgrounds/newsletter.jpg);background-position:center;background-repeat:no-repeat;background-size:cover;text-align:center;padding:0;margin:0;-webkit-align-items:center;align-items:center;}
 section.newsletter p{display:block;font-family:'OpenSansLight';font-size:14px;color:#f6f6f6;text-decoration:none;font-weight:400;font-style:normal;line-height:20px;text-transform:uppercase;padding:0;margin:10px 0 25px !important;}
 section.newsletter div.title{display:block;font-family:'BebasNeueBold';font-size:60px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;line-height:60px;padding:0;margin:0;}
-section.newsletter input{max-width:365px;display:inline-block;border:none;margin:0 5px 0 0; height: 38.8px}
-section.newsletter a.button{background-color:#898989;padding:1px 10px !important; color: #ffffff !important;}
+section.newsletter input{max-width:365px;display:inline-block;border:none;margin:0 5px 0 0 !important; height: 40px}
+section.newsletter a.button{background-color:#898989;padding:1px 10px !important; color: #ffffff !important; height: 40px;}
 section.newsletter a.button p{width:11px;height:11px;display:inline-block;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-position:-249px -100px;background-repeat:no-repeat;vertical-align:baseline;margin:0 5px 0 0 !important;}
 section.newsletter a.button:hover{background-color:#D5657C; color: #ffffff!important;}
+.bnt-cont {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 @media only screen and (max-width: 650px){
 section.newsletter p{font-size:12px;line-height:18px;}
 section.newsletter div.title{font-size:36px;line-height:36px;}
@@ -23,6 +28,9 @@ section.newsletter div.title{font-size:36px;line-height:36px;}
 @media only screen and (max-width: 550px){
 section.newsletter input{max-width:none;display:block;margin:0 0 10px !important}
 span.count{width: 100% !important;}
+.bnt-cont {
+    flex-direction: column;
+}
 }
 @media only screen and (max-width: 350px){
 section.newsletter p{font-size:11px;line-height:16px;}  

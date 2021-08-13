@@ -529,7 +529,7 @@ $(document).ready(function () {
       d.attr("src", d.attr("data-src"));
     }), _$$bxSlider2));
   }
- 
+
   $("#images").length > 0 && $("#images").bxSlider({
     pager: !0,
     controls: !1,
