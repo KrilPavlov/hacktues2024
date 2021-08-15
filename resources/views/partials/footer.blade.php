@@ -36,14 +36,16 @@
             &nbsp;
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
-            <div class="title">Меню</div><a href="https://maxauto24.com/" class="active" itemprop="url"><span itemprop="name">Начало</span></a>
+            <div class="title">Меню</div>
+            <a href="{{ route('home') }}" class="active" itemprop="url"><span itemprop="name">Начало</span></a>
             <a href="{{ route('about_us') }}" itemprop="url"><span itemprop="name">За нас</span></a>
             <a href="{{ route('partners') }}" itemprop="url"><span itemprop="name">Партньорство</span></a>
             <a href="{{ route('blog') }}" itemprop="url"><span itemprop="name">Блог</span></a>
             <a href="{{ route('contacts') }}" itemprop="url"><span itemprop="name">Контакти</span></a>
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
-            <div class="title">Пазаруване</div><a href="{{ route('products.new') }}" itemprop="url"><span itemprop="name">Нови предложения</span></a>
+            <div class="title">Пазаруване</div>
+            <a href="{{ route('products.new') }}" itemprop="url"><span itemprop="name">Нови предложения</span></a>
             <a href="{{ route('categories.show', 'promotsii') }}" itemprop="url"><span itemprop="name">Намалени продукти</span></a>
             <a href="{{ route('manufacturers.index') }}" itemprop="url"><span itemprop="name">Производители</span></a>
             <a href="{{ route('compatibility') }}" itemprop="url"><span itemprop="name">Съвместимост</span></a>
@@ -68,7 +70,10 @@
         </div>
         <div class="clear"></div>
         <div class="small">
-            <div class="title">Последвайте ни в</div><a href="//www.facebook.com/MaxAuto24/" rel="noreferrer" target="_blank" class="facebook">Facebook</a><a href="//twitter.com/MaxAuto24" rel="noreferrer"  target="_blank" class="twitter">Twitter</a><a href="//www.instagram.com/maxauto24com/" rel="noreferrer" target="_blank" class="instagram">Instagram</a>
+            <div class="title">Последвайте ни в</div>
+            <a href="//www.facebook.com/MaxAuto24/" rel="noreferrer" target="_blank" class="facebook">Facebook</a>
+            <a href="//twitter.com/MaxAuto24" rel="noreferrer"  target="_blank" class="twitter">Twitter</a>
+            <a href="//www.instagram.com/maxauto24com/" rel="noreferrer" target="_blank" class="instagram">Instagram</a>
         </div>
         <div class="long">
             <div class="title">Може да платите с</div>
@@ -90,7 +95,9 @@
             <div class="apps">
                 <p>Доставяме с:</p><span class="googleplay clever-link" data-link="//www.speedy.bg">Speedy</span><span class="appstore clever-link" data-link="//www.econt.com">EKONT</span>
             </div>
-            <div class="copyright"><strong><span itemprop="copyrightYear">2021</span> © <span itemprop="copyrightHolder" itemscope="" itemtype="http://schema.org/Organization"><span itemprop="name">MaxAuto24</span></span></strong>Всички права запазени. <em>BG126622996</em></div>
+            <div class="copyright">
+                <strong><span itemprop="copyrightYear">2021</span> © <span itemprop="copyrightHolder" itemscope="" itemtype="http://schema.org/Organization"><span itemprop="name">MaxAuto24</span></span></strong>Всички права запазени. <em>BG126622996</em>
+            </div>
             <a href="#" rel="noreferrer" target="_blank" class="ssl">Comodo SSL защита на сайта</a>
             <div class="cleall"></div>
         </span>
