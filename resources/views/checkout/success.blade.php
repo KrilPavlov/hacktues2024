@@ -1,10 +1,12 @@
 @extends('layouts.master')
 
-<!-- Custom CSS  -->
-<link rel="stylesheet" href="{{ asset('css/headline.css') }}">
-<link rel="stylesheet" href="{{ asset('css/success.css') }}">
-
 @section('content')
+{{--  TODO SEO  --}}
+
+    <!-- Custom CSS  -->
+    <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/success.css') }}">
+
 <main>
 <section class="headline">
     <div class="breadcrumbs">
@@ -14,12 +16,16 @@
                     <a href="{{ route('home') }}">Начало</a>
                     <p></p>
                 </li>
-                <li>Профил</li>
+                <li>
+                    <a href="{{ route('checkout') }}">Поръчване</a>
+                    <p></p>
+                </li>
+                <li>Изпратена поръчка</li>
             </ul>
         </span>
     </div>
     <span class="count">
-        <h1><strong>Потребителски </strong>профил</h1>
+        <h1><strong>Изпратена </strong>поръчка</h1>
     </span>
 </section>
 <section class="page">

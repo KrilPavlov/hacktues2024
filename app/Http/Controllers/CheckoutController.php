@@ -3,14 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Delivery;
+use App\Models\Item;
+use App\Models\ItemType;
 use App\Models\Order;
 use App\Models\OrderBilling;
 use App\Models\OrderHistory;
 use App\Models\OrderItem;
 use App\Models\OrderShipping;
 use App\Models\OrderUser;
+use App\Models\Setting;
 use App\Models\State;
 use App\Models\Status;
+use App\Services\ItemService;
+use App\Services\OrderService;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,6 +23,21 @@ use Illuminate\Support\Facades\DB;
 
 class CheckoutController extends Controller
 {
+    /**
+     * @var ItemService
+     */
+    private $itemService;
+    /**
+     * @var OrderService
+     */
+    private $orderService;
+
+    public function __construct(ItemService $itemService, OrderService $orderService)
+    {
+        $this->itemService = $itemService;
+        $this->orderService = $orderService;
+    }
+
     public function index()
     {
         $states = State::where('country', 1)->orderBy('name')->get();
@@ -58,13 +78,22 @@ class CheckoutController extends Controller
         // Get delivery method
         $delivery = Delivery::find($request->input('shipping-method'));
 
-        // TODO check if delivery should be free
+        $total = Cart::total();
+
         $deliveryId = 0;
         $deliveryPrice = 0;
 
         if ($delivery) {
             $deliveryId = $delivery->id;
             $deliveryPrice = $delivery->price;
+
+            // Check if delivery is free
+            $free = Setting::where('name', 'free')->first();
+
+            if($free->value > 0 && $total >= $free->value && $delivery->free == 1){
+                $deliveryPrice = 0.00;
+                $deliveryId = 0;
+            }
         }
 
         // Default status
@@ -90,14 +119,8 @@ class CheckoutController extends Controller
         $order->status = $status->id;
         $order->save();
 
-        // TODO
         // Insert in orders_history
-        $orderHistory = new OrderHistory;
-        $orderHistory->orders = $order->id;
-        $orderHistory->user = null;
-        $orderHistory->operation = 'Регистриране на нова поръчка';
-        $orderHistory->date = time();
-        $orderHistory->save();
+        $this->orderService->insertOrderHistory($order);
 
         // Insert in orders_billings
         $icompany = null;
@@ -145,17 +168,19 @@ class CheckoutController extends Controller
         $orderUser->phone = $request->phone;
         $orderUser->save();
 
-        // TODO update items sold, quantities, statuses, etc.
+        // Insert order items
         foreach (Cart::content() as $cartProduct) {
-            $orderItem = new OrderItem;
-            $orderItem->order = $order->id;
-            $orderItem->item = $cartProduct->id;
-            $orderItem->quantity = $cartProduct->qty;
-            // TODO options
-            $orderItem->type = null;
-            $orderItem->price = $cartProduct->subtotal;
-            $orderItem->save();
+            $this->orderService->insertOrderItem($cartProduct, $order);
+
+            // Update item quantities
+            $this->itemService->updateQuantities($cartProduct);
+
+            // Update item sold column
+            $this->itemService->updateSold($cartProduct);
         }
+
+        // Generate pdf
+
 
         DB::commit();
 

@@ -7,6 +7,8 @@ namespace App\Services;
 use App\Models\Brand;
 use App\Models\BrandModel;
 use App\Models\Item;
+use App\Models\ItemType;
+use App\Models\Status;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 
@@ -125,5 +127,67 @@ class ItemService
         $allPages = ceil($itemsOnPages / $show);
 
         return $allPages;
+    }
+
+    public function updateQuantities($cartProduct)
+    {
+        if ($cartProduct->options->types->count()) {
+            foreach ($cartProduct->options->types as $type) {
+                $itemType = ItemType::find($type->id);
+                if ($itemType) {
+                    $quantity = $itemType->quantity - $cartProduct->qty;
+                    if ($quantity < 0) {
+                        $quantity = 0;
+                    }
+                    $itemType->quantity -= $quantity;
+                    $itemType->save();
+                }
+            }
+        } else {
+            $item = Item::find($cartProduct->id);
+            if ($item) {
+                $quantity = $item->quantity - $cartProduct->qty;
+                if ($quantity < 0) {
+                    $quantity = 0;
+                }
+                $item->quantity -= $quantity;
+                $item->save();
+            }
+        }
+
+        // Update status of item in case it is out of quantities
+        $item = Item::find($cartProduct->id);
+        $optionQuantities = DB::table('items_type')->where('item', $cartProduct->id)->sum('quantity');
+        $optionQuantities = intval($optionQuantities);
+        $total = (empty($optionQuantities)) ? $item->quantity : $optionQuantities;
+
+        if ($total <= 0) {
+            if (in_array($item->status, [3,4])) {
+                $itemStatus = $item->status;
+            } else {
+                $itemStatus = 3;
+            }
+        } else if ($total > 0 && $total <= 5) {
+            $itemStatus = 2;
+        } else {
+            $itemStatus = 1;
+        }
+
+        if (intval($optionQuantities) <= 0) {
+            $itemStatus = Status::find($itemStatus);
+            if ($item) {
+                $item->status = $itemStatus->id;
+                $item->save();
+            }
+        }
+    }
+
+    public function updateSold($cartProduct)
+    {
+        $item = Item::find($cartProduct->id);
+        if ($item) {
+            $item->sold += 1;
+            $item->save();
+        }
     }
 }
