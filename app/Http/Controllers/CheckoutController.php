@@ -20,6 +20,7 @@ use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class CheckoutController extends Controller
 {
@@ -113,7 +114,7 @@ class CheckoutController extends Controller
 
         $order->payment = $request->payment;
         $order->quantity = Cart::count();
-        $order->amount = Cart::total() + $deliveryPrice;
+        $order->amount = $total + $deliveryPrice;
         $order->delivery = $deliveryId;
         $order->message = $request->text;
         $order->status = $status->id;
@@ -179,12 +180,11 @@ class CheckoutController extends Controller
             $this->itemService->updateSold($cartProduct);
         }
 
-        // Generate pdf
-
-
         DB::commit();
 
         // TODO generate pdfs
+        $order->generatePdf();
+
         // TODO send emails
 
         // TODO clear cart

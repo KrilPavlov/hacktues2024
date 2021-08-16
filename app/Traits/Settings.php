@@ -15,4 +15,48 @@ trait Settings
 
         return $settings;
     }
+
+    function getEmail()
+    {
+        $settings = Setting::where('name', 'email')->first();
+        $settings = unserialize($settings->value);
+
+        if(!empty($settings->sales->mail)) {
+            return $settings->sales->mail;
+        }
+        else if(!empty($settings->send->mail)) {
+            return $settings->send->mail;
+        }
+        else if(!empty($settings->support->mail)) {
+            return $settings->support->mail;
+        }
+        else if(!empty($settings->deliveries->mail)) {
+
+            return $settings->deliveries->mail;
+        }
+
+        return '';
+    }
+
+    function getPhone()
+    {
+        $settings = Setting::where('name', 'email')->first();
+        $settings = unserialize($settings->value);
+
+        if(!empty($settings->sales->mail)) {
+            return $settings->sales->mail;
+        }
+        else if(!empty($settings->send->mail)) {
+            return $settings->send->mail;
+        }
+        else if(!empty($settings->support->mail)) {
+            return $settings->support->mail;
+        }
+        else if(!empty($settings->deliveries->mail)) {
+
+            return $settings->deliveries->mail;
+        }
+
+        return '';
+    }
 }

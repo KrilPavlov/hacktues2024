@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Traits\Settings;
+use PDF;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Order extends Model
 {
-    use HasFactory;
+    use HasFactory, Settings;
 
     public $timestamps = false;
 
@@ -37,6 +40,11 @@ class Order extends Model
         return $this->belongsTo(Status::class, 'status');
     }
 
+    public function itemsRelation()
+    {
+        return $this->hasMany(OrderItem::class, 'order');
+    }
+
     // Helper functions
     public function getClientNameHtml()
     {
@@ -47,5 +55,24 @@ class Order extends Model
         }
 
         return $clientName;
+    }
+
+    public function generatePdf()
+    {
+        $file = $this->id . '.pdf';
+
+        if (Storage::disk('pdfs')->exists($file)) {
+            Storage::disk('pdfs')->delete($file);
+        }
+
+        PDF::loadView('orders.pdf', ['order' => $this, 'email' => $this->getEmail()])->save(storage_path('app/pdfs/'.$file));
+
+        $this->file = $file;
+        $this->save();
+    }
+
+    public function getProductsTotal()
+    {
+        return number_format($this->amount - $this->delivery, 2);
     }
 }

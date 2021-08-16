@@ -34,6 +34,4 @@ class OrderService
         $orderItem->price = $cartProduct->subtotal;
         $orderItem->save();
     }
-
-
 }
