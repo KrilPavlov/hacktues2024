@@ -11,4 +11,21 @@ class OrderShipping extends Model
 
     protected $table = 'orders_shippings';
     public $timestamps = false;
+
+    // Relations
+    public function stateRelation()
+    {
+        return $this->belongsTo(State::class, 'state');
+    }
+
+    // Helper functions
+    public function getOfficeName()
+    {
+        if ($this->office) {
+            $office = unserialize($this->office);
+            return $office['name'];
+        }
+
+        return null;
+    }
 }

@@ -25,6 +25,11 @@ class Order extends Model
         return $this->hasOne(OrderBilling::class, 'order');
     }
 
+    public function shipping()
+    {
+        return $this->hasOne(OrderShipping::class, 'order');
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class, 'user');

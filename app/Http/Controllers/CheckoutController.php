@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Library\Borica;
 use App\Models\Delivery;
 use App\Models\Item;
 use App\Models\ItemType;
@@ -14,16 +15,21 @@ use App\Models\OrderUser;
 use App\Models\Setting;
 use App\Models\State;
 use App\Models\Status;
+use App\Notifications\NewOrderNotification;
 use App\Services\ItemService;
 use App\Services\OrderService;
+use App\Traits\Settings;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 
 class CheckoutController extends Controller
 {
+    use Settings;
+
     /**
      * @var ItemService
      */
@@ -182,14 +188,31 @@ class CheckoutController extends Controller
 
         DB::commit();
 
-        // TODO generate pdfs
+        // generate pdfs
         $order->generatePdf();
 
-        // TODO send emails
+        // send emails
+        Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewOrderNotification($order, $delivery, true));
+        Notification::route('mail', $order->orderUser->email)->notify(new NewOrderNotification($order, $delivery, false));
 
         // TODO clear cart
 
         // TODO borica
+        if ($request->payment == 4) {
+            $borica = new Borica;
+            $borica->setAmount();
+            $borica->setBackRef(route('borica-pay'));
+            $borica->setOrder(str_pad($order->id, 6, 0, STR_PAD_LEFT));
+            $borica->setDescription('Поръчка номер ' . $order->number);
+            $borica->setEmail('amiladinov@weband.bg');
+            $data = $borica->getData(1);
+
+            return view('checkout.borica_process', compact('data'));
+            /*return response()->json([
+                'success' => true,
+                'borica_form' => view('shop::boxes.borica-form', compact('data'))->render()
+            ]);*/
+        }
 
         return view('checkout.success');
     }

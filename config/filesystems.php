@@ -56,6 +56,10 @@ return [
         'pdfs' => [
             'driver' => 'local',
             'root' => storage_path('app')
+        ],
+        'certificates' => [
+            'driver' => 'local',
+            'root' => storage_path('certificates')
         ]
     ],
 
