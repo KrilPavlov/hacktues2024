@@ -19,7 +19,7 @@ class Blog extends Model
     // Relations
     public function media()
     {
-        return $this->hasMany(BlogMedia::class, 'item');
+        return $this->hasMany(BlogMedia::class, 'blog');
     }
 
     // Helpers
