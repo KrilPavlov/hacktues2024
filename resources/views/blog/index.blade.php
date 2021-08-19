@@ -28,7 +28,7 @@
         <span class="count">
             @foreach($posts as $post)
             <a href="{{ route('blog.show', $post->url) }}" class="post">
-                <img width="100px" height="100px" alt="Актуални публикации - {{ $loop->iteration }}" title="Актуални публикации - {{ $loop->iteration }} - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Blog/Small/42.jpg" style="">
+                <img width="100px" height="100px" alt="Актуални публикации - {{ $loop->iteration }}" title="Актуални публикации - {{ $loop->iteration }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Blog/Small/'.$post->getImage()) }}" style="">
                 <div>{!! strftime("<strong>%d</strong>%m / %Y", $post->date) !!}</div>
                 <span class="title">{{ $post->name }}</span>
                 {{ $post->getTextCutted() }}

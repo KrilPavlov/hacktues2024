@@ -71,7 +71,7 @@
                {!! $blog->text !!}
             </aside>
             <div class="h3">Галерия</div>
-            <a href="https://maxauto24.com/Images/Blog/Big/42.jpg" data-fancybox="gallery" class="popup"><img width="100px" height="100px" alt="LED или xenon светлини - плюсове и минуси - 1" title="LED или xenon светлини - плюсове и минуси - 1 - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Blog/Small/42.jpg" style=""></a>
+            <a href="{{ asset('Images/Blog/Big/'.$post->getImage()) }}" data-fancybox="gallery" class="popup"><img width="100px" height="100px" alt="{{ $blog->name }} - 1" title="{{ $blog->name }} - 1 - MaxAuto24.com" class="lazy" src="{{ asset('Images/Blog/Small/'.$post->getImage()) }}" style=""></a>
             <div class="social">
                 <div class="h4">Сподели в</div>
                 <a href="http://www.facebook.com/sharer.php?u={{ rawurlencode(url()->current()) }}&t={{ rawurlencode($blog->name) }}" target="_blank" class="facebook"><big></big> Facebook</a>

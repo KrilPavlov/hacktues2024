@@ -17,6 +17,11 @@ class Blog extends Model
     }
 
     // Helpers
+    public function getImage()
+    {
+        return $this->media->sortBy('sort')->first()->image;
+    }
+
     public function getTextCutted()
     {
         return substr(strip_tags($this->text), 0, 130).'...';
