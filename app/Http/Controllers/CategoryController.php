@@ -108,6 +108,7 @@ class CategoryController extends Controller
         $sort = Cookie::get('order') ?? 0;
 
         // Filter data
+        $filterManufacturers = $this->itemService->getFilterManufacturers();
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
@@ -145,6 +146,11 @@ class CategoryController extends Controller
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = Item::whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
+                return $query->whereHas('brandCompatibles', function($query) use ($filterManufacturers) {
+                    $query->whereIn('brands.id', $filterManufacturers);
+                });
+            })
             ->when(!empty($filterBrands), function($query) use ($filterBrands) {
                 return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
                     $query->whereIn('brands.id', $filterBrands);
@@ -176,7 +182,7 @@ class CategoryController extends Controller
         $max = $allItems->max('total');
         $seo = $this->seoService->getCategorySeo($category, $page, $min, $max);
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo"));
     }
 
     /**

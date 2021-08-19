@@ -14,6 +14,16 @@ use Illuminate\Support\Facades\DB;
 
 class ItemService
 {
+    public function getFilterManufacturers()
+    {
+        $filterManufacturers = [];
+        if (Cookie::has('manufacturer')) {
+            $filterManufacturers = json_decode(Cookie::get('manufacturer'), true);
+        }
+
+        return $filterManufacturers;
+    }
+
     public function getFilterBrands()
     {
         $filterBrands = [];

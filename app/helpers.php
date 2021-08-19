@@ -41,8 +41,8 @@ function cleanFilters($set){
         }
     }
 
-    session('find', $set);
-    $_SESSION['find'] = $set;
+    session(['find' => $set]);
+//    $_SESSION['find'] = $set;
 }
 
 function convert($str){
