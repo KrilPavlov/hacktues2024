@@ -50,7 +50,7 @@
         <div class="container-fluid wrapper">
             <div class="image-container">
                 <a href="/">
-                    <img class="d-none d-lg-flex" src="{{ asset('images/maxauto.png') }}" alt="Logo">
+                    <img class="d-none d-lg-flex" src="{{ asset('Images/maxauto.png') }}" alt="Logo">
                     <img class="d-block d-lg-none" style="height: 2.5rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
                 </a>
             </div>
@@ -198,10 +198,10 @@
                 </div>
                 <div class="images">
                     <div class="image-container">
-                        <img src="{{ asset('images/add.jpg') }}" alt="Add">
+                        <img src="{{ asset('Images/add.jpg') }}" alt="Add">
                     </div>
                     <div class="image-container">
-                        <img src="{{ asset('images/add2.jpg') }}" alt="Add">
+                        <img src="{{ asset('Images/add2.jpg') }}" alt="Add">
                     </div>
                 </div>
             </div>

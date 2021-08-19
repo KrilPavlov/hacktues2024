@@ -22,8 +22,7 @@
           },
      "headline": "{{ $blog->name }}",
      "image": [
-        {{-- TODO --}}
-       "https://maxauto24.com/Images/Blog/Big/"
+       "https://maxauto24.com/Images/Blog/Big/{{ $post->getImage() }}"
       ],
      "datePublished": "{{ date('Y-m-d', $blog->date) }}",
      "dateModified":"{{ date('Y-m-d', $blog->date) }}",
