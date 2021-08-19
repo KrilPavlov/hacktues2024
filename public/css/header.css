@@ -9407,44 +9407,44 @@ header nav .container .car {
   width: 4.2rem;
   height: 2rem;
   display: inline-block;
-  background: url("/images/icons.png") -20px -455px;
+  background: url("/Images/icons.png") -20px -455px;
 }
 @media (max-width: 769px) {
   header nav .container .car {
-    background: url("/images/icons.png") -475px -284px;
+    background: url("/Images/icons.png") -475px -284px;
   }
 }
 header nav .container .motorcycle {
   width: 4.2rem;
   height: 2.3rem;
   display: inline-block;
-  background: url("/images/icons.png") -257px -390px;
+  background: url("/Images/icons.png") -257px -390px;
 }
 @media (max-width: 769px) {
   header nav .container .motorcycle {
-    background: url("/images/icons.png") -183px -326px;
+    background: url("/Images/icons.png") -183px -326px;
   }
 }
 header nav .container .bike {
   width: 4.2rem;
   height: 2.3rem;
   display: inline-block;
-  background: url("/images/icons.png") -337px -390px;
+  background: url("/Images/icons.png") -337px -390px;
 }
 @media (max-width: 769px) {
   header nav .container .bike {
-    background: url("/images/icons.png") -103px -326px;
+    background: url("/Images/icons.png") -103px -326px;
   }
 }
 header nav .container .truck {
   width: 4.2rem;
   height: 3.2rem;
   display: inline-block;
-  background: url("/images/icons.png") -180px -254px;
+  background: url("/Images/icons.png") -180px -254px;
 }
 @media (max-width: 769px) {
   header nav .container .truck {
-    background: url("/images/icons.png") -20px -254px;
+    background: url("/Images/icons.png") -20px -254px;
   }
 }
 header nav .cat-cont:hover + .hover-con-cat, header nav .hover-con-cat:hover {
