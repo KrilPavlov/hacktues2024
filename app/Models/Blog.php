@@ -16,6 +16,12 @@ class Blog extends Model
         return 'url';
     }
 
+    // Relations
+    public function media()
+    {
+        return $this->hasMany(BlogMedia::class, 'item');
+    }
+
     // Helpers
     public function getImage()
     {
