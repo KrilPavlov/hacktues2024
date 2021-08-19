@@ -31,7 +31,6 @@ trait Settings
             return $settings->support->mail;
         }
         else if(!empty($settings->deliveries->mail)) {
-
             return $settings->deliveries->mail;
         }
 

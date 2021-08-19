@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Library\Borica;
+use App\Libraries\Borica;
 use App\Models\Delivery;
 use App\Models\Item;
 use App\Models\ItemType;
@@ -163,7 +163,7 @@ class CheckoutController extends Controller
         $orderShipping->city = $request->city;
         $orderShipping->zip = $request->zip;
         $orderShipping->address = $request->address;
-        $orderShipping->office = $request->office;
+        $orderShipping->office = serialize(['id' => $request->office, 'name' => $request->officename]);
         $orderShipping->save();
 
         // Insert in orders_users
@@ -192,29 +192,33 @@ class CheckoutController extends Controller
         $order->generatePdf();
 
         // send emails
-        Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewOrderNotification($order, $delivery, true));
-        Notification::route('mail', $order->orderUser->email)->notify(new NewOrderNotification($order, $delivery, false));
+        Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewOrderNotification($order, $delivery, $deliveryPrice, true));
+        Notification::route('mail', $order->orderUser->email)->notify(new NewOrderNotification($order, $delivery, $deliveryPrice, false));
 
-        // TODO clear cart
+        // clear cart
+        Cart::destroy();
 
         // TODO borica
+        $data = [];
         if ($request->payment == 4) {
             $borica = new Borica;
-            $borica->setAmount();
+            $borica->setAmount(number_format($order->amount, 2, '.', ''));
             $borica->setBackRef(route('borica-pay'));
             $borica->setOrder(str_pad($order->id, 6, 0, STR_PAD_LEFT));
             $borica->setDescription('Поръчка номер ' . $order->number);
             $borica->setEmail('amiladinov@weband.bg');
             $data = $borica->getData(1);
 
-            return view('checkout.borica_process', compact('data'));
+//            return view('checkout.borica_process', compact('data'));
             /*return response()->json([
                 'success' => true,
                 'borica_form' => view('shop::boxes.borica-form', compact('data'))->render()
             ]);*/
         }
 
-        return view('checkout.success');
+        $email = $this->getEmail();
+
+        return view('checkout.success', compact("order", "email", "data"));
     }
 
     private function generateOrderNumber()

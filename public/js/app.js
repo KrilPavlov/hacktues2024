@@ -34968,13 +34968,17 @@ var checkout_cart = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
                 results: $.map(data, function (item) {
                   return {
                     text: item.name,
-                    id: JSON.stringify(item),
+                    id: item.id,
                     disabled: item.disabled
                   };
                 })
               };
             }
           }
+        });
+        $('select#office').on('select2:select', function (e) {
+          var data = e.params.data;
+          $('#office-text').val(data.text);
         });
       });
 
@@ -35024,8 +35028,7 @@ var checkout_cart = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
       })["catch"](function (err) {
         console.log(err);
       });
-    },
-    loadSpeedyOffices: function loadSpeedyOffices() {}
+    }
   }
 });
 })();

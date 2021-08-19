@@ -21,17 +21,19 @@ class NewOrderNotification extends Notification
      */
     private $isToAdmin;
     private $delivery;
+    private $deliveryPrice;
 
     /**
      * Create a new notification instance.
      *
      * @return void
      */
-    public function __construct(Order $order, $delivery, $isToAdmin = false)
+    public function __construct(Order $order, $delivery, $deliveryPrice, $isToAdmin = false)
     {
         $this->order = $order;
         $this->isToAdmin = $isToAdmin;
         $this->delivery = $delivery;
+        $this->deliveryPrice = $deliveryPrice;
     }
 
     /**
@@ -57,13 +59,13 @@ class NewOrderNotification extends Notification
             return (new MailMessage)
                 ->from($this->order->orderUser->email, $this->order->orderUser->getFullName())
                 ->subject('Нова поръчка')
-                ->view('mails.order', ['order' => $this->order, 'delivery' => $this->delivery]);
+                ->view('mails.order', ['order' => $this->order, 'delivery' => $this->delivery, 'deliveryPrice' => $this->deliveryPrice]);
         }
 
         return (new MailMessage)
             ->from('noreplay@maxauto24.com', 'MaxAuto24')
             ->subject('Нова поръчка')
-            ->view('mails.order', ['order' => $this->order, 'delivery' => $this->delivery]);
+            ->view('mails.order', ['order' => $this->order, 'delivery' => $this->delivery, 'deliveryPrice' => $this->deliveryPrice]);
     }
 
     /**

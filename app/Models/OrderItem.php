@@ -10,6 +10,7 @@ class OrderItem extends Model
     use HasFactory;
 
     protected $table = 'orders_items';
+    public $timestamps = false;
 
     // Relations
     public function itemRelation()

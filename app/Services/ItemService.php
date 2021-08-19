@@ -157,7 +157,7 @@ class ItemService
 
         // Update status of item in case it is out of quantities
         $item = Item::find($cartProduct->id);
-        $optionQuantities = DB::table('items_type')->where('item', $cartProduct->id)->sum('quantity');
+        $optionQuantities = DB::table('items_types')->where('item', $cartProduct->id)->sum('quantity');
         $optionQuantities = intval($optionQuantities);
         $total = (empty($optionQuantities)) ? $item->quantity : $optionQuantities;
 

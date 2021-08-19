@@ -112,7 +112,7 @@ const checkout_cart = new Vue({
         place2: '',
         area: '',
         eik: '',
-        comp: '',
+        comp: ''
     },
     computed: {
         total: function() {
@@ -136,7 +136,7 @@ const checkout_cart = new Vue({
                                 results: $.map(data, function (item) {
                                     return {
                                         text: item.name,
-                                        id: JSON.stringify(item),
+                                        id: item.id,
                                         disabled: item.disabled
                                     }
                                 })
@@ -144,6 +144,12 @@ const checkout_cart = new Vue({
                         }
                     }
                 });
+
+                $('select#office').on('select2:select', function(e) {
+                    let data = e.params.data
+
+                    $('#office-text').val(data.text)
+                })
             })
 
             if (this.selected_delivery_method) {
@@ -191,9 +197,6 @@ const checkout_cart = new Vue({
                 .catch(err => {
                     console.log(err)
                 })
-        },
-        loadSpeedyOffices: function() {
-
         }
     }
 })

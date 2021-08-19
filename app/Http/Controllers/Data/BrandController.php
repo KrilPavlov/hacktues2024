@@ -42,6 +42,17 @@ class BrandController extends Controller
         $show = Cookie::get('shows') ?? 20;
         $offset = ($page - 1) * $show;
 
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти',
+            6 => 'Намалени продукти'
+        ];
+
+        $sort = Cookie::get('order') ?? 0;
+
         $allItems = Item::published()
             ->where('manufacturer', $brand->id)
             ->count();
@@ -51,15 +62,14 @@ class BrandController extends Controller
 
         $items = Item::published()
             ->where('manufacturer', $brand->id)
-            ->orderBy('status')
-            ->orderBy('sort')
             ->offset($offset)
             ->limit($show)
+            ->customOrder($sort)
             ->get();
 
         $altCount = 1;
 
-        return view('manufacturers.show', compact("brand", "pages", "allPages", "page", "items", "altCount", "showOptions", "show", "listType"));
+        return view('manufacturers.show', compact("brand", "pages", "allPages", "page", "items", "altCount", "showOptions", "show", "listType", "sort", "sortOptions"));
     }
 
     public function getBrands()

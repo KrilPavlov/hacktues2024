@@ -11,6 +11,8 @@ class Item extends Model
 {
     use HasFactory;
 
+    public $timestamps = false;
+
     /**
      * The "booted" method of the model.
      *
@@ -66,10 +68,10 @@ class Item extends Model
                 return $query->orderBy('name', 'desc')->orderBy('status');
                 break;
             case 3:
-                return $query->orderBy('total', 'asc')->orderBy('status');
+                return $query->selectRaw('*, coalesce(promo, price) as total')->orderBy('total', 'asc')->orderBy('status');
                 break;
             case 4:
-                return $query->selectRaw('coalesce(promo, price) as total')->orderBy('total', 'desc')->orderBy('status');
+                return $query->selectRaw('*, coalesce(promo, price) as total')->orderBy('total', 'desc')->orderBy('status');
                 break;
             case 5:
                 return $query->orderBy('name')->orderBy('status');
@@ -203,5 +205,10 @@ class Item extends Model
     public function getTextCutted()
     {
         return substr(strip_tags($this->text), 0, 860).'...';
+    }
+
+    public function getCategoryNames()
+    {
+        return $this->categories->implode('name', ', ');
     }
 }

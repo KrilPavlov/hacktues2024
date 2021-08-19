@@ -1,5 +1,75 @@
 @extends('layouts.master')
 
+@push('head_scripts')
+    <script>
+        @if(in_array($order->payment, array(1,2,3)))
+        window.dataLayer = window.dataLayer || [];
+        dataLayer.push({
+            'ecommerce': {
+                'currencyCode': 'BGN',
+                'purchase': {
+                    'actionField': {
+                        'id': '{{ $order->id }}',
+                        'revenue': '{{ number_format($order->amount, 2) }}'
+                    },
+                    'products': [
+                            @foreach($order->itemsRelation as $orderItem)
+                            @if($loop->last)
+                        {
+                            'name': '{{ $orderItem->getItemName() }}',
+                            'id': '{{ $orderItem->itemRelation->code ?? $orderItem->item }}',
+                            'price': '{{ number_format($orderItem->price, 2) }}',
+                            'category': '{{ $orderItem->itemRelation->getCategoryNames() }}',
+                            'quantity': {{ $orderItem->quantity }}
+                        }
+                            @else
+                        {
+                            'name': '{{ $orderItem->getItemName() }}',
+                            'id': '{{ $orderItem->itemRelation->code ?? $orderItem->item }}',
+                            'price': '{{ number_format($orderItem->price, 2) }}',
+                            'category': '{{ $orderItem->itemRelation->getCategoryNames() }}',
+                            'quantity': {{ $orderItem->quantity }}
+                        },
+                        @endif
+                        @endforeach
+                    ]
+                }
+            },
+            'event': 'gtm-ee-event',
+            'gtm-ee-event-category': 'Enhanced Ecommerce',
+            'gtm-ee-event-action': 'Purchase',
+            'gtm-ee-event-non-interaction': 'False'
+        });
+        @endif
+
+        gtag('event','purchase', {
+            'value': {{ $order->getProductsTotal() }},
+            'items': [
+                @foreach($order->itemsRelation as $orderItem)
+                    @if($loop->last)
+                    {
+                        'id': {{ $orderItem->item }},
+                        'google_business_vertical': 'custom'
+                    }
+                    @else
+                    {
+                        'id': {{ $orderItem->item }},
+                        'google_business_vertical': 'custom'
+                    },
+                    @endif
+                @endforeach
+            ]
+        });
+
+        fbq('track', 'Purchase', {
+            content_ids: [{{ $order->itemsRelation->implode('item', ',') }}],
+            content_type: 'product',
+            value: {{ $order->getProductsTotal() }},
+            currency: 'BGN'
+        });
+    </script>
+@endpush
+
 @section('content')
 {{--  TODO SEO  --}}
 
@@ -30,17 +100,38 @@
 </section>
 <section class="page">
     <span class="count">
-        <div class="thanks"><span class="success"></span>
-            <div class="h3">Благодарим Ви за извършената поръчка!</div><br><br>Скоро ще получите обаждане от наш служител<br>за потвърждение на Вашата поръчка.<br><br>
-            <div class="orderinfo">
-                <img src="https://chart.googleapis.com/chart?cht=qr&amp;chs=90x90&amp;chld=L|0&amp;chl=https://maxauto24.com/profil/porachki/494632966/&amp;choe=UTF-8" alt="Изпратена поръчка" title="Изпратена поръчкаMaxAuto24.com">
-                <span>Номер на поръчката: <strong>494632966</strong><br>Тотал: <strong>9.99 лв.</strong><br>Метод на плащане: <strong>Плащане при доставка</strong><br>Стокова разписка ще бъде изпратена на e-mail: <a href="mailto:test@gmail.com">test@gmail.com</a></span>
-                <p class="clear"></p>
-            </div>
-            <div class="d-flex align-items-center justify-content-center">
-                <a href="https://maxauto24.com/" class="btn">Начало</a>
-                <a href="https://maxauto24.com/profil/" class="button">Профил</a>
-            </div>
+        <div class="thanks">
+            @if(in_array($order->payment, [1,2,5]))
+                <span class="success"></span>
+                <div class="h3">Благодарим Ви за извършената поръчка!</div><br><br>Скоро ще получите обаждане от наш служител<br>за потвърждение на Вашата поръчка.<br><br>
+                @if($order->payment == 2)
+                    <strong>Банка: </strong>{{ config('website.bank') }}<br />
+                    <strong>IBAN: </strong>{{ config('website.iban') }}<br />
+                    <strong>BIC код: </strong>{{ config('website.boc') }}<br />
+                    <strong>Титуляр: </strong>{{ config('website.company') }}<br />
+                    <br />Необходимо е да посочите номера на поръчката като основание на плащането.<br />След като извършите плащането, моля изпратете e-mail на адрес <a href="mailto:{{ $email }}">{{ $email }}</a> с информации за <strong>Вашите имена / Банка / Стойност / Номер на поръчката</strong>
+                @endif
+                <div class="orderinfo">
+                    <img src="https://chart.googleapis.com/chart?cht=qr&amp;chs=90x90&amp;chld=L|0&amp;chl={{ route('profile.orders.show', $order->number) }}&amp;choe=UTF-8" alt="Изпратена поръчка" title="Изпратена поръчкаMaxAuto24.com">
+                    <span>Номер на поръчката: <strong>{{ $order->number }}</strong><br>
+                        Тотал: <strong>{{ $order->amount }} лв.</strong><br>
+                        Метод на плащане: <strong>{{ $order->getPaymentMethodName() }}</strong><br>
+                        Стокова разписка ще бъде изпратена на e-mail: <a href="mailto:{{ $order->orderUser->email }}">{{ $order->orderUser->email }}</a></span>
+                    <p class="clear"></p>
+                </div>
+                <div class="d-flex align-items-center justify-content-center">
+                    <a href="{{ route('home') }}" class="btn">Начало</a>
+                    <a href="{{ route('login') }}" class="button">Профил</a>
+                </div>
+            @elseif($order->payment == 4)
+                <form action="{{ config('borica.url') }}" id="borica-form" method="POST">
+                    @foreach($data as $key => $value)
+                        <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+                    @endforeach
+                </form>
+
+                <div class="h2">Прехвърляне на страницата на Борика</div>Молим да изчакате пълното приключване на процеса ...
+            @endif
         </div>
         <div class="clear"></div>
     </span>

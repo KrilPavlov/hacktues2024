@@ -13,6 +13,11 @@ $.ajaxSetup({
   }
 });
 $(document).ready(function () {
+  if ($("#borica-form").length) {
+    console.log('borica');
+    $("#borica-form").submit();
+  }
+
   $(function () {
     $('.lazy').Lazy();
   }); // Form

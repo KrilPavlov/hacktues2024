@@ -91,7 +91,7 @@ class ItemController extends Controller
             }
         }
 
-        $items = Item::when(!empty($filterBrands), function($query) use ($filterBrands) {
+        $items = Item::published()->when(!empty($filterBrands), function($query) use ($filterBrands) {
                 return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
                     $query->whereIn('brands.id', $filterBrands);
                 });
@@ -125,6 +125,8 @@ class ItemController extends Controller
     {
         $title = 'Нови предложения';
 
+        $listType = Cookie::get('types');
+
         $showOptions = [20, 40, 60];
         $show = Cookie::get('shows') ?? 20;
         $offset = ($page - 1) * $show;
@@ -139,8 +141,69 @@ class ItemController extends Controller
         ];
         $sort = Cookie::get('order') ?? 0;
 
+        $itemsOnPages = Item::published()->new()->count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        // Filter data
+        $filterBrands = $this->itemService->getFilterBrands();
+        $filterModels = $this->itemService->getFilterModels();
+        $filterRating = $this->itemService->getFilterRating();
+
+        $categories = Category::published()->doesntHave('parent')->orderBy('sort')->get();
+
+        $allItems = DB::table('items')
+            ->where('new', '>', 0)
+            ->where('published', 1)
+            ->whereIn('visibility', [0, 1])
+            ->get(['manufacturer', 'id']);
+        $allItemIds = $allItems->pluck('id')->toArray();
+
+//        $manufacturers = $this->itemService->getManufacturers($allItems);
+        $manufacturers = Brand::whereIn('id', function($query) {
+            $query->select('manufacturer')->from('items')->whereNotNull('manufacturer')->where('published', 1);
+        })
+        ->where('class', 0)
+        ->orderBy('name')
+        ->get();
+
+        $brands = $this->itemService->getBrands($allItemIds);
+        $models = $this->itemService->getModels($filterBrands);
+        $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
+
+        $filterAdditional = [];
+        $filterAdditionalValues = [];
+        foreach ($additionalFilters as $additionalFilter) {
+            foreach ($additionalFilter as $filterValue) {
+                if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                    $filterAdditional[] = $filterValue->id;
+                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                }
+            }
+        }
+
         $items = Item::published()
             ->new()
+            ->when(!empty($filterBrands), function($query) use ($filterBrands) {
+                return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
+                    $query->whereIn('brands.id', $filterBrands);
+                });
+            })
+            ->when(!empty($filterModels), function ($query) use ($filterModels) {
+                return $query->whereHas('modelCompatibles', function($query) use ($filterModels) {
+                    $query->whereIn('brands_models.id', $filterModels);
+                });
+            })
+            ->when(!empty($filterRating), function($query) use ($filterRating) {
+                return $query->whereIn('reating', $filterRating);
+            })
+            ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
+                return $query->whereHas('itemTypes', function($query) use ($filterAdditionalValues) {
+                    $values = array_keys($filterAdditionalValues);
+
+                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
+                });
+            })
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
@@ -148,7 +211,7 @@ class ItemController extends Controller
 
         $altCount = 1;
 
-        return view('items.index', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount"));
+        return view('items.new', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount", "categories", "manufacturers", "brands", "models", "additionalFilters", "filterBrands", "filterModels", "filterRating", "show", "listType", "page", "pages", "allPages"));
     }
 
     /**
@@ -198,7 +261,9 @@ class ItemController extends Controller
         $itemColors = $item->types()->where('class', 1)->where('quantity', '>', 0)->orderBy('sort')->get();
         $itemTypes = $item->types()->where('class', '!=', 1)->orderBy('value')->get()->unique('value');
 
-        return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes"));
+        $bestSellers = Item::published()->where('id', '!=', $item->id)->inRandomOrder()->limit(6)->get();
+
+        return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers"));
     }
 
     /**

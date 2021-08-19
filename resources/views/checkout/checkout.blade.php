@@ -100,8 +100,9 @@
                                     </div>
                                 </div>
                             </template>
-                            <template v-if="selected_delivery_method_object.type == 1 && selected_delivery_method_object.courier == '2'"> 
-                            <h3>Данни за доставка</h3> 
+                            <template v-if="selected_delivery_method_object.type == 1 && selected_delivery_method_object.courier == '2'">
+                            <h3>Данни за доставка</h3>
+                                <input type="hidden" name="officename" id="office-text">
                                 <div class="form-con mb-5">
                                     <div class="select-container n-aft">
                                         <select id="office" class="select2" data-ajax-url="{{ route('deliveries.speedy-offices') }}" name="office">

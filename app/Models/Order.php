@@ -78,6 +78,26 @@ class Order extends Model
 
     public function getProductsTotal()
     {
-        return number_format($this->amount - $this->delivery, 2);
+        $total = $this->itemsRelation->sum(function($orderItem) {
+            return $orderItem->getTotalPrice();
+        });
+        return number_format($total, 2);
+    }
+
+    public function getPaymentMethodName()
+    {
+        $paymentMethods = [
+            1 => 'Плащане при доставка',
+            2 => 'Банков превод',
+            3 => 'Чрез системата на PayPal',
+            4 => 'Кредитна или дебитна карта',
+            5 => 'През офис на EasyPay'
+        ];
+
+        if (array_key_exists($this->payment, $paymentMethods)) {
+            return $paymentMethods[$this->payment];
+        }
+
+        return null;
     }
 }

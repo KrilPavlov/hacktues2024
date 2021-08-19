@@ -9,5 +9,8 @@ return [
     'classification' => 'business',
     'fb_app_id' => '570833946803966',
     'iban' => 'BG25RZBB91551086807216',
-    'kin' => '0000000000'
+    'kin' => '0000000000',
+    'bank' => 'РАЙФАЙЗЕН БАНК, ДИМИТРОВГРАД',
+    'bic' => 'RZBBBGSF',
+    'company' => 'Паоло ЕООД'
 ];
