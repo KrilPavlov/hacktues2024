@@ -8936,7 +8936,7 @@ input[type=checkbox]:focus {
   display: block !important;
   position: absolute;
   content: "";
-  background-image: url("/images/search-bg-img.png");
+  background-image: url("/Images/search-bg-img.png");
   background-repeat: no-repeat;
   background-size: cover;
   height: 100%;
