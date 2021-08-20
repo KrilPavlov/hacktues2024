@@ -878,6 +878,54 @@ section.page a.reviews:hover {
   color: #c30027;
 }
 
+section.page div.review {
+  border-bottom: 1px solid #ededed;
+  padding: 15px 0;
+  margin: 0 0 15px;
+}
+
+section.page div.h6 {
+  display: block;
+  font-family: "OpenSansLight";
+  font-size: 16px;
+  color: #666;
+  text-decoration: none;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  line-height: 20px;
+  padding: 0;
+  margin: 0 0 15px;
+}
+
+section.page div.review .h6 {
+  display: inline-block;
+  color: #c30027;
+  vertical-align: baseline;
+  padding: 0;
+  margin: 0 0 15px;
+}
+
+section.page div.review span {
+  display: block;
+  float: right;
+  font-size: 11px;
+}
+
+section.page div.review span em {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  background-image: url(https://maxauto24.com/Images/Icons/all.png);
+  background-repeat: no-repeat;
+  vertical-align: baseline;
+  margin: 0;
+}
+
+section.page div.review span em.full {
+  background-position: -252px 0;
+}
+
 section.page div.rside .price {
   background-color: #DDD;
   font-size: 12px;

@@ -75,13 +75,9 @@
                     <em class="available"></em>в наличност
                 </span>
                 <a class="reviews">
-                    <em class="null"></em>
-                    <em class="null"></em>
-                    <em class="null"></em>
-                    <em class="null"></em>
-                    <em class="null"></em>
+                    {!! $item->getRatingHtml(false) !!}
                     <br>
-                    <p>Оценка 0 от 0 гласа.</p>
+                    <p>Оценка {{ $item->getAverageRating() }} от {{ $item->reviews()->count() }} гласа.</p>
                 </a>
                 <div class="cleall"></div>
                 <div class="price">
@@ -222,7 +218,7 @@
                     <a href="#tab2" id="tabtn2">Съвместимост</a>
                     @endif
                     <a href="#tab4" id="tabtn4">Въпроси за продукта</a>
-                    <a href="#tab5" id="tabtn5">Отзиви</a>
+                    <a href="#tab5" id="tabtn5">Отзиви {{ $item->reviews->count() ? '('.$item->reviews->count().')' : '' }}</a>
                     <div class="clear"></div>
                 </div>
                 <div id="tab1" data-id="1" class="content witout" style="display: block;">
@@ -248,27 +244,37 @@
                    @endif
                </div>
                 <div id="tab4" data-id="4" class="content">
-                    <input type="text" id="persone" placeholder="Вашето име">
-                    <input type="text" id="mail" placeholder="Вашият e-mail адрес">
-                    <input type="text" id="phone" placeholder="Телефон за връзка">
-                    <textarea id="text" placeholder="Моля посочете вариация"></textarea>
-                    <hr>
-                    <strong>Общи условия: </strong><br>
-                    <div class="checkbox"><input type="checkbox" id="accept" name="check"><label id="checkbox" for="accept"></label></div>
-                    <label for="accept" class="txt">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за вътрешно ползване.<br>Съгласявам се със законовите норми съгласно ЗЗП и GDPR.</label>
-                    <div class="clear"></div>
-                    <hr>
-                    <strong id="scode">Код за сигурност: </strong>
-                    <div class="g-recaptcha" data-sitekey="6Lddt9AUAAAAAA0ZtXJEG2FxmFBa4Flqu9k8nHfV">
-                        <div style="width: 304px; height: 78px;">
-                            <div><iframe title="reCAPTCHA" src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6Lddt9AUAAAAAA0ZtXJEG2FxmFBa4Flqu9k8nHfV&amp;co=aHR0cHM6Ly9tYXhhdXRvMjQuY29tOjQ0Mw..&amp;hl=en&amp;v=FDTCuNjXhn1sV0lk31aK53uB&amp;size=normal&amp;cb=lqc1dhwq3lp0" width="304" height="78" role="presentation" name="a-9bnnwecog2at" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox"></iframe></div><textarea id="g-recaptcha-response" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea>
-                        </div><iframe style="display: none;"></iframe>
-                    </div>
-                    <div class="cleall"></div><br><br>
-                    <small id="itemresult"></small>
-                    <a id="itemsend" rel="{{ $item->id }}" class="button">Изпрати</a>
+                    <form action="{{ route('items.send-question') }}" id="itemsend-form" method="POST">
+                        @csrf
+                        <input type="text" name="persone" value="{{ old('persone') }}" id="persone" placeholder="Вашето име" required>
+                        <input type="email" name="email" value="{{ old('email') }}" id="mail" placeholder="Вашият e-mail адрес" required>
+                        <input type="tel" name="phone" value="{{ old('phone') }}" id="phone" placeholder="Телефон за връзка" required>
+                        <textarea id="text" name="text" value="{{ old('text') }}" placeholder="Моля посочете вариация"></textarea>
+                        <hr>
+                        <strong>Общи условия: </strong><br>
+                        <div class="checkbox"><input type="checkbox" id="accept" name="check"><label id="checkbox" for="accept"></label></div>
+                        <label for="accept" class="txt">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за вътрешно ползване.<br>Съгласявам се със законовите норми съгласно ЗЗП и GDPR.</label>
+                        <div class="clear"></div>
+                        <hr>
+                        <strong id="scode">Код за сигурност: </strong>
+                        <div class="g-recaptcha" data-sitekey="6Lddt9AUAAAAAA0ZtXJEG2FxmFBa4Flqu9k8nHfV"></div>
+                        <div class="cleall"></div><br><br>
+                        <small id="itemresult"></small>
+                        <a id="itemsend" rel="{{ $item->id }}" onclick="event.preventDefault(); document.getElementById('itemsend-form').submit();" class="button">Изпрати</a>
+                    </form>
                 </div>
-                <div id="tab5" data-id="5" class="content"></div>
+                <div id="tab5" data-id="5" class="content">
+                    @foreach($item->reviews as $review)
+                        <div class="review">
+                            <div class="h6">{{ $review->userRelation->getFullName() }}</div> добавено на: <strong>{{ convert(strftime("%d %B %Y г. в %H:%M ч.", $review->date)) }}</strong>
+                            <span>
+                                {!! $review->getRatingHtml() !!}
+                            </span>
+                            <div class="cleall"></div>
+                            {{ $review->text }}
+                        </div>
+                    @endforeach
+                </div>
             </div>
             <div class="cleall"></div>
             <div class="help">

@@ -110,7 +110,11 @@
 					@foreach($brands as $brand)
 					<li>
 						<div class="checkbox">
-							<input type="checkbox" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
+                            @if($category->smart_brand_filter)
+                                <input type="checkbox" class="smart-filter" data-brand="{{ route('categories.show', ['category' => $category->url, 'filter_1' => $brand->url]) }}" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
+                            @else
+							    <input type="checkbox" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
+                            @endif
 							<label id="checkbox" for="b{{ $brand->id }}"></label>
 						</div>
 						<label class="txt" for="b{{ $brand->id }}">{{ $brand->name }}</label>

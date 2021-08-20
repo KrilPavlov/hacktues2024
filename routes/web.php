@@ -138,10 +138,12 @@ Route::get('/produkti/stranitsa/{page}', [ItemController::class, 'index'])->name
 Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
 
 Route::post('/orders/fast', [OrderController::class, 'fast'])->name('orders.fast');
+Route::post('/items/question', [ItemController::class, 'snedQuestion'])->name('items.send-question');
 
 Route::group(['prefix' => TypesHelper::setType()], function() {
     Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
     Route::get('/{category}/stranitsa/{page}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.page');
+    Route::get('/{category}/{filter_1?}', [CategoryController::class, 'showFiltered'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.filter');
 });
 
 Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*')->name('items.show');
