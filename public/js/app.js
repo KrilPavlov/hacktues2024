@@ -34928,109 +34928,111 @@ if (document.getElementById('products-app')) {
   });
 }
 
-var checkout_cart = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
-  el: '#checkout-form',
-  store: store,
-  data: {
-    all_delivery_methods: [],
-    delivery_methods: [],
-    selected_delivery_method: null,
-    invoice: null,
-    postCode: '',
-    postCode2: '',
-    addr: '',
-    addr2: '',
-    place: '',
-    place2: '',
-    area: '',
-    eik: '',
-    comp: ''
-  },
-  computed: {
-    total: function total() {
-      return this.$store.state.total;
+if (document.getElementById('checkout-form')) {
+  var checkout_cart = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
+    el: '#checkout-form',
+    store: store,
+    data: {
+      all_delivery_methods: [],
+      delivery_methods: [],
+      selected_delivery_method: null,
+      invoice: null,
+      postCode: '',
+      postCode2: '',
+      addr: '',
+      addr2: '',
+      place: '',
+      place2: '',
+      area: '',
+      eik: '',
+      comp: ''
     },
-    tax: function tax() {
-      return this.$store.state.tax;
-    },
-    weight: function weight() {
-      return this.$store.state.weight;
-    },
-    selected_delivery_method_object: function selected_delivery_method_object() {
-      this.$nextTick(function () {
-        $('select#office').select2({
-          allowClear: true,
-          placeholder: 'Изберете офис',
-          language: "bg",
-          ajax: {
-            processResults: function processResults(data) {
-              return {
-                results: $.map(data, function (item) {
-                  return {
-                    text: item.name,
-                    id: item.id,
-                    disabled: item.disabled
-                  };
-                })
-              };
+    computed: {
+      total: function total() {
+        return this.$store.state.total;
+      },
+      tax: function tax() {
+        return this.$store.state.tax;
+      },
+      weight: function weight() {
+        return this.$store.state.weight;
+      },
+      selected_delivery_method_object: function selected_delivery_method_object() {
+        this.$nextTick(function () {
+          $('select#office').select2({
+            allowClear: true,
+            placeholder: 'Изберете офис',
+            language: "bg",
+            ajax: {
+              processResults: function processResults(data) {
+                return {
+                  results: $.map(data, function (item) {
+                    return {
+                      text: item.name,
+                      id: item.id,
+                      disabled: item.disabled
+                    };
+                  })
+                };
+              }
             }
-          }
+          });
+          $('select#office').on('select2:select', function (e) {
+            var data = e.params.data;
+            $('#office-text').val(data.text);
+          });
         });
-        $('select#office').on('select2:select', function (e) {
-          var data = e.params.data;
-          $('#office-text').val(data.text);
+
+        if (this.selected_delivery_method) {
+          return _.find(this.all_delivery_methods, ['id', this.selected_delivery_method]);
+        }
+
+        return {};
+      },
+      final_price: function final_price() {
+        if (this.selected_delivery_method_object.hasOwnProperty('price')) {
+          return parseFloat(this.total) + parseFloat(this.selected_delivery_method_object.price);
+        }
+
+        return parseFloat(this.total);
+      }
+    },
+    watch: {
+      weight: function weight(newv, oldv) {
+        this.getDeliveryMethods();
+      }
+      /*selected_delivery_method_object: function(newv, oldv) {
+          this.loadOffices(newv.courier)
+      }*/
+
+    },
+    created: function created() {
+      this.getAllDeliveryMethods();
+    },
+    methods: {
+      getAllDeliveryMethods: function getAllDeliveryMethods() {
+        var _this2 = this;
+
+        axios.get('/deliveries').then(function (res) {
+          _this2.all_delivery_methods = res.data;
+        })["catch"](function (err) {
+          console.log(err);
         });
-      });
+      },
+      getDeliveryMethods: function getDeliveryMethods() {
+        var _this3 = this;
 
-      if (this.selected_delivery_method) {
-        return _.find(this.all_delivery_methods, ['id', this.selected_delivery_method]);
+        axios.post('/porachvane/deliveries', {
+          weight: this.weight
+        }).then(function (res) {
+          _this3.delivery_methods = res.data;
+        })["catch"](function (err) {
+          console.log(err);
+        });
       }
-
-      return {};
-    },
-    final_price: function final_price() {
-      if (this.selected_delivery_method_object.hasOwnProperty('price')) {
-        return parseFloat(this.total) + parseFloat(this.selected_delivery_method_object.price);
-      }
-
-      return parseFloat(this.total);
     }
-  },
-  watch: {
-    weight: function weight(newv, oldv) {
-      this.getDeliveryMethods();
-    }
-    /*selected_delivery_method_object: function(newv, oldv) {
-        this.loadOffices(newv.courier)
-    }*/
-
-  },
-  created: function created() {
-    this.getAllDeliveryMethods();
-  },
-  methods: {
-    getAllDeliveryMethods: function getAllDeliveryMethods() {
-      var _this2 = this;
-
-      axios.get('/deliveries').then(function (res) {
-        _this2.all_delivery_methods = res.data;
-      })["catch"](function (err) {
-        console.log(err);
-      });
-    },
-    getDeliveryMethods: function getDeliveryMethods() {
-      var _this3 = this;
-
-      axios.post('/porachvane/deliveries', {
-        weight: this.weight
-      }).then(function (res) {
-        _this3.delivery_methods = res.data;
-      })["catch"](function (err) {
-        console.log(err);
-      });
-    }
-  }
-});
+  });
+}
 })();
 
 /******/ })()

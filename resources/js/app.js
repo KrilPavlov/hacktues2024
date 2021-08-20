@@ -96,6 +96,8 @@ if (document.getElementById('products-app')) {
     })
 }
 
+if (document.getElementById('checkout-form')) {
+
 const checkout_cart = new Vue({
     el: '#checkout-form',
     store: store,
@@ -200,3 +202,4 @@ const checkout_cart = new Vue({
         }
     }
 })
+}
