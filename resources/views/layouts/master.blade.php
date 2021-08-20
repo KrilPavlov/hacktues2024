@@ -52,6 +52,9 @@
     <meta name="google-site-verification" content="mDCWCYkEY4Zw_sU0A4x4_zRH4gguEzkHiwSHn7tPjzM" />
 
     <link rel="canonical" href="{{ url()->current() }}" />
+    <link rel="alternate" href="{{ url()->current() }}" hreflang="bg-bg" />
+    <link rel="alternate" href="{{ url()->current() }}" hreflang="x-default" />
+    <link rel="SHORTCUT ICON" href="{{ asset('Images/Icons/favicon.ico') }}" />
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
