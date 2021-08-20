@@ -9,7 +9,7 @@
                 <div class="img-cont">
                     @foreach($brandRow as $brand)
                     <a href="{{ route('manufacturers.show', $brand->url) }}">
-                        <img src="{{ asset('images/brands/'.$brand->image) }}" alt="{{ $brand->name }}">
+                        <img src="{{ asset('Images/brands/'.$brand->image) }}" alt="{{ $brand->name }}">
                     </a>
                     @endforeach
                 </div>
