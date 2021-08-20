@@ -317,5 +317,6 @@
 @endsection
 
 @push('scripts')
+    <script src="https://www.google.com/recaptcha/api.js"></script>
     <script src="{{ asset('js/sliders.js') }}"></script>
 @endpush
