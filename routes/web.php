@@ -141,6 +141,7 @@ Route::post('/orders/fast', [OrderController::class, 'fast'])->name('orders.fast
 
 Route::group(['prefix' => TypesHelper::setType()], function() {
     Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
+    Route::get('/{category}/{filter_1?}', [CategoryController::class, 'showFilters'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show-filters');
     Route::get('/{category}/stranitsa/{page}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.page');
 });
 
