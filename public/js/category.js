@@ -58,7 +58,11 @@ $(document).ready(function () {
     }
     setCookie(this.name, JSON.stringify(b));
     window.location.reload(!0);
-  })($("#fprice").length > 0 || $("#tprice").length > 0) && ($(document).on("click", "#go", function () {
+  })
+  /*$("input[type=checkbox].smart-filter").click(function () {
+      window.location.href = $(this).data('brand')
+  })*/
+  ($("#fprice").length > 0 || $("#tprice").length > 0) && ($(document).on("click", "#go", function () {
     $("#fprice").val() <= 0 ? deleteCookie("fprice") : setCookie("fprice", encodeURIComponent($("#fprice").val())), $("#tprice").val() <= 0 ? deleteCookie("tprice") : setCookie("tprice", encodeURIComponent($("#tprice").val())), window.location.reload(!0);
   }), $("#fprice").keypress(function (a) {
     13 == a.which && ($("#fprice").val() <= 0 ? deleteCookie("fprice") : setCookie("fprice", encodeURIComponent($("#fprice").val())), window.location.reload(!0));

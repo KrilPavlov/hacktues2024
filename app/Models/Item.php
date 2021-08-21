@@ -127,6 +127,11 @@ class Item extends Model
         return $this->hasMany(ItemType::class, 'item');
     }
 
+    public function reviews()
+    {
+        return $this->hasMany(ItemReview::class, 'item');
+    }
+
     // Helper functions
     public function getImage()
     {
@@ -173,6 +178,16 @@ class Item extends Model
         return $this->price;
     }
 
+    public function getAverageRating()
+    {
+        if ($this->reviews->count()) {
+            $rating = $this->reviews()->sum('vote') / $this->reviews->count();
+            return number_format($rating, 2, '.', '');
+        }
+
+        return 0;
+    }
+
     public function getStatusHtml()
     {
         $statuses = [
@@ -185,9 +200,13 @@ class Item extends Model
         return $statuses[$this->status];
     }
 
-    public function getRatingHtml()
+    public function getRatingHtml($wrapper = true)
     {
-        $rating = '<div class="reating">';
+        if ($wrapper) {
+            $rating = '<div class="reating">';
+        } else {
+            $rating = '';
+        }
 
         for ($i = 5; $i > 0; $i--) {
             if ($i > $this->reating) {
@@ -197,7 +216,9 @@ class Item extends Model
             }
         }
 
-        $rating .= '</div>';
+        if ($wrapper) {
+            $rating .= '</div>';
+        }
 
         return $rating;
     }

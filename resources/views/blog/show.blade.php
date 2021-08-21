@@ -7,6 +7,8 @@
     @section('description', $description)
 @endif
 
+@section('og_image', asset('Images/Blog/Big/'.$blog->getImage()))
+
 @section('content')
 <!-- Custom CSS  -->
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}">
