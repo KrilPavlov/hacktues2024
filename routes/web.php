@@ -142,9 +142,9 @@ Route::post('/items/question', [ItemController::class, 'snedQuestion'])->name('i
 
 Route::group(['prefix' => TypesHelper::setType()], function() {
     Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
-    Route::get('/{category}/{filter_1?}', [CategoryController::class, 'showFilters'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show-filters');
+    Route::get('/{category}/{brand}', [CategoryController::class, 'showBrandFiltered'])->where('category', 'stelki|podlakatnitsi|topki-za-skorosten-lost|avtoalarmi|moduli-za-tsentralno')->name('categories.show.filter');
+    Route::get('/{category}/{brand}/stranitsa/{page}', [CategoryController::class, 'showBrandFiltered'])->where('category', 'stelki|podlakatnitsi|topki-za-skorosten-lost|avtoalarmi|moduli-za-tsentralno')->name('categories.show.filter.page');
     Route::get('/{category}/stranitsa/{page}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.page');
-    Route::get('/{category}/{filter_1?}', [CategoryController::class, 'showFiltered'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.filter');
 });
 
 Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*')->name('items.show');
