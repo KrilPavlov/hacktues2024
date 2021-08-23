@@ -2117,9 +2117,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  props: ['search'],
   data: function data() {
     return {
-      query: null,
+      query: this.search,
       items: []
     };
   },
@@ -2136,12 +2137,20 @@ __webpack_require__.r(__webpack_exports__);
     searchItems: _.debounce(function (query) {
       var _this = this;
 
-      axios.get('/data/items/' + query).then(function (res) {
+      var search = encodeURIComponent(this.query);
+      search = search.replace(/%20/g, "-_-");
+      axios.get('/data/items/' + search).then(function (res) {
         _this.items = res.data.data;
       })["catch"](function (err) {
         console.log(err);
       });
-    }, 400)
+    }, 400),
+    sendSearch: function sendSearch() {
+      var search = encodeURIComponent(this.query);
+      search = search.replace(/%20/g, "-_-");
+      fbq("track", "Search");
+      window.location.href = '/tarsene/' + search + '/';
+    }
   }
 });
 
@@ -21022,6 +21031,15 @@ var render = function() {
       attrs: { type: "text", placeholder: "Потърси (п.р Черни стелки)" },
       domProps: { value: _vm.query },
       on: {
+        keyup: function($event) {
+          if (
+            !$event.type.indexOf("key") &&
+            _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")
+          ) {
+            return null
+          }
+          return _vm.sendSearch()
+        },
         input: function($event) {
           if ($event.target.composing) {
             return
@@ -21031,7 +21049,14 @@ var render = function() {
       }
     }),
     _vm._v(" "),
-    _c("i", { staticClass: "search" }),
+    _c("i", {
+      staticClass: "search",
+      on: {
+        click: function($event) {
+          return _vm.sendSearch()
+        }
+      }
+    }),
     _vm._v(" "),
     _vm.query
       ? _c(

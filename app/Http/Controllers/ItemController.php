@@ -13,6 +13,7 @@ use App\Services\PaginationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class ItemController extends Controller
 {
@@ -264,6 +265,93 @@ class ItemController extends Controller
         $bestSellers = Item::published()->where('id', '!=', $item->id)->inRandomOrder()->limit(6)->get();
 
         return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers"));
+    }
+
+    public function search(Request $request, $query, $page = 1)
+    {
+        if (session('find') != 'all-products') {
+            cleanFilters('all-products');
+        }
+
+        Cookie::queue('search', Str::replace('-_-', ' ', $query), 1440);
+
+        $listType = Cookie::get('types');
+
+        $showOptions = [20, 40, 60];
+        $show = Cookie::get('shows') ?? 20;
+        $offset = ($page - 1) * $show;
+
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти',
+            6 => 'Намалени продукти'
+        ];
+        $sort = Cookie::get('order') ?? 0;
+
+        $itemsOnPages = Item::search($query)->count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        // Filter data
+        $filterBrands = $this->itemService->getFilterBrands();
+        $filterModels = $this->itemService->getFilterModels();
+        $filterRating = $this->itemService->getFilterRating();
+
+        $categories = Category::published()->doesntHave('parent')->orderBy('sort')->get();
+
+        $allItems = Item::search($query)
+            ->where('published', 1)
+            ->whereIn('visibility', [0, 1])
+            ->get(['manufacturer', 'id']);
+        $allItemIds = $allItems->pluck('id')->toArray();
+
+        $manufacturers = $this->itemService->getManufacturers($allItems);
+        $brands = $this->itemService->getBrands($allItemIds);
+        $models = $this->itemService->getModels($filterBrands);
+        $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
+
+        $filterAdditional = [];
+        $filterAdditionalValues = [];
+        foreach ($additionalFilters as $additionalFilter) {
+            foreach ($additionalFilter as $filterValue) {
+                if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                    $filterAdditional[] = $filterValue->id;
+                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                }
+            }
+        }
+
+        $items = Item::published()->search($query)->when(!empty($filterBrands), function($query) use ($filterBrands) {
+            return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
+                $query->whereIn('brands.id', $filterBrands);
+            });
+        })
+            ->when(!empty($filterModels), function ($query) use ($filterModels) {
+                return $query->whereHas('modelCompatibles', function($query) use ($filterModels) {
+                    $query->whereIn('brands_models.id', $filterModels);
+                });
+            })
+            ->when(!empty($filterRating), function($query) use ($filterRating) {
+                return $query->whereIn('reating', $filterRating);
+            })
+            ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
+                return $query->whereHas('itemTypes', function($query) use ($filterAdditionalValues) {
+                    $values = array_keys($filterAdditionalValues);
+
+                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
+                });
+            })
+            ->offset($offset)
+            ->limit($show)
+            ->customOrder($sort)
+            ->get();
+
+        $altCount = 1;
+
+        return view('items.search', compact("items", "showOptions", "show", "listType", "altCount", "sort", "sortOptions", "categories", "page", "pages", "allPages", "filterBrands", "filterModels", "filterRating", "filterAdditional", "additionalFilters", "manufacturers", "brands", "models", "query"));
     }
 
     /**

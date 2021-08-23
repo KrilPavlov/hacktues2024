@@ -51,6 +51,21 @@ class Item extends Model
         return $query->where('new', '>', 0);
     }
 
+    public function scopeSearch($query, $term = null)
+    {
+        collect(explode('-_-', $term))->filter()->each(function ($term) use ($query) {
+            $term = '%'.$term.'%';
+
+            $query->where(function($query) use ($term) {
+                $query->where('name', 'like', $term)
+                ->orWhere('text', 'like', $term)
+                ->orWhereHas('brand', function($query) use ($term) {
+                    $query->where('name', 'like', $term);
+                });
+            });
+        });
+    }
+
     /**
      * Scope a query to order items based on value.
      *
@@ -58,7 +73,7 @@ class Item extends Model
      * @param  mixed  $value
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeCustomORder($query, $value)
+    public function scopeCustomOrder($query, $value)
     {
         switch ($value) {
             case 1:

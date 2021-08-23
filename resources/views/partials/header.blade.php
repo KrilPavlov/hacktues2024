@@ -54,7 +54,7 @@
                     <img class="d-block d-lg-none" style="height: 2.5rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
                 </a>
             </div>
-            <search class="d-none d-lg-block"></search>
+            <search class="d-none d-lg-block" search="{{ $search }}"></search>
             <div class="basket-login">
                 <div class="login-con d-none d-lg-flex">
                     <!-- guest -->
@@ -357,6 +357,6 @@
         </div>
     </nav>
     <div class="search-mobile">
-        <search class="d-flex d-lg-none"></search>
+        <search class="d-flex d-lg-none" search="{{ $search }}"></search>
     </div>
 </header>

@@ -137,6 +137,9 @@ Route::get('/produkti', [ItemController::class, 'index'])->name('products');
 Route::get('/produkti/stranitsa/{page}', [ItemController::class, 'index'])->name('products.page');
 Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
 
+Route::get('/tarsene/{query}', [ItemController::class, 'search'])->name('items.search');
+Route::get('/tarsene/{query}/stranitsa/{page}', [ItemController::class, 'search'])->name('items.search.page');
+
 Route::post('/orders/fast', [OrderController::class, 'fast'])->name('orders.fast');
 Route::post('/items/question', [ItemController::class, 'snedQuestion'])->name('items.send-question');
 
