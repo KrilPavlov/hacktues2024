@@ -96,6 +96,7 @@ div.filters .type a:hover{opacity:.5;}
 div.filters .type a.grile{background-position:-403px -56px;}
 div.filters .type a.grile.select{background-position:-425px -56px;}
 div.filters .type a.list{background-position:-447px -56px;}
+div.filters .type a.list.select{background-position:-469px -56px !important;}
 div.pagination{position:relative;border-top:1px solid #dbdbdb;text-align:center;padding:0;margin:30px 0; display: flex; justify-content: center;}
 div.pagination a{display:inline-block;position:relative;background-color:transparent;border-top:3px solid rgba(255,255,255,0);font-family:'OpenSans';font-size:14px;color:#333;text-decoration:none;line-height:18px;font-weight:400;font-style:normal;vertical-align:middle;padding:13px 10px 5px;margin:-2px 3px 0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 div.pagination a.page{padding:13px 10px 5px;margin:-2px 3px 0;}
