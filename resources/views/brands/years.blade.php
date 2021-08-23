@@ -34,7 +34,7 @@
             </span>
         </div>
         <span class="count">
-            @if($brandModelYear->year)
+            @if($brandModelYear && $brandModelYear->year)
                 <h1>Автоаксесоари и консумативи за {{ $brand->name }} {{ $brandModel->name }} {{ $brandModelYear->year }}</h1>
             @else
                 <h1>Автоаксесоари и консумативи за {{ $brand->name }} {{ $brandModel->name }}</h1>
