@@ -464,6 +464,17 @@ $(document).ready(function () {
     })
   }
 
+    if ($("a.reviews").length > 0) {
+        $(document).on("click", "a.reviews", function () {
+            $("html, body").animate({scrollTop: $("#details").offset().top - 100}, "slow", function () {
+                $(".tabs a").removeClass("select")
+                $(".content").hide()
+                $("#tabtn5").addClass("select")
+                $("#tab5").fadeIn()
+            })
+        })
+    }
+
   let siteDir = document.location.protocol + "//" + self.location.hostname + (location.port ? ":" + location.port + "/" : "/");
   let loadIcon = '<img src="' + siteDir + 'Images/Icons/load.gif" width="16px" height="16px"  alt="\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043d\u0435 ..." />'
   let sendIcon = '<img src="' + siteDir + 'Images/Icons/send.gif" width="16px" height="16px" alt="\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043d\u0435 ..." />'
