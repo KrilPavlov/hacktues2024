@@ -29,7 +29,15 @@
                         <a href="{{ route('compatibility.brand', ['brand' => $brand->url]) }}">Audi</a>
                         <p></p>
                     </li>
-                    <li>{{ $brandModel->name }}</li>
+                    @if($brandModelYear)
+                        <li>
+                            <a href="{{ route('compatibility.model', ['brand' => $brand->url, 'brand_model' => $brandModel->url]) }}">{{ $brandModel->name }}</a>
+                            <p></p>
+                        </li>
+                        <li>{{ $brandModelYear->year }}</li>
+                    @else
+                        <li>{{ $brandModel->name }}</li>
+                    @endif
                 </ul>
             </span>
         </div>
@@ -47,7 +55,7 @@
             <div class="title"><strong>Година </strong>на модела<a id="more" class="button">виж</a></div>
             <div id="all" class="content">
                 @foreach($brandModel->years as $year)
-                    @if($brandModel->year)
+                    @if($brandModelYear->year)
                         <a href="{{ route('compatibility.year', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url]) }}" class="year {{ $year->year == $brandModelYear->year ? 'select' : '' }}">{{ $year->year }}</a>
                     @else
                         <a href="{{ route('compatibility.year', ['brand' => $brand->url, 'brand_model' => $brandModel->url, 'brand_model_year' => $year->url]) }}" class="year">{{ $year->year }}</a>
