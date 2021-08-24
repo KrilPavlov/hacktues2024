@@ -466,7 +466,7 @@ $(document).ready(function () {
 
     if ($("a.reviews").length > 0) {
         $(document).on("click", "a.reviews", function () {
-            $("html, body").animate({scrollTop: $("#details").offset().top - 100}, "slow", function () {
+            $("html, body").animate({scrollTop: $("#details").offset().top - 200}, 'linear', function () {
                 $(".tabs a").removeClass("select")
                 $(".content").hide()
                 $("#tabtn5").addClass("select")
