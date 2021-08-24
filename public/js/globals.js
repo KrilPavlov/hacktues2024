@@ -477,7 +477,7 @@ $(document).ready(function () {
   if ($("a.reviews").length > 0) {
     $(document).on("click", "a.reviews", function () {
       $("html, body").animate({
-        scrollTop: $("#details").offset().top - 100
+        scrollTop: $("#details").offset().top - 200
       }, "slow", function () {
         $(".tabs a").removeClass("select");
         $(".content").hide();
