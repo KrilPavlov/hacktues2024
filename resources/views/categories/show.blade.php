@@ -252,9 +252,9 @@
 					</li>
 				</ul>
 				<div class="h3">Цена</div>
-				<input type="text" id="fprice" placeholder="Цена от" value="">
+				<input type="text" id="fprice" placeholder="Цена от" value="{{ Cookie::get('fprice') }}">
 				<em>-</em>
-				<input type="text" id="tprice" placeholder="Цена до" value="">
+				<input type="text" id="tprice" placeholder="Цена до" value="{{ Cookie::get('tprice') }}">
 				<em> лв.</em>
 				<div class="clear"></div>
 				<a id="go" class="button">Филтрирай</a>

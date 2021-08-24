@@ -112,6 +112,16 @@ class ItemController extends Controller
                     $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
                 });
             })
+            ->when(Cookie::has('fprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '>=', Cookie::get('fprice'));
+            })
+            ->when(Cookie::has('tprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '<=', Cookie::get('tprice'));
+            })
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
@@ -204,6 +214,16 @@ class ItemController extends Controller
 
                     $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
                 });
+            })
+            ->when(Cookie::has('fprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '>=', Cookie::get('fprice'));
+            })
+            ->when(Cookie::has('tprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '<=', Cookie::get('tprice'));
             })
             ->offset($offset)
             ->limit($show)
@@ -343,6 +363,16 @@ class ItemController extends Controller
 
                     $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
                 });
+            })
+            ->when(Cookie::has('fprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '>=', Cookie::get('fprice'));
+            })
+            ->when(Cookie::has('tprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '<=', Cookie::get('tprice'));
             })
             ->offset($offset)
             ->limit($show)
