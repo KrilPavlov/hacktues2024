@@ -244,10 +244,10 @@
                    @endif
                </div>
                 <div id="tab4" data-id="4" class="content">
-                    <form action="{{ route('items.send-question') }}" id="itemsend-form" method="POST">
+                    <form action="{{ route('items.send-question', $item->id) }}" id="itemsend-form" method="POST">
                         @csrf
-                        <input type="text" name="persone" value="{{ old('persone') }}" id="persone" placeholder="Вашето име" required>
-                        <input type="email" name="email" value="{{ old('email') }}" id="mail" placeholder="Вашият e-mail адрес" required>
+                        <input type="text" name="name" value="{{ old('name') }}" id="name" placeholder="Вашето име" required>
+                        <input type="email" name="emailFrom" value="{{ old('emailFrom') }}" id="emailFrom" placeholder="Вашият e-mail адрес" required>
                         <input type="tel" name="phone" value="{{ old('phone') }}" id="phone" placeholder="Телефон за връзка" required>
                         <textarea id="text" name="text" value="{{ old('text') }}" placeholder="Моля посочете вариация"></textarea>
                         <hr>
@@ -257,10 +257,10 @@
                         <div class="clear"></div>
                         <hr>
                         <strong id="scode">Код за сигурност: </strong>
-                        <div class="g-recaptcha" data-sitekey="6Lddt9AUAAAAAA0ZtXJEG2FxmFBa4Flqu9k8nHfV"></div>
+                        <div class="g-recaptcha" data-sitekey="6LcLVgQcAAAAAN6U05tD_0ILSpD0ivjfrcTRNQYL"></div>
                         <div class="cleall"></div><br><br>
                         <small id="itemresult"></small>
-                        <a id="itemsend" rel="{{ $item->id }}" onclick="event.preventDefault(); document.getElementById('itemsend-form').submit();" class="button">Изпрати</a>
+                        <a id="itemsend" rel="{{ $item->id }}" class="button">Изпрати</a>
                     </form>
                 </div>
                 <div id="tab5" data-id="5" class="content">
@@ -319,4 +319,98 @@
 @push('scripts')
     <script src="https://www.google.com/recaptcha/api.js"></script>
     <script src="{{ asset('js/sliders.js') }}"></script>
+    <script>
+        $(document).ready(function () {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+            $('#itemsend').on('click', function (e) {
+                e.preventDefault();
+
+                let url = $('#itemsend-form').attr('action');
+                let valid = validateProductQuestionForm();
+
+                if(valid) {
+                    $.ajax({
+                        url: `${url}`,
+                        type: 'POST',
+                        data: $('#itemsend-form').serialize(),
+                        success: function (data) {
+                            addSuccessMessage();
+                            $("#itemsend-form").trigger('reset');
+                        },
+                        error: function (error) {
+                            addErrorMessage();
+                        }
+                    });
+                } else {
+                    addErrorMessage();
+                }
+            });
+
+
+            function addSuccessMessage() {
+                let icon = $('<img width="18px" height="16px" alt="Успех: ">');
+                let src = "{{asset('images/icons/success.png')}}";
+                icon.attr('src', src);
+
+                $('#itemresult').removeClass('error').addClass('success').text(' Запитването е успешно изпратено!').prepend(icon);
+            }
+
+            function addErrorMessage() {
+                let icon = $('<img width="18px" height="16px" alt="Грешка: ">');
+                let src = "{{asset('images/icons/error.png')}}";
+                icon.attr('src', src);
+
+                $('#itemresult').removeClass('success').addClass('error').text(' Моля коригирайте възникналите грешки!').prepend(icon);
+            }
+
+            function validateProductQuestionForm() {
+                let errors = 0;
+                let emailRegex = /\S+@\S+\.\S+/;
+
+                let fields = {
+                    itemId: $("#itemsend").attr("rel"),
+                    nameElement: $("#name"),
+                    mailFromElement: $("#emailFrom"),
+
+                    phoneElement: $("#phone"),
+                    textElement: $("#text"),
+                    acceptElement: $("#accept"),
+                };
+
+
+                if(grecaptcha.getResponse() == '') {
+                    $('#scode').addClass('error');
+                    errors++;
+                }else {
+                    $('#scode').removeClass('error');
+                }
+
+                for(let key in fields) {
+                    if(key !== 'itemId' && key !== 'acceptElement' && fields[key].val() !== undefined && fields[key].val() !== '') {
+                        fields[key].removeClass("error");
+                        if(key === 'mailFromElement' && !emailRegex.test(fields[key].val())) {
+                            fields[key].addClass("error");
+                        }
+                    } else if (key !== 'itemId' && key !== 'acceptElement') {
+                        fields[key].addClass("error");
+                        errors++;
+                    }
+                }
+
+                if($("#accept").is(":checked")) {
+                    fields['acceptElement'].parent(".checkbox").removeClass("error");
+                }else {
+                    fields['acceptElement'].parent(".checkbox").addClass("error");
+                    errors++;
+                }
+
+                return errors <= 0;
+            }
+        });
+    </script>
 @endpush

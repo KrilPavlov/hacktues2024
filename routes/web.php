@@ -138,7 +138,7 @@ Route::get('/produkti/stranitsa/{page}', [ItemController::class, 'index'])->name
 Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
 
 Route::post('/orders/fast', [OrderController::class, 'fast'])->name('orders.fast');
-Route::post('/items/question', [ItemController::class, 'snedQuestion'])->name('items.send-question');
+Route::post('/items/question/{item}', [ItemController::class, 'sendQuestion'])->name('items.send-question');
 
 Route::group(['prefix' => TypesHelper::setType()], function() {
     Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
