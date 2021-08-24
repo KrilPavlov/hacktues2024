@@ -36,9 +36,12 @@ class ViewServiceProvider extends ServiceProvider
             $social = Setting::where('name', 'social')->first();
             $social = unserialize($social->value);
 
+            $search = Cookie::get('search') ?? null;
+
             $view->with('types', $types);
             $view->with('phones', $phones);
             $view->with('social', $social);
+            $view->with('search', $search);
         });
 
         View::composer('partials.home.special-offers', function ($view) {

@@ -9507,14 +9507,16 @@ header nav .hover-con-cat .cat-scroll {
 header nav .hover-con-cat .category {
   display: flex;
   align-items: center;
-  padding: 2rem 4rem 2rem 4rem;
   cursor: pointer;
   border-top: 1px solid #DCDCDC;
+  cursor: pointer;
 }
 header nav .hover-con-cat .category > div > a {
   text-transform: uppercase;
   color: #C50026 !important;
   margin: 0 1.5rem 0 0;
+  display: block;
+  padding: 2rem 4rem 2rem 4rem;
   font-size: 3rem !important;
   font-family: "BebasNeueBold" !important;
 }
@@ -9524,7 +9526,8 @@ header nav .hover-con-cat .category .cat-btn {
 }
 header nav .hover-con-cat .category .cat-btn .arrow {
   position: absolute;
-  right: 0rem;
+  right: 2rem;
+  top: 25%;
   margin-top: 1.5rem;
   border-color: #C50026;
 }
@@ -9874,7 +9877,7 @@ header nav .hover-con-cat .category:hover div {
     height: auto;
     max-height: 6rem;
     overflow: hidden;
-    padding: 2rem 4rem 2rem 2rem;
+    padding: 2rem 2rem 2rem 0rem;
     transition: all 0.3s;
   }
   header nav .hover-con-cat .category.active {
@@ -9890,12 +9893,17 @@ header nav .hover-con-cat .category:hover div {
   header nav .hover-con-cat .category .cat-btn {
     display: flex;
   }
+  header nav .hover-con-cat .category .cat-btn i {
+    top: 0 !important;
+    right: 0 !important;
+  }
   header nav .hover-con-cat .category .cat-btn img {
     order: 1;
   }
   header nav .hover-con-cat .category .cat-btn a {
     order: 2;
     margin: 0 0 0 1.5rem;
+    padding: 0;
   }
   header nav .hover-con-cat .category .category-listing {
     left: 0;

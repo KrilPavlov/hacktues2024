@@ -601,7 +601,7 @@ div.filters .type a.list {
 }
 
 div.filters .type a.list.select {
-  background-position: -469px -56px;
+  background-position: -469px -56px !important;
 }
 
 em.full {

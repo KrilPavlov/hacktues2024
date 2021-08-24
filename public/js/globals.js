@@ -474,6 +474,19 @@ $(document).ready(function () {
     });
   }
 
+  if ($("a.reviews").length > 0) {
+    $(document).on("click", "a.reviews", function () {
+      $("html, body").animate({
+        scrollTop: $("#details").offset().top - 200
+      }, "slow", function () {
+        $(".tabs a").removeClass("select");
+        $(".content").hide();
+        $("#tabtn5").addClass("select");
+        $("#tab5").fadeIn();
+      });
+    });
+  }
+
   var siteDir = document.location.protocol + "//" + self.location.hostname + (location.port ? ":" + location.port + "/" : "/");
   var loadIcon = '<img src="' + siteDir + "Images/Icons/load.gif\" width=\"16px\" height=\"16px\"  alt=\"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043D\u0435 ...\" />";
   var sendIcon = '<img src="' + siteDir + "Images/Icons/send.gif\" width=\"16px\" height=\"16px\" alt=\"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043D\u0435 ...\" />";

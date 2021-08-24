@@ -894,6 +894,10 @@ div.filters .type a.list {
   background-position: -447px -56px;
 }
 
+div.filters .type a.list.select {
+  background-position: -469px -56px !important;
+}
+
 div.pagination {
   position: relative;
   border-top: 1px solid #dbdbdb;

@@ -1,7 +1,7 @@
 <template>
     <div class="search-input">
-        <input type="text" placeholder="Потърси (п.р Черни стелки)" v-model="query">
-        <i class="search"></i>
+        <input type="text" placeholder="Потърси (п.р Черни стелки)" v-model="query" @keyup.enter="sendSearch()">
+        <i class="search" @click="sendSearch()"></i>
         <div v-if="query" class="autocomplete">
             <div v-for="item in items" class="autocomplete-item">
                 <div class="image-container">
@@ -36,9 +36,10 @@
 
 <script>
     export default {
+        props: ['search'],
         data: function() {
             return {
-                query: null,
+                query: this.search,
                 items: []
             }
         },
@@ -54,14 +55,23 @@
         },
         methods: {
             searchItems: _.debounce(function(query) {
-                axios.get('/data/items/'+query)
+                let search = encodeURIComponent(this.query)
+                search = search.replace(/%20/g, "-_-")
+
+                axios.get('/data/items/'+search)
                 .then(res => {
                     this.items = res.data.data
                 })
                 .catch(err => {
                     console.log(err)
                 })
-            }, 400)
+            }, 400),
+            sendSearch: function() {
+                let search = encodeURIComponent(this.query)
+                search = search.replace(/%20/g, "-_-")
+                fbq("track", "Search")
+                window.location.href = '/tarsene/' + search + '/'
+            }
         }
     }
 </script>

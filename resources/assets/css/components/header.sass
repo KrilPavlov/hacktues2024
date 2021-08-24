@@ -529,14 +529,16 @@ header
             .category
                 display: flex
                 align-items: center
-                padding: 2rem 4rem 2rem 4rem
                 cursor: pointer
                 border-top: 1px solid $secondary
+                cursor: pointer
                 >div
                     >a
                         text-transform: uppercase
                         color: $primary !important
                         margin: 0 1.5rem 0 0
+                        display: block
+                        padding: 2rem 4rem 2rem 4rem
                         font-size: 3rem !important
                         font-family: 'BebasNeueBold' !important
                 .cat-btn
@@ -544,7 +546,8 @@ header
                     width: 100%
                     .arrow
                         position: absolute
-                        right: 0rem
+                        right: 2rem
+                        top: 25%
                         margin-top: 1.5rem
                         border-color: $primary
                         @include media-md
@@ -813,7 +816,7 @@ header
                     height: auto
                     max-height: 6rem
                     overflow: hidden
-                    padding: 2rem 4rem 2rem 2rem
+                    padding: 2rem 2rem 2rem 0rem
                     transition: all 0.3s
                     &.active
                         height: auto
@@ -826,11 +829,15 @@ header
                                 -webkit-transform: rotate(-45deg) !important
                     .cat-btn
                         display: flex
+                        i 
+                            top: 0 !important
+                            right: 0 !important
                         img
                             order: 1
                         a
                             order: 2
                             margin: 0 0 0 1.5rem
+                            padding: 0
 
                     .category-listing
                         left: 0

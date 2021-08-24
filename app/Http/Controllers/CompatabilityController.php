@@ -54,16 +54,19 @@ class CompatabilityController extends Controller
 
         $sort = Cookie::get('order') ?? 0;
 
-        $itemsOnPages = Item::whereHas('brandCompatibles', function($query) use ($brand) {
-            $query->where('brands.id', $brand->id);
-        })->count();
+        $itemsOnPages = Item::join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
+            ->select('items.*', 'items_compatibles.brand')
+            ->where('items_compatibles.brand', $brand->id)
+            ->groupBy('items.id')
+            ->count();
         $allPages = ceil($itemsOnPages / $show);
 
         $pages = $this->paginationService->getPages($page, $allPages);
 
-        $items = Item::whereHas('brandCompatibles', function($query) use ($brand) {
-            $query->where('brands.id', $brand->id);
-        })
+        $items = Item::join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
+        ->select('items.*', 'items_compatibles.brand')
+        ->where('items_compatibles.brand', $brand->id)
+        ->groupBy('items.id')
         ->offset($offset)
         ->limit($show)
         ->customOrder($sort)
@@ -93,16 +96,18 @@ class CompatabilityController extends Controller
 
         $sort = Cookie::get('order') ?? 0;
 
-        $itemsOnPages = Item::whereHas('modelCompatibles', function($query) use ($brandModel) {
-            $query->where('brands_models.id', $brandModel->id);
-        })->count();
+        $itemsOnPages = Item::join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
+            ->where('items_compatibles.model', $brandModel->id)
+            ->groupBy('items.id')
+            ->count();
         $allPages = ceil($itemsOnPages / $show);
 
         $pages = $this->paginationService->getPages($page, $allPages);
 
-        $items = Item::whereHas('modelCompatibles', function($query) use ($brandModel) {
-            $query->where('brands_models.id', $brandModel->id);
-        })
+        $items = Item::join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
+        ->select('items.*', 'items_compatibles.model', 'items_compatibles.year')
+        ->where('items_compatibles.model', $brandModel->id)
+        ->groupBy('items.id')
         ->offset($offset)
         ->limit($show)
         ->customOrder($sort)
@@ -134,16 +139,19 @@ class CompatabilityController extends Controller
 
         $sort = Cookie::get('order') ?? 0;
 
-        $itemsOnPages = Item::whereHas('yearCompatibles', function($query) use ($brandModelYear) {
-            $query->where('brands_models_years.id', $brandModelYear->id);
-        })->count();
+        $itemsOnPages = Item::join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
+            ->select('items.*', 'items_compatibles.model', 'items_compatibles.year')
+            ->where('items_compatibles.year', $brandModelYear->id)
+            ->groupBy('items.id')
+            ->count();
         $allPages = ceil($itemsOnPages / $show);
 
         $pages = $this->paginationService->getPages($page, $allPages);
 
-        $items = Item::whereHas('yearCompatibles', function($query) use ($brandModelYear) {
-            $query->where('brands_models_years.id', $brandModelYear->id);
-        })
+        $items = Item::join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
+        ->select('items.*', 'items_compatibles.model', 'items_compatibles.year')
+        ->where('items_compatibles.year', $brandModelYear->id)
+        ->groupBy('items.id')
         ->offset($offset)
         ->limit($show)
         ->customOrder($sort)

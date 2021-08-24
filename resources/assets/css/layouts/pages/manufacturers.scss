@@ -97,7 +97,7 @@ div.filters .type a:hover{opacity:.5;}
 div.filters .type a.grile{background-position:-403px -56px;}
 div.filters .type a.grile.select{background-position:-425px -56px;}
 div.filters .type a.list{background-position:-447px -56px;}
-div.filters .type a.list.select{background-position:-469px -56px;}
+div.filters .type a.list.select{background-position: -469px -56px !important;}
 em.full{background-position:-252px 0 !important;}
 
 @media only screen and (max-width: 1000px){
