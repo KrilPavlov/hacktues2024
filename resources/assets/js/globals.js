@@ -463,7 +463,6 @@ $(document).ready(function () {
       13 == a.which && sendRegistration()
     })
   }
-
     if ($("a.reviews").length > 0) {
         $(document).on("click", "a.reviews", function () {
             $("html, body").animate({scrollTop: $("#details").offset().top - 200}, 'linear', function () {

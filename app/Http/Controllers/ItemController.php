@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Product\ProductQuestionRequest;
+use App\Mail\ProductQuestion;
 use App\Models\Brand;
 use App\Models\BrandModel;
 use App\Models\Category;
@@ -13,6 +15,7 @@ use App\Services\PaginationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class ItemController extends Controller
@@ -112,6 +115,16 @@ class ItemController extends Controller
                     $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
                 });
             })
+            ->when(Cookie::has('fprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '>=', Cookie::get('fprice'));
+            })
+            ->when(Cookie::has('tprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '<=', Cookie::get('tprice'));
+            })
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
@@ -204,6 +217,16 @@ class ItemController extends Controller
 
                     $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
                 });
+            })
+            ->when(Cookie::has('fprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '>=', Cookie::get('fprice'));
+            })
+            ->when(Cookie::has('tprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '<=', Cookie::get('tprice'));
             })
             ->offset($offset)
             ->limit($show)
@@ -344,6 +367,16 @@ class ItemController extends Controller
                     $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
                 });
             })
+            ->when(Cookie::has('fprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '>=', Cookie::get('fprice'));
+            })
+            ->when(Cookie::has('tprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '<=', Cookie::get('tprice'));
+            })
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
@@ -386,5 +419,28 @@ class ItemController extends Controller
     public function destroy(Item $item)
     {
         //
+    }
+
+    /**
+     * @param ProductQuestionRequest $request
+     * @param Item $item
+     * @return mixed
+     */
+    public function sendQuestion(ProductQuestionRequest $request, $item)
+    {
+        $item = Item::find($item);
+
+        $emailTo = config('mail.from.address');
+
+        $data = $request->validated();
+        $data['emailTo'] = $emailTo;
+        $data['item'] = $item;
+
+        Mail::send(new ProductQuestion($data));
+
+        return response()->json([
+            'status' => 1,
+            'message' => 'Запитването е успешно изпратено!',
+        ]);
     }
 }

@@ -141,7 +141,7 @@ Route::get('/tarsene/{query}', [ItemController::class, 'search'])->name('items.s
 Route::get('/tarsene/{query}/stranitsa/{page}', [ItemController::class, 'search'])->name('items.search.page');
 
 Route::post('/orders/fast', [OrderController::class, 'fast'])->name('orders.fast');
-Route::post('/items/question', [ItemController::class, 'snedQuestion'])->name('items.send-question');
+Route::post('/items/question/{item}', [ItemController::class, 'sendQuestion'])->name('items.send-question');
 
 Route::group(['prefix' => TypesHelper::setType()], function() {
     Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
