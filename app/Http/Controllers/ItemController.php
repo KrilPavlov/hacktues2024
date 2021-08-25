@@ -428,6 +428,8 @@ class ItemController extends Controller
      */
     public function sendQuestion(ProductQuestionRequest $request, $item)
     {
+        // Add backend recaptcha validation
+
         $item = Item::find($item);
 
         $emailTo = config('mail.from.address');

@@ -21,4 +21,9 @@ class DeliveryController extends Controller
 
         return response()->json($offices['offices']);
     }
+
+    public function getEkontOffices(Request $request)
+    {
+        // TODO ?
+    }
 }
