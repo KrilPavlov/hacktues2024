@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Libraries\SpeedyRest;
 use App\Models\Delivery;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class DeliveryController extends Controller
 {
@@ -25,5 +26,18 @@ class DeliveryController extends Controller
     public function getEkontOffices(Request $request)
     {
         // TODO ?
+        $user = 'iasp-dev';
+        $pass = 'iasp-dev';
+
+
+        $url = 'http://demo.econt.com/ee/services/';
+
+        $response = Http::post($url, [
+            'username' => $user,
+            'password' => $pass
+        ]);
+
+
+        return response()->json([$response]);
     }
 }

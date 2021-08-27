@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Checkout\StoreCheckoutRequest;
 use App\Libraries\Borica;
 use App\Models\Delivery;
 use App\Models\Item;
@@ -75,7 +76,7 @@ class CheckoutController extends Controller
         return response()->json($deliveries);
     }
 
-    public function store(Request $request)
+    public function store(StoreCheckoutRequest $request)
     {
 //        dd($request->all());
 
