@@ -28,11 +28,11 @@ class ItemReview extends Model
     {
         $rating = '';
 
-        for ($i = 5; $i > 0; $i--) {
-            if ($i > $this->vote) {
-                $rating .= '<em class="null"></em>';
-            } else {
+        for ($i = 1; $i <= 5; $i++) {
+            if ($i <= $this->vote) {
                 $rating .= '<em class="full"></em>';
+            } else {
+                $rating .= '<em class="null"></em>';
             }
         }
 

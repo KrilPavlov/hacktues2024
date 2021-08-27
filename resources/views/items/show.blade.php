@@ -200,6 +200,11 @@
                     </span>
                 </div>
                 <div class="clear"></div>
+                @if($tbi)
+                    <br>
+
+                    @include('partials.tbi')
+                @endif
                 <div class="support">
                     <img width="65px" height="65px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Support/'.mt_rand(1, 5).'.jpg') }}" style="">
                     @php $altCount++ @endphp
@@ -264,6 +269,25 @@
                     </form>
                 </div>
                 <div id="tab5" data-id="5" class="content">
+                    @auth
+                        <div class="add">
+                            <form action="{{ route('reviews.store', $item->url) }}" method="POST" id="review-form">
+                                @csrf
+                                <input type="hidden" name="vote" id="reating" value="0">
+                                <strong>Имаш продукта или си го използвал?</strong> Избери звезда за да оцениш продукта:
+                                 <em id="s1" dir="1" title="лошо" class="{{ $userReview && $userReview->vote >= 1 ? 'full' : 'null' }}"></em>
+                                 <em id="s2" dir="2" title="приемливо" class="{{ $userReview && $userReview->vote >= 2 ? 'full' : 'null' }}"></em>
+                                 <em id="s3" dir="3" title="добро" class="{{ $userReview && $userReview->vote >= 3 ? 'full' : 'null' }}"></em>
+                                 <em id="s4" dir="4" title="много добро" class="{{ $userReview && $userReview->vote >= 4 ? 'full' : 'null' }}"></em>
+                                 <em id="s5" dir="5" title="отлично" class="{{ $userReview && $userReview->vote >= 5 ? 'full' : 'null' }}"></em>
+                                <p id="startxt">Оцени продукта</p>
+                                <div class="clear"></div>
+                                <textarea name="text" placeholder="Вашето запитване" id="review">{{ $userReview ? $userReview->text : '' }}</textarea>
+                                <small id="reviewresult"></small>
+                                <a id="reviewsend" rel="{{ $item->id }}" onclick="event.preventDefault(); document.getElementById('review-form').submit();" class="button">Изпрати</a>
+                            </form>
+                        </div>
+                    @endauth
                     @foreach($item->reviews as $review)
                         <div class="review">
                             <div class="h6">{{ $review->userRelation->getFullName() }}</div> добавено на: <strong>{{ convert(strftime("%d %B %Y г. в %H:%M ч.", $review->date)) }}</strong>

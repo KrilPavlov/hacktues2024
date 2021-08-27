@@ -117,9 +117,9 @@
 
     @stack('scripts')
 
-        <!-- Main vue -->
-        <script src="{{ asset('js/app.js') }}"></script>
-        @stack('vue-scripts')
+    <!-- Main vue -->
+    <script src="{{ asset('js/app.js') }}"></script>
+    @stack('vue-scripts')
 
     <script>
         @if(true)

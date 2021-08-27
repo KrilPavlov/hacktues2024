@@ -463,6 +463,23 @@ $(document).ready(function () {
       13 == a.which && sendRegistration()
     })
   }
+    function setStars(a) {
+        for (i = 0; i <= 5; i++) i <= a ? $("#s" + i).removeClass("null").addClass("full") : $("#s" + i).removeClass("full").addClass("null")
+    }
+
+    if ($("#reviewsend").length > 0) {
+        $("div.add em").hover(function () {
+            setStars($(this).attr("dir"))
+        }, function () {
+            setStars($("#reating").val())
+        })
+
+        $(document).on("click", "div.add em", function () {
+            var a = $(this).attr("dir"), b = $(this).attr("title");
+            setStars(a), $("#reating").val(a), $("#startxt").html(b)
+        })
+    }
+
     if ($("a.reviews").length > 0) {
         $(document).on("click", "a.reviews", function () {
             $("html, body").animate({scrollTop: $("#details").offset().top - 200}, 'linear', function () {
@@ -653,8 +670,14 @@ $("#color").length > 0 && $(document).on("click", "div.color a", function () {
   $("#color").val($(this).attr("dir")).attr("rel", $(this).attr("rev") > 0 ? $(this).attr("rev") : 0), $("#setcolor").html($(this).attr("rel")), $("div.color a").removeClass("active"), $(this).addClass("active")
 })
 
-window.dataLayer = window.dataLayer || [], gtag("js", new Date), gtag("config", "UA-23386526-23"), !function (a, b, c, d, e, f, g) {
-    a.fbq || (e = a.fbq = function () {
-        e.callMethod ? e.callMethod.apply(e, arguments) : e.queue.push(arguments)
-    }, a._fbq || (a._fbq = e), e.push = e, e.loaded = !0, e.version = "2.0", e.queue = [], f = b.createElement(c), f.async = !0, f.src = d, g = b.getElementsByTagName(c)[0], g.parentNode.insertBefore(f, g))
-}(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js"), fbq("init", "872783643158228"), fbq("track", "PageView");
+    window.dataLayer = window.dataLayer || []
+    gtag("js", new Date)
+    gtag("config", "UA-23386526-23")
+    !function (a, b, c, d, e, f, g) {
+        a.fbq || (e = a.fbq = function () {
+            e.callMethod ? e.callMethod.apply(e, arguments) : e.queue.push(arguments)
+        }, a._fbq || (a._fbq = e), e.push = e, e.loaded = !0, e.version = "2.0", e.queue = [], f = b.createElement(c), f.async = !0, f.src = d, g = b.getElementsByTagName(c)[0], g.parentNode.insertBefore(f, g))
+    }
+    (window, document, "script", "https://connect.facebook.net/en_US/fbevents.js")
+fbq("init", "872783643158228");
+fbq("track", "PageView");

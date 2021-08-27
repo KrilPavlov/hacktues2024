@@ -207,6 +207,12 @@ class Item extends Model
         return 0;
     }
 
+    public function saveAverageRating()
+    {
+        $this->reating = $this->getAverageRating();
+        $this->save();
+    }
+
     public function getStatusHtml()
     {
         $statuses = [

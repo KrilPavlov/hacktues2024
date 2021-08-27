@@ -1,0 +1,395 @@
+@if($tbi->showTbi())
+    @if($tbi->showTable())
+        @if($tbi->showSpanTitle())
+            <span style="font-size:22px;font-weight:bold;">{{ $paramstbi['tbi_zaglavie'] }}</span> <span style="font-size:18px;">{{ $paramstbi['tbi_opisanie'] }}</span> {{ $paramstbi['tbi_product'] }}
+        @endif
+        <table width="100%" border="0" align="center" style="border:none;">
+            @if($tbi->isZeroInterest())
+                <tr>
+                    <td colspan="2" valign="bottom" style="padding-bottom:0px;border:none;">
+                        <span style="color:<?php echo $tbi_btn_color; ?>;font-size:11pt;font-weight:bold;">Можете да закупите продукта с 0% лихва!</span>
+                    </td>
+                </tr>
+            @endif
+            <tr>
+                @if($tbi->getButtonPosition() == 1)
+                    <td>
+                        <p style="color:{{ $tbi->getBtnColor() }}font-size:11pt;font-weight:bold;">Само за {{ $tbi->getVnoska() }} лв. на месец</p>
+                    </td>
+                    <td>
+                        @if($tbi->getParams()['tbi_custom_button_status'] == 'Yes')
+                            <img id="btn_tbi" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}_hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png'">
+                        @else
+                            <img id="btn_tbi" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}-hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png'">
+                        @endif
+                    </td>
+                @elseif($tbi->getButtonPosition() == 2)
+                    <td style="text-align:center; padding:15px 5px;border:none;">
+                        @if($tbi->getParams()['tbi_custom_button_status'] == 'Yes')
+                            <img id="btn_tbi" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}_hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png'">
+                        @else
+                            <img id="btn_tbi" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}-hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png'">
+                        @endif
+                    </td>
+                    <td style="vertical-align:middle;text-align:center; padding:15px 5px;border:none;">
+                        <p style="color:{{ $tbi->getBtnColor() }}font-size:11pt;font-weight:bold;">Само за {{ $tbi->getVnoska() }} лв. на месец</p>
+                    </td>
+                @elseif($tbi->getButtonPosition() == 3)
+                    <td style="text-align:center; padding:15px 5px;border:none;">
+                        @if($tbi->getParams()['tbi_custom_button_status'] == 'Yes')
+                            <img id="btn_tbi" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}_hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png'">
+                        @else
+                            <img id="btn_tbi" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}-hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png'">
+                        @endif
+                        <p style="color:{{ $tbi->getBtnColor() }}font-size:11pt;font-weight:bold;">Само за {{ $tbi->getVnoska() }} лв. на месец</p>
+                    </td>
+                @endif
+            </tr>
+        </table>
+    @else
+        @if($tbi->showDescription())
+            {{ $tbi->getDescription() }}
+        @endif
+        <img id="btn_tbi" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}-hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png'">
+    @endif
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,100,300,500">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://tbibank.support/calculators/assets/css/{{ $tbi->getTheme() }}">
+    <div id="tbi_box" class="modal">
+        <div class="modal-content">
+            <div id="tbi_body" class="modal-body">
+            </div>
+        </div>
+    </div>
+    @if($tbi->getParams()['tbi_container_status'] == 'Yes')
+        <div class="tbi_float" onclick="@if(!$tbi->isMobile())tbiChangeContainer();@endif">
+            <img src="https://tbibank.support/dist/img/tbi_logo.png" class="tbi-my-float">
+        </div>
+        <div class="tbi-label-container">
+            <i class="fa fa-play fa-rotate-180 tbi-label-arrow"></i>
+            <div class="tbi-label-text">
+                <div style="padding-bottom:5px;"></div>
+                <img src="{{ $tbi->getPicture() }}">
+                <div style="font-size:16px;padding-top:3px;">{{ $tbi->getParams()['tbi_container_txt1'] }}</div>
+                <p style="font-size:14px;">{{ $tbi->getParams()['tbi_container_txt2'] }}</p>
+                <div class="tbi-label-text-a"><a href="https://tbibank.support/calculators/assets/img/Procedura%20Online%20TBI%20Bank-2017.pdf" target="_blank" alt="ИНФОРМАЦИЯ ЗА ОНЛАЙН ПАЗАРУВАНЕ НА КРЕДИТ С TBI BANK">ИНФОРМАЦИЯ ЗА ОНЛАЙН ПАЗАРУВАНЕ НА КРЕДИТ!</a></div>
+            </div>
+        </div>
+    @endif
+@endif
+
+@push('head_styles')
+    <style>
+        *{padding:0;margin:0;}
+
+        /* fontawesom */
+        @font-face {
+            font-family: 'FontAwesome';
+            src: url('../fonts/fontawesome-webfont.eot?v=4.4.0');
+            src: url('../fonts/fontawesome-webfont.eot?#iefix&v=4.4.0') format('embedded-opentype'), url('../fonts/fontawesome-webfont.woff2?v=4.4.0') format('woff2'), url('../fonts/fontawesome-webfont.woff?v=4.4.0') format('woff'), url('../fonts/fontawesome-webfont.ttf?v=4.4.0') format('truetype'), url('../fonts/fontawesome-webfont.svg?v=4.4.0#fontawesomeregular') format('svg');
+            font-weight: normal;
+            font-style: normal;
+        }
+        .fa {
+            display: inline-block;
+            font: normal normal normal 14px/1 FontAwesome;
+            font-size: inherit;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .fa-square:before {
+            content: "\f0c8";
+        }
+        .fa-play:before {
+            content: "\f04b";
+        }
+        .fa-rotate-180 {
+            filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=2);
+            -webkit-transform: rotate(180deg);
+            -ms-transform: rotate(180deg);
+            transform: rotate(180deg);
+        }
+        :root .fa-rotate-180 {
+            filter: none;
+        }
+        /* fontawesom */
+
+        /* tbi float */
+        .tbi-label-container{
+            z-index:999;
+            position:fixed;
+            top:calc(100% / 2 - 130px);
+            left:67px;
+            display:table;
+            visibility: hidden;
+        }
+        .tbi-label-text{
+            width:410px;
+            height:260px;
+            color:#696969;
+            background:#f5f5f5;
+            display:table-cell;
+            vertical-align:top;
+            padding-left:5px;
+            border:1px solid #f18900;
+            border-radius:3px;
+        }
+        .tbi-label-text-a{
+            text-align:center;
+        }
+        .tbi-label-text-a a{
+            color:#b73607;
+        }
+        .tbi-label-text-a a:hover{
+            color:#672207;
+            text-decoration:underline;
+        }
+        .tbi-label-arrow{
+            display:table-cell;
+            vertical-align:middle;
+            color:#f5f5f5;
+            opacity:1;
+        }
+        .tbi_float{
+            z-index:999;
+            position:fixed;
+            width:60px;
+            height:60px;
+            top:calc(100% / 2 - 30px);
+            left:0px;
+            background-color:#ffffff;
+            border-top:1px solid #f18900;
+            border-right:1px solid #f18900;
+            border-bottom:1px solid #f18900;
+            color:#FFF;
+            border-top-right-radius:8px;
+            border-bottom-right-radius:8px;
+            text-align:center;
+            box-shadow: 2px 2px 3px #999;
+            cursor:pointer;
+        }
+        .tbi-my-float{
+            margin-top:12px;
+        }
+    </style>
+@endpush
+
+@push('vue-scripts')
+    <script>
+        var cid = '{{ config('website.unicid') }}';
+        var tbi_box = document.getElementById('tbi_box');
+        var tbi_btn_open = document.getElementById("btn_tbi");
+        tbi_btn_open.onclick = function() {
+            showTbiBoxHtml(cid, {{ $tbi->getTpurcent() }}, '{{ $tbi->getParams()['tbi_zastrahovka_select'] }}', 0);
+            tbi_box.style.display = "block";
+        }
+        function tbibuy(_comment, _pogasitelni_vnoski_input, _zastrahovka_input, _parva_input, _mesecna_vnoska_input, _gpr_input, _tbi_uslovia, _tbireklama){
+            if (typeof(_tbi_uslovia) != 'undefined' && _tbi_uslovia != null && _tbi_uslovia.checked){
+                if (typeof(_tbireklama) != 'undefined' && _tbireklama != null && _tbireklama.checked){
+                    showTbibuyHtml(cid, _comment.value, _pogasitelni_vnoski_input.value, _zastrahovka_input.value, _parva_input.value, _mesecna_vnoska_input.value, _gpr_input.value, _tbireklama.value);
+                }else{
+                    showTbibuyHtml(cid, _comment.value, _pogasitelni_vnoski_input.value, _zastrahovka_input.value, _parva_input.value, _mesecna_vnoska_input.value, _gpr_input.value, 'No');
+                }
+            }else{
+                alert('Моля съгласете се с обработката на личните Ви данни за да преминете към попълване на данни за клиента!');
+            }
+        }
+        function tbisend(_name, _egn, _phone, _email, _address, _address2, _comment, _pogasitelni_vnoski_input, _zastrahovka_input, _parva_input, _mesecna_vnoska_input, _gpr_input, _tbireklama){
+            showTbisendHtml(cid, _name, _egn, _phone, _email, _address, _address2, _comment, _pogasitelni_vnoski_input, _zastrahovka_input, _parva_input, _mesecna_vnoska_input, _gpr_input, _tbireklama);
+        }
+        function tbibuy_back(){
+            showTbiBoxHtml(cid, {{ $tbi->getTpurcent() }}, '{{ $tbi->getParams()['tbi_zastrahovka_select'] }}', 0);
+        }
+        function showTbiBoxHtml(param, _vnoski, _zastrahovka, _parva) {
+            if (param.length == 0) {
+                document.getElementById("tbi_body").innerHTML = "";
+                return;
+            } else {
+                var xmlhttp = new XMLHttpRequest();
+                xmlhttp.onreadystatechange = function() {
+                    if (this.readyState == 4 && this.status == 200) {
+                        document.getElementById("tbi_body").innerHTML = this.responseText;
+                        document.getElementById("tbi_product_name").innerHTML = '{{ str_replace('"', '', str_replace("'", "", $item->name)) }}';
+                    }
+                };
+                var q = parseFloat('{{ $tbi->getProductQuantity() }}');
+                if (isNaN(q) || (q == 0) || (q > 5)){
+                    q = 1;
+                }
+                var priceall = parseFloat('{{ $tbi->getPrice() }}') * q;
+                var x = window.innerWidth || document.documentElement.clientWidth || document.getElementsByTagName('body')[0].clientWidth;
+
+                @if($tbi->getTheme() == 'style3.css')
+                var urlto = 'tbi_css.php';
+                @else
+                @if($tbi->getTheme() == 'style4.css')
+                var urlto = 'tbi_short.php';
+                @else
+                if (x <= 1024){
+                    var urlto = 'tbi_m.php';
+                }else{
+                    var urlto = 'tbi_tab.php';
+                }
+                @endif
+                @endif
+                xmlhttp.open("GET", "https://tbibank.support/calculators/"+urlto+"?cid=" + param + "&is4m={{ $tbi->is4m }}&is4m_pv={{ $tbi->is4m_pv }}&is5m={{ $tbi->is5m }}&is5m_pv={{ $tbi->is5m_pv }}&is6m={{ $tbi->is6m }}&is6m_pv={{ $tbi->is6m_pv }}&is9m={{ $tbi->is9m }}&is9m_pv={{ $tbi->is9m_pv }}&is101={{ $tbi->getIs101() }}&is81={{ $tbi->getIs81() }}&is112={{ $tbi->getIs112() }}&is13={{ $tbi->getIs13() }}&isTaksa={{ $tbi->getIsTaksaString() }}&price_input="+priceall+"&pogasitelni_vnoski_input="+_vnoski+"&zastrahovka_input="+_zastrahovka+"&parva_input="+_parva+"&tbi_mod_version={{ $tbi->mod_version }}", true);
+                xmlhttp.send();
+            }
+        }
+        function showTbibuyHtml(param, _comment, _pogasitelni_vnoski_input, _zastrahovka_input, _parva_input, _mesecna_vnoska_input, _gpr_input, _tbireklama) {
+            if (param.length == 0) {
+                document.getElementById("tbi_body").innerHTML = "";
+                return;
+            } else {
+                document.getElementById("tbi_body").innerHTML = "";
+                var xmlhttp = new XMLHttpRequest();
+                xmlhttp.onreadystatechange = function() {
+                    if (this.readyState == 4 && this.status == 200) {
+                        document.getElementById("tbi_body").innerHTML = this.responseText;
+                        document.getElementById("tbi_product_name").innerHTML = 'Необходими данни за искане на стоков кредит';
+                    }
+                };
+                var x = window.innerWidth || document.documentElement.clientWidth || document.getElementsByTagName('body')[0].clientWidth;
+                @if($tbi->getTheme() == 'style3.css')
+                var urlto = 'tbibuy_css.php';
+                @else
+                @if($tbi->getTheme() == 'style4.css')
+                var urlto = 'tbibuy_short.php';
+                @else
+                if (x <= 1024){
+                    var urlto = 'tbibuy_m.php';
+                }else{
+                    var urlto = 'tbibuy_tab.php';
+                }
+                @endif
+                @endif
+                xmlhttp.open("GET", "https://tbibank.support/calculators/"+urlto+"?cid="+param+"&comment="+_comment+"&pogasitelni_vnoski_input="+_pogasitelni_vnoski_input+"&zastrahovka_input="+_zastrahovka_input+"&parva_input="+_parva_input+"&mesecna_vnoska_input="+_mesecna_vnoska_input+"&gpr_input="+_gpr_input+"&tbireklama="+_tbireklama, true);
+                xmlhttp.send();
+            }
+        }
+        function showTbisendHtml(param, _name, _egn, _phone, _email, _address, _address2, _comment, _pogasitelni_vnoski_input, _zastrahovka_input, _parva_input, _mesecna_vnoska_input, _gpr_input, _tbireklama) {
+            if (param.length == 0) {
+                document.getElementById("tbi_body").innerHTML = "";
+                return;
+            } else {
+                document.getElementById("tbi_body").innerHTML = "";
+                var xmlhttp = new XMLHttpRequest();
+                xmlhttp.onreadystatechange = function() {
+                    if (this.readyState == 4 && this.status == 200) {
+                        document.getElementById("tbi_body").innerHTML = this.responseText;
+                        document.getElementById("tbi_product_name").innerHTML = 'Изпращане на заявка за стоков кредит';
+                    }
+                };
+                var _pq = parseFloat({{ $tbi->getProductQuantity() }});
+                if (isNaN(_pq) || (_pq == 0) || (_pq > 5)){
+                    _pq = 1;
+                }
+                var price1 = parseFloat('{{ $tbi->getPrice() }}');
+                var priceall = price1 * _pq;
+                var x = window.innerWidth || document.documentElement.clientWidth || document.getElementsByTagName('body')[0].clientWidth;
+                @if($tbi->getTheme() == 'style3.css')
+                var urlto = 'tbisend_css.php';
+                @else
+                @if($tbi->getTheme() == 'style4.css')
+                var urlto = 'tbisend_short.php';
+                @else
+                if (x <= 1024) {
+                    var urlto = 'tbisend_m.php';
+                } else {
+                    var urlto = 'tbisend.php';
+                }
+                @endif
+                @endif
+                xmlhttp.open("GET", "https://tbibank.support/calculators/"+urlto+"?cid="+param+"&name="+_name+"&egn="+_egn+"&phone="+_phone+"&email="+_email+"&address="+_address+"&address2="+_address2+"&comment="+_comment+"&product_id="+{{ $tbi->getItemId() }}+"&product_q="+_pq+"&products_name={{ $tbi->getItemName() }}&isTaksa={{ $tbi->getIsTaksaString() }}&price_input="+priceall+"&pogasitelni_vnoski_input="+_pogasitelni_vnoski_input+"&zastrahovka_input="+_zastrahovka_input+"&parva_input="+_parva_input+"&mesecna_vnoska_input="+_mesecna_vnoska_input+"&gpr_input="+_gpr_input+"&tbireklama="+_tbireklama, true);
+                xmlhttp.send();
+            }
+        }
+        function close_tbi_box(){
+            document.getElementById("tbi_body").innerHTML = "";
+            document.getElementById('tbi_box').style.display = "none";
+        }
+        function change_btn_tbicredit(){
+            var uslovia = document.getElementById('uslovia');
+            var buy_tbicredit = document.getElementById('buy_tbicredit');
+            if (uslovia.checked){
+                buy_tbicredit.disabled = false;
+            }else{
+                buy_tbicredit.disabled = true;
+            }
+        }
+        function preizcisli_tbi(select_vnoski, select_zastrahovka, input_parva){
+            showTbiBoxHtml(cid, select_vnoski.options[select_vnoski.selectedIndex].value, select_zastrahovka.options[select_zastrahovka.selectedIndex].value, input_parva.value);
+        }
+        function isNumberKey(evt){
+            var charCode = (evt.which) ? evt.which : event.keyCode
+            if (charCode > 31 && (charCode < 48 || charCode > 57)){
+                return false;
+            }
+            return true;
+        }
+        function ispogoliamo(_price, _parva){
+            if (parseInt(_price.value) < parseInt(_parva.value)){
+                _parva.value = _parva.value.slice(0,-1);
+                return false;
+            }
+            return true;
+        }
+        function cyrKey(_e){
+            _e.value = _e.value.replace(/[a-zA-Z]*/, "");
+        }
+        function elementOnFocus(_e){
+            _e.style.border="3px solid #e55a00";
+        }
+        function checkForm(_name, _egn, _phone, _email, _address, _address2, _comment, _pogasitelni_vnoski_input, _zastrahovka_input, _parva_input, _mesecna_vnoska_input, _gpr_input, _tbireklama) {
+            var _test = true;
+            if(_name.value == '') {
+                _name.style.border="3px solid red";
+                _test = false;
+            }else{
+                var re = /^[\w ]+$/;
+                if(!re.test(_egn.value)) {
+                    _egn.style.border="3px solid red";
+                    _test = false;
+                }else{
+                    if(_phone.value == '') {
+                        _phone.style.border="3px solid red";
+                        _test = false;
+                    }else{
+                        if(_email.value == '') {
+                            _email.style.border="3px solid red";
+                            _test = false;
+                        }else{
+                            if(_address.value == '') {
+                                _address.style.border="3px solid red";
+                                _test = false;
+                            }else{
+                                if(_address2.value == '') {
+                                    _address2.style.border="3px solid red";
+                                    _test = false;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (_test){
+                tbisend(_name.value, _egn.value, _phone.value, _email.value, _address.value, _address2.value, _comment.value, _pogasitelni_vnoski_input, _zastrahovka_input, _parva_input, _mesecna_vnoska_input, _gpr_input, _tbireklama);
+            }
+        }
+    </script>
+    <script type="application/javascript">
+        function tbiChangeContainer(){
+            var tbi_label_container = document.getElementsByClassName("tbi-label-container")[0];
+            if (tbi_label_container.style.visibility == 'visible'){
+                tbi_label_container.style.visibility = 'hidden';
+                tbi_label_container.style.opacity = 0;
+                tbi_label_container.style.transition = 'visibility 0s, opacity 0.5s ease';
+            }else{
+                tbi_label_container.style.visibility = 'visible';
+                tbi_label_container.style.opacity = 1;
+            }
+        }
+    </script>
+@endpush

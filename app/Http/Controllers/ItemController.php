@@ -3,16 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Product\ProductQuestionRequest;
+use App\Libraries\TBI;
 use App\Mail\ProductQuestion;
 use App\Models\Brand;
 use App\Models\BrandModel;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\ItemCompatible;
+use App\Models\ItemReview;
 use App\Models\ItemType;
 use App\Services\ItemService;
 use App\Services\PaginationService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -287,7 +290,18 @@ class ItemController extends Controller
 
         $bestSellers = Item::published()->where('id', '!=', $item->id)->inRandomOrder()->limit(6)->get();
 
-        return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers"));
+        $userReview = null;
+
+        if (Auth::check()) {
+            $userReview = ItemReview::where('user', Auth::user()->id)->where('item', $item->id)->first();
+        }
+
+        $tbi = null;
+        if ($item->getFinalPrice() > 150 && !in_array($item->status, [3,4])) {
+            $tbi = new TBI($item);
+        }
+
+        return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers", "userReview", "tbi"));
     }
 
     public function search(Request $request, $query, $page = 1)

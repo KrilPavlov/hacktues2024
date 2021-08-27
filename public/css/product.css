@@ -9,7 +9,7 @@
   height: 38px;
   display: block;
   position: relative;
-  background-color: #E6E6E6;
+  background-color: #E6E6E6 !important;
   border: none;
   font-family: "OpenSansLight" !important;
   font-size: 12px !important;
@@ -2202,28 +2202,43 @@ section.page div.color #setcolor {
   font-size: 14px !important;
 }
 
-#itemsend-form input.error{
-    background-color: #FCD0C7;
+section.page div.add {
+  background-color: #f1f1f1;
+  padding: 15px;
+  margin: 0 0 30px;
 }
 
-#itemsend-form textarea.error {
-    background-color: #FCD0C7;
+section.page div.add p {
+  display: inline-block;
+  font-size: 12px;
+  color: #999;
+  vertical-align: baseline;
+  margin: 0 0 0 10px;
 }
 
-#itemsend-form div.checkbox.error label {
-    background-color: #FCD0C7;
+section.page div.add strong {
+  display: block;
+  font-family: "OpenSansSemiBold";
+  color: #000;
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
-small.error {
-    display: block;
-    color: #881b1b;
+section.page div.add textarea {
+  background-color: #FFF;
+  margin: 15px 0;
 }
 
-small.success {
-    display: block;
-    color: #409805;
+section.page div.add em {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  background-image: url(https://maxauto24.com/Images/Icons/all.png);
+  background-repeat: no-repeat;
+  vertical-align: baseline;
+  margin: 0 0 0 2px;
 }
 
-#scode.error {
-    color: rgb(169, 14, 19);
+section.page div.add em.null {
+  background-position: -252px -11px;
 }

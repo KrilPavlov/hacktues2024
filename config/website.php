@@ -12,5 +12,6 @@ return [
     'kin' => '0000000000',
     'bank' => 'РАЙФАЙЗЕН БАНК, ДИМИТРОВГРАД',
     'bic' => 'RZBBBGSF',
-    'company' => 'Паоло ЕООД'
+    'company' => 'Паоло ЕООД',
+    'unicid' => env('UNICID', null)
 ];

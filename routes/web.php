@@ -22,6 +22,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfileOrderController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
@@ -92,6 +93,7 @@ Route::get('/garage', function () {
 Route::get('/profil/porachki', [ProfileOrderController::class, 'index'])->name('profile.orders');
 Route::get('/profil/porachki/{order}', [ProfileOrderController::class, 'show'])->name('profile.orders.show');
 
+Route::post('/items/{item}/review', [ReviewController::class, 'store'])->name('reviews.store');
 Route::post('/items/like', [FavoriteController::class, 'like'])->name('item.like');
 Route::post('/newsletter', [NewsletterController::class, 'store'])->name('newsletter.store');
 
