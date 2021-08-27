@@ -107,6 +107,10 @@ header
                     opacity: 1
                     height: auto
                     max-height: 48rem
+                    .see-all
+                        width: 100%
+                        position: sticky
+                        bottom: 0
                     .autocomplete-item
                         display: flex
                         align-items: center
@@ -884,6 +888,13 @@ header
                 top: 4rem
                 transition: all 0.3s
                 opacity: 0
+                width: 100%
+                .see-all
+                    width: 100%
+                    position: sticky
+                    bottom: 0
+                    transition-delay: 1s
+                    transition-property: all 0.3s
             .autocomplete.show
                 height: auto
                 max-height: 80vh

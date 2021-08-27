@@ -2116,6 +2116,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   props: ['search'],
   data: function data() {
@@ -21062,77 +21063,93 @@ var render = function() {
       ? _c(
           "div",
           { staticClass: "autocomplete" },
-          _vm._l(_vm.items, function(item) {
-            return _c("div", { staticClass: "autocomplete-item" }, [
-              _c("div", { staticClass: "image-container" }, [
-                _c("img", {
-                  attrs: { src: "/images/sm-img.jpg", alt: item.name }
-                })
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "details" }, [
-                _c("a", { attrs: { href: item.url } }, [
-                  _vm._v(_vm._s(item.name))
+          [
+            _vm._l(_vm.items, function(item) {
+              return _c("div", { staticClass: "autocomplete-item" }, [
+                _c("div", { staticClass: "image-container" }, [
+                  _c("img", {
+                    attrs: { src: "/images/sm-img.jpg", alt: item.name }
+                  })
                 ]),
                 _vm._v(" "),
-                _c("div", [
-                  _c("div", [
-                    _c("p", [_vm._v("Категория:")]),
-                    _vm._v(" "),
-                    _c("span", [_vm._v(_vm._s(item.category))])
+                _c("div", { staticClass: "details" }, [
+                  _c("a", { attrs: { href: item.url } }, [
+                    _vm._v(_vm._s(item.name))
                   ]),
                   _vm._v(" "),
                   _c("div", [
-                    _c("p", [_vm._v("Продуктов №:")]),
+                    _c("div", [
+                      _c("p", [_vm._v("Категория:")]),
+                      _vm._v(" "),
+                      _c("span", [_vm._v(_vm._s(item.category))])
+                    ]),
                     _vm._v(" "),
-                    _c("span", [_vm._v(_vm._s(item.code))])
+                    _c("div", [
+                      _c("p", [_vm._v("Продуктов №:")]),
+                      _vm._v(" "),
+                      _c("span", [_vm._v(_vm._s(item.code))])
+                    ])
                   ])
-                ])
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "price-container" }, [
-                _c("span", {
-                  domProps: { innerHTML: _vm._s(item.price + " лв.") }
-                }),
+                ]),
                 _vm._v(" "),
-                _c("a", { attrs: { href: "#" } })
-              ]),
-              _vm._v(" "),
-              _c(
-                "a",
-                {
-                  staticClass: "primary-btn outline",
-                  attrs: { href: "javascript:;" }
-                },
-                [
-                  _c(
-                    "svg",
-                    {
-                      attrs: {
-                        id: "shopping-cart",
-                        xmlns: "http://www.w3.org/2000/svg",
-                        width: "20",
-                        height: "20",
-                        viewBox: "0 0 20 20"
-                      }
-                    },
-                    [
-                      _c("path", {
+                _c("div", { staticClass: "price-container" }, [
+                  _c("span", {
+                    domProps: { innerHTML: _vm._s(item.price + " лв.") }
+                  }),
+                  _vm._v(" "),
+                  _c("a", { attrs: { href: "#" } })
+                ]),
+                _vm._v(" "),
+                _c(
+                  "a",
+                  {
+                    staticClass: "primary-btn outline",
+                    attrs: { href: "javascript:;" }
+                  },
+                  [
+                    _c(
+                      "svg",
+                      {
                         attrs: {
-                          id: "Path_1",
-                          "data-name": "Path 1",
-                          d:
-                            "M6,16a2,2,0,1,0,2,2A2.006,2.006,0,0,0,6,16ZM0,0V2H2L5.6,9.6,4.2,12A3.553,3.553,0,0,0,4,13a2.006,2.006,0,0,0,2,2H18V13H6.4a.215.215,0,0,1-.2-.2v-.1L7.1,11h7.4a1.824,1.824,0,0,0,1.7-1l3.6-6.5A.551.551,0,0,0,20,3a.945.945,0,0,0-1-1H4.2L3.3,0ZM16,16a2,2,0,1,0,2,2A2.006,2.006,0,0,0,16,16Z",
-                          fill: "#fff"
+                          id: "shopping-cart",
+                          xmlns: "http://www.w3.org/2000/svg",
+                          width: "20",
+                          height: "20",
+                          viewBox: "0 0 20 20"
                         }
-                      })
-                    ]
-                  )
-                ]
-              )
-            ])
-          }),
-          0
+                      },
+                      [
+                        _c("path", {
+                          attrs: {
+                            id: "Path_1",
+                            "data-name": "Path 1",
+                            d:
+                              "M6,16a2,2,0,1,0,2,2A2.006,2.006,0,0,0,6,16ZM0,0V2H2L5.6,9.6,4.2,12A3.553,3.553,0,0,0,4,13a2.006,2.006,0,0,0,2,2H18V13H6.4a.215.215,0,0,1-.2-.2v-.1L7.1,11h7.4a1.824,1.824,0,0,0,1.7-1l3.6-6.5A.551.551,0,0,0,20,3a.945.945,0,0,0-1-1H4.2L3.3,0ZM16,16a2,2,0,1,0,2,2A2.006,2.006,0,0,0,16,16Z",
+                            fill: "#fff"
+                          }
+                        })
+                      ]
+                    )
+                  ]
+                )
+              ])
+            }),
+            _vm._v(" "),
+            _c(
+              "a",
+              {
+                staticClass: "see-all primary-btn",
+                attrs: { href: "javascript:;" },
+                on: {
+                  click: function($event) {
+                    return _vm.sendSearch()
+                  }
+                }
+              },
+              [_vm._v("Виж всички")]
+            )
+          ],
+          2
         )
       : _vm._e()
   ])

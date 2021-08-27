@@ -30,10 +30,11 @@
                     </svg>
                 </a>
             </div>
+            <a class="see-all primary-btn" href="javascript:;" @click="sendSearch()">Виж всички</a>
         </div>
     </div>
 </template>
-
+    
 <script>
     export default {
         props: ['search'],

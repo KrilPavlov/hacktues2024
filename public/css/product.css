@@ -497,6 +497,10 @@ em.full {
   background-position: -252px 0 !important;
 }
 
+section.page div.review span em {
+  background-position: -252px -11px;
+}
+
 @media only screen and (max-width: 1000px) {
   a.item {
     width: -o-calc(25% - 9px);
