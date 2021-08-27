@@ -564,20 +564,21 @@ a.item img {
 }
 
 a.item div.promotion {
-  width: 60px;
-  height: 60px;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
   position: absolute;
   left: 0;
   top: 0;
   background-image: linear-gradient(#c30027, #D1294B);
   font-family: "BebasNeueBold";
-  font-size: 32px;
+  font-size: 16px;
   color: #FFF;
   text-decoration: none;
   font-weight: 400;
   font-style: normal;
-  line-height: 60px;
   text-align: center;
   padding: 0;
   margin: 0;
@@ -586,10 +587,11 @@ a.item div.promotion {
 
 a.item div.promotion sub {
   display: inline-block;
-  font-size: 20px;
+  font-size: 16px;
   vertical-align: middle;
   line-height: 32px;
   margin: 0 0 0 2px;
+  margin-bottom: 0.8rem;
 }
 
 a.item div.label {

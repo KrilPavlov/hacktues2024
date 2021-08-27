@@ -56,8 +56,8 @@ section.page div.h3{display:block;font-family:'BebasNeueLight';font-size:38px;co
 a.item{width:-moz-calc(20% - 12px);width:-webkit-calc(20% - 12px);width:-o-calc(20% - 12px);width:calc(20% - 12px);max-width:244px;display:block;position:relative;float:left;padding:0;margin:0 0 30px 15px;}
 a.item:nth-of-type(5n + 1){clear:left;margin:0 0 30px;}
 a.item img{width:100%;max-width:100%;display:block;padding:0;margin:0 auto 15px;}
-a.item div.promotion{width:60px;height:60px;display:block;position:absolute;left:0;top:0;background-image:linear-gradient(#c30027,#D1294B);font-family:'BebasNeueBold';font-size:32px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;line-height:60px;text-align:center;padding:0;margin:0;-webkit-border-radius:50% 50% 10% 50%;-moz-border-radius:50% 50% 10%;border-radius:50% 50% 10% 50%;}
-a.item div.promotion sub{display:inline-block;font-size:20px;vertical-align:middle;line-height:32px;margin:0 0 0 2px;}
+a.item div.promotion{ display: flex;align-items: center;justify-content: center;width:32px;height:32px;position:absolute;left:0;top:0;background-image:linear-gradient(#c30027,#D1294B);font-family:'BebasNeueBold';font-size:16px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;text-align:center;padding:0;margin:0;-webkit-border-radius:50% 50% 10% 50%;-moz-border-radius:50% 50% 10%;border-radius:50% 50% 10% 50%;}
+a.item div.promotion sub{display:inline-block;font-size:16px;vertical-align:middle;line-height:32px;margin:0 0 0 2px; margin-bottom: 8px;}
 a.item div.label{display:block;position:absolute;right:0;top:15px;padding:0;margin:0;}
 a.item div.label span{display:block;font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;text-align:center;line-height:18px;padding:0 8px;margin:0 0 3px;}
 a.item div.label span.top{background-color:#6eabff;}
@@ -159,8 +159,8 @@ a.item img{width:100%;max-width:100%;display:block;padding:0;margin:0 auto 15px;
 a.item.list{width:auto;max-width:none;float:none;margin:30px 0 0;}
 a.item.list div.img{width:245px;position:relative;float:left;padding:0;margin:0 25px 0 0;}
 a.item.list div.descrition{color:#666;margin:0 0 20px;}
-a.item div.promotion{width:60px;height:60px;display:block;position:absolute;left:0;top:0;background-image:linear-gradient(#c30027,#D1294B);font-family:'BebasNeueBold';font-size:32px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;line-height:60px;text-align:center;padding:0;margin:0;-webkit-border-radius:50% 50% 10% 50%;-moz-border-radius:50% 50% 10%;border-radius:50% 50% 10% 50%;}
-a.item div.promotion sub{display:inline-block;font-size:20px;vertical-align:middle;line-height:32px;margin:0 0 0 2px;}
+a.item div.promotion{ display: flex;align-items: center;justify-content: center;  width:32px;height:32px;position:absolute;left:0;top:0;background-image:linear-gradient(#c30027,#D1294B);font-family:'BebasNeueBold';font-size:16px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;text-align:center;padding:0;margin:0;-webkit-border-radius:50% 50% 10% 50%;-moz-border-radius:50% 50% 10%;border-radius:50% 50% 10% 50%;}
+a.item div.promotion sub{display:inline-block;font-size:16px;vertical-align:middle;line-height:32px;margin:0 0 0 2px; margin-bottom: 8px;}
 a.item div.label{display:block;position:absolute;right:0;top:15px;padding:0;margin:0;}
 a.item div.label span{display:block;font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;text-align:center;line-height:18px;padding:0 8px;margin:0 0 3px;}
 a.item div.label span.new{background-color:#3da330;}
