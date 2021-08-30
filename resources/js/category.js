@@ -35,7 +35,6 @@ $(document).ready(function() {
         "null" == $(this).attr("dir") ? deleteCookie("types") : setCookie("types", encodeURIComponent($(this).attr("dir"))), window.location.reload(!0)
     })
 
-
     $("#filters input[type=checkbox]").click(function () {
         var a = getCookie(this.name), b = [];
         if (a) {
@@ -44,8 +43,11 @@ $(document).ready(function() {
         }
         if (this.checked) b.push(this.value); else for (var d = 0; d < b.length; d++) b[d] === this.value && b.splice(d, 1);
         setCookie(this.name, JSON.stringify(b))
-        window.location.reload(!0)
+            if ($(window).width() > 992){
+                window.location.reload(!0)
+            }
     })
+
 
     /*$("input[type=checkbox].smart-filter").click(function () {
         window.location.href = $(this).data('brand')

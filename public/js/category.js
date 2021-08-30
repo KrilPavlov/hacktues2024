@@ -57,7 +57,10 @@ $(document).ready(function () {
       b[d] === this.value && b.splice(d, 1);
     }
     setCookie(this.name, JSON.stringify(b));
-    window.location.reload(!0);
+
+    if ($(window).width() > 992) {
+      window.location.reload(!0);
+    }
   });
   /*$("input[type=checkbox].smart-filter").click(function () {
       window.location.href = $(this).data('brand')
