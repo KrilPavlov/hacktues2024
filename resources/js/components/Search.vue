@@ -5,7 +5,7 @@
         <div v-if="query" class="autocomplete">
             <div v-for="item in items" class="autocomplete-item">
                 <div class="image-container">
-                    <img src="/images/sm-img.jpg" :alt="item.name">
+                    <img :src="'/Images/Items/Small/'+item.image" :alt="item.name">
                 </div>
                 <div class="details">
                     <a :href="item.url">{{ item.name }}</a>
@@ -24,17 +24,17 @@
                     <span v-html="item.price + ' лв.'"></span>
                     <a href="#"></a>
                 </div>
-                <a href="javascript:;" class="primary-btn outline">
+<!--                <a href="javascript:;" class="primary-btn outline">
                     <svg id="shopping-cart" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                         <path id="Path_1" data-name="Path 1" d="M6,16a2,2,0,1,0,2,2A2.006,2.006,0,0,0,6,16ZM0,0V2H2L5.6,9.6,4.2,12A3.553,3.553,0,0,0,4,13a2.006,2.006,0,0,0,2,2H18V13H6.4a.215.215,0,0,1-.2-.2v-.1L7.1,11h7.4a1.824,1.824,0,0,0,1.7-1l3.6-6.5A.551.551,0,0,0,20,3a.945.945,0,0,0-1-1H4.2L3.3,0ZM16,16a2,2,0,1,0,2,2A2.006,2.006,0,0,0,16,16Z" fill="#fff"/>
                     </svg>
-                </a>
+                </a>-->
             </div>
             <a class="see-all primary-btn" href="javascript:;" @click="sendSearch()">Виж всички</a>
         </div>
     </div>
 </template>
-    
+
 <script>
     export default {
         props: ['search'],
@@ -72,7 +72,21 @@
                 search = search.replace(/%20/g, "-_-")
                 fbq("track", "Search")
                 window.location.href = '/tarsene/' + search + '/'
-            }
+            },
+            /*addToCart: function(route) {
+                axios.post(route, {
+                    type: [],
+                    color: []
+                })
+                    .then(res => {
+                        this.$store.commit('products', res.data.products)
+                        this.$store.commit('total', res.data.total)
+                        // this.$store.commit('open', true)
+                    })
+                    .catch(err => {
+                        console.log(err)
+                    })
+            }*/
         }
     }
 </script>

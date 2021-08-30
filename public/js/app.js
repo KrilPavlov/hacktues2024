@@ -2152,6 +2152,21 @@ __webpack_require__.r(__webpack_exports__);
       fbq("track", "Search");
       window.location.href = '/tarsene/' + search + '/';
     }
+    /*addToCart: function(route) {
+        axios.post(route, {
+            type: [],
+            color: []
+        })
+            .then(res => {
+                this.$store.commit('products', res.data.products)
+                this.$store.commit('total', res.data.total)
+                // this.$store.commit('open', true)
+            })
+            .catch(err => {
+                console.log(err)
+            })
+    }*/
+
   }
 });
 
@@ -21068,7 +21083,10 @@ var render = function() {
               return _c("div", { staticClass: "autocomplete-item" }, [
                 _c("div", { staticClass: "image-container" }, [
                   _c("img", {
-                    attrs: { src: "/images/sm-img.jpg", alt: item.name }
+                    attrs: {
+                      src: "/Images/Items/Small/" + item.image,
+                      alt: item.name
+                    }
                   })
                 ]),
                 _vm._v(" "),
@@ -21098,40 +21116,7 @@ var render = function() {
                   }),
                   _vm._v(" "),
                   _c("a", { attrs: { href: "#" } })
-                ]),
-                _vm._v(" "),
-                _c(
-                  "a",
-                  {
-                    staticClass: "primary-btn outline",
-                    attrs: { href: "javascript:;" }
-                  },
-                  [
-                    _c(
-                      "svg",
-                      {
-                        attrs: {
-                          id: "shopping-cart",
-                          xmlns: "http://www.w3.org/2000/svg",
-                          width: "20",
-                          height: "20",
-                          viewBox: "0 0 20 20"
-                        }
-                      },
-                      [
-                        _c("path", {
-                          attrs: {
-                            id: "Path_1",
-                            "data-name": "Path 1",
-                            d:
-                              "M6,16a2,2,0,1,0,2,2A2.006,2.006,0,0,0,6,16ZM0,0V2H2L5.6,9.6,4.2,12A3.553,3.553,0,0,0,4,13a2.006,2.006,0,0,0,2,2H18V13H6.4a.215.215,0,0,1-.2-.2v-.1L7.1,11h7.4a1.824,1.824,0,0,0,1.7-1l3.6-6.5A.551.551,0,0,0,20,3a.945.945,0,0,0-1-1H4.2L3.3,0ZM16,16a2,2,0,1,0,2,2A2.006,2.006,0,0,0,16,16Z",
-                            fill: "#fff"
-                          }
-                        })
-                      ]
-                    )
-                  ]
-                )
+                ])
               ])
             }),
             _vm._v(" "),
@@ -35005,10 +34990,11 @@ if (document.getElementById('checkout-form')) {
             allowClear: true,
             placeholder: 'Изберете офис',
             language: "bg",
+            minimumInputLength: 3,
             ajax: {
               processResults: function processResults(data) {
                 return {
-                  results: $.map(data, function (item) {
+                  results: $.map(data.data, function (item) {
                     return {
                       text: item.name,
                       id: item.id,
@@ -35016,8 +35002,27 @@ if (document.getElementById('checkout-form')) {
                     };
                   })
                 };
-              }
+              },
+              delay: 500
             }
+            /*language: {
+                inputTooShort: function () {
+                    return "Въведете повече символи"
+                }, inputTooLong: function () {
+                    return "Прекалено дълъг критери на търсене"
+                }, errorLoading: function () {
+                    return "Грешка със зареждането на резултатите"
+                }, loadingMore: function () {
+                    return "Зареждане на още резултати"
+                }, noResults: function () {
+                    return "Няма открити резултати"
+                }, searching: function () {
+                    return "Търсене..."
+                }, maximumSelected: function () {
+                    return "Грешка със зареждането на резултатите"
+                }
+            }*/
+
           });
           $('select#office').on('select2:select', function (e) {
             var data = e.params.data;

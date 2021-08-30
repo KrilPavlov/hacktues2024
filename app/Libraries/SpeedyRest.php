@@ -29,6 +29,6 @@ class SpeedyRest
             'name' => $search
         ]);
 
-        return $response->json();
+        return $response->json()['offices'];
     }
 }

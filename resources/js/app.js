@@ -132,10 +132,11 @@ const checkout_cart = new Vue({
                     allowClear: true,
                     placeholder: 'Изберете офис',
                     language: "bg",
+                    minimumInputLength: 3,
                     ajax: {
                         processResults: function (data) {
                             return {
-                                results: $.map(data, function (item) {
+                                results: $.map(data.data, function (item) {
                                     return {
                                         text: item.name,
                                         id: item.id,
@@ -143,8 +144,26 @@ const checkout_cart = new Vue({
                                     }
                                 })
                             };
+                        },
+                        delay: 500
+                    },
+                    /*language: {
+                        inputTooShort: function () {
+                            return "Въведете повече символи"
+                        }, inputTooLong: function () {
+                            return "Прекалено дълъг критери на търсене"
+                        }, errorLoading: function () {
+                            return "Грешка със зареждането на резултатите"
+                        }, loadingMore: function () {
+                            return "Зареждане на още резултати"
+                        }, noResults: function () {
+                            return "Няма открити резултати"
+                        }, searching: function () {
+                            return "Търсене..."
+                        }, maximumSelected: function () {
+                            return "Грешка със зареждането на резултатите"
                         }
-                    }
+                    }*/
                 });
 
                 $('select#office').on('select2:select', function(e) {
