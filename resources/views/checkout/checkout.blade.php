@@ -53,21 +53,21 @@
                         <h3>Данни за контакт</h3>
                         <div class="form-con">
                             <div class="form-group">
-                                <input type="text" id="fname" name="name" value="" required>
+                                <input type="text" id="fname" name="name" value="{{ old('name') }}" required>
                                 <label for="fname">Име *</label>
                             </div>
                             <div class="form-group">
-                                <input type="text" id="lname" name="surname" value="" required>
+                                <input type="text" id="lname" name="surname" value="{{ old('surname') }}" required>
                                 <label for="lname">Фамилия *</label>
                             </div>
                         </div>
                         <div class="form-con">
                             <div class="form-group">
-                                <input type="text" id="phone" name="phone" value="" required>
+                                <input type="text" id="phone" name="phone" value="{{ old('phone') }}" required>
                                 <label for="phone">Телефон *</label>
                             </div>
                             <div class="form-group">
-                                <input type="email" id="email" name="mail" value="" required>
+                                <input type="email" id="email" name="mail" value="{{ old('mail') }}" required>
                                 <label for="email">E-mail *</label>
                             </div>
                         </div>
@@ -85,24 +85,24 @@
                                         <!-- <label for="state">Област *</label> -->
                                     </div>
                                     <div class="form-group">
-                                        <input :class="{ hasContent: place }" v-model="place" type="text" id="city" name="city" value="" required>
+                                        <input :class="{ hasContent: place }" v-model="place" type="text" id="city" name="city" value="{{ old('city') }}" required>
                                         <label for="city">Населено място *</label>
                                     </div>
                                 </div>
                                 <div class="form-con">
                                     <div class="form-group">
-                                        <input :class="{ hasContent: addr }" v-model="addr" type="text" id="address" name="address" value="" required>
+                                        <input :class="{ hasContent: addr }" v-model="addr" type="text" id="address" name="address" value="{{ old('address') }}" required>
                                         <label for="address">Адрес *</label>
                                     </div>
                                     <div class="form-group">
-                                        <input :class="{ hasContent: postCode }" type="text" v-model=postCode id="postcode" name="post_code" value="" required>
+                                        <input :class="{ hasContent: postCode }" type="text" v-model=postCode id="postcode" name="post_code" value="{{ old('post_code') }}" required>
                                         <label for="postcode">Пощенски код *</label>
                                     </div>
                                 </div>
                             </template>
                             <template v-if="selected_delivery_method_object.type == '1' && selected_delivery_method_object.courier == '2'">
                             <h3>Данни за доставка</h3>
-                                <input type="hidden" name="officename" id="office-text">
+                                <input type="hidden" name="address" id="office-text">
                                 <div class="form-con mb-5">
                                     <div class="select-container n-aft">
                                         <select id="office" class="select2" data-ajax-url="{{ route('deliveries.speedy-offices') }}" name="office">
@@ -114,7 +114,7 @@
                             </template>
                             <template v-if="selected_delivery_method_object.type == '1' && selected_delivery_method_object.courier == '1'">
                                 <h3>Данни за доставка</h3>
-                                <input type="hidden" name="officename" id="office-text">
+                                <input type="hidden" name="address" id="office-text">
                                 <div class="form-con mb-5">
                                     <div class="select-container n-aft">
                                         <select id="office" class="select2" data-ajax-url="{{ route('deliveries.ekont-offices') }}" name="office">

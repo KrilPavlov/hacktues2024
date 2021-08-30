@@ -5,12 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Checkout\StoreCheckoutRequest;
 use App\Libraries\Borica;
 use App\Models\Delivery;
-use App\Models\Item;
-use App\Models\ItemType;
 use App\Models\Order;
 use App\Models\OrderBilling;
-use App\Models\OrderHistory;
-use App\Models\OrderItem;
 use App\Models\OrderShipping;
 use App\Models\OrderUser;
 use App\Models\Setting;
@@ -25,7 +21,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Storage;
 
 class CheckoutController extends Controller
 {
@@ -139,12 +134,21 @@ class CheckoutController extends Controller
         $iaddress = null;
 
         if ($request->invoice) {
-            $icompany = $request->company;
-            $ivat = $request->vat;
-            $istate = $request->state;
-            $icity = $request->city;
-            $izip = $request->zip;
-            $iaddress = $request->address;
+            $validated = $request->validate([
+                'invoice_company' => 'required',
+                'invoice_uic' => 'required',
+                'invoice_state' => 'required',
+                'invoice_city' => 'required',
+                'invoice_post_code' => 'required',
+                'invoice_address' => 'required',
+            ]);
+
+            $icompany = $request->invoice_company;
+            $ivat = $request->invoice_uic;
+            $istate = $request->invoice_state;
+            $icity = $request->invoice_city;
+            $izip = $request->invoice_post_code;
+            $iaddress = $request->invoice_address;
         }
 
         $orderBilling = new OrderBilling;
@@ -164,7 +168,11 @@ class CheckoutController extends Controller
         $orderShipping->city = $request->city;
         $orderShipping->zip = $request->zip;
         $orderShipping->address = $request->address;
-        $orderShipping->office = serialize(['id' => $request->office, 'name' => $request->officename]);
+        if($request->office) {
+            $orderShipping->office = serialize(['id' => $request->office, 'name' => $request->officename]);
+        } else {
+            $orderShipping->office = null;
+        }
         $orderShipping->save();
 
         // Insert in orders_users
