@@ -28,20 +28,10 @@ class StoreCheckoutRequest extends FormRequest
             'surname' => 'required',
             'phone' => 'required',
             'mail' => 'required',
-            'state' => 'required',
-            'city' => 'required',
-            'address' => 'required',
-            'post_code' => 'required',
-            'invoice' => 'required',
-            'invoice_company' => 'required',
-            'invoice_uic' => 'required',
-            'invoice_state' => 'required',
-            'invoice_city' => 'required',
-            'invoice_address' => 'required',
-            'invoice_post_code' => 'required',
-            'payment' => 'required',
-            'text' => 'required',
             'privacy_policy_accept' => 'required',
+            'shipping-method' => 'required',
+            'payment' => 'required',
+            'address' => 'required'
         ];
     }
 }
