@@ -142,7 +142,7 @@ class CategoryController extends Controller
             }
         }
 
-        $allPages = $this->itemService->getAllPages($categoryIds, $filterBrands, $filterModels, $filterAdditionalValues, $show);
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
