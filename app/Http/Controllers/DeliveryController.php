@@ -31,8 +31,9 @@ class DeliveryController extends Controller
 
     public function getEkontOffices(Request $request)
     {
-        $username = 'paolo eood';
-        $password = '5656';
+        $username = config('ekont.user');
+        $password = config('ekont.pass');
+        $url = config('ekont.base_url');
 
         $xmlRequest = new \SimpleXMLElement('<?xml version="1.0" encoding="utf-8"?><request/>');
 
@@ -42,11 +43,9 @@ class DeliveryController extends Controller
 
         $xmlRequest->addChild('request_type', 'offices');
 
-        $link = 'https://www.econt.com/e-econt/xml_service_tool.php';
-
         $ch = curl_init();
 
-        curl_setopt($ch, CURLOPT_URL, $link);
+        curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_HEADER, 0);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
         curl_setopt($ch, CURLOPT_POST, 1);
