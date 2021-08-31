@@ -35,7 +35,7 @@ $(document).ready(function() {
         "null" == $(this).attr("dir") ? deleteCookie("types") : setCookie("types", encodeURIComponent($(this).attr("dir"))), window.location.reload(!0)
     })
 
-    $("#filters input[type=checkbox]").click(function () {
+    $("#filters input[type=checkbox]:not(.smart-filter)").click(function () {
         var a = getCookie(this.name), b = [];
         if (a) {
             var c = a ? JSON.parse(a) : null;
@@ -49,9 +49,9 @@ $(document).ready(function() {
     })
 
 
-    /*$("input[type=checkbox].smart-filter").click(function () {
+    $("#filters input[type=checkbox].smart-filter").click(function () {
         window.location.href = $(this).data('brand')
-    })*/
+    })
 
     if ($("#fprice").length > 0 || $("#tprice").length > 0) {
         $(document).on("click", "#go", function () {

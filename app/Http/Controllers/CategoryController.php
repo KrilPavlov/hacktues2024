@@ -152,8 +152,9 @@ class CategoryController extends Controller
         $min = $allItems->min('total');
         $max = $allItems->max('total');
         $seo = $this->seoService->getCategorySeo($category, $page, $min, $max);
+        $h1 = $category->name;
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1"));
     }
 
     public function showBrandFiltered(Request $request, Category $category, Brand $brand, $page = 1)
@@ -226,9 +227,10 @@ class CategoryController extends Controller
 
         $min = $allItems->min('total');
         $max = $allItems->max('total');
-        $seo = $this->seoService->getCategorySeo($category, $page, $min, $max);
+        $seo = $this->seoService->getBrandFilterCategorySeo($category, $brand, $page, $min, $max);
+        $h1 = $category->name . ' за ' . $brand->name;
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1"));
     }
 
     /**

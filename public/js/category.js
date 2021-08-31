@@ -44,7 +44,7 @@ $(document).ready(function () {
     event.preventDefault();
     "null" == $(this).attr("dir") ? deleteCookie("types") : setCookie("types", encodeURIComponent($(this).attr("dir"))), window.location.reload(!0);
   });
-  $("#filters input[type=checkbox]").click(function () {
+  $("#filters input[type=checkbox]:not(.smart-filter)").click(function () {
     var a = getCookie(this.name),
         b = [];
 
@@ -62,9 +62,9 @@ $(document).ready(function () {
       window.location.reload(!0);
     }
   });
-  /*$("input[type=checkbox].smart-filter").click(function () {
-      window.location.href = $(this).data('brand')
-  })*/
+  $("#filters input[type=checkbox].smart-filter").click(function () {
+    window.location.href = $(this).data('brand');
+  });
 
   if ($("#fprice").length > 0 || $("#tprice").length > 0) {
     $(document).on("click", "#go", function () {

@@ -4,6 +4,7 @@
 namespace App\Services;
 
 
+use App\Models\Brand;
 use App\Models\Category;
 use Illuminate\Support\Facades\DB;
 
@@ -56,6 +57,17 @@ class SeoService
             $title = $category->name . ' ≫ Страница '.$page.' • Цени | '.config('app.name');
             $description = 'Виж страница '.$page.' от '.$category->name.' в 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
         }*/
+
+        return [
+            'title' => $title,
+            'description' => $description
+        ];
+    }
+
+    public function getBrandFilterCategorySeo(Category $category, Brand $brand, $page, $min = 0, $max = 0)
+    {
+        $title = $category->name . ' ≫ за '. $brand->name .' • Цени | MaxAuto24';
+        $description = $category->name . ' за автомобили '.$brand->name.' ➤ Разгледай в 【MaxAuto24】 над [брой продукти на страница] продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.';
 
         return [
             'title' => $title,
