@@ -497,6 +497,13 @@ em.full {
   background-position: -252px 0 !important;
 }
 
+span#result.error {
+  font-size: 1.4rem;
+  padding: 1rem 0 0 0;
+  display: block;
+  color: red;
+}
+
 section.page div.review span em {
   background-position: -252px -11px;
 }
@@ -2164,6 +2171,19 @@ section.page div.type #acddf {
   padding: 0 2rem;
   font-size: 1.4rem !important;
   height: 4rem;
+}
+
+.slct span.label {
+  position: absolute;
+  left: 1rem;
+  top: 55%;
+  font-size: 1.4rem;
+  color: black;
+  font-family: "OpenSansLight";
+}
+
+.slct.has-content span.label {
+  display: none;
 }
 
 section.page div.color {

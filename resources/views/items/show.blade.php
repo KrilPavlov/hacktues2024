@@ -132,21 +132,21 @@
                         <strong id="name{{ $setid }}">{{ $itemType->value }}:</strong>
                         <div class="slct">
                             <select id="{{ $setid }}" v-model="types[{{ $loop->index }}]">
-                                <option value="">Моля посочете вариация</option>
                                 @foreach($itemType->getSubTypes($item->id, false) as $subType)
                                 <option value="{{ $subType->id }}" rel="0">{{ $subType->name }}</option>
                                 @endforeach
                             </select>
+                            <span class="label">Моля посочете вариация</span> 
                         </div>
                     </div>
                     @endforeach
                 @endif
-                <small id="result" :class="{error: errorTypes}">
+                <span id="result" :class="{error: errorTypes}">
                     <template v-if="errorTypes">
-                        <img src="{{ asset('Images/Icons/error.png') }}" width="18px" height="16px" alt="Грешка: ">
+                        <img src="{{ asset('images/error.png') }}" width="18px" height="16px" alt="Грешка: ">
                         Моля, отстранете възникналите грешки!
                     </template>
-                </small>
+                </span>
                 <div class="action">
                     <a id="call" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn">Бърза поръчка</a>
                     <a id="buy" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button" @click="addToCart('{{ route('cart.add', $item->url) }}')">Закупи</a>
