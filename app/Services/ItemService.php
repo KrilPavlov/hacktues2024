@@ -113,30 +113,79 @@ class ItemService
         return $additionalFilters;
     }
 
-    public function getAllPages($categoryIds, $filterBrands, $filterModels, $filterAdditionalValues, $show)
+    public function getAllPages(array $categoryIds, array $filterManufacturers, array $filterBrands, $filterModels, $filterAdditionalValues, $show)
     {
-        $itemsOnPages = Item::whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
-            ->when(!empty($filterBrands), function($query) use ($filterBrands) {
-                return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
-                    $query->whereIn('brands.id', $filterBrands);
-                });
+        $filterBrands = array_merge($filterManufacturers, $filterBrands);
+
+        $itemsOnPages = Item::select('items.*', 'items_types.value', 'items_types.name')
+            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->when(!empty($filterBrands) && empty($filterModels), function($query) use ($filterBrands) {
+                return $query->addSelect('items_compatibles.brand')
+                    ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
+                    ->whereIn('items_compatibles.brand', $filterBrands);
             })
-            ->when(!empty($filterModels), function ($query) use ($filterModels) {
-                return $query->whereHas('modelCompatibles', function($query) use ($filterModels) {
-                    $query->whereIn('brands_models.id', $filterModels);
-                });
+            ->when(!empty($filterBrands) &&!empty($filterModels), function ($query) use ($filterModels, $filterBrands) {
+                return $query->addSelect('items_compatibles.model')
+                    ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
+                    ->whereIn('items_compatibles.brand', $filterBrands)
+                    ->whereIn('items_compatibles.model', $filterModels);
             })
             ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
-                return $query->whereHas('itemTypes', function($query) use ($filterAdditionalValues) {
-                    $values = array_keys($filterAdditionalValues);
-
-                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
-                });
+                $values = array_keys($filterAdditionalValues);
+                return $query->addSelect('items_types.value', 'items_types.name')
+                    ->join('items_types', 'items_types.item', '=', 'items.id')
+                    ->whereIn('items_types.value', $values)
+                    ->whereIn('items_types.name', $filterAdditionalValues);
             })
             ->count();
         $allPages = ceil($itemsOnPages / $show);
 
         return $allPages;
+    }
+
+    public function getCategoryItems(array $categoryIds, array $filterManufacturers, array $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort)
+    {
+        $filterBrands = array_merge($filterManufacturers, $filterBrands);
+
+        $items = Item::select('items.*')
+            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->when(!empty($filterBrands) && empty($filterModels), function($query) use ($filterBrands) {
+                return $query->addSelect('items_compatibles.brand')
+                    ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
+                    ->whereIn('items_compatibles.brand', $filterBrands);
+            })
+            ->when(!empty($filterBrands) &&!empty($filterModels), function ($query) use ($filterModels, $filterBrands) {
+                return $query->addSelect('items_compatibles.model')
+                    ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
+                    ->whereIn('items_compatibles.brand', $filterBrands)
+                    ->whereIn('items_compatibles.model', $filterModels);
+            })
+            ->when(!empty($filterRating), function($query) use ($filterRating) {
+                return $query->whereIn('reating', $filterRating);
+            })
+            ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
+                $values = array_keys($filterAdditionalValues);
+                return $query->addSelect('items_types.value', 'items_types.name')
+                    ->join('items_types', 'items_types.item', '=', 'items.id')
+                    ->whereIn('items_types.value', $values)
+                    ->whereIn('items_types.name', $filterAdditionalValues);
+            })
+            ->when(Cookie::has('fprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '>=', Cookie::get('fprice'));
+            })
+            ->when(Cookie::has('tprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '<=', Cookie::get('tprice'));
+            })
+            ->offset($offset)
+            ->limit($show)
+            ->customOrder($sort)
+            ->get();
+
+        return $items;
     }
 
     public function updateQuantities($cartProduct)
