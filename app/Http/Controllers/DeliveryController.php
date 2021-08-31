@@ -31,7 +31,6 @@ class DeliveryController extends Controller
 
     public function getEkontOffices(Request $request)
     {
-        // TODO
         $username = 'paolo eood';
         $password = '5656';
 

@@ -26,7 +26,9 @@ class Item extends JsonResource
             'url' => route('items.show', $this->url),
             'price' => $this->price,
             'code' => $this->code,
-            'category' => $category
+            'category' => $category,
+            'has_options' => ($this->hasTypes() || $this->hasColors()),
+            'add_to_cart_route' => route('cart.add', $this->url)
         ];
     }
 }

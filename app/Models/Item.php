@@ -257,4 +257,24 @@ class Item extends Model
     {
         return $this->categories->implode('name', ', ');
     }
+
+    public function getColors()
+    {
+        return $this->types()->where('class', 1)->where('quantity', '>', 0)->orderBy('sort')->get();
+    }
+
+    public function getTypes()
+    {
+        return $this->types()->where('class', '!=', 1)->orderBy('sort')->get();
+    }
+
+    public function hasColors()
+    {
+        return $this->types()->where('class', 1)->where('quantity', '>', 0)->orderBy('sort')->count() > 0;
+    }
+
+    public function hasTypes()
+    {
+        return $this->types()->where('class', '!=', 1)->orderBy('sort')->count() > 0;
+    }
 }
