@@ -183,7 +183,7 @@
                     <div class="category">
                         <div class="cat-btn">
                             <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}</a>
-                            <!-- <img src="{{ asset('images/insoles.svg') }}" alt="Arrow"> -->
+{{--                            <img src="{{ asset('images/insoles.svg') }}" alt="Arrow">--}}
                             @if($category->children->count())
                             <i class="arrow right"></i>
                             @endif

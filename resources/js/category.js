@@ -48,9 +48,12 @@ $(document).ready(function() {
             }
     })
 
-
     $("#filters input[type=checkbox].smart-filter").click(function () {
-        window.location.href = $(this).data('brand')
+        if ($(this).hasClass('uncheck')) {
+            window.location.href = $(this).data('root-url')
+        } else {
+            window.location.href = $(this).data('brand')
+        }
     })
 
     if ($("#fprice").length > 0 || $("#tprice").length > 0) {

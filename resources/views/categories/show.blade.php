@@ -111,7 +111,7 @@
 					<li>
 						<div class="checkbox">
                             @if(in_array($category->url, config('smart-filters.brand')))
-                                <input type="checkbox" class="smart-filter" data-brand="{{ route('categories.show.brand-filter', ['category' => $category->url, 'brand' => $brand->url]) }}" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
+                                <input type="checkbox" class="smart-filter {{ in_array($brand->id, $filterBrands) ? 'uncheck' : '' }}" data-root-url="{{ route('categories.show', [$category->url]) }}" data-brand="{{ route($routeName, $routeParams) }}" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
                             @else
                                 <input type="checkbox" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
                             @endif
@@ -275,20 +275,29 @@
                     <div class="pagination">
                         @if($page > 1)
                             @if($page - 1 == 1)
-                                <a href="{{ route('categories.show', ['category' => $category->url]) }}" class="prev">Предишна</a>
+                                <a href="{{ route($routeName, $routeParams) }}" class="prev">Предишна</a>
                             @else
-                                <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                                @php
+                                    $routeParams['page'] = $page-1;
+                                @endphp
+                                <a href="{{ route($routeName.'.page', $routeParams) }}" class="prev">Предишна</a>
                             @endif
                         @endif
                         @for($i = $pages[0]; $i <= $pages[1]; $i++)
                             @if($i == 1)
-                                <a href="{{ route('categories.show', ['category' => $category->url]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                                <a href="{{ route($routeName, $routeParams) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
                             @else
-                                <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                                @php
+                                    $routeParams['page'] = $i;
+                                @endphp
+                                <a href="{{ route($routeName.'.page', $routeParams) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
                             @endif
                         @endfor
                         @if($page < $allPages)
-                            <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page+1]) }}" class="next">Следваща</a>
+                                @php
+                                    $routeParams['page'] = $i+1;
+                                @endphp
+                            <a href="{{ route($routeName.'.page', $routeParams) }}" class="next">Следваща</a>
                         @endif
                     </div>
                 @endif
