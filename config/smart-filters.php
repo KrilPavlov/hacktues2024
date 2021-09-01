@@ -6,6 +6,39 @@ return [
         'podlakatnitsi',
         'topki-za-skorosten-lost',
         'avtoalarmi',
-        'moduli-za-tsentralno'
-    ]
+        'moduli-za-tsentralno',
+        'broni',
+        'predni-chistachki',
+        'zadni-chistachki-s-ramo'
+    ],
+    'h1' => [
+        'stelki' => '{category} за {brand}',
+        'podlakatnitsi' => '{category} за {brand}',
+        'topki-za-skorosten-lost' => '{category} за {brand}',
+        'avtoalarmi' => '{category} за {brand}',
+        'moduli-za-tsentralno' => '{category} за {brand}',
+        'broni' => '{category} - {brand}',
+        'predni-chistachki' => '{category} - {brand}',
+        'zadni-chistachki-s-ramo' => '{category} - {brand}'
+    ],
+    'title' => [
+        'stelki' => '{category} ≫ за {brand} • Цени | MaxAuto24',
+        'podlakatnitsi' => '{category} ≫ за {brand} • Цени | MaxAuto24',
+        'topki-za-skorosten-lost' => '{category} ≫ за {brand} • Цени | MaxAuto24',
+        'avtoalarmi' => '{category} ≫ за {brand} • Цени | MaxAuto24',
+        'moduli-za-tsentralno' => '{category} ≫ за {brand} • Цени | MaxAuto24',
+        'broni' => '{brand} ≫ {category} • Цени | MaxAuto24',
+        'predni-chistachki' => '{brand} ≫ {category} • Цени | MaxAuto24',
+        'zadni-chistachki-s-ramo' => '{brand} ≫ {category} • Цени | MaxAuto24'
+    ],
+    'description' => [
+        'stelki' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над [брой продукти на страница] продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'podlakatnitsi' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над [брой продукти на страница] продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'topki-za-skorosten-lost' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над [брой продукти на страница] продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'avtoalarmi' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над [брой продукти на страница] продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'moduli-za-tsentralno' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над [брой продукти на страница] продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'broni' => '{brand} {category} ➤ Разгледай в 【MaxAuto24】 над 27 продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'predni-chistachki' => '{brand} {category} ➤ Разгледай в 【MaxAuto24】 над 27 продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'zadni-chistachki-s-ramo' => '{brand} {category} ➤ Разгледай в 【MaxAuto24】 над 27 продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.'
+    ],
 ];

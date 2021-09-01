@@ -231,7 +231,7 @@ class CategoryController extends Controller
         $min = $allItems->min('total');
         $max = $allItems->max('total');
         $seo = $this->seoService->getBrandFilterCategorySeo($category, $brand, $page, $min, $max);
-        $h1 = $category->name . ' за ' . $brand->name;
+        $h1 = $seo['h1'];
 
         $routeName = 'categories.show.brand-filter';
         $routeParams = ['category' => $category->url, 'brand' => $brand->url];
