@@ -4,8 +4,10 @@
 namespace App\Services;
 
 
+use App\Models\Brand;
 use App\Models\Category;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class SeoService
 {
@@ -60,6 +62,27 @@ class SeoService
         return [
             'title' => $title,
             'description' => $description
+        ];
+    }
+
+    public function getBrandFilterCategorySeo(Category $category, Brand $brand, $page, $min = 0, $max = 0)
+    {
+        $title = config('smart-filters.title.'.$category->url);
+        $title = Str::replace('{category}', $category->name, $title);
+        $title = Str::replace('{brand}', $brand->name, $title);
+
+        $description = config('smart-filters.description.'.$category->url);
+        $description = Str::replace('{category}', $category->name, $description);
+        $description = Str::replace('{brand}', $brand->name, $description);
+
+        $h1 = config('smart-filters.h1.'.$category->url);
+        $h1 = Str::replace('{category}', $category->name, $h1);
+        $h1 = Str::replace('{brand}', $brand->name, $h1);
+
+        return [
+            'title' => $title,
+            'description' => $description,
+            'h1' => $h1
         ];
     }
 }

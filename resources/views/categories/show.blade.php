@@ -35,7 +35,7 @@
 			</span>
 		</div>
 		<span class="count">
-            <h1><strong>{{ $category->name }}</strong></h1>
+            <h1><strong>{{ $h1 }}</strong></h1>
             @foreach($category->children as $child)
             <a href="{{ route('categories.show', $child->url) }}" class="cat">
                 <img width="225px" height="160px" alt="{{ $category->name }} - {{ $altCount }}" title="{{ $category->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ $child->getImagePath() }}" style="">
@@ -66,7 +66,7 @@
             </span>
         </div>
         <span class="count">
-        <h1><strong>{{ $category->name }}</strong></h1>
+        <h1><strong>{{ $h1 }}</strong></h1>
 		</span>
     </section>
     @endif
@@ -110,11 +110,11 @@
 					@foreach($brands as $brand)
 					<li>
 						<div class="checkbox">
-                            {{--@if($category->smart_brand_filter)
-                                <input type="checkbox" class="smart-filter" data-brand="{{ route('categories.show', ['category' => $category->url, 'filter_1' => $brand->url]) }}" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
-                            @else--}}
-							    <input type="checkbox" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
-{{--                            @endif--}}
+                            @if(in_array($category->url, config('smart-filters.brand')))
+                                <input type="checkbox" class="smart-filter {{ in_array($brand->id, $filterBrands) ? 'uncheck' : '' }}" data-root-url="{{ route('categories.show', [$category->url]) }}" data-brand="{{ route('categories.show.brand-filter', ['category' => $category->url, 'brand' => $brand->url]) }}" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
+                            @else
+                                <input type="checkbox" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
+                            @endif
 							<label id="checkbox" for="b{{ $brand->id }}"></label>
 						</div>
 						<label class="txt" for="b{{ $brand->id }}">{{ $brand->name }}</label>
@@ -160,11 +160,6 @@
 				</a>
 				@endforeach
 				<div class="h3">Оценка</div>
-				<!-- {{--<aside id="filters"><div class="h3">производители</div>
-                    <ul class="height" data-button="moremanufacturer"><li><div class="checkbox"><input type="checkbox" id="m2" name="manufacturer" value="2"><label id="checkbox" for="m2"></label></div><label class="txt" for="m2">Frogum</label></li><li><div class="checkbox"><input type="checkbox" id="m153" name="manufacturer" value="153"><label id="checkbox" for="m153"></label></div><label class="txt" for="m153">Geyer &amp; Hosaja</label></li><li><div class="checkbox"><input type="checkbox" id="m143" name="manufacturer" value="143"><label id="checkbox" for="m143"></label></div><label class="txt" for="m143">Rezaw-plast</label></li><li><div class="checkbox"><input type="checkbox" id="m151" name="manufacturer" value="151"><label id="checkbox" for="m151"></label></div><label class="txt" for="m151">Rizline</label></li></ul>
-                    <a id="moremanufacturer" class="more" style="display: none;"><p>+</p>покажи всички</a><div class="h3">Марка</div>
-                    <ul class="height cut" data-button="morebrands"><li><div class="checkbox"><input type="checkbox" id="b9" name="brand" value="9"><label id="checkbox" for="b9"></label></div><label class="txt" for="b9">Alfa Romeo</label></li><li><div class="checkbox"><input type="checkbox" id="b12" name="brand" value="12"><label id="checkbox" for="b12"></label></div><label class="txt" for="b12">Audi</label></li><li><div class="checkbox"><input type="checkbox" id="b17" name="brand" value="17"><label id="checkbox" for="b17"></label></div><label class="txt" for="b17">BMW</label></li><li><div class="checkbox"><input type="checkbox" id="b105" name="brand" value="105"><label id="checkbox" for="b105"></label></div><label class="txt" for="b105">Chevrolet</label></li><li><div class="checkbox"><input type="checkbox" id="b23" name="brand" value="23"><label id="checkbox" for="b23"></label></div><label class="txt" for="b23">Chrysler</label></li><li><div class="checkbox"><input type="checkbox" id="b24" name="brand" value="24"><label id="checkbox" for="b24"></label></div><label class="txt" for="b24">Citroen</label></li><li><div class="checkbox"><input type="checkbox" id="b102" name="brand" value="102"><label id="checkbox" for="b102"></label></div><label class="txt" for="b102">Dacia</label></li><li><div class="checkbox"><input type="checkbox" id="b33" name="brand" value="33"><label id="checkbox" for="b33"></label></div><label class="txt" for="b33">Fiat</label></li><li><div class="checkbox"><input type="checkbox" id="b101" name="brand" value="101"><label id="checkbox" for="b101"></label></div><label class="txt" for="b101">Ford</label></li><li><div class="checkbox"><input type="checkbox" id="b39" name="brand" value="39"><label id="checkbox" for="b39"></label></div><label class="txt" for="b39">Honda</label></li><li><div class="checkbox"><input type="checkbox" id="b42" name="brand" value="42"><label id="checkbox" for="b42"></label></div><label class="txt" for="b42">Hyundai</label></li><li><div class="checkbox"><input type="checkbox" id="b43" name="brand" value="43"><label id="checkbox" for="b43"></label></div><label class="txt" for="b43">Infiniti</label></li><li><div class="checkbox"><input type="checkbox" id="b45" name="brand" value="45"><label id="checkbox" for="b45"></label></div><label class="txt" for="b45">Isuzu</label></li><li><div class="checkbox"><input type="checkbox" id="b103" name="brand" value="103"><label id="checkbox" for="b103"></label></div><label class="txt" for="b103">Iveco</label></li><li><div class="checkbox"><input type="checkbox" id="b47" name="brand" value="47"><label id="checkbox" for="b47"></label></div><label class="txt" for="b47">Jeep</label></li><li><div class="checkbox"><input type="checkbox" id="b50" name="brand" value="50"><label id="checkbox" for="b50"></label></div><label class="txt" for="b50">Kia</label></li><li><div class="checkbox"><input type="checkbox" id="b130" name="brand" value="130"><label id="checkbox" for="b130"></label></div><label class="txt" for="b130">Lancia</label></li><li><div class="checkbox"><input type="checkbox" id="b53" name="brand" value="53"><label id="checkbox" for="b53"></label></div><label class="txt" for="b53">Land Rover</label></li><li><div class="checkbox"><input type="checkbox" id="b54" name="brand" value="54"><label id="checkbox" for="b54"></label></div><label class="txt" for="b54">Lexus</label></li><li><div class="checkbox"><input type="checkbox" id="b59" name="brand" value="59"><label id="checkbox" for="b59"></label></div><label class="txt" for="b59">Mazda</label></li><li><div class="checkbox"><input type="checkbox" id="b61" name="brand" value="61"><label id="checkbox" for="b61"></label></div><label class="txt" for="b61">Mercedes</label></li><li><div class="checkbox"><input type="checkbox" id="b64" name="brand" value="64"><label id="checkbox" for="b64"></label></div><label class="txt" for="b64">Mini</label></li><li><div class="checkbox"><input type="checkbox" id="b65" name="brand" value="65"><label id="checkbox" for="b65"></label></div><label class="txt" for="b65">Mitsubishi</label></li><li><div class="checkbox"><input type="checkbox" id="b67" name="brand" value="67"><label id="checkbox" for="b67"></label></div><label class="txt" for="b67">Nissan</label></li><li><div class="checkbox"><input type="checkbox" id="b69" name="brand" value="69"><label id="checkbox" for="b69"></label></div><label class="txt" for="b69">Opel</label></li><li><div class="checkbox"><input type="checkbox" id="b70" name="brand" value="70"><label id="checkbox" for="b70"></label></div><label class="txt" for="b70">Peugeot</label></li><li><div class="checkbox"><input type="checkbox" id="b74" name="brand" value="74"><label id="checkbox" for="b74"></label></div><label class="txt" for="b74">Porsche</label></li><li><div class="checkbox"><input type="checkbox" id="b76" name="brand" value="76"><label id="checkbox" for="b76"></label></div><label class="txt" for="b76">Renault</label></li><li><div class="checkbox"><input type="checkbox" id="b137" name="brand" value="137"><label id="checkbox" for="b137"></label></div><label class="txt" for="b137">SSangYong</label></li><li><div class="checkbox"><input type="checkbox" id="b133" name="brand" value="133"><label id="checkbox" for="b133"></label></div><label class="txt" for="b133">Saab</label></li><li><div class="checkbox"><input type="checkbox" id="b81" name="brand" value="81"><label id="checkbox" for="b81"></label></div><label class="txt" for="b81">Seat</label></li><li><div class="checkbox"><input type="checkbox" id="b82" name="brand" value="82"><label id="checkbox" for="b82"></label></div><label class="txt" for="b82">Skoda</label></li><li><div class="checkbox"><input type="checkbox" id="b106" name="brand" value="106"><label id="checkbox" for="b106"></label></div><label class="txt" for="b106">Smart</label></li><li><div class="checkbox"><input type="checkbox" id="b86" name="brand" value="86"><label id="checkbox" for="b86"></label></div><label class="txt" for="b86">Subaru</label></li><li><div class="checkbox"><input type="checkbox" id="b87" name="brand" value="87"><label id="checkbox" for="b87"></label></div><label class="txt" for="b87">Suzuki</label></li><li><div class="checkbox"><input type="checkbox" id="b144" name="brand" value="144"><label id="checkbox" for="b144"></label></div><label class="txt" for="b144">Tesla</label></li><li><div class="checkbox"><input type="checkbox" id="b129" name="brand" value="129"><label id="checkbox" for="b129"></label></div><label class="txt" for="b129">Toyota</label></li><li><div class="checkbox"><input type="checkbox" id="b92" name="brand" value="92"><label id="checkbox" for="b92"></label></div><label class="txt" for="b92">Volkswagen</label></li><li><div class="checkbox"><input type="checkbox" id="b93" name="brand" value="93"><label id="checkbox" for="b93"></label></div><label class="txt" for="b93">Volvo</label></li></ul>
-                    <a id="morebrands" class="more" style="display: block;"><p>+</p><span class="show-m show">Покажи всички</span><span class="hide-m">скрий</span></a><div class="h3">Оценка</div>--}} -->
 				<ul>
 					<li>
 						<div class="checkbox">
@@ -280,20 +275,29 @@
                     <div class="pagination">
                         @if($page > 1)
                             @if($page - 1 == 1)
-                                <a href="{{ route('categories.show', ['category' => $category->url]) }}" class="prev">Предишна</a>
+                                <a href="{{ route($routeName, $routeParams) }}" class="prev">Предишна</a>
                             @else
-                                <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                                @php
+                                    $routeParams['page'] = $page-1;
+                                @endphp
+                                <a href="{{ route($routeName.'.page', $routeParams) }}" class="prev">Предишна</a>
                             @endif
                         @endif
                         @for($i = $pages[0]; $i <= $pages[1]; $i++)
                             @if($i == 1)
-                                <a href="{{ route('categories.show', ['category' => $category->url]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                                <a href="{{ route($routeName, $routeParams) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
                             @else
-                                <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                                @php
+                                    $routeParams['page'] = $i;
+                                @endphp
+                                <a href="{{ route($routeName.'.page', $routeParams) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
                             @endif
                         @endfor
                         @if($page < $allPages)
-                            <a href="{{ route('categories.show.page', ['category' => $category->url, 'page' => $page+1]) }}" class="next">Следваща</a>
+                                @php
+                                    $routeParams['page'] = $i+1;
+                                @endphp
+                            <a href="{{ route($routeName.'.page', $routeParams) }}" class="next">Следваща</a>
                         @endif
                     </div>
                 @endif
