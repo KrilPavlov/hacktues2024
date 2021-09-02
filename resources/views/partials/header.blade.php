@@ -184,7 +184,9 @@
                         <div class="cat-btn">
                             <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}</a>
                             @if($category->header_icon)
-                                <img src="{{ asset('icons/'.$category->header_icon) }}" alt="Arrow">
+                                <div class="icon-cont">
+                                    <img src="{{ asset('icons/'.$category->header_icon) }}" alt="Arrow">
+                                </div>
                             @endif
                             @if($category->children->count())
                             <i class="arrow right"></i>
