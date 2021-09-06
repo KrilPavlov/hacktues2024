@@ -165,7 +165,7 @@ class ItemService
             })
             ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
                 $values = array_keys($filterAdditionalValues);
-                return $query->addSelect('items_types.value', 'items_types.name')
+                return $query->addSelect('items_types.value', 'items_types.name as item_type_name')
                     ->join('items_types', 'items_types.item', '=', 'items.id')
                     ->whereIn('items_types.value', $values)
                     ->whereIn('items_types.name', $filterAdditionalValues);

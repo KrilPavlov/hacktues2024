@@ -65,7 +65,7 @@ class SeoService
         ];
     }
 
-    public function getBrandFilterCategorySeo(Category $category, Brand $brand, $page, $min = 0, $max = 0)
+    public function getBrandFilterCategorySeo(Category $category, Brand $brand, $page, $min = 0, $max = 0, $show = 20)
     {
         $title = config('smart-filters.title.'.$category->url);
         $title = Str::replace('{category}', $category->name, $title);
@@ -74,10 +74,33 @@ class SeoService
         $description = config('smart-filters.description.'.$category->url);
         $description = Str::replace('{category}', $category->name, $description);
         $description = Str::replace('{brand}', $brand->name, $description);
+        $description = Str::replace('{show}', $show, $description);
 
         $h1 = config('smart-filters.h1.'.$category->url);
         $h1 = Str::replace('{category}', $category->name, $h1);
         $h1 = Str::replace('{brand}', $brand->name, $h1);
+
+        return [
+            'title' => $title,
+            'description' => $description,
+            'h1' => $h1
+        ];
+    }
+
+    public function getSizeFilterCategorySeo(Category $category, $size, $page, $min = 0, $max = 0, $show = 20)
+    {
+        $title = config('smart-filters.title.'.$category->url);
+        $title = Str::replace('{category}', $category->name, $title);
+        $title = Str::replace('{size}', $size, $title);
+
+        $description = config('smart-filters.description.'.$category->url);
+        $description = Str::replace('{category}', $category->name, $description);
+        $description = Str::replace('{size}', $size, $description);
+        $description = Str::replace('{show}', $show, $description);
+
+        $h1 = config('smart-filters.h1.'.$category->url);
+        $h1 = Str::replace('{category}', $category->name, $h1);
+        $h1 = Str::replace('{size}', $size, $h1);
 
         return [
             'title' => $title,

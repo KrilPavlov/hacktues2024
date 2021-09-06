@@ -148,10 +148,14 @@
 					@foreach($additionalFilterValues as $additionalFilterValue)
 					<li>
 						<div class="checkbox">
-							<input type="checkbox" {{ in_array($additionalFilterValue->id, $filterAdditional) ? 'checked' : '' }} id="f{{ $additionalFilterValue->id }}" name="f{{ $additionalFilterValue->id }}" value="{{ $additionalFilterValue->name }}"}>
+                            @if(in_array($category->url, config('smart-filters.size')) && $filterName == 'Размер')
+                                <input type="checkbox" class="smart-filter {{ in_array($additionalFilterValue->id, $filterAdditional) ? 'uncheck' : '' }}" data-root-url="{{ route('categories.show', [$category->url]) }}" data-brand="{{ route('categories.show.size-filter', ['category' => $category->url, 'size' => $additionalFilterValue->name]) }}" {{ in_array($additionalFilterValue->id, $filterAdditional) ? 'checked' : '' }} id="f{{ $additionalFilterValue->id }}" name="f{{ $additionalFilterValue->id }}" value="{{ $additionalFilterValue->name }}">
+                            @else
+                                <input type="checkbox" {{ in_array($additionalFilterValue->id, $filterAdditional) ? 'checked' : '' }} id="f{{ $additionalFilterValue->id }}" name="f{{ $additionalFilterValue->id }}" value="{{ $additionalFilterValue->name }}">
+                            @endif
 							<label id="checkbox" for="f{{ $additionalFilterValue->id }}"></label>
 						</div>
-						<label class="txt" for="m{{ $additionalFilterValue->id }}">{{ $additionalFilterValue->name }}</label>
+						<label class="txt" for="f{{ $additionalFilterValue->id }}">{{ $additionalFilterValue->name }}</label>
 					</li>
 					@endforeach
 				</ul>
@@ -285,6 +289,9 @@
                         @endif
                         @for($i = $pages[0]; $i <= $pages[1]; $i++)
                             @if($i == 1)
+                                @php
+                                    unset($routeParams['page']);
+                                @endphp
                                 <a href="{{ route($routeName, $routeParams) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
                             @else
                                 @php
@@ -295,7 +302,7 @@
                         @endfor
                         @if($page < $allPages)
                                 @php
-                                    $routeParams['page'] = $i+1;
+                                    $routeParams['page'] = $page+1;
                                 @endphp
                             <a href="{{ route($routeName.'.page', $routeParams) }}" class="next">Следваща</a>
                         @endif

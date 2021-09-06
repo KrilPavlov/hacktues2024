@@ -150,6 +150,8 @@ Route::group(['prefix' => TypesHelper::setType()], function() {
     Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
     Route::get('/{category}/{brand}', [CategoryController::class, 'showBrandFiltered'])->where('category', implode('|', config('smart-filters.brand')))->name('categories.show.brand-filter');
     Route::get('/{category}/{brand}/stranitsa/{page}', [CategoryController::class, 'showBrandFiltered'])->where('category', implode('|', config('smart-filters.brand')))->name('categories.show.brand-filter.page');
+    Route::get('/{category}/{size}', [CategoryController::class, 'showSizeFiltered'])->where('category', implode('|', config('smart-filters.size')))->name('categories.show.size-filter');
+    Route::get('/{category}/{size}/stranitsa/{page}', [CategoryController::class, 'showSizeFiltered'])->where('category', implode('|', config('smart-filters.size')))->name('categories.show.size-filter.page');
     Route::get('/{category}/stranitsa/{page}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.page');
 });
 
