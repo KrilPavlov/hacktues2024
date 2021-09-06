@@ -71,7 +71,12 @@ a.item div.buy{display:none;background-color:#eee;color:#333;text-align:center;t
 a.item div.buy:hover{background-color:#c30027;color:#FFF;text-decoration:none;}
 a.item:hover{text-decoration:none;}
 em.full{background-position:-252px 0 !important;}
-
+span#result.error {
+    font-size: 1.4rem;
+    padding: 1rem 0 0 0;
+    display: block;
+    color: red;
+}
 section.page div.review span em {
     background-position: -252px -11px;
 }
@@ -621,6 +626,19 @@ section.page div.type #acddf  {
     font-size: 1.4rem !important;
     height: 4rem;
 }
+
+.slct span.label {
+    position: absolute;
+    left: 1rem;
+    top: 55%;
+    font-size: 1.4rem;
+    color: black;
+    font-family: "OpenSansLight"
+}
+.slct.has-content span.label {
+    display: none;
+}
+
 section.page div.color{position:relative;padding:0;margin:15px 0 0;}
 section.page div.color strong{font-family:'OpenSansSemiBold';color:#000;font-weight:400;}
 section.page div.color a{width:30px;height:30px;display:inline-block;position:relative;border:1px solid #DEDEDE;text-indent:-9999px;vertical-align:middle;padding:0;margin:5px 5px 0 0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
