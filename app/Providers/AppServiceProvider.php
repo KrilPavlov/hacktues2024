@@ -18,6 +18,8 @@ class AppServiceProvider extends ServiceProvider
         app()->bind('types_helper', function(){
             return new \App\Facades\TypesHelper;
         });
+
+        Schema::defaultStringLength(190);
     }
 
     /**
