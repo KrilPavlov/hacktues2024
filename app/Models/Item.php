@@ -217,12 +217,27 @@ class Item extends Model
     {
         $statuses = [
             1 => '<p class="in-stock">Налично</p>',
-            2 => '<p class="in-stock">На изчерпване</p>',
-            3 => '<p class="in-stock">Временно изчерпан</p>',
-            4 => '<p class="in-stock">Изчерпан</p>'
+            2 => '<p class="exhausted">На изчерпване</p>',
+            3 => '<p class="exhausted">Временно изчерпан</p>',
+            4 => '<p class="out-of-stock">Изчерпан</p>'
         ];
 
         return $statuses[$this->status];
+    }
+
+    public function getStatusBadgeHtml()
+    {
+        if ($this->status == 1) {
+            return '<em class="available"></em>в наличност';
+        } else if ($this->status == 2) {
+            return '<em class="warning"></em>на изчерпване';
+        } else if ($this->status == 3) {
+            return '<em class="exhausted"></em>временно изчерпан';
+        } else if ($this->status == 4) {
+            return '<em class="exhausted"></em>изчерпан';
+        }
+
+        return null;
     }
 
     public function getRatingHtml($wrapper = true)

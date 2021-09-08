@@ -855,6 +855,14 @@ section.page span.status em.available {
   background-position: -150px 0;
 }
 
+section.page span.status em.exhausted {
+  background-position: -166px 0;
+}
+
+section.page span.status em.warning {
+  background-position: -182px 0;
+}
+
 section.page a.reviews {
   float: right;
   font-size: 11px;

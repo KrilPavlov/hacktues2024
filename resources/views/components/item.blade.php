@@ -27,7 +27,7 @@
         @endif
     </div>
     <div class="status">
-        <em class="available"></em>в наличност
+        {!! $item->getStatusBadgeHtml() !!}
     </div>
     {!! $item->getRatingHtml() !!}
     <div class="cleall"></div>

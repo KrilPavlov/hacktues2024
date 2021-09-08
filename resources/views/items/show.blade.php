@@ -72,7 +72,7 @@
                 <span class="sku" itemprop="sku">{{ $item->code }}</span>
                 <div class="fb-like" data-href="{{ url()->current() }}" data-layout="button" data-action="like" data-size="small" data-show-faces="true"></div>
                 <span class="status">
-                    <em class="available"></em>в наличност
+                    {!! $item->getStatusBadgeHtml() !!}
                 </span>
                 <a class="reviews">
                     {!! $item->getRatingHtml(false) !!}
@@ -136,7 +136,7 @@
                                 <option value="{{ $subType->id }}" rel="0">{{ $subType->name }}</option>
                                 @endforeach
                             </select>
-                            <span class="label">Моля посочете вариация</span> 
+                            <span class="label">Моля посочете вариация</span>
                         </div>
                     </div>
                     @endforeach
