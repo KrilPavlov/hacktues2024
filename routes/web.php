@@ -148,11 +148,23 @@ Route::post('/items/question/{item}', [ItemController::class, 'sendQuestion'])->
 
 Route::group(['prefix' => TypesHelper::setType()], function() {
     Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
+    Route::get('/{category}/stranitsa/{page}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.page');
+
+    /**
+     * Smart filters
+     */
+    // Brand
     Route::get('/{category}/{brand}', [CategoryController::class, 'showBrandFiltered'])->where('category', implode('|', config('smart-filters.brand')))->name('categories.show.brand-filter');
     Route::get('/{category}/{brand}/stranitsa/{page}', [CategoryController::class, 'showBrandFiltered'])->where('category', implode('|', config('smart-filters.brand')))->name('categories.show.brand-filter.page');
+
+    // Manufacturer and brand
+    Route::get('/{category}/{manufacturer}/{brand?}', [CategoryController::class, 'showManufacturerBrandFilter'])->where('category', implode('|', config('smart-filters.manufacturer-brand')))->name('categories.show.manufacturer-brand');
+    Route::get('/{category}/{manufacturer}/stranitsa/{page}', [CategoryController::class, 'showManufacturerBrandFilter'])->where('category', implode('|', config('smart-filters.manufacturer-brand')))->name('categories.show.manufacturer.page');
+    Route::get('/{category}/{manufacturer}/{brand}/stranitsa/{page}', [CategoryController::class, 'showManufacturerBrandFilter'])->where('category', implode('|', config('smart-filters.manufacturer-brand')))->name('categories.show.manufacturer-brand.page');
+
+    // Size
     Route::get('/{category}/{size}', [CategoryController::class, 'showSizeFiltered'])->where('category', implode('|', config('smart-filters.size')))->name('categories.show.size-filter');
     Route::get('/{category}/{size}/stranitsa/{page}', [CategoryController::class, 'showSizeFiltered'])->where('category', implode('|', config('smart-filters.size')))->name('categories.show.size-filter.page');
-    Route::get('/{category}/stranitsa/{page}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.page');
 });
 
 Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*')->name('items.show');

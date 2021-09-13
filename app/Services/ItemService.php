@@ -115,10 +115,11 @@ class ItemService
 
     public function getAllPages(array $categoryIds, array $filterManufacturers, array $filterBrands, $filterModels, $filterAdditionalValues, $show)
     {
-        $filterBrands = array_merge($filterManufacturers, $filterBrands);
-
         $itemsOnPages = Item::select('items.*', 'items_types.value', 'items_types.name')
             ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
+                return $query->whereIn('manufacturer', $filterManufacturers);
+            })
             ->when(!empty($filterBrands) && empty($filterModels), function($query) use ($filterBrands) {
                 return $query->addSelect('items_compatibles.brand')
                     ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
@@ -145,10 +146,11 @@ class ItemService
 
     public function getCategoryItems(array $categoryIds, array $filterManufacturers, array $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort)
     {
-        $filterBrands = array_merge($filterManufacturers, $filterBrands);
-
         $items = Item::select('items.*')
             ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
+                return $query->whereIn('manufacturer', $filterManufacturers);
+            })
             ->when(!empty($filterBrands) && empty($filterModels), function($query) use ($filterBrands) {
                 return $query->addSelect('items_compatibles.brand')
                     ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')

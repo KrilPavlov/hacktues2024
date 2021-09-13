@@ -94,8 +94,23 @@
 					@foreach($manufacturers as $manufacturer)
 					<li>
 						<div class="checkbox">
-							<input type="checkbox" {{ in_array($manufacturer->id, $filterManufacturers) ? 'checked' : '' }} id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}">
-							<label id="checkbox" for="m{{ $manufacturer->id }}"></label>
+                            @if(in_array($category->url, config('smart-filters.manufacturer-brand')))
+                                @php
+                                    $manufacturerParams = $routeParams;
+                                    $manufacturerParams['manufacturer'] = $manufacturer->url;
+
+                                    if (isset($brand) && $brand) {
+                                        $manufacturerParams['brand'] = $brand->url;
+                                        $rootUrl = route('categories.show.manufacturer-brand', ['category' => $category->url, 'manufacturer' => $brand->url]);
+                                    } else {
+                                        $rootUrl = route('categories.show', [$category->url]);
+                                    }
+                                @endphp
+                                <input type="checkbox" class="smart-filter {{ in_array($manufacturer->id, $filterManufacturers) ? 'uncheck' : '' }}" {{ in_array($manufacturer->id, $filterManufacturers) ? 'checked' : '' }} data-root-url="{{ $rootUrl }}" data-brand="{{ route('categories.show.manufacturer-brand', $manufacturerParams) }}" id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}">
+                            @else
+							    <input type="checkbox" {{ in_array($manufacturer->id, $filterManufacturers) ? 'checked' : '' }} id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}">
+							@endif
+                            <label id="checkbox" for="m{{ $manufacturer->id }}"></label>
 						</div>
 						<label class="txt" for="m{{ $manufacturer->id }}">{{ $manufacturer->name }}</label>
 					</li>
@@ -112,6 +127,20 @@
 						<div class="checkbox">
                             @if(in_array($category->url, config('smart-filters.brand')))
                                 <input type="checkbox" class="smart-filter {{ in_array($brand->id, $filterBrands) ? 'uncheck' : '' }}" data-root-url="{{ route('categories.show', [$category->url]) }}" data-brand="{{ route('categories.show.brand-filter', ['category' => $category->url, 'brand' => $brand->url]) }}" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
+                            @elseif(in_array($category->url, config('smart-filters.manufacturer-brand')))
+                                @php
+                                    $brandParams = $routeParams;
+
+                                    if (isset($viewManufacturer) && $viewManufacturer) {
+                                        $brandParams['brand'] = $brand->url;
+                                        $brandParams['manufacturer'] = $viewManufacturer->url;
+                                        $rootUrl = route('categories.show.manufacturer-brand', ['category' => $category->url, 'manufacturer' => $viewManufacturer->url]);
+                                    } else {
+                                        $rootUrl = route('categories.show', [$category->url]);
+                                        $brandParams['manufacturer'] = $brand->url;
+                                    }
+                                @endphp
+                                <input type="checkbox" class="smart-filter {{ in_array($brand->id, $filterBrands) ? 'uncheck' : '' }}" data-root-url="{{ $rootUrl }}" data-brand="{{ route('categories.show.manufacturer-brand', $brandParams) }}" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
                             @else
                                 <input type="checkbox" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
                             @endif
@@ -284,7 +313,7 @@
                                 @php
                                     $routeParams['page'] = $page-1;
                                 @endphp
-                                <a href="{{ route($routeName.'.page', $routeParams) }}" class="prev">Предишна</a>
+                                <a href="{{ route($pageRouteName.'.page', $routeParams) }}" class="prev">Предишна</a>
                             @endif
                         @endif
                         @for($i = $pages[0]; $i <= $pages[1]; $i++)
@@ -297,14 +326,14 @@
                                 @php
                                     $routeParams['page'] = $i;
                                 @endphp
-                                <a href="{{ route($routeName.'.page', $routeParams) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                                <a href="{{ route($pageRouteName.'.page', $routeParams) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
                             @endif
                         @endfor
                         @if($page < $allPages)
                                 @php
                                     $routeParams['page'] = $page+1;
                                 @endphp
-                            <a href="{{ route($routeName.'.page', $routeParams) }}" class="next">Следваща</a>
+                            <a href="{{ route($pageRouteName.'.page', $routeParams) }}" class="next">Следваща</a>
                         @endif
                     </div>
                 @endif

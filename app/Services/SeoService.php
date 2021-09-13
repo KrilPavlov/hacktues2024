@@ -71,14 +71,26 @@ class SeoService
         $title = Str::replace('{category}', $category->name, $title);
         $title = Str::replace('{brand}', $brand->name, $title);
 
+        if ($page > 1) {
+            $title .= ' - страница ' . $page;
+        }
+
         $description = config('smart-filters.description.'.$category->url);
         $description = Str::replace('{category}', $category->name, $description);
         $description = Str::replace('{brand}', $brand->name, $description);
         $description = Str::replace('{show}', $show, $description);
 
+        if ($page > 1) {
+            $description .= ' - страница ' . $page;
+        }
+
         $h1 = config('smart-filters.h1.'.$category->url);
         $h1 = Str::replace('{category}', $category->name, $h1);
         $h1 = Str::replace('{brand}', $brand->name, $h1);
+
+        if ($page > 1) {
+            $h1 .= ' - страница ' . $page;
+        }
 
         return [
             'title' => $title,
@@ -93,14 +105,26 @@ class SeoService
         $title = Str::replace('{category}', $category->name, $title);
         $title = Str::replace('{size}', $size, $title);
 
+        if ($page > 1) {
+            $title .= ' - страница ' . $page;
+        }
+
         $description = config('smart-filters.description.'.$category->url);
         $description = Str::replace('{category}', $category->name, $description);
         $description = Str::replace('{size}', $size, $description);
         $description = Str::replace('{show}', $show, $description);
 
+        if ($page > 1) {
+            $description .= ' - страница ' . $page;
+        }
+
         $h1 = config('smart-filters.h1.'.$category->url);
         $h1 = Str::replace('{category}', $category->name, $h1);
         $h1 = Str::replace('{size}', $size, $h1);
+
+        if ($page > 1) {
+            $h1 .= ' - страница ' . $page;
+        }
 
         return [
             'title' => $title,

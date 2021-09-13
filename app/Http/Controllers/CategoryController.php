@@ -155,11 +155,10 @@ class CategoryController extends Controller
         $h1 = $category->name;
 
         $routeName = 'categories.show';
+        $pageRouteName = $routeName;
         $routeParams = ['category' => $category->url];
 
-//        dd($additionalFilters);
-
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName"));
     }
 
     public function showBrandFiltered(Request $request, Category $category, Brand $brand, $page = 1)
@@ -236,9 +235,10 @@ class CategoryController extends Controller
         $h1 = $seo['h1'];
 
         $routeName = 'categories.show.brand-filter';
+        $pageRouteName = $routeName;
         $routeParams = ['category' => $category->url, 'brand' => $brand->url];
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "brand", "routeName", "routeParams"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "brand", "routeName", "routeParams", "pageRouteName"));
     }
 
     public function showSizeFiltered(Request $request, Category $category, $size, $page = 1)
@@ -319,9 +319,141 @@ class CategoryController extends Controller
         $h1 = $seo['h1'];
 
         $routeName = 'categories.show.size-filter';
+        $pageRouteName = $routeName;
         $routeParams = ['category' => $category->url, 'size' => $size];
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName"));
+    }
+
+    public function showManufacturerBrandFilter(Request $request, Category $category, $manufacturerSlug, $brandSlug = null, $page = 1)
+    {
+        $manufacturer = Brand::where([
+            ['url', $manufacturerSlug],
+            ['class', 0]
+        ])->first();
+
+        // If brand is not set, the filter is only one. example: /niken
+        if ($brandSlug === null) {
+            // If the first filter does not match any manufacturer, then it is a brand. example: /audi
+            if (!$manufacturer) {
+                $brand = Brand::where([
+                    ['url', $manufacturerSlug],
+                    ['class', 1]
+                ])->firstOrFail();
+            } else {
+                $brand = null;
+            }
+        } else if (is_numeric($brandSlug)) {
+            // If brand is integer, then it is the page param. example: /niken/stranitsa/2
+            $page = intval($brandSlug);
+            $brand = null;
+        } else {
+            // If brand is set, then both manufacturer and brand filters are set. example: /niken/audi
+            $brand = Brand::where([
+                ['url', $brandSlug],
+                ['class', 1]
+            ])->firstOrFail();
+        }
+
+        if (session('find') != $category->id) {
+            cleanFilters($category->id);
+        }
+
+        $listType = Cookie::get('types');
+
+        $showOptions = [20, 40, 60];
+        $show = Cookie::get('shows') ?? 20;
+        $offset = ($page - 1) * $show;
+
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти'
+        ];
+
+        if ($category->url != 'promotsii') {
+            $sortOptions[6] = 'Намалени продукти';
+        }
+
+        $sort = Cookie::get('order') ?? 0;
+
+        // Filter data
+        if ($manufacturer instanceof Brand) {
+            $filterManufacturers = [$manufacturer->id];
+        } else {
+            $filterManufacturers = $this->itemService->getFilterManufacturers();
+        }
+        if ($brand instanceof Brand) {
+            $filterBrands = [$brand->id];
+        } else {
+            $filterBrands = $this->itemService->getFilterBrands();
+        }
+        $filterModels = $this->itemService->getFilterModels();
+        $filterRating = $this->itemService->getFilterRating();
+//        $filterAdditional = $this->itemService->getFilterAdditional();
+
+        // Get all categories ids in order to fetch the products when the category has children
+        $categoryIds = $category->children->pluck('id')->toArray();
+        $categoryIds[] = $category->id;
+
+        $allItems = DB::table('items')
+            ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
+            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->where('published', 1)
+            ->whereIn('visibility', [0, 1])
+            ->get(['manufacturer', 'id', 'total']);
+        $allItemIds = $allItems->pluck('id')->toArray();
+
+        $manufacturers = $this->itemService->getManufacturers($allItems);
+        $brands = $this->itemService->getBrands($allItemIds);
+        $models = $this->itemService->getModels($filterBrands);
+        $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
+
+        $filterAdditional = [];
+        $filterAdditionalValues = [];
+        foreach ($additionalFilters as $additionalFilter) {
+            foreach ($additionalFilter as $filterValue) {
+                if ($filterValue->value != 'Размер' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                    $filterAdditional[] = $filterValue->id;
+                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                }
+            }
+        }
+
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
+
+        $altCount = 1;
+
+        $min = $allItems->min('total');
+        $max = $allItems->max('total');
+        $seoBrand = $manufacturer ?? $brand;
+        $seo = $this->seoService->getBrandFilterCategorySeo($category, $seoBrand, $page, $min, $max, $show);
+        $h1 = $seo['h1'];
+
+        $routeName = 'categories.show.manufacturer-brand';
+        if ($brandSlug && $brand) {
+            $pageRouteName = $routeName;
+        } else {
+            $pageRouteName = 'categories.show.manufacturer';
+        }
+        $routeParams = ['category' => $category->url];
+
+        if ($manufacturer) {
+            $routeParams['manufacturer'] = $manufacturer->url;
+        } else {
+            $routeParams['manufacturer'] = $brand->url;
+        }
+        $viewManufacturer = $manufacturer;
+        if ($manufacturer && $brand) {
+            $routeParams['brand'] = $brand->url;
+        }
+
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "viewManufacturer", "brand", "pageRouteName"));
     }
 
     /**
