@@ -93,30 +93,20 @@
 				<ul class="height" data-button="moremanufacturer">
 					@foreach($manufacturers as $manufacturer)
 					<li>
-						<div class="checkbox">
-                            @if(in_array($category->url, config('smart-filters.manufacturer')))
-                                <input type="checkbox" class="smart-filter {{ in_array($manufacturer->id, $filterManufacturers) ? 'uncheck' : '' }}" {{ in_array($manufacturer->id, $filterManufacturers) ? 'checked' : '' }} data-root-url="{{ route('categories.show', [$category->url]) }}" data-brand="{{ route('categories.show.manufacturer-filter', ['category' => $category->url, 'manufacturer' => $manufacturer->url]) }}" id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}">
-                            @elseif(in_array($category->url, config('smart-filters.manufacturer-brand')))
-                                @php
-                                    $manufacturerParams = $routeParams;
-                                    $manufacturerParams['manufacturer'] = $manufacturer->url;
-
-                                    if (isset($brand) && $brand) {
-                                        $manufacturerParams['brand'] = $brand->url;
-                                        $rootUrl = route('categories.show.manufacturer-brand', ['category' => $category->url, 'manufacturer' => $brand->url]);
-                                    } else {
-                                        $rootUrl = route('categories.show', [$category->url]);
-                                    }
-                                @endphp
-                                <input type="checkbox" class="smart-filter {{ in_array($manufacturer->id, $filterManufacturers) ? 'uncheck' : '' }}" {{ in_array($manufacturer->id, $filterManufacturers) ? 'checked' : '' }} data-root-url="{{ $rootUrl }}" data-brand="{{ route('categories.show.manufacturer-brand', $manufacturerParams) }}" id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}">
-                            @else
-							    <input type="checkbox" {{ in_array($manufacturer->id, $filterManufacturers) ? 'checked' : '' }} id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}">
-							@endif
-                            <label id="checkbox" for="m{{ $manufacturer->id }}"></label>
-						</div>
-						<label class="txt" for="m{{ $manufacturer->id }}">{{ $manufacturer->name }}</label>
-					</li>
-					@endforeach
+                        @if(in_array($category->url, config('smart-filters.manufacturer')))
+                            @if(empty($filterManufacturers))
+                                <a href="{{ route('categories.show.manufacturer-filter', ['category' => $category->url, 'manufacturer' => $manufacturer->url]) }}">
+                            @endif
+                            @include('components.category.manufacturer-smart-filter')
+                            @if(empty($filterManufacturers))
+                                </a>
+                            @endif
+                        @elseif(in_array($category->url, config('smart-filters.manufacturer-brand')))
+                            @include('components.category.manufacturer-brand-smart-filter')
+                        @else
+                            @include('components.category.manufacturer-filter')
+                        @endif
+                    @endforeach
 				</ul>
 				<a id="moremanufacturer" class="more" style="display: none;">
 					<p>+</p>покажи всички
@@ -168,15 +158,17 @@
 				<ul class="height filter" data-button="morefilters">
 					@foreach($additionalFilterValues as $additionalFilterValue)
 					<li>
-						<div class="checkbox">
-                            @if(in_array($category->url, config('smart-filters.size')) && $filterName == 'Размер')
-                                <input type="checkbox" class="smart-filter {{ in_array($additionalFilterValue->id, $filterAdditional) ? 'uncheck' : '' }}" data-root-url="{{ route('categories.show', [$category->url]) }}" data-brand="{{ route('categories.show.size-filter', ['category' => $category->url, 'size' => $additionalFilterValue->name]) }}" {{ in_array($additionalFilterValue->id, $filterAdditional) ? 'checked' : '' }} id="f{{ $additionalFilterValue->id }}" name="f{{ $additionalFilterValue->id }}" value="{{ $additionalFilterValue->name }}">
-                            @else
-                                <input type="checkbox" {{ in_array($additionalFilterValue->id, $filterAdditional) ? 'checked' : '' }} id="f{{ $additionalFilterValue->id }}" name="f{{ $additionalFilterValue->id }}" value="{{ $additionalFilterValue->name }}">
+                        @if(in_array($category->url, config('smart-filters.size')) && $filterName == 'Размер')
+                            @if(empty($filterAdditional))
+                                <a href="{{ route('categories.show.size-filter', ['category' => $category->url, 'size' => $additionalFilterValue->name]) }}">
                             @endif
-							<label id="checkbox" for="f{{ $additionalFilterValue->id }}"></label>
-						</div>
-						<label class="txt" for="f{{ $additionalFilterValue->id }}">{{ $additionalFilterValue->name }}</label>
+                            @include('components.category.additional-filter-smart')
+                            @if(empty($filterAdditional))
+                                </a>
+                            @endif
+                        @else
+                            @include('components.category.additional-filter')
+                        @endif
 					</li>
 					@endforeach
 				</ul>
