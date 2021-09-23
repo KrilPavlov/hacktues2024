@@ -94,7 +94,9 @@
 					@foreach($manufacturers as $manufacturer)
 					<li>
 						<div class="checkbox">
-                            @if(in_array($category->url, config('smart-filters.manufacturer-brand')))
+                            @if(in_array($category->url, config('smart-filters.manufacturer')))
+                                <input type="checkbox" class="smart-filter {{ in_array($manufacturer->id, $filterManufacturers) ? 'uncheck' : '' }}" {{ in_array($manufacturer->id, $filterManufacturers) ? 'checked' : '' }} data-root-url="{{ route('categories.show', [$category->url]) }}" data-brand="{{ route('categories.show.manufacturer-filter', ['category' => $category->url, 'manufacturer' => $manufacturer->url]) }}" id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}">
+                            @elseif(in_array($category->url, config('smart-filters.manufacturer-brand')))
                                 @php
                                     $manufacturerParams = $routeParams;
                                     $manufacturerParams['manufacturer'] = $manufacturer->url;

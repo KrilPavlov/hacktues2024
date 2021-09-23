@@ -11,6 +11,9 @@ return [
         'predni-chistachki',
         'zadni-chistachki-s-ramo'
     ],
+    'manufacturer' => [
+        'akumulatori-za-koli'
+    ],
     'manufacturer-brand' => [
         'vetrobrani'
     ],
@@ -27,7 +30,8 @@ return [
         'predni-chistachki' => '{category} - {brand}',
         'zadni-chistachki-s-ramo' => '{category} - {brand}',
         'tasove-za-dzhanti' => '{category} - {size}',
-        'vetrobrani' => '{category} - {brand}'
+        'vetrobrani' => '{category} - {brand}',
+        'akumulatori-za-koli' => '{category} - {brand}'
     ],
     'title' => [
         'stelki' => '{category} ≫ за {brand} • Цени | MaxAuto24',
@@ -39,7 +43,8 @@ return [
         'predni-chistachki' => '{brand} ≫ {category} • Цени | MaxAuto24',
         'zadni-chistachki-s-ramo' => '{brand} ≫ {category} • Цени | MaxAuto24',
         'tasove-za-dzhanti' => '{size} ≫ {category} • Цени | MaxAuto24',
-        'vetrobrani' => '{brand} ≫ {category} • Цени | MaxAuto24'
+        'vetrobrani' => '{brand} ≫ {category} • Цени | MaxAuto24',
+        'akumulatori-za-koli' => '{brand} ≫ {category} • Цени | MaxAuto24'
     ],
     'description' => [
         'stelki' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
@@ -52,5 +57,6 @@ return [
         'zadni-chistachki-s-ramo' => '{brand} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'tasove-za-dzhanti' => '{size} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'vetrobrani' => '{brand} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'akumulatori-za-koli' => '{brand} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
     ],
 ];

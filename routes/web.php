@@ -153,6 +153,10 @@ Route::group(['prefix' => TypesHelper::setType()], function() {
     /**
      * Smart filters
      */
+    // Manufacturer
+    Route::get('/{category}/{manufacturer}', [CategoryController::class, 'showManufacturerFiltered'])->where('category', implode('|', config('smart-filters.manufacturer')))->name('categories.show.manufacturer-filter');
+    Route::get('/{category}/{manufacturer}/stranitsa/{page}', [CategoryController::class, 'showManufacturerFiltered'])->where('category', implode('|', config('smart-filters.manufacturer')))->name('categories.show.manufacturer-filter.page');
+
     // Brand
     Route::get('/{category}/{brand}', [CategoryController::class, 'showBrandFiltered'])->where('category', implode('|', config('smart-filters.brand')))->name('categories.show.brand-filter');
     Route::get('/{category}/{brand}/stranitsa/{page}', [CategoryController::class, 'showBrandFiltered'])->where('category', implode('|', config('smart-filters.brand')))->name('categories.show.brand-filter.page');
