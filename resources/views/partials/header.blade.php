@@ -51,7 +51,7 @@
             <div class="image-container">
                 <a href="/">
                     <img class="d-none d-lg-flex" src="{{ asset('Images/maxauto.png') }}" alt="Logo">
-                    <img class="d-block d-lg-none" style="height: 2.5rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
+                    <img class="d-block d-lg-none" style="height: 2.5rem" src="{{ asset('Images/logo-mobile.png') }}" alt="Logo">
                 </a>
             </div>
             <search class="d-none d-lg-block" search="{{ $search }}"></search>
@@ -204,10 +204,14 @@
                 </div>
                 <div class="images">
                     <div class="image-container">
-                        <img src="{{ asset('Images/add.jpg') }}" alt="Add">
+                        <a href="javasript:;">
+                            <img src="{{ asset('Images/add.jpg') }}" alt="Add">
+                        </a> 
                     </div>
                     <div class="image-container">
-                        <img src="{{ asset('Images/add2.jpg') }}" alt="Add">
+                        <a href="javasript:;">
+                            <img src="{{ asset('Images/add2.jpg') }}" alt="Add">
+                        </a>
                     </div>
                 </div>
             </div>
