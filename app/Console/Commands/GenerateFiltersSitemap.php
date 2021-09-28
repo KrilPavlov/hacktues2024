@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
+use Spatie\Crawler\Crawler;
 use Spatie\Sitemap\SitemapGenerator;
 
 class GenerateFiltersSitemap extends Command
@@ -54,10 +55,7 @@ class GenerateFiltersSitemap extends Command
         ];
 
         $path = storage_path('sitemaps/filters.xml');
-        SitemapGenerator::create('https://max0184.weband.bg')->shouldCrawl(function($url) use ($filters) {
-//            return Str::contains($url->getPath(), $filters);
-            return true;
-        })->writeToFile($path);
+        SitemapGenerator::create('https://max0184.weband.bg/stelki')->writeToFile($path);
 
         return 1;
     }

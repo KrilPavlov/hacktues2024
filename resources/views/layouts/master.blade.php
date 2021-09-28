@@ -123,7 +123,7 @@
 
     <script>
         @if(true)
-            // document.oncontextmenu = new Function("return false;");
+            document.oncontextmenu = new Function("return false;");
         @endif
         var loadDeferredStyles = function(){
             var addStylesNode = document.getElementById("deferred-styles");
