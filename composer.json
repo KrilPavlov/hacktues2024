@@ -13,7 +13,8 @@
         "guzzlehttp/guzzle": "^7.0.1",
         "laravel/framework": "^8.40",
         "laravel/tinker": "^2.5",
-        "michaloravec/laravel-paginateroute": "^1.0"
+        "michaloravec/laravel-paginateroute": "^1.0",
+        "spatie/laravel-sitemap": "^5.9"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.6",
