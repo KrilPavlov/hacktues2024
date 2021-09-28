@@ -840,7 +840,7 @@ a.button.max {
   color: #FFF !important;
 }
 
-#morebrands span {
+.a #morebrands span {
   display: none !important;
   font-size: 12px !important;
 }
@@ -872,8 +872,16 @@ a.button.max {
   display: flex !important;
 }
 
+#morebrands .show-m-b {
+  display: none !important;
+}
+
 #morebrands .show-m-b.show {
   display: block !important;
+}
+
+#morebrands .hide-m-b {
+  display: none !important;
 }
 
 #morebrands .hide-m-b.hide {
@@ -1638,10 +1646,10 @@ section.page aside ul li {
 }
 
 section.page aside ul li a {
+  border-bottom: 1px dotted #999;
   display: block;
-  border-bottom: 1px dotted #CCC;
   font-family: "OpenSansLight";
-  font-size: 12px;
+  font-size: 16px;
   color: #232323;
   text-decoration: none;
   font-weight: 400;
@@ -1650,6 +1658,23 @@ section.page aside ul li a {
   text-transform: uppercase;
   padding: 5px 0;
   margin: 0;
+  text-transform: capitalize;
+}
+
+section.page aside ul.brands li a {
+  border-bottom: none;
+  display: block;
+  font-family: "OpenSansLight";
+  font-size: 16px;
+  color: #232323;
+  text-decoration: none;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 18px;
+  text-transform: uppercase;
+  padding: 5px 0;
+  margin: 0;
+  text-transform: capitalize;
 }
 
 section.page aside ul li a:hover {
@@ -1658,6 +1683,11 @@ section.page aside ul li a:hover {
 }
 
 section.page aside ul.cut {
+  height: auto;
+  overflow: hidden;
+}
+
+section.page aside ul.cut.brands {
   height: 250px;
   overflow: hidden;
 }
@@ -1980,11 +2010,16 @@ section.page aside ul li {
 }
 
 section.page aside ul.cut {
-  height: 250px;
+  height: auto;
   overflow: hidden;
 }
 
-section.page aside ul.cut::after {
+section.page aside ul.cut {
+  height: auto;
+  overflow: hidden;
+}
+
+section.page aside ul.cut.brands::after {
   width: 100%;
   height: 70px;
   position: absolute;
