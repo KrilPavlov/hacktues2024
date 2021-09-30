@@ -888,6 +888,10 @@ a.button.max {
   display: block !important;
 }
 
+#morebrands span {
+  font-size: 1.2rem;
+}
+
 #moremodels span.show-m-m.show {
   display: block !important;
 }
@@ -896,12 +900,20 @@ a.button.max {
   display: block !important;
 }
 
+#moremodels span {
+  font-size: 1.2rem;
+}
+
 #morecategories span.show-m-c.show {
   display: block !important;
 }
 
 #morecategories span.hide-m-c.hide {
   display: block !important;
+}
+
+#morecategories span {
+  font-size: 1.2rem;
 }
 
 #showmore {
@@ -1646,6 +1658,21 @@ section.page aside ul li {
 }
 
 section.page aside ul li a {
+  display: block;
+  font-family: "OpenSansLight";
+  font-size: 16px;
+  color: #232323;
+  text-decoration: none;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 18px;
+  text-transform: uppercase;
+  padding: 5px 0;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+section.page aside ul.category li a {
   border-bottom: 1px dotted #999;
   display: block;
   font-family: "OpenSansLight";
@@ -1689,6 +1716,11 @@ section.page aside ul.cut {
 
 section.page aside ul.cut.brands {
   height: 250px;
+  overflow: hidden;
+}
+
+section.page aside ul.cut.category {
+  height: 150px;
   overflow: hidden;
 }
 
@@ -2054,6 +2086,10 @@ section.page aside ul li em.null {
 
 section.page aside ul li em.full {
   background-position: -252px 0 !important;
+}
+
+section.page aside ul li a label {
+  pointer-events: none;
 }
 
 em.full {

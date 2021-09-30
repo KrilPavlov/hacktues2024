@@ -202,7 +202,7 @@
                     </div>
                     @endforeach
                 </div>
-                <div class="images">
+                <!-- <div class="images">
                     <div class="image-container">
                         <a href="javasript:;">
                             <img src="{{ asset('Images/add.jpg') }}" alt="Add">
@@ -213,7 +213,7 @@
                             <img src="{{ asset('Images/add2.jpg') }}" alt="Add">
                         </a>
                     </div>
-                </div>
+                </div> -->
             </div>
 
             @endforeach
