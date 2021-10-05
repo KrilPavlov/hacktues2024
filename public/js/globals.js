@@ -13,6 +13,18 @@ $.ajaxSetup({
   }
 });
 $(document).ready(function () {
+  if ($('.form-group input').val() != "") {
+    $('.form-group input').addClass("has-content");
+  } else {
+    $('.form-group input').removeClass("has-content");
+  }
+
+  if ($('textarea').val() != "") {
+    $('textarea').addClass("has-content");
+  } else {
+    $('textarea').removeClass("has-content");
+  }
+
   if ($("#borica-form").length) {
     console.log('borica');
     $("#borica-form").submit();

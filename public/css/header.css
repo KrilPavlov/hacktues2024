@@ -8835,7 +8835,7 @@ input[type=checkbox]:checked:before, input[type=checkbox]:checked:after {
   content: "";
   position: absolute;
   height: 2px;
-  background: #C50026;
+  background: #ffffff;
 }
 
 input[type=checkbox]:checked:before {
