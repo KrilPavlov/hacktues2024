@@ -1,5 +1,4 @@
-{{--<a href="{{ route('items.show', $item->url) }}" id="item{{ $item->id }}" class="item {{ $listType == 1 ? 'list' : '' }}">--}}
-<a href="javascript:;" id="item{{ $item->id }}" class="item {{ $listType == 1 ? 'list' : '' }}">
+<a href="{{ route('items.show', $item->url) }}" id="item{{ $item->id }}" class="item {{ $listType == 1 ? 'list' : '' }}">
     @if(isset($count))
         <meta itemprop="position" content="{{ $count }}">
     @endif
@@ -17,7 +16,6 @@
     <div class="info">
         <div class="name" itemprop="name">{!! $item->name !!}</div>
         <p>Номер на артикул: <strong>{{ $item->code }}</strong></p>
-        <p>ID: <strong>{{ $item->id }}</strong></p>
     </div>
     @if($listType == 1)
         <div class="descrition">{!! $item->getTextCutted() !!}</div>
