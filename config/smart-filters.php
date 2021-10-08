@@ -9,7 +9,8 @@ return [
         'moduli-za-tsentralno',
         'broni',
         'predni-chistachki',
-        'zadni-chistachki-s-ramo'
+        'zadni-chistachki-s-ramo'.
+        'aksesoari'
     ],
     'manufacturer' => [
         'akumulatori-za-koli'
@@ -19,6 +20,11 @@ return [
     ],
     'size' => [
         'tasove-za-dzhanti'
+    ],
+    'type' => [
+        'halogenni-krushki',
+        'diodni-krushki',
+        'xenon-krushki'
     ],
     'h1' => [
         'stelki' => '{category} за {brand}',
@@ -31,7 +37,10 @@ return [
         'zadni-chistachki-s-ramo' => '{category} - {brand}',
         'tasove-za-dzhanti' => '{category} - {size}',
         'vetrobrani' => '{category} - {brand}',
-        'akumulatori-za-koli' => '{category} - {brand}'
+        'akumulatori-za-koli' => '{category} - {brand}',
+        'halogenni-krushki' => '{category} - {type}',
+        'diodni-krushki' => '{category} - {type}',
+        'xenon-krushki' => '{category} - {type}',
     ],
     'title' => [
         'stelki' => '{category} ≫ за {brand} • Цени | MaxAuto24',
@@ -44,7 +53,10 @@ return [
         'zadni-chistachki-s-ramo' => '{brand} ≫ {category} • Цени | MaxAuto24',
         'tasove-za-dzhanti' => '{size} ≫ {category} • Цени | MaxAuto24',
         'vetrobrani' => '{brand} ≫ {category} • Цени | MaxAuto24',
-        'akumulatori-za-koli' => '{brand} ≫ {category} • Цени | MaxAuto24'
+        'akumulatori-za-koli' => '{brand} ≫ {category} • Цени | MaxAuto24',
+        'halogenni-krushki' => '{type} ≫ {category} • Цени | MaxAuto24',
+        'diodni-krushki' => '{type} ≫ {category} • Цени | MaxAuto24',
+        'xenon-krushki' => '{type} ≫ {category} • Цени | MaxAuto24',
     ],
     'description' => [
         'stelki' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
@@ -58,5 +70,8 @@ return [
         'tasove-za-dzhanti' => '{size} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'vetrobrani' => '{brand} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'akumulatori-za-koli' => '{brand} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'halogenni-krushki' => '{type} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'diodni-krushki' => '{type} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'xenon-krushki' => '{type} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
     ],
 ];

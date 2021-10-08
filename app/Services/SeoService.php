@@ -132,4 +132,38 @@ class SeoService
             'h1' => $h1
         ];
     }
+
+    public function getTypeFilterCategorySeo(Category $category, $type, $page, $min = 0, $max = 0, $show = 20)
+    {
+        $title = config('smart-filters.title.'.$category->url);
+        $title = Str::replace('{category}', $category->name, $title);
+        $title = Str::replace('{type}', $type, $title);
+
+        if ($page > 1) {
+            $title .= ' - страница ' . $page;
+        }
+
+        $description = config('smart-filters.description.'.$category->url);
+        $description = Str::replace('{category}', $category->name, $description);
+        $description = Str::replace('{type}', $type, $description);
+        $description = Str::replace('{show}', $show, $description);
+
+        if ($page > 1) {
+            $description .= ' - страница ' . $page;
+        }
+
+        $h1 = config('smart-filters.h1.'.$category->url);
+        $h1 = Str::replace('{category}', $category->name, $h1);
+        $h1 = Str::replace('{type}', $type, $h1);
+
+        if ($page > 1) {
+            $h1 .= ' - страница ' . $page;
+        }
+
+        return [
+            'title' => $title,
+            'description' => $description,
+            'h1' => $h1
+        ];
+    }
 }

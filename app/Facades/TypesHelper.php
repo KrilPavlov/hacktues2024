@@ -35,7 +35,7 @@ class TypesHelper
             $type = Type::where('url', $type)->first();
             if ($type) {
                 session(['type' => $type->id]);
-                return $type->url;
+                return null;
             }
         }
 
@@ -48,6 +48,6 @@ class TypesHelper
             return URL::to("/{$category}");
         }
 
-        return URL::to("/{$type}/{$category}");
+        return URL::to("{$category}");
     }
 }

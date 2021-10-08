@@ -153,6 +153,9 @@ class CategoryController extends Controller
         $max = $allItems->max('total');
         $seo = $this->seoService->getCategorySeo($category, $page, $min, $max);
         $h1 = $category->name;
+        if ($page > 1) {
+            $h1 .= ' - страница ' . $page;
+        }
 
         $routeName = 'categories.show';
         $pageRouteName = $routeName;
@@ -403,6 +406,90 @@ class CategoryController extends Controller
         $routeName = 'categories.show.size-filter';
         $pageRouteName = $routeName;
         $routeParams = ['category' => $category->url, 'size' => $size];
+
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName"));
+    }
+
+    public function showTypeFiltered(Request $request, Category $category, $type, $page = 1)
+    {
+        if (session('find') != $category->id) {
+            cleanFilters($category->id);
+        }
+
+        $listType = Cookie::get('types');
+
+        $showOptions = [20, 40, 60];
+        $show = Cookie::get('shows') ?? 20;
+        $offset = ($page - 1) * $show;
+
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти'
+        ];
+
+        if ($category->url != 'promotsii') {
+            $sortOptions[6] = 'Намалени продукти';
+        }
+
+        $sort = Cookie::get('order') ?? 0;
+
+        // Filter data
+        $filterManufacturers = $this->itemService->getFilterManufacturers();
+        $filterBrands = $this->itemService->getFilterBrands();
+        $filterModels = $this->itemService->getFilterModels();
+        $filterRating = $this->itemService->getFilterRating();
+//        $filterAdditional = $this->itemService->getFilterAdditional();
+
+        // Get all categories ids in order to fetch the products when the category has children
+        $categoryIds = $category->children->pluck('id')->toArray();
+        $categoryIds[] = $category->id;
+
+        $allItems = DB::table('items')
+            ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
+            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->where('published', 1)
+            ->whereIn('visibility', [0, 1])
+            ->get(['manufacturer', 'id', 'total']);
+        $allItemIds = $allItems->pluck('id')->toArray();
+
+        $manufacturers = $this->itemService->getManufacturers($allItems);
+        $brands = $this->itemService->getBrands($allItemIds);
+        $models = $this->itemService->getModels($filterBrands);
+        $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
+
+        $filterAdditional = [];
+        $filterAdditionalValues = [];
+        foreach ($additionalFilters as $additionalFilter) {
+            foreach ($additionalFilter as $filterValue) {
+                if ($filterValue->value != 'Тип' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                    $filterAdditional[] = $filterValue->id;
+                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                }
+            }
+        }
+
+        $typeFilter = $additionalFilters['Тип']->firstWhere('name', $type);
+        $filterAdditional[] = $typeFilter->id;
+        $filterAdditionalValues['Тип'] = $type;
+
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
+
+        $altCount = 1;
+
+        $min = $allItems->min('total');
+        $max = $allItems->max('total');
+        $seo = $this->seoService->getTypeFilterCategorySeo($category, $type, $page, $min, $max, $show);
+        $h1 = $seo['h1'];
+
+        $routeName = 'categories.show.type-filter';
+        $pageRouteName = $routeName;
+        $routeParams = ['category' => $category->url, 'type' => $type];
 
         return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName"));
     }
