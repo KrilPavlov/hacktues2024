@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\SmartFilterText;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -65,7 +66,7 @@ class SeoService
         ];
     }
 
-    public function getBrandFilterCategorySeo(Category $category, Brand $brand, $page, $min = 0, $max = 0, $show = 20)
+    public function getBrandFilterCategorySeo(Category $category, Brand $brand, $page, $url, $min = 0, $max = 0, $show = 20)
     {
         $title = config('smart-filters.title.'.$category->url);
         $title = Str::replace('{category}', $category->name, $title);
@@ -92,14 +93,22 @@ class SeoService
             $h1 .= ' - страница ' . $page;
         }
 
+        $smartFilterText = SmartFilterText::where('url', $url)->first();
+
+        $page_description = null;
+        if($smartFilterText) {
+            $page_description = $smartFilterText->page_description;
+        }
+
         return [
             'title' => $title,
             'description' => $description,
-            'h1' => $h1
+            'h1' => $h1,
+            'page_description' => $page_description
         ];
     }
 
-    public function getSizeFilterCategorySeo(Category $category, $size, $page, $min = 0, $max = 0, $show = 20)
+    public function getSizeFilterCategorySeo(Category $category, $size, $page, $url, $min = 0, $max = 0, $show = 20)
     {
         $title = config('smart-filters.title.'.$category->url);
         $title = Str::replace('{category}', $category->name, $title);
@@ -126,14 +135,22 @@ class SeoService
             $h1 .= ' - страница ' . $page;
         }
 
+        $smartFilterText = SmartFilterText::where('url', $url)->first();
+
+        $page_description = null;
+        if($smartFilterText) {
+            $page_description = $smartFilterText->page_description;
+        }
+
         return [
             'title' => $title,
             'description' => $description,
-            'h1' => $h1
+            'h1' => $h1,
+            'page_description' => $page_description
         ];
     }
 
-    public function getTypeFilterCategorySeo(Category $category, $type, $page, $min = 0, $max = 0, $show = 20)
+    public function getTypeFilterCategorySeo(Category $category, $type, $page, $url, $min = 0, $max = 0, $show = 20)
     {
         $title = config('smart-filters.title.'.$category->url);
         $title = Str::replace('{category}', $category->name, $title);
@@ -160,10 +177,18 @@ class SeoService
             $h1 .= ' - страница ' . $page;
         }
 
+        $smartFilterText = SmartFilterText::where('url', $url)->first();
+
+        $page_description = null;
+        if($smartFilterText) {
+            $page_description = $smartFilterText->page_description;
+        }
+
         return [
             'title' => $title,
             'description' => $description,
-            'h1' => $h1
+            'h1' => $h1,
+            'page_description' => $page_description
         ];
     }
 }

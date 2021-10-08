@@ -160,8 +160,9 @@ class CategoryController extends Controller
         $routeName = 'categories.show';
         $pageRouteName = $routeName;
         $routeParams = ['category' => $category->url];
+        $page_description = $category->text;
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName", "page_description"));
     }
 
     public function showManufacturerFiltered(Request $request, Category $category, $manufacturerSlug, $page = 1)
@@ -242,8 +243,9 @@ class CategoryController extends Controller
         $routeName = 'categories.show.manufacturer-filter';
         $pageRouteName = $routeName;
         $routeParams = ['category' => $category->url, 'manufacturer' => $brand->url];
+        $page_description = $category->text;
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "brand", "routeName", "routeParams", "pageRouteName"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "brand", "routeName", "routeParams", "pageRouteName", "page_description"));
     }
 
     public function showBrandFiltered(Request $request, Category $category, Brand $brand, $page = 1)
@@ -316,14 +318,15 @@ class CategoryController extends Controller
 
         $min = $allItems->min('total');
         $max = $allItems->max('total');
-        $seo = $this->seoService->getBrandFilterCategorySeo($category, $brand, $page, $min, $max, $show);
+        $seo = $this->seoService->getBrandFilterCategorySeo($category, $brand, $page, url()->current(), $min, $max, $show);
         $h1 = $seo['h1'];
+        $page_description = $seo['page_description'];
 
         $routeName = 'categories.show.brand-filter';
         $pageRouteName = $routeName;
         $routeParams = ['category' => $category->url, 'brand' => $brand->url];
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "brand", "routeName", "routeParams", "pageRouteName"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "brand", "routeName", "routeParams", "pageRouteName", "page_description"));
     }
 
     public function showSizeFiltered(Request $request, Category $category, $size, $page = 1)
@@ -400,14 +403,15 @@ class CategoryController extends Controller
 
         $min = $allItems->min('total');
         $max = $allItems->max('total');
-        $seo = $this->seoService->getSizeFilterCategorySeo($category, $size, $page, $min, $max, $show);
+        $seo = $this->seoService->getSizeFilterCategorySeo($category, $size, $page, url()->current(), $min, $max, $show);
         $h1 = $seo['h1'];
 
         $routeName = 'categories.show.size-filter';
         $pageRouteName = $routeName;
         $routeParams = ['category' => $category->url, 'size' => $size];
+        $page_description = $seo['page_description'];
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName", "page_description"));
     }
 
     public function showTypeFiltered(Request $request, Category $category, $type, $page = 1)
@@ -484,14 +488,15 @@ class CategoryController extends Controller
 
         $min = $allItems->min('total');
         $max = $allItems->max('total');
-        $seo = $this->seoService->getTypeFilterCategorySeo($category, $type, $page, $min, $max, $show);
+        $seo = $this->seoService->getTypeFilterCategorySeo($category, $type, $page, url()->current(), $min, $max, $show);
         $h1 = $seo['h1'];
 
         $routeName = 'categories.show.type-filter';
         $pageRouteName = $routeName;
         $routeParams = ['category' => $category->url, 'type' => $type];
+        $page_description = $seo['page_description'];
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName", "page_description"));
     }
 
     public function showManufacturerBrandFilter(Request $request, Category $category, $manufacturerSlug, $brandSlug = null, $page = 1)
@@ -601,8 +606,9 @@ class CategoryController extends Controller
         $min = $allItems->min('total');
         $max = $allItems->max('total');
         $seoBrand = $manufacturer ?? $brand;
-        $seo = $this->seoService->getBrandFilterCategorySeo($category, $seoBrand, $page, $min, $max, $show);
+        $seo = $this->seoService->getBrandFilterCategorySeo($category, $seoBrand, $page, url()->current(), $min, $max, $show);
         $h1 = $seo['h1'];
+        $page_description = $seo['page_description'];
 
         $routeName = 'categories.show.manufacturer-brand';
         if ($brandSlug && $brand) {
@@ -622,7 +628,7 @@ class CategoryController extends Controller
             $routeParams['brand'] = $brand->url;
         }
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "viewManufacturer", "brand", "pageRouteName"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "viewManufacturer", "brand", "pageRouteName", "page_description"));
     }
 
     /**

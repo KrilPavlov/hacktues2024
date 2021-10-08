@@ -333,7 +333,7 @@
 			</article>
 			<div class="cleall"></div>
 
-			<div class="categorydescription height cut" data-button="morecatdesc" data-height="450">{!! $category->text !!}</div>
+			<div class="categorydescription height cut" data-button="morecatdesc" data-height="450">{!! $page_description !!}</div>
 			<a id="morecatdesc" class="button max" style="display: block;"><span class="show-mes show">Виж още</span><span class="hide-mes">Скрий</span></a>
 		</span>
 	</section>
