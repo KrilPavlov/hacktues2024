@@ -9,7 +9,7 @@ return [
         'moduli-za-tsentralno',
         'broni',
         'predni-chistachki',
-        'zadni-chistachki-s-ramo'.
+        'zadni-chistachki-s-ramo',
         'aksesoari'
     ],
     'manufacturer' => [
