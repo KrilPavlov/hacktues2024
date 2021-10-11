@@ -11,6 +11,7 @@ class ItemType extends Model
     use HasFactory;
 
     protected $table = 'items_types';
+    public $timestamps = false;
 
     // Helper functions
     public function getSubTypes($item_id, $class)
