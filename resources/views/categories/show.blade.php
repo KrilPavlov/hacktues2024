@@ -174,6 +174,14 @@
                                     @if(empty($filterAdditional))
                                 </a>
                             @endif
+                        @elseif(in_array($category->url, config('smart-filters.kind')) && $filterName == 'Вид')
+                            @if(empty($filterAdditional))
+                                <a href="{{ route('categories.show.kind-filter', ['category' => $category->url, 'kind' => $additionalFilterValue->name]) }}">
+                            @endif
+                                    @include('components.category.additional-filter-smart')
+                                    @if(empty($filterAdditional))
+                                </a>
+                            @endif
                         @else
                             @include('components.category.additional-filter')
                         @endif

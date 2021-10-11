@@ -172,6 +172,10 @@ Route::group(['prefix' => TypesHelper::setType()], function() {
     // Type
     Route::get('/{category}/{type}', [CategoryController::class, 'showTypeFiltered'])->where('category', implode('|', config('smart-filters.type')))->name('categories.show.type-filter');
     Route::get('/{category}/{type}/stranitsa/{page}', [CategoryController::class, 'showTypeFiltered'])->where('category', implode('|', config('smart-filters.type')))->name('categories.show.type-filter.page');
+
+    // Kind
+    Route::get('/{category}/{kind}', [CategoryController::class, 'showKindFiltered'])->where('category', implode('|', config('smart-filters.kind')))->name('categories.show.kind-filter');
+    Route::get('/{category}/{kind}/stranitsa/{page}', [CategoryController::class, 'showKindFiltered'])->where('category', implode('|', config('smart-filters.kind')))->name('categories.show.kind-filter.page');
 });
 
 Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*')->name('items.show');

@@ -26,6 +26,9 @@ return [
         'diodni-krushki',
         'xenon-krushki'
     ],
+    'kind' => [
+        'lebedki-148'
+    ],
     'h1' => [
         'stelki' => '{category} за {brand}',
         'podlakatnitsi' => '{category} за {brand}',
@@ -41,6 +44,7 @@ return [
         'halogenni-krushki' => '{category} - {type}',
         'diodni-krushki' => '{category} - {type}',
         'xenon-krushki' => '{category} - {type}',
+        'lebedki-148' => '{category} - {type}',
     ],
     'title' => [
         'stelki' => '{category} ≫ за {brand} • Цени | MaxAuto24',
@@ -57,6 +61,7 @@ return [
         'halogenni-krushki' => '{type} ≫ {category} • Цени | MaxAuto24',
         'diodni-krushki' => '{type} ≫ {category} • Цени | MaxAuto24',
         'xenon-krushki' => '{type} ≫ {category} • Цени | MaxAuto24',
+        'lebedki-148' => '{type} ≫ {category} • Цени | MaxAuto24',
     ],
     'description' => [
         'stelki' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
@@ -73,5 +78,6 @@ return [
         'halogenni-krushki' => '{type} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'diodni-krushki' => '{type} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'xenon-krushki' => '{type} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'lebedki-148' => '{type} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
     ],
 ];
