@@ -18,6 +18,9 @@ return [
     'manufacturer-brand' => [
         'vetrobrani'
     ],
+    'brand-visko' => [
+        'avtomobilni-masla'
+    ],
     'size' => [
         'tasove-za-dzhanti'
     ],
@@ -40,6 +43,7 @@ return [
         'zadni-chistachki-s-ramo' => '{category} - {brand}',
         'tasove-za-dzhanti' => '{category} - {size}',
         'vetrobrani' => '{category} - {brand}',
+        'avtomobilni-masla' => '{category} - {brand}',
         'akumulatori-za-koli' => '{category} - {brand}',
         'halogenni-krushki' => '{category} - {type}',
         'diodni-krushki' => '{category} - {type}',
@@ -57,6 +61,7 @@ return [
         'zadni-chistachki-s-ramo' => '{brand} ≫ {category} • Цени | MaxAuto24',
         'tasove-za-dzhanti' => '{size} ≫ {category} • Цени | MaxAuto24',
         'vetrobrani' => '{brand} ≫ {category} • Цени | MaxAuto24',
+        'avtomobilni-masla' => '{brand} ≫ {category} • Цени | MaxAuto24',
         'akumulatori-za-koli' => '{brand} ≫ {category} • Цени | MaxAuto24',
         'halogenni-krushki' => '{type} ≫ {category} • Цени | MaxAuto24',
         'diodni-krushki' => '{type} ≫ {category} • Цени | MaxAuto24',
@@ -74,6 +79,7 @@ return [
         'zadni-chistachki-s-ramo' => '{brand} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'tasove-za-dzhanti' => '{size} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'vetrobrani' => '{brand} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'avtomobilni-masla' => '{brand} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'akumulatori-za-koli' => '{brand} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'halogenni-krushki' => '{type} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'diodni-krushki' => '{type} {category} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',

@@ -165,6 +165,11 @@ Route::group(['prefix' => TypesHelper::setType()], function() {
     Route::get('/{category}/{manufacturer}/stranitsa/{page}', [CategoryController::class, 'showManufacturerBrandFilter'])->where('category', implode('|', config('smart-filters.manufacturer-brand')))->name('categories.show.manufacturer.page');
     Route::get('/{category}/{manufacturer}/{brand}/stranitsa/{page}', [CategoryController::class, 'showManufacturerBrandFilter'])->where('category', implode('|', config('smart-filters.manufacturer-brand')))->name('categories.show.manufacturer-brand.page');
 
+    // Brand and viskozitet
+    Route::get('/{category}/{brand}/{viskozitet?}', [CategoryController::class, 'showBrandViskoFilter'])->where('category', implode('|', config('smart-filters.brand-visko')))->name('categories.show.brand-visko');
+    Route::get('/{category}/{brand}/stranitsa/{page}', [CategoryController::class, 'showBrandViskoFilter'])->where('category', implode('|', config('smart-filters.brand-visko')))->name('categories.show.brand.page');
+    Route::get('/{category}/{brand}/{viskozitet}/stranitsa/{page}', [CategoryController::class, 'showBrandViskoFilter'])->where('category', implode('|', config('smart-filters.brand-visko')))->name('categories.show.brand-visko.page');
+
     // Size
     Route::get('/{category}/{size}', [CategoryController::class, 'showSizeFiltered'])->where('category', implode('|', config('smart-filters.size')))->name('categories.show.size-filter');
     Route::get('/{category}/{size}/stranitsa/{page}', [CategoryController::class, 'showSizeFiltered'])->where('category', implode('|', config('smart-filters.size')))->name('categories.show.size-filter.page');

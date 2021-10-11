@@ -103,6 +103,8 @@
                             @endif
                         @elseif(in_array($category->url, config('smart-filters.manufacturer-brand')))
                             @include('components.category.manufacturer-brand-smart-filter')
+                        @elseif(in_array($category->url, config('smart-filters.brand-visko')))
+                            @include('components.category.brand-viskozitet-smart-filter')
                         @else
                             @include('components.category.manufacturer-filter')
                         @endif
@@ -182,6 +184,8 @@
                                     @if(empty($filterAdditional))
                                 </a>
                             @endif
+                        @elseif(in_array($category->url, config('smart-filters.brand-visko')))
+                            @include('components.category.viskozitet-brand-smart-filter')
                         @else
                             @include('components.category.additional-filter')
                         @endif

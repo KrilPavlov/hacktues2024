@@ -716,6 +716,141 @@ class CategoryController extends Controller
         return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "viewManufacturer", "brand", "pageRouteName", "page_description"));
     }
 
+    public function showBrandViskoFilter(Request $request, Category $category, $brandSlug, $viskoSlug = null, $page = 1)
+    {
+        $brand = Brand::where([
+            ['url', $brandSlug],
+            ['class', 0]
+        ])->first();
+
+        // If viskozitet is not set, the filter is only one. example: /audi
+        if ($viskoSlug === null) {
+            // If the first filter does not match any brand, then it is a viskozitet. example: /15w40
+            if (!$brand) {
+                $viskozitet = $brandSlug;
+            } else {
+                $viskozitet = null;
+            }
+        } else if (is_numeric($viskoSlug)) {
+            // If brand is integer, then it is the page param. example: /niken/stranitsa/2
+            $page = intval($viskoSlug);
+            $viskozitet = null;
+        } else {
+            // If viskozitet is set, then both brand and viskozitet filters are set. example: /audi/15w40
+            $viskozitet = $viskoSlug;
+        }
+
+        if (session('find') != $category->id) {
+            cleanFilters($category->id);
+        }
+
+        $listType = Cookie::get('types');
+
+        $showOptions = [20, 40, 60];
+        $show = Cookie::get('shows') ?? 20;
+        $offset = ($page - 1) * $show;
+
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти'
+        ];
+
+        if ($category->url != 'promotsii') {
+            $sortOptions[6] = 'Намалени продукти';
+        }
+
+        $sort = Cookie::get('order') ?? 0;
+
+        // Filter data
+        if ($brand instanceof Brand) {
+            $filterManufacturers = [$brand->id];
+        } else {
+            $filterManufacturers = $this->itemService->getFilterManufacturers();
+        }
+        $filterBrands = $this->itemService->getFilterBrands();
+        $filterModels = $this->itemService->getFilterModels();
+        $filterRating = $this->itemService->getFilterRating();
+//        $filterAdditional = $this->itemService->getFilterAdditional();
+
+        // Get all categories ids in order to fetch the products when the category has children
+        $categoryIds = $category->children->pluck('id')->toArray();
+        $categoryIds[] = $category->id;
+
+        $allItems = DB::table('items')
+            ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
+            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->where('published', 1)
+            ->whereIn('visibility', [0, 1])
+            ->get(['manufacturer', 'id', 'total']);
+        $allItemIds = $allItems->pluck('id')->toArray();
+
+        $manufacturers = $this->itemService->getManufacturers($allItems);
+        $brands = $this->itemService->getBrands($allItemIds);
+        $models = $this->itemService->getModels($filterBrands);
+        $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
+
+        $filterAdditional = [];
+        $filterAdditionalValues = [];
+        foreach ($additionalFilters as $additionalFilter) {
+            foreach ($additionalFilter as $filterValue) {
+                if ($viskozitet) {
+                    if ($filterValue->value != 'Вискозитет' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                        $filterAdditional[] = $filterValue->id;
+                        $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                    }
+                } else {
+                    if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                        $filterAdditional[] = $filterValue->id;
+                        $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                    }
+                }
+            }
+        }
+
+        if ($viskozitet) {
+            $typeFilter = $additionalFilters['Вискозитет']->firstWhere('name', $viskozitet);
+            $filterAdditional[] = $typeFilter->id;
+            $filterAdditionalValues['Вискозитет'] = $viskozitet;
+        }
+
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
+
+        $altCount = 1;
+
+        $min = $allItems->min('total');
+        $max = $allItems->max('total');
+        $seoBrand = $brand ?? $viskozitet;
+        $seo = $this->seoService->getBrandViskoFilterCategorySeo($category, $seoBrand, $page, url()->current(), $min, $max, $show);
+        $h1 = $seo['h1'];
+        $page_description = $seo['page_description'];
+
+        $routeName = 'categories.show.brand-visko';
+        if ($viskoSlug && $viskozitet) {
+            $pageRouteName = $routeName;
+        } else {
+            $pageRouteName = 'categories.show.brand';
+        }
+        $routeParams = ['category' => $category->url];
+
+        if ($brand) {
+            $routeParams['brand'] = $brand->url;
+        } else {
+            $routeParams['brand'] = $viskozitet;
+        }
+        $viewBrand = $brand;
+        if ($brand && $viskozitet) {
+            $routeParams['viskozitet'] = $viskozitet;
+        }
+
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "viewBrand", "viskozitet", "pageRouteName", "page_description"));
+    }
+
     /**
      * Show the form for editing the specified resource.
      *

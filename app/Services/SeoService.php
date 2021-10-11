@@ -191,4 +191,51 @@ class SeoService
             'page_description' => $page_description
         ];
     }
+
+    public function getBrandViskoFilterCategorySeo(Category $category, $brand, $page, $url, $min = 0, $max = 0, $show = 20)
+    {
+        $title = config('smart-filters.title.'.$category->url);
+        $title = Str::replace('{category}', $category->name, $title);
+        if (is_object($brand)) {
+            $brandName = $brand->name;
+        } else {
+            $brandName = $brand;
+        }
+        $title = Str::replace('{brand}', $brandName, $title);
+
+        if ($page > 1) {
+            $title .= ' - страница ' . $page;
+        }
+
+        $description = config('smart-filters.description.'.$category->url);
+        $description = Str::replace('{category}', $category->name, $description);
+        $description = Str::replace('{brand}', $brandName, $description);
+        $description = Str::replace('{show}', $show, $description);
+
+        if ($page > 1) {
+            $description .= ' - страница ' . $page;
+        }
+
+        $h1 = config('smart-filters.h1.'.$category->url);
+        $h1 = Str::replace('{category}', $category->name, $h1);
+        $h1 = Str::replace('{brand}', $brandName, $h1);
+
+        if ($page > 1) {
+            $h1 .= ' - страница ' . $page;
+        }
+
+        $smartFilterText = SmartFilterText::where('url', $url)->first();
+
+        $page_description = null;
+        if($smartFilterText) {
+            $page_description = $smartFilterText->page_description;
+        }
+
+        return [
+            'title' => $title,
+            'description' => $description,
+            'h1' => $h1,
+            'page_description' => $page_description
+        ];
+    }
 }
