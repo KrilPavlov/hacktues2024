@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use Illuminate\Database\Seeder;
 
 class CategoriesUrlMapper extends Seeder
@@ -14,7 +15,7 @@ class CategoriesUrlMapper extends Seeder
     public function run()
     {
         $map = [
-            'kaski-123' => 'kaski-za-motori',
+            /*'kaski-123' => 'kaski-za-motori',
             'krosovi' => 'krosovi-kaski',
 //            '' => 'detski-kaski-za-motori',
             'shlemove' => 'kaski-shlemove',
@@ -24,7 +25,105 @@ class CategoriesUrlMapper extends Seeder
             'rakavitsi' => 'rakavitsi-za-motori',
             'ochila' => 'ochila-za-motori',
             'ogledala' => 'ogledala-za-motori',
-            'aksesoari-134' => 'aksesoari-za-motori'
+            'aksesoari-134' => 'aksesoari-za-motori'*/
+            'sedalki' => [
+                'url' => 'sedalki-za-velosipedi'
+            ],
+            'svetlini-246' => [
+                'url' => 'svetlini-za-velosipedi',
+                'name' => 'Светлини'
+            ],
+            'pedali' => [
+                'url' => 'pedali-za-velosipedi'
+            ],
+            'postavki-i-chanti' => [
+                'url' => 'chanti-za-velosipedi',
+                'name' => 'Чанти'
+            ],
+            'drazhki-138' => [
+                'name' => 'Грипове'
+            ],
+            'zaklyuchvashti-ustroystva' => [
+                'name' => 'Катинари'
+            ],
+            'drugi-aksesoari-142' => [
+                'name' => 'Аксесоари'
+            ],
+            'kaski' => [
+                'name' => 'Каски',
+                'sub' => 'ekipirovka-za-velosipedi',
+                'url' => 'kaski-za-velosipedi'
+            ],
+            'gumi-139' => [
+                'name' => 'Гуми',
+                'url' => 'gumi-za-velosipedi',
+                'sub' => 'ekipirovka-za-velosipedi'
+            ]
         ];
+
+        $newCategories = [
+            [
+                'type' => 5,
+                'name' => 'Екипировка',
+                'url' => 'ekipirovka-za-velosipedi'
+            ],
+            /*[
+                'type' => 5,
+                'name' => 'Каски',
+                'url' => 'kaski-za-velosipedi',
+                'sub' => 'ekipirovka-za-velosipedi'
+            ],*/
+            [
+                'type' => 5,
+                'name' => 'Ръкавици',
+                'url' => 'rukavici-za-velosipedi',
+                'sub' => 'ekipirovka-za-velosipedi'
+            ],
+            [
+                'type' => 5,
+                'name' => 'Наколенки',
+                'url' => 'nakolenki-za-velosipedi',
+                'sub' => 'ekipirovka-za-velosipedi'
+            ],
+            /*[
+                'type' => 5,
+                'name' => 'Гуми',
+                'url' => 'gumi-za-velosipedi',
+            ]*/
+        ];
+
+        foreach ($newCategories as $newCategory) {
+            $category = new Category;
+            $category->name = $newCategory['name'];
+            $category->url = $newCategory['url'];
+            $category->type = $newCategory['type'];
+            if (array_key_exists('sub', $newCategory)) {
+                $sub = Category::where('url', $newCategory['sub'])->first();
+                if ($sub) {
+                    $category->sub = $sub->id;
+                }
+            }
+            $category->published = 1;
+            $category->save();
+        }
+
+        foreach ($map as $categoryMap => $new) {
+            $category = Category::where('url', $categoryMap)->first();
+            if ($category) {
+                if (array_key_exists('url', $new)) {
+                    $category->url = $new['url'];
+                }
+                if (array_key_exists('name', $new)) {
+                    $category->name = $new['name'];
+                }
+                if (array_key_exists('sub', $new)) {
+                    $sub = Category::where('url', $new['sub'])->first();
+                    if ($sub) {
+                        $category->sub = $sub->id;
+                    }
+                }
+                $category->save();
+            }
+        }
     }
 }
