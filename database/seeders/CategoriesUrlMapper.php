@@ -26,7 +26,7 @@ class CategoriesUrlMapper extends Seeder
             'ochila' => 'ochila-za-motori',
             'ogledala' => 'ogledala-za-motori',
             'aksesoari-134' => 'aksesoari-za-motori'*/
-            'sedalki' => [
+            /*'sedalki' => [
                 'url' => 'sedalki-za-velosipedi'
             ],
             'svetlini-246' => [
@@ -56,24 +56,33 @@ class CategoriesUrlMapper extends Seeder
             ],
             'gumi-139' => [
                 'name' => 'Гуми',
-                'url' => 'gumi-za-velosipedi',
-                'sub' => 'ekipirovka-za-velosipedi'
+                'url' => 'gumi-za-velosipedi'
+            ]*/
+            'verigi' => [
+                'url' => 'verigi-za-kamioni'
+            ],
+            'drugi-aksesoari-114' => [
+                'url' => 'aksesoari-za-kamioni'
+            ],
+            'kalafi-za-volani-113' => [
+                'url' => 'kalafi-za-volani-za-kamioni',
+                'sub' => 'aksesoari-za-kamioni'
             ]
         ];
 
         $newCategories = [
-            [
+            /*[
                 'type' => 5,
                 'name' => 'Екипировка',
                 'url' => 'ekipirovka-za-velosipedi'
-            ],
+            ],*/
             /*[
                 'type' => 5,
                 'name' => 'Каски',
                 'url' => 'kaski-za-velosipedi',
                 'sub' => 'ekipirovka-za-velosipedi'
             ],*/
-            [
+            /*[
                 'type' => 5,
                 'name' => 'Ръкавици',
                 'url' => 'rukavici-za-velosipedi',
@@ -84,28 +93,53 @@ class CategoriesUrlMapper extends Seeder
                 'name' => 'Наколенки',
                 'url' => 'nakolenki-za-velosipedi',
                 'sub' => 'ekipirovka-za-velosipedi'
-            ],
+            ],*/
             /*[
                 'type' => 5,
                 'name' => 'Гуми',
                 'url' => 'gumi-za-velosipedi',
             ]*/
+            [
+                'type' => 3,
+                'name' => 'Огедала',
+                'url' => 'ogedala-za-kamioni',
+            ],
+            [
+                'type' => 3,
+                'name' => 'Печки и вентилатори',
+                'url' => 'pechki-i-ventilatori-za-kamioni',
+            ],
+            /*[
+                'type' => 3,
+                'name' => 'Калъфи за волани',
+                'url' => 'kalafi-za-volani-za-kamioni',
+                'sub' => 'aksesoari-za-kamioni',
+            ],*/
+            [
+                'type' => 3,
+                'name' => 'Тромби',
+                'url' => 'trombi-za-kamioni',
+                'sub' => 'aksesoari-za-kamioni',
+            ],
+            [
+                'type' => 3,
+                'name' => 'Декорации',
+                'url' => 'dekoratsii-za-kamioni',
+                'sub' => 'aksesoari-za-kamioni',
+            ],
+            [
+                'type' => 3,
+                'name' => 'Туби за гориво',
+                'url' => 'tubi-za-gorivo-183',
+                'sub' => 'aksesoari-za-kamioni',
+            ],
+            [
+                'type' => 3,
+                'name' => 'Пердета',
+                'url' => 'perdeta-za-kamioni',
+                'sub' => 'aksesoari-za-kamioni',
+            ]
         ];
-
-        foreach ($newCategories as $newCategory) {
-            $category = new Category;
-            $category->name = $newCategory['name'];
-            $category->url = $newCategory['url'];
-            $category->type = $newCategory['type'];
-            if (array_key_exists('sub', $newCategory)) {
-                $sub = Category::where('url', $newCategory['sub'])->first();
-                if ($sub) {
-                    $category->sub = $sub->id;
-                }
-            }
-            $category->published = 1;
-            $category->save();
-        }
 
         foreach ($map as $categoryMap => $new) {
             $category = Category::where('url', $categoryMap)->first();
@@ -124,6 +158,21 @@ class CategoriesUrlMapper extends Seeder
                 }
                 $category->save();
             }
+        }
+
+        foreach ($newCategories as $newCategory) {
+            $category = new Category;
+            $category->name = $newCategory['name'];
+            $category->url = $newCategory['url'];
+            $category->type = $newCategory['type'];
+            if (array_key_exists('sub', $newCategory)) {
+                $sub = Category::where('url', $newCategory['sub'])->first();
+                if ($sub) {
+                    $category->sub = $sub->id;
+                }
+            }
+            $category->published = 1;
+            $category->save();
         }
     }
 }
