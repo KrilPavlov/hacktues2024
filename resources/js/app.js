@@ -10,6 +10,13 @@ Vue.component('search-by-car', require('./components/SearchByCar').default);
 Vue.component('cart', require('./components/Cart').default)
 Vue.component('checkout-cart', require('./components/CheckoutCart').default)
 
+// import plugin
+import VueToastr from "vue-toastr";
+// use plugin
+Vue.use(VueToastr, {
+    /* OverWrite Plugin Options if you need */
+});
+
 const store = new Vuex.Store({
     state: {
         products: [],
@@ -86,6 +93,13 @@ if (document.getElementById('products-app')) {
                     .then(res => {
                         this.$store.commit('products', res.data.products)
                         this.$store.commit('total', res.data.total)
+                        this.$toastr.Add({
+                            name: 'add_to_cart_success',
+                            title: 'Продуктът беше добавен в количката.',
+                            msg: '',
+                            position: 'toast-top-center',
+                            type: 'success'
+                        });
                         // this.$store.commit('open', true)
                     })
                     .catch(err => {
