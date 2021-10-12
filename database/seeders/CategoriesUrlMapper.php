@@ -58,7 +58,7 @@ class CategoriesUrlMapper extends Seeder
                 'name' => 'Гуми',
                 'url' => 'gumi-za-velosipedi'
             ]*/
-            'verigi' => [
+            /*'verigi' => [
                 'url' => 'verigi-za-kamioni'
             ],
             'drugi-aksesoari-114' => [
@@ -67,6 +67,10 @@ class CategoriesUrlMapper extends Seeder
             'kalafi-za-volani-113' => [
                 'url' => 'kalafi-za-volani-za-kamioni',
                 'sub' => 'aksesoari-za-kamioni'
+            ]*/
+            'gabariti' => [
+                'url' => 'stopove-i-gabariti-za-kamioni',
+                'name' => 'Стопове и габарити'
             ]
         ];
 
@@ -99,7 +103,7 @@ class CategoriesUrlMapper extends Seeder
                 'name' => 'Гуми',
                 'url' => 'gumi-za-velosipedi',
             ]*/
-            [
+            /*[
                 'type' => 3,
                 'name' => 'Огедала',
                 'url' => 'ogedala-za-kamioni',
@@ -108,14 +112,14 @@ class CategoriesUrlMapper extends Seeder
                 'type' => 3,
                 'name' => 'Печки и вентилатори',
                 'url' => 'pechki-i-ventilatori-za-kamioni',
-            ],
+            ],*/
             /*[
                 'type' => 3,
                 'name' => 'Калъфи за волани',
                 'url' => 'kalafi-za-volani-za-kamioni',
                 'sub' => 'aksesoari-za-kamioni',
             ],*/
-            [
+            /*[
                 'type' => 3,
                 'name' => 'Тромби',
                 'url' => 'trombi-za-kamioni',
@@ -138,6 +142,11 @@ class CategoriesUrlMapper extends Seeder
                 'name' => 'Пердета',
                 'url' => 'perdeta-za-kamioni',
                 'sub' => 'aksesoari-za-kamioni',
+            ]*/
+            [
+                'type' => 3,
+                'name' => 'Сандъци',
+                'url' => 'sandatsi-za-kamioni'
             ]
         ];
 
