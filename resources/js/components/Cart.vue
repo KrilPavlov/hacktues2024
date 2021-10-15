@@ -51,7 +51,7 @@
                         </g>
                     </g>
                 </svg>
-                <h3>Моята количка</h3>(<p><span>{{ productsCount }} </span> Продукта)</p>
+                <p class="mx-2">Моята количка</p>(<p><span>{{ productsCount }} </span> Продукта)</p>
                 <i class="close d-block d-lg-none"></i>
             </div>
             <div class="items-container">

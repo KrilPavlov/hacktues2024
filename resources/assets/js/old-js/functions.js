@@ -334,7 +334,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if ($("a.close").length > 0 && $(document).on("click", "a.close", function () {
         var a = $(this).attr("rel");
         $("#message" + a).animate({height: "toggle", opacity: 0}, "slow", function () {
-            setCookie("message" + a, "close", 1), $(this).remove()
+            setCookie("message" + a, "close", 1)
         })
     }), $(document).on("click", "#mtype", function () {
         $(this).hasClass("open") ? ($(this).removeClass("open"), $("section.types a").not(".active,.menu").css("display", "none")) : ($(this).addClass("open"), $("section.types a").css("display", "block"))
