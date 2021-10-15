@@ -12,7 +12,7 @@ $(document).ready(function () {
   } else {
   $('.form-group input').removeClass("has-content");
   }
-  
+
   if ($('textarea').val() != "") {
     $('textarea').addClass("has-content");
   } else {
@@ -29,20 +29,20 @@ $(document).ready(function () {
   })
 
   // Form
-  $("input").keyup(function () {
+  $(".search-input input").keyup(function () {
     if ($(this).val() != "") {
       $('.autocomplete').addClass('show');
     } else {
       $('.autocomplete').removeClass('show');
     }
   })
-  
+
 
   // Input labels
   $(".form-group input, textarea").focusout(function () {
     if ($(this).val() != "") {
       $(this).addClass("has-content");
-    } else { 
+    } else {
       $(this).removeClass("has-content");
     }
   });

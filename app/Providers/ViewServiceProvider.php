@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Brand;
 use App\Models\Item;
+use App\Models\Message;
 use App\Models\Setting;
 use App\Models\Type;
 use Illuminate\Support\Facades\Cookie;
@@ -29,6 +30,20 @@ class ViewServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        View::composer('partials.header', function ($view) {
+            $now = time();
+            $message = Message::where(function ($query) use ($now) {
+                $query->where('fdate', '<=', $now)
+                    ->where('tdate', '>=', $now);
+            })->orWhere(function($query) {
+                $query->whereNull('fdate')
+                    ->whereNull('tdate');
+            })->inRandomOrder()
+                ->first();
+
+            $view->with('message', $message);
+        });
+
         View::composer('partials.header', function ($view) {
             $types = Type::published()->orderBy('sort')->with('parentCategories.children')->get();
             $phones = Setting::where('name', 'phone')->first();

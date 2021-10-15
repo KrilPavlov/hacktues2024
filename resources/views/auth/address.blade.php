@@ -88,7 +88,9 @@
                 @foreach($billings as $billing)
                     <strong>Фирма: </strong>{{ $billing->company }}<br>
                     <strong>ЕИК: </strong>{{ $billing->vat }}<br><br>
-                    <strong>Област: </strong>{{ $billing->stateRelation->name }}<br>
+                    @if($billing->stateRelation)
+                        <strong>Област: </strong>{{ $billing->stateRelation->name }}<br>
+                    @endif
                     <strong>Населено място: </strong>{{ $billing->city }}<br>
                     <strong>Пощенски код: </strong>{{ $billing->zip }}<br>
                     <strong>Адрес: </strong>{{ $billing->address }}<br>
@@ -101,7 +103,9 @@
             <article>
                 <div class="h3">Адреси за доставка</div>
                 @foreach($shippings as $shipping)
+                    @if($shipping->stateRelation)
                     <strong>Област: </strong>{{ $shipping->stateRelation->name }}<br>
+                    @endif
                     <strong>Населено място: </strong>{{ $shipping->city }}<br>
                     <strong>Пощенски код: </strong>{{ $shipping->zip }}<br>
                     <strong>Адрес: </strong>{{ $shipping->address }}<br>

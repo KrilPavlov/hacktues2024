@@ -5,9 +5,9 @@ main
       .container
         padding: 0 2rem !important
 
-.h1 
+.h1
   font-size: 6rem !important
-.h2 
+.h2
   font-size: 3.5rem !important
 a:focus
   text-decoration: none !important
@@ -40,22 +40,22 @@ body::-webkit-scrollbar-thumb
 .cat-scroll::-webkit-scrollbar-thumb
   background-color: $primary
 
-body.open-dropdown, body.open-dropdown-m, html.open-dropdown, html.open-dropdown-m 
+body.open-dropdown, body.open-dropdown-m, html.open-dropdown, html.open-dropdown-m
   overflow-y: hidden
-  main, header, footer, section.newsletter, section.bottom 
+  main, header, footer, section.newsletter, section.bottom
     padding-right: 0.6rem
     @include media-md
       padding-right: 0
 
-.cat-btn 
+.cat-btn
   i
-    pointer-events: none 
+    pointer-events: none
 
-html 
-  scroll-behavior: smooth 
+html
+  scroll-behavior: smooth
 
-#fb-root 
-  height: 0 
+#fb-root
+  height: 0
 
 .toast-container.toast-bottom-center>div, .toast-container.toast-top-center>div
   width: 38rem !important
@@ -65,5 +65,65 @@ html
 
 .toast-title
   font-size: 1.6rem !important
-  @include media-sm 
+  @include media-sm
     font-size: 1.5rem !important
+
+div.message
+    width: -moz-calc(100% - 40px)
+    width: -webkit-calc(100% - 40px)
+    width: -o-calc(100% - 40px)
+    width: calc(100% - 40px)
+    min-height: 20px
+    position: relative
+    font-size: 14px
+    color: #FFF
+    text-decoration: none
+    line-height: 40px
+    text-align: center
+    padding: 0 30px 0 10px
+    margin: 0
+div.message
+    a
+        display: block
+        position: relative
+        padding: 0
+        margin: 0
+        z-index: 1
+
+div.message
+    p
+        display: block
+        line-height: 16px
+        padding: 10px 0
+
+div.message
+    a.close
+        width: 20px
+        height: 20px
+        display: block
+        position: absolute
+        right: 10px
+        top: 50%
+        background-color: #000
+        font-size: 20px
+        color: #FFF
+        text-decoration: none
+        font-weight: 700
+        line-height: 20px
+        vertical-align: middle
+        padding: 0
+        margin: -10px 0 0
+        z-index: 99
+        cursor: pointer
+        -webkit-transition: all .3s ease-in-out
+        -moz-transition: all .3s ease-in-out
+        -o-transition: all .3s ease-in-out
+        transition: all .3s ease-in-out
+div.message
+    a.close:hover
+        background-color: #FFF
+        color: #000
+        text-decoration: none
+div.message
+    a.close:before
+        content: "×"

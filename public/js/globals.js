@@ -34,7 +34,7 @@ $(document).ready(function () {
     $('.lazy').Lazy();
   }); // Form
 
-  $("input").keyup(function () {
+  $(".search-input input").keyup(function () {
     if ($(this).val() != "") {
       $('.autocomplete').addClass('show');
     } else {

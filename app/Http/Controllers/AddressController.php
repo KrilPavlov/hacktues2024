@@ -36,7 +36,7 @@ class AddressController extends Controller
             $address = new UserShipping;
         }
 
-        $address->user()->associate(Auth::user());
+        $address->userRelation()->associate(Auth::user());
         $address->state = $request->state;
         $address->city = $request->city;
         $address->zip = $request->zip;
