@@ -13,7 +13,7 @@
                     <li><a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
-                    <li><a href="{{ route('profile') }}">Профил</a>
+                    <li><a href="{{ route('login') }}">Профил</a>
                         <p></p>
                     </li>
                     <li>Лични данни</li>

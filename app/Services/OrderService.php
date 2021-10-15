@@ -31,7 +31,7 @@ class OrderService
         } else {
             $orderItem->type = null;
         }
-        $orderItem->price = $cartProduct->subtotal;
+        $orderItem->price = $cartProduct->price;
         $orderItem->save();
     }
 }

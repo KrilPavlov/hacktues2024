@@ -2350,7 +2350,7 @@ __webpack_require__.r(__webpack_exports__);
       return this.$store.state.total;
     },
     productsCount: function productsCount() {
-      return Object.keys(this.products).length;
+      return this.$store.state.productsCount;
     }
   },
 
@@ -2418,6 +2418,7 @@ __webpack_require__.r(__webpack_exports__);
       this.$store.commit('total', res.data.total);
       this.$store.commit('tax', res.data.tax);
       this.$store.commit('weight', res.data.weight);
+      this.$store.commit('productsCount', res.data.productsCount);
     }
   }
 });
@@ -35733,7 +35734,8 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__.default.Store({
     products: [],
     total: 0,
     tax: 0,
-    weight: 0
+    weight: 0,
+    productsCount: 0
   },
   mutations: {
     products: function products(state, _products) {
@@ -35747,6 +35749,9 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__.default.Store({
     },
     weight: function weight(state, _weight) {
       state.weight = _weight;
+    },
+    productsCount: function productsCount(state, _productsCount) {
+      state.productsCount = _productsCount;
     }
   }
 });
@@ -35801,6 +35806,8 @@ if (document.getElementById('products-app')) {
           _this.$store.commit('products', res.data.products);
 
           _this.$store.commit('total', res.data.total);
+
+          _this.$store.commit('productsCount', res.data.productsCount);
 
           _this.$toastr.Add({
             name: 'add_to_cart_success',

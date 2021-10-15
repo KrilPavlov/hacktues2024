@@ -107,7 +107,7 @@
                 @if($order->payment == 2)
                     <strong>Банка: </strong>{{ config('website.bank') }}<br />
                     <strong>IBAN: </strong>{{ config('website.iban') }}<br />
-                    <strong>BIC код: </strong>{{ config('website.boc') }}<br />
+                    <strong>BIC код: </strong>{{ config('website.bic') }}<br />
                     <strong>Титуляр: </strong>{{ config('website.company') }}<br />
                     <br />Необходимо е да посочите номера на поръчката като основание на плащането.<br />След като извършите плащането, моля изпратете e-mail на адрес <a href="mailto:{{ $email }}">{{ $email }}</a> с информации за <strong>Вашите имена / Банка / Стойност / Номер на поръчката</strong>
                 @endif

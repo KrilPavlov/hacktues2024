@@ -22,7 +22,8 @@ const store = new Vuex.Store({
         products: [],
         total: 0,
         tax: 0,
-        weight: 0
+        weight: 0,
+        productsCount: 0
     },
     mutations: {
         products: function (state, products) {
@@ -36,6 +37,9 @@ const store = new Vuex.Store({
         },
         weight: function (state, weight) {
             state.weight = weight
+        },
+        productsCount: function (state, productsCount) {
+            state.productsCount = productsCount
         }
     }
 })
@@ -93,6 +97,7 @@ if (document.getElementById('products-app')) {
                     .then(res => {
                         this.$store.commit('products', res.data.products)
                         this.$store.commit('total', res.data.total)
+                        this.$store.commit('productsCount', res.data.productsCount)
                         this.$toastr.Add({
                             name: 'add_to_cart_success',
                             title: 'Продуктът беше добавен в количката.',

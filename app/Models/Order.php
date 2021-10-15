@@ -50,6 +50,11 @@ class Order extends Model
         return $this->hasMany(OrderItem::class, 'order');
     }
 
+    public function deliveryRelation()
+    {
+        return $this->belongsTo(Delivery::class, 'delivery');
+    }
+
     // Helper functions
     public function getClientNameHtml()
     {
@@ -99,5 +104,11 @@ class Order extends Model
         }
 
         return null;
+    }
+
+    public function getVat()
+    {
+        $vatvalue = ($this->amount/100)*20;
+        return $vatvalue;
     }
 }

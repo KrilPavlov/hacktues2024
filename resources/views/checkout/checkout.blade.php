@@ -222,7 +222,7 @@
                                 <p>Доставка:</p>
                                 <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
                             </div>
-                            <p class="sm-text">Доставка до адрес от Speedy </p>
+                            <p class="sm-text">@{{ selected_delivery_method_object.name }} </p>
                         </div>
                         <div class="vat">
                             <p>ДДС 20% (включено):</p>
@@ -253,7 +253,7 @@
                                 <p>Доставка:</p>
                                 <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
                             </div>
-                            <p class="sm-text">Доставка до адрес от Speedy </p>
+                            <p class="sm-text">@{{ selected_delivery_method_object.name }}</p>
                         </div>
                         <div class="vat">
                             <p>ДДС 20% (включено):</p>

@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Delivery;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class ProfileOrderController extends Controller
 {
@@ -23,5 +25,14 @@ class ProfileOrderController extends Controller
     public function show(Order $order)
     {
         return view('auth.purchase', compact("order"));
+    }
+
+    public function downloadPdf(Order $order)
+    {
+        if (Auth::check() && $order->user != Auth::id()) {
+            abort(403);
+        }
+
+        return Storage::disk('pdfs')->download('pdfs/'.$order->file);
     }
 }

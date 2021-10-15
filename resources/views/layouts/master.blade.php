@@ -51,7 +51,9 @@
     <meta name="yandex-verification" content="8e3cc3c71181bdfb" />
     <meta name="google-site-verification" content="mDCWCYkEY4Zw_sU0A4x4_zRH4gguEzkHiwSHn7tPjzM" />
 
-    <link rel="canonical" href="{{ url()->current() }}" />
+    @section('canonical')
+        <link rel="canonical" href="{{ url()->current() }}" />
+    @show
     <link rel="alternate" href="{{ url()->current() }}" hreflang="bg-bg" />
     <link rel="alternate" href="{{ url()->current() }}" hreflang="x-default" />
     <link rel="SHORTCUT ICON" href="{{ asset('Images/Icons/favicon.ico') }}" />
