@@ -66,6 +66,7 @@ class CartController extends Controller
         $weight = round($this->getTotalWeight(), 2);
 
         return [
+            'productsCount' => Cart::count(),
             'products' => Cart::content(),
             'total' => Cart::total(),
             'tax' => $vat,

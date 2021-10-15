@@ -398,7 +398,9 @@ class ItemController extends Controller
 
         $altCount = 1;
 
-        return view('items.search', compact("items", "showOptions", "show", "listType", "altCount", "sort", "sortOptions", "categories", "page", "pages", "allPages", "filterBrands", "filterModels", "filterRating", "filterAdditional", "additionalFilters", "manufacturers", "brands", "models", "query"));
+        $canonical = false;
+
+        return view('items.search', compact("items", "showOptions", "show", "listType", "altCount", "sort", "sortOptions", "categories", "page", "pages", "allPages", "filterBrands", "filterModels", "filterRating", "filterAdditional", "additionalFilters", "manufacturers", "brands", "models", "query", "canonical"));
     }
 
     /**

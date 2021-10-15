@@ -7,7 +7,7 @@ export default {
             return this.$store.state.total
         },
         productsCount: function() {
-            return Object.keys(this.products).length
+            return this.$store.state.productsCount
         }
     },
     /*watch: {
@@ -75,6 +75,7 @@ export default {
             this.$store.commit('total', res.data.total)
             this.$store.commit('tax', res.data.tax)
             this.$store.commit('weight', res.data.weight)
+            this.$store.commit('productsCount', res.data.productsCount)
         }
     }
 }

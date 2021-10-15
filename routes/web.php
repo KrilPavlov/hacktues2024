@@ -91,6 +91,7 @@ Route::get('/garage', function () {
 })->name('garage');
 Route::get('/profil/porachki', [ProfileOrderController::class, 'index'])->name('profile.orders');
 Route::get('/profil/porachki/{order}', [ProfileOrderController::class, 'show'])->name('profile.orders.show');
+Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('profile.orders.pdf');
 
 Route::post('/items/{item}/review', [ReviewController::class, 'store'])->name('reviews.store');
 Route::post('/items/like', [FavoriteController::class, 'like'])->name('item.like');

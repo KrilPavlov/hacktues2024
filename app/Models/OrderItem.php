@@ -24,6 +24,32 @@ class OrderItem extends Model
         return $this->itemRelation->name;
     }
 
+    public function getItemOptionsArray()
+    {
+        $options = [];
+
+        if ($this->type) {
+            $type = unserialize($this->type);
+
+            $types = ItemType::whereIn('id', $type)->get();
+
+            foreach ($types as $itemType) {
+                $option = [];
+                if ($itemType->class == 1) {
+                    $option['type'] = 'Цвят';
+                } else {
+                    $option['type'] = $itemType->value;
+                }
+
+                $option['name'] = $itemType->name;
+
+                $options[] = $option;
+            }
+        }
+
+        return $options;
+    }
+
     public function getItemOptions()
     {
         $string = '';
@@ -47,6 +73,11 @@ class OrderItem extends Model
         }
 
         return $string;
+    }
+
+    public function getPrice()
+    {
+        return number_format($this->price, 2);
     }
 
     public function getTotalPrice()

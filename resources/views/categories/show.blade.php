@@ -345,7 +345,9 @@
 			</article>
 			<div class="cleall"></div>
 
-			<div class="categorydescription height cut" data-button="morecatdesc" data-height="450">{!! $page_description !!}</div>
+			@if($page == 1)
+                <div class="categorydescription height cut" data-button="morecatdesc" data-height="450">{!! $page_description !!}</div>
+            @endif
 			<a id="morecatdesc" class="button max" style="display: block;"><span class="show-mes show">Виж още</span><span class="hide-mes">Скрий</span></a>
 		</span>
 	</section>

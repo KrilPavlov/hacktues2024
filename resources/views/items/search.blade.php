@@ -1,5 +1,7 @@
 @extends('layouts.master')
 
+@section('canonical')@endsection
+
 @section('content')
     <!-- Header css -->
     <link rel="stylesheet" href="{{ asset('css/category.css') }}">

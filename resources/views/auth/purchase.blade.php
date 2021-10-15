@@ -13,7 +13,7 @@
 					<li><a href="{{ route('home') }}">Начало</a>
 						<p></p>
 					</li>
-					<li><a href="{{ route('profile') }}">Профил</a>
+					<li><a href="{{ route('login') }}">Профил</a>
 						<p></p>
 					</li>
 					<li><a href="{{ route('profile.orders') }}">Поръчки и връщания</a>
@@ -25,7 +25,13 @@
 		</div>
 		<span class="count">
 			<h1>
-				<strong>Вашите </strong>поръчки<a id="print" class="btn">разпечатай</a><a href="https://maxauto24.com/profil/porachki/129749612/iztegli/" class="download"><em></em>Запази като <strong>PDF</strong></a>
+				<strong>Вашите </strong>поръчки
+                <a id="print" onclick="window.print()" class="btn">разпечатай</a>
+                @if(!empty($order->file))
+                <a href="{{ route('profile.orders.pdf', $order->number) }}" class="download">
+                    <em></em>Запази като <strong>PDF</strong>
+                </a>
+                @endif
 			</h1>
 		</span>
 	</section>
@@ -100,37 +106,77 @@
             </article>
 			<article>
 				<div class="h4">Данни за доставка</div>
-                <strong>До офис на EKONT: </strong><br>
-                СОФИЯ - МЛАДОСТ 1 (ЖК), гр. СОФИЯ жк МЛАДОСТ 1 бл. 12А МАГАЗИН 14, СТОЛИЧНА, СОФИЯ (СТОЛИЦА)<br><br>
-                <hr>
+                @if(empty(unserialize($order->shipping->office)['name']))
+                    @if(!empty($order->shipping->stateRelation))
+                        <strong>Област:</strong> {{ $order->shipping->stateRelation->name }} <br>
+                    @endif
+                    @if(!empty($order->shipping->city))
+                        <strong>Населено място:</strong> {{ $order->shipping->city }} <br>
+                    @endif
+                    @if(!empty($order->shipping->zip))
+                        <strong>Пощенски код:</strong> {{ $order->shipping->zip }} <br><br>
+                    @endif
+                    @if(!empty($order->shipping->address))
+                        <strong>Адрес:</strong> {{ $order->shipping->address }} <br><br>
+                        <hr>
+                    @endif
+                @else
+                    <strong>До офис на {{ $order->delivery->type == 1 ? 'EKONT' : 'Speedy' }}: </strong><br>
+                    {{ unserialize($order->shipping->office)['name'] }}<br><br>
+                    <hr>
+                @endif
+
                 <div class="h5">Тип на доставка: </div><br>
-				<strong>Speedy до офис</strong><br>
-                Вашата поръчка трябва да пристигне до 1-2 работни дни след извършване на плащането.<br><br>
-                Може да проследите пратката на страницата на доставчика: <a href="https://www.speedy.bg/bg/track-shipment?shipmentNumber=61449162426" target="_blank">Speedy</a><br>Н
-                омер за проследяване: <strong>61449162426</strong>
+                <strong>{{ $order->deliveryRelation->name }}</strong><br>
+                @if(!empty($order->deliveryRelation->time))
+                    Вашата поръчка трябва да пристигне до {{ $order->deliveryRelation->time }} работни дни след извършване на плащането.
+                @endif
+                @if(!empty($order->tracking))
+                    @if($order->deliveryRelation->courier == 1 || $order->courier == 1)
+                        <br><br> Може да проследите пратката на страницата на доставчика: <a href="https://www.econt.com/services/track-shipment" target="_blank">EKONT</a><br>
+                    @elseif($order->deliveryRelation->courier == 2 || $order->courier == 2)
+                        <br><br>
+                        Може да проследите пратката на страницата на доставчика: <a href="https://www.speedy.bg/bg/track-shipment?shipmentNumber={{ $order->tracking }}" target="_blank">Speedy</a><br>
+                    @endif
+                        Номер за проследяване: <strong>{{ $order->tracking }}</strong>
+                @endif
+
             </article>
 			<div class="clear"></div>
 			<div class="h4">Закупени продукти</div>
 
 			<table width="100%" border="0" cellpadding="0" cellspacing="0">
-				<tbody><tr>
+				<tbody>
+                <tr>
 					<th align="left" valign="middle" class="trci1">Наименование на продукта</th>
 					<th width="90px" align="center" valign="middle" class="trci2">Цена</th>
 					<th width="50px" align="center" valign="middle" class="trci3">Количество</th>
 					<th width="100px" align="center" valign="middle" class="trci4">Крайна цена</th>
-				</tr><tr>
-						<td align="left" valign="middle" class="trci1">
-							<a href="https://maxauto24.com/pr-avarien-komplekt-za-mps-s-vazhe-0312/"><img width="120px" height="120px" alt="Вашите  поръчки" title="Вашите  поръчки - MaxAuto24.com" class="lazy" src="https://maxauto24.com/Images/Items/Small/35331.jpg" style=""><div class="h5">Авариен комплект за МПС с въже 0312</div>Код: <em>03028</em><div class="clear"></div>
-							</a>
-						</td>
-						<td align="center" valign="middle" class="trci2">31.99 лв.</td>
-						<td align="center" valign="middle" class="trci3">1</td>
-						<td align="center" valign="middle" class="trci4">31.99 лв.</td>
-					</tr></tbody></table>
+				</tr>
+                @foreach($order->itemsRelation as $item)
+                <tr>
+                    <td align="left" valign="middle" class="trci1">
+                        <a href="{{ route('items.show', $item->itemRelation->url) }}">
+                            <img width="120px" height="120px" alt="Вашите поръчки" title="Вашите  поръчки - MaxAuto24.com" class="lazy" src="{{ asset('Images/Items/Small/'.$item->itemRelation->getImage()) }}">
+                            <div class="h5">{{ $item->getItemName() }}</div>
+                            @if(!empty($item->itemRelation->code))Код: <em>{{ $item->itemRelation->code }}</em> @endif
+                            @foreach($item->getItemOptionsArray() as $option)
+                                <br> {{ $option['type'] }} <em>{{ $option['name'] }}</em>
+                            @endforeach
+                            <div class="clear"></div>
+                        </a>
+                    </td>
+                    <td align="center" valign="middle" class="trci2">{{ $item->getPrice() }} лв.</td>
+                    <td align="center" valign="middle" class="trci3">{{ $item->quantity }}</td>
+                    <td align="center" valign="middle" class="trci4">{{ $item->getTotalPrice() }} лв.</td>
+                </tr>
+                @endforeach
+                </tbody></table>
 			<span class="total">
-				<strong>Обща сума</strong>31.99 лв.<br><strong>Доставка</strong>4.50 лв.<br>
-				<strong>ДДС 20% (включено)</strong>7.30 лв.<br><br>
-				<strong>Тотал</strong>36.49 лв.
+				<strong>Обща сума</strong>{{ $order->getProductsTotal() }} лв.<br>
+                <strong>Доставка</strong>{{ number_format($order->deliveryRelation->price, 2) }} лв.<br>
+				<strong>ДДС 20% (включено)</strong>{{ number_format($order->getVat(), 2) }} лв.<br><br>
+				<strong>Тотал</strong>{{ number_format($order->amount, 2) }} лв.
 			</span>
 			<div class="cleall"></div>
 		</span>
