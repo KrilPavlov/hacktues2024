@@ -9623,8 +9623,13 @@ header nav .hover-con-cat {
   z-index: 9;
 }
 header nav .hover-con-cat .cat-scroll {
-  height: 75vh;
+  height: auto;
   overflow-y: scroll;
+}
+@media (max-width: 1600px) {
+  header nav .hover-con-cat .cat-scroll {
+    height: 70vh;
+  }
 }
 @media (max-width: 576px) {
   header nav .hover-con-cat .cat-scroll {
