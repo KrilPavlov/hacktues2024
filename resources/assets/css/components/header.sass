@@ -526,8 +526,10 @@ header
             display: none
             z-index: 9
             .cat-scroll
-                height: 75vh
+                height: auto
                 overflow-y: scroll
+                @include media-xxl
+                    height: 70vh
                 @include media-sm
                     height: 80vh
             .category
