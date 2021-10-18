@@ -35,7 +35,7 @@
             <div class="slider hero">
                 <div>
                     <div class="image-container">
-                        <img src="{{ asset('Images/slider-image.jpg') }}" alt="Hero image">
+                        <img src="{{ asset('images/slider-image.jpg') }}" alt="Hero image">
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
@@ -46,7 +46,7 @@
                 </div>
 <!--                <div>
                     <div class="image-container">
-                        <img src="{{ asset('Images/slider-image.jpg') }}" alt="Hero image">
+                        <img src="{{ asset('images/slider-image.jpg') }}" alt="Hero image">
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
@@ -57,7 +57,7 @@
                 </div>
                 <div>
                     <div class="image-container">
-                        <img src="{{ asset('Images/slider-image.jpg') }}" alt="Hero image">
+                        <img src="{{ asset('images/slider-image.jpg') }}" alt="Hero image">
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
