@@ -2,7 +2,7 @@
 @if(!empty($message->link))
 <a href="{{ $message->link }}" style="color:#ffffff;">
 @endif
-    <p>{!! $message->text !!}</p>
+  <p>{!! $message->text !!}</p>
 @if(!empty($message->link))
 </a>
 @endif
