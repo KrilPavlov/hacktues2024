@@ -131,7 +131,7 @@ Route::get('/deliveries', [DeliveryController::class, 'getDeliveries'])->name('d
 Route::get('/deliveries/speedy-offices', [DeliveryController::class, 'getSpeedyOffices'])->name('deliveries.speedy-offices');
 Route::get('/deliveries/ekont-offices', [DeliveryController::class, 'getEkontOffices'])->name('deliveries.ekont-offices');
 Route::post('/porachvane/deliveries', [CheckoutController::class, 'deliveries'])->name('checkout.deliveries');
-Route::post('/borica-pay', [BoricaController::class, 'pay'])->name('borica-pay');
+Route::post('/porachvane/9', [BoricaController::class, 'pay'])->name('borica-pay');
 
 Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufacturers.index');
 Route::get('/proizvoditeli/{brand}', [BrandController::class, 'show'])->name('manufacturers.show');
