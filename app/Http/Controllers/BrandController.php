@@ -14,6 +14,7 @@ class BrandController extends Controller
 
     public function show(Brand $brand)
     {
-        return view('manufacturers.show', compact("brand"));
+        $altCount = 1;
+        return view('manufacturers.show', compact("brand", "altCount"));
     }
 }
