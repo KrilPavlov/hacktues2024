@@ -31,7 +31,7 @@
     <meta name="owner" content="{{ config('app.name') }}" />
     <meta name="rating" content="general" />
     <meta name="audience" Content="all" />
-    <meta name="robots" content="{{ app()->environment() == 'prod' ? 'index' : 'noindex' }}, follow" />
+    <meta name="robots" content="{{ app()->environment() == 'production' ? 'index' : 'noindex' }}, follow" />
     <meta name="revisit-after" content="7 days" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="{{ '@'.config('app.name') }}" />
@@ -86,6 +86,7 @@
     </script>
 
     @stack('head_scripts')
+    <script>fbq("track", "PageView");</script>
 </head>
 
 <body>
