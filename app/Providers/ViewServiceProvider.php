@@ -30,7 +30,7 @@ class ViewServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        View::composer('partials.header', function ($view) {
+        View::composer('partials.messages', function ($view) {
             $now = time();
             $message = Message::where(function ($query) use ($now) {
                 $query->where('fdate', '<=', $now)

@@ -183,7 +183,11 @@
                     @foreach($type->parentCategories as $category)
                     <div class="category">
                         <div class="cat-btn">
-                            <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}</a>
+                            @if($category->url == 'tubi' && $type->name == 'Камиони')
+                                <a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $category->name }}</a>
+                            @else
+                                <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}</a>
+                            @endif
                             @if($category->header_icon)
                                 <div class="icon-cont">
                                     <img src="{{ asset('icons/'.$category->header_icon) }}" alt="Arrow">
@@ -207,7 +211,7 @@
                     <div class="image-container">
                         <a href="javasript:;">
                             <img src="{{ asset('Images/add.jpg') }}" alt="Add">
-                        </a> 
+                        </a>
                     </div>
                     <div class="image-container">
                         <a href="javasript:;">
