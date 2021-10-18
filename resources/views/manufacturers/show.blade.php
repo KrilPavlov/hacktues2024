@@ -23,7 +23,7 @@
 				<div class="info">
                     <img width="170px" height="95px" alt="Производител {{ $brand->name }} - {{ $altCount }}" title="Производител {{ $brand->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Brands/'.$brand->image) }}" style="">
                     <div class="name">{{ $brand->name }}</div>
-                    <p>{{ $brand->text }}</p>
+                    <p>{!! $brand->text !!}</p>
                     <div class="clear"></div>
 				</div>
                 @include('partials.products.sorting')
