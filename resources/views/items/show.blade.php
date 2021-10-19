@@ -324,7 +324,7 @@
                     </span>
                 </div>
                 <div class="bx-wrapper" style="max-width: 632px;">
-                    <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: 466px;">
+                    <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: auto;">
                         <ul class="new" style="width: 6215%; position: relative; transition-duration: 0s; transform: translate3d(-632px, 0px, 0px);">
                             @foreach($bestSellers as $bestSeller)
                             <li style="float: left; list-style: none; position: relative; width: 300px; max-width: 316px" aria-hidden="true">
