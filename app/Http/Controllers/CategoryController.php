@@ -839,9 +839,9 @@ class CategoryController extends Controller
         $routeParams = ['category' => $category->url];
 
         if ($brand) {
-            $routeParams['brand'] = $brand->url;
+            $routeParams['brand_slug'] = $brand->url;
         } else {
-            $routeParams['brand'] = $viskozitet;
+            $routeParams['brand_slug'] = $viskozitet;
         }
         $viewBrand = $brand;
         if ($brand && $viskozitet) {

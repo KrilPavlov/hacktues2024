@@ -1,11 +1,11 @@
 <div class="checkbox">
     @php
         $manufacturerParams = $routeParams;
-        $manufacturerParams['brand'] = $manufacturer->url;
+        $manufacturerParams['brand_slug'] = $manufacturer->url;
 
         if (isset($viskozitet) && $viskozitet) {
             $manufacturerParams['viskozitet'] = $viskozitet;
-            $rootUrl = route('categories.show.brand-visko', ['category' => $category->url, 'brand' => $viskozitet]);
+            $rootUrl = route('categories.show.brand-visko', ['category' => $category->url, 'brand_slug' => $viskozitet]);
         } else {
             $rootUrl = route('categories.show', [$category->url]);
         }
