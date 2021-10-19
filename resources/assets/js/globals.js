@@ -702,9 +702,12 @@ $(document).ready(function () {
     
     $('#close-cookie').click(function() {
       $('#cookieAlert').removeClass('show');
+      $('main').removeClass('cookie');
     })
     
     var cookieAlert = document.querySelector(".cookiealert");
+    var mainClass = document.querySelector("main.cookie");
+
     var acceptMessage = document.querySelector(".acceptcookies");
     
     if (!cookieAlert) {
@@ -716,6 +719,7 @@ $(document).ready(function () {
     // Show the alert if we cant find the "acceptCookies" cookie
     if (!getCookie("acceptMessage")) {
         cookieAlert.classList.add("show");
+        mainClass.classList.add("cookie");
     }
     
     // When clicking on the agree button, create a 1 year
@@ -723,6 +727,7 @@ $(document).ready(function () {
     acceptMessage.addEventListener("click", function () {
         setCookie("acceptMessage", true, 365);
         cookieAlert.classList.remove("show");
+        mainClass.classList.remove("cookie");
     
         // dispatch the accept event
         window.dispatchEvent(new Event("cookieAlertAccept"))

@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
 <link rel="stylesheet" href="{{ asset('css/about.css') }}">
 
-<main>
+<main class="cookie">
     <section class="headline about-us">
         <div class="breadcrumbs">
             <span class="count">
