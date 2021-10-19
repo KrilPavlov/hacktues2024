@@ -138,7 +138,6 @@ class ItemService
                     ->whereIn('items_types.value', $values)
                     ->whereIn('items_types.name', $filterAdditionalValues);
             })
-            ->groupBy('items.id')
             ->count();
         $allPages = ceil($itemsOnPages / $show);
 
