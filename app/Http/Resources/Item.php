@@ -24,7 +24,7 @@ class Item extends JsonResource
             'image' => $this->getImage(),
             'name' => $this->name,
             'url' => route('items.show', $this->url),
-            'price' => $this->price,
+            'price' => $this->getFinalPrice(),
             'code' => $this->code,
             'category' => $category,
             'has_options' => ($this->hasTypes() || $this->hasColors()),
