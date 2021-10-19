@@ -174,12 +174,12 @@ class ItemService
             })
             ->when(Cookie::has('fprice'), function($query) {
                 return $query->where(function($query) {
-                    $query->selectRaw('COALESCE(promo,price)');
+                    $query->selectRaw('COALESCE(promo,items.price)');
                 }, '>=', Cookie::get('fprice'));
             })
             ->when(Cookie::has('tprice'), function($query) {
                 return $query->where(function($query) {
-                    $query->selectRaw('COALESCE(promo,price)');
+                    $query->selectRaw('COALESCE(promo,items.price)');
                 }, '<=', Cookie::get('tprice'));
             })
             ->groupBy('items.id')

@@ -708,7 +708,7 @@ $(document).ready(function () {
       $('#cookieAlert').removeClass('show');
     })
 
-    var cookieAlert = document.querySelector(".cookiealert");
+    /*var cookieAlert = document.querySelector(".cookiealert");
     var acceptMessage = document.querySelector(".acceptcookies");
 
     if (!cookieAlert) {
@@ -730,17 +730,17 @@ $(document).ready(function () {
 
         // dispatch the accept event
         window.dispatchEvent(new Event("cookieAlertAccept"))
-    });
+    });*/
 
     // Cookie functions from w3schools
-    function setCookie(cname, cvalue, exdays) {
+    /*function setMsgCookie(cname, cvalue, exdays) {
         var d = new Date();
         d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
         var expires = "expires=" + d.toUTCString();
         document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
     }
 
-    function getCookie(cname) {
+    function getMsgCookie(cname) {
         var name = cname + "=";
         var decodedCookie = decodeURIComponent(document.cookie);
         var ca = decodedCookie.split(';');
@@ -754,6 +754,6 @@ $(document).ready(function () {
             }
         }
         return "";
-    }
+    }*/
 
     })
