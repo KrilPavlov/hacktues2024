@@ -12,7 +12,7 @@
 <!-- Header css -->
 <link rel="stylesheet" href="{{ asset('css/category.css') }}">
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
-<main>
+<main class="cookie">
 
     @if($category->children->count())
 	<!-- main category header  -->

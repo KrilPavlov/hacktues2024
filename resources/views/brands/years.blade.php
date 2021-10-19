@@ -12,7 +12,7 @@
 <!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
 <link rel="stylesheet" href="{{ asset('css/brands.css') }}">
-<main>
+<main class="cookie">
     <section class="headline brands">
         <div class="breadcrumbs">
             <span class="count">

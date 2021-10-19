@@ -44,7 +44,7 @@
     }
 </script>
 
-<main>
+<main class="cookie">
     <section class="headline">
         <div class="breadcrumbs">
             <span class="count">

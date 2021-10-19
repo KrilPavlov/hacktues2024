@@ -4,7 +4,7 @@
 <!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/page404.css') }}">
 
-<main>
+<main class="cookie">
 <section class="page e404">
     <span class="count">
         <div class="error">
