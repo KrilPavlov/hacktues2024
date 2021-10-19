@@ -138,6 +138,7 @@ class ItemService
                     ->whereIn('items_types.value', $values)
                     ->whereIn('items_types.name', $filterAdditionalValues);
             })
+            ->groupBy('items.id')
             ->count();
         $allPages = ceil($itemsOnPages / $show);
 
@@ -182,6 +183,7 @@ class ItemService
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
             })
+            ->groupBy('items.id')
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
