@@ -703,6 +703,14 @@ $(document).ready(function () {
     })
 
     // Cookies
+if (!$('#cookieAlert')) {
+    $('main').removeClass('cookie');
+}
+
+    $('#close-cookie').click(function() {
+        $('#cookieAlert').removeClass('show');
+        $('main').removeClass('cookie');
+    })
 
     /*$('#close-cookie').click(function() {
       $('#cookieAlert').removeClass('show');
