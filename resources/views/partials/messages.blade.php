@@ -2,7 +2,7 @@
     @php
         $color = unserialize($message->color);
     @endphp
-    <div id="cookieAlert" class="message cookies cookiealert" style="color:{{ $color['color'] }}; background-color:{{ $color['background'] }};">
+    <div id="cookieAlert" class="message cookies cookiealert show" style="color:{{ $color['color'] }}; background-color:{{ $color['background'] }};">
         @if(!empty($message->link))
             <a href="{{ $message->link }}" style="color:#ffffff;">
                 @endif
