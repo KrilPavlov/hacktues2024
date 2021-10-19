@@ -168,7 +168,7 @@ Route::group(['prefix' => TypesHelper::setType()], function() {
 
     // Brand and viskozitet
     Route::get('/{category}/{brand}/{viskozitet?}', [CategoryController::class, 'showBrandViskoFilter'])->where('category', implode('|', config('smart-filters.brand-visko')))->name('categories.show.brand-visko');
-    Route::get('/{category}/{brand}/stranitsa/{page}', [CategoryController::class, 'showBrandViskoFilter'])->where('category', implode('|', config('smart-filters.brand-visko')))->name('categories.show.brand.page');
+    Route::get('/{category}/{brand_slug}/stranitsa/{page}', [CategoryController::class, 'showBrandViskoFilter'])->where('category', implode('|', config('smart-filters.brand-visko')))->name('categories.show.brand.page');
     Route::get('/{category}/{brand}/{viskozitet}/stranitsa/{page}', [CategoryController::class, 'showBrandViskoFilter'])->where('category', implode('|', config('smart-filters.brand-visko')))->name('categories.show.brand-visko.page');
 
     // Size
