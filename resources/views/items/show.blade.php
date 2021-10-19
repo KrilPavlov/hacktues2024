@@ -46,7 +46,7 @@
         "url": "{{ route('items.show', $item->url) }}",
         "priceCurrency": "BGN",
         "price": "{{ $item->getSeoPrice() }}",
-        "priceValidUntil": "{{ $this->getPriceValidUntil() }}",
+        "priceValidUntil": "{{ $item->getPriceValidUntil() }}",
         "itemCondition": "https://schema.org/NewCondition",
         "availability": "https://schema.org/{{ $item->getSeoStatus() }}"
       }
