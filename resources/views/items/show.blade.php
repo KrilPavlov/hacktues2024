@@ -290,7 +290,11 @@
                     @endauth
                     @foreach($item->reviews as $review)
                         <div class="review">
+                            @if($review->userRelation)
                             <div class="h6">{{ $review->userRelation->getFullName() }}</div> добавено на: <strong>{{ convert(strftime("%d %B %Y г. в %H:%M ч.", $review->date)) }}</strong>
+                            @else
+                                <div class="h6">(Изтрит потребител)</div> добавено на: <strong>{{ convert(strftime("%d %B %Y г. в %H:%M ч.", $review->date)) }}</strong>
+                            @endif
                             <span>
                                 {!! $review->getRatingHtml() !!}
                             </span>
