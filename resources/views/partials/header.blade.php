@@ -278,8 +278,9 @@
                 </div>
 
                 <!-- guest -->
-                <!-- <div class="login-con">
-                    <a href="javascript:;" class="login">
+                @guest
+                <div class="login-con">
+                    <a href="{{ route('login') }}" class="login">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16.813" height="16.813" viewBox="0 0 16.813 16.813">
                             <path id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#c50026"/>
                         </svg>
@@ -289,21 +290,23 @@
                             </span>
                         </p>
                     </a>
-                </div> -->
+                </div>
+                @endguest
 
                 <!-- loggedin -->
+                @auth
                 <div class="loggedin-con">
                     <a href="javascript:;" class="loggedin">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16.813" height="16.813" viewBox="0 0 16.813 16.813">
                             <path id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#c50026" />
                         </svg>
                         <div class="name">
-                            <p>Светлозар Манолов</p>
+                            <p>{{ Auth::user()->getFullName() }}</p>
                             <i class="arrow down"></i>
                         </div>
                     </a>
                     <div class="account-dropdown">
-                        <a href=""> <i> <svg xmlns="http://www.w3.org/2000/svg" width="16.813" height="16.813" viewBox="0 0 16.813 16.813">
+                        <a href="{{ route('login') }}"> <i> <svg xmlns="http://www.w3.org/2000/svg" width="16.813" height="16.813" viewBox="0 0 16.813 16.813">
                                     <path id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#c50026" />
                                 </svg> </i>
                             Профил</a>
@@ -345,7 +348,7 @@
                                         </g>
                                     </g>
                                 </svg></i> Превозни средства</a>
-                        <a href=""><i>
+                        <a href="{{ route('favorite') }}"><i>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20.593" height="18.332" viewBox="0 0 20.593 18.332">
                                     <g id="like_4_" data-name="like (4)" transform="translate(0.65 -29.35)">
                                         <g id="Group_240" data-name="Group 240" transform="translate(0 30)">
@@ -354,7 +357,7 @@
                                     </g>
                                 </svg>
                             </i>Любими продукти</a>
-                        <a href=""><i><svg xmlns="http://www.w3.org/2000/svg" width="19.325" height="19.325" viewBox="0 0 19.325 19.325">
+                        <a href="" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"><i><svg xmlns="http://www.w3.org/2000/svg" width="19.325" height="19.325" viewBox="0 0 19.325 19.325">
                                     <g id="Group_244" data-name="Group 244" transform="translate(0.15 0.15)">
                                         <g id="Group_243" data-name="Group 243">
                                             <path id="Path_167" data-name="Path 167" d="M12.287,14.269h-.793a.4.4,0,0,0-.4.4V17.44H1.585V1.585H11.1V4.36a.4.4,0,0,0,.4.4h.793a.4.4,0,0,0,.4-.4V1.585A1.586,1.586,0,0,0,11.1,0H1.585A1.585,1.585,0,0,0,0,1.585V17.44a1.585,1.585,0,0,0,1.585,1.585H11.1a1.585,1.585,0,0,0,1.585-1.585V14.665A.4.4,0,0,0,12.287,14.269Z" fill="#c50026" stroke="#fff" stroke-width="0.3" />
@@ -365,6 +368,7 @@
                             </i>Изход</a>
                     </div>
                 </div>
+                @endauth
 
             </div>
         </div>
