@@ -34,6 +34,7 @@ return [
     ],
     'h1' => [
         'stelki' => '{category} за {brand}',
+        'aksesoari' => '{category} за {brand}',
         'podlakatnitsi' => '{category} за {brand}',
         'topki-za-skorosten-lost' => '{category} за {brand}',
         'avtoalarmi' => '{category} за {brand}',
@@ -52,6 +53,7 @@ return [
     ],
     'title' => [
         'stelki' => '{category} ≫ за {brand} • Цени | MaxAuto24',
+        'aksesoari' => '{category} ≫ за {brand} • Цени | MaxAuto24',
         'podlakatnitsi' => '{category} ≫ за {brand} • Цени | MaxAuto24',
         'topki-za-skorosten-lost' => '{category} ≫ за {brand} • Цени | MaxAuto24',
         'avtoalarmi' => '{category} ≫ за {brand} • Цени | MaxAuto24',
@@ -70,6 +72,7 @@ return [
     ],
     'description' => [
         'stelki' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
+        'aksesoari' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'podlakatnitsi' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'topki-za-skorosten-lost' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',
         'avtoalarmi' => '{category} за автомобили {brand} ➤ Разгледай в 【MaxAuto24】 над {show} продукта. Бърза доставка до 48 часа ☛ Поръчай сега 0700 50 006.',

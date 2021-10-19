@@ -182,6 +182,7 @@ class ItemService
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
             })
+            ->groupBy('items.id')
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)

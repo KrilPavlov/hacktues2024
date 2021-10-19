@@ -58,6 +58,8 @@ class DeliveryController extends Controller
 
         $search = $request->input('q');
 
+        $allResults = [];
+
         foreach($response->offices->e as $info) {
             $get = $this->xml2array($info);
 

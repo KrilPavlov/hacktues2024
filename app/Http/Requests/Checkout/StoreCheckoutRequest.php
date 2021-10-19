@@ -24,7 +24,7 @@ class StoreCheckoutRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required',
+            'first_name' => 'required',
             'surname' => 'required',
             'phone' => 'required',
             'mail' => 'required',

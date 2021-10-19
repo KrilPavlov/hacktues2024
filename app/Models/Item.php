@@ -59,6 +59,7 @@ class Item extends Model
             $query->where(function($query) use ($term) {
                 $query->where('name', 'like', $term)
                 ->orWhere('text', 'like', $term)
+                ->orWhere('code', 'like', $term)
                 ->orWhereHas('brand', function($query) use ($term) {
                     $query->where('name', 'like', $term);
                 });
@@ -160,6 +161,24 @@ class Item extends Model
     public function getImagePath($size = 'Medium')
     {
         return asset('Images/Items/'.$size.'/'.$this->getImage());
+    }
+
+    public function getImagesSeo()
+    {
+        $images = [];
+        foreach ($this->media as $media) {
+            $images[] = '"'. asset('Images/Small/'.$media->image) . '"';
+        }
+
+        return implode(',', $images);
+    }
+
+    public function getShortDescriptionSeo()
+    {
+        $string = strip_tags($this->description);
+        $showDescription = str_replace(array("\n", "\r"), '', $string);
+
+        return $showDescription;
     }
 
     public function hasPromo()
@@ -291,5 +310,34 @@ class Item extends Model
     public function hasTypes()
     {
         return $this->types()->where('class', '!=', 1)->orderBy('sort')->count() > 0;
+    }
+
+    public function getSeoStatus()
+    {
+        if ($this->status == 1 || $this->status == 2) {
+            return 'InStock';
+        } else {
+            return 'OutOfStock';
+        }
+    }
+
+    public function getSeoPrice()
+    {
+        $seoPrice = $this->price;
+        if ($this->promo) {
+            $seoPrice = $this->promo;
+        }
+
+        return $seoPrice;
+    }
+
+    public function getPriceValidUntil()
+    {
+        $priceValidUntil = "";
+        if($this->tdate != null){
+            $priceValidUntil = date('Y-m-d', $this->tdate);
+        }
+
+        return $priceValidUntil;
     }
 }
