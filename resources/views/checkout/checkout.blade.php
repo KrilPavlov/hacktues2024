@@ -53,7 +53,7 @@
                         <h3>Данни за контакт</h3>
                         <div class="form-con">
                             <div class="form-group">
-                                <input type="text" id="fname" name="name" value="{{ old('name') }}" required>
+                                <input type="text" id="fname" name="first_name" value="{{ old('first_name') }}" required>
                                 <label for="fname">Име *</label>
                             </div>
                             <div class="form-group">

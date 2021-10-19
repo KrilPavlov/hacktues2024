@@ -179,7 +179,7 @@ class CheckoutController extends Controller
         $orderUser = new OrderUser;
         $orderUser->order = $order->id;;
         $orderUser->email = $request->mail;
-        $orderUser->name = $request->name;
+        $orderUser->name = $request->first_name;
         $orderUser->surname = $request->surname;
         $orderUser->phone = $request->phone;
         $orderUser->save();
