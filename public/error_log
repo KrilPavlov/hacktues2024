@@ -1,0 +1,1 @@
+[18-Oct-2021 11:42:34 Europe/Sofia] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 7.4.0". You are running 7.2.34. in /home/qyn828xa/dev.maxauto24.com/max0184/vendor/composer/platform_check.php on line 24
