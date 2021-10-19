@@ -1,6 +1,9 @@
 @extends('layouts.master')
 
 @section('canonical')@endsection
+@section('meta_robots')
+    <meta name="robots" content="noindex, follow" />
+@endsection
 
 @section('content')
     <!-- Header css -->
