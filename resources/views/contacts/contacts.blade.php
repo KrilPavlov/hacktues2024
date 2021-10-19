@@ -29,7 +29,7 @@
     }
 </script>
 
-<main>
+<main class="cookie">
     <section class="headline contacts">
         <div class="breadcrumbs">
             <span class="count">

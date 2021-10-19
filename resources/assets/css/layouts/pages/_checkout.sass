@@ -42,9 +42,34 @@
                 p
                     margin-bottom: 0rem !important
         .invoice-info
-            [type="radio"]:checked + label:after,
-            [type="radio"]:not(:checked) + label:after 
-                top: 38% !important
+            position: relative
+            input[type=checkbox]
+                content: ""
+                position: absolute
+                left: 2rem
+                top: 50%
+                transform: translateY(-78%)
+                width: 18px
+                height: 18px
+                border: 1px solid #ddd
+                border-radius: 100%
+                background: #fff
+            input[type="checkbox"] + label
+                cursor: pointer
+            input[type="checkbox"]:checked + label
+                border: 1px solid $red
+            input[type="checkbox"]:checked + label::after
+                content: ""
+                width: 12px
+                height: 12px
+                background: #C50026
+                position: absolute
+                left: 2.3rem
+                top: 43%
+                transform: translateY(-50%)
+                border-radius: 100%
+                transition: all 0.2s ease
+
         .payment-method
             label
                 height: 9rem
@@ -328,6 +353,7 @@
                         padding: 1.5rem 0rem 1.5rem 6rem !important
                         p
                             font-size: 1.4rem !important
+                            margin-bottom: 0 !important
                 .form-con
                     display: flex
                     flex-direction: column
@@ -422,3 +448,17 @@
 .select-container.n-aft 
     &::after
         display: none !important
+
+.conformation
+    display: flex
+    align-items: center
+    margin-bottom: 2rem
+    @include media-sm 
+        margin-top: 1rem
+    label 
+        margin-left: 1rem
+        margin-bottom: 0
+        @include media-sm 
+            p
+                font-size: 1.4rem !important
+

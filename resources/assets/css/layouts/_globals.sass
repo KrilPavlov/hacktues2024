@@ -1,9 +1,14 @@
 main
-    margin-top: 17rem
-    @include media-md
-      margin-top: 6rem
-      .container
-        padding: 0 2rem !important
+  margin-top: 17rem
+  transition: all 0.3s !important
+  &.cookie
+    margin-top: 20.8rem
+  @include media-md
+    margin-top: 9rem
+    .container
+      padding: 0 2rem !important
+    &.cookie
+      margin-top: 16rem 
 
 .h1
   font-size: 6rem !important
@@ -190,5 +195,7 @@ div.message
   max-height: 0 !important
   overflow: hidden
   &.show
-    height: auto
+    height: 4rem
     max-height: 10rem !important
+    @include media-sm
+      height: 7rem

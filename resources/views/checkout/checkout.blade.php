@@ -9,7 +9,7 @@
 <script>fbq("track", "InitiateCheckout");</script>
 
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
-<main>
+<main class="cookie">
     <section class="headline">
         <div class="breadcrumbs">
             <span class="count">
@@ -71,6 +71,14 @@
                                 <label for="email">E-mail *</label>
                             </div>
                         </div>
+                        <div class="conformation">
+                            <input type="checkbox" id="phone-conformation" name="phone_conformation"> 
+                            <label for="phone-conformation">
+                                <div>
+                                    <p>Потвърждение по телефона</p>
+                                </div>
+                            </label>
+                        </div>
                         <template v-if="selected_delivery_method_object">
                             <template v-if="selected_delivery_method_object.type == 0">
                                 <h3>Данни за доставка</h3>
@@ -129,7 +137,7 @@
                         <h3>Данни за фактуриране</h3>
                         <div>
                             <div class='invoice-info'>
-                                <input v-model="invoice" type="radio" name="invoice" value="1" id="new-addr">
+                                <input v-model="invoice" type="checkbox" name="invoice" value="1" id="new-addr">
                                 <label for="new-addr">
                                     <div>
                                         <p>Добави нов адрес</p>
