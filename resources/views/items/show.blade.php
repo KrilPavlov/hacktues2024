@@ -21,7 +21,11 @@
       "sku": "{{ $item->code }}",
       "brand": {
         "@type": "Brand",
-        "name": "{{ $item->brand->name }}"
+        @if($item->brand)
+            "name": "{{ $item->brand->name }}"
+        @else
+            "name": ""
+        @endif
       },
       "review": {
         "@type": "Review",
