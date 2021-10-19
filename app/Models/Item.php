@@ -67,6 +67,13 @@ class Item extends Model
         });
     }
 
+    public function scopeFromType($query, Type $type)
+    {
+        $query->whereHas('categories', function($query) use ($type) {
+            $query->where('type', $type->id);
+        });
+    }
+
     /**
      * Scope a query to order items based on value.
      *

@@ -27,6 +27,11 @@ class Category extends Model
         return $query->where('published', 1);
     }
 
+    public function scopeFromType($query, Type $type)
+    {
+        $query->where('type', $type->id);
+    }
+
     // Relations
     public function type()
     {
