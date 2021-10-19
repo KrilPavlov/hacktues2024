@@ -508,8 +508,8 @@ $(document).ready(function () {
   let siteDir = document.location.protocol + "//" + self.location.hostname + (location.port ? ":" + location.port + "/" : "/");
   let loadIcon = '<img src="' + siteDir + 'Images/Icons/load.gif" width="16px" height="16px"  alt="\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043d\u0435 ..." />'
   let sendIcon = '<img src="' + siteDir + 'Images/Icons/send.gif" width="16px" height="16px" alt="\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043d\u0435 ..." />'
-  let errorIcon = '<img src="' + siteDir + 'Images/error.png" width="18px" height="16px" alt="\u0413\u0440\u0435\u0448\u043a\u0430: " />'
-  let successIcon = '<img src="' + siteDir + 'Images/success.png" width="18px" height="16px" alt="\u0423\u0441\u043f\u0435\u0445: " />'
+  let errorIcon = '<img src="' + siteDir + 'images/error.png" width="18px" height="16px" alt="\u0413\u0440\u0435\u0448\u043a\u0430: " />'
+  let successIcon = '<img src="' + siteDir + 'images/success.png" width="18px" height="16px" alt="\u0423\u0441\u043f\u0435\u0445: " />'
   let cartIcon = '<img src="' + siteDir + 'Images/Icons/loader.gif" width="32px" height="32px" alt="\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043d\u0435 ..." />'
   let wrongIcon = '<img src="' + siteDir + 'Images/Icons/wrong.png" width="32px" height="32px" alt="\u0413\u0440\u0435\u0448\u043a\u0430!" />'
 
