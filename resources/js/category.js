@@ -2,7 +2,7 @@ function setCookie(a, b, c) {
     "use strict";
     ("" == c || null == c || void 0 == c || "undefined" == c) && (c = 365);
     var d = new Date;
-    console.log(escape(b))
+    // console.log(escape(b))
     d.setDate(d.getDate() + c), document.cookie = a + "=" + escape(b) + (null === c ? "" : "; expires=" + d.toUTCString()) + ";path=/"
 }
 
