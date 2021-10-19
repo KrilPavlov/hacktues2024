@@ -699,7 +699,7 @@ fbq("track", "PageView");
 $(document).ready(function () {
 
     $(".clever-link").click(function () {
-        return window.open($(this).data("link"), "_self")
+        return window.open($(this).data("link"), "_blank")
     })
 
     // Cookies
