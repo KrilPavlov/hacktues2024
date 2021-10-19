@@ -72,7 +72,7 @@
                             </div>
                         </div>
                         <div class="conformation">
-                            <input type="checkbox" id="phone-conformation" name="phone_conformation"> 
+                            <input type="checkbox" id="phone-conformation" value="1" name="phone_conformation">
                             <label for="phone-conformation">
                                 <div>
                                     <p>Потвърждение по телефона</p>
