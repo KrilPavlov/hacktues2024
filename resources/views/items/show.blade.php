@@ -15,9 +15,9 @@
       "@type": "Product",
       "name": "{{ $item->name }}",
       "image": [
-        '.$images.'
+        {!! $item->getImagesSeo() !!}
        ],
-      "description": "'.$showDescription.'",
+      "description": "{{ $item->getShortDescriptionSeo() }}",
       "sku": "{{ $item->code }}",
       "brand": {
         "@type": "Brand",

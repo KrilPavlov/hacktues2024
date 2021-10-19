@@ -163,6 +163,24 @@ class Item extends Model
         return asset('Images/Items/'.$size.'/'.$this->getImage());
     }
 
+    public function getImagesSeo()
+    {
+        $images = [];
+        foreach ($this->media as $media) {
+            $images[] = '"'. asset('Images/Small/'.$media->image) . '"';
+        }
+
+        return implode(',', $images);
+    }
+
+    public function getShortDescriptionSeo()
+    {
+        $string = strip_tags($this->description);
+        $showDescription = str_replace(array("\n", "\r"), '', $string);
+
+        return $showDescription;
+    }
+
     public function hasPromo()
     {
         if (filled($this->promo)) {
