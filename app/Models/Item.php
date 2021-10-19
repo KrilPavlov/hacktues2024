@@ -59,6 +59,7 @@ class Item extends Model
             $query->where(function($query) use ($term) {
                 $query->where('name', 'like', $term)
                 ->orWhere('text', 'like', $term)
+                ->orWhere('code', 'like', $term)
                 ->orWhereHas('brand', function($query) use ($term) {
                     $query->where('name', 'like', $term);
                 });

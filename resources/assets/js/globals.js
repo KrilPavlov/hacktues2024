@@ -696,38 +696,42 @@ $("#color").length > 0 && $(document).on("click", "div.color a", function () {
 fbq("init", "872783643158228");
 fbq("track", "PageView");
 
-$(document).ready(function () { 
-  
+$(document).ready(function () {
+
+    $(".clever-link").click(function () {
+        return window.open($(this).data("link"), "_self")
+    })
+
     // Cookies
-    
+
     $('#close-cookie').click(function() {
       $('#cookieAlert').removeClass('show');
     })
-    
+
     var cookieAlert = document.querySelector(".cookiealert");
     var acceptMessage = document.querySelector(".acceptcookies");
-    
+
     if (!cookieAlert) {
        return;
     }
-    
+
     cookieAlert.offsetHeight; // Force browser to trigger reflow (https://stackoverflow.com/a/39451131)
-    
+
     // Show the alert if we cant find the "acceptCookies" cookie
     if (!getCookie("acceptMessage")) {
         cookieAlert.classList.add("show");
     }
-    
+
     // When clicking on the agree button, create a 1 year
     // cookie to remember user's choice and close the banner
     acceptMessage.addEventListener("click", function () {
         setCookie("acceptMessage", true, 365);
         cookieAlert.classList.remove("show");
-    
+
         // dispatch the accept event
         window.dispatchEvent(new Event("cookieAlertAccept"))
     });
-    
+
     // Cookie functions from w3schools
     function setCookie(cname, cvalue, exdays) {
         var d = new Date();
@@ -735,7 +739,7 @@ $(document).ready(function () {
         var expires = "expires=" + d.toUTCString();
         document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
     }
-    
+
     function getCookie(cname) {
         var name = cname + "=";
         var decodedCookie = decodeURIComponent(document.cookie);
@@ -751,5 +755,5 @@ $(document).ready(function () {
         }
         return "";
     }
-    
-    }) 
+
+    })
