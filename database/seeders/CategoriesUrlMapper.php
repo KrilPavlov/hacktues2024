@@ -15,18 +15,37 @@ class CategoriesUrlMapper extends Seeder
     public function run()
     {
         $map = [
-            /*'kaski-123' => 'kaski-za-motori',
-            'krosovi' => 'krosovi-kaski',
-//            '' => 'detski-kaski-za-motori',
-            'shlemove' => 'kaski-shlemove',
-            'otvoreni' => 'otvoreni-kaski',
-            'gumi' => 'gumi-za-motori',
-            'akumulatori' => 'akumulatori-za-motori',
-            'rakavitsi' => 'rakavitsi-za-motori',
-            'ochila' => 'ochila-za-motori',
-            'ogledala' => 'ogledala-za-motori',
-            'aksesoari-134' => 'aksesoari-za-motori'*/
-            /*'sedalki' => [
+            'kaski-123' => [
+                'url' => 'kaski-za-motori',
+            ],
+            'krosovi' => [
+                'url' => 'krosovi-kaski',
+            ],
+            'shlemove' => [
+                'url' => 'kaski-shlemove',
+            ],
+            'otvoreni' => [
+                'url' => 'otvoreni-kaski',
+            ],
+            'gumi' => [
+                'url' => 'gumi-za-motori',
+            ],
+            'akumulatori' => [
+                'url' => 'akumulatori-za-motori',
+            ],
+            'rakavitsi' => [
+                'url' => 'rakavitsi-za-motori',
+            ],
+            'ochila' => [
+                'url' => 'ochila-za-motori',
+            ],
+            'ogledala' => [
+                'url' => 'ogledala-za-motori',
+            ],
+            'aksesoari-134' => [
+                'url' => 'aksesoari-za-motori',
+            ],
+            'sedalki' => [
                 'url' => 'sedalki-za-velosipedi'
             ],
             'svetlini-246' => [
@@ -57,8 +76,8 @@ class CategoriesUrlMapper extends Seeder
             'gumi-139' => [
                 'name' => 'Гуми',
                 'url' => 'gumi-za-velosipedi'
-            ]*/
-            /*'verigi' => [
+            ],
+            'verigi' => [
                 'url' => 'verigi-za-kamioni'
             ],
             'drugi-aksesoari-114' => [
@@ -67,7 +86,7 @@ class CategoriesUrlMapper extends Seeder
             'kalafi-za-volani-113' => [
                 'url' => 'kalafi-za-volani-za-kamioni',
                 'sub' => 'aksesoari-za-kamioni'
-            ]*/
+            ],
             'gabariti' => [
                 'url' => 'stopove-i-gabariti-za-kamioni',
                 'name' => 'Стопове и габарити'
@@ -75,18 +94,18 @@ class CategoriesUrlMapper extends Seeder
         ];
 
         $newCategories = [
-            /*[
+            [
                 'type' => 5,
                 'name' => 'Екипировка',
                 'url' => 'ekipirovka-za-velosipedi'
-            ],*/
-            /*[
+            ],
+            [
                 'type' => 5,
                 'name' => 'Каски',
                 'url' => 'kaski-za-velosipedi',
                 'sub' => 'ekipirovka-za-velosipedi'
-            ],*/
-            /*[
+            ],
+            [
                 'type' => 5,
                 'name' => 'Ръкавици',
                 'url' => 'rukavici-za-velosipedi',
@@ -97,13 +116,13 @@ class CategoriesUrlMapper extends Seeder
                 'name' => 'Наколенки',
                 'url' => 'nakolenki-za-velosipedi',
                 'sub' => 'ekipirovka-za-velosipedi'
-            ],*/
-            /*[
+            ],
+            [
                 'type' => 5,
                 'name' => 'Гуми',
                 'url' => 'gumi-za-velosipedi',
-            ]*/
-            /*[
+            ],
+            [
                 'type' => 3,
                 'name' => 'Огедала',
                 'url' => 'ogedala-za-kamioni',
@@ -112,14 +131,14 @@ class CategoriesUrlMapper extends Seeder
                 'type' => 3,
                 'name' => 'Печки и вентилатори',
                 'url' => 'pechki-i-ventilatori-za-kamioni',
-            ],*/
-            /*[
+            ],
+            [
                 'type' => 3,
                 'name' => 'Калъфи за волани',
                 'url' => 'kalafi-za-volani-za-kamioni',
                 'sub' => 'aksesoari-za-kamioni',
-            ],*/
-            /*[
+            ],
+            [
                 'type' => 3,
                 'name' => 'Тромби',
                 'url' => 'trombi-za-kamioni',
@@ -142,7 +161,7 @@ class CategoriesUrlMapper extends Seeder
                 'name' => 'Пердета',
                 'url' => 'perdeta-za-kamioni',
                 'sub' => 'aksesoari-za-kamioni',
-            ]*/
+            ],
             [
                 'type' => 3,
                 'name' => 'Сандъци',
