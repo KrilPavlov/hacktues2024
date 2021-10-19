@@ -293,4 +293,33 @@ class Item extends Model
     {
         return $this->types()->where('class', '!=', 1)->orderBy('sort')->count() > 0;
     }
+
+    public function getSeoStatus()
+    {
+        if ($this->status == 1 || $this->status == 2) {
+            return 'InStock';
+        } else {
+            return 'OutOfStock';
+        }
+    }
+
+    public function getSeoPrice()
+    {
+        $seoPrice = $this->price;
+        if ($this->promo) {
+            $seoPrice = $this->promo;
+        }
+
+        return $seoPrice;
+    }
+
+    public function getPriceValidUntil()
+    {
+        $priceValidUntil = "";
+        if($this->tdate != null){
+            $priceValidUntil = date('Y-m-d', $this->tdate);
+        }
+
+        return $priceValidUntil;
+    }
 }

@@ -9,6 +9,50 @@
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
 <link rel="stylesheet" href="{{ asset('css/product.css') }}">
 
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": "{{ $item->name }}",
+      "image": [
+        '.$images.'
+       ],
+      "description": "'.$showDescription.'",
+      "sku": "{{ $item->code }}",
+      "brand": {
+        "@type": "Brand",
+        "name": "{{ $item->brand->name }}"
+      },
+      "review": {
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "{{ $item->reating }}",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "author": {
+          "@type": "Person",
+          "name": ""
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "{{ $item->getAverageRating() }}",
+        "reviewCount": "{{ $item->reviews->count() }}"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "{{ route('items.show', $item->url) }}",
+        "priceCurrency": "BGN",
+        "price": "{{ $item->getSeoPrice() }}",
+        "priceValidUntil": "{{ $this->getPriceValidUntil() }}",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/{{ $item->getSeoStatus() }}"
+      }
+    }
+</script>
+
 <main>
     <section class="headline">
         <div class="breadcrumbs">

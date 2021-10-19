@@ -301,6 +301,9 @@ class ItemController extends Controller
             $tbi = new TBI($item);
         }
 
+        $item->view++;
+        $item->save();
+
         return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers", "userReview", "tbi"));
     }
 
