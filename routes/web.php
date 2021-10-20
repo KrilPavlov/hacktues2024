@@ -12,6 +12,7 @@ use App\Http\Controllers\CompatabilityController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Data\BrandController;
 use App\Http\Controllers\DeliveryController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
@@ -38,6 +39,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+Route::get('/export.php', [ExportController::class, 'index']);
 Route::get('/savmestimost', [CompatabilityController::class, 'index'])->name('compatibility');
 Route::get('/savmestimost/{brand}', [CompatabilityController::class, 'brand'])->name('compatibility.brand');
 Route::get('/savmestimost/{brand}/stranitsa/{page}', [CompatabilityController::class, 'brand'])->name('compatibility.brand.page');
@@ -74,7 +76,7 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/profil/e-byuletin/', [NewsletterController::class, 'edit'])->name('newsletter.edit');
 Route::put('/profil/e-byuletin/', [NewsletterController::class, 'update'])->name('newsletter.update');
 Route::get('/password', function () {
-    return view('auth.password ');
+    return view('auth.password');
 })->name('password');
 Route::get('/lyubimi', [FavoriteController::class, 'index'])->name('favorite');
 Route::get('/lyubimi/stranitsa/{page}', [FavoriteController::class, 'index'])->name('favorite.page');
@@ -146,6 +148,8 @@ Route::get('/tarsene/{query}/stranitsa/{page}', [ItemController::class, 'search'
 Route::post('/orders/fast', [OrderController::class, 'fast'])->name('orders.fast');
 Route::post('/items/question/{item}', [ItemController::class, 'sendQuestion'])->name('items.send-question');
 
+/*Route::get('/{type}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show');
+Route::get('/{type}/stranitsa/{page}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show.page');*/
 Route::group(['prefix' => TypesHelper::setType()], function() {
     Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
     Route::get('/{category}/stranitsa/{page}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.page');

@@ -67,6 +67,13 @@ class Item extends Model
         });
     }
 
+    public function scopeFromType($query, Type $type)
+    {
+        $query->whereHas('categories', function($query) use ($type) {
+            $query->where('type', $type->id);
+        });
+    }
+
     /**
      * Scope a query to order items based on value.
      *
@@ -339,5 +346,30 @@ class Item extends Model
         }
 
         return $priceValidUntil;
+    }
+
+    public function getCategoryForExport()
+    {
+        $categories = $this->categories;
+
+        $text = [];
+
+        foreach ($categories as $category) {
+            $cats = $category->getParents();
+            $cats->push($category);
+            $text[] = $cats->implode('name', ' > ');
+        }
+
+        return implode(' | ', $text);
+    }
+
+    public function getDescriptionForExport()
+    {
+        return decode_string($this->text . '<br><br>' . $this->description);
+    }
+
+    public function getMedia($limit = 1)
+    {
+        return $this->media()->orderBy('sort')->limit($limit)->get();
     }
 }

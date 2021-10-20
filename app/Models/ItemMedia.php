@@ -16,4 +16,10 @@ class ItemMedia extends Model
     {
         return $this->belongsTo(Item::class, 'item');
     }
+
+    // Helper functions
+    public function getBig()
+    {
+        return asset('Images/Items/Big/'.$this->image);
+    }
 }

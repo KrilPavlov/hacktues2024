@@ -13,5 +13,10 @@ return [
     'bank' => 'РАЙФАЙЗЕН БАНК, ДИМИТРОВГРАД',
     'bic' => 'RZBBBGSF',
     'company' => 'Паоло ЕООД',
-    'unicid' => env('UNICID', null)
+    'unicid' => env('UNICID', null),
+    'types' => [
+        'motori',
+        'kamioni',
+        'velosipedi'
+    ]
 ];
