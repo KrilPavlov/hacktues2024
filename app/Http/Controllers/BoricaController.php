@@ -111,7 +111,7 @@ class BoricaController extends Controller
             }
         }
 
-        return redirect()->route('basket.delivery')->withErrors([$message]);
+        return redirect()->route('checkout')->withErrors([$message]);
     }
 
     private function verifyResponse(Request $request)
