@@ -350,6 +350,26 @@ class Item extends Model
 
     public function getCategoryForExport()
     {
-        
+        $categories = $this->categories;
+
+        $text = [];
+
+        foreach ($categories as $category) {
+            $cats = $category->getParents();
+            $cats->push($category);
+            $text[] = $cats->implode('name', ' > ');
+        }
+
+        return implode(' | ', $text);
+    }
+
+    public function getDescriptionForExport()
+    {
+        return decode_string($this->text . '<br><br>' . $this->description);
+    }
+
+    public function getMedia($limit = 1)
+    {
+        return $this->media()->orderBy('sort')->limit($limit)->get();
     }
 }
