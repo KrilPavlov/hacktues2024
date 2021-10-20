@@ -5,7 +5,7 @@
     height: 38px;
     display: block;
     position: relative;
-    background-color: #E6E6E6 !important;
+    background-color: #E6E6E6;
     border: none;
     font-family: 'OpenSansLight' !important;
     font-size: 12px !important;
@@ -82,6 +82,10 @@ span#result.error {
 section.page div.review span em {
     background-position: -252px -11px;
 }
+
+input.error, textarea.error {
+    background-color: #FCD0C7 !important
+}
 @media only screen and (max-width: 1000px){
 a.item{width:-moz-calc(25% - 9px);width:-webkit-calc(25% - 9px);width:-o-calc(25% - 9px);width:calc(25% - 9px);margin:0 0 24px 12px;}
 a.item:nth-of-type(5n + 1){clear:none;margin:0 0 24px 12px;}
@@ -117,6 +121,7 @@ input{background-color:#E6E6E6;}
 textarea{background-color:#E6E6E6;}
 div.checkbox{margin:6px 10px 5px 0;}
 div.checkbox label{background-color:#E6E6E6;}
+div.checkbox.error label{background-color:#FCD0C7 !important;}
 label.txt{display:inline-block;font-size:12px;line-height:16px;margin:0 0 5px;}
 section.page div.lside{width:-moz-calc(100% - 480px);width:-webkit-calc(100% - 480px);width:-o-calc(100% - 480px);width:calc(100% - 480px);position:relative;float:left;padding:0;margin:0 15px 30px 0;}
 section.page div.rside{width:465px;position:relative;float:left;padding:0;margin:0 0 30px;}
@@ -589,7 +594,7 @@ div.sms {
         font-size: 12px !important;
         margin: 15px 0 !important;
         &.error {
-            background-color: #FCD0C7;
+            background-color: #FCD0C7 !important;
         }
     }
     a.btn {
