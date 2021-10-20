@@ -7,7 +7,7 @@
                     <svg id="facebook-logo" xmlns="http://www.w3.org/2000/svg" width="10.327" height="19.101" viewBox="0 0 10.327 19.101">
                         <path id="Path_120" data-name="Path 120" d="M32.015,0,29.538,0a4.35,4.35,0,0,0-4.581,4.7V6.868h-2.49a.39.39,0,0,0-.389.39V10.4a.389.389,0,0,0,.389.389h2.49v7.924a.389.389,0,0,0,.389.389H28.6a.389.389,0,0,0,.389-.389V10.787H31.9a.389.389,0,0,0,.389-.389V7.258a.39.39,0,0,0-.39-.39H28.985V5.031c0-.883.21-1.331,1.361-1.331h1.669a.389.389,0,0,0,.389-.389V.393A.39.39,0,0,0,32.015,0Z" transform="translate(-22.077)" fill="#fff" />
                     </svg>
-                    </i></a>
+                </a>
                 <a href="{{ $social['facebook'] }}" rel="noreferrer" target="_blank"><svg id="instagram" xmlns="http://www.w3.org/2000/svg" width="19.101" height="19.101" viewBox="0 0 19.101 19.101">
                         <g id="Group_167" data-name="Group 167" transform="translate(0)">
                             <g id="Group_166" data-name="Group 166">
@@ -26,11 +26,13 @@
                         </g>
                     </svg>
                 </a>
-                <a href="{{ $social['twitter'] }}" rel="noreferrer" target="_blank"><svg id="twitter" xmlns="http://www.w3.org/2000/svg" width="20.814" height="16.911" viewBox="0 0 20.814 16.911">
+                <a href="{{ $social['twitter'] }}" rel="noreferrer" target="_blank">
+                    <svg id="twitter" xmlns="http://www.w3.org/2000/svg" width="20.814" height="16.911" viewBox="0 0 20.814 16.911">
                         <g id="Group_165" data-name="Group 165" transform="translate(0)">
                             <path id="Path_121" data-name="Path 121" d="M20.814,50a8.9,8.9,0,0,1-2.459.674,4.243,4.243,0,0,0,1.877-2.358,8.528,8.528,0,0,1-2.706,1.033,4.267,4.267,0,0,0-7.381,2.918,4.394,4.394,0,0,0,.1.973,12.078,12.078,0,0,1-8.8-4.463,4.268,4.268,0,0,0,1.311,5.7,4.214,4.214,0,0,1-1.928-.526V54a4.287,4.287,0,0,0,3.419,4.193,4.259,4.259,0,0,1-1.119.14,3.773,3.773,0,0,1-.808-.073,4.308,4.308,0,0,0,3.987,2.972,8.574,8.574,0,0,1-5.291,1.82A7.99,7.99,0,0,1,0,63a12.013,12.013,0,0,0,6.546,1.915A12.061,12.061,0,0,0,18.691,52.769c0-.189-.007-.371-.016-.552A8.513,8.513,0,0,0,20.814,50Z" transform="translate(0 -48)" fill="#fff" />
                         </g>
-                    </svg></a>
+                    </svg>
+                </a>
             </div>
             <div class="contacts">
                 <p>Свържете се с нас:</p>
@@ -172,7 +174,11 @@
             @foreach($types as $type)
             <div class="cat-cont">
                 <i class="{{ $type->icon_class }}"></i>
-                <a href="javascript:;">{{ $type->name }}</a>
+                @if($type->url)
+                    <a href="{{ route('types.show', ['type' => $type->url]) }}">{{ $type->name }}</a>
+                @else
+                    <a href="javascript:;">{{ $type->name }}</a>
+                @endif
                 <i class="arrow down"></i>
             </div>
             <div class="hover-con-cat">
