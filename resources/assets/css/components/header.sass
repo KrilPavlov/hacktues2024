@@ -506,21 +506,21 @@ header
                 transform-origin: right
                 opacity: 0
         .cat-cont:hover > .hover-con-cat > .cat-scroll > div:first-child
-            background-color: $primary
+            // background-color: $primary
             @include media-md
                 background-color: $white !important
             .cat-btn
                 pointer-events: none
                 a
-                    color: $white !important
-                    @include media-md
-                        color: $primary !important
-                        width: fit-content
-                        pointer-events: all
+                    // color: $white !important
+                    // @include media-md
+                    //     color: $primary !important
+                    //     width: fit-content
+                    //     pointer-events: all
                 .arrow
-                    border-color: $white !important
-                    @include media-md
-                        border-color: $primary !important
+                    // border-color: $white !important
+                    // @include media-md
+                    //     border-color: $primary !important
             & div
                 z-index: 1 !important
         #bike.cat-cont:hover > .hover-con-cat > .cat-scroll > div:first-child
@@ -603,6 +603,7 @@ header
                     overflow-y: scroll
                     li
                         margin-bottom: 1.5rem
+                        list-style-image: none !important
                         a:hover
                             color: $primary !important
             .images
