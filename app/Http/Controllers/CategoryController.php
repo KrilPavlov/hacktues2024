@@ -476,7 +476,9 @@ class CategoryController extends Controller
         }
 
         $typeFilter = $additionalFilters['Тип']->firstWhere('name', $type);
-        $filterAdditional[] = $typeFilter->id;
+        if ($typeFilter) {
+            $filterAdditional[] = $typeFilter->id;
+        }
         $filterAdditionalValues['Тип'] = $type;
 
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
