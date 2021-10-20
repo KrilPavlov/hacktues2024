@@ -72,14 +72,16 @@ $(document).ready(function () {
     $('header').toggleClass('active')
     $('body').toggleClass('open-dropdown-m')
   })
-  $(".cat-cont").on("click", function () {
+  $(".cat-cont").on("click", function (e) {
     $(this).toggleClass('active')
   })
   $(".close-category").on("click", function () {
-    $(".cat-cont").removeClass('active')
+    $(".cat-cont.actite").removeClass('active')
+     
   })
   $(".category").on("click", function () {
     $(this).toggleClass('active')
+    $(".cat-cont").toggleClass('active')
   })
   $("#more").on("click", function () {
     $(this).toggleClass('active')

@@ -1,6 +1,5 @@
 main
   margin-top: 17rem
-  transition: all 0.3s !important
   &.cookie
     margin-top: 20.8rem
   @include media-md
@@ -38,6 +37,13 @@ body::-webkit-scrollbar-thumb
 .items-container::-webkit-scrollbar-thumb
   background-color: $primary
 
+.category-listing::-webkit-scrollbar
+  width: 0.3rem
+.category-listing::-webkit-scrollbar-track
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2)
+.category-listing::-webkit-scrollbar-thumb
+  background-color: $primary
+
 .cat-scroll::-webkit-scrollbar
   width: 0.3rem
 .cat-scroll::-webkit-scrollbar-track
@@ -49,9 +55,9 @@ body.open-dropdown, body.open-dropdown-m, html.open-dropdown, html.open-dropdown
   overflow-y: hidden
   main, header, footer, section.newsletter, section.bottom
     padding-right: 0.6rem
+    transition: 0s !important
     @include media-md
       padding-right: 0
-
 .cat-btn
   i
     pointer-events: none
@@ -198,4 +204,4 @@ div.message
     height: 4rem
     max-height: 10rem !important
     @include media-sm
-      height: 7rem
+      height: 7rem !important
