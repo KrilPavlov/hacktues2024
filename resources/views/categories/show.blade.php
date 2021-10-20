@@ -313,11 +313,17 @@
                         @if($page > 1)
                             @if($page - 1 == 1)
                                 <a href="{{ route($routeName, $routeParams) }}" class="prev">Предишна</a>
+                                @push('head_styles')
+                                    <link rel="prev" href="{{ route($routeName, $routeParams) }}" />
+                                @endpush
                             @else
                                 @php
                                     $routeParams['page'] = $page-1;
                                 @endphp
                                 <a href="{{ route($pageRouteName.'.page', $routeParams) }}" class="prev">Предишна</a>
+                                @push('head_styles')
+                                    <link rel="prev" href="{{ route($pageRouteName.'.page', $routeParams) }}" />
+                                @endpush
                             @endif
                         @endif
                         @for($i = $pages[0]; $i <= $pages[1]; $i++)
@@ -338,6 +344,9 @@
                                     $routeParams['page'] = $page+1;
                                 @endphp
                             <a href="{{ route($pageRouteName.'.page', $routeParams) }}" class="next">Следваща</a>
+                            @push('head_styles')
+                                <link rel="next" href="{{ route($pageRouteName.'.page', $routeParams) }}" />
+                            @endpush
                         @endif
                     </div>
                 @endif
