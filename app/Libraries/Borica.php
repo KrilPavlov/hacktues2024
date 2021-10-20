@@ -191,7 +191,8 @@ Fn6imDKzCWpqAspOj4VPBuB0f36wZWDGB8zO1UZlcTIdxxlsPv5RgQ==
      */
     public function getPrivateKey()
     {
-        return $this->readKey($this->privateKey);
+//        return $this->readKey($this->privateKey);
+        return $this->privateKey;
     }
 
     /**
