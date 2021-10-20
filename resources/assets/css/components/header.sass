@@ -444,18 +444,24 @@ header
                 padding: 0 1.5rem
                 cursor: pointer
                 height: 100%
-                a
+                position: relative
+                @include media-md
+                    position: initial
+                >a
                     padding: 0 1rem
                 .arrow
                     transition: all 0.3s
                 &:hover
-                    a
+                    >a
                         color: $primary !important
-                    // .arrow
-                    //     transform: rotate(-45deg)
-                    //     -webkit-transform: rotate(-45deg)
-                    //     border-color: $primary
-                    //     margin-top: 0.3rem
+                    >.arrow
+                        transform: rotate(-45deg)
+                        -webkit-transform: rotate(-45deg)
+                        border-color: $primary
+                        margin-top: 0.3rem
+                        @include media-md 
+                            transform: rotate(135deg) !important
+
             .discounts
                 height: 100%
                 display: flex
@@ -491,7 +497,7 @@ header
                 background: url('/Images/icons.png') -180px -254px
                 @include media-md
                     background: url('/Images/icons.png')  -20px -254px
-        .cat-cont:hover + .hover-con-cat, .hover-con-cat:hover
+        .cat-cont:hover > .hover-con-cat, .hover-con-cat:hover
             display: block !important
             // visibility: visible !important
             // opacity: 1 !important
@@ -499,39 +505,45 @@ header
                 transform: scaleX(0)
                 transform-origin: right
                 opacity: 0
-        .cat-cont:hover + .hover-con-cat > .cat-scroll > div:first-child
-            background-color: $primary
+        .cat-cont:hover > .hover-con-cat > .cat-scroll > div:first-child
+            // background-color: $primary
             @include media-md
                 background-color: $white !important
             .cat-btn
+                pointer-events: none
                 a
-                    color: $white !important
-                    @include media-md
-                        color: $primary !important
+                    // color: $white !important
+                    // @include media-md
+                    //     color: $primary !important
+                    //     width: fit-content
+                    //     pointer-events: all
                 .arrow
-                    border-color: $white !important
-                    @include media-md
-                        border-color: $primary !important
+                    // border-color: $white !important
+                    // @include media-md
+                    //     border-color: $primary !important
             & div
                 z-index: 1 !important
-
+        #bike.cat-cont:hover > .hover-con-cat > .cat-scroll > div:first-child
+            .hover-con-cat
+                left: 50%
         .hover-con-cat
             position: absolute
+            width: 30rem
+            height: auto
             top: 5rem
-            left: 11%
+            left: 10%
             background-color: $white
             padding: 0
-            width: 40rem
-            height: auto
             display: none
             z-index: 9
             .cat-scroll
                 height: auto
                 overflow-y: scroll
                 @include media-xl-m
-                    height: 70vh
+                    max-height: 70vh
                 @include media-sm
                     height: 80vh
+                    max-height: 80vh
             .category
                 display: flex
                 align-items: center
@@ -544,9 +556,10 @@ header
                         color: $primary !important
                         margin: 0 1.5rem 0 0
                         display: block
-                        padding: 1.5rem 2rem 1.5rem 2rem
+                        padding: 1.2rem 2rem
                         font-size: 2rem !important
                         font-family: 'BebasNeueBold' !important
+                        line-height: 1
                 .cat-btn
                     position: relative
                     width: 100%
@@ -564,7 +577,7 @@ header
                     .arrow
                         position: absolute
                         right: 2rem
-                        top: 25%
+                        top: 5%
                         margin-top: 1.5rem
                         border-color: $primary
                         @include media-md
@@ -581,12 +594,16 @@ header
                 width: 50rem
                 padding: 4rem 2rem 4rem 2rem
                 z-index: 0
+                display: none
+                overflow-y: scroll
                 ul
                     column-count: 2
                     column-fill: auto
-                    height: 100%
+                    height: auto
+                    overflow-y: scroll
                     li
                         margin-bottom: 1.5rem
+                        list-style-image: none !important
                         a:hover
                             color: $primary !important
             .images
@@ -613,12 +630,14 @@ header
                     color: $white !important
                     @include media-md
                         color: $primary !important
+                        width: fit-content
                 .arrow
                     border-color: $white !important
                     @include media-md
                         border-color: $primary !important
                 & div
                     z-index: 1 !important
+                    display: block
 
 // Responsive
 @include media-md
@@ -696,9 +715,9 @@ header
                     background-color: $dark-gray
                     border-top: 1px solid $black
                     opacity: 1
-                    a
+                    >a
                         color: $white !important
-                    .arrow
+                    >.arrow
                         justify-self: flex-end
                         border-color: $white
                         position: absolute
@@ -819,6 +838,7 @@ header
                     display: flex
                     align-items: center
                     padding: 0 2rem
+                    
                     i
                         padding: 5.5px
                         border-color: $primary
@@ -866,7 +886,7 @@ header
                     >div
                         >a
                             font-size: 2rem !important
-            .cat-cont.active + .hover-con-cat
+            .cat-cont.active > .hover-con-cat
                 transform: scaleX(1)
                 z-index: 1
                 opacity: 1

@@ -180,7 +180,6 @@
                     <a href="javascript:;">{{ $type->name }}</a>
 {{--                @endif--}}
                 <i class="arrow down"></i>
-            </div>
             <div class="hover-con-cat">
                 <div class="close-category d-flex d-lg-none">
                     <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
@@ -203,6 +202,7 @@
                             <i class="arrow right"></i>
                             @endif
                         </div>
+                        @if($category->children->count())
                         <div class="category-listing">
                             <ul>
                                 @foreach($category->children as $child)
@@ -210,6 +210,15 @@
                                 @endforeach
                             </ul>
                         </div>
+                        @else
+                        <div class="category-listing hide">
+                            <ul>
+                                @foreach($category->children as $child)
+                                <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        @endif
                     </div>
                     @endforeach
                 </div>
@@ -226,6 +235,7 @@
                     </div>
                 </div> -->
             </div>
+        </div>
 
             @endforeach
             <div class="discounts">
