@@ -176,6 +176,7 @@ section.page div.action a.btn{ width:-moz-calc(50% - 8px);width:-webkit-calc(50%
 section.page div.action a.btn:hover{background-color:#c30027;text-decoration:none; color: #FFF;}
 section.page div.action a.button{width:-moz-calc(50% - 8px);width:-webkit-calc(50% - 8px);width:-o-calc(50% - 8px);width:calc(50% - 8px);float:left;background-color:#079124;font-family:'OpenSansSemiBold';font-size:14px;color:#FFF !important;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;text-align:center;line-height:55px;padding:0;margin:0;-webkit-border-radius:3px;-moz-border-radius:3px;border-radius:3px;}
 section.page div.action a.button:hover{background-color:#066d1c;text-decoration:none;}
+section.page div.action a.button[disabled] { cursor: not-allowed; opacity: 0.6;}
 section.page a.like{width:-moz-calc(50% - 8px);width:-webkit-calc(50% - 8px);width:-o-calc(50% - 8px);width:calc(50% - 8px);display:block;float:left;font-size:14px;color:#333;text-decoration:none;text-align:center;padding:0;margin:15px 16px 0 0;}
 section.page a.like em{width:17px;height:16px;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-repeat:no-repeat;vertical-align:middle;margin:0 10px 0 0;}
 section.page a.like.no{color:#666 !important;text-decoration:none;}
