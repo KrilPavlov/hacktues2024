@@ -13,3 +13,4 @@
         <a class="close-btn acceptcookies" id="close-cookie" rel="{{ $message->id }}"></a>
     </div>
 @endif
+
