@@ -6,6 +6,11 @@ $.ajaxSetup({
 
 $(document).ready(function () {
 
+                        
+  let header = $('header');
+  let headerHight = header.css('height')
+  $("main").css("padding-top", headerHight);
+
 
   if ($('.form-group input').val() != "") {
     $('.form-group input').addClass("has-content");
@@ -711,7 +716,13 @@ if (!$('#cookieAlert')) {
 
     $('#close-cookie').click(function() {
         $('#cookieAlert').removeClass('show');
-        $('main').removeClass('cookie');
+        
+        setTimeout(function(){
+          let header = $('header');
+          let headerHight = header.css('height')
+          $("main").css("padding-top", headerHight);
+         }, 300);
+      
     })
 
     /*$('#close-cookie').click(function() {

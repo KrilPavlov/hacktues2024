@@ -1,13 +1,7 @@
 main
-  margin-top: 17rem
-  &.cookie
-    margin-top: 20.8rem
   @include media-md
-    margin-top: 9rem
     .container
       padding: 0 2rem !important
-    &.cookie
-      margin-top: 16rem 
 
 .h1
   font-size: 6rem !important
@@ -39,13 +33,17 @@ body::-webkit-scrollbar-thumb
 
 .category-listing::-webkit-scrollbar
   width: 0.3rem
+  @include media-md
+    width: 0rem 
 .category-listing::-webkit-scrollbar-track
-  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2)
+  // box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2)
 .category-listing::-webkit-scrollbar-thumb
   background-color: $primary
 
 .cat-scroll::-webkit-scrollbar
-  width: 0.3rem
+  width: 0rem
+  @include media-md
+    width: 0.2rem
 .cat-scroll::-webkit-scrollbar-track
   box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2)
 .cat-scroll::-webkit-scrollbar-thumb
@@ -53,11 +51,16 @@ body::-webkit-scrollbar-thumb
 
 body.open-dropdown, body.open-dropdown-m, html.open-dropdown, html.open-dropdown-m
   overflow-y: hidden
-  main, header, footer, section.newsletter, section.bottom
+  main, header, footer
     padding-right: 0.6rem
     transition: 0s !important
     @include media-md
       padding-right: 0
+  section.newsletter, section.bottom
+    margin-right: 0.6rem
+    transition: 0s !important
+    @include media-md
+      margin-right: 0
 .cat-btn
   i
     pointer-events: none

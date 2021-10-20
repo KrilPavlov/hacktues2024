@@ -510,7 +510,7 @@ header
             @include media-md
                 background-color: $white !important
             .cat-btn
-                pointer-events: none
+                // pointer-events: none
                 a
                     // color: $white !important
                     // @include media-md
@@ -548,8 +548,13 @@ header
                 display: flex
                 align-items: center
                 cursor: pointer
-                border-top: 1px solid $secondary
-                cursor: pointer
+                border-bottom: 1px solid $secondary   
+                border-left: 1px solid $secondary   
+                border-right: 1px solid $secondary     
+                @include media-md
+                    border-bottom: 0 solid $secondary   
+                    border-top: 1px solid $secondary   
+
                 >div
                     >a
                         text-transform: uppercase
@@ -591,19 +596,28 @@ header
                 left: 100%
                 top: 0
                 height: 100%
-                width: 50rem
-                padding: 4rem 2rem 4rem 2rem
+                width: 35rem
+                padding: 2rem
                 z-index: 0
                 display: none
                 overflow-y: scroll
+                cursor: default
+                border-bottom: 1px solid $secondary   
+                border-right: 1px solid $secondary   
+                @include media-md
+                    border-bottom: 1px solid transparent   
+                    border-right: 1px solid transparent   
                 ul
                     column-count: 2
                     column-fill: auto
                     height: auto
                     overflow-y: scroll
+                    margin: 0
                     li
                         margin-bottom: 1.5rem
                         list-style-image: none !important
+                        a
+                            font-size: 1.4rem
                         a:hover
                             color: $primary !important
             .images
@@ -624,8 +638,11 @@ header
                         object-fit: cover
             .category:hover
                 background-color: $primary
+                border: 1px solid $red
                 @include media-md
                     background-color: $white
+                    border: 1px solid transparent
+                    border-top: 1px solid $secondary
                 div >a
                     color: $white !important
                     @include media-md
@@ -685,7 +702,7 @@ header
                             max-height: fit-content !important
                         .primary-btn
                             position: absolute
-                            bottom: 5.8rem
+                            bottom: 6rem
 
         nav
             height: auto
