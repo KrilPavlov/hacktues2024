@@ -27,18 +27,19 @@
                         </div>
                         <div class="btn-cont">
                             <a class="primary-btn" href="{{ route('items.show', ['item' => $item->url]) }}">Разгледай</a>
+                            @if($item->quantity > 0)
                             @if(!$item->hasColors() && !$item->hasTypes())
-                            <a class="primary-btn outline" href="javascript:;" @click="addToCart('{{ route('cart.add', $item->url) }}')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
-                                    <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
-                                </svg>
-                            </a>
-                            @endif
+                                <a class="primary-btn outline" href="javascript:;" @click="addToCart('{{ route('cart.add', $item->url) }}')">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20.985" height="20.985" viewBox="0 0 20.985 20.985">
+                                        <path id="Path_38" data-name="Path 38" d="M6.3,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,6.3,16.788ZM0,0V2.1H2.1l3.777,7.974L4.407,12.591A3.728,3.728,0,0,0,4.2,13.64a2.1,2.1,0,0,0,2.1,2.1H18.886v-2.1H6.715a.226.226,0,0,1-.21-.21v-.1l.944-1.784h7.764A1.914,1.914,0,0,0,17,10.492l3.777-6.82a.578.578,0,0,0,.21-.525A.991.991,0,0,0,19.935,2.1H4.407L3.462,0ZM16.788,16.788a2.1,2.1,0,1,0,2.1,2.1A2.1,2.1,0,0,0,16.788,16.788Z" fill="#c50026" />
+                                    </svg>
+                                </a>
+                                @endif
+                             @endif
                         </div>
                     </div>
                 </div>
             @endforeach
-        </div>
     </div>
     </div>
 </section>
