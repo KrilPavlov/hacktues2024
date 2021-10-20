@@ -242,7 +242,7 @@
                             <span>@{{ final_price.toFixed(2) }} лв.</span>
                         </div>
                         <div class="checkbox-cont">
-                            <input type="checkbox" id="privacy-policy-m">
+                            <input type="checkbox" name="privacy_policy_accept" id="privacy-policy-m">
                             <label for="privacy-policy-m">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
                         </div>
                         <button class="primary-btn" type="submit">Финализирай поръчката</button>
