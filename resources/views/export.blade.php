@@ -1,4 +1,4 @@
-{{$xml_version}}
+<?php echo '<?xml version="1.0"?>'; ?>
 <Products>
     @foreach($items as $item)
         <Product>
