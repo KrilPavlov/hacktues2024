@@ -340,4 +340,9 @@ class Item extends Model
 
         return $priceValidUntil;
     }
+
+    public function getCategoryForExport()
+    {
+        
+    }
 }
