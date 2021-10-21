@@ -87,7 +87,7 @@
                         <span class="promo">намален</span>
                         <span class="top" style="background-color:#FFFFFF;"></span></div>
                     <div class="bx-wrapper" style="max-width: 100%;">
-                        <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: 597px;">
+                        <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: auto;">
                             <ul id="images" style="width: 4215%; position: relative; transition-duration: 0s; transform: translate3d(0px, 0px, 0px);">
                                 @foreach($item->media->sortBy('sort') as $image)
                                 <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="false">

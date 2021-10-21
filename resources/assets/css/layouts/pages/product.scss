@@ -5,7 +5,7 @@
     height: 38px;
     display: block;
     position: relative;
-    background-color: #E6E6E6 !important;
+    background-color: #E6E6E6;
     border: none;
     font-family: 'OpenSansLight' !important;
     font-size: 12px !important;
@@ -82,6 +82,10 @@ span#result.error {
 section.page div.review span em {
     background-position: -252px -11px;
 }
+
+input.error, textarea.error {
+    background-color: #FCD0C7 !important
+}
 @media only screen and (max-width: 1000px){
 a.item{width:-moz-calc(25% - 9px);width:-webkit-calc(25% - 9px);width:-o-calc(25% - 9px);width:calc(25% - 9px);margin:0 0 24px 12px;}
 a.item:nth-of-type(5n + 1){clear:none;margin:0 0 24px 12px;}
@@ -117,6 +121,7 @@ input{background-color:#E6E6E6;}
 textarea{background-color:#E6E6E6;}
 div.checkbox{margin:6px 10px 5px 0;}
 div.checkbox label{background-color:#E6E6E6;}
+div.checkbox.error label{background-color:#FCD0C7 !important;}
 label.txt{display:inline-block;font-size:12px;line-height:16px;margin:0 0 5px;}
 section.page div.lside{width:-moz-calc(100% - 480px);width:-webkit-calc(100% - 480px);width:-o-calc(100% - 480px);width:calc(100% - 480px);position:relative;float:left;padding:0;margin:0 15px 30px 0;}
 section.page div.rside{width:465px;position:relative;float:left;padding:0;margin:0 0 30px;}
@@ -176,7 +181,7 @@ section.page div.action a.btn{ width:-moz-calc(50% - 8px);width:-webkit-calc(50%
 section.page div.action a.btn:hover{background-color:#c30027;text-decoration:none; color: #FFF;}
 section.page div.action a.button{width:-moz-calc(50% - 8px);width:-webkit-calc(50% - 8px);width:-o-calc(50% - 8px);width:calc(50% - 8px);float:left;background-color:#079124;font-family:'OpenSansSemiBold';font-size:14px;color:#FFF !important;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;text-align:center;line-height:55px;padding:0;margin:0;-webkit-border-radius:3px;-moz-border-radius:3px;border-radius:3px;}
 section.page div.action a.button:hover{background-color:#066d1c;text-decoration:none;}
-section.page div.action a.button[disabled] { cursor: not-allowed; opacity: 0.6;}
+section.page div.action a.button[disabled]{ cursor: not-allowed; opacity: 0.6;}
 section.page a.like{width:-moz-calc(50% - 8px);width:-webkit-calc(50% - 8px);width:-o-calc(50% - 8px);width:calc(50% - 8px);display:block;float:left;font-size:14px;color:#333;text-decoration:none;text-align:center;padding:0;margin:15px 16px 0 0;}
 section.page a.like em{width:17px;height:16px;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-repeat:no-repeat;vertical-align:middle;margin:0 10px 0 0;}
 section.page a.like.no{color:#666 !important;text-decoration:none;}
@@ -589,7 +594,7 @@ div.sms {
         font-size: 12px !important;
         margin: 15px 0 !important;
         &.error {
-            background-color: #FCD0C7;
+            background-color: #FCD0C7 !important;
         }
     }
     a.btn {
