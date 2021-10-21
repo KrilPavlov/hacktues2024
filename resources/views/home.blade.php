@@ -35,16 +35,16 @@
             <div class="slider hero">
                 <div>
                     <div class="image-container">
-                        <img src="{{ asset('images/slider-image.jpg') }}" alt="Hero image">
+                        <img src="{{ asset('images/slider/1.jpg') }}" alt="Red car slider image">
                     </div>
-                    <div class="slogan-cont">
+{{--                    <div class="slogan-cont">
                         <div class="title-container">
                             <h1 class="h2">Потърсете всички налични <br> Части за вашата кола</h1>
                         </div>
                         <a class="primary-btn white" href="{{ route('products') }}">Разгледай</a>
-                    </div>
+                    </div>--}}
                 </div>
-<!--                <div>
+{{--                <div>
                     <div class="image-container">
                         <img src="{{ asset('images/slider-image.jpg') }}" alt="Hero image">
                     </div>
@@ -65,7 +65,7 @@
                         </div>
                         <a class="primary-btn white" href="{{ route('products') }}">Разгледай</a>
                     </div>
-                </div>-->
+                </div>--}}
             </div>
         </div>
     </section>

@@ -20,7 +20,7 @@ section.headline h1{display:block;font-family:'BebasNeueLight';font-size:38px;co
 section.headline h1 strong{font-family:'BebasNeueBold';font-weight:400;}
 section.headline h1 {font-family:'BebasNeueLight' !important;font-weight:400; font-size: 3.8rem !important; padding: 5px 0 10px 0 !important }
 @media only screen and (max-width: 600px){
-section.headline{padding:15px 0 5px 0;}
+section.headline{padding:0px 0 5px 0;}
 section.headline h1{font-size:30px;line-height:34px;margin:10px 0 0; font-size: 2.4rem !important;}
 section.headline ul li p{margin:0 2px 0 4px;}
 }
@@ -58,11 +58,9 @@ section.headline p.MsoNormal { color: #999 !important; font-family: 'OpenSansLig
 section.headline a.cat{display:none;}
 }
 @media only screen and (max-width: 600px){
-section.headline{padding:15px 0;}
 section.headline h1{font-size:30px;line-height:34px;margin:10px 0 0;}
 section.headline ul li p{margin:0 2px 0 4px;}
 }
-
 // Purchase blade 
 
 section.headline h1 strong{font-family:'BebasNeueBold';font-weight:400;}
@@ -77,7 +75,6 @@ section.headline h1 a.btn{max-width:65px;display:block;float:none;margin:15px 0 
 section.headline h1 a.download{max-width:115px;display:block;float:none;padding:0;margin:15px 0 0;}
 }
 @media only screen and (max-width: 600px){
-section.headline{padding:15px 0;}
 section.headline h1{font-size:30px;line-height:34px;margin:10px 0 0;}
 section.headline ul li p{margin:0 2px 0 4px;}
 }
