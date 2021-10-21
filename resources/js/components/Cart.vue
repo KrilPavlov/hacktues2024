@@ -113,7 +113,7 @@
                     </div>
                 </div>
             </div>
-            <div class="price-details">
+            <div class="price-details dynamic">
 <!--                <div class="sum">
                     <p>Обща сума:</p>
                     <span>9.99 лв.</span>
@@ -127,11 +127,11 @@
                     <span class="total-sum">{{ total }} лв.</span>
                 </div>
             </div>
-            <a class="primary-btn" href="/porachvane">Преглед на количката</a>
+            <a class="primary-btn dynamic" href="/porachvane">Преглед на количката</a>
         </div>
     </div>
 </template>
-
+ 
 <script>
 import cartMixin from '../mixins/cartMixin'
 

@@ -10,7 +10,11 @@ $(document).ready(function () {
   let header = $('header');
   let headerHight = header.css('height')
   $("main").css("padding-top", headerHight);
-
+  if ($(window).width() < 567) {
+  let mb = '12rem'
+  $(".price-details.dynamic").css("margin-bottom", mb );
+  $(".primary-btn.dynamic").css("bottom", headerHight);
+  }
 
   if ($('.form-group input').val() != "") {
     $('.form-group input').addClass("has-content");
@@ -720,8 +724,16 @@ if (!$('#cookieAlert')) {
         setTimeout(function(){
           let header = $('header');
           let headerHight = header.css('height')
+          
           $("main").css("padding-top", headerHight);
+          if ($(window).width() < 567) {
+          let marginBottom = '2rem'
+          $(".price-details.dynamic").css("margin-bottom", marginBottom);
+           let fixed = '8rem'
+          $(".primary-btn.dynamic").css("bottom", fixed);
+          }
          }, 300);
+
       
     })
 
