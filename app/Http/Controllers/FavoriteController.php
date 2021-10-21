@@ -46,6 +46,7 @@ class FavoriteController extends Controller
 
         $items = Auth::user()
             ->favoriteItems()
+            ->select('items.*')
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
