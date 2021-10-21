@@ -7,7 +7,7 @@
 
 <!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
-<link rel="stylesheet" href="{{ asset('css/product.css') }}">
+<link rel="stylesheet" href="{{ asset('css/product.css?v=1.2') }}">
 
 <script type="application/ld+json">
     {

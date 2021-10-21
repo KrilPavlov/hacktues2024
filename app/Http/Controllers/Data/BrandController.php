@@ -61,6 +61,7 @@ class BrandController extends Controller
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = Item::published()
+            ->select('items.*')
             ->where('manufacturer', $brand->id)
             ->offset($offset)
             ->limit($show)

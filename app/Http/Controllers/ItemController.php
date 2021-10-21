@@ -99,7 +99,7 @@ class ItemController extends Controller
             }
         }
 
-        $items = Item::published()->when(!empty($filterBrands), function($query) use ($filterBrands) {
+        $items = Item::select('items.*')->published()->when(!empty($filterBrands), function($query) use ($filterBrands) {
                 return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
                     $query->whereIn('brands.id', $filterBrands);
                 });
@@ -200,7 +200,8 @@ class ItemController extends Controller
             }
         }
 
-        $items = Item::published()
+        $items = Item::select('items.*')
+            ->published()
             ->new()
             ->when(!empty($filterBrands), function($query) use ($filterBrands) {
                 return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
@@ -303,7 +304,7 @@ class ItemController extends Controller
             }
         }
 
-        $items = Item::published()->fromType($type)->when(!empty($filterBrands), function($query) use ($filterBrands) {
+        $items = Item::select('items.*')->published()->fromType($type)->when(!empty($filterBrands), function($query) use ($filterBrands) {
             return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
                 $query->whereIn('brands.id', $filterBrands);
             });
@@ -444,7 +445,8 @@ class ItemController extends Controller
 
         $categories = Category::published()->doesntHave('parent')->orderBy('sort')->get();
 
-        $allItems = Item::search($query)
+        $allItems = Item::select('items.*')
+            ->search($query)
             ->where('published', 1)
             ->whereIn('visibility', [0, 1])
             ->get(['manufacturer', 'id']);

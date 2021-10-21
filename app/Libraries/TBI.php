@@ -114,7 +114,7 @@ class TBI
     {
         $product_id = $this->item->id;
         $product_price = $this->item->getFinalPrice();
-        if ($this->params['tbi_'.$key1] == "Yes"){
+        if (array_key_exists('tbi_'.$key1, $this->params) && $this->params['tbi_'.$key1] == "Yes"){
             if (is_numeric($product_id)){
                 $categories = explode('_', $this->params['tbi_'.$key2.'_categories']);
                 if ($this->isProductInCategories($categories, $this->prod_categories)){
