@@ -391,7 +391,9 @@ class CategoryController extends Controller
         }
 
         $sizeFilter = $additionalFilters['Размер']->firstWhere('name', $size);
-        $filterAdditional[] = $sizeFilter->id;
+        if ($sizeFilter) {
+            $filterAdditional[] = $sizeFilter->id;
+        }
         $filterAdditionalValues['Размер'] = $size;
 
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
