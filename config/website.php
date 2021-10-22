@@ -13,6 +13,7 @@ return [
     'bank' => 'РАЙФАЙЗЕН БАНК, ДИМИТРОВГРАД',
     'bic' => 'RZBBBGSF',
     'company' => 'Паоло ЕООД',
+    'street_address' => 'ул."Хасковско шосе" №9',
     'unicid' => env('UNICID', null),
     'types' => [
         'motori',
