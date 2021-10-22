@@ -100,6 +100,19 @@
     "logo": "{{ asset('Images/Buttons/logo.png') }}"
   }
 </script>
+<script type="application/ld+json">
+{
+ "@context" : "http://schema.org",
+ "@type" : "Organization",
+ "name" : "{{ config('app.name') }}",
+ "url" : "https://maxauto24.com/",
+ "sameAs" : [
+   "https://facebook.com/MaxAuto24/",
+   "https://twitter.com/MaxAuto24",
+   "https://instagram.com/maxauto24com/"
+ ]
+}
+</script>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
