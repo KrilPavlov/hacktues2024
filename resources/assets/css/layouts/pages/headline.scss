@@ -75,6 +75,7 @@ section.headline h1 a.btn{max-width:65px;display:block;float:none;margin:15px 0 
 section.headline h1 a.download{max-width:115px;display:block;float:none;padding:0;margin:15px 0 0;}
 }
 @media only screen and (max-width: 600px){
+section.headline{padding:15px 0;}
 section.headline h1{font-size:30px;line-height:34px;margin:10px 0 0;}
 section.headline ul li p{margin:0 2px 0 4px;}
 }
