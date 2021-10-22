@@ -220,7 +220,7 @@ class Item extends Model
             return number_format($this->promo, 2);
         }
 
-        return $this->price;
+        return number_format($this->price, 2);
     }
 
     public function getAverageRating()
