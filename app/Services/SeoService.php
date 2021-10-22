@@ -259,15 +259,15 @@ class SeoService
             $title = $seo->seot;
             if(empty($seo->seot) && !empty($item->name)) {
                 $title = $seo->name;
+                $title .= ' • хит цена | '.config('app.name');
             }
-            $title .= ' • хит цена | '.config('app.name');
 
             // Description
             $description = $seo->seod;
             if(empty($seo->seod) && !empty($item->name)) {
                 $description = $seo->name;
+                $description .= ' ☛ Купи онлайн от 【MaxAuto24】 или на ✆ 0700 50 006 ✈ Сигурна и бърза доставка до 48 часа.';
             }
-            $description .= ' ☛ Купи онлайн от 【MaxAuto24】 или на ✆ 0700 50 006 ✈ Сигурна и бърза доставка до 48 часа.';
 
             if ($seo->seok) {
                 $keywords = $seo->seok;
