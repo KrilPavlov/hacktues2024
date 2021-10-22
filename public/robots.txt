@@ -3,8 +3,4 @@ Allow: /
 Host: https://maxauto24.com/
 Sitemap: https://maxauto24.com/sitemap.xml
 Sitemap: https://maxauto24.com/sitemap_images.xml
-<<<<<<< HEAD
 Sitemap: https://maxauto24.com/sitemap_items_images.xml
-=======
-Sitemap: https://maxauto24.com/sitemap_items_images.xml
->>>>>>> 233afc646a43334345211029f2daa59559a66075
