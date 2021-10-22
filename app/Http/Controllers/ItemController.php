@@ -15,6 +15,7 @@ use App\Models\ItemType;
 use App\Models\Type;
 use App\Services\ItemService;
 use App\Services\PaginationService;
+use App\Services\SeoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
@@ -32,11 +33,16 @@ class ItemController extends Controller
      * @var ItemService
      */
     private $itemService;
+    /**
+     * @var SeoService
+     */
+    private $seoService;
 
-    public function __construct(PaginationService $paginationService, ItemService $itemService)
+    public function __construct(PaginationService $paginationService, ItemService $itemService, SeoService $seoService)
     {
         $this->paginationService = $paginationService;
         $this->itemService = $itemService;
+        $this->seoService = $seoService;
     }
 
     /**
@@ -407,7 +413,9 @@ class ItemController extends Controller
         $item->view++;
         $item->save();
 
-        return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers", "userReview", "tbi"));
+        $seo = $this->seoService->getItemSeo($item);
+
+        return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers", "userReview", "tbi", "seo"));
     }
 
     public function search(Request $request, $query, $page = 1)
