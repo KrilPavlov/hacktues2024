@@ -104,7 +104,7 @@
 {
  "@context" : "http://schema.org",
  "@type" : "Organization",
- "name" : "{{ config('app.name') }}",
+ "name" : "{{ config('app.company') }}",
  "url" : "https://maxauto24.com/",
  "sameAs" : [
    "https://facebook.com/MaxAuto24/",

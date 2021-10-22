@@ -28,6 +28,7 @@
         "email": "{{ $email }}"
     }
 </script>
+@include('partials.microdata.auto-parts-store')
 
 <main class="cookie">
     <section class="headline contacts">
@@ -195,7 +196,7 @@
                         @if(Session::has('success'))
                             <span id="result" class="success"><img data-src="{{ asset('images/success.png') }}" width="18px" height="16px" alt="За връзка с MaxAuto24 - 1" title="За връзка с MaxAuto24 - 1 - MaxAuto24.com" class="lazy" />Запитването е успешно изпратено!</span>
                         @endif
-                </form> 
+                </form>
 			</div>
 		</span>
 	</section>
