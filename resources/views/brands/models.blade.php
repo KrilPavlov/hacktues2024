@@ -45,7 +45,7 @@
         </span>
     </section>
     <section class="page" itemscope="" itemtype="http://schema.org/ItemList">
-        <meta itemprop="numberOfItems" content="311">
+        <meta itemprop="numberOfItems" content="{{ $itemsOnPages }}">
 
         <span class="count">
             @include('partials.products.sorting')
