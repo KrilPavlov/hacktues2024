@@ -112,9 +112,10 @@ class TBI
 
     private function getIsM($key1, $key2)
     {
+//        dd($this->params);
         $product_id = $this->item->id;
         $product_price = $this->item->getFinalPrice();
-        if (array_key_exists('tbi_'.$key1, $this->params) && $this->params['tbi_'.$key1] == "Yes"){
+        if (is_array($this->params) && array_key_exists('tbi_'.$key1, $this->params) && $this->params['tbi_'.$key1] == "Yes"){
             if (is_numeric($product_id)){
                 $categories = explode('_', $this->params['tbi_'.$key2.'_categories']);
                 if ($this->isProductInCategories($categories, $this->prod_categories)){
