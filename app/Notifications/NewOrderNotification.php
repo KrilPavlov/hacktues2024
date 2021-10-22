@@ -63,7 +63,7 @@ class NewOrderNotification extends Notification
         }
 
         return (new MailMessage)
-            ->from('noreplay@maxauto24.com', 'MaxAuto24')
+            ->from('sales@maxauto24.com', 'MaxAuto24')
             ->subject('Нова поръчка')
             ->view('mails.order', ['order' => $this->order, 'delivery' => $this->delivery, 'deliveryPrice' => $this->deliveryPrice]);
     }

@@ -1,13 +1,6 @@
-# Robots.txt file for https://admin.maxauto24.com/
-#
-
-User-Agent: *
-
-User-Agent: Googlebot
-Allow: .js
-Allow: .css
-Allow: /Images/
-
+User-agent: *
+Allow: /
+Host: https://maxauto24.com/
 Sitemap: https://maxauto24.com/sitemap.xml
 Sitemap: https://maxauto24.com/sitemap_images.xml
 Sitemap: https://maxauto24.com/sitemap_items_images.xml
