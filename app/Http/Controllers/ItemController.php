@@ -278,8 +278,7 @@ class ItemController extends Controller
         $pages = $this->paginationService->getPages($page, $allPages);
 
         // Filter data
-        $filterBrands = $this->itemService->getFilterBrands();
-        $filterModels = $this->itemService->getFilterModels();
+        $filterManufacturers = $this->itemService->getFilterManufacturers();
         $filterRating = $this->itemService->getFilterRating();
 
         $categories = Category::published()->fromType($type)->doesntHave('parent')->orderBy('sort')->get();
@@ -295,40 +294,13 @@ class ItemController extends Controller
         $allItemIds = $allItems->pluck('id')->toArray();
 
         $manufacturers = $this->itemService->getManufacturers($allItems);
-        $brands = $this->itemService->getBrands($allItemIds);
-        $models = $this->itemService->getModels($filterBrands);
-        $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
-        $filterAdditional = [];
-        $filterAdditionalValues = [];
-        foreach ($additionalFilters as $additionalFilter) {
-            foreach ($additionalFilter as $filterValue) {
-                if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
-                    $filterAdditional[] = $filterValue->id;
-                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
-                }
-            }
-        }
-
-        $items = Item::select('items.*')->published()->fromType($type)->when(!empty($filterBrands), function($query) use ($filterBrands) {
-            return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
-                $query->whereIn('brands.id', $filterBrands);
-            });
-        })
-            ->when(!empty($filterModels), function ($query) use ($filterModels) {
-                return $query->whereHas('modelCompatibles', function($query) use ($filterModels) {
-                    $query->whereIn('brands_models.id', $filterModels);
-                });
+        $items = Item::select('items.*')->published()->fromType($type)
+            ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
+                return $query->whereIn('manufacturer', $filterManufacturers);
             })
             ->when(!empty($filterRating), function($query) use ($filterRating) {
                 return $query->whereIn('reating', $filterRating);
-            })
-            ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
-                return $query->whereHas('itemTypes', function($query) use ($filterAdditionalValues) {
-                    $values = array_keys($filterAdditionalValues);
-
-                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
-                });
             })
             ->when(Cookie::has('fprice'), function($query) {
                 return $query->where(function($query) {
@@ -347,7 +319,7 @@ class ItemController extends Controller
 
         $altCount = 1;
 
-        return view('items.type', compact("items", "showOptions", "show", "listType", "altCount", "sort", "sortOptions", "categories", "page", "pages", "allPages", "filterBrands", "filterModels", "filterRating", "filterAdditional", "additionalFilters", "manufacturers", "brands", "models", "type"));
+        return view('items.type', compact("items", "showOptions", "show", "listType", "altCount", "sort", "sortOptions", "categories", "page", "pages", "allPages", "filterRating", "manufacturers", "type"));
     }
 
     /**
