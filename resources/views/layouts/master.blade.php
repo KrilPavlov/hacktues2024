@@ -25,7 +25,7 @@
     <meta name="allow-search" content="YES" />
     <meta name="page-type" Content="{{ config('website.type') }}" />
     <meta name="language" content="{{ str_replace('_', '-', app()->getLocale()) }}" />
-    <meta name="author" content="{{ config('website.type') }}" />
+    <meta name="author" content="{{ config('website.author') }}" />
     <meta name="reply-to" content="info@weband.bg" />
     <meta name="copyright" content="Copyright &copy; {{ date('Y')  }} {{ config('app.name') }}, All rights reserved." />
     <meta name="owner" content="{{ config('app.name') }}" />
