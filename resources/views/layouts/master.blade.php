@@ -20,7 +20,7 @@
 
     <title>@yield('title', $title)</title>
     <meta name="description" content="@yield('description', config('website.description'))">
-    <meta name="keywords" content="{{ config('website.keywords') }}">
+    <meta name="keywords" content="@yield('keywords', config('website.keywords'))">
     <meta name="classification" content="{{ config('website.classification') }}">
     <meta name="allow-search" content="YES" />
     <meta name="page-type" Content="{{ config('website.type') }}" />
