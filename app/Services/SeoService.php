@@ -31,6 +31,12 @@ class SeoService
             $title = $seo->seot;
             if(empty($seo->seot) && !empty($seo->name)) {
                 $title = $seo->name;
+
+                // Types
+                if ($category->typeRelation->url !== null) {
+                    $title .= ' за ' . Str::lower($category->typeRelation->name);
+                }
+
                 if ($page > 1) {
                     $title .= ' ≫ Страница ' . $page;
                 }
@@ -46,7 +52,11 @@ class SeoService
                 if ($page > 1) {
                     $description = 'Виж страница ' . $page . ' от ';
                 }
-                $description .= $seo->name . ' от 【MaxAuto24】 На цени от ' . $min . ' лв. до ' . $max . ' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
+                $description .= $seo->name;
+                if ($category->typeRelation->url !== null) {
+                    $description .= ' за ' . Str::lower($category->typeRelation->name);
+                }
+                $description .= ' от 【MaxAuto24】 На цени от ' . $min . ' лв. до ' . $max . ' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
 
             } else if($page > 1) {
                 $description = $seo->seod . ' - страница ' . $page;
