@@ -319,7 +319,13 @@ class ItemController extends Controller
 
         $altCount = 1;
 
-        return view('items.type', compact("items", "showOptions", "show", "listType", "altCount", "sort", "sortOptions", "categories", "page", "pages", "allPages", "filterRating", "manufacturers", "type"));
+        $seo = [
+            'h1' => config('website.types_h1')[$type->url],
+            'title' => config('website.types_titles')[$type->url],
+            'description' => config('website.types_descriptions')[$type->url],
+        ];
+
+        return view('items.type', compact("items", "showOptions", "show", "listType", "altCount", "sort", "sortOptions", "categories", "page", "pages", "allPages", "filterRating", "manufacturers", "type", "seo"));
     }
 
     /**
