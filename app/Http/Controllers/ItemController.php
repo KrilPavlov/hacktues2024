@@ -351,7 +351,7 @@ class ItemController extends Controller
      */
     public function show(Item $item)
     {
-        $altCount = 0;
+        $altCount = 1;
 
         $compatibles = ItemCompatible::where('item', $item->id)->get()
             ->groupBy(['brandRelation.name', 'modelRelation.id', 'yearRelation.year'])
