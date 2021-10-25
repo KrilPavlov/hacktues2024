@@ -126,6 +126,14 @@ label.txt{display:inline-block;font-size:12px;line-height:16px;margin:0 0 5px;}
 section.page div.lside{width:-moz-calc(100% - 480px);width:-webkit-calc(100% - 480px);width:-o-calc(100% - 480px);width:calc(100% - 480px);position:relative;float:left;padding:0;margin:0 15px 30px 0;}
 section.page div.rside{width:465px;position:relative;float:left;padding:0;margin:0 0 30px;}
 section.page div.lside.full{width:auto;float:none;margin:0 0 30px;}
+section.page div.lside.full ul li {font-size: 14px;}
+section.page div.lside.full ul li p {font-size: 14px !important}
+section.page div.lside.full ul li span {font-size: 14px !important}
+section.page div.lside.full #tab1 span {font-size: 14px !important}
+section.page div.lside.full #tab1 p {font-size: 14px !important}
+section.page div.lside.full .tabs a {font-family: "BebasNeueBold" !important; font-size: 20px !important}
+section.page div.lside.full .tabs a.select {color:#c30027 !important; border-color: #111 !important }
+
 section.page div.lside .box{width:-moz-calc(100% - 100px);width:-webkit-calc(100% - 100px);width:-o-calc(100% - 100px);width:calc(100% - 100px);position:relative;float:right;padding:0;margin:0;}
 section.page div.lside .box .bx-wrapper{position:relative;padding:0;margin:0;*zoom:1;}
 section.page div.lside .box .bx-wrapper .bx-viewport{width:100%;height:100%;-webkit-transform:translatez(0);-moz-transform:translatez(0);-ms-transform:translatez(0);-o-transform:translatez(0);transform:translatez(0);}
@@ -285,6 +293,8 @@ section.page div.lside .box .bx-wrapper .bx-viewport{width:100%;height:100% !imp
     max-width: 100vw !important;
     margin: 0 !important;
 }
+section.page div.lside.full .video-responsive {overflow:hidden;padding-bottom:56.25%;position:relative;height:0;}
+section.page div.lside.full .video-responsive iframe {left:0;top:0;height:100%;width:100%;position:absolute;}
 
 } 
 @media only screen and (max-width: 550px){
@@ -629,6 +639,7 @@ div.sms {
 section.page div.type{position:relative;padding:0;margin:15px 0 0;}
 section.page div.type strong{font-family:'OpenSansSemiBold'; font-size: 1.4rem !important; color:#000;font-weight:400;}
 section.page div.type .slct{margin:5px 0 0;}
+section.page div.type .slct select { min-width: 20rem; padding: 0 1rem; cursor: pointer;}
 section.page div.type #acddf  {
     background-color: #E6E6E6 !important;
     width: 100%;
@@ -643,7 +654,8 @@ section.page div.type #acddf  {
     top: 55%;
     font-size: 1.4rem;
     color: black;
-    font-family: "OpenSansLight"
+    font-family: "OpenSansLight";
+    pointer-events: none;
 }
 .slct.has-content span.label {
     display: none;
