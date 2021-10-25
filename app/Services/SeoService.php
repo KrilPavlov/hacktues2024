@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\Item;
 use App\Models\SmartFilterText;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -236,6 +237,47 @@ class SeoService
             'description' => $description,
             'h1' => $h1,
             'page_description' => $page_description
+        ];
+    }
+
+    public function getItemSeo(Item $item)
+    {
+        $seo = DB::table('seo')
+            ->join('items', 'seo.value', '=', 'items.id')
+            ->where([
+                ['seo.type', 8],
+                ['items.url', $item->url]
+            ])
+            ->first();
+
+        $title = null;
+        $description = null;
+        $keywords = null;
+
+        if ($seo) {
+            // Title
+            $title = $seo->seot;
+            if(empty($seo->seot) && !empty($item->name)) {
+                $title = $seo->name;
+                $title .= ' • хит цена | '.config('app.name');
+            }
+
+            // Description
+            $description = $seo->seod;
+            if(empty($seo->seod) && !empty($item->name)) {
+                $description = $seo->name;
+                $description .= ' ☛ Купи онлайн от 【MaxAuto24】 или на ✆ 0700 50 006 ✈ Сигурна и бърза доставка до 48 часа.';
+            }
+
+            if ($seo->seok) {
+                $keywords = $seo->seok;
+            }
+        }
+
+        return [
+            'title' => $title,
+            'description' => $description,
+            'keywords' => $keywords
         ];
     }
 }

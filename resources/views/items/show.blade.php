@@ -1,7 +1,11 @@
 @extends('layouts.master')
 
-@section('title', $item->name . ' • хит цена | '.config('app.name'))
-@section('description', $item->name.' ☛ Купи онлайн от 【MaxAuto24】 или на ✆ 0700 50 006 ✈ Сигурна и бърза доставка до 48 часа.')
+@section('title', $seo['title'])
+@section('description', $seo['description'])
+
+@if($seo['keywords'])
+    @section('keywords', $seo['keywords'])
+@endif
 
 @section('content')
 

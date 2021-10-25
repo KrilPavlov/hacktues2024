@@ -58,6 +58,7 @@ class CompatabilityController extends Controller
             ->select('items.*', 'items_compatibles.brand')
             ->where('items_compatibles.brand', $brand->id)
             ->groupBy('items.id')
+            ->get()
             ->count();
         $allPages = ceil($itemsOnPages / $show);
 
@@ -74,7 +75,7 @@ class CompatabilityController extends Controller
 
         $altCount = 1;
 
-        return view('brands.models', compact("brand", "items", "page", "pages", "allPages", "sortOptions", "showOptions", "show", "sort", "listType", "altCount"));
+        return view('brands.models', compact("brand", "items", "page", "pages", "allPages", "itemsOnPages", "sortOptions", "showOptions", "show", "sort", "listType", "altCount"));
     }
 
     public function brandModel(Brand $brand, BrandModel $brandModel, $page = 1)

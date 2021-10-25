@@ -20,12 +20,12 @@
 
     <title>@yield('title', $title)</title>
     <meta name="description" content="@yield('description', config('website.description'))">
-    <meta name="keywords" content="{{ config('website.keywords') }}">
+    <meta name="keywords" content="@yield('keywords', config('website.keywords'))">
     <meta name="classification" content="{{ config('website.classification') }}">
     <meta name="allow-search" content="YES" />
     <meta name="page-type" Content="{{ config('website.type') }}" />
     <meta name="language" content="{{ str_replace('_', '-', app()->getLocale()) }}" />
-    <meta name="author" content="{{ config('website.type') }}" />
+    <meta name="author" content="{{ config('website.author') }}" />
     <meta name="reply-to" content="info@weband.bg" />
     <meta name="copyright" content="Copyright &copy; {{ date('Y')  }} {{ config('app.name') }}, All rights reserved." />
     <meta name="owner" content="{{ config('app.name') }}" />
@@ -92,6 +92,27 @@
 </head>
 
 <body>
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "url": "https://maxauto24.com/",
+    "logo": "{{ asset('Images/Buttons/logo.png') }}"
+  }
+</script>
+<script type="application/ld+json">
+{
+ "@context" : "http://schema.org",
+ "@type" : "Organization",
+ "name" : "{{ config('app.company') }}",
+ "url" : "https://maxauto24.com/",
+ "sameAs" : [
+   "https://facebook.com/MaxAuto24/",
+   "https://twitter.com/MaxAuto24",
+   "https://instagram.com/maxauto24com/"
+ ]
+}
+</script>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
