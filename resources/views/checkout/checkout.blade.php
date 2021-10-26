@@ -242,7 +242,7 @@
                             <span>@{{ final_price.toFixed(2) }} лв.</span>
                         </div>
                         <div class="checkbox-cont radio-cont">
-                            <input type="radio" value="1" name="phone_conformation" id="phone-confirm-yes-m" required>
+                            <input type="radio" value="1" name="phone_conformation" id="phone-confirm-yes-m">
                             <label class="phone-confirm-yes" for="phone-confirm-yes-m">Желая потвърждение по телефона</label>
                             <input type="radio" value="0" name="phone_conformation" id="phone-confirm-no-m">
                             <label class="phone-confirm-no" for="phone-confirm-no-m">Не желая потвърждение по телефона</label>
@@ -279,9 +279,9 @@
                             <span>@{{ final_price.toFixed(2) }} лв.</span>
                         </div>
                         <div class="checkbox-cont radio-cont">
-                            <input type="radio" value="1" name="phone_confirmation" id="phone-confirm-yes" required>
+                            <input type="radio" value="1" name="phone_conformation" id="phone-confirm-yes">
                             <label class="phone-confirm-yes" for="phone-confirm-yes">Желая потвърждение по телефона</label>
-                            <input type="radio" value="0" name="phone_confirmation" id="phone-confirm-no">
+                            <input type="radio" value="0" name="phone_conformation" id="phone-confirm-no">
                             <label class="phone-confirm-no" for="phone-confirm-no">Не желая потвърждение по телефона</label>
                         </div>
                         <div class="checkbox-cont">
