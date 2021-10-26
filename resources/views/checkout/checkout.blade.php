@@ -281,7 +281,7 @@
                         <div class="checkbox-cont radio-cont">
                             <input type="radio" value="1" name="phone_confirmation" id="phone-confirm-yes" required>
                             <label class="phone-confirm-yes" for="phone-confirm-yes">Желая потвърждение по телефона</label>
-                            <input type="radio" value="0" name="phone_confirmation" id="phone-confirm-no" required>
+                            <input type="radio" value="0" name="phone_confirmation" id="phone-confirm-no">
                             <label class="phone-confirm-no" for="phone-confirm-no">Не желая потвърждение по телефона</label>
                         </div>
                         <div class="checkbox-cont">
