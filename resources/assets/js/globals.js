@@ -6,7 +6,7 @@ $.ajaxSetup({
 
 $(document).ready(function () {
 
-                        
+
   let header = $('header');
   let headerHight = header.css('height')
   $("main").css("padding-top", headerHight);
@@ -86,7 +86,7 @@ $(document).ready(function () {
   })
   $(".close-category").on("click", function () {
     $(".cat-cont.actite").removeClass('active')
-     
+
   })
   $(".category").on("click", function () {
     $(this).toggleClass('active')
@@ -195,15 +195,15 @@ $(document).ready(function () {
 
     function sendSms() {
         "use strict";
-        var a = !1, b = $("#call").attr("dir"), c = $("#person").val(), d = $("#sms").val(), e = Array();
+        var a = !1, b = $("#call").attr("dir"), c = $("#person").val(), d = $("#sms").val(), e = Array(), f = $('#fast_email').val(), g = $('#fast_address').val();
         $("#color").length > 0 && e.push($("#color").val()), $("input.types").length > 0 && $("input.types").each(function () {
             e.push($(this).val())
-        }), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#person").addClass("error")) : $("#person").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#sms").addClass("error")) : $("#sms").removeClass("error"), a ? $("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f, \u043a\u043e\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!") : ($("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041c\u043e\u043b\u044f, \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."), $.ajax({
+        }), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#person").addClass("error")) : $("#person").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#sms").addClass("error")) : $("#sms").removeClass("error"), "" === f || null === f || void 0 === f || "undefined" === f ? (a = !0, $("#fast_email").addClass("error")) : $("#fast_email").removeClass("error"), "" === g || null === g || void 0 === g || "undefined" === g ? (a = !0, $("#fast_address").addClass("error")) : $("#fast_address").removeClass("error"), a ? $("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f, \u043a\u043e\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!") : ($("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041c\u043e\u043b\u044f, \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."), $.ajax({
             url: siteDir + "orders/fast",
             type: "POST",
-            data: {id: b, person: c, number: d, options: JSON.stringify(e)},
+            data: {id: b, person: c, number: d, email: f, address: g, options: JSON.stringify(e)},
             success: function (a) {
-                "success" === a ? ($("#person,#sms").val(""), fbq("track", "Purchase", {
+                "success" === a ? ($("#person,#sms,#fast_email,#fast_address").val(""), fbq("track", "Purchase", {
                     content_ids: [b],
                     content_type: "product",
                     value: $("#price").val(),
@@ -227,7 +227,7 @@ $(document).ready(function () {
                 var b = "#name" + $(this).attr("data-id").replace("#", ""), c = $(this).val();
                 "" == c || null == c || void 0 == c || "undefined" == c || 0 == c || "0" == c ? (a = !0, $(b).css("color", "#c30027")) : $(b).css("color", "#000000")
             }), a ? $("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f, \u043e\u0442\u0441\u0442\u0440\u0430\u043d\u0435\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!") : ($("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041c\u043e\u043b\u044f \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."), $.fancybox.open({
-                src: '<div class="sms"><div class="title">\u0411\u044a\u0440\u0437\u0430 \u043f\u043e\u0440\u044a\u0447\u043a\u0430</div>\u0412\u044a\u0432\u0435\u0434\u0435\u0442\u0435 \u0412\u0430\u0448\u0438\u044f \u0442\u0435\u043b\u0435\u0444\u043e\u043d, \u043a\u043b\u0438\u043a\u043d\u0435\u0442\u0435 \u0432\u044a\u0440\u0445\u0443 \u0431\u0443\u0442\u043e\u043d\u0430 \u041f\u043e\u0440\u044a\u0447\u0430\u0439 \u0438 \u043d\u0438\u0435 \u0449\u0435 \u0412\u0438 \u0441\u0435 \u043e\u0431\u0430\u0434\u0438\u043c!<br /><input type="text" id="person" placeholder="\u0412\u0430\u0448\u0435\u0442\u043e \u0438\u043c\u0435" /><input type="text" id="sms" placeholder="\u0422\u0435\u043b\u0435\u0444\u043e\u043d \u0437\u0430 \u0432\u0440\u044a\u0437\u043a\u0430" /><span id="smsresult"></span><a id="now" class="btn">\u041f\u043e\u0440\u044a\u0447\u0430\u0439</a></div>',
+                src: '<div class="sms"><div class="title">\u0411\u044a\u0440\u0437\u0430 \u043f\u043e\u0440\u044a\u0447\u043a\u0430</div>\u0412\u044a\u0432\u0435\u0434\u0435\u0442\u0435 \u0412\u0430\u0448\u0438\u044f \u0442\u0435\u043b\u0435\u0444\u043e\u043d, \u043a\u043b\u0438\u043a\u043d\u0435\u0442\u0435 \u0432\u044a\u0440\u0445\u0443 \u0431\u0443\u0442\u043e\u043d\u0430 \u041f\u043e\u0440\u044a\u0447\u0430\u0439 \u0438 \u043d\u0438\u0435 \u0449\u0435 \u0412\u0438 \u0441\u0435 \u043e\u0431\u0430\u0434\u0438\u043c!<br /><input type="text" id="person" placeholder="\u0412\u0430\u0448\u0435\u0442\u043e \u0438\u043c\u0435" /><input type="text" id="sms" placeholder="\u0422\u0435\u043b\u0435\u0444\u043e\u043d \u0437\u0430 \u0432\u0440\u044a\u0437\u043a\u0430" /><input type="email" id="fast_email" placeholder="Имейл" /><input type="text" id="fast_address" placeholder="Адрес" /><span id="smsresult"></span><a id="now" class="btn">\u041f\u043e\u0440\u044a\u0447\u0430\u0439</a></div>',
                 type: "html",
                 opts: {
                     afterLoad: function () {
@@ -720,11 +720,11 @@ if (!$('#cookieAlert')) {
 
     $('#close-cookie').click(function() {
         $('#cookieAlert').removeClass('show');
-        
+
         setTimeout(function(){
           let header = $('header');
           let headerHight = header.css('height')
-          
+
           $("main").css("padding-top", headerHight);
           if ($(window).width() < 567) {
           let marginBottom = '2rem'
@@ -734,7 +734,7 @@ if (!$('#cookieAlert')) {
           }
          }, 300);
 
-      
+
     })
 
     /*$('#close-cookie').click(function() {

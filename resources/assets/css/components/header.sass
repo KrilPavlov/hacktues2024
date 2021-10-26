@@ -523,15 +523,15 @@ header
                     //     border-color: $primary !important
             & div
                 z-index: 1 !important
-        #bike.cat-cont:hover > .hover-con-cat > .cat-scroll > div:first-child
-            .hover-con-cat
-                left: 50%
+        #bike.cat-cont:hover > .hover-con-cat
+            left: 50% !important
+            transform: translateX(-48%) !important
         .hover-con-cat
             position: absolute
             width: 30rem
             height: auto
             top: 5rem
-            left: 10%
+            left: 15%
             background-color: $white
             padding: 0
             display: none
@@ -611,13 +611,14 @@ header
                     column-count: 2
                     column-fill: auto
                     height: auto
-                    overflow-y: scroll
+                    overflow-y: hidden
                     margin: 0
                     li
                         margin-bottom: 1.5rem
                         list-style-image: none !important
                         a
                             font-size: 1.4rem
+                            text-transform: uppercase
                         a:hover
                             color: $primary !important
             .images

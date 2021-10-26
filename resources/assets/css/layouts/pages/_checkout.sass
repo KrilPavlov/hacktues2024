@@ -321,6 +321,24 @@
                 width: 90%
             input 
                 margin-top: 0.4rem !important
+        .checkbox-cont.radio-cont.has-content
+            [type=radio]:checked + label
+                border: none !important
+                padding-left: 2rem !important
+            [type=radio]:checked + label.phone-confirm-yes
+                margin-bottom: 1.5rem
+        .checkbox-cont.radio-cont
+            flex-direction: column
+            margin-bottom: 0 !important
+            [type=radio]:not(:checked) + label
+                padding-left: 2rem !important
+            [type=radio]:not(:checked) + label.phone-confirm-yes
+                margin-bottom: 1.5rem 
+            label::before 
+                left: -1rem
+            label::after
+                left: -0.7rem
+                top: 23% !important
         button
             border: 1px solid transparent
             width: 100%

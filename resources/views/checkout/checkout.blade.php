@@ -71,14 +71,14 @@
                                 <label for="email">E-mail *</label>
                             </div>
                         </div>
-                        <div class="conformation">
+                        {{--<div class="conformation">
                             <input type="checkbox" id="phone-conformation" value="1" name="phone_conformation">
                             <label for="phone-conformation">
                                 <div>
                                     <p>Потвърждение по телефона</p>
                                 </div>
                             </label>
-                        </div>
+                        </div>--}}
                         <template v-if="selected_delivery_method_object">
                             <template v-if="selected_delivery_method_object.type == 0">
                                 <h3>Данни за доставка</h3>
@@ -241,6 +241,12 @@
                             <p>Крайно салдо:</p>
                             <span>@{{ final_price.toFixed(2) }} лв.</span>
                         </div>
+                        <div class="checkbox-cont radio-cont">
+                            <input type="radio" value="1" name="phone_conformation" id="phone-confirm-yes-m" required>
+                            <label class="phone-confirm-yes" for="phone-confirm-yes-m">Желая потвърждение по телефона</label>
+                            <input type="radio" value="0" name="phone_conformation" id="phone-confirm-no-m" required>
+                            <label class="phone-confirm-no" for="phone-confirm-no-m">Не желая потвърждение по телефона</label>
+                        </div>
                         <div class="checkbox-cont">
                             <input type="checkbox" name="privacy_policy_accept" id="privacy-policy-m">
                             <label for="privacy-policy-m">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
@@ -271,6 +277,12 @@
                         <div class="total-price">
                             <p>Крайно салдо:</p>
                             <span>@{{ final_price.toFixed(2) }} лв.</span>
+                        </div>
+                        <div class="checkbox-cont radio-cont">
+                            <input type="radio" value="1" name="phone_confirmation" id="phone-confirm-yes" required>
+                            <label class="phone-confirm-yes" for="phone-confirm-yes">Желая потвърждение по телефона</label>
+                            <input type="radio" value="0" name="phone_confirmation" id="phone-confirm-no" required>
+                            <label class="phone-confirm-no" for="phone-confirm-no">Не желая потвърждение по телефона</label>
                         </div>
                         <div class="checkbox-cont">
                             <input type="checkbox" name="privacy_policy_accept" id="privacy-policy">
