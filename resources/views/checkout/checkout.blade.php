@@ -71,14 +71,14 @@
                                 <label for="email">E-mail *</label>
                             </div>
                         </div>
-                        {{--<div class="conformation">
+                        <div class="conformation">
                             <input type="checkbox" id="phone-conformation" value="1" name="phone_conformation">
                             <label for="phone-conformation">
                                 <div>
                                     <p>Потвърждение по телефона</p>
                                 </div>
                             </label>
-                        </div>--}}
+                        </div>
                         <template v-if="selected_delivery_method_object">
                             <template v-if="selected_delivery_method_object.type == 0">
                                 <h3>Данни за доставка</h3>

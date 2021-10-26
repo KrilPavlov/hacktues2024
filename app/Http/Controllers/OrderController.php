@@ -40,6 +40,8 @@ class OrderController extends Controller
             $orderFast->options = $optionsSql;
             $orderFast->name = $request->person;
             $orderFast->phone = $request->number;
+            $orderFast->email = $request->email;
+            $orderFast->address = $request->address;
             $orderFast->date = time();
             $orderFast->save();
 
