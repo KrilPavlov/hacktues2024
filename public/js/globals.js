@@ -210,7 +210,7 @@ $(document).ready(function () {
         d = $("#sms").val(),
         e = Array(),
         f = $('#fast_email').val(),
-        g = $('#fast_address'.val());
+        g = $('#fast_address').val();
     $("#color").length > 0 && e.push($("#color").val()), $("input.types").length > 0 && $("input.types").each(function () {
       e.push($(this).val());
     }), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#person").addClass("error")) : $("#person").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#sms").addClass("error")) : $("#sms").removeClass("error"), "" === f || null === f || void 0 === f || "undefined" === f ? (a = !0, $("#fast_email").addClass("error")) : $("#fast_email").removeClass("error"), "" === g || null === g || void 0 === g || "undefined" === g ? (a = !0, $("#fast_address").addClass("error")) : $("#fast_address").removeClass("error"), a ? $("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
@@ -225,7 +225,7 @@ $(document).ready(function () {
         options: JSON.stringify(e)
       },
       success: function success(a) {
-        "success" === a ? ($("#person,#sms").val(""), fbq("track", "Purchase", {
+        "success" === a ? ($("#person,#sms,#fast_email,#fast_address").val(""), fbq("track", "Purchase", {
           content_ids: [b],
           content_type: "product",
           value: $("#price").val(),
