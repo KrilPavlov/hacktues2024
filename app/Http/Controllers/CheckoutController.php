@@ -169,7 +169,7 @@ class CheckoutController extends Controller
         $orderShipping->order = $order->id;;
         $orderShipping->state = $request->state;
         $orderShipping->city = $request->city;
-        $orderShipping->zip = $request->zip;
+        $orderShipping->zip = $request->post_code;
         $orderShipping->address = $request->address;
         if($request->office) {
             $orderShipping->office = serialize(['id' => $request->office, 'name' => $request->officename]);
