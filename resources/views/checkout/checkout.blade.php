@@ -71,14 +71,14 @@
                                 <label for="email">E-mail *</label>
                             </div>
                         </div>
-                        <div class="conformation">
+                        {{--<div class="conformation">
                             <input type="checkbox" id="phone-conformation" value="1" name="phone_conformation">
                             <label for="phone-conformation">
                                 <div>
                                     <p>Потвърждение по телефона</p>
                                 </div>
                             </label>
-                        </div>
+                        </div>--}}
                         <template v-if="selected_delivery_method_object">
                             <template v-if="selected_delivery_method_object.type == 0">
                                 <h3>Данни за доставка</h3>
@@ -242,9 +242,9 @@
                             <span>@{{ final_price.toFixed(2) }} лв.</span>
                         </div>
                         <div class="checkbox-cont radio-cont">
-                            <input type="radio" value="1" name="phone_confirmation" id="phone-confirm-yes-m" required>
+                            <input type="radio" value="1" name="phone_conformation" id="phone-confirm-yes-m" required>
                             <label class="phone-confirm-yes" for="phone-confirm-yes-m">Желая потвърждение по телефона</label>
-                            <input type="radio" value="0" name="phone_confirmation" id="phone-confirm-no-m" required>
+                            <input type="radio" value="0" name="phone_conformation" id="phone-confirm-no-m" required>
                             <label class="phone-confirm-no" for="phone-confirm-no-m">Не желая потвърждение по телефона</label>
                         </div>
                         <div class="checkbox-cont">

@@ -1,6 +1,6 @@
 <template>
     <div class="search-input">
-        <input type="text" placeholder="Потърси (п.р Черни стелки)" v-model="query" @keyup.enter="sendSearch()">
+        <input type="text" v-model="query" @keyup.enter="sendSearch()">
         <i class="search" @click="sendSearch()"></i>
         <div v-if="query" class="autocomplete">
             <div v-for="item in items" class="autocomplete-item">
