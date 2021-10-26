@@ -172,13 +172,13 @@
     <nav>
         <div class="container">
             @foreach($types as $type)
-            <div class="cat-cont">
+            <div id="{{ $type->icon_class }}" class="cat-cont">
                 <i class="{{ $type->icon_class }}"></i>
                 {{--@if($type->url)
                     <a href="{{ route('types.show', ['type' => $type->url]) }}">{{ $type->name }}</a>
                 @else--}}
                     <a href="javascript:;">{{ $type->name }}</a>
-{{--                @endif--}}
+            {{--@endif--}}
                 <i class="arrow down"></i>
             <div class="hover-con-cat">
                 <div class="close-category d-flex d-lg-none">
