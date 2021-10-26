@@ -241,6 +241,12 @@
                             <p>Крайно салдо:</p>
                             <span>@{{ final_price.toFixed(2) }} лв.</span>
                         </div>
+                        <div class="checkbox-cont radio-cont">
+                            <input type="radio" value="1" name="phone_confirmation" id="phone-confirm-yes-m" required>
+                            <label class="phone-confirm-yes" for="phone-confirm-yes-m">Желая потвърждение по телефона</label>
+                            <input type="radio" value="0" name="phone_confirmation" id="phone-confirm-no-m" required>
+                            <label class="phone-confirm-no" for="phone-confirm-no-m">Не желая потвърждение по телефона</label>
+                        </div>
                         <div class="checkbox-cont">
                             <input type="checkbox" name="privacy_policy_accept" id="privacy-policy-m">
                             <label for="privacy-policy-m">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
@@ -272,11 +278,11 @@
                             <p>Крайно салдо:</p>
                             <span>@{{ final_price.toFixed(2) }} лв.</span>
                         </div>
-                        <div class="checkbox-cont">
+                        <div class="checkbox-cont radio-cont">
                             <input type="radio" value="1" name="phone_confirmation" id="phone-confirm-yes" required>
-                            <label for="phone-confirm-yes">Желая потвърждение по телефона</label>
+                            <label class="phone-confirm-yes" for="phone-confirm-yes">Желая потвърждение по телефона</label>
                             <input type="radio" value="0" name="phone_confirmation" id="phone-confirm-no" required>
-                            <label for="phone-confirm-no">Не желая потвърждение по телефона</label>
+                            <label class="phone-confirm-no" for="phone-confirm-no">Не желая потвърждение по телефона</label>
                         </div>
                         <div class="checkbox-cont">
                             <input type="checkbox" name="privacy_policy_accept" id="privacy-policy">
