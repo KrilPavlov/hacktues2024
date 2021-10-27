@@ -57,7 +57,7 @@ class NewOrderNotification extends Notification
     {
         if ($this->isToAdmin) {
             return (new MailMessage)
-                ->from($this->order->orderUser->email, $this->order->orderUser->getFullName())
+                ->from('sales@maxauto24.com', $this->order->orderUser->getFullName())
                 ->subject('Нова поръчка')
                 ->view('mails.order', ['order' => $this->order, 'delivery' => $this->delivery, 'deliveryPrice' => $this->deliveryPrice]);
         }
