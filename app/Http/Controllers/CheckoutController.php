@@ -210,7 +210,7 @@ class CheckoutController extends Controller
         // clear cart
         Cart::destroy();
 
-        // TODO borica
+        // borica
         $data = [];
         if ($request->payment == 4) {
             $borica = new Borica;
