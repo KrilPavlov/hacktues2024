@@ -212,7 +212,7 @@ class ItemService
                 if ($quantity < 0) {
                     $quantity = 0;
                 }
-                $item->quantity -= $quantity;
+                $item->quantity = $quantity;
                 $item->save();
             }
         }
