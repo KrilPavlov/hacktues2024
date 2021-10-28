@@ -103,7 +103,12 @@
         <div class="thanks">
             @if(in_array($order->payment, [1,2,5]))
                 <span class="success"></span>
-                <div class="h3">Благодарим Ви за извършената поръчка!</div><br><br>Скоро ще получите обаждане от наш служител<br>за потвърждение на Вашата поръчка.<br><br>
+                <div class="h3">Благодарим Ви за извършената поръчка!</div><br><br>
+                @if($order->confirm)
+                    Скоро ще получите обаждане от наш служител<br>за потвърждение на Вашата поръчка.<br><br>
+                @else
+                    Вашата поръчка ще бъде изпратена.<br><br>
+                @endif
                 @if($order->payment == 2)
                     <strong>Банка: </strong>{{ config('website.bank') }}<br />
                     <strong>IBAN: </strong>{{ config('website.iban') }}<br />
