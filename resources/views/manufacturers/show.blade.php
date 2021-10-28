@@ -1,4 +1,10 @@
 @extends('layouts.master')
+
+@section('canonical')@endsection
+@section('meta_robots')
+    <meta name="robots" content="noindex, follow" />
+@endsection
+
 @section('content')
 <!-- Custom CSS  -->
 <link rel="stylesheet" href="{{ asset('css/manufacturers.css') }}">

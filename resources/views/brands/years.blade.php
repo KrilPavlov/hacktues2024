@@ -4,6 +4,7 @@
     @section('title', $brand->name.' '.$brandModel->name.' • '.$brandModelYear->year.' ≫ Аксесоари | MaxAuto24')
     @section('description', $brand->name.' '.$brandModel->name.', '.$brandModelYear->year.' - аксесоари и консумативи от 【MaxAuto24】 Вземете на ✆ 0700 50 006 с ✈ доставка до 48 часа.')
 
+    @section('canonical')@endsection
     @section('meta_robots')
         <meta name="robots" content="noindex, follow" />
     @endsection
