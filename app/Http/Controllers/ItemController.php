@@ -359,7 +359,7 @@ class ItemController extends Controller
                 $comp = $compatibleGroup->mapWithKeys(function($compGroup, $model) {
                     $model = BrandModel::find($model);
                     if ($model) {
-                        return [$model->name => ['years' => $compGroup->keys()->implode(', '), 'link' => route('compatibility', ['brand' => $model->brandRelation->url, 'brand_model' => $model->url])]];
+                        return [$model->name => ['years' => $compGroup->keys()->implode(', '), 'link' => route('compatibility.model', ['brand' => $model->brandRelation->url, 'brand_model' => $model->url])]];
                     }
                     return [];
                 });
