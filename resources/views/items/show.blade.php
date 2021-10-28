@@ -7,6 +7,8 @@
     @section('keywords', $seo['keywords'])
 @endif
 
+@section('og_image', $item->getImagePath('Big'))
+
 @section('content')
 
 <!-- Custom css  -->
