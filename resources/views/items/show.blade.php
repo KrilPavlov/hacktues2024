@@ -90,7 +90,9 @@
             <div class="lside">
                 <div class="box">
                     <div class="label">
-                        <span class="promo">намален</span>
+                        @if($item->hasPromo())
+                            <span class="promo">намален</span>
+                        @endif
                         <span class="top" style="background-color:#FFFFFF;"></span></div>
                     <div class="bx-wrapper" style="max-width: 100%;">
                         <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: auto;">
