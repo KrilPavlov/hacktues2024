@@ -23,6 +23,12 @@ class SeoService
             ])
             ->first();
 
+        /*$seo = [
+            'h1' => config('website.types_h1')[$type->url],
+            'title' => config('website.types_titles')[$type->url],
+            'description' => config('website.types_descriptions')[$type->url],
+        ];*/
+
         $title = null;
         $description = null;
 
@@ -61,15 +67,30 @@ class SeoService
             } else if($page > 1) {
                 $description = $seo->seod . ' - страница ' . $page;
             }
+        } else {
+            $title = $category->name;
+            if ($category->typeRelation) {
+                $title .= ' за '.$category->typeRelation->name;
+            }
+            if ($page > 1) {
+                $title .= ' ≫ Страница '.$page;
+            }
+            $title .= ' • Цени | '.config('app.name');
+
+            if ($page > 1) {
+                $description = 'Виж страница '. $page. ' от ' . $category->name;
+                if ($category->typeRelation) {
+                    $description .= ' за '.$category->typeRelation->name;
+                }
+                $description .= ' в 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
+            } else {
+                $description = $category->name;
+                if ($category->typeRelation) {
+                    $description .= ' за '.$category->typeRelation->name;
+                }
+                $description .= ' от 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
+            }
         }
-
-        /*$title = $category->name . ' • Цени | '.config('app.name');
-        $description = $category->name . ' от 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
-
-        if ($page > 1) {
-            $title = $category->name . ' ≫ Страница '.$page.' • Цени | '.config('app.name');
-            $description = 'Виж страница '.$page.' от '.$category->name.' в 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
-        }*/
 
         return [
             'title' => $title,
