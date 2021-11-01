@@ -17,6 +17,7 @@ use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
+use App\Http\Controllers\ItemXmlController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
@@ -149,6 +150,8 @@ Route::get('/tarsene/{query}/stranitsa/{page}', [ItemController::class, 'search'
 
 Route::post('/orders/fast', [OrderController::class, 'fast'])->name('orders.fast');
 Route::post('/items/question/{item}', [ItemController::class, 'sendQuestion'])->name('items.send-question');
+
+Route::get('/items-xml', [ItemXmlController::class, 'index']);
 
 /*Route::get('/{type}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show');
 Route::get('/{type}/stranitsa/{page}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show.page');*/
