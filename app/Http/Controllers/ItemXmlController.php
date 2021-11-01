@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Item;
+use Illuminate\Http\Request;
+
+class ItemXmlController extends Controller
+{
+    public function index()
+    {
+        $items = Item::published()->get();
+
+        return view('items.xml', compact("items"))->header('Content-Type', 'text/xml');
+    }
+}
