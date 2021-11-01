@@ -3,7 +3,7 @@
         <Product>
             <Name>{{ $item->name }}</Name>
             <Description>{{ $item->getDescriptionForExport() }}</Description>
-            @foreach($item->media as $media)
+            @foreach($item->getMedia(3) as $media)
                 @if($loop->first)
                     <Image_url>{{ $media->getBig() }}</Image_url>
                 @else
