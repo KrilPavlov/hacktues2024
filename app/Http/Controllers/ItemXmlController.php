@@ -9,7 +9,7 @@ class ItemXmlController extends Controller
 {
     public function index()
     {
-        $items = Item::published()->with('media')->get();
+        $items = Item::published()->whereIn('visibility', [0, 1])->get();
 
         return response()->view('items.xml', compact("items"))->header('Content-Type', 'text/xml');
     }
