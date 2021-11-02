@@ -189,7 +189,7 @@
                         <div class="slct">
                             <select id="{{ $setid }}" v-model="types[{{ $loop->index }}]">
                                 @foreach($itemType->getSubTypes($item->id, false) as $subType)
-                                <option value="{{ $subType->id }}" rel="0">{{ $subType->name }}</option>
+                                <option value="{{ $subType->id }}" rel="0">{{ $subType->name }}{{ $subType->price > 0 ? ' (+'.$subType->price.'лв.)' : '' }}</option>
                                 @endforeach
                             </select>
                             <span class="label">Моля посочете вариация</span>
