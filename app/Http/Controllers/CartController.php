@@ -20,7 +20,11 @@ class CartController extends Controller
         $itemTypes = DB::table('items_types')->whereIn('id', $request->type)->get();
         $itemColor = DB::table('items_types')->where('id', $request->color)->first();
 
-        Cart::add($item->id, $item->name, 1, $item->getFinalPrice(), $item->delivery, [
+        $typesSum = $itemTypes->sum('price');
+        $price = $item->getFinalPrice() + $typesSum;
+        $price = round($price, 2);
+
+        Cart::add($item->id, $item->name, 1, $price, $item->delivery, [
             'image' => $item->getImagePath('Small'),
             'weight' => $item->delivery,
             'types' => $itemTypes,
