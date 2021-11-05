@@ -1,5 +1,13 @@
 @extends('layouts.master')
 
+@if($seo['title'])
+    @section('title', $seo['title'])
+@endif
+
+@if($seo['description'])
+    @section('description', $seo['description'])
+@endif
+
 @section('content')
     <!-- Header css -->
     <link rel="stylesheet" href="{{ asset('css/category.css') }}">
@@ -18,7 +26,7 @@
                 </span>
             </div>
             <span class="count">
-                <h1><strong>{{ $type->name }}</strong></h1>
+                <h1><strong>{{ $seo['h1'] }}</strong></h1>
             </span>
         </section>
 

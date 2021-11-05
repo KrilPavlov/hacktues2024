@@ -153,6 +153,9 @@ class CategoryController extends Controller
         $max = $allItems->max('total');
         $seo = $this->seoService->getCategorySeo($category, $page, $min, $max);
         $h1 = $category->name;
+        if ($category->type != 1) {
+            $h1 .= ' за ' . $category->typeRelation->name;
+        }
         if ($page > 1) {
             $h1 .= ' - страница ' . $page;
         }
