@@ -33,7 +33,7 @@ class Category extends Model
     }
 
     // Relations
-    public function type()
+    public function typeRelation()
     {
         return $this->belongsTo(Type::class, 'type');
     }

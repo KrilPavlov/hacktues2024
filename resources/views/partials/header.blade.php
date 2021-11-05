@@ -174,11 +174,11 @@
             @foreach($types as $type)
             <div id="{{ $type->icon_class }}" class="cat-cont">
                 <i class="{{ $type->icon_class }}"></i>
-                {{--@if($type->url)
+                @if($type->url)
                     <a href="{{ route('types.show', ['type' => $type->url]) }}">{{ $type->name }}</a>
-                @else--}}
+                @else
                     <a href="javascript:;">{{ $type->name }}</a>
-            {{--@endif--}}
+                @endif
                 <i class="arrow down"></i>
             <div class="hover-con-cat">
                 <div class="close-category d-flex d-lg-none">
@@ -206,7 +206,12 @@
                         <div class="category-listing">
                             <ul>
                                 @foreach($category->children as $child)
-                                <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
+                                    @if($child->url == 'tubi' && $type->name == 'Камиони')
+                                        <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
+                                    @else
+                                        <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
+                                    @endif
+
                                 @endforeach
                             </ul>
                         </div>

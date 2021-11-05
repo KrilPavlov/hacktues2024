@@ -24,6 +24,12 @@
                         <a href="{{ route('home') }}">Начало</a>
 						<p></p>
 					</li>
+                    @if($category->type != 1)
+                        <li>
+                            <a href="{{ route('types.show', $category->typeRelation->url) }}">{{ $category->typeRelation->name }}</a>
+                            <p></p>
+                        </li>
+                    @endif
                     @foreach($category->getParents() as $parent)
                         <li>
                             <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
@@ -55,6 +61,12 @@
                         <a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
+                    @if($category->type != 1)
+                        <li>
+                            <a href="{{ route('types.show', $category->typeRelation->url) }}">{{ $category->typeRelation->name }}</a>
+                            <p></p>
+                        </li>
+                    @endif
                     @foreach($category->getParents() as $parent)
                         <li>
                             <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
