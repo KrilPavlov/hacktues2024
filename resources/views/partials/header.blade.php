@@ -206,7 +206,7 @@
                         <div class="category-listing">
                             <ul>
                                 @foreach($category->children as $child)
-                                    @if($child->url == 'tubi' && $type->name == 'Камиони')
+                                    @if(($child->url == 'tubi' || $child->url == 'tubi-za-gorivo-183') && $type->name == 'Камиони')
                                         <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
                                     @else
                                         <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
