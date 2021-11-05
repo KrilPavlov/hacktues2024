@@ -40,7 +40,8 @@
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
-                            <h1 class="h2">Потърсете всички налични <br> Части за вашата кола</h1>
+{{--                            <h1 class="h2">Потърсете всички налични <br> Части за вашата кола</h1>--}}
+                            <h1 class="h2">Аксесоари за коли</h1>
                         </div>
                         <a class="primary-btn white" href="{{ route('products') }}">Разгледай</a>
                     </div>
