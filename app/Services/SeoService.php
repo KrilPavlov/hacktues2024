@@ -290,7 +290,7 @@ class SeoService
             $title = $seo->seot;
             if(empty($seo->seot) && !empty($item->name)) {
                 $title = $seo->name;
-                $title .= ' • хит цена | '.config('app.name');
+                $title .= ' • Топ цена | '.config('app.name');
             }
 
             // Description
