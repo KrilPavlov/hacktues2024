@@ -35,6 +35,17 @@ class CheckoutController extends Controller
      */
     private $orderService;
 
+    private function getFree()
+    {
+        $free = Setting::where('name', 'free')->first();
+
+        if ($free) {
+            return $free->value;
+        } else {
+            return 0;
+        }
+    }
+
     public function __construct(ItemService $itemService, OrderService $orderService)
     {
         $this->itemService = $itemService;
@@ -44,12 +55,15 @@ class CheckoutController extends Controller
     public function index()
     {
         $states = State::where('country', 1)->orderBy('name')->get();
+        $free = $this->getFree();
 
-        return view('checkout.checkout', compact("states"));
+        return view('checkout.checkout', compact("states", "free"));
     }
 
     public function deliveries(Request $request)
     {
+        $free = $this->getFree();
+
         $limit = Delivery::where('weight', '>=', $request->weight)->orderBy('weight')->first();
 
         if (!$limit) {
@@ -61,12 +75,24 @@ class CheckoutController extends Controller
             ['weight', '<=', $limit->weight]
         ])
             ->orderBy('sort')
-            ->orderBy('weight')
-            ->get();
+            ->orderBy('weight');
+
+        if ($free > 0 && Cart::total() >= $free) {
+            $deliveries = $deliveries->where('type', 1);
+        }
+
+        $deliveries = $deliveries->get();
 
         if (!$deliveries->count()) {
             return response()->json([]);
         }
+
+        /*if (Cart::total() >= 100) {
+            $deliveries = $deliveries->map(function ($delivery) {
+                $delivery->price = 0;
+                return $delivery;
+            });
+        }*/
 
         return response()->json($deliveries);
     }
