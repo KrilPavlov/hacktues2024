@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Order;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -15,18 +16,103 @@ class MigrateB2bOrders extends Seeder
      */
     public function run()
     {
-        $oldB2bOrders = DB::connection('old_db')->table('orders')->whereNotNull('b2b_delivery_method')->where('id', '>', 37358)->get();
+        $this->migrateUsers();
+    }
+
+    private function migrateUserOrders($oldUserId, $newUserId)
+    {
+//        $oldB2bOrders = DB::connection('old_db')->table('orders')->whereNotNull('b2b_delivery_method')->where('id', '>', 37358)->get();
+        $oldB2bOrders = DB::connection('old_db')->table('orders')->whereNotNull('b2b_delivery_method')->where('user',  $oldUserId)->get();
 
         foreach ($oldB2bOrders->toArray() as $oldB2bOrder) {
-            $orderArray = [];
-            foreach ($oldB2bOrder as $key => $value) {
-                if ($key != 'id') {
-                    $orderArray[$key] = $value;
-                }
-            }
+            $orderArray = $this->turnToArray($oldB2bOrder);
+            $orderArray['user'] = $newUserId;
             $orderId = DB::table('orders')->insertGetId($orderArray);
 
-
+            $this->migrateOrdersItems($oldB2bOrder->id, $orderId);
+            $this->migrateUserShippings($oldB2bOrder->id, $orderId);
+            $this->migrateUserBillings($oldB2bOrder->id, $orderId);
         }
+    }
+
+    private function migrateOrdersItems($oldOrderId, $newOrderId)
+    {
+        $oldOrdersItems = DB::connection('old_db')->table('orders_items')->where('order', $oldOrderId)->get();
+
+        foreach ($oldOrdersItems as $oldOrderItem) {
+            $orderItemArray = $this->turnToArray($oldOrderItem);
+            $orderItemArray['order'] = $newOrderId;
+            $orderItemId = DB::table('orders_items')->insertGetId($orderItemArray);
+        }
+    }
+
+    private function migrateOrdersShippings($oldOrderId, $newOrderId)
+    {
+        $oldOrdersShippings = DB::connection('old_db')->table('orders_shippings')->where('order', $oldOrderId)->get();
+
+        foreach ($oldOrdersShippings as $oldOrdersShipping) {
+            $orderShippingArray = $this->turnToArray($oldOrdersShipping);
+            $orderShippingArray['order'] = $newOrderId;
+            $orderShippingId = DB::table('orders_shippings')->insertGetId($orderShippingArray);
+        }
+    }
+
+    private function migrateOrdersBillings($oldOrderId, $newOrderId)
+    {
+        $oldOrdersBillings = DB::connection('old_db')->table('orders_billings')->where('order', $oldOrderId)->get();
+
+        foreach ($oldOrdersBillings as $oldOrdersBilling) {
+            $orderBillingArray = $this->turnToArray($oldOrdersBilling);
+            $orderBillingArray['order'] = $newOrderId;
+            $orderBillingId = DB::table('orders_billings')->insertGetId($orderBillingArray);
+        }
+    }
+
+    private function migrateUsers()
+    {
+        $oldUsers = DB::connection('old_db')->table('users')->where('id', '>', 10096)->get();
+
+        foreach ($oldUsers as $oldUser) {
+            $userArray = $this->turnToArray($oldUser);
+            $userId = DB::table('users')->insertGetId($userArray);
+
+            $this->migrateUserShippings($oldUser->id, $userId);
+            $this->migrateUserBillings($oldUser->id, $userId);
+            $this->migrateUserOrders($oldUser->id, $userId);
+        }
+    }
+
+    private function migrateUserShippings($oldUserId, $newUserId)
+    {
+        $oldUserShippings = DB::connection('old_db')->table('users_shippings')->where('user',  $oldUserId)->get();
+
+        foreach ($oldUserShippings as $oldShipping) {
+            $shipping = $this->turnToArray($oldShipping);
+            $shipping['user'] = $newUserId;
+            DB::table('users_shippings')->insert($shipping);
+        }
+    }
+
+    private function migrateUserBillings($oldUserId, $newUserId)
+    {
+        $oldUserBillings = DB::connection('old_db')->table('users_billings')->where('user',  $oldUserId)->get();
+
+        foreach ($oldUserBillings as $oldBilling) {
+            $billing = $this->turnToArray($oldBilling);
+            $billing['user'] = $newUserId;
+            DB::table('users_billings')->insert($billing);
+        }
+    }
+
+    private function turnToArray($object)
+    {
+        $a = [];
+        foreach ($object as $key => $value) {
+            if ($key != 'id') {
+                $a[$key] = $value;
+            }
+        }
+
+        return $a;
     }
 }
