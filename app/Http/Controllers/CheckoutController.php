@@ -120,9 +120,9 @@ class CheckoutController extends Controller
         $order->delivery = $deliveryId;
         $order->message = $request->text;
         $order->status = $status->id;
-        if ($request->phone_conformation) {
+        /*if ($request->phone_conformation) {
             $order->confirm = 1;
-        }
+        }*/
         $order->save();
 
         // Insert in orders_history
