@@ -36,7 +36,7 @@
             <div class="slider hero">
                 <div>
                     <div class="image-container">
-                        <img src="{{ asset('images/slider/1.jpg') }}" alt="Red car slider image">
+                        <img src="{{ asset('images/slider/banner.jpg') }}" alt="Red car slider image">
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
