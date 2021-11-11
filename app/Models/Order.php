@@ -67,15 +67,19 @@ class Order extends Model
         return $clientName;
     }
 
-    public function generatePdf()
+    public function generatePdf($deliveryPrice = null)
     {
+        if ($deliveryPrice === null) {
+            $deliveryPrice = $this->deliveryRelation->price;
+        }
+
         $file = $this->id . '.pdf';
 
         if (Storage::disk('pdfs')->exists($file)) {
             Storage::disk('pdfs')->delete($file);
         }
 
-        PDF::loadView('orders.pdf', ['order' => $this, 'email' => $this->getEmail()])->save(storage_path('app/pdfs/'.$file));
+        PDF::loadView('orders.pdf', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $deliveryPrice])->save(storage_path('app/pdfs/'.$file));
 
         $this->file = $file;
         $this->save();

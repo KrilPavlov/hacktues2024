@@ -33,6 +33,7 @@
                 <div class="col-lg-8">
                     <div class="form-wrapper">
                         <h3>Начин на доставката</h3>
+                        <input type="hidden" value="{{ $free }}" id="free_delivery">
                         <div class="delivery-meth-cont">
                             <template v-for="delivery_method in delivery_methods">
                                 <input type="radio" name="shipping-method" v-model="selected_delivery_method" :value="delivery_method.id" :id="'shipping-method'+delivery_method.id">
@@ -45,7 +46,12 @@
                                     </div>
                                     <div>
                                         <p>Цена:</p>
-                                        <span>@{{ delivery_method.price.toFixed(2) }} лв</span>
+                                        @if($free > 0)
+                                        <span v-if="total < {{ $free }}">@{{ delivery_method.price.toFixed(2) }} лв</span>
+                                        <span v-else>Безплатна</span>
+                                        @else
+                                            <span>@{{ delivery_method.price.toFixed(2) }} лв</span>
+                                        @endif
                                     </div>
                                 </label>
                             </template>
@@ -228,9 +234,17 @@
                         <div v-if="selected_delivery_method_object.hasOwnProperty('price')" class="delivery-price">
                             <div>
                                 <p>Доставка:</p>
-                                <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                @if($free > 0)
+                                <span v-if="total < {{ $free }}">@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                <span v-else>Безплатна</span>
+                                @else
+                                    <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                @endif
                             </div>
                             <p class="sm-text">@{{ selected_delivery_method_object.name }} </p>
+                            @if($free > 0)
+                            <p class="sm-text">(Безплатна доставка при поръчка над {{ $free }} лв.)</p>
+                            @endif
                         </div>
                         <div class="vat">
                             <p>ДДС 20% (включено):</p>
@@ -265,9 +279,17 @@
                         <div v-if="selected_delivery_method_object.hasOwnProperty('price')" class="delivery-price">
                             <div>
                                 <p>Доставка:</p>
-                                <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                @if($free > 0)
+                                <span v-if="total < {{ $free }}">@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                <span v-else>Безплатна</span>
+                                @else
+                                    <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                @endif
                             </div>
                             <p class="sm-text">@{{ selected_delivery_method_object.name }}</p>
+                            @if($free > 0)
+                            <p class="sm-text">(Безплатна доставка при поръчка над {{ $free }} лв.)</p>
+                            @endif
                         </div>
                         <div class="vat">
                             <p>ДДС 20% (включено):</p>

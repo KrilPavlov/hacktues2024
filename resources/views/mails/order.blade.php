@@ -9,7 +9,7 @@
             <br />Обща сума: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ $order->getProductsTotal() }} лв.</strong>
 
             <br />Доставка: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format($deliveryPrice, 2) }} лв.</strong>
-            <br />ДДС 20% (включено): <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format(($order->amount/100)*20, 2) }} лв.</strong>
+            <br />ДДС 20% (включено): <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format(round($order->amount - ($order->amount/1.2), 2), 2) }} лв.</strong>
             <br />Крайно салдо: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format($order->amount, 2) }} лв.</strong>
 
             @if($order->payment == 1)
