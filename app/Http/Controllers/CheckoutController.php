@@ -119,9 +119,9 @@ class CheckoutController extends Controller
             // Check if delivery is free
             $free = Setting::where('name', 'free')->first();
 
-            if($free->value > 0 && $total >= $free->value && $delivery->free == 1){
+            if(($free->value > 0 && $total >= $free->value) || ($delivery->free == 1)){
                 $deliveryPrice = 0.00;
-                $deliveryId = 0;
+//                $deliveryId = 0;
             }
         }
 
@@ -227,7 +227,7 @@ class CheckoutController extends Controller
         DB::commit();
 
         // generate pdfs
-        $order->generatePdf();
+        $order->generatePdf($deliveryPrice);
 
         // send emails
         Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewOrderNotification($order, $delivery, $deliveryPrice, true));
