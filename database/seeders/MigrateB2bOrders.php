@@ -30,8 +30,20 @@ class MigrateB2bOrders extends Seeder
             $orderId = DB::table('orders')->insertGetId($orderArray);
 
             $this->migrateOrdersItems($oldB2bOrder->id, $orderId);
+            $this->migrateOrdersUsers($oldB2bOrder->id, $orderId);
             $this->migrateUserShippings($oldB2bOrder->id, $orderId);
             $this->migrateUserBillings($oldB2bOrder->id, $orderId);
+        }
+    }
+
+    private function migrateOrdersUsers($oldOrderId, $newOrderId)
+    {
+        $oldOrdersUsers = DB::connection('old_db')->table('orders_users')->where('order', $oldOrderId)->get();
+
+        foreach ($oldOrdersUsers as $oldOrdersUser) {
+            $orderUserArray = $this->turnToArray($oldOrdersUser);
+            $orderUserArray['order'] = $newOrderId;
+            $orderUserId = DB::table('orders_users')->insertGetId($orderUserArray);
         }
     }
 
