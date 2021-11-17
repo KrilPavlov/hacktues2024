@@ -50,16 +50,16 @@
 
                 @if($allPages > 1)
                     <div class="pagination">
-					@if($page > 1)
-                            <a href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                        @if($page > 1)
+                            <a @if($page == 2) href="{{ route('manufacturers.show', $brand->url) }}" @else href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page-1]) }}" @endif class="prev">Предишна</a>
                         @endif
                         @for($i = $pages[0]; $i <= $pages[1]; $i++)
-                            <a href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                            <a @if($i == 1) href="{{ route('manufacturers.show', $brand->url) }}" @else href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $i]) }}" @endif class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
                         @endfor
                         @if($page < $allPages)
                             <a href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page+1]) }}" class="next">Следваща</a>
                         @endif
-				</div>
+				    </div>
                 @endif
             </span>
 		</section>
