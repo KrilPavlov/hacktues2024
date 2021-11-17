@@ -37,6 +37,8 @@ class MigrateB2bOrders extends Seeder
             $this->migrateOrdersUsers($oldB2bOrder->id, $orderId);
             $this->migrateUserShippings($oldB2bOrder->id, $orderId);
             $this->migrateUserBillings($oldB2bOrder->id, $orderId);
+            $this->migrateOrdersBillings($oldB2bOrder->id, $orderId);
+            $this->migrateOrdersShippings($oldB2bOrder->id, $orderId);
         }
     }
 
@@ -54,6 +56,8 @@ class MigrateB2bOrders extends Seeder
             $this->migrateOrdersUsers($oldB2bOrder->id, $orderId);
             $this->migrateUserShippings($oldB2bOrder->id, $orderId);
             $this->migrateUserBillings($oldB2bOrder->id, $orderId);
+            $this->migrateOrdersBillings($oldB2bOrder->id, $orderId);
+            $this->migrateOrdersShippings($oldB2bOrder->id, $orderId);
         }
     }
 
