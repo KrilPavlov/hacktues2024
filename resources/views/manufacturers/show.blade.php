@@ -1,9 +1,15 @@
 @extends('layouts.master')
 
-@section('canonical')@endsection
-@section('meta_robots')
-    <meta name="robots" content="noindex, follow" />
-@endsection
+@if(count($items) <= 10 && ($brand->url != 'acerbis' && $brand->url != 'agv' && $brand->url != 'airoh' && $brand->url != 'alpinestars' && $brand->url != 'audi-176' && $brand->url != 'bardahl' && $brand->url != 'bmw-156'
+ && $brand->url != 'carbonax' && $brand->url != 'castrol' && $brand->url != 'elf' && $brand->url != 'farad' && $brand->url != 'frogum-2' && $brand->url != 'leatt'
+ && $brand->url != 'mannol' && $brand->url != 'menabo' && $brand->url != 'mercedes-benz' && $brand->url != 'mobil' && $brand->url != 'momo' && $brand->url != 'mutlu' && $brand->url != 'osram'
+ && $brand->url != 'paolo-ltd' && $brand->url != 'petex' && $brand->url != 'philips' && $brand->url != 'rezaw-plast' && $brand->url != 'shark' && $brand->url != 'shoei' && $brand->url != 'sparco-7'
+ && $brand->url != 'team-heko-145' && $brand->url != 'total' && $brand->url != 'turtle-wax' && $brand->url != 'visbella' && $brand->url != 'wd-40' && $brand->url != 'w-rth'))
+    @section('canonical')@endsection
+    @section('meta_robots')
+        <meta name="robots" content="noindex, follow" />
+    @endsection
+@endif
 
 @section('content')
 <!-- Custom CSS  -->
