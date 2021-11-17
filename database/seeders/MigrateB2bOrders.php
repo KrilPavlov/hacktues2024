@@ -17,6 +17,27 @@ class MigrateB2bOrders extends Seeder
     public function run()
     {
         $this->migrateUsers();
+        $this->migrateOrders();
+    }
+
+    private function migrateOrders()
+    {
+        $oldB2bOrders = DB::connection('old_db')
+            ->table('orders')
+            ->whereNotNull('b2b_delivery_method')
+            ->where('user', '<', 10096)
+            ->where('id', '>', 37358)
+            ->get();
+
+        foreach ($oldB2bOrders->toArray() as $oldB2bOrder) {
+            $orderArray = $this->turnToArray($oldB2bOrder);
+            $orderId = DB::connection('test_db')->table('orders')->insertGetId($orderArray);
+
+            $this->migrateOrdersItems($oldB2bOrder->id, $orderId);
+            $this->migrateOrdersUsers($oldB2bOrder->id, $orderId);
+            $this->migrateUserShippings($oldB2bOrder->id, $orderId);
+            $this->migrateUserBillings($oldB2bOrder->id, $orderId);
+        }
     }
 
     private function migrateUserOrders($oldUserId, $newUserId)
