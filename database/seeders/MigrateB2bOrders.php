@@ -109,11 +109,11 @@ class MigrateB2bOrders extends Seeder
 
     private function migrateOrdersHistory($oldOrderId, $newOrderId)
     {
-        $oldOrderHistories = DB::connection('old_db')->table('orders_history')->where('order', $oldOrderId)->get();
+        $oldOrderHistories = DB::connection('old_db')->table('orders_history')->where('orders', $oldOrderId)->get();
 
         foreach ($oldOrderHistories as $oldOrderHistory) {
             $orderHistoryArray = $this->turnToArray($oldOrderHistory);
-            $orderHistoryArray['order'] = $newOrderId;
+            $orderHistoryArray['orders'] = $newOrderId;
             $orderHistoryId = DB::connection('test_db')->table('orders_history')->insertGetId($orderHistoryArray);
         }
     }
