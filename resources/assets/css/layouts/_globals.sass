@@ -34,7 +34,7 @@ body::-webkit-scrollbar-thumb
 .category-listing::-webkit-scrollbar
   width: 0.3rem
   @include media-md
-    width: 0rem 
+    width: 0rem
 .category-listing::-webkit-scrollbar-track
   // box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2)
 .category-listing::-webkit-scrollbar-thumb
@@ -109,7 +109,13 @@ div.message
         display: block
         line-height: 16px
         padding: 10px 0
-
+div.message
+    img
+        display: block
+        position: relative
+        padding: 0
+        margin: 0 auto
+        z-index: 1
 div.message
     a.close
         width: 20px
@@ -172,7 +178,7 @@ div.message
     line-height: 16px
     padding: 10px 0
     color:#FFF !important
-    strong 
+    strong
       font-size: 1.4rem
   a.close-btn
     width: 20px
