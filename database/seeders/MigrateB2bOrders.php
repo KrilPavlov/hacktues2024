@@ -39,6 +39,7 @@ class MigrateB2bOrders extends Seeder
             $this->migrateUserBillings($oldB2bOrder->id, $orderId);
             $this->migrateOrdersBillings($oldB2bOrder->id, $orderId);
             $this->migrateOrdersShippings($oldB2bOrder->id, $orderId);
+            $this->migrateOrdersHistory($oldB2bOrder->id, $orderId);
         }
     }
 
@@ -58,6 +59,7 @@ class MigrateB2bOrders extends Seeder
             $this->migrateUserBillings($oldB2bOrder->id, $orderId);
             $this->migrateOrdersBillings($oldB2bOrder->id, $orderId);
             $this->migrateOrdersShippings($oldB2bOrder->id, $orderId);
+            $this->migrateOrdersHistory($oldB2bOrder->id, $orderId);
         }
     }
 
@@ -102,6 +104,17 @@ class MigrateB2bOrders extends Seeder
             $orderBillingArray = $this->turnToArray($oldOrdersBilling);
             $orderBillingArray['order'] = $newOrderId;
             $orderBillingId = DB::connection('test_db')->table('orders_billings')->insertGetId($orderBillingArray);
+        }
+    }
+
+    private function migrateOrdersHistory($oldOrderId, $newOrderId)
+    {
+        $oldOrderHistories = DB::connection('old_db')->table('orders_history')->where('order', $oldOrderId)->get();
+
+        foreach ($oldOrderHistories as $oldOrderHistory) {
+            $orderHistoryArray = $this->turnToArray($oldOrderHistory);
+            $orderHistoryArray['order'] = $newOrderId;
+            $orderHistoryId = DB::connection('test_db')->table('orders_history')->insertGetId($orderHistoryArray);
         }
     }
 
