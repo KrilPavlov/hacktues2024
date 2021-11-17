@@ -27,7 +27,7 @@ class MigrateB2bOrders extends Seeder
         foreach ($oldB2bOrders->toArray() as $oldB2bOrder) {
             $orderArray = $this->turnToArray($oldB2bOrder);
             $orderArray['user'] = $newUserId;
-            $orderId = DB::table('orders')->insertGetId($orderArray);
+            $orderId = DB::connection('test_db')->table('orders')->insertGetId($orderArray);
 
             $this->migrateOrdersItems($oldB2bOrder->id, $orderId);
             $this->migrateOrdersUsers($oldB2bOrder->id, $orderId);
@@ -43,7 +43,7 @@ class MigrateB2bOrders extends Seeder
         foreach ($oldOrdersUsers as $oldOrdersUser) {
             $orderUserArray = $this->turnToArray($oldOrdersUser);
             $orderUserArray['order'] = $newOrderId;
-            $orderUserId = DB::table('orders_users')->insertGetId($orderUserArray);
+            $orderUserId = DB::connection('test_db')->table('orders_users')->insertGetId($orderUserArray);
         }
     }
 
@@ -54,7 +54,7 @@ class MigrateB2bOrders extends Seeder
         foreach ($oldOrdersItems as $oldOrderItem) {
             $orderItemArray = $this->turnToArray($oldOrderItem);
             $orderItemArray['order'] = $newOrderId;
-            $orderItemId = DB::table('orders_items')->insertGetId($orderItemArray);
+            $orderItemId = DB::connection('test_db')->table('orders_items')->insertGetId($orderItemArray);
         }
     }
 
@@ -65,7 +65,7 @@ class MigrateB2bOrders extends Seeder
         foreach ($oldOrdersShippings as $oldOrdersShipping) {
             $orderShippingArray = $this->turnToArray($oldOrdersShipping);
             $orderShippingArray['order'] = $newOrderId;
-            $orderShippingId = DB::table('orders_shippings')->insertGetId($orderShippingArray);
+            $orderShippingId = DB::connection('test_db')->table('orders_shippings')->insertGetId($orderShippingArray);
         }
     }
 
@@ -76,7 +76,7 @@ class MigrateB2bOrders extends Seeder
         foreach ($oldOrdersBillings as $oldOrdersBilling) {
             $orderBillingArray = $this->turnToArray($oldOrdersBilling);
             $orderBillingArray['order'] = $newOrderId;
-            $orderBillingId = DB::table('orders_billings')->insertGetId($orderBillingArray);
+            $orderBillingId = DB::connection('test_db')->table('orders_billings')->insertGetId($orderBillingArray);
         }
     }
 
@@ -86,7 +86,7 @@ class MigrateB2bOrders extends Seeder
 
         foreach ($oldUsers as $oldUser) {
             $userArray = $this->turnToArray($oldUser);
-            $userId = DB::table('users')->insertGetId($userArray);
+            $userId = DB::connection('test_db')->table('users')->insertGetId($userArray);
 
             $this->migrateUserShippings($oldUser->id, $userId);
             $this->migrateUserBillings($oldUser->id, $userId);
@@ -101,7 +101,7 @@ class MigrateB2bOrders extends Seeder
         foreach ($oldUserShippings as $oldShipping) {
             $shipping = $this->turnToArray($oldShipping);
             $shipping['user'] = $newUserId;
-            DB::table('users_shippings')->insert($shipping);
+            DB::connection('test_db')->table('users_shippings')->insert($shipping);
         }
     }
 
@@ -112,7 +112,7 @@ class MigrateB2bOrders extends Seeder
         foreach ($oldUserBillings as $oldBilling) {
             $billing = $this->turnToArray($oldBilling);
             $billing['user'] = $newUserId;
-            DB::table('users_billings')->insert($billing);
+            DB::connection('test_db')->table('users_billings')->insert($billing);
         }
     }
 
