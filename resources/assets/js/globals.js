@@ -795,3 +795,57 @@ if (!$('#cookieAlert')) {
     }*/
 
     })
+
+$(window).scroll(function () {
+    if ($(this).scrollTop() > 40) {
+        $('.cookiealert').removeClass("scroll");
+    } else {
+        $('.cookiealert').addClass("scroll");
+    }
+})
+
+    // Countdown Timer
+    $(document).ready(function () {
+
+      function countDownTimer(date) {
+       
+       //$( "p" ).add( "div" ).addClass( "widget" );
+        var futureTime = new Date(date).getTime();
+      
+        setInterval(function() { 
+          // Time left between future and current time in Seconds
+          var timeLeft = Math.floor( (futureTime - new Date().getTime()) / 1000 );
+          
+          // Days left = time left / Seconds per Day 
+          var days =  Math.floor(timeLeft / 86400);
+          
+          // 86400 seconds per Day
+          timeLeft -= days * 86400;
+          
+          // Hours left = time left / Seconds per Hour
+          var hours = Math.floor(timeLeft / 3600) % 24;
+      
+          // 3600 seconds per Hour
+          timeLeft -= hours * 3600;
+          
+          // Minutes left = time left / Minutes per Hour
+          var min = Math.floor(timeLeft / 60) % 60;
+          
+          // 60 seconds per minute
+          timeLeft -= min * 60;
+          
+          // Seconds Left
+          var sec = timeLeft % 60;
+  
+          $('#days').text(days)
+          $('#hours').text(hours)
+          $('#minutes').text(min)
+          $('#seconds').text(sec)
+          
+        }, 0);
+      }
+      
+      // Enter date in this format:
+      countDownTimer('November 20, 2021 24:00:00');
+      
+    })
