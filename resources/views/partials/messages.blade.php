@@ -20,7 +20,7 @@
             </div>
             @else
                 @if(!empty($message->image))
-                <img src="{{ asset('Images/Messages/'.$message->image) }}" alt="{{ $message->name }}" title="{{ $message->name }} - MaxAuto24">                
+                <img src="{{ asset('Images/Messages/'.$message->image) }}" alt="{{ $message->name }}" title="{{ $message->name }} - MaxAuto24">
                 @else
                 <p class="p-3">
                     {{ $message->name }}
