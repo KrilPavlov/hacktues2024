@@ -835,44 +835,46 @@ $(window).scroll(function () {
     $(document).ready(function () {
 
       function countDownTimer(date) {
-       
+
        //$( "p" ).add( "div" ).addClass( "widget" );
         var futureTime = new Date(date).getTime();
-      
-        setInterval(function() { 
+
+        setInterval(function() {
           // Time left between future and current time in Seconds
           var timeLeft = Math.floor( (futureTime - new Date().getTime()) / 1000 );
-          
-          // Days left = time left / Seconds per Day 
+
+          // Days left = time left / Seconds per Day
           var days =  Math.floor(timeLeft / 86400);
-          
+
           // 86400 seconds per Day
           timeLeft -= days * 86400;
-          
+
           // Hours left = time left / Seconds per Hour
           var hours = Math.floor(timeLeft / 3600) % 24;
-      
+
           // 3600 seconds per Hour
           timeLeft -= hours * 3600;
-          
+
           // Minutes left = time left / Minutes per Hour
           var min = Math.floor(timeLeft / 60) % 60;
-          
+
           // 60 seconds per minute
           timeLeft -= min * 60;
-          
+
           // Seconds Left
           var sec = timeLeft % 60;
-  
-          $('#days').text(days)
-          $('#hours').text(hours)
-          $('#minutes').text(min)
-          $('#seconds').text(sec)
-          
+
+          $('#countdown-days').text(days)
+          $('#countdown-hours').text(hours)
+          $('#countdown-minutes').text(min)
+          $('#countdown-seconds').text(sec)
+
         }, 0);
       }
-      
-      // Enter date in this format:
-      countDownTimer('November 20, 2021 24:00:00');
-      
+
+      if ($('#count-down-timer')) {
+        let countdownTo = $('#count-down-timer').data('date');
+        countDownTimer(countdownTo);
+      }
+
     })

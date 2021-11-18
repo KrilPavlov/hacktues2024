@@ -10,11 +10,11 @@
             <div class="py-4 px-5">
                 <p class="text-content">{!! $message->text !!} </p>
 
-                <div id="count-down-timer">
-                    <p><span id="days"></span> Дни</p>
-                    <p><span id="hours"></span> Часa</p>
-                    <p><span id="minutes"></span> Минути</p>
-                    <p><span id="seconds"></span> Секунди</p>
+                <div id="count-down-timer" data-date="{{ $messageDate }}">
+                    <p><span id="countdown-days"></span> Дни</p>
+                    <p><span id="countdown-hours"></span> Часa</p>
+                    <p><span id="countdown-minutes"></span> Минути</p>
+                    <p><span id="countdown-seconds"></span> Секунди</p>
                 </div>
 
             </div>
