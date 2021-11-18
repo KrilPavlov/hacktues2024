@@ -209,8 +209,22 @@ div.message
   min-height: 0 !important
   max-height: 0 !important
   overflow: hidden
-  &.show
-    height: 4rem
-    max-height: 10rem !important
-    @include media-sm
-      height: 7rem !important
+  max-height: 0 !important
+  @include media-sm
+    height: auto !important
+    padding: 0 !important
+    img 
+      height: 100%
+      width: 100%
+      object-fit: cover
+.cookiealert.show
+  @include media-sm
+    height: auto !important
+    padding: 0 !important
+    a
+      height: 100%
+      width: 100%
+  &.scroll
+    max-height: 30rem !important
+
+

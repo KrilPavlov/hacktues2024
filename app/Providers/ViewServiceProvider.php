@@ -7,6 +7,7 @@ use App\Models\Item;
 use App\Models\Message;
 use App\Models\Setting;
 use App\Models\Type;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -41,7 +42,13 @@ class ViewServiceProvider extends ServiceProvider
             })->inRandomOrder()
                 ->first();
 
+            $messageDate = null;
+            if ($message) {
+                $messageDate = Carbon::createFromTimestamp($message->tdate)->format('F d, Y H:i:s');
+            }
+
             $view->with('message', $message);
+            $view->with('messageDate', $messageDate);
         });
 
         View::composer('partials.header', function ($view) {
