@@ -134,7 +134,7 @@ const checkout_cart = new Vue({
         area: '',
         eik: '',
         comp: '',
-        free: 0
+        free: 0,
     },
     computed: {
         total: function() {
@@ -245,7 +245,7 @@ const checkout_cart = new Vue({
                 .catch(err => {
                     console.log(err)
                 })
-        }
+        },
     }
 })
 }

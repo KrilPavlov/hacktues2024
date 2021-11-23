@@ -3,6 +3,19 @@
 @push('scripts')
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#submit-form-btn').on('click', function (e) {
+                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '') {
+                    e.preventDefault();
+                    this.disabled = true;
+                    this.form.submit();
+                    $(this).addClass('disabled');
+                    $('#loadingSpinner').removeClass('d-none');
+                }
+            });
+        });
+    </script>
 @endpush
 
 @section('content')
@@ -310,7 +323,14 @@
                             <input type="checkbox" name="privacy_policy_accept" id="privacy-policy">
                             <label for="privacy-policy">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
                         </div>
-                        <button class="primary-btn" type="submit">Финализирай поръчката</button>
+                        <button class="primary-btn" type="submit" id="submit-form-btn">Финализирай поръчката
+                            <div id="loadingSpinner" class="d-none">
+                                &nbsp;
+                                <div class="spinner-border text-dark" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </div>
+                        </button>
                     </div>
                 </div>
             </div>
