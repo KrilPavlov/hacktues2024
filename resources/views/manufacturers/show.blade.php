@@ -53,13 +53,26 @@
                 @if($allPages > 1)
                     <div class="pagination">
                         @if($page > 1)
-                            <a @if($page == 2) href="{{ route('manufacturers.show', $brand->url) }}" @else href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page-1]) }}" @endif class="prev">Предишна</a>
+                            @if($page == 2)
+                                <a href="{{ route('manufacturers.show', $brand->url) }}" class="prev">Предишна</a>
+                                @push('head_styles')
+                                    <link rel="prev" href="{{ route('manufacturers.show', $brand->url) }}" />
+                                @endpush
+                            @else
+                                <a href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                                @push('head_styles')
+                                    <link rel="prev" href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page-1]) }}" />
+                                @endpush
+                            @endif
                         @endif
                         @for($i = $pages[0]; $i <= $pages[1]; $i++)
                             <a @if($i == 1) href="{{ route('manufacturers.show', $brand->url) }}" @else href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $i]) }}" @endif class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
                         @endfor
                         @if($page < $allPages)
                             <a href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page+1]) }}" class="next">Следваща</a>
+                            @push('head_styles')
+                                <link rel="next" href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page+1]) }}" />
+                            @endpush
                         @endif
 				    </div>
                 @endif
