@@ -40,7 +40,7 @@
                 @endif
 
 				<div class="h3">производители</div>
-				<ul class="height" data-button="moremanufacturer">
+				<ul class="height cut manu" data-button="moremanufacturer">
 					@foreach($manufacturers as $manufacturer)
                     <li>
 						<div class="checkbox">
@@ -51,8 +51,8 @@
 					</li>
                     @endforeach
 				</ul>
-				<a id="moremanufacturer" class="more" style="display: none;">
-					<p>+</p>покажи всички
+				<a id="moremanufacturer" class="more" style="display: block;">
+                <p>+</p><span class="show-ma-b show">покажи всички</span><span class="hide-ma-b">покажи по-малко</span>
 				</a>
 				@if($brands->count())
                     <div class="h3">Марка</div>
@@ -101,8 +101,8 @@
 					    </li>
                     @endforeach
 				    </ul>
-                    <a id="showmore" class="more" style="display: block;">
-					    <p>+</p><span class="show-m-f show">покажи всички</span><span class="hide-m-f">покажи по-малко</span>
+                    <a id="showmore" class="more showmore">
+					    <p>+</p><span class="show-f-f show">покажи всички</span><span class="hide-f-f">покажи по-малко</span>
 				    </a>
                 @endforeach
 				<div class="h3">Оценка</div>
