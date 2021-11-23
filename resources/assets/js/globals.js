@@ -111,6 +111,11 @@ $(document).ready(function () {
     $('.hide-m-b').toggleClass('hide')
     $('.show-m-b').toggleClass('show')
   })
+  $("#moremanufacturer").on("click", function () {
+    $('.height.manu').toggleClass('cut')
+    $('.hide-ma-b').toggleClass('hide')
+    $('.show-ma-b').toggleClass('show')
+  })
   $("#moremodels").on("click", function () {
     $('.height.models').toggleClass('cut')
     $('.hide-m-m').toggleClass('hide')
@@ -121,9 +126,10 @@ $(document).ready(function () {
     $('.hide-m-c').toggleClass('hide')
     $('.show-m-c').toggleClass('show')
   })
-  $("#showmore").on("click", function () {
-    $(this).prev().toggleClass('cut')
-    $(this).toggleClass('show')
+  $(".showmore").on("click", function () {
+    $('ul.height.filter').toggleClass('sh')
+    $('.hide-f-f').toggleClass('hide')
+    $('.show-f-f').toggleClass('show')
   })
 
   // Dynamic filters
@@ -134,6 +140,27 @@ $(document).ready(function () {
       $(this).next().toggleClass('hide')
     }
   })
+  // Dynamic filters
+
+    if ($('#manu-cat').children().length < 10) {
+      $('#manu-cat').addClass('fixed-height')
+      $('#moremanufacturer.cat').addClass('hide-btn')
+    } else {
+      $('#manu-cat').removeClass('fixed-height')
+    }
+    if ($('#cat-h').children().length < 10) {
+      $('#cat-h').addClass('fixed-height')
+      $('#morecategories.cat').addClass('hide-btn')
+    } else {
+      $('#cat-h').removeClass('fixed-height')
+    }
+    if ($('#brand-cat').children().length < 10) {
+      $('#brand-cat').addClass('fixed-height')
+      $('#morebrands.cat').addClass('hide-btn')
+    } else {
+      $('#brand-cat').removeClass('fixed-height')
+    }
+
   // Filter on mobile
   $("a.filters").on("click", function () {
     $('aside#filters').toggleClass('show')

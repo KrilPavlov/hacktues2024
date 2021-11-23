@@ -108,6 +108,9 @@ div.pagination a.next{padding:13px 10px 5px;border:none;}
 div.pagination a.next:hover{color:#c30027;}
 div.categorydescription{position:relative;padding:0;margin:0;}
 div.categorydescription.cut{height:250px;overflow:hidden;}
+.height.filter.cut{height:250px;overflow:hidden;}
+.height.filter.cut.sh{height:auto;overflow:hidden;}
+.height.filter.cut.sh::after{display: none;}
 div.categorydescription.cut::after{width:100%;height:70px;position:absolute;bottom:0;left:0;content:"";background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,1.00) 100%);}
 div.categorydescription h2{display:block;font-family:'BebasNeueLight';font-size:38px;color:#000;text-decoration:none;font-weight:400;font-style:normal;line-height:44px;padding:0;margin:15px 0;}
 a.button.max{max-width:240px;text-align:center;margin:50px auto 0; color: #FFF !important;}
@@ -115,43 +118,50 @@ a.button.max{max-width:240px;text-align:center;margin:50px auto 0; color: #FFF !
 .a
 
 #morebrands span {display: none !important; font-size: 12px !important;}
+#morebrands.hide-btn {display: none !important;}
 #moremodels span {display: none !important; font-size: 12px !important;}
 #morecategories span {display: none !important; font-size: 12px !important;}
+#moremanufacturer span {display: none !important; font-size: 12px !important;}
 #showmore span {font-size: 12px !important;}
 
 #morebrands { display: flex !important; align-items: baseline;}
 #moremodels {display: flex !important;}
+#moremanufacturer {display: flex !important;}
+#moremanufacturer.hide-btn {display: none !important;}
 #morecategories {display: flex !important;}
+#morecategories.hide-btn {display: none !important;}
 
 #morebrands .show-m-b {display: none !important;}
 #morebrands .show-m-b.show {display: block !important;}
 #morebrands .hide-m-b {display: none !important;}
 #morebrands .hide-m-b.hide {display: block !important;}
-
 #morebrands span {
     font-size: 1.2rem;
 }
 
+#moremanufacturer .show-ma-b {display: none !important;}
+#moremanufacturer .show-ma-b.show {display: block !important;}
+#moremanufacturer .hide-ma-b {display: none !important;}
+#moremanufacturer .hide-ma-b.hide {display: block !important;}
+
+
 #moremodels span.show-m-m.show {display: block !important;}
 #moremodels span.hide-m-m.hide {display: block !important;}
-
 #moremodels span {
     font-size: 1.2rem;
 }
 
 #morecategories span.show-m-c.show {display: block !important;}
 #morecategories span.hide-m-c.hide {display: block !important;}
-
 #morecategories  span {
     font-size: 1.2rem;
 }
 
 #showmore {display: flex !important; align-items: baseline;}
 #showmore.more.hide { display: none !important}
-#showmore.show span.show-m-f {display: none !important;}
-#showmore span.hide-m-f {display: none !important;}
-#showmore.show span.hide-m-f {display: block !important;}
-
+#showmore.show span.show-f-f {display: none !important;}
+#showmore span.hide-f-f {display: none !important;}
+#showmore.show span.hide-f-f {display: block !important;}
 
 #morecatdesc span { display: none !important; font-size: 12px !important;}
 #morecatdesc .show-mes.show {display: block !important;}
@@ -292,8 +302,20 @@ section.page aside ul.category li a{ border-bottom: 1px dotted #999; display:blo
 section.page aside ul.brands li a{ border-bottom: none; display: block;font-family:'OpenSansLight';font-size:16px;color:#232323;text-decoration:none;font-weight:400;font-style:normal;line-height:18px;text-transform:uppercase;padding:5px 0;margin:0; text-transform: capitalize;}
 section.page aside ul li a:hover{color:#7b7b7b;text-decoration:none;}
 section.page aside ul.cut{height:auto;overflow:hidden;}
-section.page aside ul.cut.brands{height:250px;overflow:hidden;}
+
+section.page aside ul.cut.manu.fixed-height {height:auto !important;overflow:hidden;}
+section.page aside ul.cut.manu.fixed-height::after {display: none;}
+
+section.page aside ul#cat-h.fixed-height {height:auto !important;overflow:hidden;}
+section.page aside ul#cat-h.fixed-height::after {display: none;}
+
+section.page aside ul#brand-cat.fixed-height {height:auto !important;overflow:hidden;}
+section.page aside ul#brand-cat.fixed-height::after {display: none;}
+
 section.page aside ul.cut.category{height:150px;overflow:hidden;}
+section.page aside ul.cut.brands{height:250px;overflow:hidden;}
+section.page aside ul.cut.manu{height:200px;overflow:hidden;}
+
 section.page aside ul.cut::after{width:100%;height:70px;position:absolute;bottom:0;left:0;content:"";background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,1.00) 100%);}
 @media only screen and (max-width: 400px){
 section.page aside ul li a{font-size:12px;line-height:20px;}
