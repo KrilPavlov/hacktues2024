@@ -13,7 +13,7 @@
 
 <!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
-<link rel="stylesheet" href="{{ asset('css/product.css?v=1.2') }}">
+<link rel="stylesheet" href="{{ asset('css/product.css?v=1.4') }}">
 
 <script type="application/ld+json">
     {
@@ -90,10 +90,8 @@
             <div class="lside">
                 <div class="box">
                     <div class="label">
-                        @if($item->hasPromo())
-                            <span class="promo">намален</span>
-                        @endif
-                        <span class="top" style="background-color:#FFFFFF;"></span></div>
+                        {!! $item->getLabelsHtml() !!}
+                    </div>
                     <div class="bx-wrapper" style="max-width: 100%;">
                         <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: auto;">
                             <ul id="images" style="width: 4215%; position: relative; transition-duration: 0s; transform: translate3d(0px, 0px, 0px);">
