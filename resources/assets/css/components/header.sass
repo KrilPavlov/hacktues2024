@@ -461,14 +461,46 @@ header
                         margin-top: 0.3rem
                         @include media-md 
                             transform: rotate(135deg) !important
-
             .discounts
                 height: 100%
                 display: flex
                 overflow: hidden
                 margin-left: 1.5rem
+                &.black
+                    a
+                        background-color: transparent !important
+                        color: $black !important
+                        border-left: 2px solid #CCC
+                        &:hover
+                            color: $red !important
                 @include media-md
                     margin-left: 0 !important
+                    &.black
+                        a
+                            border-left: none !important
+                            border-top: 1px solid $black
+                            background-color: $dark-gray !important
+                            color: $white !important
+            .black-friday
+                a
+                    display: flex
+                    flex-direction: column
+                    align-items: center
+                    height: 5rem
+                    width: 15rem
+                    transition: all 0.3s
+                    &:hover
+                        background-color: $black !important
+                        span.black
+                            color: $red !important
+                    span.black
+                        color: $black !important
+                        font-family: "OpenSansBold" !important
+                        transition: all 0.3s
+                        @include media-md
+                            margin-left: 0.5rem
+                            display: block
+                            margin-top: 0.1rem
             .car
                 width: 4.2rem
                 height: 2rem
@@ -730,6 +762,15 @@ header
                         align-items: center
                         justify-content: flex-start
                         padding: 1.6rem 2rem !important
+                .black-friday
+                    height: 100%
+                    a
+                        width: 100vw
+                        align-items: center
+                        justify-content: flex-start
+                        padding: 1.6rem 2rem !important
+                        height: 100%
+                        flex-direction: row
                 .cat-cont
                     width: 100vw
                     background-color: $dark-gray
@@ -744,14 +785,14 @@ header
                         right: 4rem
                         transform: rotate(-45deg)
                         -webkit-transform: rotate(-45deg)
-                .discounts
-                    .arrow
-                        justify-self: flex-end
-                        border-color: $white
-                        position: absolute
-                        right: 4rem
-                        transform: rotate(-45deg)
-                        -webkit-transform: rotate(-45deg)
+                // .discounts, .black-friday
+                //     .arrow
+                //         justify-self: flex-end
+                //         border-color: $white
+                //         position: absolute
+                //         right: 4rem
+                //         transform: rotate(-45deg)
+                //         -webkit-transform: rotate(-45deg)
                 .contacts-mobile
                     display: flex
                     flex-direction: column
