@@ -7,7 +7,11 @@
     @endif
         @if($item->hasPromo())
             <div class="promotion">-{{ $item->getPromoPercent() }}<sub>%</sub></div>
-            <div class="label"><span class="promo">намален</span></div>
+        @endif
+        @if(!empty($item->getLabelsHtml()))
+            <div class="label">
+                {!! $item->getLabelsHtml() !!}
+            </div>
         @endif
         <img width="244px" height="244px" alt="{{ $alt }}" title="{{ $alt }} - MaxAuto24.com" itemprop="image" class="lazy" src="{{ $item->getImagePath() }}" style="">
     @if($listType == 1)
