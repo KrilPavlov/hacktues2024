@@ -186,6 +186,9 @@
                 </div>
                 <div class="cat-scroll">
                     @foreach($type->parentCategories as $category)
+                        @if($category->id == 293) <!-- remove black friday -->
+                            @continue
+                        @endif
                     <div class="category">
                         <div class="cat-btn">
                             @if($category->url == 'tubi' && $type->name == 'Камиони')
@@ -239,16 +242,18 @@
                         </a>
                     </div>
                 </div> -->
-            </div>  
+            </div>
         </div>
 
         @endforeach
-            <div class="discounts black">
+            <div class="discounts @if($blackFridayBtn) black @endif">
                 <a class="primary-btn" href="{{ route('categories.show', 'promotsii') }}">Промоции</a>
             </div>
-            <div class="black-friday">
-                <a class="primary-btn" href="{{ route('categories.show', 'promotsii') }}"><span>Black </span> <span class="black">FRIDAY</span></a>
-            </div>
+            @if($blackFridayBtn)
+                <div class="black-friday">
+                    <a class="primary-btn" href="{{ url('/', $blackFridayBtn->url) }}"><span>Black </span> <span class="black">FRIDAY</span></a>
+                </div>
+            @endif
             <div class="contacts-mobile d-flex d-lg-none">
                 <div class="contacts">
                     <p>Свържете се с нас:</p>

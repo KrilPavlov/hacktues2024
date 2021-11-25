@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Brand;
+use App\Models\Category;
 use App\Models\Item;
 use App\Models\Message;
 use App\Models\Setting;
@@ -60,7 +61,10 @@ class ViewServiceProvider extends ServiceProvider
 
             $search = Cookie::get('search') ?? null;
 
+            $blackFridayBtn = Category::where('id', 293)->where('published', 1)->first();
+
             $view->with('types', $types);
+            $view->with('blackFridayBtn', $blackFridayBtn);
             $view->with('phones', $phones);
             $view->with('social', $social);
             $view->with('search', $search);
