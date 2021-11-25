@@ -372,4 +372,22 @@ class Item extends Model
     {
         return $this->media()->orderBy('sort')->limit($limit)->get();
     }
+
+    public function getLabelsHtml()
+    {
+        $labels = '';
+        if ($this->hasPromo()) {
+            $labels .= '<span class="promo">намален</span>';
+        }
+        if ($this->new) {
+            $labels .= '<span class="new">ново</span>';
+        }
+
+        $itemLabel = unserialize($this->label);
+        if (!empty($itemLabel['text'])) {
+            $labels .= '<span class="top" style="background-color:' . $itemLabel['color']  . ';">' . $itemLabel['text']  . '</span>';
+        }
+
+        return $labels;
+    }
 }
