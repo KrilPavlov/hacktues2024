@@ -217,10 +217,10 @@ class Item extends Model
     public function getFinalPrice()
     {
         if ($this->hasPromo()) {
-            return number_format($this->promo, 2);
+            return number_format($this->promo, 2, '.', '');
         }
 
-        return number_format($this->price, 2);
+        return number_format($this->price, 2, '.', '');
     }
 
     public function getAverageRating()

@@ -61,6 +61,7 @@
                     </div>
                     <div class="details">
                         <p>{{ product.name }}</p>
+                        <span v-for="type in product.options.types">{{ type.value }}: {{ type.name }}</span>
                         <div class="buttons">
                             <div class="quantity">
                                 <a href="javascript:;" @click.prevent="removeOne(product.rowId)">
@@ -131,7 +132,7 @@
         </div>
     </div>
 </template>
- 
+
 <script>
 import cartMixin from '../mixins/cartMixin'
 
