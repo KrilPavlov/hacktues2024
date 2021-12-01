@@ -82,7 +82,8 @@ class OrderItem extends Model
 
     public function getTotalPrice()
     {
-        $total = $this->price * $this->quantity;
-        return number_format($total, 2);
+        $price = number_format($this->price, 2, '.', '');
+        $total = $price * $this->quantity;
+        return number_format($total, 2, '.', '');
     }
 }

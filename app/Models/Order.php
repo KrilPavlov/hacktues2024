@@ -90,7 +90,7 @@ class Order extends Model
         $total = $this->itemsRelation->sum(function($orderItem) {
             return $orderItem->getTotalPrice();
         });
-        return number_format($total, 2);
+        return number_format($total, 2, '.', '');
     }
 
     public function getPaymentMethodName()
