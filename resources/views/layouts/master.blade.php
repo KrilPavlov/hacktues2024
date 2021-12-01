@@ -77,15 +77,6 @@
     @stack('head_styles')
 
     <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=872783643158228&ev=PageView&noscript=1" alt="Facebok pixel" title="Facebok pixel - MaxAuto24.com" /></noscript>
-    <!-- Global site tag (gtag.js) - Google Ads: 803551334 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-803551334"></script>
-
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'AW-803551334');
-    </script>
 
     @stack('head_scripts')
     <script>fbq("track", "PageView");</script>
