@@ -107,7 +107,7 @@ class CheckoutController extends Controller
         // Get delivery method
         $delivery = Delivery::find($request->input('shipping-method'));
 
-        $total = Cart::total();
+        $total = Cart::total(2, '.', '');
 
         $deliveryId = 0;
         $deliveryPrice = 0;
