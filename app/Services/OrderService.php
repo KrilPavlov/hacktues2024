@@ -31,7 +31,7 @@ class OrderService
         } else {
             $orderItem->type = null;
         }
-        $orderItem->price = $cartProduct->price;
+        $orderItem->price = number_format($cartProduct->price, 2, '.', '');
         $orderItem->save();
     }
 }
