@@ -144,6 +144,7 @@ Route::get('/proizvoditeli/{brand}/stranitsa/{page}', [BrandController::class, '
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');
 Route::get('/produkti/stranitsa/{page}', [ItemController::class, 'index'])->name('products.page');
 Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
+Route::get('/produkti/novi-predlozheniya/stranitsa/{page}', [ItemController::class, 'new'])->name('products.new.page');
 
 Route::get('/tarsene/{query}', [ItemController::class, 'search'])->name('items.search');
 Route::get('/tarsene/{query}/stranitsa/{page}', [ItemController::class, 'search'])->name('items.search.page');
