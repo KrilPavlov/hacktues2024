@@ -246,6 +246,8 @@ class ItemController extends Controller
 
         $altCount = 1;
 
+//        dd($pages);
+
         return view('items.new', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount", "categories", "manufacturers", "brands", "models", "additionalFilters", "filterBrands", "filterModels", "filterRating", "show", "listType", "page", "pages", "allPages"));
     }
 

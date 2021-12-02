@@ -225,20 +225,20 @@
                     <div class="pagination">
                         @if($page > 1)
                             @if($page - 1 == 1)
-                                <a href="{{ route('products') }}" class="prev">Предишна</a>
+                                <a href="{{ route('products.new') }}" class="prev">Предишна</a>
                             @else
-                                <a href="{{ route('products.page', ['page' => $page-1]) }}" class="prev">Предишна</a>
+                                <a href="{{ route('products.new.page', ['page' => $page-1]) }}" class="prev">Предишна</a>
                             @endif
                         @endif
                         @for($i = $pages[0]; $i <= $pages[1]; $i++)
                             @if($i == 1)
-                                <a href="{{ route('products') }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                                <a href="{{ route('products.new') }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
                             @else
-                                <a href="{{ route('products.page', ['page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                                <a href="{{ route('products.new.page', ['page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
                             @endif
                         @endfor
                         @if($page < $allPages)
-                            <a href="{{ route('products.page', ['page' => $page+1]) }}" class="next">Следваща</a>
+                            <a href="{{ route('products.new.page', ['page' => $page+1]) }}" class="next">Следваща</a>
                         @endif
                     </div>
                 @endif
