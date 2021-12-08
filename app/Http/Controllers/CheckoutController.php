@@ -256,6 +256,7 @@ class CheckoutController extends Controller
 
         $email = $this->getEmail();
 
+        $request->session()->put('refresh', 'denied');
         return view('checkout.success', compact("order", "email", "data"));
     }
 
