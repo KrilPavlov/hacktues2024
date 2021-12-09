@@ -131,7 +131,7 @@ Route::put('/cart/remove-quantity', [CartController::class, 'removeQty'])->name(
 Route::put('/cart/add-quantity', [CartController::class, 'addQty'])->name('cart.add-qty');
 
 Route::get('/porachvane', [CheckoutController::class, 'index'])->name('checkout');
-Route::post('/porachvane', [CheckoutController::class, 'store'])->middleware(['prevent_refresh'])->name('checkout.store');
+Route::post('/porachvane', [CheckoutController::class, 'store'])->name('checkout.store');
 Route::get('/deliveries', [DeliveryController::class, 'getDeliveries'])->name('deliveries');
 Route::get('/deliveries/speedy-offices', [DeliveryController::class, 'getSpeedyOffices'])->name('deliveries.speedy-offices');
 Route::get('/deliveries/ekont-offices', [DeliveryController::class, 'getEkontOffices'])->name('deliveries.ekont-offices');
