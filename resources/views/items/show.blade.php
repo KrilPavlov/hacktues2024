@@ -126,7 +126,11 @@
                 <span class="sku" itemprop="sku">{{ $item->code }}</span>
                 <div class="fb-like" data-href="{{ url()->current() }}" data-layout="button" data-action="like" data-size="small" data-show-faces="true"></div>
                 <span class="status">
-                    {!! $item->getStatusBadgeHtml() !!}
+                    @if($item->status_delivery_on_request)
+                        <em class="available"></em>доставка по заявка
+                    @else
+                        {!! $item->getStatusBadgeHtml() !!}
+                    @endif
                 </span>
                 <a class="reviews">
                     {!! $item->getRatingHtml(false) !!}
