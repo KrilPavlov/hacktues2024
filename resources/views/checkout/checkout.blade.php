@@ -233,7 +233,7 @@
                             </div>
                             <h3>Коментар към поръчката</h3>
                             <div class="form-group">
-                                <textarea name="text" id="comment">{{ old('text') }}</textarea>
+                                <textarea name="text" id="comment" autocomplete="off">{{ old('text') }}</textarea>
                                 <label for="comment">Вашият Коментар</label>
                             </div>
                         </div>
