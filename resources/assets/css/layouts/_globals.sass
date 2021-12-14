@@ -41,7 +41,9 @@ body::-webkit-scrollbar-thumb
   background-color: $primary
 
 .cat-scroll::-webkit-scrollbar
-  width: 0.2rem
+  width: 0rem
+  @include media-xxl
+    width: 0.2rem
   @include media-md
     width: 0rem
 .cat-scroll::-webkit-scrollbar-track
@@ -227,4 +229,8 @@ div.message
   &.scroll
     max-height: 30rem !important
 
-
+html.stop-scrolling, body.stop-scrolling
+  overflow-x: hidden
+  overflow-y: hidden
+body.stop-scrolling
+  position: relative
