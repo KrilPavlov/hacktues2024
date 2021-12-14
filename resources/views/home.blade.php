@@ -31,46 +31,46 @@
 </script>
 @include('partials.microdata.auto-parts-store')
 <main id="products-app">
-    <section id="hero">
+<section id="hero">
         <div class="container-fluid">
             <div class="slider hero">
                 <div>
                     <div class="image-container">
-                        <img src="{{ asset('images/slider/banner.jpg') }}" alt="Red car slider image">
+                        <img src="{{ asset('images/slider/slider-image.jpg') }}" alt="Red car slider image">
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
-{{--                            <h1 class="h2">Потърсете всички налични <br> Части за вашата кола</h1>--}}
                             <h1 class="h2">Аксесоари за коли, мотори, камиони и велосипеди</h1>
                         </div>
                         <a class="primary-btn white" href="{{ route('products') }}">Разгледай</a>
                     </div>
                 </div>
-{{--                <div>
-                    <div class="image-container">
-                        <img src="{{ asset('images/slider-image.jpg') }}" alt="Hero image">
-                    </div>
-                    <div class="slogan-cont">
-                        <div class="title-container">
-                            <h1 class="h2">Потърсете всички налични <br> Части за вашата кола</h1>
-                        </div>
-                        <a class="primary-btn white" href="{{ route('products') }}">Разгледай</a>
-                    </div>
-                </div>
                 <div>
                     <div class="image-container">
-                        <img src="{{ asset('images/slider-image.jpg') }}" alt="Hero image">
+                        <img src="{{ asset('images/slider/slider-frogum-stelki.jpg') }}" alt="Frogum slider image">
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
-                            <h1 class="h2">Потърсете всички налични <br> Части за вашата кола</h1>
+                            <h1 class="h2">Потърсете всички налични стелки за вашата кола</h1>
                         </div>
-                        <a class="primary-btn white" href="{{ route('products') }}">Разгледай</a>
+                        <a class="primary-btn white" href="https://maxauto24.com/stelki">Разгледай</a>
                     </div>
-                </div>--}}
+                </div> 
+                <div>
+                    <div class="image-container">
+                          <img src="{{ asset('images/slider/slider-versaco.jpg') }}" alt="Versaco slider image">
+                    </div>
+                    <div class="slogan-cont">
+                        <div class="title-container">
+                            <h1 class="h2">Потърсете всички налични тасове за вашата кола</h1>
+                        </div>
+                        <a class="primary-btn white" href="https://maxauto24.com/tasove-za-dzhanti">Разгледай</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
+
     <section id="search-by-car">
         <search-by-car></search-by-car>
     </section>
