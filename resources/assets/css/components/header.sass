@@ -537,6 +537,7 @@ header
                 transform: scaleX(0)
                 transform-origin: right
                 opacity: 0
+
         .cat-cont:hover > .hover-con-cat > .cat-scroll > .category > .category-listing
             display: block !important
         .cat-cont:hover > .hover-con-cat:hover > .cat-scroll > div:first-child 
@@ -544,7 +545,6 @@ header
                 background-color: $primary
                 border: 1px solid $primary
                 .cat-btn
-                    pointer-events: none
                     a
                         color: $white !important
                         @include media-md
@@ -562,9 +562,7 @@ header
             background-color: $white
             border: 1px solid $white
             .cat-btn
-                pointer-events: none
                 a
-                    
                     color: $primary !important
                     @include media-md
                         color: $primary !important
@@ -588,7 +586,6 @@ header
                 border: 1px solid $white !important
                 border-top: 1px solid $secondary !important
             .cat-btn
-                pointer-events: none
                 a
                     color: $white !important
                     @include media-md
@@ -626,6 +623,7 @@ header
                 height: auto
                 overflow-y: scroll
                 direction: rtl
+                max-height: 80vh
                 @include media-xxl
                     max-height: 70vh
                 @include media-md
@@ -649,12 +647,21 @@ header
                     >a
                         text-transform: uppercase
                         color: $primary !important
-                        // margin: 0 1.5rem 0 0
-                        display: block
+                        width: 100%
+                        display: flex
+                        align-items: center
                         padding: 2rem 1.5rem 2rem 3rem
                         font-size: 2.5rem !important
                         font-family: 'BebasNeueBold' !important
                         line-height: 1
+                        @include media-md
+                            flex-direction: row-reverse
+                            justify-content: start
+                            .icon-cont
+                                margin-left: 0 !important
+                                margin-right: 1rem
+                        .icon-cont
+                            margin-left: 1.5rem
                 .cat-btn
                     position: relative
                     width: 100%
@@ -746,6 +753,9 @@ header
                     border-top: 1px solid $secondary
                 div >a
                     color: $white !important
+                    width: 100%
+                    display: flex
+                    align-items: center
                     @include media-md
                         color: $primary !important
                         width: fit-content

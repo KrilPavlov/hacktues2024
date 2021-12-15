@@ -194,10 +194,9 @@
                             @if($category->url == 'tubi' && $type->name == 'Камиони')
                                 <a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $category->name }}</a>
                             @else
-                                <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}</a>
-                            @endif
+                                <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}
 
-                        <!-- Icon  -->
+                            <!-- Icon  -->
                         
                             <div class="icon-cont">
                             <svg xmlns="http://www.w3.org/2000/svg" width="39.001" height="25.118" viewBox="0 0 39.001 25.118">
@@ -215,7 +214,9 @@
                                 </div>
                             @endif --}}
 
-                        <!-- Icon   -->
+                        <!-- Icon   --></a>
+                                
+                            @endif
 
                             @if($category->children->count())
                             <i class="arrow right"></i>
