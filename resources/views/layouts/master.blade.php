@@ -68,7 +68,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.css" integrity="sha512-nNlU0WK2QfKsuEmdcTwkeh+lhGs6uyOxuUs+n+0oXSYDok5qy0EI0lt01ZynHq6+p/tbgpZ7P+yUb+r71wqdXg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="stylesheet" href="{{ asset('css/header.css?v=2.6') }}">
+    <link rel="stylesheet" href="{{ asset('css/header.css?v=2.7') }}">
     <!-- Footer css -->
     <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
     <!-- Custom css  -->
@@ -130,7 +130,7 @@
     <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.plugins.min.js"></script>
 
     <!-- Custom JS -->
-    <script src="{{ asset('js/globals.js?v=2') }}"></script>
+    <script src="{{ asset('js/globals.js?v=3') }}"></script>
 
     @stack('scripts')
 

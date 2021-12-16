@@ -62,7 +62,8 @@ $(document).ready(function () {
   })
   $(".basket-btn-m").on("click", function () {
     $(".basket").toggleClass('show')
-    $('body').toggleClass('open-dropdown-m')
+    $('body').toggleClass('stop-scrolling')
+    $('html').toggleClass('stop-scrolling')
   })
   $(".close").on("click", function () {
     $(".basket").removeClass('show')
@@ -75,11 +76,10 @@ $(document).ready(function () {
     $(this).toggleClass('show')
   })
   $(".burgur-menu").on("click", function () {
-    $('nav').toggleClass('active')
-  })
-  $(".burgur-menu").on("click", function () {
     $('header').toggleClass('active')
-    $('body').toggleClass('open-dropdown-m')
+    $('nav').toggleClass('active')
+    $('body').toggleClass('stop-scrolling')
+    $('html').toggleClass('stop-scrolling')
   })
   $(".cat-cont").on("click", function (e) {
     $(this).toggleClass('active')
