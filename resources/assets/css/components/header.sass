@@ -444,7 +444,7 @@ header
                 padding: 0 1.5rem
                 cursor: pointer
                 height: 100%
-                position: relative
+                // position: relative
                 @include media-md
                     position: initial
                 >a
@@ -537,84 +537,150 @@ header
                 transform: scaleX(0)
                 transform-origin: right
                 opacity: 0
+
+        .cat-cont:hover > .hover-con-cat > .cat-scroll > .category > .category-listing
+            display: block !important
+        .cat-cont:hover > .hover-con-cat:hover > .cat-scroll > div:first-child 
+            &:hover
+                background-color: $primary
+                border: 1px solid $primary
+                .cat-btn
+                    a
+                        color: $white !important
+                        @include media-md
+                            color: $primary !important
+                    .arrow
+                        border-color: $white !important
+                        @include media-md
+                            border-color: $primary !important
+                    .icon-cont  
+                        svg
+                            path:nth-child(2)
+                                fill: $white !important
+                                @include media-md
+                                    fill: $primary !important
+            background-color: $white
+            border: 1px solid $white
+            .cat-btn
+                a
+                    color: $primary !important
+                    @include media-md
+                        color: $primary !important
+                        width: fit-content
+                        pointer-events: all
+                .arrow
+                    border-color: $primary !important
+                    @include media-md
+                        border-color: $primary !important
+                .icon-cont  
+                    svg
+                        path:nth-child(2)
+                            fill: $primary !important
+                            @include media-md
+                                fill: $primary !important
         .cat-cont:hover > .hover-con-cat > .cat-scroll > div:first-child
-            // background-color: $primary
+            background-color: $primary
+            border: 1px solid $primary
             @include media-md
                 background-color: $white !important
+                border: 1px solid $white !important
+                border-top: 1px solid $secondary !important
             .cat-btn
-                // pointer-events: none
                 a
-                    // color: $white !important
-                    // @include media-md
-                    //     color: $primary !important
-                    //     width: fit-content
-                    //     pointer-events: all
+                    color: $white !important
+                    @include media-md
+                        color: $primary !important
+                        width: fit-content
+                        pointer-events: all
                 .arrow
-                    // border-color: $white !important
-                    // @include media-md
-                    //     border-color: $primary !important
+                    border-color: $white !important
+                    @include media-md
+                        border-color: $primary !important
+                .icon-cont  
+                    svg
+                        path:nth-child(2)
+                            fill: $white !important
+                            @include media-md
+                                fill: $primary !important
             & div
                 z-index: 1 !important
-        #bike.cat-cont:hover > .hover-con-cat
-            left: 50% !important
-            transform: translateX(-48%) !important
+        // #bike.cat-cont:hover > .hover-con-cat
+        //     left: 50% !important
+        //     transform: translateX(-48%) !important
         .hover-con-cat
             position: absolute
-            width: 30rem
             height: auto
             top: 5rem
-            left: 15%
+            left: 50%
+            transform: translateX(-50%)
             background-color: $white
             padding: 0
             display: none
             z-index: 9
+            width: 85rem
             .cat-scroll
+                width: 35rem
                 height: auto
                 overflow-y: scroll
-                @include media-xl-m
+                direction: rtl
+                max-height: 80vh
+                @include media-xxl
                     max-height: 70vh
+                @include media-md
+                    width: 100%
                 @include media-sm
                     height: 80vh
                     max-height: 80vh
+                    width: 100%
             .category
                 display: flex
                 align-items: center
                 cursor: pointer
-                border-bottom: 1px solid $secondary   
-                border-left: 1px solid $secondary   
-                border-right: 1px solid $secondary     
+                direction: ltr
+                // border-bottom: 1px solid $secondary   
+                // border-left: 1px solid $secondary   
+                // border-right: 1px solid $secondary     
                 @include media-md
                     border-bottom: 0 solid $secondary   
                     border-top: 1px solid $secondary   
-
                 >div
                     >a
                         text-transform: uppercase
                         color: $primary !important
-                        margin: 0 1.5rem 0 0
-                        display: block
-                        padding: 1.2rem 2rem
-                        font-size: 2rem !important
+                        width: 100%
+                        display: flex
+                        align-items: center
+                        padding: 2rem 1.5rem 2rem 3rem
+                        font-size: 2.5rem !important
                         font-family: 'BebasNeueBold' !important
                         line-height: 1
+                        @include media-md
+                            flex-direction: row-reverse
+                            justify-content: start
+                            .icon-cont
+                                margin-left: 0 !important
+                                margin-right: 1rem
+                        .icon-cont
+                            margin-left: 1.5rem
                 .cat-btn
                     position: relative
                     width: 100%
                     display: flex
                     align-items: center
                     .icon-cont
-                        height: 2.5rem
-                        width: 2.5rem
+                        height: 3.5rem
+                        width: 3.5rem
                         @include media-md
                             margin-left: 2rem
-                        img
+                            height: 2rem
+                        svg
                             width: 100%
                             height: 100%
-                            object-fit: cover
+                            object-fit: contain
                     .arrow
                         position: absolute
-                        right: 2rem
-                        top: 5%
+                        right: 3rem
+                        top: 15%
                         margin-top: 1.5rem
                         border-color: $primary
                         @include media-md
@@ -625,20 +691,22 @@ header
             .category-listing
                 background-color: $white
                 position: absolute
-                left: 100%
+                left: 35rem
                 top: 0
                 height: 100%
-                width: 35rem
-                padding: 2rem
+                width: 50rem
+                padding: 4rem
                 z-index: 0
                 display: none
                 overflow-y: scroll
                 cursor: default
-                border-bottom: 1px solid $secondary   
-                border-right: 1px solid $secondary   
+                border-left: 1px solid $secondary
+                // border-bottom: 1px solid $secondary   
+                // border-right: 1px solid $secondary   
                 @include media-md
                     border-bottom: 1px solid transparent   
                     border-right: 1px solid transparent   
+                    border-left: 1px solid transparent 
                 ul
                     column-count: 2
                     column-fill: auto
@@ -649,35 +717,45 @@ header
                         margin-bottom: 1.5rem
                         list-style-image: none !important
                         a
-                            font-size: 1.4rem
-                            text-transform: uppercase
+                            font-size: 1.6rem
+                            // text-transform: uppercase
                         a:hover
                             color: $primary !important
-            .images
-                position: absolute
-                top: 0
-                right: -85rem
-                height: 100%
-                overflow: hidden
-                background-color: $white
-                @include media-xl
-                    display: none
-                .image-container
-                    height: 50%
-                    width: 35rem
-                    img
-                        height: 100%
-                        width: 100%
-                        object-fit: cover
+            // .images
+            //     position: absolute
+            //     top: 0
+            //     right: -85rem
+            //     height: 100%
+            //     overflow: hidden
+            //     background-color: $white
+            //     @include media-xl
+            //         display: none
+            //     .image-container
+            //         height: 50%
+            //         width: 35rem
+            //         img
+            //             height: 100%
+            //             width: 100%
+            //             object-fit: cover
             .category:hover
                 background-color: $primary
-                border: 1px solid $red
+                .cat-btn
+                    .icon-cont
+                        svg
+                            path:nth-child(2)
+                                fill: $white
+                                @include media-md
+                                    fill: $primary !important
+                // border: 1px solid $red
                 @include media-md
                     background-color: $white
                     border: 1px solid transparent
                     border-top: 1px solid $secondary
                 div >a
                     color: $white !important
+                    width: 100%
+                    display: flex
+                    align-items: center
                     @include media-md
                         color: $primary !important
                         width: fit-content
@@ -687,7 +765,7 @@ header
                         border-color: $primary !important
                 & div
                     z-index: 1 !important
-                    display: block
+                    display: flex
 
 // Responsive
 @include media-md
