@@ -27,8 +27,8 @@ mix.sass('resources/assets/css/layouts/pages/headline.scss', 'public/css')
 mix.sass('resources/assets/css/components/footer.scss', 'public/css')
 
 
-
 mix.js('resources/assets/js/globals.js', 'public/js')
+    .js('resources/assets/js/jquery.flurry.js', 'public/js')
     .js('resources/assets/js/sliders.js', 'public/js')
     .js('resources/assets/js/old-js/functions.js', 'public/js')
     .js('resources/js/category.js', 'public/js')

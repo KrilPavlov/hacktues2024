@@ -1,5 +1,6 @@
 {
     "/js/globals.js": "/js/globals.js",
+    "/js/jquery.flurry.js": "/js/jquery.flurry.js",
     "/js/sliders.js": "/js/sliders.js",
     "/js/functions.js": "/js/functions.js",
     "/js/category.js": "/js/category.js",

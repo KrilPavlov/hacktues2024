@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" prefix="og: http://ogp.me/ns#">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="christmas-snow" prefix="og: http://ogp.me/ns#">
 <head>
     @php
         $title = config('app.name') . ' :: ' . config('website.slogan');
@@ -131,6 +131,8 @@
 
     <!-- Custom JS -->
     <script src="{{ asset('js/globals.js?v=3') }}"></script>
+    <script src="{{ asset('js/jquery.flurry.js') }}"></script>
+ 
 
     @stack('scripts')
 

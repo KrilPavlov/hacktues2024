@@ -3,7 +3,7 @@
 /public/storage
 /storage/*.key
 /vendor
-/public/
+/public/images
 .DS_Store
 .env
 .env.backup
