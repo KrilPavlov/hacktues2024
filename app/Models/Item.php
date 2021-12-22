@@ -241,6 +241,10 @@ class Item extends Model
 
     public function getStatusHtml()
     {
+        if ($this->status_delivery_on_request) {
+            return '<em class="available"></em>доставка по заявка';
+        }
+
         $statuses = [
             1 => '<p class="in-stock">Налично</p>',
             2 => '<p class="exhausted">На изчерпване</p>',
@@ -253,6 +257,10 @@ class Item extends Model
 
     public function getStatusBadgeHtml()
     {
+        if ($this->status_delivery_on_request) {
+            return '<em class="available"></em>доставка по заявка';
+        }
+
         if ($this->status == 1) {
             return '<em class="available"></em>в наличност';
         } else if ($this->status == 2) {

@@ -31,11 +31,7 @@
         @endif
     </div>
     <div class="status">
-        @if($item->status_delivery_on_request)
-            <em class="available"></em>доставка по заявка
-        @else
-            {!! $item->getStatusBadgeHtml() !!}
-        @endif
+        {!! $item->getStatusBadgeHtml() !!}
     </div>
     {!! $item->getRatingHtml() !!}
     <div class="cleall"></div>
