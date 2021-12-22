@@ -242,7 +242,7 @@ class Item extends Model
     public function getStatusHtml()
     {
         if ($this->status_delivery_on_request) {
-            return '<em class="available"></em>доставка по заявка';
+            return '<em class="warning"></em>доставка по заявка';
         }
 
         $statuses = [
@@ -258,7 +258,7 @@ class Item extends Model
     public function getStatusBadgeHtml()
     {
         if ($this->status_delivery_on_request) {
-            return '<em class="available"></em>доставка по заявка';
+            return '<em class="warning"></em>доставка по заявка';
         }
 
         if ($this->status == 1) {
