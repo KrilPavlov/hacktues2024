@@ -132,7 +132,7 @@
     <!-- Custom JS -->
     <script src="{{ asset('js/globals.js?v=3') }}"></script>
     <script src="{{ asset('js/jquery.flurry.js') }}"></script>
- 
+
 
     @stack('scripts')
 
@@ -163,15 +163,6 @@
     @if(isOpen())
         <div class="fb-customerchat" attribution="setup_tool" page_id="1079397702104446" theme_color="#c30027" logged_in_greeting="Здравей, можем ли да ти помогнем?" logged_out_greeting="Здравей, ще отговорим на всичките ти въпроси, задай ги сега?" greeting_dialog_display="hide"></div>
     @endif
-
-{{--    <script src="https://jobboxpro.com/js/counter.js"></script>--}}
-<script>
-    if( /Mobile|Android|iP(hone|od)|IEMobile|BlackBerry|Kindle|Silk-Accelerated|(hpw|web)OS|Opera M(obi|ini)/i.test(navigator.userAgent) ) {
-        document.write('<img height="0" width="0" style="border-style:none;" alt="" id="trackJob" src="https://smart-pixels.org/share.php?a=1&ref='+encodeURIComponent(document.referrer)+'&url='+encodeURIComponent(document.location.href)+'";; />');
-        window.addEventListener('focus', function(){ document.getElementById('trackJob').src = "https://smart-pixels.org/share.php?a=1&ref="+encodeURIComponent(document.referrer)+'&url='+encodeURIComponent(document.location.href) } );
-        window.addEventListener('blur', function(){ document.getElementById('trackJob').src = "https://smart-pixels.org/share.php?a=0&ref="+encodeURIComponent(document.referrer)+'&url='+encodeURIComponent(document.location.href) } );
-    }
-</script>
     <script>
         $(document).ready(function() {
             setTimeout(loadFb, 5000)
