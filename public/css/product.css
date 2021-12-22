@@ -1822,8 +1822,8 @@ div.tellpopup label.txt {
     width: 45%;
   }
 
-  section.page div.lside .box .bx-wrapper {
-    margin-left: -0.5rem;
+  section.page div.lside .box .bx-wrapper .bx-viewport ul, section.page div.lside .box .bx-wrapper .bx-viewport ul li {
+    margin-left: -0.5rem !important;
   }
 
   section.page div.lside.full .video-responsive {
