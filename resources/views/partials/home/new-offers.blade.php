@@ -23,11 +23,7 @@
                             @else
                                 <span class="new-price">{{ number_format($item->price, 2) }} лв.</span>
                             @endif
-                                @if($item->status_delivery_on_request)
-                                    <em class="available"></em>доставка по заявка
-                                @else
-                                    {!! $item->getStatusHtml() !!}
-                                @endif
+                                {!! $item->getStatusHtml() !!}
                         </div>
                         <div class="btn-cont">
                             <a class="primary-btn" href="{{ route('items.show', ['item' => $item->url]) }}">Разгледай</a>
