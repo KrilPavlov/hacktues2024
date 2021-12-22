@@ -75,7 +75,7 @@
             <a href="//twitter.com/MaxAuto24" rel="noreferrer"  target="_blank" class="twitter">Twitter</a>
             <a href="//www.instagram.com/maxauto24com/" rel="noreferrer" target="_blank" class="instagram">Instagram</a>
         </div>
-        <div class="long">
+        {{-- <div class="long">
             <div class="title">Може да платите с</div>
             <em class="visa"></em>
             <em class="mastercard"></em>
@@ -84,7 +84,7 @@
             <em class="cache"></em>
             <em class="paypal"></em>
             <em class="americanexpress"></em>
-        </div>
+        </div> --}}
         <div class="long">
             <div class="title">Продуктите ни се предлагат и в</div><span class="emag clever-link" data-link="//www.emag.bg/dbu/55890/v">eMag</span><span class="olx clever-link" data-link="//maxauto24.olx.bg">OLX</span>
         </div>
