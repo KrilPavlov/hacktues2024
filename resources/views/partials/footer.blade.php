@@ -79,10 +79,10 @@
             <div class="title">Може да платите с</div>
             <em class="visa"></em>
             <em class="mastercard"></em>
-            <em class="easypay"></em>
+            {{-- <em class="easypay"></em> --}}
             <em class="bank"></em>
             <em class="cache"></em>
-            <em class="paypal"></em>
+            {{-- <em class="paypal"></em> --}}
             <em class="americanexpress"></em>
         </div>
         <div class="long">
