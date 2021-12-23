@@ -83,7 +83,7 @@
             <em class="bank"></em>
             <em class="cache"></em>
             {{-- <em class="paypal"></em> --}}
-            <em class="americanexpress"></em>
+{{--            <em class="americanexpress"></em>--}}
         </div>
         <div class="long">
             <div class="title">Продуктите ни се предлагат и в</div><span class="emag clever-link" data-link="//www.emag.bg/dbu/55890/v">eMag</span><span class="olx clever-link" data-link="//maxauto24.olx.bg">OLX</span>
