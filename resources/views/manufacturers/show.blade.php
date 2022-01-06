@@ -8,6 +8,10 @@
     @section('description', $seo['description'])
 @endif
 
+@if($seo['keywords'])
+    @section('keywords', $seo['keywords'])
+@endif
+
 @if(count($items) <= 10)
     @section('canonical')@endsection
     @section('meta_robots')
