@@ -11,22 +11,30 @@ class ReviewController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('auth');
+//        $this->middleware('auth');
     }
 
     public function store(Request $request, Item $item)
     {
-        $review = ItemReview::where('user', Auth::user()->id)->where('item', $item->id)->first();
+        if(Auth::check()) {
+            $review = ItemReview::where('user', Auth::user()->id)->where('item', $item->id)->first();
+        } else {
+            $review = ItemReview::where('user_ip', $request->getClientIp())->where('item', $item->id)->first();
+        }
 
         if (!$review) {
             $review = new ItemReview;
         }
 
+        if(Auth::check()) {
+            $review->user = Auth::user()->id;
+        }
         $review->vote = $request->vote;
         $review->text = $request->text;
         $review->date = time();
         $review->item = $item->id;
-        $review->user = Auth::user()->id;
+        $review->username = $request->username;
+        $review->user_ip = $request->getClientIp();
         $review->save();
 
         $item->saveAverageRating();
