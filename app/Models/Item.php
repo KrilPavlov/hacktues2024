@@ -282,11 +282,20 @@ class Item extends Model
             $rating = '';
         }
 
-        for ($i = 5; $i > 0; $i--) {
-            if ($i > $this->reating) {
-                $rating .= '<em class="null"></em>';
-            } else {
+        // why reverse ?
+//        for ($i = 5; $i > 0; $i--) {
+//            if ($i > $this->reating) {
+//                $rating .= '<em class="null"></em>';
+//            } else {
+//                $rating .= '<em class="full"></em>';
+//            }
+//        }
+
+        for ($i = 1; $i <= 5; $i++) {
+            if ($i <= $this->reating) {
                 $rating .= '<em class="full"></em>';
+            } else {
+                $rating .= '<em class="null"></em>';
             }
         }
 
