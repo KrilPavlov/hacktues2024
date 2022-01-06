@@ -311,4 +311,43 @@ class SeoService
             'keywords' => $keywords
         ];
     }
+
+    public function manufacturerSeo(Brand $brand)
+    {
+        $seo = DB::table('seo')
+            ->join('brands', 'seo.value', '=', 'brands.id')
+            ->where([
+                ['seo.type', 3],
+                ['brands.id', $brand->id]
+            ])
+            ->first();
+
+        $title = null;
+        $description = null;
+        $keywords = null;
+
+        if ($seo) {
+            // Title
+            $title = $seo->seot;
+            if(empty($seo->seot) && !empty($brand->name)) {
+                $title = 'Производител '. $brand->name .' | '.config('app.name');
+            }
+
+            // Description
+            $description = $seo->seod;
+            if(empty($seo->seod) && !empty($brand->name)) {
+                $description = null;
+            }
+
+            if ($seo->seok) {
+                $keywords = $seo->seok;
+            }
+        }
+
+        return [
+            'title' => $title,
+            'description' => $description,
+            'keywords' => $keywords
+        ];
+    }
 }
