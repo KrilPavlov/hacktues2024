@@ -71,9 +71,9 @@
         <div class="clear"></div>
         <div class="small">
             <div class="title">Последвайте ни в</div>
-            <a href="//www.facebook.com/MaxAuto24/" rel="noreferrer" target="_blank" class="facebook">Facebook</a>
-            <a href="//twitter.com/MaxAuto24" rel="noreferrer"  target="_blank" class="twitter">Twitter</a>
-            <a href="//www.instagram.com/maxauto24com/" rel="noreferrer" target="_blank" class="instagram">Instagram</a>
+            <a href="//www.facebook.com/MaxAuto24/" rel="nofollow noreferrer noopener" target="_blank" class="facebook">Facebook</a>
+            <a href="//twitter.com/MaxAuto24" rel="nofollow noreferrer noopener"  target="_blank" class="twitter">Twitter</a>
+            <a href="//www.instagram.com/maxauto24com/" rel="nofollow noreferrer noopener" target="_blank" class="instagram">Instagram</a>
         </div>
         <div class="long">
             <div class="title">Може да платите с</div>
