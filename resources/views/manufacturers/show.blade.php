@@ -1,5 +1,13 @@
 @extends('layouts.master')
 
+@if($seo['title'])
+    @section('title', $seo['title'])
+@endif
+
+@if($seo['description'])
+    @section('description', $seo['description'])
+@endif
+
 @if(count($items) <= 10)
     @section('canonical')@endsection
     @section('meta_robots')

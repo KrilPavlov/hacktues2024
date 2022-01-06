@@ -7,6 +7,7 @@ use App\Models\Brand;
 use App\Models\BrandModel;
 use App\Models\Item;
 use App\Services\PaginationService;
+use App\Services\SeoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 
@@ -20,9 +21,18 @@ class BrandController extends Controller
      */
     protected $paginationService;
 
-    public function __construct(PaginationService $paginationService)
+    /**
+     * The item model service layer.
+     *
+     * @var App\Services\SeoService
+     *
+     */
+    protected $seoService;
+
+    public function __construct(PaginationService $paginationService, SeoService $seoService)
     {
         $this->paginationService = $paginationService;
+        $this->seoService = $seoService;
     }
 
     public function index()
@@ -70,7 +80,9 @@ class BrandController extends Controller
 
         $altCount = 1;
 
-        return view('manufacturers.show', compact("brand", "pages", "allPages", "page", "items", "altCount", "showOptions", "show", "listType", "sort", "sortOptions"));
+        $seo = $this->seoService->manufacturerSeo($brand);
+
+        return view('manufacturers.show', compact("brand", "pages", "allPages", "page", "items", "altCount", "showOptions", "show", "listType", "sort", "sortOptions", "seo"));
     }
 
     public function getBrands()
