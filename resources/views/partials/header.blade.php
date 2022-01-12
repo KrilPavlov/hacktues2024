@@ -53,8 +53,8 @@
         <div class="container-fluid wrapper">
             <div class="image-container">
                 <a href="{{ route('home') }}">
-                    <img class="d-none d-lg-flex" src="{{ asset('images/maxauto-christmas.png') }}" alt="Logo">
-                    <img class="d-block d-lg-none" style="height: 3rem" src="{{ asset('images/logo-mobile-christmas.png') }}" alt="Logo">
+                    <img class="d-none d-lg-flex" src="{{ asset('images/maxauto.png') }}" alt="Logo">
+                    <img class="d-block d-lg-none" style="height: 2.5rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
                 </a>
             </div>
             <search class="d-none d-lg-block" search="{{ $search }}"></search>
