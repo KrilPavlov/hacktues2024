@@ -17,7 +17,7 @@ class ItemStatusScope implements Scope
      */
     public function apply(Builder $builder, Model $model)
     {
-        $showStatuses = [1, 2 ,3];
+        $showStatuses = [1, 2 ,3, 4];
 
         $builder->published()->whereIn('visibility', [0, 1])->whereIn('status', $showStatuses);
     }
