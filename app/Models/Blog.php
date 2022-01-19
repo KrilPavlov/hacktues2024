@@ -16,6 +16,17 @@ class Blog extends Model
         return 'url';
     }
 
+    /**
+     * Scope a query to only include published items.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopePublished($query)
+    {
+        return $query->where('published', 1);
+    }
+
     // Relations
     public function media()
     {
