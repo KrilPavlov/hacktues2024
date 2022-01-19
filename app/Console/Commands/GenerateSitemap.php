@@ -100,11 +100,11 @@ class GenerateSitemap extends Command
             $xml .= $this->generateSitemapRow(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url));
         }
 
-        $items = Item::all();
+        /*$items = Item::all();
 
         foreach ($items as $item) {
             $xml .= $this->generateSitemapRow(route('items.show', $item->url), 0.5);
-        }
+        }*/
 
         $xml .= '</urlset>' . PHP_EOL;
 
