@@ -39,17 +39,17 @@
           "@type": "Rating",
           "ratingValue": "{{ $item->reating }}",
           "bestRating": "5",
-          "worstRating": "1"
+          "worstRating": "0"
         },
         "author": {
           "@type": "Person",
-          "name": ""
+          "name": "Adm"
         }
       },
       "aggregateRating": {
         "@type": "AggregateRating",
         "bestRating": "5",
-        "worstRating": "1",
+        "worstRating": "0",
         "ratingValue": "{{ $item->getAverageRating() }}",
         "reviewCount": "{{ $item->reviews->count() }}"
       },
