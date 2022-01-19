@@ -27,6 +27,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('inspire')->hourly();
         /*$schedule->command('add:fake-reviews')->twiceDaily(13, 19);
         $schedule->command('increase:product-ratings')->daily();*/
+        $schedule->command('generate:sitemap-items-images')->daily();
     }
 
     /**

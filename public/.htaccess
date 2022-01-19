@@ -1,3 +1,33 @@
+<IfModule mod_fcgid.c>
+AddHandler fcgid-script .php
+FcgidWrapper /home/qyn828xa/max0184/public/php.fcgi .php
+</IfModule>
+
+RewriteEngine On
+RewriteBase /
+RewriteCond %{HTTP_HOST} ^bicycles\.maxauto24\.com  [NC]
+RewriteRule ^(.*) https://maxauto24.com/$1 [L,R=301]
+
+RewriteCond %{HTTP_HOST} ^motorcycle\.maxauto24\.com  [NC]
+RewriteRule ^(.*) https://maxauto24.com/$1 [L,R=301]
+
+RewriteCond %{HTTP_HOST} ^truck\.maxauto24\.com  [NC]
+RewriteRule ^(.*) https://maxauto24.com/$1 [L,R=301]
+
+RewriteCond %{HTTP_HOST} ^www\.(.*)$
+RewriteRule ^(.*)$ http://%1/$1 [L,R=301]
+
+RewriteCond %{REQUEST_URI} ^/lebedki/$
+RewriteRule ^.*$ https://maxauto24.com/lebedki-148? [R=301,L] 
+
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+RewriteCond %{THE_REQUEST} ^.*/index\.php 
+RewriteRule ^(.*)index.php$ /$1 [R=301,L] 
+
+RewriteRule ^(.*)/$ /$1 [L,R=301]
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
@@ -19,3 +49,81 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html
+	AddOutputFilterByType DEFLATE text/css
+	AddOutputFilterByType DEFLATE text/javascript
+	AddOutputFilterByType DEFLATE text/xml
+	AddOutputFilterByType DEFLATE text/plain
+	AddOutputFilterByType DEFLATE image/x-icon
+	AddOutputFilterByType DEFLATE image/gif
+	AddOutputFilterByType DEFLATE image/jpg
+	AddOutputFilterByType DEFLATE image/jpeg
+	AddOutputFilterByType DEFLATE image/png
+	AddOutputFilterByType DEFLATE image/svg+xml
+	AddOutputFilterByType DEFLATE application/rss+xml
+	AddOutputFilterByType DEFLATE application/javascript
+	AddOutputFilterByType DEFLATE application/x-javascript
+	AddOutputFilterByType DEFLATE application/xml
+	AddOutputFilterByType DEFLATE application/xhtml+xml
+	AddOutputFilterByType DEFLATE application/x-font
+	AddOutputFilterByType DEFLATE application/x-font-truetype
+	AddOutputFilterByType DEFLATE application/x-font-ttf
+	AddOutputFilterByType DEFLATE application/x-font-otf
+	AddOutputFilterByType DEFLATE application/x-font-opentype
+	AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
+	AddOutputFilterByType DEFLATE font/ttf
+	AddOutputFilterByType DEFLATE font/otf
+	AddOutputFilterByType DEFLATE font/opentype
+
+	BrowserMatch ^Mozilla/4 gzip-only-text/html
+	BrowserMatch ^Mozilla/4\.0[678] no-gzip
+	BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+</IfModule>
+
+<files ".(js|css|html|htm|php|xml)$">
+	SetOutputFilter DEFLATE
+</files>
+
+<FilesMatch "\.(ico|jpg|jpeg|png|gif|js|css|swf)$">
+	<IfModule mod_expires.c>
+		ExpiresActive on
+		ExpiresDefault "access plus 30 days"
+	</IfModule>
+	# Header unset ETag
+	# FileETag None
+</FilesMatch>
+
+<IfModule mod_headers.c>
+
+<FilesMatch "\.(ico|jpg|jpeg|png|gif|js|css|swf|pdf)$">
+	Header set Cache-Control "max-age=604800, public, must-revalidate"
+</FilesMatch>
+
+<FilesMatch "\.(html|htm|xml|txt|xsl)$">
+	Header set Cache-Control "max-age=86400, public, must-revalidate"
+</FilesMatch>
+
+
+</IfModule>
+
+<IfModule mod_headers.c>
+	ServerSignature Off
+	Header unset X-Powered-By
+	Header set X-Content-Type-Options nosniff
+	Header set X-XSS-Protection "1; mode=block"
+	Header set Strict-Transport-Security "max-age=31536000" env=HTTPS
+	Header always append X-Frame-Options SAMEORIGIN
+	Header always edit Set-Cookie (.*) "$1; SameSite=strict"
+</IfModule>
+
+
+<Files 403.shtml>
+order allow,deny
+allow from all
+</Files>
+
+deny from 195.123.209.118
+deny from 167.71.231.225
+deny from 209.160.119.32
