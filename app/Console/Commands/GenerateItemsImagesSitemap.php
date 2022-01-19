@@ -23,6 +23,15 @@ class GenerateItemsImagesSitemap extends Command
     protected $description = 'Generates sitemap_items_images.xml';
 
     /**
+     * @var string
+     */
+    private $changefreq;
+    /**
+     * @var string
+     */
+    private $lastmod;
+
+    /**
      * Create a new command instance.
      *
      * @return void
@@ -30,6 +39,9 @@ class GenerateItemsImagesSitemap extends Command
     public function __construct()
     {
         parent::__construct();
+
+        $this->changefreq = 'daily';
+        $this->lastmod = now()->format('Y-m-d');
     }
 
     /**
@@ -49,6 +61,10 @@ class GenerateItemsImagesSitemap extends Command
             foreach ($item->media as $media) {
                 $xml .= '<image:image>' . PHP_EOL . '<image:loc>' . $media->getBig() . '</image:loc>' . PHP_EOL . '</image:image>' . PHP_EOL;
             }
+
+            $xml .= '<lastmod>' . $this->lastmod . '</lastmod>'.PHP_EOL;
+            $xml .= '<changefreq>' . $this->changefreq . '</changefreq>'.PHP_EOL;
+            $xml .= '<priority>' . 0.5 . '</priority>'.PHP_EOL;
 
             $xml .= '</url>' . PHP_EOL;
         }
