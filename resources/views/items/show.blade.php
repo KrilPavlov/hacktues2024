@@ -43,7 +43,7 @@
         },
         "author": {
           "@type": "Person",
-          "name": "Adm"
+          "name": "MaxAuto24"
         }
       },
       "aggregateRating": {
