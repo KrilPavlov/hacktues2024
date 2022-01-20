@@ -34,5 +34,7 @@ return [
         'motori' => 'Аксесоари за мотори',
         'velosipedi' => 'Аксесоари за велосипеди',
         'kamioni' => 'Аксесоари за камиони и тирове'
-    ]
+    ],
+
+    'captcha_key' => env('GOOGLE_RECAPTCHA_KEY', null)
 ];

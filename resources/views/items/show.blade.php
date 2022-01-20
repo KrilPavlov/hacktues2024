@@ -328,7 +328,8 @@
                         <div class="clear"></div>
                         <hr>
                         <strong id="scode">Код за сигурност: </strong>
-                        <div class="g-recaptcha" data-sitekey="6LcLVgQcAAAAAN6U05tD_0ILSpD0ivjfrcTRNQYL"></div>
+                        <div class="g-recaptcha" data-sitekey="{{ config('website.captcha_key') }}"></div>
+{{--                        <div class="g-recaptcha" data-sitekey="6LcLVgQcAAAAAN6U05tD_0ILSpD0ivjfrcTRNQYL"></div>--}}
                         <div class="cleall"></div><br><br>
                         <small id="itemresult"></small>
                         <a id="itemsend" rel="{{ $item->id }}" class="button">Изпрати</a>

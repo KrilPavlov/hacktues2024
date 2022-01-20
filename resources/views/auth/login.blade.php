@@ -62,7 +62,7 @@
 						<label class="accept" for="accept">Прочетох и приемам <a href="{{ route('terms') }}">Общи условия</a>, <a href="{{ route('cookies') }}">Бисквитки</a> и <a href="{{ route('privacy_policy') }}">Политика на поверителност</a></label>
 						<div class="clear"></div><br>
 						<strong id="code">Код за сигурност: </strong>
-                        <div class="g-recaptcha" data-sitekey="6LejLfAbAAAAAODNn18hgXR47jAEkWEiBmoXNaD_"></div>
+                        <div class="g-recaptcha" data-sitekey="{{ config('website.captcha_key') }}"></div>
 					</div>
 					<span id="sresult"></span>
 					<a class="button regist ">Регистриране</a>
