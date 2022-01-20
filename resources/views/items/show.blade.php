@@ -39,17 +39,17 @@
           "@type": "Rating",
           "ratingValue": "{{ $item->reating }}",
           "bestRating": "5",
-          "worstRating": "1"
+          "worstRating": "0"
         },
         "author": {
           "@type": "Person",
-          "name": ""
+          "name": "MaxAuto24"
         }
       },
       "aggregateRating": {
         "@type": "AggregateRating",
         "bestRating": "5",
-        "worstRating": "1",
+        "worstRating": "0",
         "ratingValue": "{{ $item->getAverageRating() }}",
         "reviewCount": "{{ $item->reviews->count() }}"
       },
@@ -328,7 +328,8 @@
                         <div class="clear"></div>
                         <hr>
                         <strong id="scode">Код за сигурност: </strong>
-                        <div class="g-recaptcha" data-sitekey="6LcLVgQcAAAAAN6U05tD_0ILSpD0ivjfrcTRNQYL"></div>
+                        <div class="g-recaptcha" data-sitekey="{{ config('website.captcha_key') }}"></div>
+{{--                        <div class="g-recaptcha" data-sitekey="6LcLVgQcAAAAAN6U05tD_0ILSpD0ivjfrcTRNQYL"></div>--}}
                         <div class="cleall"></div><br><br>
                         <small id="itemresult"></small>
                         <a id="itemsend" rel="{{ $item->id }}" class="button">Изпрати</a>

@@ -188,7 +188,7 @@
                     <div class="clear"></div>
                     <hr>
 					<strong id="scode">Код за сигурност: </strong>
-                    <div class="g-recaptcha" data-sitekey="6LejLfAbAAAAAODNn18hgXR47jAEkWEiBmoXNaD_"></div>
+                    <div class="g-recaptcha" data-sitekey="{{ config('website.captcha_key') }}"></div>
                     <div class="cleall"></div><br>
                     <div class="btn-cont">
                         <a id="csend" class="button">Изпрати запитването</a><span id="result"></span><div class="clear"></div>
