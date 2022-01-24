@@ -3,12 +3,12 @@
     <div class="top-line d-none d-lg-flex">
         <div class="container">
             <div class="social-m">
-                <a href="{{ $social['facebook'] }}" rel="noreferrer" target="_blank">
+                <a href="{{ $social['facebook'] }}" rel="nofollow noreferrer noopener" target="_blank">
                     <svg id="facebook-logo" xmlns="http://www.w3.org/2000/svg" width="10.327" height="19.101" viewBox="0 0 10.327 19.101">
                         <path id="Path_120" data-name="Path 120" d="M32.015,0,29.538,0a4.35,4.35,0,0,0-4.581,4.7V6.868h-2.49a.39.39,0,0,0-.389.39V10.4a.389.389,0,0,0,.389.389h2.49v7.924a.389.389,0,0,0,.389.389H28.6a.389.389,0,0,0,.389-.389V10.787H31.9a.389.389,0,0,0,.389-.389V7.258a.39.39,0,0,0-.39-.39H28.985V5.031c0-.883.21-1.331,1.361-1.331h1.669a.389.389,0,0,0,.389-.389V.393A.39.39,0,0,0,32.015,0Z" transform="translate(-22.077)" fill="#fff" />
                     </svg>
                 </a>
-                <a href="{{ $social['facebook'] }}" rel="noreferrer" target="_blank"><svg id="instagram" xmlns="http://www.w3.org/2000/svg" width="19.101" height="19.101" viewBox="0 0 19.101 19.101">
+                <a href="{{ $social['instagram'] }}" rel="nofollow noreferrer noopener" target="_blank"><svg id="instagram" xmlns="http://www.w3.org/2000/svg" width="19.101" height="19.101" viewBox="0 0 19.101 19.101">
                         <g id="Group_167" data-name="Group 167" transform="translate(0)">
                             <g id="Group_166" data-name="Group 166">
                                 <path id="Path_122" data-name="Path 122" d="M13.132,0H5.969A5.97,5.97,0,0,0,0,5.969v7.163A5.97,5.97,0,0,0,5.969,19.1h7.163A5.97,5.97,0,0,0,19.1,13.132V5.969A5.97,5.97,0,0,0,13.132,0ZM17.31,13.132a4.183,4.183,0,0,1-4.178,4.178H5.969a4.183,4.183,0,0,1-4.178-4.178V5.969A4.183,4.183,0,0,1,5.969,1.791h7.163A4.183,4.183,0,0,1,17.31,5.969Z" fill="#fff" />
@@ -26,7 +26,7 @@
                         </g>
                     </svg>
                 </a>
-                <a href="{{ $social['twitter'] }}" rel="noreferrer" target="_blank">
+                <a href="{{ $social['twitter'] }}" rel="nofollow noreferrer noopener" target="_blank">
                     <svg id="twitter" xmlns="http://www.w3.org/2000/svg" width="20.814" height="16.911" viewBox="0 0 20.814 16.911">
                         <g id="Group_165" data-name="Group 165" transform="translate(0)">
                             <path id="Path_121" data-name="Path 121" d="M20.814,50a8.9,8.9,0,0,1-2.459.674,4.243,4.243,0,0,0,1.877-2.358,8.528,8.528,0,0,1-2.706,1.033,4.267,4.267,0,0,0-7.381,2.918,4.394,4.394,0,0,0,.1.973,12.078,12.078,0,0,1-8.8-4.463,4.268,4.268,0,0,0,1.311,5.7,4.214,4.214,0,0,1-1.928-.526V54a4.287,4.287,0,0,0,3.419,4.193,4.259,4.259,0,0,1-1.119.14,3.773,3.773,0,0,1-.808-.073,4.308,4.308,0,0,0,3.987,2.972,8.574,8.574,0,0,1-5.291,1.82A7.99,7.99,0,0,1,0,63a12.013,12.013,0,0,0,6.546,1.915A12.061,12.061,0,0,0,18.691,52.769c0-.189-.007-.371-.016-.552A8.513,8.513,0,0,0,20.814,50Z" transform="translate(0 -48)" fill="#fff" />
@@ -172,7 +172,7 @@
     <nav>
         <div class="container">
             @foreach($types as $type)
-            <div class="cat-cont">
+            <div id="{{ $type->icon_class }}" class="cat-cont">
                 <i class="{{ $type->icon_class }}"></i>
                 @if($type->url)
                     <a href="{{ route('types.show', ['type' => $type->url]) }}">{{ $type->name }}</a>
@@ -180,36 +180,71 @@
                     <a href="javascript:;">{{ $type->name }}</a>
                 @endif
                 <i class="arrow down"></i>
-            </div>
             <div class="hover-con-cat">
                 <div class="close-category d-flex d-lg-none">
                     <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
                 </div>
                 <div class="cat-scroll">
                     @foreach($type->parentCategories as $category)
+                        @if($category->id == 293) <!-- remove black friday -->
+                            @continue
+                        @endif
                     <div class="category">
                         <div class="cat-btn">
                             @if($category->url == 'tubi' && $type->name == 'Камиони')
                                 <a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $category->name }}</a>
                             @else
-                                <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}</a>
-                            @endif
-                            @if($category->header_icon)
+                                <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}
+
+
+                            <!-- Icon TODO  -->
+
+                            {{--  @if($category->header_icon)
                                 <div class="icon-cont">
                                     <img src="{{ asset('icons/'.$category->header_icon) }}" alt="Arrow">
                                 </div>
+                            @endif --}}
+
+                            {{--<div class="icon-cont">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="39.001" height="25.118" viewBox="0 0 39.001 25.118">
+                                <g id="Group_254" data-name="Group 254" transform="translate(-6.5 -3.5)">
+                                    <path id="Path_113" data-name="Path 113" d="M6.5,14.905c.165-.249,11.57-7.434,11.57-7.434a3.483,3.483,0,0,1,3.224-.084l.864.483A2.832,2.832,0,0,0,25.2,7.539l.473-.42a3.513,3.513,0,0,1,3.172-.62L32.37,7.746a1.3,1.3,0,0,1,.639,2.122L20.957,25.811a1.842,1.842,0,0,1-2.608.341l-4.33-3.393c-.812-.637-1.364-1.474-1.227-1.859s-.408-1.233-1.21-1.883Z" transform="translate(0 -0.967)" fill="#ff8ea4"/>
+                                    <path id="Path_114" data-name="Path 114" d="M22.163,18.948a1.285,1.285,0,0,1-.091-2.2L34.688,6.752a3.752,3.752,0,0,1,3.236-.527l.36.129a2.333,2.333,0,0,0,2.7-.985l.274-.473a3.042,3.042,0,0,1,2.8-1.377l3.148.416a1.185,1.185,0,0,1,.943,1.882l-.814,1.444a1.876,1.876,0,0,0,.721,2.549l1.606.9a1.765,1.765,0,0,1,.64,2.5L41.213,27.65a2.157,2.157,0,0,1-2.689.773l-3.654-1.761a3.408,3.408,0,0,1-1.855-1.972,2.937,2.937,0,0,0-1.738-1.819,6.076,6.076,0,0,0-2.647-.5,4.766,4.766,0,0,1-2.637-.875l-3.827-2.552Z" transform="translate(-5.082)" fill="#c30228"/>
+                                    <path id="Path_115" data-name="Path 115" d="M36.33,17.137s.155-.169.436-.454.683-.7,1.18-1.168,1.083-1.02,1.721-1.593l.26-.229.262-.2a3.251,3.251,0,0,1,.666-.341,4.164,4.164,0,0,1,1.438-.288,3.355,3.355,0,0,1,.751.066l.37.1.319.112c.426.143.839.3,1.24.449.8.3,1.551.588,2.186.847s1.158.5,1.529.65.575.262.575.262-.228-.044-.618-.141-.947-.228-1.608-.412q-1.13-.307-2.249-.656c-.408-.128-.834-.253-1.26-.4l-.321-.106-.291-.069a2.826,2.826,0,0,0-.611-.042,3.461,3.461,0,0,0-1.224.223,3.641,3.641,0,0,0-.532.243l-.271.184-.235.186c-.668.537-1.3,1.027-1.849,1.438s-1.019.739-1.342.977-.522.362-.522.362Z" transform="translate(-10.112 -3.173)" fill="#fff"/>
+                                </g>
+                            </svg>
+                            </div>--}}
+
+                        <!-- Icon   --></a>
+
                             @endif
+
                             @if($category->children->count())
                             <i class="arrow right"></i>
                             @endif
                         </div>
+                        @if($category->children->count())
                         <div class="category-listing">
+                            <ul>
+                                @foreach($category->children as $child)
+                                    @if(($child->url == 'tubi' || $child->url == 'tubi-za-gorivo-183') && $type->name == 'Камиони')
+                                        <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
+                                    @else
+                                        <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
+                                    @endif
+
+                                @endforeach
+                            </ul>
+                        </div>
+                        @else
+                        <div class="category-listing hide">
                             <ul>
                                 @foreach($category->children as $child)
                                 <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
                                 @endforeach
                             </ul>
                         </div>
+                        @endif
                     </div>
                     @endforeach
                 </div>
@@ -226,11 +261,17 @@
                     </div>
                 </div> -->
             </div>
+        </div>
 
-            @endforeach
-            <div class="discounts">
-                <a class="primary-btn" href="{{ route('categories.show', 'promotsii') }}">Промоции <i class="arrow right d-block d-lg-none"></i> </a>
+        @endforeach
+            <div class="discounts @if($blackFridayBtn) black @endif">
+                <a class="primary-btn" href="{{ route('categories.show', 'promotsii') }}">Промоции</a>
             </div>
+            @if($blackFridayBtn)
+                <div class="black-friday">
+                    <a class="primary-btn" href="{{ url('/', $blackFridayBtn->url) }}"><span>Black </span> <span class="black">FRIDAY</span></a>
+                </div>
+            @endif
             <div class="contacts-mobile d-flex d-lg-none">
                 <div class="contacts">
                     <p>Свържете се с нас:</p>

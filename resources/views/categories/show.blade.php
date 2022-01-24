@@ -24,6 +24,12 @@
                         <a href="{{ route('home') }}">Начало</a>
 						<p></p>
 					</li>
+                    @if($category->type != 1)
+                        <li>
+                            <a href="{{ route('types.show', $category->typeRelation->url) }}">{{ $category->typeRelation->name }}</a>
+                            <p></p>
+                        </li>
+                    @endif
                     @foreach($category->getParents() as $parent)
                         <li>
                             <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
@@ -55,6 +61,12 @@
                         <a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
+                    @if($category->type != 1)
+                        <li>
+                            <a href="{{ route('types.show', $category->typeRelation->url) }}">{{ $category->typeRelation->name }}</a>
+                            <p></p>
+                        </li>
+                    @endif
                     @foreach($category->getParents() as $parent)
                         <li>
                             <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
@@ -79,18 +91,18 @@
                 @if($category->children->count())
 				<!-- main category filter -->
 				<div class="h3">Категория</div>
-				<ul class="height cut category" data-button="morecategories">
+				<ul id="cat-h" class="height cut category" data-button="morecategories">
                     @foreach($category->children as $child)
                         <li><a href="{{ route('categories.show', $child->url) }}">{{ $child->name }}</a></li>
                     @endforeach
 				</ul>
-				<a id="morecategories" class="more" style="display: block;">
+				<a id="morecategories" class="more cat" style="display: block;">
 					<p>+</p><span class="show-m-c show">покажи всички</span><span class="hide-m-c">покажи по-малко</span>
 				</a>
                 @endif
 
 				<div class="h3">производители</div>
-				<ul class="height" data-button="moremanufacturer">
+				<ul id="manu-cat" class="height cut manu" data-button="moremanufacturer">
 					@foreach($manufacturers as $manufacturer)
 					<li>
                         @if(in_array($category->url, config('smart-filters.manufacturer')))
@@ -110,12 +122,12 @@
                         @endif
                     @endforeach
 				</ul>
-				<a id="moremanufacturer" class="more" style="display: none;">
-					<p>+</p>покажи всички
+				<a id="moremanufacturer" class="more cat" style="display: block;">
+                <p>+</p><span class="show-ma-b show">покажи всички</span><span class="hide-ma-b">покажи по-малко</span>
 				</a>
 				@if($brands->count())
 				<div class="h3">Марка</div>
-				<ul class="height cut brands" data-button="morebrands">
+				<ul id="brand-cat" class="height cut brands" data-button="morebrands">
 					@foreach($brands as $brand)
 					<li>
                         @if(in_array($category->url, config('smart-filters.brand')))
@@ -134,7 +146,7 @@
 					</li>
 					@endforeach
 				</ul>
-				<a id="morebrands" class="more" style="display: block;">
+				<a id="morebrands" class="more cat" style="display: block;">
 					<p>+</p><span class="show-m-b show">покажи всички</span><span class="hide-m-b">покажи по-малко</span>
 				</a>
 				@endif
@@ -192,9 +204,9 @@
 					</li>
 					@endforeach
 				</ul>
-				<a id="showmore" class="more" style="display: block;">
-					<p>+</p><span class="show-m-f show">покажи всички</span><span class="hide-m-f">покажи по-малко</span>
-				</a>
+				<a id="showmore" class="more showmore">
+					    <p>+</p><span class="show-f-f show">покажи всички</span><span class="hide-f-f">покажи по-малко</span>
+				    </a>
 				@endforeach
 				<div class="h3">Оценка</div>
 				<ul>
@@ -313,11 +325,17 @@
                         @if($page > 1)
                             @if($page - 1 == 1)
                                 <a href="{{ route($routeName, $routeParams) }}" class="prev">Предишна</a>
+                                @push('head_styles')
+                                    <link rel="prev" href="{{ route($routeName, $routeParams) }}" />
+                                @endpush
                             @else
                                 @php
                                     $routeParams['page'] = $page-1;
                                 @endphp
                                 <a href="{{ route($pageRouteName.'.page', $routeParams) }}" class="prev">Предишна</a>
+                                @push('head_styles')
+                                    <link rel="prev" href="{{ route($pageRouteName.'.page', $routeParams) }}" />
+                                @endpush
                             @endif
                         @endif
                         @for($i = $pages[0]; $i <= $pages[1]; $i++)
@@ -338,6 +356,9 @@
                                     $routeParams['page'] = $page+1;
                                 @endphp
                             <a href="{{ route($pageRouteName.'.page', $routeParams) }}" class="next">Следваща</a>
+                            @push('head_styles')
+                                <link rel="next" href="{{ route($pageRouteName.'.page', $routeParams) }}" />
+                            @endpush
                         @endif
                     </div>
                 @endif

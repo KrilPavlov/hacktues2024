@@ -133,7 +133,8 @@ const checkout_cart = new Vue({
         place2: '',
         area: '',
         eik: '',
-        comp: ''
+        comp: '',
+        free: 0,
     },
     computed: {
         total: function() {
@@ -199,11 +200,14 @@ const checkout_cart = new Vue({
             return {}
         },
         final_price: function() {
+            let total = parseFloat(this.total);
             if (this.selected_delivery_method_object.hasOwnProperty('price')) {
-                return parseFloat(this.total) + parseFloat(this.selected_delivery_method_object.price)
+                if (this.free > 0 && total < this.free) {
+                    total += parseFloat(this.selected_delivery_method_object.price);
+                }
             }
 
-            return parseFloat(this.total)
+            return total
         }
     },
     watch: {
@@ -216,8 +220,12 @@ const checkout_cart = new Vue({
     },
     created: function() {
         this.getAllDeliveryMethods()
+        this.setFreeDelivery()
     },
     methods: {
+        setFreeDelivery: function() {
+            this.free = document.getElementById('free_delivery').value
+        },
         getAllDeliveryMethods: function() {
             axios.get('/deliveries')
                 .then(res => {
@@ -237,7 +245,7 @@ const checkout_cart = new Vue({
                 .catch(err => {
                     console.log(err)
                 })
-        }
+        },
     }
 })
 }

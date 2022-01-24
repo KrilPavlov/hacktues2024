@@ -2,14 +2,36 @@
     @php
         $color = unserialize($message->color);
     @endphp
-    <div id="cookieAlert" class="message cookies cookiealert show" style="color:{{ $color['color'] }}; background-color:{{ $color['background'] }};">
+    <div id="cookieAlert" class="message cookies cookiealert scroll show" style="color:{{ $color['color'] }}; background-color:{{ $color['background'] }};">
         @if(!empty($message->link))
             <a href="{{ $message->link }}" style="color:#ffffff;">
+        @endif
+            @if(!empty($message->text))
+            <div class="py-4 px-5">
+                <p class="text-content">{!! $message->text !!} </p>
+
+{{--                <div id="count-down-timer" data-date="{{ $messageDate }}">
+                    <p><span id="countdown-days"></span> Дни</p>
+                    <p><span id="countdown-hours"></span> Часa</p>
+                    <p><span id="countdown-minutes"></span> Минути</p>
+                    <p><span id="countdown-seconds"></span> Секунди</p>
+                </div>--}}
+
+            </div>
+            @else
+                @if(!empty($message->image))
+                <img src="{{ asset('Images/Messages/'.$message->image) }}" alt="{{ $message->name }}" title="{{ $message->name }} - MaxAuto24">
+                @else
+                <p class="p-3">
+                    {{ $message->name }}
+                </p>
                 @endif
-                <p>{!! $message->text !!}</p>
-                @if(!empty($message->link))
+            @endif
+        @if(!empty($message->link))
             </a>
         @endif
         <a class="close-btn acceptcookies" id="close-cookie" rel="{{ $message->id }}"></a>
     </div>
 @endif
+
+

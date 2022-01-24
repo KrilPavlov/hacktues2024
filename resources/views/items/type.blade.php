@@ -1,5 +1,13 @@
 @extends('layouts.master')
 
+@if($seo['title'])
+    @section('title', $seo['title'])
+@endif
+
+@if($seo['description'])
+    @section('description', $seo['description'])
+@endif
+
 @section('content')
     <!-- Header css -->
     <link rel="stylesheet" href="{{ asset('css/category.css') }}">
@@ -18,7 +26,7 @@
                 </span>
             </div>
             <span class="count">
-                <h1><strong>{{ $type->name }}</strong></h1>
+                <h1><strong>{{ $seo['h1'] }}</strong></h1>
             </span>
         </section>
 
@@ -54,57 +62,6 @@
 				<a id="moremanufacturer" class="more" style="display: none;">
 					<p>+</p>покажи всички
 				</a>
-				@if($brands->count())
-                        <div class="h3">Марка</div>
-                        <ul class="height cut brands" data-button="morebrands">
-                    @foreach($brands as $brand)
-                                <li>
-                            <div class="checkbox">
-                                <input type="checkbox" {{ in_array($brand->id, $filterBrands) ? 'checked' : '' }} id="b{{ $brand->id }}" name="brand" value="{{ $brand->id }}">
-                                <label id="checkbox" for="b{{ $brand->id }}"></label>
-                            </div>
-                            <label class="txt" for="b{{ $brand->id }}">{{ $brand->name }}</label>
-                        </li>
-                            @endforeach
-                    </ul>
-                        <a id="morebrands" class="more" style="display: block;">
-                        <p>+</p><span class="show-m-b show">покажи всички</span><span class="hide-m-b">покажи по-малко</span>
-                    </a>
-                    @endif
-                    @if($models->count())
-                        <div class="h3">Модел</div>
-                        <ul class="height cut models" data-button="moremodels">
-					@foreach($models as $model)
-                                <li>
-                            <div class="checkbox">
-                                <input type="checkbox" {{ in_array($model->id, $filterModels) ? 'checked' : '' }} id="m{{ $model->id }}" name="model" value="{{ $model->id }}">
-                                <label id="checkbox" for="m{{ $model->id }}"></label>
-                            </div>
-                            <label class="txt" for="m{{ $model->id }}">{{ $model->name }}</label>
-					    </li>
-                            @endforeach
-                    </ul>
-                        <a id="moremodels" class="more" style="display: block;">
-					    <p>+</p><span class="show-m-m show">покажи всички</span><span class="hide-m-m">покажи по-малко</span>
-				    </a>
-                    @endif
-                    @foreach($additionalFilters as $filterName => $additionalFilterValues)
-                        <div class="h3">{{ $filterName }}</div>
-                        <ul class="height filter" data-button="morefilters">
-					@foreach($additionalFilterValues as $additionalFilterValue)
-                                <li>
-                            <div class="checkbox">
-                                <input type="checkbox" name="f{{ $additionalFilterValue->id }}" value="{{ $additionalFilterValue->name }}">
-                                <label id="checkbox" for="f{{ $additionalFilterValue->id }}"></label>
-                            </div>
-                            <label class="txt" for="m{{ $additionalFilterValue->id }}">{{ $additionalFilterValue->name }}</label>
-					    </li>
-                            @endforeach
-				    </ul>
-                        <a id="showmore" class="more" style="display: block;">
-					    <p>+</p><span class="show-m-f show">покажи всички</span><span class="hide-m-f">покажи по-малко</span>
-				    </a>
-                    @endforeach
 				<div class="h3">Оценка</div>
                     <ul>
                         <li>

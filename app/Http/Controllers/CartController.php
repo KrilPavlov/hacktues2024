@@ -20,7 +20,12 @@ class CartController extends Controller
         $itemTypes = DB::table('items_types')->whereIn('id', $request->type)->get();
         $itemColor = DB::table('items_types')->where('id', $request->color)->first();
 
-        Cart::add($item->id, $item->name, 1, $item->getFinalPrice(), $item->delivery, [
+        $typesSum = $itemTypes->sum('price');
+        $price = $item->getFinalPrice() + $typesSum;
+        $price = round($price, 2);
+        $price = number_format($price, 2, '.', '');
+
+        Cart::add($item->id, $item->name, 1, $price, $item->delivery, [
             'image' => $item->getImagePath('Small'),
             'weight' => $item->delivery,
             'types' => $itemTypes,
@@ -58,7 +63,8 @@ class CartController extends Controller
     private function cartResponse()
     {
         // Calculate VAT
-        $vat = Cart::total() / 120;
+        $cartTotal = Cart::total(2, '.', '');
+        $vat = number_format(round($cartTotal / 120, 2), 2, '.', '');
         $vat *= 20;
         $vat = number_format(round($vat, 2), 2, '.', '');
 
@@ -68,7 +74,7 @@ class CartController extends Controller
         return [
             'productsCount' => Cart::count(),
             'products' => Cart::content(),
-            'total' => Cart::total(),
+            'total' => $cartTotal,
             'tax' => $vat,
             'weight' => $weight
         ];

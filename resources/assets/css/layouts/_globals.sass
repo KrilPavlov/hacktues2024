@@ -1,14 +1,7 @@
 main
-  margin-top: 17rem
-  transition: all 0.3s !important
-  &.cookie
-    margin-top: 20.8rem
   @include media-md
-    margin-top: 9rem
     .container
       padding: 0 2rem !important
-    &.cookie
-      margin-top: 16rem 
 
 .h1
   font-size: 6rem !important
@@ -38,20 +31,38 @@ body::-webkit-scrollbar-thumb
 .items-container::-webkit-scrollbar-thumb
   background-color: $primary
 
-.cat-scroll::-webkit-scrollbar
+.category-listing::-webkit-scrollbar
   width: 0.3rem
+  @include media-md
+    width: 0rem
+.category-listing::-webkit-scrollbar-track
+  // box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2)
+.category-listing::-webkit-scrollbar-thumb
+  background-color: $primary
+
+.cat-scroll::-webkit-scrollbar
+  width: 0rem
+  @include media-xxl
+    width: 0.2rem
+  @include media-md
+    width: 0rem
 .cat-scroll::-webkit-scrollbar-track
-  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2)
+  // box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2)
 .cat-scroll::-webkit-scrollbar-thumb
   background-color: $primary
 
 body.open-dropdown, body.open-dropdown-m, html.open-dropdown, html.open-dropdown-m
   overflow-y: hidden
-  main, header, footer, section.newsletter, section.bottom
+  main, header, footer
     padding-right: 0.6rem
+    transition: 0s !important
     @include media-md
       padding-right: 0
-
+  section.newsletter, section.bottom
+    margin-right: 0.6rem
+    transition: 0s !important
+    @include media-md
+      margin-right: 0
 .cat-btn
   i
     pointer-events: none
@@ -100,7 +111,13 @@ div.message
         display: block
         line-height: 16px
         padding: 10px 0
-
+div.message
+    img
+        display: block
+        position: relative
+        padding: 0
+        margin: 0 auto
+        z-index: 1
 div.message
     a.close
         width: 20px
@@ -163,7 +180,7 @@ div.message
     line-height: 16px
     padding: 10px 0
     color:#FFF !important
-    strong 
+    strong
       font-size: 1.4rem
   a.close-btn
     width: 20px
@@ -194,8 +211,26 @@ div.message
   min-height: 0 !important
   max-height: 0 !important
   overflow: hidden
-  &.show
-    height: 4rem
-    max-height: 10rem !important
-    @include media-sm
-      height: 7rem
+  max-height: 0 !important
+  @include media-sm
+    height: auto !important
+    padding: 0 !important
+    img 
+      height: 100%
+      width: 100%
+      object-fit: cover
+.cookiealert.show
+  @include media-sm
+    height: auto !important
+    padding: 0 !important
+    a
+      height: 100%
+      width: 100%
+  &.scroll
+    max-height: 30rem !important
+
+html.stop-scrolling, body.stop-scrolling
+  overflow-x: hidden
+  overflow-y: hidden
+body.stop-scrolling
+  position: relative

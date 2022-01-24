@@ -153,6 +153,9 @@ class CategoryController extends Controller
         $max = $allItems->max('total');
         $seo = $this->seoService->getCategorySeo($category, $page, $min, $max);
         $h1 = $category->name;
+        if ($category->type != 1) {
+            $h1 .= ' за ' . $category->typeRelation->name;
+        }
         if ($page > 1) {
             $h1 .= ' - страница ' . $page;
         }
@@ -391,7 +394,9 @@ class CategoryController extends Controller
         }
 
         $sizeFilter = $additionalFilters['Размер']->firstWhere('name', $size);
-        $filterAdditional[] = $sizeFilter->id;
+        if ($sizeFilter) {
+            $filterAdditional[] = $sizeFilter->id;
+        }
         $filterAdditionalValues['Размер'] = $size;
 
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
@@ -476,7 +481,9 @@ class CategoryController extends Controller
         }
 
         $typeFilter = $additionalFilters['Тип']->firstWhere('name', $type);
-        $filterAdditional[] = $typeFilter->id;
+        if ($typeFilter) {
+            $filterAdditional[] = $typeFilter->id;
+        }
         $filterAdditionalValues['Тип'] = $type;
 
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);

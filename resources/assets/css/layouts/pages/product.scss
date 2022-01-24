@@ -5,7 +5,7 @@
     height: 38px;
     display: block;
     position: relative;
-    background-color: #E6E6E6 !important;
+    background-color: #E6E6E6;
     border: none;
     font-family: 'OpenSansLight' !important;
     font-size: 12px !important;
@@ -53,12 +53,13 @@ a.item div.promotion sub{display:inline-block;font-size:16px;vertical-align:midd
 a.item div.label{display:block;position:absolute;right:0;top:15px;padding:0;margin:0;}
 a.item div.label span{display:block;font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;text-align:center;line-height:18px;padding:0 8px;margin:0 0 3px;}
 a.item div.label span.promo{background-color:#c30027;}
+a.item div.label span.new{background-color:#3da330;}
 a.item div.info{min-height:55px;padding:0;margin:0;}
 a.item div.info div.name{display:block;font-family:'OpenSansSemiBold';font-size:14px;color:#232323;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;line-height:18px;padding:0;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 a.item div.info p{display:block;font-family:'OpenSansLight';font-size:11px;color:#999;text-decoration:none;font-weight:400;font-style:normal;padding:0;margin:0;}
 a.item div.info p strong{color:#666;font-weight:400;}
 a.item div.price{min-height:45px;display:block;position:relative;font-family:'OpenSansBold';font-size:30px;color:#111;text-decoration:none;font-weight:400;font-style:normal;padding:0;margin:15px 0;}
-a.item div.price sub{display:inline-block;font-family:'OpenSansSemiBold';font-size:24px;vertical-align:middle;}
+a.item div.price sub{display:inline-block;font-family:'OpenSansSemiBold';font-size:24px;vertical-align:middle;height: 1.4rem;}
 a.item div.price p{display:block;font-family:'OpenSansLight';font-size:11px;color:#111;}
 a.item div.price p strong{font-family:'OpenSansBold';font-weight:400;}
 a.item div.status{float:left;font-family:'OpenSansLight';font-size:11px;color:#666;text-decoration:none;font-weight:400;font-style:normal;padding:0;margin:0;}
@@ -81,6 +82,10 @@ span#result.error {
 }
 section.page div.review span em {
     background-position: -252px -11px;
+}
+
+input.error, textarea.error {
+    background-color: #FCD0C7 !important
 }
 @media only screen and (max-width: 1000px){
 a.item{width:-moz-calc(25% - 9px);width:-webkit-calc(25% - 9px);width:-o-calc(25% - 9px);width:calc(25% - 9px);margin:0 0 24px 12px;}
@@ -117,10 +122,20 @@ input{background-color:#E6E6E6;}
 textarea{background-color:#E6E6E6;}
 div.checkbox{margin:6px 10px 5px 0;}
 div.checkbox label{background-color:#E6E6E6;}
+div.checkbox.error label{background-color:#FCD0C7 !important;}
 label.txt{display:inline-block;font-size:12px;line-height:16px;margin:0 0 5px;}
 section.page div.lside{width:-moz-calc(100% - 480px);width:-webkit-calc(100% - 480px);width:-o-calc(100% - 480px);width:calc(100% - 480px);position:relative;float:left;padding:0;margin:0 15px 30px 0;}
 section.page div.rside{width:465px;position:relative;float:left;padding:0;margin:0 0 30px;}
 section.page div.lside.full{width:auto;float:none;margin:0 0 30px;}
+section.page div.lside.full ul li {font-size: 14px;}
+section.page div.lside.full ul li p {font-size: 14px !important}
+section.page div.lside.full ul li span {font-size: 14px !important}
+section.page div.lside.full #tab1 span {font-size: 14px !important}
+section.page div.lside.full #tab1 {font-size: 14px !important}
+section.page div.lside.full #tab1 p {font-size: 14px !important}
+section.page div.lside.full .tabs a {font-family: "BebasNeueBold" !important; font-size: 20px !important}
+section.page div.lside.full .tabs a.select {color:#c30027 !important; border-color: #111 !important }
+
 section.page div.lside .box{width:-moz-calc(100% - 100px);width:-webkit-calc(100% - 100px);width:-o-calc(100% - 100px);width:calc(100% - 100px);position:relative;float:right;padding:0;margin:0;}
 section.page div.lside .box .bx-wrapper{position:relative;padding:0;margin:0;*zoom:1;}
 section.page div.lside .box .bx-wrapper .bx-viewport{width:100%;height:100%;-webkit-transform:translatez(0);-moz-transform:translatez(0);-ms-transform:translatez(0);-o-transform:translatez(0);transform:translatez(0);}
@@ -130,6 +145,7 @@ section.page div.lside .box .label{display:block;position:absolute;right:0;top:0
 section.page div.lside .box .label span{display:block;font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;text-align:center;line-height:16px;padding:0 8px 2px;margin:0 0 3px;}
 section.page div.lside .box .label span.top{background-color:#6eabff;}
 section.page div.lside .box .label span.promo{background-color:#c30027;}
+section.page div.lside .box .label span.new{background-color:#3da330;}
 section.page div.lside .thumbs{width:90px;position:relative;float:left;padding:0;margin:0 10px 0 0;}
 section.page div.lside .thumbs span{display:block;padding:0;margin:0;}
 section.page div.lside .thumbs span a{max-width:81px;display:block;position:relative;border:2px solid #FFF;padding:0;margin:0 0 10px;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
@@ -176,6 +192,7 @@ section.page div.action a.btn{ width:-moz-calc(50% - 8px);width:-webkit-calc(50%
 section.page div.action a.btn:hover{background-color:#c30027;text-decoration:none; color: #FFF;}
 section.page div.action a.button{width:-moz-calc(50% - 8px);width:-webkit-calc(50% - 8px);width:-o-calc(50% - 8px);width:calc(50% - 8px);float:left;background-color:#079124;font-family:'OpenSansSemiBold';font-size:14px;color:#FFF !important;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;text-align:center;line-height:55px;padding:0;margin:0;-webkit-border-radius:3px;-moz-border-radius:3px;border-radius:3px;}
 section.page div.action a.button:hover{background-color:#066d1c;text-decoration:none;}
+section.page div.action a.button[disabled]{ cursor: not-allowed; opacity: 0.6;}
 section.page a.like{width:-moz-calc(50% - 8px);width:-webkit-calc(50% - 8px);width:-o-calc(50% - 8px);width:calc(50% - 8px);display:block;float:left;font-size:14px;color:#333;text-decoration:none;text-align:center;padding:0;margin:15px 16px 0 0;}
 section.page a.like em{width:17px;height:16px;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-repeat:no-repeat;vertical-align:middle;margin:0 10px 0 0;}
 section.page a.like.no{color:#666 !important;text-decoration:none;}
@@ -271,14 +288,19 @@ section.page div.lside{width:auto;float:none;margin:0 auto 30px;}
 section.page div.rside{width:auto;float:none;margin:0 0 30px;}
 }
 @media only screen and (max-width: 600px){
+section.page div.lside .thumbs span{display:table;padding:0;margin:0;}
 section.page article{width:auto;float:none;margin:15px 0;}
 section.page article div.h3{font-size:16px;}
 section.page div.lside .box .bx-wrapper .bx-viewport{width:100%;height:100% !important;}
 .bx-viewport ul li {
     width: 100% !important;
-    max-width: 360px !important;
+    max-width: 100vw !important;
     margin: 0 !important;
 }
+section.page div.rside .price span{width:45%;}
+section.page div.lside .box .bx-wrapper .bx-viewport ul, section.page div.lside .box .bx-wrapper .bx-viewport ul li{margin-left: -.5rem !important;}
+section.page div.lside.full .video-responsive {overflow:hidden;padding-bottom:56.25%;position:relative;height:0;}
+section.page div.lside.full .video-responsive iframe {left:0;top:0;height:100%;width:100%;position:absolute;}
 
 }
 @media only screen and (max-width: 550px){
@@ -588,7 +610,7 @@ div.sms {
         font-size: 12px !important;
         margin: 15px 0 !important;
         &.error {
-            background-color: #FCD0C7;
+            background-color: #FCD0C7 !important;
         }
     }
     a.btn {
@@ -623,6 +645,7 @@ div.sms {
 section.page div.type{position:relative;padding:0;margin:15px 0 0;}
 section.page div.type strong{font-family:'OpenSansSemiBold'; font-size: 1.4rem !important; color:#000;font-weight:400;}
 section.page div.type .slct{margin:5px 0 0;}
+section.page div.type .slct select { min-width: 20rem; padding: 0 1rem; cursor: pointer;}
 section.page div.type #acddf  {
     background-color: #E6E6E6 !important;
     width: 100%;
@@ -637,7 +660,8 @@ section.page div.type #acddf  {
     top: 55%;
     font-size: 1.4rem;
     color: black;
-    font-family: "OpenSansLight"
+    font-family: "OpenSansLight";
+    pointer-events: none;
 }
 .slct.has-content span.label {
     display: none;

@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\Item;
 use App\Models\SmartFilterText;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -22,6 +23,12 @@ class SeoService
             ])
             ->first();
 
+        /*$seo = [
+            'h1' => config('website.types_h1')[$type->url],
+            'title' => config('website.types_titles')[$type->url],
+            'description' => config('website.types_descriptions')[$type->url],
+        ];*/
+
         $title = null;
         $description = null;
 
@@ -30,6 +37,12 @@ class SeoService
             $title = $seo->seot;
             if(empty($seo->seot) && !empty($seo->name)) {
                 $title = $seo->name;
+
+                // Types
+                if ($category->typeRelation->url !== null) {
+                    $title .= ' за ' . Str::lower($category->typeRelation->name);
+                }
+
                 if ($page > 1) {
                     $title .= ' ≫ Страница ' . $page;
                 }
@@ -45,20 +58,39 @@ class SeoService
                 if ($page > 1) {
                     $description = 'Виж страница ' . $page . ' от ';
                 }
-                $description .= $seo->name . ' от 【MaxAuto24】 На цени от ' . $min . ' лв. до ' . $max . ' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
+                $description .= $seo->name;
+                if ($category->typeRelation->url !== null) {
+                    $description .= ' за ' . Str::lower($category->typeRelation->name);
+                }
+                $description .= ' от 【MaxAuto24】 На цени от ' . $min . ' лв. до ' . $max . ' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
 
             } else if($page > 1) {
                 $description = $seo->seod . ' - страница ' . $page;
             }
+        } else {
+            $title = $category->name;
+            if ($category->typeRelation) {
+                $title .= ' за '.$category->typeRelation->name;
+            }
+            if ($page > 1) {
+                $title .= ' ≫ Страница '.$page;
+            }
+            $title .= ' • Цени | '.config('app.name');
+
+            if ($page > 1) {
+                $description = 'Виж страница '. $page. ' от ' . $category->name;
+                if ($category->typeRelation) {
+                    $description .= ' за '.$category->typeRelation->name;
+                }
+                $description .= ' в 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
+            } else {
+                $description = $category->name;
+                if ($category->typeRelation) {
+                    $description .= ' за '.$category->typeRelation->name;
+                }
+                $description .= ' от 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
+            }
         }
-
-        /*$title = $category->name . ' • Цени | '.config('app.name');
-        $description = $category->name . ' от 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
-
-        if ($page > 1) {
-            $title = $category->name . ' ≫ Страница '.$page.' • Цени | '.config('app.name');
-            $description = 'Виж страница '.$page.' от '.$category->name.' в 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
-        }*/
 
         return [
             'title' => $title,
@@ -236,6 +268,86 @@ class SeoService
             'description' => $description,
             'h1' => $h1,
             'page_description' => $page_description
+        ];
+    }
+
+    public function getItemSeo(Item $item)
+    {
+        $seo = DB::table('seo')
+            ->join('items', 'seo.value', '=', 'items.id')
+            ->where([
+                ['seo.type', 8],
+                ['items.url', $item->url]
+            ])
+            ->first();
+
+        $title = null;
+        $description = null;
+        $keywords = null;
+
+        if ($seo) {
+            // Title
+            $title = $seo->seot;
+            if(empty($seo->seot) && !empty($item->name)) {
+                $title = $seo->name;
+                $title .= ' • Топ цена | '.config('app.name');
+            }
+
+            // Description
+            $description = $seo->seod;
+            if(empty($seo->seod) && !empty($item->name)) {
+                $description = $seo->name;
+                $description .= ' ☛ Купи онлайн от 【MaxAuto24】 или на ✆ 0700 50 006 ✈ Сигурна и бърза доставка до 48 часа.';
+            }
+
+            if ($seo->seok) {
+                $keywords = $seo->seok;
+            }
+        }
+
+        return [
+            'title' => $title,
+            'description' => $description,
+            'keywords' => $keywords
+        ];
+    }
+
+    public function manufacturerSeo(Brand $brand)
+    {
+        $seo = DB::table('seo')
+            ->join('brands', 'seo.value', '=', 'brands.id')
+            ->where([
+                ['seo.type', 3],
+                ['brands.id', $brand->id]
+            ])
+            ->first();
+
+        $title = null;
+        $description = null;
+        $keywords = null;
+
+        if ($seo) {
+            // Title
+            $title = $seo->seot;
+            if(empty($seo->seot) && !empty($brand->name)) {
+                $title = 'Производител '. $brand->name .' | '.config('app.name');
+            }
+
+            // Description
+            $description = $seo->seod;
+            if(empty($seo->seod) && !empty($brand->name)) {
+                $description = null;
+            }
+
+            if ($seo->seok) {
+                $keywords = $seo->seok;
+            }
+        }
+
+        return [
+            'title' => $title,
+            'description' => $description,
+            'keywords' => $keywords
         ];
     }
 }

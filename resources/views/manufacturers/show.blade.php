@@ -1,4 +1,24 @@
 @extends('layouts.master')
+
+@if($seo['title'])
+    @section('title', $seo['title'])
+@endif
+
+@if($seo['description'])
+    @section('description', $seo['description'])
+@endif
+
+@if($seo['keywords'])
+    @section('keywords', $seo['keywords'])
+@endif
+
+@if(count($items) <= 10)
+    @section('canonical')@endsection
+    @section('meta_robots')
+        <meta name="robots" content="noindex, follow" />
+    @endsection
+@endif
+
 @section('content')
 <!-- Custom CSS  -->
 <link rel="stylesheet" href="{{ asset('css/manufacturers.css') }}">
@@ -44,16 +64,29 @@
 
                 @if($allPages > 1)
                     <div class="pagination">
-					@if($page > 1)
-                            <a href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                        @if($page > 1)
+                            @if($page == 2)
+                                <a href="{{ route('manufacturers.show', $brand->url) }}" class="prev">Предишна</a>
+                                @push('head_styles')
+                                    <link rel="prev" href="{{ route('manufacturers.show', $brand->url) }}" />
+                                @endpush
+                            @else
+                                <a href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
+                                @push('head_styles')
+                                    <link rel="prev" href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page-1]) }}" />
+                                @endpush
+                            @endif
                         @endif
                         @for($i = $pages[0]; $i <= $pages[1]; $i++)
-                            <a href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
+                            <a @if($i == 1) href="{{ route('manufacturers.show', $brand->url) }}" @else href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $i]) }}" @endif class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
                         @endfor
                         @if($page < $allPages)
                             <a href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page+1]) }}" class="next">Следваща</a>
+                            @push('head_styles')
+                                <link rel="next" href="{{ route('manufacturers.show.page', ['brand' => $brand->url, 'page' => $page+1]) }}" />
+                            @endpush
                         @endif
-				</div>
+				    </div>
                 @endif
             </span>
 		</section>

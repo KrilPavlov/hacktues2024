@@ -35,6 +35,17 @@ class CheckoutController extends Controller
      */
     private $orderService;
 
+    private function getFree()
+    {
+        $free = Setting::where('name', 'free')->first();
+
+        if ($free) {
+            return $free->value;
+        } else {
+            return 0;
+        }
+    }
+
     public function __construct(ItemService $itemService, OrderService $orderService)
     {
         $this->itemService = $itemService;
@@ -44,12 +55,15 @@ class CheckoutController extends Controller
     public function index()
     {
         $states = State::where('country', 1)->orderBy('name')->get();
+        $free = $this->getFree();
 
-        return view('checkout.checkout', compact("states"));
+        return view('checkout.checkout', compact("states", "free"));
     }
 
     public function deliveries(Request $request)
     {
+        $free = $this->getFree();
+
         $limit = Delivery::where('weight', '>=', $request->weight)->orderBy('weight')->first();
 
         if (!$limit) {
@@ -61,12 +75,24 @@ class CheckoutController extends Controller
             ['weight', '<=', $limit->weight]
         ])
             ->orderBy('sort')
-            ->orderBy('weight')
-            ->get();
+            ->orderBy('weight');
+
+        if ($free > 0 && Cart::total() >= $free) {
+            $deliveries = $deliveries->where('type', 1);
+        }
+
+        $deliveries = $deliveries->get();
 
         if (!$deliveries->count()) {
             return response()->json([]);
         }
+
+        /*if (Cart::total() >= 100) {
+            $deliveries = $deliveries->map(function ($delivery) {
+                $delivery->price = 0;
+                return $delivery;
+            });
+        }*/
 
         return response()->json($deliveries);
     }
@@ -81,7 +107,7 @@ class CheckoutController extends Controller
         // Get delivery method
         $delivery = Delivery::find($request->input('shipping-method'));
 
-        $total = Cart::total();
+        $total = Cart::total(2, '.', '');
 
         $deliveryId = 0;
         $deliveryPrice = 0;
@@ -93,9 +119,9 @@ class CheckoutController extends Controller
             // Check if delivery is free
             $free = Setting::where('name', 'free')->first();
 
-            if($free->value > 0 && $total >= $free->value && $delivery->free == 1){
+            if(($free->value > 0 && $total >= $free->value) || ($delivery->free == 1)){
                 $deliveryPrice = 0.00;
-                $deliveryId = 0;
+//                $deliveryId = 0;
             }
         }
 
@@ -120,9 +146,9 @@ class CheckoutController extends Controller
         $order->delivery = $deliveryId;
         $order->message = $request->text;
         $order->status = $status->id;
-        if ($request->phone_conformation) {
+        /*if ($request->phone_conformation) {
             $order->confirm = 1;
-        }
+        }*/
         $order->save();
 
         // Insert in orders_history
@@ -169,7 +195,7 @@ class CheckoutController extends Controller
         $orderShipping->order = $order->id;;
         $orderShipping->state = $request->state;
         $orderShipping->city = $request->city;
-        $orderShipping->zip = $request->zip;
+        $orderShipping->zip = $request->post_code;
         $orderShipping->address = $request->address;
         if($request->office) {
             $orderShipping->office = serialize(['id' => $request->office, 'name' => $request->officename]);
@@ -201,7 +227,7 @@ class CheckoutController extends Controller
         DB::commit();
 
         // generate pdfs
-        $order->generatePdf();
+        $order->generatePdf($deliveryPrice);
 
         // send emails
         Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewOrderNotification($order, $delivery, $deliveryPrice, true));
@@ -210,7 +236,7 @@ class CheckoutController extends Controller
         // clear cart
         Cart::destroy();
 
-        // TODO borica
+        // borica
         $data = [];
         if ($request->payment == 4) {
             $borica = new Borica;
@@ -230,6 +256,7 @@ class CheckoutController extends Controller
 
         $email = $this->getEmail();
 
+        $request->session()->put('refresh', 'denied');
         return view('checkout.success', compact("order", "email", "data"));
     }
 

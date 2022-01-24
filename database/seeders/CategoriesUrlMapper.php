@@ -124,8 +124,8 @@ class CategoriesUrlMapper extends Seeder
             ],
             [
                 'type' => 3,
-                'name' => 'Огедала',
-                'url' => 'ogedala-za-kamioni',
+                'name' => 'Огледала',
+                'url' => 'ogledala-za-kamioni',
             ],
             [
                 'type' => 3,

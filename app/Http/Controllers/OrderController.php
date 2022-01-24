@@ -25,7 +25,7 @@ class OrderController extends Controller
 
             $optionsSql = null;
             if(!empty($request->options) && $request->options != '[]'){
-                $optionsSql = serialize($request->options);
+                $optionsSql = serialize($options);
 
                 foreach($options as $get){
                     $type = ItemType::find($get);
@@ -40,6 +40,8 @@ class OrderController extends Controller
             $orderFast->options = $optionsSql;
             $orderFast->name = $request->person;
             $orderFast->phone = $request->number;
+            $orderFast->email = $request->email;
+            $orderFast->address = $request->address;
             $orderFast->date = time();
             $orderFast->save();
 

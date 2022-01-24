@@ -3,6 +3,11 @@
 @section('title', 'Автоаксесоари за '.$brand->name.' | '.config('app.name'))
 @section('description', 'Открийте търсените автомобилни аксесоари за '.$brand->name.' в 【MaxAuto24】 Поръчайте на ✆ 0700 50 006 с ✈ доставка до 48 часа.')
 
+@section('canonical')@endsection
+@section('meta_robots')
+    <meta name="robots" content="noindex, follow" />
+@endsection
+
 @section('content')
 <!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
@@ -45,7 +50,7 @@
         </span>
     </section>
     <section class="page" itemscope="" itemtype="http://schema.org/ItemList">
-        <meta itemprop="numberOfItems" content="311">
+        <meta itemprop="numberOfItems" content="{{ $itemsOnPages }}">
 
         <span class="count">
             @include('partials.products.sorting')

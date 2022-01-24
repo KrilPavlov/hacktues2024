@@ -12,10 +12,12 @@ use App\Http\Controllers\CompatabilityController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Data\BrandController;
 use App\Http\Controllers\DeliveryController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
+use App\Http\Controllers\ItemXmlController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
@@ -38,6 +40,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+//Route::get('/export.php', [ExportController::class, 'index']);
+/*Route::get('/facebook.php', [ExportController::class, 'facebook']);
+Route::get('/googleads.php', [ExportController::class, 'googleads']);*/
 Route::get('/savmestimost', [CompatabilityController::class, 'index'])->name('compatibility');
 Route::get('/savmestimost/{brand}', [CompatabilityController::class, 'brand'])->name('compatibility.brand');
 Route::get('/savmestimost/{brand}/stranitsa/{page}', [CompatabilityController::class, 'brand'])->name('compatibility.brand.page');
@@ -49,7 +54,7 @@ Route::get('/savmestimost/{brand}/{brand_model}/{brand_model_year}/stranitsa/{pa
 Route::group(['prefix' => 'polezno'], function() {
     Route::view('/', 'infoPages.info')->name('info');
     Route::view('/plashtaniya', 'infoPages.payments')->name('payments');
-    Route::view('/dostavki', 'infoPages.delivery')->name('delivery');
+    Route::get('/dostavki', [PageController::class, 'delivery'])->name('delivery');
     Route::view('/otkaz', 'infoPages.return')->name('return');
     Route::view('/garantsii', 'infoPages.guarantee')->name('guarantee');
     Route::view('/vaprosi', 'infoPages.faq')->name('faq');
@@ -74,7 +79,7 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/profil/e-byuletin/', [NewsletterController::class, 'edit'])->name('newsletter.edit');
 Route::put('/profil/e-byuletin/', [NewsletterController::class, 'update'])->name('newsletter.update');
 Route::get('/password', function () {
-    return view('auth.password ');
+    return view('auth.password');
 })->name('password');
 Route::get('/lyubimi', [FavoriteController::class, 'index'])->name('favorite');
 Route::get('/lyubimi/stranitsa/{page}', [FavoriteController::class, 'index'])->name('favorite.page');
@@ -139,12 +144,15 @@ Route::get('/proizvoditeli/{brand}/stranitsa/{page}', [BrandController::class, '
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');
 Route::get('/produkti/stranitsa/{page}', [ItemController::class, 'index'])->name('products.page');
 Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
+Route::get('/produkti/novi-predlozheniya/stranitsa/{page}', [ItemController::class, 'new'])->name('products.new.page');
 
 Route::get('/tarsene/{query}', [ItemController::class, 'search'])->name('items.search');
 Route::get('/tarsene/{query}/stranitsa/{page}', [ItemController::class, 'search'])->name('items.search.page');
 
 Route::post('/orders/fast', [OrderController::class, 'fast'])->name('orders.fast');
 Route::post('/items/question/{item}', [ItemController::class, 'sendQuestion'])->name('items.send-question');
+
+Route::get('/items-xml', [ItemXmlController::class, 'index']);
 
 Route::get('/{type}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show');
 Route::get('/{type}/stranitsa/{page}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show.page');

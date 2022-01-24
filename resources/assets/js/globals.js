@@ -7,6 +7,15 @@ $.ajaxSetup({
 $(document).ready(function () {
 
 
+  let header = $('header');
+  let headerHight = header.css('height')
+  $("main").css("padding-top", headerHight);
+  if ($(window).width() < 567) {
+  let mb = '12rem'
+  $(".price-details.dynamic").css("margin-bottom", mb );
+  $(".primary-btn.dynamic").css("bottom", headerHight);
+  }
+
   if ($('.form-group input').val() != "") {
     $('.form-group input').addClass("has-content");
   } else {
@@ -53,7 +62,8 @@ $(document).ready(function () {
   })
   $(".basket-btn-m").on("click", function () {
     $(".basket").toggleClass('show')
-    $('body').toggleClass('open-dropdown-m')
+    $('body').toggleClass('stop-scrolling')
+    $('html').toggleClass('stop-scrolling')
   })
   $(".close").on("click", function () {
     $(".basket").removeClass('show')
@@ -66,20 +76,21 @@ $(document).ready(function () {
     $(this).toggleClass('show')
   })
   $(".burgur-menu").on("click", function () {
-    $('nav').toggleClass('active')
-  })
-  $(".burgur-menu").on("click", function () {
     $('header').toggleClass('active')
-    $('body').toggleClass('open-dropdown-m')
+    $('nav').toggleClass('active')
+    $('body').toggleClass('stop-scrolling')
+    $('html').toggleClass('stop-scrolling')
   })
-  $(".cat-cont").on("click", function () {
+  $(".cat-cont").on("click", function (e) {
     $(this).toggleClass('active')
   })
   $(".close-category").on("click", function () {
-    $(".cat-cont").removeClass('active')
+    $(".cat-cont.actite").removeClass('active')
+
   })
   $(".category").on("click", function () {
     $(this).toggleClass('active')
+    $(".cat-cont").toggleClass('active')
   })
   $("#more").on("click", function () {
     $(this).toggleClass('active')
@@ -100,6 +111,11 @@ $(document).ready(function () {
     $('.hide-m-b').toggleClass('hide')
     $('.show-m-b').toggleClass('show')
   })
+  $("#moremanufacturer").on("click", function () {
+    $('.height.manu').toggleClass('cut')
+    $('.hide-ma-b').toggleClass('hide')
+    $('.show-ma-b').toggleClass('show')
+  })
   $("#moremodels").on("click", function () {
     $('.height.models').toggleClass('cut')
     $('.hide-m-m').toggleClass('hide')
@@ -110,9 +126,10 @@ $(document).ready(function () {
     $('.hide-m-c').toggleClass('hide')
     $('.show-m-c').toggleClass('show')
   })
-  $("#showmore").on("click", function () {
-    $(this).prev().toggleClass('cut')
-    $(this).toggleClass('show')
+  $(".showmore").on("click", function () {
+    $('ul.height.filter').toggleClass('sh')
+    $('.hide-f-f').toggleClass('hide')
+    $('.show-f-f').toggleClass('show')
   })
 
   // Dynamic filters
@@ -123,6 +140,27 @@ $(document).ready(function () {
       $(this).next().toggleClass('hide')
     }
   })
+  // Dynamic filters
+
+    if ($('#manu-cat').children().length < 10) {
+      $('#manu-cat').addClass('fixed-height')
+      $('#moremanufacturer.cat').addClass('hide-btn')
+    } else {
+      $('#manu-cat').removeClass('fixed-height')
+    }
+    if ($('#cat-h').children().length < 10) {
+      $('#cat-h').addClass('fixed-height')
+      $('#morecategories.cat').addClass('hide-btn')
+    } else {
+      $('#cat-h').removeClass('fixed-height')
+    }
+    if ($('#brand-cat').children().length < 10) {
+      $('#brand-cat').addClass('fixed-height')
+      $('#morebrands.cat').addClass('hide-btn')
+    } else {
+      $('#brand-cat').removeClass('fixed-height')
+    }
+
   // Filter on mobile
   $("a.filters").on("click", function () {
     $('aside#filters').toggleClass('show')
@@ -184,20 +222,20 @@ $(document).ready(function () {
 
     function sendSms() {
         "use strict";
-        var a = !1, b = $("#call").attr("dir"), c = $("#person").val(), d = $("#sms").val(), e = Array();
+        var a = !1, b = $("#call").attr("dir"), c = $("#person").val(), d = $("#sms").val(), e = Array(), f = $('#fast_email').val(), g = $('#fast_address').val();
         $("#color").length > 0 && e.push($("#color").val()), $("input.types").length > 0 && $("input.types").each(function () {
             e.push($(this).val())
-        }), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#person").addClass("error")) : $("#person").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#sms").addClass("error")) : $("#sms").removeClass("error"), a ? $("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f, \u043a\u043e\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!") : ($("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041c\u043e\u043b\u044f, \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."), $.ajax({
+        }), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#person").addClass("error")) : $("#person").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#sms").addClass("error")) : $("#sms").removeClass("error"), "" === f || null === f || void 0 === f || "undefined" === f ? (a = !0, $("#fast_email").addClass("error")) : $("#fast_email").removeClass("error"), "" === g || null === g || void 0 === g || "undefined" === g ? (a = !0, $("#fast_address").addClass("error")) : $("#fast_address").removeClass("error"), a ? $("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f, \u043a\u043e\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!") : ($("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041c\u043e\u043b\u044f, \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."), $.ajax({
             url: siteDir + "orders/fast",
             type: "POST",
-            data: {id: b, person: c, number: d, options: JSON.stringify(e)},
+            data: {id: b, person: c, number: d, email: f, address: g, options: JSON.stringify(e)},
             success: function (a) {
-                "success" === a ? ($("#person,#sms").val(""), fbq("track", "Purchase", {
+                "success" === a ? ($("#person,#sms,#fast_email,#fast_address").val(""), fbq("track", "Purchase", {
                     content_ids: [b],
                     content_type: "product",
                     value: $("#price").val(),
                     currency: "BGN"
-                }), $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("success").html(successIcon + "\u041f\u0440\u0438\u0435\u0442\u0430, \u043e\u0447\u0430\u043a\u0432\u0430\u0439\u0442\u0435 \u0441\u0432\u044a\u0440\u0437\u0432\u0430\u043d\u0435 \u043e\u0442 \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440!")) : $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
+                }), $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("success").html(successIcon + "Вашата поръчка е приета!")) : $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
             },
             error: function () {
                 $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
@@ -216,7 +254,7 @@ $(document).ready(function () {
                 var b = "#name" + $(this).attr("data-id").replace("#", ""), c = $(this).val();
                 "" == c || null == c || void 0 == c || "undefined" == c || 0 == c || "0" == c ? (a = !0, $(b).css("color", "#c30027")) : $(b).css("color", "#000000")
             }), a ? $("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f, \u043e\u0442\u0441\u0442\u0440\u0430\u043d\u0435\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!") : ($("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041c\u043e\u043b\u044f \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."), $.fancybox.open({
-                src: '<div class="sms"><div class="title">\u0411\u044a\u0440\u0437\u0430 \u043f\u043e\u0440\u044a\u0447\u043a\u0430</div>\u0412\u044a\u0432\u0435\u0434\u0435\u0442\u0435 \u0412\u0430\u0448\u0438\u044f \u0442\u0435\u043b\u0435\u0444\u043e\u043d, \u043a\u043b\u0438\u043a\u043d\u0435\u0442\u0435 \u0432\u044a\u0440\u0445\u0443 \u0431\u0443\u0442\u043e\u043d\u0430 \u041f\u043e\u0440\u044a\u0447\u0430\u0439 \u0438 \u043d\u0438\u0435 \u0449\u0435 \u0412\u0438 \u0441\u0435 \u043e\u0431\u0430\u0434\u0438\u043c!<br /><input type="text" id="person" placeholder="\u0412\u0430\u0448\u0435\u0442\u043e \u0438\u043c\u0435" /><input type="text" id="sms" placeholder="\u0422\u0435\u043b\u0435\u0444\u043e\u043d \u0437\u0430 \u0432\u0440\u044a\u0437\u043a\u0430" /><span id="smsresult"></span><a id="now" class="btn">\u041f\u043e\u0440\u044a\u0447\u0430\u0439</a></div>',
+                src: '<div class="sms"><div class="title">\u0411\u044a\u0440\u0437\u0430 \u043f\u043e\u0440\u044a\u0447\u043a\u0430</div>Въведете вашите данни и финализирайте с бутона ПОРЪЧАЙ<br /><input type="text" id="person" placeholder="\u0412\u0430\u0448\u0435\u0442\u043e \u0438\u043c\u0435" /><input type="text" id="sms" placeholder="\u0422\u0435\u043b\u0435\u0444\u043e\u043d \u0437\u0430 \u0432\u0440\u044a\u0437\u043a\u0430" /><input type="email" id="fast_email" placeholder="Имейл" /><input type="text" id="fast_address" placeholder="Данни за доставка" /><span id="smsresult"></span><a id="now" class="btn">\u041f\u043e\u0440\u044a\u0447\u0430\u0439</a></div>',
                 type: "html",
                 opts: {
                     afterLoad: function () {
@@ -389,7 +427,9 @@ $(document).ready(function () {
     slidesToShow: 1,
     slidesToScroll: 1,
     arrows: true,
-    infinite: false,
+    speed: 400,
+    infinite: true,
+    autoplay: true,
     fade: true,
     dots: true,
     nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
@@ -709,7 +749,21 @@ if (!$('#cookieAlert')) {
 
     $('#close-cookie').click(function() {
         $('#cookieAlert').removeClass('show');
-        $('main').removeClass('cookie');
+
+        setTimeout(function(){
+          let header = $('header');
+          let headerHight = header.css('height')
+
+          $("main").css("padding-top", headerHight);
+          if ($(window).width() < 567) {
+          let marginBottom = '2rem'
+          $(".price-details.dynamic").css("margin-bottom", marginBottom);
+           let fixed = '8rem'
+          $(".primary-btn.dynamic").css("bottom", fixed);
+          }
+         }, 300);
+
+
     })
 
     /*$('#close-cookie').click(function() {
@@ -768,5 +822,61 @@ if (!$('#cookieAlert')) {
         }
         return "";
     }*/
+
+    })
+
+$(window).scroll(function () {
+    if ($(this).scrollTop() > 40) {
+        $('.cookiealert').removeClass("scroll");
+    } else {
+        $('.cookiealert').addClass("scroll");
+    }
+})
+
+    // Countdown Timer
+    $(document).ready(function () {
+
+      function countDownTimer(date) {
+
+       //$( "p" ).add( "div" ).addClass( "widget" );
+        var futureTime = new Date(date).getTime();
+
+        setInterval(function() {
+          // Time left between future and current time in Seconds
+          var timeLeft = Math.floor( (futureTime - new Date().getTime()) / 1000 );
+
+          // Days left = time left / Seconds per Day
+          var days =  Math.floor(timeLeft / 86400);
+
+          // 86400 seconds per Day
+          timeLeft -= days * 86400;
+
+          // Hours left = time left / Seconds per Hour
+          var hours = Math.floor(timeLeft / 3600) % 24;
+
+          // 3600 seconds per Hour
+          timeLeft -= hours * 3600;
+
+          // Minutes left = time left / Minutes per Hour
+          var min = Math.floor(timeLeft / 60) % 60;
+
+          // 60 seconds per minute
+          timeLeft -= min * 60;
+
+          // Seconds Left
+          var sec = timeLeft % 60;
+
+          $('#countdown-days').text(days)
+          $('#countdown-hours').text(hours)
+          $('#countdown-minutes').text(min)
+          $('#countdown-seconds').text(sec)
+
+        }, 0);
+      }
+
+      if ($('#count-down-timer')) {
+        let countdownTo = $('#count-down-timer').data('date');
+        countDownTimer(countdownTo);
+      }
 
     })

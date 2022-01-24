@@ -3,10 +3,12 @@
 namespace App\Providers;
 
 use App\Models\Brand;
+use App\Models\Category;
 use App\Models\Item;
 use App\Models\Message;
 use App\Models\Setting;
 use App\Models\Type;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -41,7 +43,13 @@ class ViewServiceProvider extends ServiceProvider
             })->inRandomOrder()
                 ->first();
 
+            $messageDate = null;
+            if ($message) {
+                $messageDate = Carbon::createFromTimestamp($message->tdate)->format('F d, Y H:i:s');
+            }
+
             $view->with('message', $message);
+            $view->with('messageDate', $messageDate);
         });
 
         View::composer('partials.header', function ($view) {
@@ -53,7 +61,10 @@ class ViewServiceProvider extends ServiceProvider
 
             $search = Cookie::get('search') ?? null;
 
+            $blackFridayBtn = Category::where('id', 293)->where('published', 1)->first();
+
             $view->with('types', $types);
+            $view->with('blackFridayBtn', $blackFridayBtn);
             $view->with('phones', $phones);
             $view->with('social', $social);
             $view->with('search', $search);

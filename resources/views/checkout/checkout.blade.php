@@ -3,6 +3,19 @@
 @push('scripts')
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#submit-form-btn').on('click', function (e) {
+                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '') {
+                    e.preventDefault();
+                    this.disabled = true;
+                    this.form.submit();
+                    $(this).addClass('disabled');
+                    $('#loadingSpinner').removeClass('d-none');
+                }
+            });
+        });
+    </script>
 @endpush
 
 @section('content')
@@ -33,6 +46,7 @@
                 <div class="col-lg-8">
                     <div class="form-wrapper">
                         <h3>Начин на доставката</h3>
+                        <input type="hidden" value="{{ $free }}" id="free_delivery">
                         <div class="delivery-meth-cont">
                             <template v-for="delivery_method in delivery_methods">
                                 <input type="radio" name="shipping-method" v-model="selected_delivery_method" :value="delivery_method.id" :id="'shipping-method'+delivery_method.id">
@@ -45,7 +59,12 @@
                                     </div>
                                     <div>
                                         <p>Цена:</p>
-                                        <span>@{{ delivery_method.price.toFixed(2) }} лв</span>
+                                        @if($free > 0)
+                                        <span v-if="total < {{ $free }}">@{{ delivery_method.price.toFixed(2) }} лв</span>
+                                        <span v-else>Безплатна</span>
+                                        @else
+                                            <span>@{{ delivery_method.price.toFixed(2) }} лв</span>
+                                        @endif
                                     </div>
                                 </label>
                             </template>
@@ -71,14 +90,14 @@
                                 <label for="email">E-mail *</label>
                             </div>
                         </div>
-                        <div class="conformation">
+                        {{--<div class="conformation">
                             <input type="checkbox" id="phone-conformation" value="1" name="phone_conformation">
                             <label for="phone-conformation">
                                 <div>
                                     <p>Потвърждение по телефона</p>
                                 </div>
                             </label>
-                        </div>
+                        </div>--}}
                         <template v-if="selected_delivery_method_object">
                             <template v-if="selected_delivery_method_object.type == 0">
                                 <h3>Данни за доставка</h3>
@@ -214,7 +233,7 @@
                             </div>
                             <h3>Коментар към поръчката</h3>
                             <div class="form-group">
-                                <textarea name="text" id="comment">{{ old('text') }}</textarea>
+                                <textarea name="text" id="comment" autocomplete="off">{{ old('text') }}</textarea>
                                 <label for="comment">Вашият Коментар</label>
                             </div>
                         </div>
@@ -228,9 +247,17 @@
                         <div v-if="selected_delivery_method_object.hasOwnProperty('price')" class="delivery-price">
                             <div>
                                 <p>Доставка:</p>
-                                <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                @if($free > 0)
+                                <span v-if="total < {{ $free }}">@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                <span v-else>Безплатна</span>
+                                @else
+                                    <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                @endif
                             </div>
                             <p class="sm-text">@{{ selected_delivery_method_object.name }} </p>
+                            @if($free > 0)
+                            <p class="sm-text">(Безплатна доставка при поръчка над {{ $free }} лв.)</p>
+                            @endif
                         </div>
                         <div class="vat">
                             <p>ДДС 20% (включено):</p>
@@ -241,8 +268,14 @@
                             <p>Крайно салдо:</p>
                             <span>@{{ final_price.toFixed(2) }} лв.</span>
                         </div>
+{{--                        <div class="checkbox-cont radio-cont">
+                            <input type="radio" value="1" name="phone_conformation" id="phone-confirm-yes-m">
+                            <label class="phone-confirm-yes" for="phone-confirm-yes-m">Желая потвърждение по телефона</label>
+                            <input type="radio" value="0" name="phone_conformation" id="phone-confirm-no-m">
+                            <label class="phone-confirm-no" for="phone-confirm-no-m">Не желая потвърждение по телефона</label>
+                        </div>--}}
                         <div class="checkbox-cont">
-                            <input type="checkbox" id="privacy-policy-m">
+                            <input type="checkbox" name="privacy_policy_accept" id="privacy-policy-m">
                             <label for="privacy-policy-m">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
                         </div>
                         <button class="primary-btn" type="submit">Финализирай поръчката</button>
@@ -259,9 +292,17 @@
                         <div v-if="selected_delivery_method_object.hasOwnProperty('price')" class="delivery-price">
                             <div>
                                 <p>Доставка:</p>
-                                <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                @if($free > 0)
+                                <span v-if="total < {{ $free }}">@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                <span v-else>Безплатна</span>
+                                @else
+                                    <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                @endif
                             </div>
                             <p class="sm-text">@{{ selected_delivery_method_object.name }}</p>
+                            @if($free > 0)
+                            <p class="sm-text">(Безплатна доставка при поръчка над {{ $free }} лв.)</p>
+                            @endif
                         </div>
                         <div class="vat">
                             <p>ДДС 20% (включено):</p>
@@ -272,11 +313,24 @@
                             <p>Крайно салдо:</p>
                             <span>@{{ final_price.toFixed(2) }} лв.</span>
                         </div>
+                        {{--<div class="checkbox-cont radio-cont">
+                            <input type="radio" value="1" name="phone_conformation" id="phone-confirm-yes">
+                            <label class="phone-confirm-yes" for="phone-confirm-yes">Желая потвърждение по телефона</label>
+                            <input type="radio" value="0" name="phone_conformation" id="phone-confirm-no">
+                            <label class="phone-confirm-no" for="phone-confirm-no">Не желая потвърждение по телефона</label>
+                        </div>--}}
                         <div class="checkbox-cont">
                             <input type="checkbox" name="privacy_policy_accept" id="privacy-policy">
                             <label for="privacy-policy">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
                         </div>
-                        <button class="primary-btn" type="submit">Финализирай поръчката</button>
+                        <button class="primary-btn" type="submit" id="submit-form-btn">Финализирай поръчката
+                            <div id="loadingSpinner" class="d-none">
+                                &nbsp;
+                                <div class="spinner-border text-dark" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </div>
+                        </button>
                     </div>
                 </div>
             </div>

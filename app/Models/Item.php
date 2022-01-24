@@ -91,10 +91,10 @@ class Item extends Model
                 return $query->orderBy('name', 'desc')->orderBy('status');
                 break;
             case 3:
-                return $query->selectRaw('coalesce(promo, price) as total')->orderBy('total', 'asc')->orderBy('status');
+                return $query->addSelect('items.*')->selectRaw('coalesce(promo, items.price) as total')->orderBy('total', 'asc')->orderBy('status');
                 break;
             case 4:
-                return $query->selectRaw('coalesce(promo, price) as total')->orderBy('total', 'desc')->orderBy('status');
+                return $query->addSelect('items.*')->selectRaw('coalesce(promo, items.price) as total')->orderBy('total', 'desc')->orderBy('status');
                 break;
             case 5:
                 return $query->orderBy('name')->orderBy('status');
@@ -217,10 +217,10 @@ class Item extends Model
     public function getFinalPrice()
     {
         if ($this->hasPromo()) {
-            return number_format($this->promo, 2);
+            return number_format($this->promo, 2, '.', '');
         }
 
-        return $this->price;
+        return number_format($this->price, 2, '.', '');
     }
 
     public function getAverageRating()
@@ -241,6 +241,10 @@ class Item extends Model
 
     public function getStatusHtml()
     {
+        if ($this->status_delivery_on_request) {
+            return '<em class="warning"></em>доставка по заявка';
+        }
+
         $statuses = [
             1 => '<p class="in-stock">Налично</p>',
             2 => '<p class="exhausted">На изчерпване</p>',
@@ -253,6 +257,10 @@ class Item extends Model
 
     public function getStatusBadgeHtml()
     {
+        if ($this->status_delivery_on_request) {
+            return '<em class="warning"></em>доставка по заявка';
+        }
+
         if ($this->status == 1) {
             return '<em class="available"></em>в наличност';
         } else if ($this->status == 2) {
@@ -274,11 +282,20 @@ class Item extends Model
             $rating = '';
         }
 
-        for ($i = 5; $i > 0; $i--) {
-            if ($i > $this->reating) {
-                $rating .= '<em class="null"></em>';
-            } else {
+        // why reverse ?
+//        for ($i = 5; $i > 0; $i--) {
+//            if ($i > $this->reating) {
+//                $rating .= '<em class="null"></em>';
+//            } else {
+//                $rating .= '<em class="full"></em>';
+//            }
+//        }
+
+        for ($i = 1; $i <= 5; $i++) {
+            if ($i <= $this->reating) {
                 $rating .= '<em class="full"></em>';
+            } else {
+                $rating .= '<em class="null"></em>';
             }
         }
 
@@ -346,5 +363,48 @@ class Item extends Model
         }
 
         return $priceValidUntil;
+    }
+
+    public function getCategoryForExport()
+    {
+        $categories = $this->categories;
+
+        $text = [];
+
+        foreach ($categories as $category) {
+            $cats = $category->getParents();
+            $cats->push($category);
+            $text[] = $cats->implode('name', ' > ');
+        }
+
+        return implode(' | ', $text);
+    }
+
+    public function getDescriptionForExport()
+    {
+        return decode_string($this->text . '<br><br>' . $this->description);
+    }
+
+    public function getMedia($limit = 1)
+    {
+        return $this->media()->orderBy('sort')->limit($limit)->get();
+    }
+
+    public function getLabelsHtml()
+    {
+        $labels = '';
+        if ($this->hasPromo()) {
+            $labels .= '<span class="promo">намален</span>';
+        }
+        if ($this->new) {
+            $labels .= '<span class="new">ново</span>';
+        }
+
+        $itemLabel = unserialize($this->label);
+        if (!empty($itemLabel['text'])) {
+            $labels .= '<span class="top" style="background-color:' . $itemLabel['color']  . ';">' . $itemLabel['text']  . '</span>';
+        }
+
+        return $labels;
     }
 }

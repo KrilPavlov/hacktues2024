@@ -20,12 +20,12 @@
 
     <title>@yield('title', $title)</title>
     <meta name="description" content="@yield('description', config('website.description'))">
-    <meta name="keywords" content="{{ config('website.keywords') }}">
+    <meta name="keywords" content="@yield('keywords', config('website.keywords'))">
     <meta name="classification" content="{{ config('website.classification') }}">
     <meta name="allow-search" content="YES" />
     <meta name="page-type" Content="{{ config('website.type') }}" />
     <meta name="language" content="{{ str_replace('_', '-', app()->getLocale()) }}" />
-    <meta name="author" content="{{ config('website.type') }}" />
+    <meta name="author" content="{{ config('website.author') }}" />
     <meta name="reply-to" content="info@weband.bg" />
     <meta name="copyright" content="Copyright &copy; {{ date('Y')  }} {{ config('app.name') }}, All rights reserved." />
     <meta name="owner" content="{{ config('app.name') }}" />
@@ -41,7 +41,7 @@
     <meta name="twitter:title" content="@yield('title', $title)" />
     <meta name="twitter:description" content="@yield('description', config('website.description'))" />
     <meta name="twitter:image:alt" content="@yield('title', $title)" />
-    <meta name="twitter:image" content="{{ asset('Images/Others/social.jpg') }}" />
+    <meta name="twitter:image" content="@yield('og_image', asset('Images/Others/social.jpg'))" />
     <meta property="fb:app_id" content="{{ config('website.fb_app_id') }}" />
     <meta property="og:locale" content="bg_BG" />
     <meta property="og:title" content="@yield('title', $title)" />
@@ -68,7 +68,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.css" integrity="sha512-nNlU0WK2QfKsuEmdcTwkeh+lhGs6uyOxuUs+n+0oXSYDok5qy0EI0lt01ZynHq6+p/tbgpZ7P+yUb+r71wqdXg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="stylesheet" href="{{ asset('css/header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/header.css?v=2.7') }}">
     <!-- Footer css -->
     <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
     <!-- Custom css  -->
@@ -77,21 +77,33 @@
     @stack('head_styles')
 
     <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=872783643158228&ev=PageView&noscript=1" alt="Facebok pixel" title="Facebok pixel - MaxAuto24.com" /></noscript>
-    <!-- Global site tag (gtag.js) - Google Ads: 803551334 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-803551334"></script>
-
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'AW-803551334');
-    </script>
 
     @stack('head_scripts')
     <script>fbq("track", "PageView");</script>
 </head>
 
 <body>
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "url": "https://maxauto24.com/",
+    "logo": "{{ asset('Images/Buttons/logo.png') }}"
+  }
+</script>
+<script type="application/ld+json">
+{
+ "@context" : "http://schema.org",
+ "@type" : "Organization",
+ "name" : "{{ config('app.company') }}",
+ "url" : "https://maxauto24.com/",
+ "sameAs" : [
+   "https://facebook.com/MaxAuto24/",
+   "https://twitter.com/MaxAuto24",
+   "https://instagram.com/maxauto24com/"
+ ]
+}
+</script>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
@@ -118,7 +130,9 @@
     <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.plugins.min.js"></script>
 
     <!-- Custom JS -->
-    <script src="{{ asset('js/globals.js') }}"></script>
+    <script src="{{ asset('js/globals.js?v=3') }}"></script>
+    {{-- <script src="{{ asset('js/jquery.flurry.js') }}"></script> --}}
+
 
     @stack('scripts')
 
@@ -149,8 +163,6 @@
     @if(isOpen())
         <div class="fb-customerchat" attribution="setup_tool" page_id="1079397702104446" theme_color="#c30027" logged_in_greeting="Здравей, можем ли да ти помогнем?" logged_out_greeting="Здравей, ще отговорим на всичките ти въпроси, задай ги сега?" greeting_dialog_display="hide"></div>
     @endif
-
-    <script src="https://jobboxpro.com/js/counter.js"></script>
     <script>
         $(document).ready(function() {
             setTimeout(loadFb, 5000)

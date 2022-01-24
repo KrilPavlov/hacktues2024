@@ -41,7 +41,7 @@ section.page a.logo:nth-of-type(7n + 1),section.page a.logo:nth-of-type(6n + 1),
 section.page a.logo:nth-of-type(2n + 1){clear:left;margin:0 0 6px;}
 }
 
-// Show page 
+// Show page
 
 *{outline:none;padding:0;margin:0;}
 .clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
@@ -70,7 +70,7 @@ a.item div.info div.name{display:block;font-family:'OpenSansSemiBold';font-size:
 a.item div.info p{display:block;font-family:'OpenSansLight';font-size:11px;color:#999;text-decoration:none;font-weight:400;font-style:normal;padding:0;margin:0;}
 a.item div.info p strong{color:#666;font-weight:400;}
 a.item div.price{min-height:45px;display:block;position:relative;font-family:'OpenSansBold';font-size:30px;color:#111;text-decoration:none;font-weight:400;font-style:normal;padding:0;margin:15px 0;}
-a.item div.price sub{display:inline-block;font-family:'OpenSansSemiBold';font-size:24px;vertical-align:middle;}
+a.item div.price sub{display:inline-block;font-family:'OpenSansSemiBold';font-size:24px;vertical-align:middle;height: 1.4rem;}
 a.item div.status{float:left;font-family:'OpenSansLight';font-size:11px;color:#666;text-decoration:none;font-weight:400;font-style:normal;padding:0;margin:0;}
 a.item div.status em{width:16px;height:16px;display:inline-block;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-repeat:no-repeat;vertical-align:middle;padding:0;margin:0 5px 0 0;}
 a.item div.status em.available{background-position:-150px 0;}
@@ -89,7 +89,7 @@ div.filters a.button:hover{background-color:#fab607;color:#2e2e2e;}
 div.filters .show{position:relative;float:left;line-height:26px;padding:10px;margin:0;}
 div.filters .show a{width:24px;height:24px;display:inline-block;background-color:#FFF;font-family:'OpenSansLight';font-size:12px;color:#2e2e2e;text-decoration:none;font-weight:400;font-style:normal;text-align:center;line-height:24px;vertical-align:middle;padding:0;margin:0 0 0 3px;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 div.filters .show a:hover{background-color:#2e2e2e !important; color:#FFF !important;}
-div.filters .show a.select{background-color:#c30027;color:#FFF !important;} 
+div.filters .show a.select{background-color:#c30027;color:#FFF !important;}
 div.filters .order{min-width:260px;position:relative;float:none;line-height:26px;padding:10px;margin:0; display: inline-flex;}
 div.filters .order span.slct{max-width:150px;height:26px;display:inline-block;vertical-align:middle;margin:0 0 0 3px;cursor:pointer; }
 div.filters .order span.slct select{padding:6px 3px 10px 5px;cursor:pointer; height: 30px !important; font-size: 1.2rem !important;}
@@ -101,6 +101,12 @@ div.filters .type a.grile.select{background-position:-425px -56px;}
 div.filters .type a.list{background-position:-447px -56px;}
 div.filters .type a.list.select{background-position: -469px -56px !important;}
 em.full{background-position:-252px 0 !important;}
+a.item div.promotion{ display: flex;align-items: center;justify-content: center;width:32px;height:32px;position:absolute;left:0;top:0;background-image:linear-gradient(#c30027,#D1294B);font-family:'BebasNeueBold';font-size:16px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;text-align:center;padding:0;margin:0;-webkit-border-radius:50% 50% 10% 50%;-moz-border-radius:50% 50% 10%;border-radius:50% 50% 10% 50%;}
+a.item div.promotion sub{display:inline-block;font-size:16px;vertical-align:middle;line-height:32px;margin:0 0 0 2px; margin-bottom: 8px;}
+a.item div.label{display:block;position:absolute;right:0;top:15px;padding:0;margin:0;}
+a.item div.label span{display:block;font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;text-align:center;line-height:18px;padding:0 8px;margin:0 0 3px;}
+a.item div.label span.top{background-color:#6eabff;}
+a.item div.label span.promo{background-color:#c30027;}
 
 @media only screen and (max-width: 1000px){
 a.item{width:-moz-calc(25% - 9px);width:-webkit-calc(25% - 9px);width:-o-calc(25% - 9px);width:calc(25% - 9px);margin:0 0 24px 12px;}
@@ -142,7 +148,7 @@ a.item:nth-of-type(5n + 1),a.item:nth-of-type(4n + 1),a.item:nth-of-type(3n + 1)
 }
 section.page div.info{position:relative;padding:0;margin:0 0 30px;}
 section.page div.info p{display:block;font-size:13px;text-align:justify;line-height:18px;padding:0;margin:0;}
-section.page div.info div.name{display:block;font-family:'OpenSansLight';font-size:18px;color:#000;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;line-height:22px;padding:0;margin:0 0 10px;}
+section.page div.info div.name{display:block;font-family:'OpenSansSemiBold';font-size:14px;color:#000;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;line-height:22px;padding:0;margin:0 0 10px;}
 section.page div.info img{display:block;float:left;border:1px solid #e5e5e5;padding:0;margin:0 20px 0 0;}
 section.page a.item div.info{margin:0;}
 @media only screen and (max-width: 450px){

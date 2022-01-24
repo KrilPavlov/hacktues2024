@@ -1,13 +1,19 @@
 @extends('layouts.master')
 
-@section('title', $item->name . ' • хит цена | '.config('app.name'))
-@section('description', $item->name.' ☛ Купи онлайн от 【MaxAuto24】 или на ✆ 0700 50 006 ✈ Сигурна и бърза доставка до 48 часа.')
+@section('title', $seo['title'])
+@section('description', $seo['description'])
+
+@if($seo['keywords'])
+    @section('keywords', $seo['keywords'])
+@endif
+
+@section('og_image', $item->getImagePath('Big'))
 
 @section('content')
 
 <!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
-<link rel="stylesheet" href="{{ asset('css/product.css') }}">
+<link rel="stylesheet" href="{{ asset('css/product.css?v=1.5') }}">
 
 <script type="application/ld+json">
     {
@@ -33,15 +39,17 @@
           "@type": "Rating",
           "ratingValue": "{{ $item->reating }}",
           "bestRating": "5",
-          "worstRating": "1"
+          "worstRating": "0"
         },
         "author": {
           "@type": "Person",
-          "name": ""
+          "name": "MaxAuto24"
         }
       },
       "aggregateRating": {
         "@type": "AggregateRating",
+        "bestRating": "5",
+        "worstRating": "0",
         "ratingValue": "{{ $item->getAverageRating() }}",
         "reviewCount": "{{ $item->reviews->count() }}"
       },
@@ -81,13 +89,18 @@
     <section id="products-app" class="page" itemscope="">
         <meta content="{{ url()->current() }}" itemprop="url">
         <span class="count">
+            @if(session('success'))
+                <div class="alert alert-success" role="alert">
+                    {{ session('success') }}
+                </div>
+            @endif
             <div class="lside">
                 <div class="box">
                     <div class="label">
-                        <span class="promo">намален</span>
-                        <span class="top" style="background-color:#FFFFFF;"></span></div>
+                        {!! $item->getLabelsHtml() !!}
+                    </div>
                     <div class="bx-wrapper" style="max-width: 100%;">
-                        <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: 597px;">
+                        <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: auto;">
                             <ul id="images" style="width: 4215%; position: relative; transition-duration: 0s; transform: translate3d(0px, 0px, 0px);">
                                 @foreach($item->media->sortBy('sort') as $image)
                                 <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="false">
@@ -181,7 +194,7 @@
                         <div class="slct">
                             <select id="{{ $setid }}" v-model="types[{{ $loop->index }}]">
                                 @foreach($itemType->getSubTypes($item->id, false) as $subType)
-                                <option value="{{ $subType->id }}" rel="0">{{ $subType->name }}</option>
+                                <option value="{{ $subType->id }}" rel="0">{{ $subType->name }}{{ $subType->price > 0 ? ' (+'.$subType->price.'лв.)' : '' }}</option>
                                 @endforeach
                             </select>
                             <span class="label">Моля посочете вариация</span>
@@ -315,36 +328,42 @@
                         <div class="clear"></div>
                         <hr>
                         <strong id="scode">Код за сигурност: </strong>
-                        <div class="g-recaptcha" data-sitekey="6LcLVgQcAAAAAN6U05tD_0ILSpD0ivjfrcTRNQYL"></div>
+                        <div class="g-recaptcha" data-sitekey="{{ config('website.captcha_key') }}"></div>
+{{--                        <div class="g-recaptcha" data-sitekey="6LcLVgQcAAAAAN6U05tD_0ILSpD0ivjfrcTRNQYL"></div>--}}
                         <div class="cleall"></div><br><br>
                         <small id="itemresult"></small>
                         <a id="itemsend" rel="{{ $item->id }}" class="button">Изпрати</a>
                     </form>
                 </div>
                 <div id="tab5" data-id="5" class="content">
-                    @auth
+{{--                    @auth--}}
                         <div class="add">
                             <form action="{{ route('reviews.store', $item->url) }}" method="POST" id="review-form">
                                 @csrf
                                 <input type="hidden" name="vote" id="reating" value="0">
-                                <strong>Имаш продукта или си го използвал?</strong> Избери звезда за да оцениш продукта:
-                                 <em id="s1" dir="1" title="лошо" class="{{ $userReview && $userReview->vote >= 1 ? 'full' : 'null' }}"></em>
-                                 <em id="s2" dir="2" title="приемливо" class="{{ $userReview && $userReview->vote >= 2 ? 'full' : 'null' }}"></em>
-                                 <em id="s3" dir="3" title="добро" class="{{ $userReview && $userReview->vote >= 3 ? 'full' : 'null' }}"></em>
-                                 <em id="s4" dir="4" title="много добро" class="{{ $userReview && $userReview->vote >= 4 ? 'full' : 'null' }}"></em>
-                                 <em id="s5" dir="5" title="отлично" class="{{ $userReview && $userReview->vote >= 5 ? 'full' : 'null' }}"></em>
+                                <strong>Имаш продукта или си го използвал?</strong><br /> Избери звезда за да оцениш продукта: &nbsp;
+                                 <em id="s1" dir="1" title="лошо" style="transform: scale(1.5);" class="{{ $userReview && $userReview->vote >= 1 ? 'full' : 'null' }}"></em>&nbsp;
+                                 <em id="s2" dir="2" title="приемливо" style="transform: scale(1.5);" class="{{ $userReview && $userReview->vote >= 2 ? 'full' : 'null' }}"></em>&nbsp;
+                                 <em id="s3" dir="3" title="добро" style="transform: scale(1.5);" class="{{ $userReview && $userReview->vote >= 3 ? 'full' : 'null' }}"></em>&nbsp;
+                                 <em id="s4" dir="4" title="много добро" style="transform: scale(1.5);" class="{{ $userReview && $userReview->vote >= 4 ? 'full' : 'null' }}"></em>&nbsp;
+                                 <em id="s5" dir="5" title="отлично" style="transform: scale(1.5);" class="{{ $userReview && $userReview->vote >= 5 ? 'full' : 'null' }}"></em>&nbsp;
                                 <p id="startxt">Оцени продукта</p>
-                                <div class="clear"></div>
-                                <textarea name="text" placeholder="Вашето запитване" id="review">{{ $userReview ? $userReview->text : '' }}</textarea>
+                                <div class="clear"></div><br />
+                                @guest
+                                    <input type="text" placeholder="Име" name="username">
+                                @endguest
+                                <textarea name="text" placeholder="Вашето мнение" id="review">{{ $userReview ? $userReview->text : '' }}</textarea>
                                 <small id="reviewresult"></small>
                                 <a id="reviewsend" rel="{{ $item->id }}" onclick="event.preventDefault(); document.getElementById('review-form').submit();" class="button">Изпрати</a>
                             </form>
                         </div>
-                    @endauth
+{{--                    @endauth--}}
                     @foreach($item->reviews as $review)
                         <div class="review">
                             @if($review->userRelation)
                             <div class="h6">{{ $review->userRelation->getFullName() }}</div> добавено на: <strong>{{ convert(strftime("%d %B %Y г. в %H:%M ч.", $review->date)) }}</strong>
+                            @elseif($review->username)
+                                <div class="h6">{{ $review->username }}</div> добавено на: <strong>{{ convert(strftime("%d %B %Y г. в %H:%M ч.", $review->date)) }}</strong>
                             @else
                                 <div class="h6">(Изтрит потребител)</div> добавено на: <strong>{{ convert(strftime("%d %B %Y г. в %H:%M ч.", $review->date)) }}</strong>
                             @endif
