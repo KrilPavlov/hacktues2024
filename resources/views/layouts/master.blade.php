@@ -70,7 +70,7 @@
     <!-- Header css -->
     <link rel="stylesheet" href="{{ asset('css/header.css?v=2.7') }}">
     <!-- Footer css -->
-    <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/footer.css?v=2') }}">
     <!-- Custom css  -->
     <link rel="stylesheet" href="{{ asset('css/maxauto.css') }}">
 
