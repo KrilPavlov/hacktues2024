@@ -1,4 +1,4 @@
-// NEWSLETTER SECTION 
+// NEWSLETTER SECTION
 *{outline:none;padding:0;margin:0;}
 .clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
 a{color:#c30027;text-decoration:none;cursor:pointer;}
@@ -33,12 +33,12 @@ span.count{width: 100% !important;}
 }
 }
 @media only screen and (max-width: 350px){
-section.newsletter p{font-size:11px;line-height:16px;}  
+section.newsletter p{font-size:11px;line-height:16px;}
 }
 input{background-color:#E6E6E6;}
 
 
-// DELIVERY INFO SECTION 
+// DELIVERY INFO SECTION
 *{outline:none;padding:0;margin:0;}
 .clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
@@ -170,6 +170,9 @@ footer div.socket .apps .appstore{width:140px;height:26px;background-position:-2
 footer div.socket .copyright{float:left;font-family:'OpenSansLight';font-size:12px;color:#999;text-decoration:none;font-weight:400;font-style:normal;text-align:left;line-height:16px;padding:0;margin:6px 0;}
 footer div.socket .copyright em{color:#666;font-style:normal;}
 footer div.socket .copyright strong{display:block;color:#FFF;font-weight:400;}
+footer div.socket .copyright .website-by {font-size: 12px; font-family: OpenSansLight; color: white;}
+footer div.socket .copyright .website-by a {color: white !important; font-size: 12px;}
+footer div.socket .copyright .website-by a:hover {color: #c30027 !important;}
 footer div.socket a.ssl{width:97px;height:30px;display:block;float:left;position:relative;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-position:-166px -22px;background-repeat:no-repeat;text-indent:-9999px;padding:0;margin:7px 0 7px 20px;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 footer div.socket a.ssl:hover{opacity:.5;}
 
