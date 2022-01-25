@@ -21,6 +21,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\URL;
 
 class CheckoutController extends Controller
 {
@@ -252,11 +253,23 @@ class CheckoutController extends Controller
                 'success' => true,
                 'borica_form' => view('shop::boxes.borica-form', compact('data'))->render()
             ]);*/
+            $email = $this->getEmail();
+
+            $request->session()->put('refresh', 'denied');
+            return view('checkout.success', compact("order", "email", "data"));
+        }
+
+        return redirect(URL::signedRoute('success', ['order' => $order->number]));
+    }
+
+    public function success(Request $request, Order $order)
+    {
+        if (! $request->hasValidSignature()) {
+            abort(401);
         }
 
         $email = $this->getEmail();
-
-        $request->session()->put('refresh', 'denied');
+        $data = [];
         return view('checkout.success', compact("order", "email", "data"));
     }
 
