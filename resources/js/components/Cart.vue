@@ -61,6 +61,7 @@
                     </div>
                     <div class="details">
                         <p>{{ product.name }}</p>
+                        <span v-if="product.options.color">Цвят: {{ product.options.color.name }}</span>
                         <span v-for="type in product.options.types">{{ type.value }}: {{ type.name }}</span>
                         <div class="buttons">
                             <div class="quantity">
