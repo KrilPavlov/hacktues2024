@@ -26,8 +26,16 @@ class OrderService
         $orderItem->order = $order->id;
         $orderItem->item = $cartProduct->id;
         $orderItem->quantity = $cartProduct->qty;
-        if ($cartProduct->options->types->count()) {
-            $orderItem->type = serialize($cartProduct->options->types->pluck('id')->toArray());
+        if ($cartProduct->options->types->count() || $cartProduct->options->color) {
+            $type = [];
+            if ($cartProduct->options->types->count()) {
+                $type = array_merge($cartProduct->options->types->pluck('id')->toArray(), $type);
+            }
+            if ($cartProduct->options->color) {
+                $type = array_merge([$cartProduct->options->color->id], $type);
+            }
+
+            $orderItem->type = serialize($type);
         } else {
             $orderItem->type = null;
         }
