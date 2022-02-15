@@ -9,14 +9,14 @@
             @if(!empty($message->text))
             <div class="py-4 px-5">
                 <p class="text-content">{!! $message->text !!} </p>
-
-{{--                <div id="count-down-timer" data-date="{{ $messageDate }}">
-                    <p><span id="countdown-days"></span> Дни</p>
-                    <p><span id="countdown-hours"></span> Часa</p>
-                    <p><span id="countdown-minutes"></span> Минути</p>
-                    <p><span id="countdown-seconds"></span> Секунди</p>
-                </div>--}}
-
+                @if($message->show_time)
+                    <div id="count-down-timer" data-date="{{ $messageDate }}">
+                        <p><span id="countdown-days"></span> Дни</p>
+                        <p><span id="countdown-hours"></span> Часa</p>
+                        <p><span id="countdown-minutes"></span> Минути</p>
+                        <p><span id="countdown-seconds"></span> Секунди</p>
+                    </div>
+                @endif
             </div>
             @else
                 @if(!empty($message->image))
