@@ -201,7 +201,7 @@
 
                             @if($category->header_icon)
                                 <div class="icon-cont">
-                                    <img src="{{ asset('icons/'.$category->header_icon) }}" alt="{{ $category->name }} image">
+                                    <img src="{{ asset('Images/Categories/Icons/Small/'.$category->header_icon) }}" alt="{{ $category->name }} image">
                                 </div>
                             @endif
 
