@@ -57,7 +57,7 @@
                     <img class="d-block d-lg-none" style="height: 2.5rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
                 </a>
             </div>
-            <search class="d-none d-lg-block" search="{{ $search }}"></search>
+            <search class="d-none d-lg-block disabled" search="{{ $search }}"></search>
             <div class="basket-login">
                 <div class="login-con d-none d-lg-flex">
                     <!-- guest -->
@@ -196,8 +196,6 @@
                             @else
                                 <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}
 
-
-                            <!-- Icon TODO  -->
 
                             @if($category->header_icon)
                                 <div class="icon-cont">

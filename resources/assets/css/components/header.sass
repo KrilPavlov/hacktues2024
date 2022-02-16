@@ -86,6 +86,10 @@ header
                     z-index: 1
                     right: 3rem
                     top: 1.6rem
+                    cursor: pointer
+                    pointer-events: none
+                    &.active
+                        pointer-events: auto
                 input
                     width: 68rem
                     height: 5rem !important
@@ -650,13 +654,15 @@ header
                         width: 100%
                         display: flex
                         align-items: center
-                        padding: 2rem 1.5rem 2rem 3rem
-                        font-size: 2.5rem !important
+                        padding: 1rem 1.5rem 1rem 4rem
+                        font-size: 2.6rem !important
                         font-family: 'BebasNeueBold' !important
                         line-height: 1
+                        min-height: 7rem
                         @include media-md
                             flex-direction: row-reverse
                             justify-content: start
+                            min-height: 3rem
                             .icon-cont
                                 margin-left: 0 !important
                                 margin-right: 1rem
@@ -668,25 +674,33 @@ header
                     display: flex
                     align-items: center
                     .icon-cont
-                        height: 3.5rem
-                        width: 3.5rem
+                        height: 5rem
+                        width: 5rem
                         @include media-md
                             margin-left: 2rem
-                            height: 2rem
+                            height: 3rem
                         svg
                             width: 100%
                             height: 100%
                             object-fit: contain
+                        img
+                            width: 100%
+                            height: 100%
+                            object-fit: contain
+                    
                     .arrow
                         position: absolute
-                        right: 3rem
-                        top: 15%
+                        right: 4rem
+                        top: 20% 
                         margin-top: 1.5rem
                         border-color: $primary
+                        width: 1.2rem
+                        height: 1.2rem
                         @include media-md
                             transform: rotate(45deg)
                             -webkit-transform: rotate(45deg)
                             margin-top: 0.5rem
+                            top: 0rem !important
 
             .category-listing
                 background-color: $white
@@ -993,7 +1007,7 @@ header
                     height: auto
                     max-height: 6rem
                     overflow: hidden
-                    padding: 2rem 2rem 2rem 0rem
+                    padding: 1.5rem 2rem 2rem 0rem
                     transition: all 0.3s
                     &.active
                         height: auto
