@@ -22,6 +22,12 @@ $(document).ready(function () {
   $('.form-group input').removeClass("has-content");
   }
 
+$('#brand').on('change', function() {
+    if ($('#brand').val() != "") {
+      $('.select-container').removeClass("disabled");
+    }
+})
+
   if ($('textarea').val() != "") {
     $('textarea').addClass("has-content");
   } else {
@@ -41,11 +47,12 @@ $(document).ready(function () {
   $(".search-input input").keyup(function () {
     if ($(this).val() != "") {
       $('.autocomplete').addClass('show');
+      $('.search-input .search').addClass('active');
     } else {
       $('.autocomplete').removeClass('show');
+      $('.search-input .search').removeClass('active');
     }
   })
-
 
   // Input labels
   $(".form-group input, textarea").focusout(function () {

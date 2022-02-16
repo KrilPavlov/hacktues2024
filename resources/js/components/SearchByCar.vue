@@ -14,7 +14,7 @@
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-3 col-sm-12">
-                        <div class="select-container">
+                        <div class="select-container disabled">
                             <select id="model" name="model" v-model="selectedModel">
                                 <option value="" selected disabled hidden></option>
                                 <option v-for="model in models" :value="model.url">{{ model.name }}</option>
@@ -23,7 +23,7 @@
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-3 col-sm-12">
-                        <div class="select-container">
+                        <div class="select-container disabled">
                             <select id="year" name="year" v-model="selectedYear">
                                 <option value="" selected disabled hidden></option>
                                 <option v-for="year in years" :value="year.url">{{ year.year }}</option>
