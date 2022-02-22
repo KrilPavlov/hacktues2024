@@ -43,7 +43,7 @@ class ExportProductsXml extends Command
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
         $xml .= '<Products>' . PHP_EOL;
 
-        $items = Item::where('bazar', 1)->where('published', 1)->whereIn('visibility', [0,1]);
+        $items = Item::where('bazar', 1)->get();
 
         foreach ($items as $item) {
             $cat = '';
@@ -84,10 +84,12 @@ class ExportProductsXml extends Command
                 $qty = ($item->quantity > 0 && $item->status != 3) ? '2 работни дни' : 'NO';
             }
 
+            $brandName = $item->brand()->first() ? $item->brand->name : '';
+
             $xml .=
                 '<Product>' . PHP_EOL .
                 '<Identifier>' . $item->id . '</Identifier>' . PHP_EOL .
-                '<Manufacturer>' . $this->decodeString($item->brand->name) . '</Manufacturer>' . PHP_EOL .
+                '<Manufacturer>' . $this->decodeString($brandName) . '</Manufacturer>' . PHP_EOL .
                 '<Name>' . $this->decodeString($item->name) . '</Name>' . PHP_EOL .
                 '<Product_url>https://maxauto24.com/' . $item->url . '/</Product_url>' . PHP_EOL .
                 '<Price>' . number_format($price, 2) . '</Price>' . PHP_EOL .
