@@ -407,4 +407,23 @@ class Item extends Model
 
         return $labels;
     }
+
+    public function getDeliveryTime()
+    {
+        if($this->types()->count()) {
+            $quantity = $this->types()->sum('quantity');
+
+            if ($quantity > 0 && $this->status != 3) {
+                return '2 работни дни';
+            }
+
+            return 'NO';
+        }
+
+        if ($this->quantity > 0 && $this->status !=3) {
+            return '2 работни дни';
+        }
+
+        return 'NO';
+    }
 }

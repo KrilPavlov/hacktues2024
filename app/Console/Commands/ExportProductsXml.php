@@ -37,7 +37,7 @@ class ExportProductsXml extends Command
      *
      * @return int
      */
-    public function handle()
+    public function handleOld()
     {
         $now = time();
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
@@ -89,7 +89,7 @@ class ExportProductsXml extends Command
             $xml .=
                 '<Product>' . PHP_EOL .
                 '<Identifier>' . $item->id . '</Identifier>' . PHP_EOL .
-                '<Manufacturer>' . $this->decodeString($brandName) . '</Manufacturer>' . PHP_EOL .
+                '<Manufacturer>' . decode_string($brandName) . '</Manufacturer>' . PHP_EOL .
                 '<Name>' . $this->decodeString($item->name) . '</Name>' . PHP_EOL .
                 '<Product_url>https://maxauto24.com/' . $item->url . '/</Product_url>' . PHP_EOL .
                 '<Price>' . number_format($price, 2) . '</Price>' . PHP_EOL .
@@ -121,8 +121,36 @@ class ExportProductsXml extends Command
         file_put_contents(public_path('export.xml'), $xml);
     }
 
+    public function handle()
+    {
+        $items = $items = Item::published()->where('bazar', 1)->get();
 
-    private function decodeString($text){
-        return htmlspecialchars(preg_replace("/&#?[a-z0-9]+;/i","",strip_tags(html_entity_decode($text))), ENT_XML1, 'UTF-8');
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
+        $xml .= '<Products>' . PHP_EOL;
+
+        foreach ($items as $item) {
+            $xml .= '<Product>' . PHP_EOL;
+            $xml .= '<Identifier>' . $item->id . '</Identifier>' . PHP_EOL;
+
+            if ($item->brand) {
+                $xml .= '<Manufacturer>'.decode_string($item->brand->name).'</Manufacturer>';
+            } else {
+                $xml .= '<Manufacturer></Manufacturer>';
+            }
+
+            $xml .= '<Name>'.decode_string($item->name).'</Name>';
+            $xml .= '<Product_url>'.route('items.show', $item->url).'</Product_url>';
+            $xml .= '<Price>'.$item->getFinalPrice().'</Price>';
+            $xml .= '<Category>'.$item->getCategoryForExport().'</Category>';
+            $xml .= '<Description>'.$item->getDescriptionForExport().'</Description>';
+            $xml .= '<Delivery_Time>'.$item->getDeliveryTime().'</Delivery_Time>';
+            $xml .= '<Delivery_Cost>3.95</Delivery_Cost>';
+
+            $xml .= '</Product>' . PHP_EOL;
+        }
+
+        $xml .= '</Products>';
+
+        file_put_contents(public_path('export.xml'), $xml);
     }
 }
