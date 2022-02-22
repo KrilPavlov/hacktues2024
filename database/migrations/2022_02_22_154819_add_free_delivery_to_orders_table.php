@@ -14,7 +14,7 @@ class AddFreeDeliveryToOrdersTable extends Migration
     public function up()
     {
         Schema::table('orders', function (Blueprint $table) {
-            //
+            $table->boolean('free_delivery')->default(false);
         });
     }
 
@@ -26,7 +26,7 @@ class AddFreeDeliveryToOrdersTable extends Migration
     public function down()
     {
         Schema::table('orders', function (Blueprint $table) {
-            //
+            $table->dropColumn('free_delivery');
         });
     }
 }
