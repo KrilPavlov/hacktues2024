@@ -626,7 +626,7 @@ header
                 width: 35rem
                 height: auto
                 overflow-y: scroll
-                direction: rtl
+                // direction: rtl
                 max-height: 80vh
                 @include media-xxl
                     max-height: 70vh
@@ -636,11 +636,11 @@ header
                     height: 80vh
                     max-height: 80vh
                     width: 100%
+                    // direction: ltr
             .category
                 display: flex
                 align-items: center
                 cursor: pointer
-                direction: ltr
                 // border-bottom: 1px solid $secondary   
                 // border-left: 1px solid $secondary   
                 // border-right: 1px solid $secondary     
@@ -663,6 +663,7 @@ header
                             flex-direction: row-reverse
                             justify-content: start
                             min-height: 3rem
+                            width: auto
                             .icon-cont
                                 margin-left: 0 !important
                                 margin-right: 1rem
@@ -701,7 +702,6 @@ header
                             -webkit-transform: rotate(45deg)
                             margin-top: 0.5rem
                             top: 0rem !important
-
             .category-listing
                 background-color: $white
                 position: absolute
@@ -874,7 +874,7 @@ header
                         justify-self: flex-end
                         border-color: $white
                         position: absolute
-                        right: 4rem
+                        right: 2.5rem
                         transform: rotate(-45deg)
                         -webkit-transform: rotate(-45deg)
                 // .discounts, .black-friday
