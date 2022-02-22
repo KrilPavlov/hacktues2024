@@ -5,7 +5,7 @@
         $title = config('app.name') . ' :: ' . config('website.slogan');
     @endphp
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, maximum-scale=10.0, user-scalable=1">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     <!-- Google Tag Manager -->
@@ -70,7 +70,7 @@
     <!-- Header css -->
     <link rel="stylesheet" href="{{ asset('css/header.css?v=2.7') }}">
     <!-- Footer css -->
-    <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/footer.css?v=2') }}">
     <!-- Custom css  -->
     <link rel="stylesheet" href="{{ asset('css/maxauto.css') }}">
 

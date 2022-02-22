@@ -57,7 +57,7 @@
                     <img class="d-block d-lg-none" style="height: 2.5rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
                 </a>
             </div>
-            <search class="d-none d-lg-block" search="{{ $search }}"></search>
+            <search class="d-none d-lg-block disabled" search="{{ $search }}"></search>
             <div class="basket-login">
                 <div class="login-con d-none d-lg-flex">
                     <!-- guest -->
@@ -197,13 +197,11 @@
                                 <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}
 
 
-                            <!-- Icon TODO  -->
-
-                            {{--  @if($category->header_icon)
+                            @if($category->header_icon)
                                 <div class="icon-cont">
-                                    <img src="{{ asset('icons/'.$category->header_icon) }}" alt="Arrow">
+                                    <img src="{{ asset('Images/Categories/Icons/Small/'.$category->header_icon) }}" alt="{{ $category->name }} image">
                                 </div>
-                            @endif --}}
+                            @endif
 
                             {{--<div class="icon-cont">
                             <svg xmlns="http://www.w3.org/2000/svg" width="39.001" height="25.118" viewBox="0 0 39.001 25.118">

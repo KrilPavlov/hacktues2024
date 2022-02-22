@@ -14,6 +14,15 @@
                     $('#loadingSpinner').removeClass('d-none');
                 }
             });
+            $('#submit-form-btn-mobile').on('click', function (e) {
+                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '') {
+                    e.preventDefault();
+                    this.disabled = true;
+                    this.form.submit();
+                    $(this).addClass('disabled');
+                    $('#loadingSpinnerMobile').removeClass('d-none');
+                }
+            });
         });
     </script>
 @endpush
@@ -278,7 +287,15 @@
                             <input type="checkbox" name="privacy_policy_accept" id="privacy-policy-m">
                             <label for="privacy-policy-m">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
                         </div>
-                        <button class="primary-btn" type="submit">Финализирай поръчката</button>
+                        <button class="primary-btn" type="submit" id="submit-form-btn-mobile">
+                            Финализирай поръчката
+                            <div id="loadingSpinnerMobile" class="d-none">
+                                &nbsp;
+                                <div class="spinner-border text-dark" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </div>
+                        </button>
                     </div>
                 </div>
                 <div class="col-lg-4">

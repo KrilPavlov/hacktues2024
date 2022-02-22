@@ -189,7 +189,7 @@
                             $setid = substr(md5($itemType->value), 0, 5);
                         @endphp
                     <div class="type">
-                        <input type="hidden" data-id="#{{ $setid }}" data-name="{{ $itemType->value }}" class="types">
+                        <input type="hidden" data-id="#{{ $setid }}" data-name="{{ $itemType->value }}" class="types" :value="types[{{ $loop->index }}]">
                         <strong id="name{{ $setid }}">{{ $itemType->value }}:</strong>
                         <div class="slct">
                             <select id="{{ $setid }}" v-model="types[{{ $loop->index }}]">
@@ -320,7 +320,7 @@
                         <input type="text" name="name" value="{{ old('name') }}" id="name" placeholder="Вашето име" required>
                         <input type="email" name="emailFrom" value="{{ old('emailFrom') }}" id="emailFrom" placeholder="Вашият e-mail адрес" required>
                         <input type="tel" name="phone" value="{{ old('phone') }}" id="phone" placeholder="Телефон за връзка" required>
-                        <textarea id="text" name="text" value="{{ old('text') }}" placeholder="Моля посочете вариация"></textarea>
+                        <textarea id="text" name="text" placeholder="Моля посочете вариация">{{ old('text') }}</textarea>
                         <hr>
                         <strong>Общи условия: </strong><br>
                         <div class="checkbox"><input type="checkbox" id="accept" name="check"><label id="checkbox" for="accept"></label></div>
@@ -328,7 +328,8 @@
                         <div class="clear"></div>
                         <hr>
                         <strong id="scode">Код за сигурност: </strong>
-                        <div class="g-recaptcha" data-sitekey="6LcLVgQcAAAAAN6U05tD_0ILSpD0ivjfrcTRNQYL"></div>
+                        <div class="g-recaptcha" data-sitekey="{{ config('website.captcha_key') }}"></div>
+{{--                        <div class="g-recaptcha" data-sitekey="6LcLVgQcAAAAAN6U05tD_0ILSpD0ivjfrcTRNQYL"></div>--}}
                         <div class="cleall"></div><br><br>
                         <small id="itemresult"></small>
                         <a id="itemsend" rel="{{ $item->id }}" class="button">Изпрати</a>
