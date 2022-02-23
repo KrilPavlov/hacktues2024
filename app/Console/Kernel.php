@@ -30,6 +30,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('generate:sitemap')->daily();
         $schedule->command('generate:sitemap-items-images')->daily();
         $schedule->command('generate:sitemap-blog-images')->daily();
+        $schedule->command('generate:products-export-xml')->daily();
     }
 
     /**

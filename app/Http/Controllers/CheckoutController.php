@@ -122,7 +122,6 @@ class CheckoutController extends Controller
 
             if(($free->value > 0 && $total >= $free->value) || ($delivery->free == 1)){
                 $deliveryPrice = 0.00;
-//                $deliveryId = 0;
             }
         }
 
@@ -150,6 +149,9 @@ class CheckoutController extends Controller
         /*if ($request->phone_conformation) {
             $order->confirm = 1;
         }*/
+        if ($deliveryPrice == 0) {
+            $order->free_delivery = true;
+        }
         $order->save();
 
         // Insert in orders_history
