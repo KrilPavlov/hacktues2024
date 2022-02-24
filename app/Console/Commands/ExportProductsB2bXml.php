@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\Item;
+use Illuminate\Console\Command;
+
+class ExportProductsB2bXml extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'generate:products-export-b2b-xml';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Generate b2b xml products export';
+
+    /**
+     * Create a new command instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    /**
+     * Execute the console command.
+     *
+     * @return int
+     */
+    public function handle()
+    {
+        $items = Item::withoutGlobalScopes()->published()->whereIn('visibility', [0,2])->get();
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
+        $xml .= '<Products>' . PHP_EOL;
+
+        foreach ($items as $item) {
+            $xml .= '<Product>' . PHP_EOL;
+            $xml .= '<Identifier>' . $item->id . '</Identifier>' . PHP_EOL;
+
+            if ($item->brand) {
+                $xml .= '<Manufacturer>'.decode_string($item->brand->name).'</Manufacturer>';
+            } else {
+                $xml .= '<Manufacturer></Manufacturer>';
+            }
+
+            $xml .= '<Name>'.decode_string($item->name).'</Name>';
+            $xml .= '<Product_url>'.route('items.show', $item->url).'</Product_url>';
+            $xml .= '<Price>'.$item->getFinalPrice().'</Price>';
+            $xml .= '<Category>'.$item->getCategoryForExport().'</Category>';
+            $xml .= '<Description>'.$item->getDescriptionForExport().'</Description>';
+            $xml .= '<Delivery_Time>'.$item->getDeliveryTime().'</Delivery_Time>';
+            $xml .= '<Delivery_Cost>3.95</Delivery_Cost>';
+
+            $xml .= '</Product>' . PHP_EOL;
+        }
+
+        $xml .= '</Products>';
+
+        file_put_contents(public_path('b2b-export.xml'), $xml);
+    }
+}
