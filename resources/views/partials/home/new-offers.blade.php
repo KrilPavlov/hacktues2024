@@ -9,7 +9,9 @@
                 <div class="col-lg-3 col-md-6 col-sm-6">
                     <div class="item-container">
                         <div class="img-cont">
+                            <a href="{{ route('items.show', ['item' => $item->url]) }}">
                             <img src="{{ $item->getImagePath() }}" alt="{!! $item->name !!}">
+                            </a>
                             @if($item->hasPromo())
                             <span class="label">-{{ $item->getPromoPercent() }}%</span>
                             @endif
