@@ -77,7 +77,7 @@ class ItemService
     {
         $brands = DB::table('items_compatibles')->whereIn('item', $allItemIds)->get();
         if ($test) {
-            dd($allItemIds);
+            dd($brands);
         }
         $brands = $brands->pluck('brand')->unique();
         $brands = Brand::whereIn('id', $brands->toArray())->orderBy('name')->get();
