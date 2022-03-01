@@ -73,12 +73,8 @@ class ItemService
         return $manufacturers;
     }
 
-    public function getBrands($allItemIds, $test = false)
+    public function getBrands($allItemIds)
     {
-        if ($test) {
-            $sql = DB::table('items_compatibles')->whereIn('item', $allItemIds)->toSql();
-            dd($sql);
-        }
         $brands = DB::table('items_compatibles')->whereIn('item', $allItemIds)->get();
         $brands = $brands->pluck('brand')->unique();
         $brands = Brand::whereIn('id', $brands->toArray())->orderBy('name')->get();

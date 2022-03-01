@@ -127,7 +127,7 @@ class CategoryController extends Controller
         $allItemIds = $allItems->pluck('id')->toArray();
 
         $manufacturers = $this->itemService->getManufacturers($allItems);
-        $brands = $this->itemService->getBrands($allItemIds, $request->has('test'));
+        $brands = $this->itemService->getBrands($allItemIds);
         $models = $this->itemService->getModels($filterBrands);
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
