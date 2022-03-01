@@ -9,6 +9,9 @@
 @endif
 
 @section('content')
+    @if(request()->has('test'))
+        {{ dd($brands) }}
+    @endif
 <!-- Header css -->
 <link rel="stylesheet" href="{{ asset('css/category.css') }}">
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
