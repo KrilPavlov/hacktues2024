@@ -38,6 +38,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::get('/phpinfo', function () {
+   phpinfo();
+});
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 //Route::get('/export.php', [ExportController::class, 'index']);
