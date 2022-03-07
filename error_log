@@ -274,3 +274,41 @@ Stack trace:
 [18-Jan-2022 14:56:47 Europe/Sofia] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 7.4.0". You are running 7.3.33. in /home/qyn828xa/max0184/vendor/composer/platform_check.php on line 24
 [18-Jan-2022 12:57:20 UTC] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php on line 496
 [19-Jan-2022 11:18:55 Europe/Sofia] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 7.4.0". You are running 7.3.33. in /home/qyn828xa/max0184/vendor/composer/platform_check.php on line 24
+[19-Jan-2022 11:45:51 Europe/Sofia] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 7.4.0". You are running 7.3.33. in /home/qyn828xa/max0184/vendor/composer/platform_check.php on line 24
+[20-Jan-2022 10:54:38 Europe/Sofia] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 7.4.0". You are running 7.3.33. in /home/qyn828xa/max0184/vendor/composer/platform_check.php on line 24
+[23-Feb-2022 14:49:46 Europe/Sofia] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 7.4.0". You are running 7.3.33. in /home/qyn828xa/max0184/vendor/composer/platform_check.php on line 24
+[24-Feb-2022 10:44:13 Europe/Sofia] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 7.4.0". You are running 7.3.33. in /home/qyn828xa/max0184/vendor/composer/platform_check.php on line 24
+[01-Mar-2022 11:54:29 Europe/Sofia] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 7.4.0". You are running 7.3.33. in /home/qyn828xa/max0184/vendor/composer/platform_check.php on line 24
+[01-Mar-2022 09:54:35 UTC] PHP Fatal error:  Uncaught ReflectionException: Class config does not exist in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php:877
+Stack trace:
+#0 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(877): ReflectionClass->__construct('config')
+#1 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(758): Illuminate\Container\Container->build('config')
+#2 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(851): Illuminate\Container\Container->resolve('config', Array, true)
+#3 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(694): Illuminate\Foundation\Application->resolve('config', Array)
+#4 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(836): Illuminate\Container\Container->make('config', Array)
+#5 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(119): Illuminate\Fou in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 879
+[01-Mar-2022 09:54:35 UTC] PHP Fatal error:  Uncaught ReflectionException: Class config does not exist in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php:877
+Stack trace:
+#0 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(877): ReflectionClass->__construct('config')
+#1 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(758): Illuminate\Container\Container->build('config')
+#2 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(851): Illuminate\Container\Container->resolve('config', Array, true)
+#3 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(694): Illuminate\Foundation\Application->resolve('config', Array)
+#4 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(836): Illuminate\Container\Container->make('config', Array)
+#5 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(119): Illuminate\Fou in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 879
+[01-Mar-2022 09:55:04 UTC] PHP Fatal error:  Uncaught ReflectionException: Class config does not exist in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php:877
+Stack trace:
+#0 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(877): ReflectionClass->__construct('config')
+#1 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(758): Illuminate\Container\Container->build('config')
+#2 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(851): Illuminate\Container\Container->resolve('config', Array, true)
+#3 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(694): Illuminate\Foundation\Application->resolve('config', Array)
+#4 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(836): Illuminate\Container\Container->make('config', Array)
+#5 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(119): Illuminate\Fou in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 879
+[01-Mar-2022 09:55:04 UTC] PHP Fatal error:  Uncaught ReflectionException: Class config does not exist in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php:877
+Stack trace:
+#0 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(877): ReflectionClass->__construct('config')
+#1 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(758): Illuminate\Container\Container->build('config')
+#2 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(851): Illuminate\Container\Container->resolve('config', Array, true)
+#3 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(694): Illuminate\Foundation\Application->resolve('config', Array)
+#4 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(836): Illuminate\Container\Container->make('config', Array)
+#5 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(119): Illuminate\Fou in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 879
+[02-Mar-2022 11:21:26 Europe/Sofia] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 7.4.0". You are running 7.3.33. in /home/qyn828xa/max0184/vendor/composer/platform_check.php on line 24

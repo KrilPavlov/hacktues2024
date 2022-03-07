@@ -1,3 +1,5 @@
+
+RewriteOptions inherit
 <IfModule mod_fcgid.c>
 AddHandler fcgid-script .php
 FcgidWrapper /home/qyn828xa/max0184/public/php.fcgi .php
@@ -14,11 +16,20 @@ RewriteRule ^(.*) https://maxauto24.com/$1 [L,R=301]
 RewriteCond %{HTTP_HOST} ^truck\.maxauto24\.com  [NC]
 RewriteRule ^(.*) https://maxauto24.com/$1 [L,R=301]
 
+RewriteCond %{HTTP_HOST} ^jeeps\.maxauto24\.com  [NC]
+RewriteRule ^(.*) https://maxauto24.com/$1 [L,R=301]
+
 RewriteCond %{HTTP_HOST} ^www\.(.*)$
 RewriteRule ^(.*)$ http://%1/$1 [L,R=301]
 
 RewriteCond %{REQUEST_URI} ^/lebedki/$
-RewriteRule ^.*$ https://maxauto24.com/lebedki-148? [R=301,L] 
+RewriteRule ^.*$ https://maxauto24.com/lebedki-148? [R=301,L]
+
+RewriteCond %{REQUEST_URI} ^/lebedki-148/elektricheska-lebedka-5500lbs$
+RewriteRule ^.*$ https://maxauto24.com/pr-elektricheska-lebedka-5500lbs? [R=301,L]
+
+RewriteCond %{REQUEST_URI} ^/kamioni/topki-za-volan-111$
+RewriteRule ^.*$ https://maxauto24.com/kamioni? [R=301,L]
 
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
@@ -86,14 +97,14 @@ RewriteRule ^(.*)/$ /$1 [L,R=301]
 	SetOutputFilter DEFLATE
 </files>
 
-<FilesMatch "\.(ico|jpg|jpeg|png|gif|js|css|swf)$">
-	<IfModule mod_expires.c>
-		ExpiresActive on
-		ExpiresDefault "access plus 30 days"
-	</IfModule>
-	# Header unset ETag
-	# FileETag None
-</FilesMatch>
+# <FilesMatch "\.(ico|jpg|jpeg|png|gif|js|css|swf)$">
+# <IfModule mod_expires.c>
+# 		ExpiresActive on
+# 		ExpiresDefault "access plus 30 days"
+# 	</IfModule>
+# Header unset ETag
+# FileETag None
+# </FilesMatch>
 
 <IfModule mod_headers.c>
 
@@ -105,7 +116,16 @@ RewriteRule ^(.*)/$ /$1 [L,R=301]
 	Header set Cache-Control "max-age=86400, public, must-revalidate"
 </FilesMatch>
 
+</IfModule>
 
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType application/javascript "access plus 5 days"
+ExpiresByType text/javascript "access plus 5 days"
+ExpiresByType text/css "access plus 5 days"
+ExpiresByType image/gif "access plus 5 days"
+ExpiresByType image/jpeg "access plus 5 days"
+ExpiresByType image/png "access plus 5 days"
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -118,12 +138,12 @@ RewriteRule ^(.*)/$ /$1 [L,R=301]
 	Header always edit Set-Cookie (.*) "$1; SameSite=strict"
 </IfModule>
 
-
 <Files 403.shtml>
 order allow,deny
 allow from all
 </Files>
 
 deny from 195.123.209.118
-deny from 167.71.231.225
-deny from 209.160.119.32
+
+deny from 162.55.85.217
+deny from 94.155.135.25
