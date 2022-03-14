@@ -61,6 +61,10 @@ class ExportProductsB2bXml extends Command
             $xml .= '<Delivery_Time>'.$item->getDeliveryTime().'</Delivery_Time>';
             $xml .= '<Delivery_Cost>3.95</Delivery_Cost>';
 
+            foreach ($item->media()->limit(3)->get() as $key => $media) {
+                $xml .= '<Image_'.($key+1).'>'.$media->getBig().'</Image_'.($key+1).'>';
+            }
+
             $xml .= '</Product>' . PHP_EOL;
         }
 
