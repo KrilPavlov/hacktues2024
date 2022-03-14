@@ -55,16 +55,16 @@
                         </div>
                         <a class="primary-btn white" href="https://maxauto24.com/stelki">Разгледай</a>
                     </div>
-                </div> 
+                </div>
                 <div>
                     <div class="image-container">
-                          <img src="{{ asset('images/slider/slider-versaco.jpg') }}" alt="Versaco slider image">
+                          <img src="{{ asset('images/slider/carbonax.jpg') }}" alt="Carbonax slider image">
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
-                            <h1 class="h2">Потърсете всички налични тасове за вашата кола</h1>
+                            <h1 class="h2">Погрижи се за твоят автомобил с  "Carbonax"</h1>
                         </div>
-                        <a class="primary-btn white" href="https://maxauto24.com/tasove-za-dzhanti">Разгледай</a>
+                        <a class="primary-btn white" href="https://maxauto24.com/avtokozmetika/stranitsa/2 ">Разгледай</a>
                     </div>
                 </div>
             </div>
