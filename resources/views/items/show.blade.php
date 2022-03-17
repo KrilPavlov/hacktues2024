@@ -210,10 +210,10 @@
                 </span>
                 <div class="action">
                     @if($item->quantity > 0)
-                    <a id="call" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn">Бърза поръчка</a>
+{{--                    <a id="call" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn">Бърза поръчка</a>--}}
                     <a id="buy" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button" @click="addToCart('{{ route('cart.add', $item->url) }}')">Закупи</a>
                     @else
-                        <a dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn" disabled>Бърза поръчка</a>
+{{--                        <a dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn" disabled>Бърза поръчка</a>--}}
                         <a dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button" disabled>Закупи</a>
                     @endif
                     <div class="clear"></div>
