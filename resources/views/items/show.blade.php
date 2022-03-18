@@ -14,12 +14,6 @@
 <!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
 <link rel="stylesheet" href="{{ asset('css/product.css?v=1.5') }}">
-<style>
-    /* important fixer */
-    .swal2-popup {
-        font-size: 16px;
-    }
-</style>
 
 <script type="application/ld+json">
     {
