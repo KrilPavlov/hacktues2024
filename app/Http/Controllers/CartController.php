@@ -32,7 +32,7 @@ class CartController extends Controller
             'color' => $itemColor
         ]);
 
-        return $this->cartResponse();
+        return $this->cartResponse($item->name);
     }
 
     public function remove(Request $request)
@@ -60,7 +60,7 @@ class CartController extends Controller
         return $this->cartResponse();
     }
 
-    private function cartResponse()
+    private function cartResponse($product = null)
     {
         // Calculate VAT
         $cartTotal = Cart::total(2, '.', '');
@@ -76,7 +76,8 @@ class CartController extends Controller
             'products' => Cart::content(),
             'total' => $cartTotal,
             'tax' => $vat,
-            'weight' => $weight
+            'weight' => $weight,
+            'addedProductName' => $product
         ];
     }
 

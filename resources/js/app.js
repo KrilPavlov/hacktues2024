@@ -10,12 +10,14 @@ Vue.component('search-by-car', require('./components/SearchByCar').default);
 Vue.component('cart', require('./components/Cart').default)
 Vue.component('checkout-cart', require('./components/CheckoutCart').default)
 
-// import plugin
+/*// import plugin
 import VueToastr from "vue-toastr";
 // use plugin
 Vue.use(VueToastr, {
-    /* OverWrite Plugin Options if you need */
-});
+    /!* OverWrite Plugin Options if you need *!/
+});*/
+
+import Swal from 'sweetalert2'
 
 const store = new Vuex.Store({
     state: {
@@ -99,13 +101,22 @@ if (document.getElementById('products-app')) {
                         this.$store.commit('total', res.data.total)
                         this.$store.commit('productsCount', res.data.productsCount)
                         // TODO replace with sweet alert
-                        this.$toastr.Add({
+                        Swal.fire({
+                            title: 'Добавихте към количката продукт:',
+                            text: res.data.addedProductName,
+                            icon: 'success',
+                            showCancelButton: true,
+                            confirmButtonText: '<a href="/porachvane" style="color: white !important;">Към количката</a>',
+                            cancelButtonText: 'Пазарувай още'
+                        })
+                        /*this.$toastr.Add({
                             name: 'add_to_cart_success',
                             title: 'Продуктът беше добавен в количката.',
                             msg: '',
                             position: 'toast-top-center',
                             type: 'success'
-                        });
+                        });*/
+
                         // this.$store.commit('open', true)
                     })
                     .catch(err => {

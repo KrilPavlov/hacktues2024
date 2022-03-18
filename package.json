@@ -24,6 +24,7 @@
     "dependencies": {
         "bootstrap": "^3.4.1",
         "bxslider": "^4.2.14",
+        "sweetalert2": "^11.4.5",
         "vue": "^2.6.14",
         "vue-toastr": "^2.1.2",
         "vuex": "^3.6.2"
