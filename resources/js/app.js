@@ -98,6 +98,7 @@ if (document.getElementById('products-app')) {
                         this.$store.commit('products', res.data.products)
                         this.$store.commit('total', res.data.total)
                         this.$store.commit('productsCount', res.data.productsCount)
+                        // TODO replace with sweet alert
                         this.$toastr.Add({
                             name: 'add_to_cart_success',
                             title: 'Продуктът беше добавен в количката.',
