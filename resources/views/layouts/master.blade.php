@@ -75,6 +75,12 @@
     <link rel="stylesheet" href="{{ asset('css/maxauto.css') }}">
 
     @stack('head_styles')
+    <style>
+        /* important fixer */
+        .swal2-popup {
+            font-size: 16px;
+        }
+    </style>
 
     <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=872783643158228&ev=PageView&noscript=1" alt="Facebok pixel" title="Facebok pixel - MaxAuto24.com" /></noscript>
 
