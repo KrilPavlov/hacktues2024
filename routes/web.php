@@ -13,6 +13,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Data\BrandController;
 use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\ExportController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
@@ -57,7 +58,7 @@ Route::group(['prefix' => 'polezno'], function() {
     Route::get('/dostavki', [PageController::class, 'delivery'])->name('delivery');
     Route::view('/otkaz', 'infoPages.return')->name('return');
     Route::view('/garantsii', 'infoPages.guarantee')->name('guarantee');
-    Route::view('/vaprosi', 'infoPages.faq')->name('faq');
+    Route::get('/vaprosi', [FaqController::class, 'index'])->name('faq');
     Route::view('/zamyana', 'infoPages.replacement')->name('replacement');
 });
 
