@@ -33,6 +33,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('generate:sitemap-blog-images')->daily();
         $schedule->command('generate:products-export-xml')->daily();
         $schedule->command('generate:products-export-b2b-xml')->daily();
+        $schedule->command('queue:work --tries=3 --stop-when-empty --timeout=200')->everyMinute()->withoutOverlapping();
     }
 
     /**
