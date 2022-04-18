@@ -46,4 +46,16 @@ class Gensoft
 
         return $response->json();
     }
+
+    public function getProductsByCodes(array $codes)
+    {
+        $url = $this->base_url.'/Articles';
+
+        $response = Http::withHeaders([
+            'Content-Type' => 'application/json',
+            'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
+        ])->post($url, $codes);
+
+        return $response->json();
+    }
 }
