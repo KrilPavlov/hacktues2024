@@ -19,6 +19,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
 use App\Http\Controllers\ItemXmlController;
+use App\Http\Controllers\JoomlaExportController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
@@ -41,6 +42,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+Route::get('joomla-export', [JoomlaExportController::class, 'index']);
 //Route::get('/export.php', [ExportController::class, 'index']);
 /*Route::get('/facebook.php', [ExportController::class, 'facebook']);
 Route::get('/googleads.php', [ExportController::class, 'googleads']);*/
