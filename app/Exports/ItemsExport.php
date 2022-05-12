@@ -7,7 +7,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 
-class ItemsExport implements FromCollection, WithMapping
+class ItemsExport implements FromCollection, WithMapping, WithHeadings
 {
     private $limit;
 
@@ -39,7 +39,7 @@ class ItemsExport implements FromCollection, WithMapping
         ];
     }
 
-    /*public function headings(): array
+    public function headings(): array
     {
         return [
             'product_sku',
@@ -49,5 +49,5 @@ class ItemsExport implements FromCollection, WithMapping
             'slug',
             'product_discount'
         ];
-    }*/
+    }
 }
