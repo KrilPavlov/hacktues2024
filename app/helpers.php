@@ -55,3 +55,8 @@ function convert($str){
 function decode_string($text){
     return htmlspecialchars(preg_replace("/&#?[a-z0-9]+;/i","",strip_tags(html_entity_decode($text))), ENT_XML1, 'UTF-8');
 }
+
+function removeVat($price) {
+    $final = $price / 1.2;
+    return number_format(round($final, 2), 2, '.', '');
+}

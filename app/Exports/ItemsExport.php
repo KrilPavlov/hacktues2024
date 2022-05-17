@@ -29,13 +29,30 @@ class ItemsExport implements FromCollection, WithMapping, WithHeadings
      */
     public function map($item): array
     {
+        $brandName = null;
+
+        if ($item->brand) {
+            $brandName = $item->brand->name;
+        }
+
         return [
             $item->code,
-            $item->price,
+            $brandName,
             $item->name,
+            removeVat($item->getFinalPrice()),
+            $item->getFinalPrice(),
+            $item->getFinalPrice(),
+            'RON',
+            $item->categories->first()->name,
             $item->published,
-            $item->url,
-            $item->getFinalPrice()
+            $item->quantity,
+            1,
+            100,
+            $item->description,
+            $item->delivery,
+            $item->getImagePath('Big'),
+            $item->getImagePath('Medium'),
+            1
         ];
     }
 
@@ -43,11 +60,22 @@ class ItemsExport implements FromCollection, WithMapping, WithHeadings
     {
         return [
             'product_sku',
-            'product_price',
+            'manufacturer_name',
             'product_name',
+            'product_price',
+            'price_with_tax',
+            'custom_price',
+            'product_currency',
+            'category_path',
             'published',
-            'slug',
-            'product_discount'
+            'product_in_stock',
+            'min_order_level',
+            'max_order_level',
+            'product_desc',
+            'product_weight',
+            'file_url',
+            'file_url_thumb',
+            'media_published'
         ];
     }
 }
