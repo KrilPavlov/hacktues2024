@@ -91,47 +91,6 @@
                                     <path id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#c50026" />
                                 </svg> </i>
                             Профил</a>
-                        <a href="">
-                            <i>
-                                <svg id="sedan" xmlns="http://www.w3.org/2000/svg" width="29.933" height="14.966" viewBox="0 0 29.933 14.966">
-                                    <g id="Group_15" data-name="Group 15" transform="translate(2.494 8.73)">
-                                        <g id="Group_14" data-name="Group 14">
-                                            <path id="Path_2" data-name="Path 2" d="M45.785,277.333a3.118,3.118,0,1,0,3.118,3.118A3.122,3.122,0,0,0,45.785,277.333Zm0,4.989a1.871,1.871,0,1,1,1.871-1.871A1.873,1.873,0,0,1,45.785,282.322Z" transform="translate(-42.667 -277.333)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                    <g id="Group_17" data-name="Group 17" transform="translate(21.202 8.73)">
-                                        <g id="Group_16" data-name="Group 16">
-                                            <path id="Path_3" data-name="Path 3" d="M365.785,277.333a3.118,3.118,0,1,0,3.118,3.118A3.122,3.122,0,0,0,365.785,277.333Zm0,4.989a1.871,1.871,0,1,1,1.871-1.871A1.873,1.873,0,0,1,365.785,282.322Z" transform="translate(-362.667 -277.333)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                    <g id="Group_19" data-name="Group 19" transform="translate(0 0)">
-                                        <g id="Group_18" data-name="Group 18">
-                                            <path id="Path_4" data-name="Path 4" d="M26.191,132.989H25.136a1.708,1.708,0,0,1-1.065-.374l-4.914-3.931A3.135,3.135,0,0,0,17.209,128H8.194A3.112,3.112,0,0,0,5.6,129.388l-1.061,1.594a1.707,1.707,0,0,1-1.421.76A3.122,3.122,0,0,0,0,134.86v2.494a3.122,3.122,0,0,0,3.118,3.118.624.624,0,1,0,0-1.247,1.873,1.873,0,0,1-1.871-1.871V134.86a1.873,1.873,0,0,1,1.871-1.871,2.948,2.948,0,0,0,2.458-1.316l1.061-1.593a1.869,1.869,0,0,1,1.556-.833h9.015a1.882,1.882,0,0,1,1.17.41l4.914,3.93a2.957,2.957,0,0,0,1.845.649h1.054c1.83,0,2.494,1.865,2.494,3.118a1.811,1.811,0,0,1-1.871,1.871.624.624,0,1,0,0,1.247,3.05,3.05,0,0,0,3.118-3.118C29.933,135.237,28.622,132.989,26.191,132.989Z" transform="translate(0 -128)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                    <g id="Group_21" data-name="Group 21" transform="translate(7.483 11.225)">
-                                        <g id="Group_20" data-name="Group 20">
-                                            <path id="Path_5" data-name="Path 5" d="M142.343,320H128.624a.624.624,0,1,0,0,1.247h13.719a.624.624,0,1,0,0-1.247Z" transform="translate(-128 -320)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                    <g id="Group_23" data-name="Group 23" transform="translate(13.719 2.494)">
-                                        <g id="Group_22" data-name="Group 22">
-                                            <path id="Path_6" data-name="Path 6" d="M241.526,173.16h-5.612V171.29a.624.624,0,1,0-1.247,0v2.494a.624.624,0,0,0,.624.624h6.236a.624.624,0,1,0,0-1.247Z" transform="translate(-234.666 -170.666)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                    <g id="Group_25" data-name="Group 25" transform="translate(6.236 2.495)">
-                                        <g id="Group_24" data-name="Group 24">
-                                            <path id="Path_7" data-name="Path 7" d="M112.281,173.165H108.3l.8-1.591a.624.624,0,1,0-1.116-.557l-1.247,2.494a.623.623,0,0,0,.558.9h4.989a.624.624,0,0,0,0-1.247Z" transform="translate(-106.668 -170.671)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                    <g id="Group_27" data-name="Group 27" transform="translate(14.966 7.483)">
-                                        <g id="Group_26" data-name="Group 26">
-                                            <path id="Path_8" data-name="Path 8" d="M257.871,256h-1.247a.624.624,0,1,0,0,1.247h1.247a.624.624,0,0,0,0-1.247Z" transform="translate(-256 -256)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                </svg>
-                            </i> Превозни средства
-                        </a>
                         <a href="{{ route('favorite') }}"><i>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20.593" height="18.332" viewBox="0 0 20.593 18.332">
                                     <g id="like_4_" data-name="like (4)" transform="translate(0.65 -29.35)">
@@ -355,44 +314,6 @@
                                     <path id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#c50026" />
                                 </svg> </i>
                             Профил</a>
-                        <a href=""><i>
-                                <svg id="sedan" xmlns="http://www.w3.org/2000/svg" width="29.933" height="14.966" viewBox="0 0 29.933 14.966">
-                                    <g id="Group_15" data-name="Group 15" transform="translate(2.494 8.73)">
-                                        <g id="Group_14" data-name="Group 14">
-                                            <path id="Path_2" data-name="Path 2" d="M45.785,277.333a3.118,3.118,0,1,0,3.118,3.118A3.122,3.122,0,0,0,45.785,277.333Zm0,4.989a1.871,1.871,0,1,1,1.871-1.871A1.873,1.873,0,0,1,45.785,282.322Z" transform="translate(-42.667 -277.333)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                    <g id="Group_17" data-name="Group 17" transform="translate(21.202 8.73)">
-                                        <g id="Group_16" data-name="Group 16">
-                                            <path id="Path_3" data-name="Path 3" d="M365.785,277.333a3.118,3.118,0,1,0,3.118,3.118A3.122,3.122,0,0,0,365.785,277.333Zm0,4.989a1.871,1.871,0,1,1,1.871-1.871A1.873,1.873,0,0,1,365.785,282.322Z" transform="translate(-362.667 -277.333)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                    <g id="Group_19" data-name="Group 19" transform="translate(0 0)">
-                                        <g id="Group_18" data-name="Group 18">
-                                            <path id="Path_4" data-name="Path 4" d="M26.191,132.989H25.136a1.708,1.708,0,0,1-1.065-.374l-4.914-3.931A3.135,3.135,0,0,0,17.209,128H8.194A3.112,3.112,0,0,0,5.6,129.388l-1.061,1.594a1.707,1.707,0,0,1-1.421.76A3.122,3.122,0,0,0,0,134.86v2.494a3.122,3.122,0,0,0,3.118,3.118.624.624,0,1,0,0-1.247,1.873,1.873,0,0,1-1.871-1.871V134.86a1.873,1.873,0,0,1,1.871-1.871,2.948,2.948,0,0,0,2.458-1.316l1.061-1.593a1.869,1.869,0,0,1,1.556-.833h9.015a1.882,1.882,0,0,1,1.17.41l4.914,3.93a2.957,2.957,0,0,0,1.845.649h1.054c1.83,0,2.494,1.865,2.494,3.118a1.811,1.811,0,0,1-1.871,1.871.624.624,0,1,0,0,1.247,3.05,3.05,0,0,0,3.118-3.118C29.933,135.237,28.622,132.989,26.191,132.989Z" transform="translate(0 -128)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                    <g id="Group_21" data-name="Group 21" transform="translate(7.483 11.225)">
-                                        <g id="Group_20" data-name="Group 20">
-                                            <path id="Path_5" data-name="Path 5" d="M142.343,320H128.624a.624.624,0,1,0,0,1.247h13.719a.624.624,0,1,0,0-1.247Z" transform="translate(-128 -320)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                    <g id="Group_23" data-name="Group 23" transform="translate(13.719 2.494)">
-                                        <g id="Group_22" data-name="Group 22">
-                                            <path id="Path_6" data-name="Path 6" d="M241.526,173.16h-5.612V171.29a.624.624,0,1,0-1.247,0v2.494a.624.624,0,0,0,.624.624h6.236a.624.624,0,1,0,0-1.247Z" transform="translate(-234.666 -170.666)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                    <g id="Group_25" data-name="Group 25" transform="translate(6.236 2.495)">
-                                        <g id="Group_24" data-name="Group 24">
-                                            <path id="Path_7" data-name="Path 7" d="M112.281,173.165H108.3l.8-1.591a.624.624,0,1,0-1.116-.557l-1.247,2.494a.623.623,0,0,0,.558.9h4.989a.624.624,0,0,0,0-1.247Z" transform="translate(-106.668 -170.671)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                    <g id="Group_27" data-name="Group 27" transform="translate(14.966 7.483)">
-                                        <g id="Group_26" data-name="Group 26">
-                                            <path id="Path_8" data-name="Path 8" d="M257.871,256h-1.247a.624.624,0,1,0,0,1.247h1.247a.624.624,0,0,0,0-1.247Z" transform="translate(-256 -256)" fill="#c50026" />
-                                        </g>
-                                    </g>
-                                </svg></i> Превозни средства</a>
                         <a href="{{ route('favorite') }}"><i>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20.593" height="18.332" viewBox="0 0 20.593 18.332">
                                     <g id="like_4_" data-name="like (4)" transform="translate(0.65 -29.35)">
