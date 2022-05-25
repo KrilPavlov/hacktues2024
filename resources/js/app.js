@@ -214,7 +214,7 @@ const checkout_cart = new Vue({
         final_price: function() {
             let total = parseFloat(this.total);
             if (this.selected_delivery_method_object.hasOwnProperty('price')) {
-                if (this.free > 0 && total < this.free) {
+                if ((this.free > 0 && total < this.free) || this.free == 0) {
                     total += parseFloat(this.selected_delivery_method_object.price);
                 }
             }
