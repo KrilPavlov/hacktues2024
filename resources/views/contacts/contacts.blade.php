@@ -24,7 +24,7 @@
             "addressLocality": "{{ alt('Dimitrovgrad') }}",
             "streetAddress": "{{ alt('ул."Хасковско шосе" №9') }}"
         },
-        "Telephone": "(+359) {{ str_replace(array('+359 ','0700','0895'), array('','700','895'), $phone) }}",
+        "Telephone": "(+359) 895 536 988",
         "email": "{{ $email }}"
     }
 </script>

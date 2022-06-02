@@ -67,7 +67,7 @@
 		<span class="count"><div class="social">
 					<div class="title">Бъди част от нашата социална мрежа</div>
 					<p>чети, гледай, споделяй, харесвай, препоръчвай, последвай</p><a href="//www.facebook.com/MaxAuto24/" target="_blank" class="facebook">Facebook</a><a href="//twitter.com/MaxAuto24" target="_blank" class="twitter">Twitter</a><a href="//www.instagram.com/maxauto24com/" target="_blank" class="instagram">Instagram</a></div><div class="info">
-				<strong>MaxAuto24</strong><br>ул."Хасковско шосе" №9<br>Телефон: <a href="tel:+359070050006">070050006</a><br>Моб. телефон: <a href="tel:+3590895536988">0895 536 988</a><br></div>
+				<strong>MaxAuto24</strong><br>ул."Хасковско шосе" №9<br>Моб. телефон: <a href="tel:+3590895536988">0895 536 988</a><br></div>
 			<div class="cleall"></div>
 		</span>
 	</section>

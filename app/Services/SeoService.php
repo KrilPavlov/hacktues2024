@@ -62,7 +62,7 @@ class SeoService
                 if ($category->typeRelation->url !== null) {
                     $description .= ' за ' . Str::lower($category->typeRelation->name);
                 }
-                $description .= ' от 【MaxAuto24】 На цени от ' . $min . ' лв. до ' . $max . ' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
+                $description .= ' от 【MaxAuto24】 На цени от ' . $min . ' лв. до ' . $max . ' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0895 536 988';
 
             } else if($page > 1) {
                 $description = $seo->seod . ' - страница ' . $page;
@@ -82,13 +82,13 @@ class SeoService
                 if ($category->typeRelation) {
                     $description .= ' за '.$category->typeRelation->name;
                 }
-                $description .= ' в 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
+                $description .= ' в 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0895 536 988';
             } else {
                 $description = $category->name;
                 if ($category->typeRelation) {
                     $description .= ' за '.$category->typeRelation->name;
                 }
-                $description .= ' от 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0700 50 006';
+                $description .= ' от 【MaxAuto24】 На цени от '.number_format($min, 2, ',', '').' лв. до '.number_format($max, 2, ',', '').' лв. ✈ Сигурна и бърза доставка до 48 часа ☛ Поръчай онлайн или на 0895 536 988';
             }
         }
 
@@ -297,7 +297,7 @@ class SeoService
             $description = $seo->seod;
             if(empty($seo->seod) && !empty($item->name)) {
                 $description = $seo->name;
-                $description .= ' ☛ Купи онлайн от 【MaxAuto24】 или на ✆ 0700 50 006 ✈ Сигурна и бърза доставка до 48 часа.';
+                $description .= ' ☛ Купи онлайн от 【MaxAuto24】 или на ✆ 0895 536 988 ✈ Сигурна и бърза доставка до 48 часа.';
             }
 
             if ($seo->seok) {
