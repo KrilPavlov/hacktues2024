@@ -17,6 +17,6 @@
             "addressLocality": "Димитровград",
             "addressCountry": "България"
         },
-        "telephone": "070050006"
+        "telephone": "0895536988"
     }
 </script>

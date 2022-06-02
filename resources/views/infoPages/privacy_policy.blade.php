@@ -19,7 +19,7 @@
         </div>
         <span class="count">
             <h1><strong>Политика </strong>на поверителност</h1>
-        </span>  
+        </span>
     </section>
     <section class="page privacy_policy"><span class="count"><strong>1. Информацията, която се събира</strong><br>
             <br>
@@ -105,7 +105,7 @@
             <strong>ПАОЛО ЕООД</strong><br>
             ул."Хасковско шосе" №9 гр. Димитровград<br>
             Работно време (офис):&nbsp; Понеделник&nbsp; - Петък&nbsp; 08:00 – 17:00ч<br>
-            Телефон: <a href="#">070050006</a> &nbsp;<br>
+            Телефон: <a href="tel:0895536988">0895 536 988</a> &nbsp;<br>
             Е-мейл: <a href="mailto:contact@maxauto24.com">contact@maxauto24.com</a><br>
             <br>
             &nbsp;<div calss="cleall"></div>
