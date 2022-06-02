@@ -19,9 +19,6 @@ RewriteRule ^(.*) https://maxauto24.com/$1 [L,R=301]
 RewriteCond %{HTTP_HOST} ^jeeps\.maxauto24\.com  [NC]
 RewriteRule ^(.*) https://maxauto24.com/$1 [L,R=301]
 
-RewriteCond %{HTTP_HOST} ^www\.(.*)$
-RewriteRule ^(.*)$ http://%1/$1 [L,R=301]
-
 RewriteCond %{REQUEST_URI} ^/lebedki/$
 RewriteRule ^.*$ https://maxauto24.com/lebedki-148? [R=301,L]
 
@@ -38,6 +35,9 @@ RewriteCond %{THE_REQUEST} ^.*/index\.php
 RewriteRule ^(.*)index.php$ /$1 [R=301,L] 
 
 RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+RewriteCond %{HTTP_HOST} ^www.maxauto24.com [NC]
+RewriteRule ^(.*)$ https://maxauto24.com/$1 [L,R=301]
 
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>

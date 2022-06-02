@@ -275,7 +275,7 @@
                     <img width="65px" height="65px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Support/'.mt_rand(1, 5).'.jpg') }}" style="">
                     @php $altCount++ @endphp
                     <strong>Имате въпроси?</strong>Попитайте специалистите ни:<br>
-                    <a href="tel:070050006" class="telephone">070050006</a>
+                    <a href="tel:0895 536 988" class="telephone">0895 536 988</a>
                     <p>или</p>
                     <a href="//www.facebook.com/MaxAuto24/" target="_blank" class="facebook">Facebook</a>
                     <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Massenger</a>
