@@ -69,7 +69,6 @@ class Order extends Model
 
     public function generatePdf($deliveryPrice = null)
     {
-        // TODO fix delivery price
         if ($deliveryPrice === null) {
             $deliveryPrice = $this->getDeliveryPrice();
         }
