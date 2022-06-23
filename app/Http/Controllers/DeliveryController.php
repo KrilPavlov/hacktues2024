@@ -6,6 +6,7 @@ use App\Http\Resources\SpeedyOffice;
 use App\Libraries\SpeedyRest;
 use App\Models\Delivery;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Http;
 
 class DeliveryController extends Controller
@@ -115,5 +116,39 @@ class DeliveryController extends Controller
         }
 
         return $name;
+    }
+
+    public function calculateDelivery(Request $request)
+    {
+        try {
+            if ($request->delivery_method == 'office') {
+                $offices = $this->econt->getOffices();
+                $offices = Arr::where($offices, function($value, $key) use ($request) {
+                    return $value['id'] == $request->office;
+                });
+
+                $office = $offices[array_keys($offices)[0]];
+                $city = $office['address']['city']['name'];
+                $postCode = $office['address']['city']['postCode'];
+                $street = $office['address']['street'];
+                $num = $office['address']['num'];
+            } else {
+                $city = $request->city;
+                $postCode = $request->post_code;
+                $street = $request->street;
+                $num = $request->building;
+            }
+
+            $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $request->weight);
+
+            if (count($label['label']['services'])) {
+                return response()->json(['success' => true, 'price' => priceFormat($label['label']['services'][0]['price'])]);
+            }
+
+            return response()->json(['success' => false, 'message' => 'Невалиден label', 'label_info' => $label]);
+        } catch (\Exception $exception) {
+            return response()->json(['success' => false, 'message' => $exception->getMessage()]);
+        }
+
     }
 }

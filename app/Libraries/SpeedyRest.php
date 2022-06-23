@@ -11,12 +11,26 @@ class SpeedyRest
     private $base_url;
     private $user;
     private $pass;
+    private $countryId;
 
     public function __construct()
     {
         $this->base_url = config('speedy.base_url');
         $this->user = config('speedy.user');
         $this->pass = config('speedy.pass');
+        $this->countryId = 100;
+    }
+
+    public function cities($query)
+    {
+        $response = Http::post($this->base_url.'/location/site', [
+            'userName' => $this->user,
+            'password' => $this->pass,
+            'countryId' => $this->countryId,
+            'name' => $query
+        ]);
+
+        return $response->json()['sites'];
     }
 
     public function getOffices($search = '')
@@ -30,5 +44,49 @@ class SpeedyRest
         ]);
 
         return $response->json()['offices'];
+    }
+
+    public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight)
+    {
+        if ($deliveryMethod == 'office') {
+            $recipient = [
+                'privatePerson' => true,
+                'pickupOfficeId' => $officeId,
+            ];
+        } else {
+            $recipient = [
+                'privatePerson' => true,
+                'addressLocation' => [
+                    'siteId' => $siteId,
+                    'postCode' => $postCode
+                ],
+            ];
+        }
+
+        $data = [
+            'userName' => $this->user,
+            'password' => $this->pass,
+            'recipient' => $recipient,
+            'service' => [
+                'autoAdjustPickupDate' => true,
+                'serviceIds' => [505],
+                'additionalServices' => [
+                    'cod' => [
+                        'amount' => $amount
+                    ]
+                ]
+            ],
+            'content' => [
+                'parcelsCount' => 1,
+                'totalWeight' => $weight
+            ],
+            'payment' => [
+                'courierServicePayer' => 'RECIPIENT'
+            ]
+        ];
+
+        $response = Http::post($this->base_url.'/calculate', $data);
+
+        return $response->json();
     }
 }

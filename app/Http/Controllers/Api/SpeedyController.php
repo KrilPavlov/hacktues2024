@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Http\Resources\Couriers\SpeedyOfficeResource;
+use App\Http\Resources\Couriers\SpeedySiteResource;
+use App\Http\Resources\SpeedyOffice;
+use App\Libraries\SpeedyRest;
+use App\Services\SpeedyCalculationService;
+use Illuminate\Http\Request;
+
+class SpeedyController extends Controller
+{
+    /**
+     * @var SpeedyRest
+     */
+    private $speedy;
+    /**
+     * @var SpeedyCalculationService
+     */
+    private $speedyCalculationService;
+
+    public function __construct(SpeedyCalculationService $speedyCalculationService)
+    {
+        $this->speedy = new SpeedyRest;
+        $this->speedyCalculationService = $speedyCalculationService;
+    }
+
+    public function cities(Request $request)
+    {
+        return SpeedySiteResource::collection($this->speedy->cities($request->q));
+    }
+
+    public function offices(Request $request)
+    {
+        $offices = collect($this->speedy->getOffices($request->q));
+
+        $offices = $offices->filter(function ($office) {
+            return $office['type'] === "OFFICE";
+        });
+
+        return SpeedyOfficeResource::collection($offices);
+    }
+
+    public function calculateDelivery(Request $request)
+    {
+        try {
+            $calculations = $this->speedy->calculateDelivery($request->delivery_method, $request->office, $request->site_id, $request->post_code, $request->amount, $request->weight);
+
+            if (array_key_exists('error', $calculations)) {
+                return response()->json(['success' => false, 'message' => $calculations['error']['message'], 'calculations' => $calculations]);
+            }
+
+            if (array_key_exists('error', $calculations['calculations'][0])) {
+                return response()->json(['success' => false, 'message' => $calculations['calculations'][0]['error']['message'], 'calculations' => $calculations]);
+            }
+
+            // calculate based on scheme
+            $additionalPrice = $this->speedyCalculationService->calculateAdditionalDeliveryPrice($request->weight);
+            $finalPrice = $calculations['calculations'][0]['price']['total'] + $additionalPrice;
+
+            return response()->json(['success' => true, 'price' => priceFormat($finalPrice), 'calculations' => $calculations]);
+        } catch (\Exception $exception) {
+            return response()->json(['success' => false, 'message' => $exception->getMessage()]);
+        }
+    }
+}

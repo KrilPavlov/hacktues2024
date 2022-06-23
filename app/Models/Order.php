@@ -69,8 +69,9 @@ class Order extends Model
 
     public function generatePdf($deliveryPrice = null)
     {
+        // TODO fix delivery price
         if ($deliveryPrice === null) {
-            $deliveryPrice = $this->deliveryRelation->price;
+            $deliveryPrice = $this->getDeliveryPrice();
         }
 
         $file = $this->id . '.pdf';
@@ -114,5 +115,14 @@ class Order extends Model
     {
         $vatvalue = ($this->amount/100)*20;
         return $vatvalue;
+    }
+
+    public function getDeliveryPrice()
+    {
+        if ($this->delivery_price !== null) {
+            return $this->delivery_price;
+        }
+
+        return $this->deliveryRelation->price;
     }
 }
