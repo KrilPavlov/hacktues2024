@@ -115,7 +115,8 @@ class CheckoutController extends Controller
 
         if ($delivery) {
             $deliveryId = $delivery->id;
-            $deliveryPrice = $delivery->price;
+            // TODO take the price from back-end
+            $deliveryPrice = $request->delivery_price;
 
             // Check if delivery is free
             $free = Setting::where('name', 'free')->first();
@@ -146,6 +147,7 @@ class CheckoutController extends Controller
         $order->delivery = $deliveryId;
         $order->message = $request->text;
         $order->status = $status->id;
+        $order->delivery_price = $deliveryPrice;
         /*if ($request->phone_conformation) {
             $order->confirm = 1;
         }*/

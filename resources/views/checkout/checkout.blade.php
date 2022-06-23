@@ -1,5 +1,13 @@
 @extends('layouts.master')
 
+@push('head_styles')
+    <style>
+        .select2-container {
+            width: 100% !important;
+        }
+    </style>
+@endpush
+
 @push('scripts')
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
@@ -50,6 +58,7 @@
     <section id="checkout-form">
         <form action="{{ route('checkout.store') }}" method="POST">
             @csrf
+            <input type="hidden" name="delivery_price" v-model="delivery_price">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8">
@@ -66,13 +75,19 @@
                                     <div>
                                         <p>Ще се достави в рамките на @{{ delivery_method.time }} работни дни</p>
                                     </div>
-                                    <div>
+                                    <div v-if="selected_delivery_method == delivery_method.id">
                                         <p>Цена:</p>
                                         @if($free > 0)
-                                        <span v-if="total < {{ $free }}">@{{ delivery_method.price.toFixed(2) }} лв</span>
-                                        <span v-else>Безплатна</span>
+                                            <template v-if="total < {{ $free }}">
+                                                <span v-if="delivery_price">@{{ parseFloat(delivery_price).toFixed(2) }} лв.</span>
+                                                <span v-else>Попълни адрес за доставка</span>
+                                            </template>
+                                            <template v-else>
+                                                <span>Безплатна</span>
+                                            </template>
                                         @else
-                                            <span>@{{ delivery_method.price.toFixed(2) }} лв</span>
+                                            <span v-if="delivery_price">@{{ parseFloat(delivery_price).toFixed(2) }} лв.</span>
+                                            <span v-else>Попълни адрес за доставка</span>
                                         @endif
                                     </div>
                                 </label>
@@ -108,7 +123,7 @@
                             </label>
                         </div>--}}
                         <template v-if="selected_delivery_method_object">
-                            <template v-if="selected_delivery_method_object.type == 0">
+                            <template v-if="is_delivery_to_address">
                                 <h3>Данни за доставка</h3>
                                 <div class="form-con">
                                     <div class="select-container">
@@ -120,7 +135,13 @@
                                         </select>
                                         <!-- <label for="state">Област *</label> -->
                                     </div>
-                                    <div class="form-group">
+                                    <div v-if="is_delivery_speedy_to_address" class="form-group">
+                                        <input type="hidden" name="city" id="city-text" v-model="place">
+                                        <select id="city" class="select2" v-model="city" data-ajax-url="{{ route('speedy.cities') }}">
+                                            <option value="" selected disabled hidden>Населено място *</option>
+                                        </select>
+                                    </div>
+                                    <div v-if="is_delivery_econt_to_address" class="form-group">
                                         <input :class="{ hasContent: place }" v-model="place" type="text" id="city" name="city" value="{{ old('city') }}" required>
                                         <label for="city">Населено място *</label>
                                     </div>
@@ -136,27 +157,26 @@
                                     </div>
                                 </div>
                             </template>
-                            <template v-if="selected_delivery_method_object.type == '1' && selected_delivery_method_object.courier == '2'">
+                            <template v-if="is_delivery_speedy_to_office">
                             <h3>Данни за доставка</h3>
                                 <input type="hidden" name="address" id="office-text">
                                 <div class="form-con mb-5">
                                     <div class="select-container n-aft">
-                                        <select id="office" class="select2" data-ajax-url="{{ route('deliveries.speedy-offices') }}" name="office">
+                                        <select id="office" class="select2" v-model="office" data-ajax-url="{{ route('speedy.offices') }}" name="office">
                                             <option value="" selected disabled hidden></option>
                                         </select>
                                         <!-- <label for="office">Офис *</label> -->
                                     </div>
                                 </div>
                             </template>
-                            <template v-if="selected_delivery_method_object.type == '1' && selected_delivery_method_object.courier == '1'">
+                            <template v-if="is_delivery_econt_to_office">
                                 <h3>Данни за доставка</h3>
                                 <input type="hidden" name="address" id="office-text">
                                 <div class="form-con mb-5">
                                     <div class="select-container n-aft">
-                                        <select id="office" class="select2" data-ajax-url="{{ route('deliveries.ekont-offices') }}" name="office">
-                                            <option value="" selected disabled hidden></option>
+                                        <select id="office" data-ajax-url="{{ route('econt.offices') }}" name="office">
+                                            <option value="" selected disabled hidden>Избери офис</option>
                                         </select>
-                                        <!-- <label for="office">Офис *</label> -->
                                     </div>
                                 </div>
                             </template>
@@ -257,10 +277,16 @@
                             <div>
                                 <p>Доставка:</p>
                                 @if($free > 0)
-                                <span v-if="total < {{ $free }}">@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
-                                <span v-else>Безплатна</span>
+                                    <template v-if="total < {{ $free }}">
+                                        <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв.</span>
+                                        <span v-else>Попълни адрес за доставка</span>
+                                    </template>
+                                    <template v-else>
+                                        <span v-else>Безплатна</span>
+                                    </template>
                                 @else
-                                    <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                    <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв.</span>
+                                    <span v-else>Попълни адрес за доставка</span>
                                 @endif
                             </div>
                             <p class="sm-text">@{{ selected_delivery_method_object.name }} </p>
@@ -306,14 +332,20 @@
                             <p>Обща сума:</p>
                             <span>@{{ total }} лв.</span>
                         </div>
-                        <div v-if="selected_delivery_method_object.hasOwnProperty('price')" class="delivery-price">
+                        <div class="delivery-price">
                             <div>
                                 <p>Доставка:</p>
                                 @if($free > 0)
-                                <span v-if="total < {{ $free }}">@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
-                                <span v-else>Безплатна</span>
+                                    <template v-if="total < {{ $free }}">
+                                        <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв.</span>
+                                        <span v-else>Попълни адрес за доставка</span>
+                                    </template>
+                                    <template v-else>
+                                        <span v-else>Безплатна</span>
+                                    </template>
                                 @else
-                                    <span>@{{ selected_delivery_method_object.price.toFixed(2) }} лв.</span>
+                                    <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв.</span>
+                                    <span v-else>Попълни адрес за доставка</span>
                                 @endif
                             </div>
                             <p class="sm-text">@{{ selected_delivery_method_object.name }}</p>

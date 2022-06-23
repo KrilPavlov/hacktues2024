@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AddressController;
+use App\Http\Controllers\Api\EcontController;
+use App\Http\Controllers\Api\SpeedyController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BlogController;
@@ -137,6 +139,12 @@ Route::post('/porachvane', [CheckoutController::class, 'store'])->name('checkout
 Route::get('/deliveries', [DeliveryController::class, 'getDeliveries'])->name('deliveries');
 Route::get('/deliveries/speedy-offices', [DeliveryController::class, 'getSpeedyOffices'])->name('deliveries.speedy-offices');
 Route::get('/deliveries/ekont-offices', [DeliveryController::class, 'getEkontOffices'])->name('deliveries.ekont-offices');
+Route::post('/econt/cities', [EcontController::class, 'cities'])->name('econt.cities');
+Route::post('/econt/offices', [EcontController::class, 'offices'])->name('econt.offices');
+Route::post('/econt/delivery', [EcontController::class, 'calculateDelivery'])->name('econt.delivery');
+Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
+Route::post('/speedy/offices', [SpeedyController::class, 'offices'])->name('speedy.offices');
+Route::post('/speedy/delivery', [SpeedyController::class, 'calculateDelivery'])->name('speedy.delivery');
 Route::post('/porachvane/deliveries', [CheckoutController::class, 'deliveries'])->name('checkout.deliveries');
 Route::post('/porachvane/9', [BoricaController::class, 'pay'])->name('borica-pay');
 

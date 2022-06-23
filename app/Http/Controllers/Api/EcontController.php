@@ -1,0 +1,105 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Http\Resources\Couriers\EcontCityResource;
+use App\Http\Resources\Couriers\EcontOfficeResource;
+use App\Libraries\Econt;
+use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
+
+class EcontController extends Controller
+{
+    /**
+     * @var Econt
+     */
+    private $econt;
+
+    public function __construct()
+    {
+        $this->econt = new Econt;
+    }
+
+    public function cities(Request $request)
+    {
+        $cities = $this->econt->getCities();
+
+        if ($request->has('q') && $request->q) {
+            $cities = Arr::where($cities, function ($value, $key) use ($request) {
+                return Str::contains(Str::lower($value['name']), Str::lower($request->q)) || Str::contains(Str::lower($value['nameEn']), Str::lower($request->q));
+            });
+        }
+
+        return EcontCityResource::collection($cities);
+    }
+
+    public function offices(Request $request)
+    {
+        $offices = $this->econt->getOffices($request->city_id);
+
+        if ($request->has('q') && $request->q) {
+            $offices = Arr::where($offices, function($value, $key) use ($request) {
+                return Str::contains(Str::lower($value['name']), Str::lower($request->q)) || Str::contains(Str::lower($value['nameEn']), Str::lower($request->q));
+            });
+        }
+
+        return EcontOfficeResource::collection($offices);
+    }
+
+    public function calculateDelivery(Request $request)
+    {
+        try {
+            if ($request->delivery_method == 'office') {
+                $offices = $this->econt->getOffices($request->city_id);
+                $offices = Arr::where($offices, function($value, $key) use ($request) {
+                    return $value['id'] == $request->office;
+                });
+
+                $office = $offices[array_keys($offices)[0]];
+                $city = $office['address']['city']['name'];
+                $postCode = $office['address']['city']['postCode'];
+                $street = $office['address']['street'];
+                $num = $office['address']['num'];
+                $quarter = $office['address']['quarter'];
+                $other = $office['address']['other'];
+            } else {
+                $city = $request->city;
+                $postCode = $request->post_code;
+                $street = $request->street;
+                $num = $request->building;
+                $quarter = $request->quarter;
+                $other = $request->other;
+            }
+
+            $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $request->weight);
+
+            if (!array_key_exists('label', $label)) {
+                // return error
+                $errorMsg = '';
+                while (!empty($label)) {
+                    if (array_key_exists('message', $label)) {
+                        $errorMsg .= $label['message'];
+                    }
+                    if (!empty($label['innerErrors'])) {
+                        $label = $label['innerErrors'][0];
+                    } else {
+                        $label = [];
+                    }
+                }
+
+                return response()->json(['success' => false, 'message' => trim($errorMsg)]);
+            }
+
+            if (count($label['label']['services'])) {
+                return response()->json(['success' => true, 'price' => priceFormat($label['label']['services'][0]['price'])]);
+            }
+
+            return response()->json(['success' => false, 'message' => 'Невалиден label', 'label_info' => $label]);
+        } catch (\Exception $exception) {
+            return response()->json(['success' => false, 'message' => $exception->getMessage()]);
+        }
+
+    }
+}
