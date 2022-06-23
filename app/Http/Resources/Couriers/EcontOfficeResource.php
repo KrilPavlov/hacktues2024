@@ -15,7 +15,7 @@ class EcontOfficeResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => $this['id'],
+            'id' => $this['code'],
             'text' => $this['name'] . ' - ' . $this['address']['fullAddress'],
             'address' => $this['address']
         ];
