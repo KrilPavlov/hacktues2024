@@ -172,9 +172,10 @@
                             <template v-if="is_delivery_econt_to_office">
                                 <h3>Данни за доставка</h3>
                                 <input type="hidden" name="address" id="office-text">
+                                <input type="hidden" name="office" id="office-code" :value="office_code">
                                 <div class="form-con mb-5">
                                     <div class="select-container n-aft">
-                                        <select id="office" data-ajax-url="{{ route('econt.offices') }}" name="office">
+                                        <select id="office" data-ajax-url="{{ route('econt.offices') }}" name="office_id">
                                             <option value="" selected disabled hidden>Избери офис</option>
                                         </select>
                                     </div>

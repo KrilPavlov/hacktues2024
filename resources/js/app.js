@@ -148,6 +148,7 @@ const checkout_cart = new Vue({
         comp: '',
         free: 0,
         office: null,
+        office_code: null,
         city: null,
         delivery_price: null,
         delivery_method_object: null,
@@ -301,6 +302,9 @@ const checkout_cart = new Vue({
 
                     $('#office-text').val(data.text)
                     app.office = data.id
+                    if (data.code) {
+                        app.office_code = data.code
+                    }
                 })
             })
         },
