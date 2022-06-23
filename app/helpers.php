@@ -64,3 +64,5 @@ function removeVat($price) {
 function priceFormat($price) {
     return number_format(round($price, 2), 2, '.', '');
 }
+
+funcion
