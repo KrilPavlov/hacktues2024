@@ -214,15 +214,6 @@ const checkout_cart = new Vue({
                 this.calculateSpeedyOfficeDelivery(newv)
             }
         },
-        city: function(newv, oldv) {
-            if (this.address_filled) {
-                if (this.is_delivery_econt_to_address) {
-                    this.calculateEcontAddressDelivery()
-                } else if (this.is_delivery_speedy_to_address) {
-                    this.calculateSpeedyAddressDelivery()
-                }
-            }
-        },
         selected_delivery_method: function(newv, oldv) {
             this.delivery_price = null
             this.destroyOfficeSelect()
