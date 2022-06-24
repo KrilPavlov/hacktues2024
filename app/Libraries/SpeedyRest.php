@@ -21,13 +21,14 @@ class SpeedyRest
         $this->countryId = 100;
     }
 
-    public function cities($query)
+    public function cities($query, $region = null)
     {
         $response = Http::post($this->base_url.'/location/site', [
             'userName' => $this->user,
             'password' => $this->pass,
             'countryId' => $this->countryId,
-            'name' => $query
+            'name' => $query,
+            'region' => $region
         ]);
 
         return $response->json()['sites'];

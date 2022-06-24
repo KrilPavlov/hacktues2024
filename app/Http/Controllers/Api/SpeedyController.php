@@ -29,7 +29,7 @@ class SpeedyController extends Controller
 
     public function cities(Request $request)
     {
-        return SpeedySiteResource::collection($this->speedy->cities($request->q));
+        return SpeedySiteResource::collection($this->speedy->cities($request->q, $request->region));
     }
 
     public function offices(Request $request)
