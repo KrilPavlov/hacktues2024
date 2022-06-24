@@ -322,8 +322,23 @@ const checkout_cart = new Vue({
                 allowClear: true,
                 placeholder: 'Изберете град',
                 language: "bg",
+                minimumInputLength: 2,
                 ajax: {
                     type: "POST",
+                    data: function (params) {
+                        let region = null
+                        if ($('#state option:selected').val()) {
+                            region = $('#state option:selected').text()
+                        }
+
+                        var query = {
+                            q: params.term,
+                            region: region
+                        }
+
+                        // Query parameters will be ?search=[term]&type=public
+                        return query;
+                    },
                     processResults: function (data) {
                         return {
                             results: $.map(data.data, function (item) {
@@ -335,6 +350,14 @@ const checkout_cart = new Vue({
                         };
                     },
                     delay: 500
+                },
+                language: {
+                    // You can find all of the options in the language files provided in the
+                    // build. They all must be functions that return the string that should be
+                    // displayed.
+                    inputTooShort: function () {
+                        return "Моля въведете 2 или повече символа";
+                    }
                 }
             });
 
