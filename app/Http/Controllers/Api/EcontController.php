@@ -41,7 +41,7 @@ class EcontController extends Controller
 
         if ($request->has('q') && $request->q) {
             $offices = Arr::where($offices, function($value, $key) use ($request) {
-                return Str::contains(Str::lower($value['name']), Str::lower($request->q)) || Str::contains(Str::lower($value['nameEn']), Str::lower($request->q));
+                return Str::contains(Str::lower($value['name']), Str::lower($request->q)) || Str::contains(Str::lower($value['nameEn']), Str::lower($request->q)) || Str::contains(Str::lower($value['address']['fullAddress']), Str::lower($request->q));
             });
         }
 
