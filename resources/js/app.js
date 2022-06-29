@@ -395,8 +395,18 @@ const checkout_cart = new Vue({
                 office: office,
                 delivery_method: 'office'
             }).then(function (response) {
-                app.delivery_price = parseFloat(response.data.price)
-                app.$set(app.delivery_method_object, 'price', parseFloat(response.data.price))
+                if (response.data.success) {
+                    app.delivery_price = parseFloat(response.data.price)
+                    app.$set(app.delivery_method_object, 'price', parseFloat(response.data.price))
+                } else {
+                    app.$toastr.Add({
+                        name: 'delivery_calc_fail',
+                        title: response.data.message,
+                        msg: '',
+                        position: 'toast-top-center',
+                        type: 'error'
+                    });
+                }
             }).catch(function (err) {
                 console.log(err)
             })
