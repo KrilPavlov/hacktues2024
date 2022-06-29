@@ -105,7 +105,7 @@ class Econt
             ],
             'mode' => 'calculate'
         ];
-
+        
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url.'Shipments/LabelService.createLabel.json', $data);
 
         return $response->json();
