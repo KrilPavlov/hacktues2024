@@ -3,7 +3,7 @@
     <div id="content" class="content">
         <div class="show">
             <strong>Продукта: </strong>
-            @foreach($showOptions as $showOption)
+            @foreach($showOptions ?? '' as $showOption)
                 <a dir="{{ $showOption }}" class="shows {{ $showOption == $show ? 'select' : '' }}">{{ $showOption }}</a>
             @endforeach
         </div>

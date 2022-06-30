@@ -6,7 +6,6 @@ $.ajaxSetup({
 
 $(document).ready(function () {
 
-
   let header = $('header');
   let headerHight = header.css('height')
   $("main").css("padding-top", headerHight);
@@ -280,11 +279,21 @@ $('#brand').on('change', function() {
     $("a.forgot").length > 0 && $(document).on("click", "a.forgot", function () {
       $("#forgot").is(":hidden") && ($("#forgot").animate({ height: "toggle" }), $("a.forgot").animate({ opacity: 0 }))
     })
+    
+    $("a.forgot-b2b").length > 0 && $(document).on("click", "a.forgot-b2b", function () {
+      $("#forgot-b2b").is(":hidden") && ($("#forgot-b2b").animate({ height: "toggle" }), $("a.forgot-b2b").animate({ opacity: 0 }))
+    })
 
   $("a.regist").on("click", function () {
     if ($("#registration").is(":hidden")) $("#registration").animate({ height: "toggle" })
     $(this).toggleClass('hide')
     $("a.acc").toggleClass('show')
+  })
+
+  $("a.regist-b2b").on("click", function () {
+    if ($("#registration-b2b").is(":hidden")) $("#registration-b2b").animate({ height: "toggle" })
+    $(this).toggleClass('hide')
+    $("a.acc-b2b").toggleClass('show')
   })
 
   // Social media links
@@ -513,9 +522,19 @@ $('#brand').on('change', function() {
       13 == a.which && sendLogin()
     })
   }
+  if ($("#lsend-b2b").length > 0) {
+    $(document).on("click", "#lsend", sendLogin)
+    $("#user, #pass").keypress(function (a) {
+      13 == a.which && sendLogin()
+    })
+  }
 
   if ($("#psend").length > 0) {
     $(document).on("click", "#psend", sendPassword);
+  }
+
+  if ($("#psend-b2b").length > 0) {
+    $(document).on("click", "#psend-b2b", sendPassword);
   }
 
   if ($("div.sigin a.button").length > 0) {

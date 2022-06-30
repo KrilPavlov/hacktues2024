@@ -4,6 +4,7 @@
 <!-- Custom CSS  -->
 <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
+<link rel="stylesheet" href="{{ asset('css/styleb2b.css') }}">
 
 <main class="cookie">
 	<section class="headline">
@@ -16,23 +17,32 @@
 					<li><a href="{{ route('login') }}">Профил</a>
 						<p></p>
 					</li>
-					<li><a href="{{ route('profile.orders') }}">Поръчки и връщания</a>
+					<li>
+                        <!-- <a href="{{ route('profile.orders') }}">Поръчки и връщания</a> -->
+                        <a href="{{ route('profile.orders') }}">Поръчки</a>
 						<p></p>
 					</li>
 					<li>Поръчка {{ $order->number }}</li>
 				</ul>
 			</span>
 		</div>
-		<span class="count">
+		<span class="count b2b">
 			<h1>
 				<strong>Вашите </strong>поръчки
-                <a id="print" onclick="window.print()" class="btn">разпечатай</a>
+			</h1>
+            <div>
                 @if(!empty($order->file))
                 <a href="{{ route('profile.orders.pdf', $order->number) }}" class="download">
                     <em></em>Запази като <strong>PDF</strong>
                 </a>
                 @endif
-			</h1>
+                <a id="print" onclick="window.print()" class="btn p-3">разпечатай</a>
+
+                <a type="button" class="btn-primary" data-toggle="modal" data-target="#exampleModal">
+                    Редактирай поръчката
+                </a>
+
+            </div>
 		</span>
 	</section>
 	<section class="page purchase">
@@ -175,11 +185,32 @@
 			<span class="total">
 				<strong>Обща сума</strong>{{ $order->getProductsTotal() }} лв.<br>
                 <strong>Доставка</strong>{{ number_format($order->deliveryRelation->price, 2) }} лв.<br>
-				<strong>ДДС 20% (включено)</strong>{{ number_format($order->getVat(), 2) }} лв.<br><br>
+				<strong>ДДС 20% (включено)</strong>{{ number_format($order->getVat(), 2) }} лв.<br>
+				<strong>20% отстъпка</strong>3.40 лв.<br><br>
 				<strong>Тотал</strong>{{ number_format($order->amount, 2) }} лв.
 			</span>
 			<div class="cleall"></div>
 		</span>
 	</section>
 </main>
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal-dialog" role="document">
+    <div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        ...
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+    </div>
+    </div>
+</div>
+</div>
 @endsection

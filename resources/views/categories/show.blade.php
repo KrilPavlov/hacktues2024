@@ -12,6 +12,8 @@
 <!-- Header css -->
 <link rel="stylesheet" href="{{ asset('css/category.css') }}">
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
+<link rel="stylesheet" href="{{ asset('css/styleb2b.css') }}">
+
 <main class="cookie">
 
     @if($category->children->count())
@@ -21,21 +23,21 @@
 			<span class="count">
 				<ul>
 					<li>
-                        <a href="{{ route('home') }}">Начало</a>
+							<a href="{{ route('home') }}">Начало</a>			
 						<p></p>
 					</li>
-                    @if($category->type != 1)
-                        <li>
-                            <a href="{{ route('types.show', $category->typeRelation->url) }}">{{ $category->typeRelation->name }}</a>
-                            <p></p>
-                        </li>
-                    @endif
-                    @foreach($category->getParents() as $parent)
-                        <li>
-                            <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
-                            <p></p>
-                        </li>
-                    @endforeach
+							@if($category->type != 1)
+									<li>
+											<a href="{{ route('types.show', $category->typeRelation->url) }}">{{ $category->typeRelation->name }}</a>
+											<p></p>
+									</li>
+							@endif
+							@foreach($category->getParents() as $parent)
+									<li>
+											<a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
+											<p></p>
+									</li>
+							@endforeach
 					<li>{{ $category->name }}</li>
 				</ul>
 			</span>
@@ -304,7 +306,10 @@
 				<a id="go" class="button">Филтрирай</a>
 			</aside>
 			<article>
-				@include('partials.products.sorting')
+
+				<!-- @include('partials.products.sorting') -->
+
+				@include('partials.products.sorting-b2b-products')
 
 				@foreach($items as $item)
                     @php

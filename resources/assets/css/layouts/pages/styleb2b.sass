@@ -1,0 +1,164 @@
+#favourite-b2b
+  #content
+    .order
+      padding: 10px 10px
+    .type
+      float: left
+      padding: 10px 20px
+      @media screen and ( max-width: 567px )
+        padding: 10px
+    .btn-cont
+      float: right
+      @media screen and ( max-width: 992px )
+        margin-top: 2rem
+        width: 100%
+        display: grid
+      a 
+        font-size: 1.2rem
+        svg
+          width: 1.5rem
+          height: 1.5rem
+          margin-right: 1rem
+  .filters
+    #scount
+      margin: 0 0 0
+
+.b2b-login
+  float: left
+  margin: 8rem 0rem
+  .login.b2b
+    margin-right: 12rem
+    @media screen and ( max-width: 992px )
+      margin-right: 0rem
+      margin-bottom: 4rem
+
+#checkout-form.b2b
+  section.headline
+    padding: 0 !important
+  .basket
+    .items-container
+      max-height: 72rem
+
+span.count.b2b
+  display: flex 
+  align-items: center
+  justify-content: space-between
+  @media screen and ( max-width: 567px )
+    flex-direction: column
+    align-items: baseline
+  h1 
+    margin-top: 1rem !important
+  #print
+    font-family: "OpenSansLight" !important
+    font-size: 12px
+    border-radius: 0 !important
+    background-color: #ffba07
+    color: #000
+    text-transform: lowercase
+    line-height: 12px
+    padding: 2px 15px 5px
+    margin: 0 10px 0 0
+    height: 30px
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    transition: all 0.3s
+    @media screen and ( max-width: 567px )
+      margin: 10px 10px 10px 0
+    &:hover
+      color: #000 !important
+      background-color: darken(#ffba07,5%) !important
+  .btn-primary
+    font-family: "OpenSansLight" !important
+    font-size: 12px
+    border-radius: 0 !important
+    background-color: #C50026
+    text-transform: lowercase
+    line-height: 12px
+    padding: 2px 15px 5px
+    margin: 0 10px 0 0
+    height: 30px
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    color: #ffffff !important
+    transition: all 0.3s
+    @media screen and ( max-width: 567px )
+      margin: 10px 10px 10px 0 
+    &:hover
+      background-color: darken( #C50026, 10% ) !important
+  .download
+    font-family: "OpenSansLight"
+    font-size: 12px
+    color: #666
+    text-decoration: none
+    text-transform: lowercase
+    line-height: 16px
+    padding: 0 15px 3px
+    margin: 15px 0 0
+    em 
+      width: 16px
+      height: 16px
+      display: inline-block
+      background-image: url(https://maxauto24.com/Images/Icons/all.png)
+      background-position: -249px -111px
+      background-repeat: no-repeat
+      vertical-align: middle
+      padding: 0
+      margin: 0 5px 0 0
+    strong
+      font-family: "OpenSansSemiBold"
+      color: #252525
+      text-decoration: none
+      font-weight: 400
+.filters.b2b
+  .type 
+    @media screen and ( max-width: 992px )
+      float: left
+      padding: 0 10px 20px 10px
+  .switch 
+    display: inline-flex
+    align-items: flex-end
+    @media screen and ( max-width: 992px )
+      padding: 1rem
+    label
+      font-size: 1.2rem
+      margin-bottom: 0.6rem
+      font-weight: 400 !important
+      &.active 
+        color: #C50026
+        font-family: "OpenSansBold"
+  .switch input[type=checkbox]
+    height: 0
+    width: 0
+    border: none
+    visibility: hidden
+  .switch input[type=checkbox]:checked + label.toggle::after 
+    left: calc(100% - 3px)
+    transform: translateY(-52%) translateX(-100%)
+  .switch label.toggle
+    cursor: pointer
+    width: 30px
+    height: 15px
+    background: #E6E6E6
+    display: block
+    border-radius: 24px
+    position: relative
+    transform: translateY(-50%)
+    margin-bottom: 0
+    margin-left: 1rem 
+    margin-right: 1rem
+  .switch label.toggle::after
+    content: ""
+    position: absolute
+    top: 50%
+    left: 3px
+    width: 12px
+    height: 12px
+    background: #C50026
+    border-radius: 16px
+    transition: 0.3s
+    transform: translateY(-52%)
+
+
+    

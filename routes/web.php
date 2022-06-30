@@ -10,6 +10,7 @@ use App\Http\Controllers\BoricaController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CheckoutControllerb2b;
 use App\Http\Controllers\CompatabilityController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Data\BrandController;
@@ -17,6 +18,7 @@ use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\FavoriteControllerb2b;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
@@ -96,6 +98,21 @@ Route::post('/profil/adresi', [AddressController::class, 'store'])->name('profil
 Route::get('/profil/adresi/redaktiray/{type}/{address}', [AddressController::class, 'edit'])->name('profile.address.edit');
 Route::put('/profil/adresi/redaktiray/{type}/{address}', [AddressController::class, 'update'])->name('profile.address.update');
 Route::delete('/profil/adresi/delete/{type}/{address}', [AddressController::class, 'destroy'])->name('profile.address.destroy');
+
+
+// b2b Links
+
+Route::get('/profil-b2b', function () {
+    return view('auth.profile-b2b');
+})->name('profile-b2b');
+
+Route::get('/lyubimi-b2b', [FavoriteControllerb2b::class, 'index'])->name('favorite-b2b');
+
+Route::get('/obshti-usloviya-b2b', function () {
+    return view('infoPages.terms-b2b');
+})->name('terms-b2b');
+
+Route::get('/porachvane-b2b', [CheckoutControllerb2b::class, 'index'])->name('checkout-b2b');
 
 Route::get('/garage', function () {
     return view('auth.garage ');

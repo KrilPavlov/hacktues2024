@@ -68,4 +68,16 @@ $(document).ready(function() {
     }
 })
 
+$(document).ready(function () {
+    $('input#b2b-price').on('change', function() {
+
+        if ($(this).is(':checked')) { 
+            $('.price').removeClass("active")
+            $('.b2b-price').addClass("active")
+          } else {
+            $('.price').addClass("active")
+            $('.b2b-price').removeClass("active")
+          }
+        })
+    })
 
