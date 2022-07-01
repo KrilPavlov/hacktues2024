@@ -58,12 +58,8 @@ class EcontController extends Controller
                 });
 
                 $office = $offices[array_keys($offices)[0]];
-                $city = $office['address']['city']['name'];
-                $postCode = $office['address']['city']['postCode'];
-                $street = $office['address']['street'];
-                $num = $office['address']['num'];
-                $quarter = $office['address']['quarter'];
-                $other = $office['address']['other'];
+
+                $label = $this->econt->claculateDeliveryOffice($office['code'], $request->weight);
             } else {
                 $city = $request->city;
                 $postCode = $request->post_code;
@@ -71,9 +67,9 @@ class EcontController extends Controller
                 $num = $request->building;
                 $quarter = $request->quarter;
                 $other = $request->other;
-            }
 
-            $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $request->weight);
+                $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $request->weight);
+            }
 
             if (!array_key_exists('label', $label)) {
                 // return error
