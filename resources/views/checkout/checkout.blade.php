@@ -14,7 +14,7 @@
     <script>
         $(document).ready(function() {
             $('#submit-form-btn').on('click', function (e) {
-                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '') {
+                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '' && $('#delivery-price-input').val() != null) {
                     e.preventDefault();
                     this.disabled = true;
                     this.form.submit();
@@ -23,7 +23,7 @@
                 }
             });
             $('#submit-form-btn-mobile').on('click', function (e) {
-                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '') {
+                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '' && $('#delivery-price-input').val() != null) {
                     e.preventDefault();
                     this.disabled = true;
                     this.form.submit();
@@ -58,7 +58,7 @@
     <section id="checkout-form">
         <form action="{{ route('checkout.store') }}" method="POST" id="ch-form">
             @csrf
-            <input type="hidden" name="delivery_price" v-model="delivery_price">
+            <input type="hidden" name="delivery_price" id="delivery-price-input" v-model="delivery_price">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8">
