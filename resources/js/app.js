@@ -397,7 +397,7 @@ const checkout_cart = new Vue({
             axios.post('/econt/delivery', {
                 weight: this.weight,
                 office: office,
-                office_code: office_code,
+                office_code: this.office_code,
                 delivery_method: 'office'
             }).then(function (response) {
                 if (response.data.success) {
