@@ -90,7 +90,7 @@ class EcontController extends Controller
 
             if (count($label['label']['services'])) {
                 $price = $label['label']['services'][0]['price'];
-                return response()->json(['success' => true, 'price' => priceFormat($price / 1.2)]);
+                return response()->json(['success' => true, 'price' => priceFormat($price / 1.4)]);
             }
 
             return response()->json(['success' => false, 'message' => 'Невалиден label', 'label_info' => $label]);
