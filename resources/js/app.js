@@ -506,8 +506,6 @@ const checkout_cart = new Vue({
 
                 return
             }
-
-            $('#ch-form').submit()
         }
     }
 })
