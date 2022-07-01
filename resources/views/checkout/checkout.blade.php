@@ -14,7 +14,7 @@
     <script>
         $(document).ready(function() {
             $('#submit-form-btn').on('click', function (e) {
-                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '' && $('#delivery-price-input').val() != null) {
+                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '' && $('#delivery-price-input').val() != '') {
                     e.preventDefault();
                     this.disabled = true;
                     this.form.submit();
@@ -23,7 +23,7 @@
                 }
             });
             $('#submit-form-btn-mobile').on('click', function (e) {
-                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '' && $('#delivery-price-input').val() != null) {
+                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '' && $('#delivery-price-input').val() != '') {
                     e.preventDefault();
                     this.disabled = true;
                     this.form.submit();
