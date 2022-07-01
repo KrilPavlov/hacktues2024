@@ -734,6 +734,7 @@ section.page em {
 
 section.page tr a {
   display: flex;
+  font-size: 1.2rem;
 }
 
 section.page tr span {

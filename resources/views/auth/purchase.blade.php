@@ -38,7 +38,8 @@
                 @endif
                 <a id="print" onclick="window.print()" class="btn p-3">разпечатай</a>
 
-                <a type="button" class="btn-primary" data-toggle="modal" data-target="#exampleModal">
+				<!-- B2B customers -->
+                <a type="button" class="btn-primary" data-toggle="modal" data-target="#orders-editing">
                     Редактирай поръчката
                 </a>
 
@@ -186,6 +187,7 @@
 				<strong>Обща сума</strong>{{ $order->getProductsTotal() }} лв.<br>
                 <strong>Доставка</strong>{{ number_format($order->deliveryRelation->price, 2) }} лв.<br>
 				<strong>ДДС 20% (включено)</strong>{{ number_format($order->getVat(), 2) }} лв.<br>
+				<!-- B2B customers -->
 				<strong>20% отстъпка</strong>3.40 лв.<br><br>
 				<strong>Тотал</strong>{{ number_format($order->amount, 2) }} лв.
 			</span>
@@ -194,21 +196,20 @@
 	</section>
 </main>
 <!-- Modal -->
-<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal" id="orders-editing" tabindex="-1" role="dialog" aria-labelledby="еditing" aria-hidden="true">
 <div class="modal-dialog" role="document">
     <div class="modal-content">
     <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+        <h5 class="modal-title">РЕДАКЦИЯ НА ПОРЪЧКАТА</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
         <span aria-hidden="true">&times;</span>
         </button>
     </div>
     <div class="modal-body">
-        ...
-    </div>
-    <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
+    <form action="">
+        <textarea name="" id="" cols="30" rows="10" placeholder="Напишете Вашите промени по поръчката тук (напр.: Смяна на кол. на продукт)"></textarea>
+        <button class="primary-btn" type="submit">Изпрати</button>
+    </form>
     </div>
     </div>
 </div>

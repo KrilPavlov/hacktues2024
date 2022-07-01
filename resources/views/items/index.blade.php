@@ -204,8 +204,10 @@
 			</aside>
 			<article>
 
-				<!-- @include('partials.products.sorting') -->
-
+                <!-- Normal customers -->
+                <!-- @include('partials.products.sorting') -->
+                
+				<!-- B2B customers -->
 				@include('partials.products.sorting-b2b-products')
 
                 @foreach($items as $item)

@@ -114,6 +114,12 @@ Route::get('/obshti-usloviya-b2b', function () {
 
 Route::get('/porachvane-b2b', [CheckoutControllerb2b::class, 'index'])->name('checkout-b2b');
 
+Route::get('/documenti', function () {
+    return view('auth.documents');
+})->name('documenti');
+
+// b2b Links end
+
 Route::get('/garage', function () {
     return view('auth.garage ');
 })->name('garage');

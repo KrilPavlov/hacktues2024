@@ -48,7 +48,7 @@
 						<td align="center" valign="middle" class="trc5"><span style="color:{{ $order->statusRelation->color }}">{{ $order->statusRelation->name }}</span></td>
 						<td align="center" valign="middle" class="trc6">
                             <a href="{{ route('profile.orders.show', $order->number) }}">
-								<p></p><em>разгледай</em>
+								<p></p>разгледай
 							</a>
                         </td>
 					</tr>

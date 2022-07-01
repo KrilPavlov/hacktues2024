@@ -144,6 +144,207 @@ span.count.b2b .download strong {
   font-weight: 400;
 }
 
+#orders-editing .modal-dialog {
+  width: 700px;
+  max-width: 700px;
+  top: 10rem;
+  width: auto;
+}
+#orders-editing .modal-content {
+  border-radius: 0;
+  padding: 0 1.5rem;
+}
+#orders-editing .modal-header {
+  justify-content: flex-start;
+  border-bottom: none;
+  margin-top: 1.5rem;
+}
+#orders-editing .modal-header h5 {
+  font-family: "OpenSans", sans-serif !important;
+}
+#orders-editing .modal-header .close {
+  top: 1.5rem;
+  right: 3.5rem;
+}
+#orders-editing .modal-header .close span {
+  display: none;
+}
+#orders-editing .modal-header .close:before, #orders-editing .modal-header .close:after {
+  height: 3rem;
+  width: 0.3rem;
+}
+#orders-editing .modal-body form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#orders-editing .modal-body form textarea {
+  background-color: #fff !important;
+  border: 1px solid #C50026;
+  height: 25rem;
+}
+#orders-editing .modal-body button {
+  border: none;
+  width: 28rem;
+  height: 5rem;
+  margin: 1rem;
+}
+
+@media screen and (max-width: 567px) {
+  #products-app a.like {
+    text-align: left;
+  }
+}
+#products-app a.like svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: 0.5rem;
+}
+@media screen and (max-width: 567px) {
+  #products-app a.share {
+    text-align: left;
+  }
+}
+#products-app .rside .price {
+  height: 5rem;
+}
+@media screen and (max-width: 567px) {
+  #products-app .rside .price {
+    height: auto;
+  }
+}
+#products-app .rside .price .toggle-btn {
+  float: left !important;
+  font-size: 2rem;
+  margin: 0 1rem;
+}
+#products-app .rside .price .toggle-btn svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+#products-app .rside .price span {
+  width: auto;
+}
+#products-app .rside .price .discount {
+  margin-left: 2.5rem;
+}
+@media screen and (max-width: 567px) {
+  #products-app .rside .price .discount {
+    margin-left: 0rem;
+  }
+}
+#products-app .action {
+  display: flex;
+  align-items: center;
+}
+@media screen and (max-width: 567px) {
+  #products-app .action {
+    flex-direction: column;
+    align-items: baseline;
+  }
+}
+#products-app .action p {
+  color: #C50026;
+  margin-right: 2.5rem;
+}
+@media screen and (max-width: 567px) {
+  #products-app .action p {
+    margin-bottom: 1rem !important;
+  }
+}
+#products-app #buy, #products-app #call {
+  height: 5rem;
+  line-height: 50px;
+  border-radius: 0;
+}
+@media screen and (max-width: 567px) {
+  #products-app #buy, #products-app #call {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 567px) {
+  #products-app #call {
+    margin-bottom: 2rem !important;
+  }
+}
+#products-app .input-cont {
+  display: flex;
+  margin-right: 1.5rem;
+}
+#products-app .input-cont input {
+  width: 5rem;
+  height: 5rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.6rem;
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  border-color: #fff;
+  border: 1px solid #707070;
+}
+#products-app .input-cont a {
+  background-color: #fff;
+  border: 1px solid #C50026;
+  width: 3rem;
+  height: 5rem;
+  border-radius: 0;
+  margin-right: 0;
+}
+#products-app .input-cont .btn-minus {
+  background-color: #C50026;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+}
+#products-app .input-cont .btn-minus span {
+  font-size: 1.8rem;
+  color: #fff;
+  font-weight: 500;
+}
+#products-app .input-cont .btn-plus {
+  background-color: #C50026;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+}
+#products-app .input-cont .btn-plus span {
+  font-size: 1.8rem;
+  color: #fff;
+  font-weight: 500;
+}
+
+#documents section.page .order {
+  display: flex;
+  align-items: center;
+  margin-top: 3rem;
+}
+#documents section.page .order .slct {
+  width: 14rem;
+  margin-left: 1rem;
+  margin-bottom: 0;
+}
+#documents section.page .trc5 {
+  width: 15rem;
+  text-align: left;
+}
+#documents section.page .trc5 span.paid {
+  color: #49F530;
+}
+#documents section.page .trc5 span.not-paid {
+  color: #FB0015;
+}
+#documents section.page .trc6.download-btn {
+  height: 5.2rem;
+  display: flex;
+  align-items: center;
+}
+#documents section.page .trc6.download-btn a svg {
+  margin-right: 1rem;
+}
+
 @media screen and (max-width: 992px) {
   .filters.b2b .type {
     float: left;
