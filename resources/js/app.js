@@ -495,16 +495,30 @@ const checkout_cart = new Vue({
             })
         },
         submitForm: function() {
-            if (!this.address_filled) {
-                this.$toastr.Add({
-                    name: 'delivery_price_missing',
-                    title: 'Моля попълнете валиден адрес, за да се калкулира цена за доставка',
-                    msg: '',
-                    position: 'toast-top-center',
-                    type: 'error'
-                });
+            if (this.is_delivery_speedy_to_address || this.is_delivery_econt_to_address) {
+                if (!this.address_filled) {
+                    this.$toastr.Add({
+                        name: 'delivery_price_missing',
+                        title: 'Моля попълнете валиден адрес, за да се калкулира цена за доставка',
+                        msg: '',
+                        position: 'toast-top-center',
+                        type: 'error'
+                    });
 
-                return
+                    return
+                }
+            } else {
+                if (!this.office) {
+                    this.$toastr.Add({
+                        name: 'delivery_price_missing',
+                        title: 'Моля изберете офис, за да се калкулира цена за доставка',
+                        msg: '',
+                        position: 'toast-top-center',
+                        type: 'error'
+                    });
+
+                    return
+                }
             }
         }
     }

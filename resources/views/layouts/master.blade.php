@@ -143,7 +143,7 @@
     @stack('scripts')
 
     <!-- Main vue -->
-    <script src="{{ asset('js/app.js?v=3.1') }}"></script>
+    <script src="{{ asset('js/app.js?v=3.2') }}"></script>
     @stack('vue-scripts')
 
     <script>
