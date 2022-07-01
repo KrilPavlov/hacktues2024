@@ -253,7 +253,7 @@ class CheckoutController extends Controller
             $borica->setBackRef(route('borica-pay'));
             $borica->setOrder(str_pad($order->id, 6, 0, STR_PAD_LEFT));
             $borica->setDescription('Поръчка номер ' . $order->number);
-            $borica->setEmail('amiladinov@weband.bg');
+            $borica->setEmail('dev@weband.bg');
             $data = $borica->getData(1);
 
 //            return view('checkout.borica_process', compact('data'));

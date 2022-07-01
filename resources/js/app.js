@@ -197,6 +197,10 @@ const checkout_cart = new Vue({
             return this.is_delivery_to_address && this.selected_delivery_method_object.courier == '1'
         },
         address_filled: function() {
+            if (this.is_delivery_speedy_to_address) {
+                return (this.place != null && this.place != '')
+            }
+
             return (this.postCode != null && this.postCode != '') && (this.addr != null && this.addr != '') && (this.place != null && this.place != '')
         },
         address_string: function() {
@@ -393,6 +397,7 @@ const checkout_cart = new Vue({
             axios.post('/econt/delivery', {
                 weight: this.weight,
                 office: office,
+                office_code: office_code,
                 delivery_method: 'office'
             }).then(function (response) {
                 if (response.data.success) {
@@ -488,6 +493,21 @@ const checkout_cart = new Vue({
             }).catch(function (err) {
                 console.log(err)
             })
+        },
+        submitForm: function() {
+            if (!this.address_filled) {
+                this.$toastr.Add({
+                    name: 'delivery_price_missing',
+                    title: 'Моля попълнете валиден адрес, за да се калкулира цена за доставка',
+                    msg: '',
+                    position: 'toast-top-center',
+                    type: 'error'
+                });
+
+                return
+            }
+
+            $('#ch-form').submit()
         }
     }
 })
