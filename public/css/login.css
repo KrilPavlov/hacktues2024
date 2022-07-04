@@ -232,7 +232,7 @@ label.accept a {
   display: block !important;
 }
 
-#lresult, #sresult, #fresult {
+#lresult, #sresult, #sresult-b2b, #fresult {
   display: block;
   margin: 2rem 0;
   font-size: 1.2rem;
@@ -242,7 +242,7 @@ label.accept a {
   align-items: center;
 }
 
-#sresult {
+#sresult, #sresult-b2b {
   margin: 1rem 0 0 0 i !important;
 }
 

@@ -89,20 +89,20 @@
 					<div class="h3">ЗАЯВКА ЗА РЕГИСТРАЦИЯ В B2B</div>Създавайки акаунт в нашия сайт, Вие ще можете да поръчвате по-бързо запазвайки Вашите лични данни и данните Ви за доставка на поръчаните продукти, данни за фактуриране, харесани от Вас продукти, а също така ще може да проследявате поръчките си и тяхното състояние.<br>
 					<div id="registration-b2b" class="registration-b2b">
 						<div class="h4">Създай персонален акаунт</div>Въведените данни ще бъдат запазени във Вашия акаунт за да улеснят бъдещите Ви покупки в нашия сайт.<br><br>
-						<input type="text" id="name" placeholder="Вашето име">
-						<input type="text" id="mail" placeholder="E-mail">
-						<input type="text" id="phone" placeholder="Телефон"><br>
-						<input type="password" id="password" placeholder="Парола">
-						<input type="password" id="again" placeholder="Повтори паролата">
-						<div class="checkbox"><input type="checkbox" id="subscrib" name="check"><label for="subscrib"></label></div><label for="subscrib" class="txt">Запиши се за e-бюлетина ни</label>
+						<input type="text" id="name-b2b" placeholder="Вашето име">
+						<input type="text" id="mail-b2b" placeholder="E-mail">
+						<input type="text" id="phone-b2b" placeholder="Телефон"><br>
+						<input type="password" id="password-b2b" placeholder="Парола">
+						<input type="password" id="again-b2b" placeholder="Повтори паролата">
+						<div class="checkbox"><input type="checkbox" id="subscrib-b2b" name="check"><label for="subscrib-b2b"></label></div><label for="subscrib-b2b" class="txt">Запиши се за e-бюлетина ни</label>
 						<div class="cleall"></div><br>
-						<div class="checkbox"><input type="checkbox" id="accept" name="check"><label for="accept"></label></div>
-						<label class="accept" for="accept">Прочетох и приемам <a href="{{ route('terms') }}">Общи условия</a>, <a href="{{ route('cookies') }}">Бисквитки</a> и <a href="{{ route('privacy_policy') }}">Политика на поверителност</a></label>
+						<div class="checkbox"><input type="checkbox" id="accept-b2b" name="check"><label for="accept-b2b"></label></div>
+						<label class="accept" for="accept-b2b">Прочетох и приемам <a href="{{ route('terms') }}">Общи условия</a>, <a href="{{ route('cookies') }}">Бисквитки</a> и <a href="{{ route('privacy_policy') }}">Политика на поверителност</a></label>
 						<div class="clear"></div><br>
 						<strong id="code">Код за сигурност: </strong>
 						<div class="g-recaptcha mt-3" data-sitekey="{{ config('website.captcha_key') }}"></div>
 					</div>
-					<span id="sresult"></span>
+					<span id="sresult-b2b"></span>
 					<a class="button regist-b2b ">ЗАЯВИ</a>
 					<a class="button acc-b2b">ЗАЯВИ</a>
 				</div>
