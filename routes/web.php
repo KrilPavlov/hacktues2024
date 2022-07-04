@@ -33,6 +33,10 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\B2B\LoginController as B2bLoginController;
+use App\Http\Controllers\B2B\RegisterController as B2bRegisterController;
+use App\Http\Controllers\B2B\ProfileController as B2bProfileController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -117,6 +121,10 @@ Route::get('/documenti', function () {
 })->name('documenti');
 
 Route::get('/checkout-b2b', [CheckoutControllerb2b::class, 'index'])->name('checkout-b2b');
+
+Route::post('/b2b/login', [B2bLoginController::class, 'login'])->name('b2b.login');
+Route::post('/b2b/register', [B2bRegisterController::class, 'register'])->name('b2b.register');
+Route::get('/za-turgovci', [B2bProfileController::class, 'profile'])->name('b2b.profile');
 
 // b2b Links end
 

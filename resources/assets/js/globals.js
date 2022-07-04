@@ -279,7 +279,7 @@ $('#brand').on('change', function() {
     $("a.forgot").length > 0 && $(document).on("click", "a.forgot", function () {
       $("#forgot").is(":hidden") && ($("#forgot").animate({ height: "toggle" }), $("a.forgot").animate({ opacity: 0 }))
     })
-    
+
     $("a.forgot-b2b").length > 0 && $(document).on("click", "a.forgot-b2b", function () {
       $("#forgot-b2b").is(":hidden") && ($("#forgot-b2b").animate({ height: "toggle" }), $("a.forgot-b2b").animate({ opacity: 0 }))
     })
@@ -523,9 +523,9 @@ $('#brand').on('change', function() {
     })
   }
   if ($("#lsend-b2b").length > 0) {
-    $(document).on("click", "#lsend", sendLogin)
-    $("#user, #pass").keypress(function (a) {
-      13 == a.which && sendLogin()
+    $(document).on("click", "#lsend-b2b", sendLoginB2b)
+    $("#b2b-user, #b2b-pass").keypress(function (a) {
+      13 == a.which && sendLoginB2b()
     })
   }
 
@@ -632,6 +632,28 @@ $('#brand').on('change', function() {
       }))
   }
 
+    function sendLoginB2b() {
+        var a = !1, b = $("#b2b-user").val(), c = $("#b2b-pass").val();
+        "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#b2b-user").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length
+            ? (a = !0, $("#b2b-user").addClass("error")) : $("#b2b-user").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#b2b-pass").addClass("error")) : $("#b2b-pass").removeClass("error"),
+            a ? $("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f, \u043a\u043e\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!")
+                : ($("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041c\u043e\u043b\u044f \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."),
+                    $.ajax({
+                        url: siteDir + "b2b/login",
+                        type: "POST",
+                        data: { type: "Login", mail: b, pass: c },
+                        success: function (a) {
+                            if (a == 'success') {
+                                window.location.reload(!0)
+                            } else {
+                                $("#lresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
+                            }
+                        },
+                        error: function () {
+                            $("#lresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
+                        }
+                    }))
+    }
 
   function sendPassword() {
     "use strict";
