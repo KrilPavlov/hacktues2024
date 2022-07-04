@@ -404,3 +404,60 @@ span.count.b2b .download strong {
   transition: 0.3s;
   transform: translateY(-52%);
 }
+
+#checkout-form-b2b .purchase-details .sum, #checkout-form-b2b .purchase-details .vat {
+  margin-bottom: 1rem;
+}
+#checkout-form-b2b .purchase-details .checkbox-cont {
+  margin-top: 1.5rem;
+}
+#checkout-form-b2b .purchase-details .delivery-price div {
+  align-items: flex-start;
+}
+#checkout-form-b2b .invoice-b2b .labels {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+@media screen and (max-width: 567px) {
+  #checkout-form-b2b .invoice-b2b .labels {
+    flex-direction: column;
+  }
+}
+#checkout-form-b2b .invoice-b2b .label {
+  background-color: #fff;
+  padding: 1rem 2rem;
+  width: 49%;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+}
+@media screen and (max-width: 567px) {
+  #checkout-form-b2b .invoice-b2b .label {
+    width: 100%;
+  }
+}
+#checkout-form-b2b .invoice-b2b .label::before {
+  left: 2rem;
+  top: 2rem;
+}
+#checkout-form-b2b .invoice-b2b .label::after {
+  left: 2.3rem;
+  top: 1.4rem;
+}
+#checkout-form-b2b .invoice-b2b .label .invoice-label {
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+}
+#checkout-form-b2b .invoice-b2b .label p {
+  margin: 0.5rem 0;
+}
+#checkout-form-b2b .invoice-b2b .label p span {
+  font-family: "OpenSansBold";
+  margin-left: 0.3rem;
+}
+#checkout-form-b2b .invoice-b2b .label h5 {
+  margin-left: 3rem !important;
+  font-family: "OpenSansBold" !important;
+  text-align: left;
+}

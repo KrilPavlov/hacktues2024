@@ -168,7 +168,6 @@ const checkout_cart = new Vue({
             if (this.selected_delivery_method) {
                 return _.find(this.all_delivery_methods, ['id', this.selected_delivery_method])
             }
-
             return {}
         },
         final_price: function() {
@@ -498,10 +497,69 @@ const checkout_cart = new Vue({
     el: '#checkout-form-b2b',
     store: store,
     data: {
-        all_delivery_methods: [],
-        delivery_methods: [],
+        all_delivery_methods: [
+            {
+                courier:1,
+                free:0,
+                id:1,
+                name:"До склад Димитровград",
+                price:10,
+                time:"1-2",
+            },
+            {
+                courier:2,
+                free:0,
+                id:2,
+                name:"С куриер на фирма ПАОЛО",
+                price:50,
+                time:"1-2",
+            },
+            {
+                courier:2,
+                free:0,
+                id:2,
+                name:"С куриерска фирма",
+                price:100,
+                time:"1-2",
+            },
+            {
+                courier:4,
+                free:0,
+                id:4,
+                name:"До склад София",
+                price:200,
+                time:"1-2",
+            }
+        ],
+        delivery_methods: [
+            {
+                courier:1,
+                free:0,
+                id:1,
+                name:"До склад Димитровград",
+                price:10,
+                time:"1-2",
+            },
+            {
+                courier:2,
+                free:0,
+                id:2,
+                name:"С куриер на фирма ПАОЛО",
+                price:50,
+                time:"1-2",
+            },
+            {
+                courier:3,
+                free:0,
+                id:3,
+                name:"С куриерска фирма",
+                price:100,
+                time:"1-2",
+            }
+        ],
         selected_delivery_method: null,
         invoice: null,
+        wantInvoice: false,
         postCode: '',
         postCode2: '',
         addr: '',
@@ -526,9 +584,9 @@ const checkout_cart = new Vue({
         tax: function() {
             return this.$store.state.tax
         },
-        weight: function() {
-            return this.$store.state.weight
-        },
+        // weight: function() {
+        //     return this.$store.state.weight
+        // },
         selected_delivery_method_object: function() {
             if (this.selected_delivery_method) {
                 return _.find(this.all_delivery_methods, ['id', this.selected_delivery_method])
@@ -546,32 +604,11 @@ const checkout_cart = new Vue({
 
             return total
         },
-        is_delivery_to_address: function() {
-            return this.selected_delivery_method_object.type == '0'
-        },
-        is_delivery_speedy_to_office: function() {
-            return this.selected_delivery_method_object.type == '1' && this.selected_delivery_method_object.courier == '2'
-        },
-        is_delivery_speedy_to_address: function() {
-            return this.is_delivery_to_address && this.selected_delivery_method_object.courier == '2'
-        },
-        is_delivery_econt_to_office: function() {
-            return this.selected_delivery_method_object.type == '1' && this.selected_delivery_method_object.courier == '1'
-        },
-        is_delivery_econt_to_address: function() {
-            return this.is_delivery_to_address && this.selected_delivery_method_object.courier == '1'
-        },
-        address_filled: function() {
-            return (this.postCode != null && this.postCode != '') && (this.addr != null && this.addr != '') && (this.place != null && this.place != '')
-        },
-        address_string: function() {
-            return this.postCode + ' ' + this.addr + ' ' + this.place
-        }
     },
     watch: {
-        weight: function(newv, oldv) {
-            this.getDeliveryMethods()
-        },
+        // weight: function(newv, oldv) {
+        //     this.getDeliveryMethods()
+        // },
         office: function(newv, oldv) {
             if (this.is_delivery_econt_to_office) {
                 this.calculateEcontOfficeDelivery(newv)
@@ -581,8 +618,6 @@ const checkout_cart = new Vue({
         },
         selected_delivery_method: function(newv, oldv) {
             this.delivery_price = null
-            this.destroyOfficeSelect()
-            this.destroyCitySelect()
 
             if (this.address_filled) {
                 if (this.is_delivery_econt_to_address) {
@@ -598,8 +633,8 @@ const checkout_cart = new Vue({
             this.city = null
 
             this.$nextTick(() => {
-                this.initOfficeSelect(this.city)
-                this.initCitySelect()
+                // this.initOfficeSelect(this.city)
+                // this.initCitySelect()
             })
         },
         address_string: _.debounce(function() {
@@ -616,244 +651,33 @@ const checkout_cart = new Vue({
         }*/
     },
     created: function() {
-        this.getAllDeliveryMethods()
-        this.setFreeDelivery()
+        // this.getAllDeliveryMethods()
+        // this.setFreeDelivery()
     },
     methods: {
-        setFreeDelivery: function() {
-            this.free = document.getElementById('free_delivery').value
-        },
-        getAllDeliveryMethods: function() {
-            axios.get('/deliveries')
-                .then(res => {
-                    this.all_delivery_methods = res.data
-                })
-                .catch(err => {
-                    console.log(err)
-                })
-        },
-        getDeliveryMethods: function() {
-            axios.post('/porachvane/deliveries', {
-                weight: this.weight
-            })
-                .then(res => {
-                    this.delivery_methods = res.data
-                })
-                .catch(err => {
-                    console.log(err)
-                })
-        },
-        initOfficeSelect: function() {
-            let app = this
-
-            // this.destroyOfficeSelect()
-
-            this.$nextTick(() => {
-                console.log('init')
-                $('select#office').select2({
-                    allowClear: true,
-                    placeholder: 'Избери офис',
-                    language: "bg",
-                    ajax: {
-                        type: "POST",
-                        data: function(params) {
-                            return {
-                                q: params.term
-                            }
-                        },
-                        processResults: function (response) {
-                            return {
-                                results: response.data
-                            };
-                        },
-                        delay: 500
-                    },
-                });
-
-                $('select#office').on('select2:select', function(e) {
-                    let data = e.params.data
-
-                    $('#office-text').val(data.text)
-                    app.office = data.id
-                    if (data.code) {
-                        app.office_code = data.code
-                    }
-                })
-            })
-        },
-        destroyOfficeSelect: function() {
-            if ($('select#office').data('select2')) {
-                this.office = null
-                $('select#office').select2('destroy');
-                $('select#office').val('');
-            }
-        },
-        initCitySelect: function() {
-            let app = this
-
-            $('select#city').select2({
-                allowClear: true,
-                placeholder: 'Изберете град',
-                language: "bg",
-                minimumInputLength: 2,
-                ajax: {
-                    type: "POST",
-                    data: function (params) {
-                        let region = null
-                        if ($('#state option:selected').val()) {
-                            region = $('#state option:selected').text()
-                        }
-
-                        var query = {
-                            q: params.term,
-                            region: region
-                        }
-
-                        // Query parameters will be ?search=[term]&type=public
-                        return query;
-                    },
-                    processResults: function (data) {
-                        return {
-                            results: $.map(data.data, function (item) {
-                                return {
-                                    text: item.text,
-                                    id: item.id
-                                }
-                            })
-                        };
-                    },
-                    delay: 500
-                },
-                language: {
-                    // You can find all of the options in the language files provided in the
-                    // build. They all must be functions that return the string that should be
-                    // displayed.
-                    inputTooShort: function () {
-                        return "Моля въведете 2 или повече символа";
-                    }
-                }
-            });
-
-            $('select#city').on('select2:select', function(e) {
-                let data = e.params.data
-
-                app.city = data.id
-                app.place = data.text
-                app.region = data.region
-            })
-        },
-        destroyCitySelect: function() {
-            if ($('select#city').data('select2')) {
-                this.city = null
-
-                this.$nextTick(function() {
-                    $('select#city').val(null).trigger('change');
-                    $('select#city').select2('destroy');
-                })
-            }
-        },
-        calculateEcontOfficeDelivery: function(office) {
-            let app = this
-
-            axios.post('/econt/delivery', {
-                weight: this.weight,
-                office: office,
-                delivery_method: 'office'
-            }).then(function (response) {
-                if (response.data.success) {
-                    app.delivery_price = parseFloat(response.data.price)
-                    app.$set(app.delivery_method_object, 'price', parseFloat(response.data.price))
-                } else {
-                    app.$toastr.Add({
-                        name: 'delivery_calc_fail',
-                        title: response.data.message,
-                        msg: '',
-                        position: 'toast-top-center',
-                        type: 'error'
-                    });
-                }
-            }).catch(function (err) {
-                console.log(err)
-            })
-        },
-        calculateSpeedyOfficeDelivery: function(office) {
-            let app = this
-
-            axios.post('/speedy/delivery', {
-                weight: this.weight,
-                office: office,
-                amount: this.total,
-                delivery_method: 'office'
-            }).then(function (response) {
-                if (response.data.success) {
-                    app.delivery_price = parseFloat(response.data.price)
-                    app.$set(app.delivery_method_object, 'price', parseFloat(response.data.price))
-                } else {
-                    app.$toastr.Add({
-                        name: 'delivery_calc_fail',
-                        title: response.data.message,
-                        msg: '',
-                        position: 'toast-top-center',
-                        type: 'error'
-                    });
-                }
-            }).catch(function (err) {
-                console.log(err)
-            })
-        },
-        calculateEcontAddressDelivery: function() {
-            let app = this
-
-            axios.post('/econt/delivery', {
-                weight: this.weight,
-                delivery_method: 'address',
-                city: this.place,
-                post_code: this.postCode,
-                other: this.addr
-            }).then(function (response) {
-                if (response.data.success) {
-                    app.delivery_price = parseFloat(response.data.price)
-                    app.$set(app.delivery_method_object, 'price', parseFloat(response.data.price))
-                } else {
-                    app.$toastr.Add({
-                        name: 'delivery_calc_fail',
-                        title: response.data.message,
-                        msg: '',
-                        position: 'toast-top-center',
-                        type: 'error'
-                    });
-                }
-            }).catch(function (err) {
-                console.log(err)
-            })
-        },
-        calculateSpeedyAddressDelivery: function() {
-            let app = this
-
-            axios.post('/speedy/delivery', {
-                weight: this.weight,
-                delivery_method: 'address',
-                site_id: this.city,
-                post_code: this.postCode,
-                other: this.addr,
-                amount: this.total
-            }).then(function (response) {
-                if (response.data.success) {
-                    app.delivery_price = parseFloat(response.data.price)
-                    app.$set(app.delivery_method_object, 'price', parseFloat(response.data.price))
-                } else {
-                    app.$toastr.Add({
-                        name: 'delivery_calc_fail',
-                        title: response.data.message,
-                        msg: '',
-                        position: 'toast-top-center',
-                        type: 'error'
-                    });
-                }
-            }).catch(function (err) {
-                console.log(err)
-            })
-        }
+        // setFreeDelivery: function() {
+        //     this.free = document.getElementById('free_delivery').value
+        // },
+        // getAllDeliveryMethods: function() {
+        //     axios.get('/deliveries')
+        //         .then(res => {
+        //             this.all_delivery_methods = res.data
+        //         })
+        //         .catch(err => {
+        //             console.log(err)
+        //         })
+        // },
+        // getDeliveryMethods: function() {
+        //     axios.post('/porachvane/deliveries', {
+        //         weight: this.weight
+        //     })
+        //         .then(res => {
+        //             this.delivery_methods = res.data
+        //         })
+        //         .catch(err => {
+        //             console.log(err)
+        //         })
+        // },
     }
 })
 }
