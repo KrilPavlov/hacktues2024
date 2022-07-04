@@ -19842,7 +19842,7 @@ process.umask = function() { return 0; };
 /***/ (function(module) {
 
 /*!
-* sweetalert2 v11.4.6
+* sweetalert2 v11.4.5
 * Released under the MIT License.
 */
 (function (global, factory) {
@@ -23243,7 +23243,7 @@ process.umask = function() { return 0; };
     };
   });
   SweetAlert.DismissReason = DismissReason;
-  SweetAlert.version = '11.4.6';
+  SweetAlert.version = '11.4.5';
 
   const Swal = SweetAlert; // @ts-ignore
 

@@ -543,9 +543,9 @@ $(document).ready(function () {
   }
 
   if ($("#lsend-b2b").length > 0) {
-    $(document).on("click", "#lsend", sendLogin);
-    $("#user, #pass").keypress(function (a) {
-      13 == a.which && sendLogin();
+    $(document).on("click", "#lsend-b2b", sendLoginB2b);
+    $("#b2b-user, #b2b-pass").keypress(function (a) {
+      13 == a.which && sendLoginB2b();
     });
   }
 
@@ -554,7 +554,7 @@ $(document).ready(function () {
   }
 
   if ($("#psend-b2b").length > 0) {
-    $(document).on("click", "#psend-b2b", sendPassword);
+    $(document).on("click", "#psend-b2b", sendPasswordb2b);
   }
 
   if ($("div.sigin.b2b a.button").length > 0) {
@@ -672,6 +672,31 @@ $(document).ready(function () {
     }));
   }
 
+  function sendLoginB2b() {
+    var a = !1,
+        b = $("#b2b-user").val(),
+        c = $("#b2b-pass").val();
+    "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#b2b-user").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length ? (a = !0, $("#b2b-user").addClass("error")) : $("#b2b-user").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#b2b-pass").addClass("error")) : $("#b2b-pass").removeClass("error"), a ? $("#lresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#lresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+      url: siteDir + "b2b/login",
+      type: "POST",
+      data: {
+        type: "Login",
+        mail: b,
+        pass: c
+      },
+      success: function success(a) {
+        if (a == 'success') {
+          window.location.reload(!0);
+        } else {
+          $("#lresult-b2b").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+        }
+      },
+      error: function error() {
+        $("#lresult-b2b").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      }
+    }));
+  }
+
   function sendPassword() {
     "use strict";
 
@@ -687,6 +712,25 @@ $(document).ready(function () {
       },
       error: function error() {
         $("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      }
+    }));
+  }
+
+  function sendPasswordb2b() {
+    "use strict";
+
+    var a = $("#email-b2b").val();
+    "" === a || null === a || void 0 === a || "undefined" === a ? ($("#email-b2b").removeClass("error").addClass("error"), $("#fresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u0432\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u0432\u0430\u0448\u0438\u044F\u0442 e-mail \u0430\u0434\u0440\u0435\u0441!")) : a.indexOf("@") < 1 || a.lastIndexOf(".") < a.indexOf("@") + 2 || a.lastIndexOf(".") + 2 >= a.length ? ($("#email").removeClass("error").addClass("error"), $("#fresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u043A\u043E\u0440\u0435\u043A\u0442\u0435\u043D e-mail \u0430\u0434\u0440\u0435\u0441!")) : ($("#email-b2b").removeClass("error"), $("#fresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+      url: siteDir + "forgot-password-b2b",
+      type: "POST",
+      data: {
+        mail: a
+      },
+      success: function success(a) {
+        "success" === a ? ($("#email").val(""), $("#fresult-b2b").removeClass("error-b2b").removeClass("loading").removeClass("success").addClass("success").html(successIcon + "\u041F\u0430\u0440\u043E\u043B\u0430\u0442\u0430 \u0412\u0438 \u0435 \u0441\u043C\u0435\u043D\u0435\u043D\u0430 \u0438 \u0438\u0437\u043F\u0440\u0430\u0442\u0435\u043D\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u043E!")) : $("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      },
+      error: function error() {
+        $("#fresult-b2b").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
       }
     }));
   }
@@ -827,7 +871,7 @@ $(document).ready(function () {
   }
 
   $(document).on("click", "#csend", sendContactSend), $("#theme, #subject, #other, #name, #company, #phone, #email, #state, #city, #zip, #address").keypress(function (a) {
-    13 == a.which && sendContactSend(); // alert('kur')
+    13 == a.which && sendContactSend();
   });
   $("#gsend").length > 0 && ($(document).on("click", "#gsend", sendWarranty), $("#name, #company, #phone, #mail, #date, #number, #item, #codenumber, #text").keypress(function (a) {
     13 == a.which && sendWarranty();
