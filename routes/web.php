@@ -118,6 +118,8 @@ Route::get('/documenti', function () {
     return view('auth.documents');
 })->name('documenti');
 
+Route::get('/checkout-b2b', [CheckoutControllerb2b::class, 'index'])->name('checkout-b2b');
+
 // b2b Links end
 
 Route::get('/garage', function () {
@@ -147,9 +149,6 @@ Route::get('/obshti-usloviya', function () {
 Route::get('/poveritelnost', function () {
     return view('infoPages.privacy_policy');
 })->name('privacy_policy');
-
-Route::get('/success/{order}', [CheckoutController::class, 'success'])->name('success');
-
 
 Route::get('/cart', [CartController::class, 'get']);
 Route::post('/cart/add/{item}', [CartController::class, 'add'])->name('cart.add');

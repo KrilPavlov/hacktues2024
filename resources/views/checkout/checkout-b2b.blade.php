@@ -56,7 +56,7 @@
             <h1><strong>Финализирай </strong>поръчката</h1>
         </span>
     </section>
-    <section id="checkout-form" class="b2b">
+    <section id="checkout-form-b2b" class="b2b">
         <form action="{{ route('checkout.store') }}" method="POST">
             @csrf
             <input type="hidden" name="delivery_price" v-model="delivery_price">

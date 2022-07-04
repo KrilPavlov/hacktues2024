@@ -9671,26 +9671,26 @@ body.stop-scrolling {
   margin-bottom: 4rem !important;
 }
 
-#checkout-form {
+#checkout-form, #checkout-form-b2b {
   margin-bottom: 7rem;
 }
-#checkout-form .form-wrapper {
+#checkout-form .form-wrapper, #checkout-form-b2b .form-wrapper {
   background-color: #f3f3f3;
   padding: 4rem;
 }
-#checkout-form .form-wrapper h3 {
+#checkout-form .form-wrapper h3, #checkout-form-b2b .form-wrapper h3 {
   margin-bottom: 2rem !important;
   font-family: "OpenSansBold" !important;
   color: #ffffff !important;
   background-color: #C50026;
   padding: 1rem;
 }
-#checkout-form .form-wrapper .delivery-meth-cont, #checkout-form .form-wrapper .payment-method, #checkout-form .form-wrapper .invoice-info {
+#checkout-form .form-wrapper .delivery-meth-cont, #checkout-form .form-wrapper .payment-method, #checkout-form .form-wrapper .invoice-info, #checkout-form-b2b .form-wrapper .delivery-meth-cont, #checkout-form-b2b .form-wrapper .payment-method, #checkout-form-b2b .form-wrapper .invoice-info {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
 }
-#checkout-form .form-wrapper .delivery-meth-cont label, #checkout-form .form-wrapper .payment-method label, #checkout-form .form-wrapper .invoice-info label {
+#checkout-form .form-wrapper .delivery-meth-cont label, #checkout-form .form-wrapper .payment-method label, #checkout-form .form-wrapper .invoice-info label, #checkout-form-b2b .form-wrapper .delivery-meth-cont label, #checkout-form-b2b .form-wrapper .payment-method label, #checkout-form-b2b .form-wrapper .invoice-info label {
   background-color: #ffffff;
   width: 49%;
   margin-bottom: 1rem;
@@ -9698,36 +9698,36 @@ body.stop-scrolling {
   border: 1px solid transparent;
   transition: all 0.3s;
 }
-#checkout-form .form-wrapper .delivery-meth-cont label h5, #checkout-form .form-wrapper .payment-method label h5, #checkout-form .form-wrapper .invoice-info label h5 {
+#checkout-form .form-wrapper .delivery-meth-cont label h5, #checkout-form .form-wrapper .payment-method label h5, #checkout-form .form-wrapper .invoice-info label h5, #checkout-form-b2b .form-wrapper .delivery-meth-cont label h5, #checkout-form-b2b .form-wrapper .payment-method label h5, #checkout-form-b2b .form-wrapper .invoice-info label h5 {
   font-family: "OpenSansBold" !important;
   color: #C50026 !important;
   margin-bottom: 1rem !important;
 }
-#checkout-form .form-wrapper .delivery-meth-cont label p, #checkout-form .form-wrapper .payment-method label p, #checkout-form .form-wrapper .invoice-info label p {
+#checkout-form .form-wrapper .delivery-meth-cont label p, #checkout-form .form-wrapper .payment-method label p, #checkout-form .form-wrapper .invoice-info label p, #checkout-form-b2b .form-wrapper .delivery-meth-cont label p, #checkout-form-b2b .form-wrapper .payment-method label p, #checkout-form-b2b .form-wrapper .invoice-info label p {
   font-size: 1.4rem;
   margin-bottom: 1rem !important;
   color: #666666;
 }
-#checkout-form .form-wrapper .delivery-meth-cont label div, #checkout-form .form-wrapper .payment-method label div, #checkout-form .form-wrapper .invoice-info label div {
+#checkout-form .form-wrapper .delivery-meth-cont label div, #checkout-form .form-wrapper .payment-method label div, #checkout-form .form-wrapper .invoice-info label div, #checkout-form-b2b .form-wrapper .delivery-meth-cont label div, #checkout-form-b2b .form-wrapper .payment-method label div, #checkout-form-b2b .form-wrapper .invoice-info label div {
   display: flex;
 }
-#checkout-form .form-wrapper .delivery-meth-cont label div p, #checkout-form .form-wrapper .payment-method label div p, #checkout-form .form-wrapper .invoice-info label div p {
+#checkout-form .form-wrapper .delivery-meth-cont label div p, #checkout-form .form-wrapper .payment-method label div p, #checkout-form .form-wrapper .invoice-info label div p, #checkout-form-b2b .form-wrapper .delivery-meth-cont label div p, #checkout-form-b2b .form-wrapper .payment-method label div p, #checkout-form-b2b .form-wrapper .invoice-info label div p {
   margin-right: 0.5rem;
 }
-#checkout-form .form-wrapper .delivery-meth-cont label div span, #checkout-form .form-wrapper .payment-method label div span, #checkout-form .form-wrapper .invoice-info label div span {
+#checkout-form .form-wrapper .delivery-meth-cont label div span, #checkout-form .form-wrapper .payment-method label div span, #checkout-form .form-wrapper .invoice-info label div span, #checkout-form-b2b .form-wrapper .delivery-meth-cont label div span, #checkout-form-b2b .form-wrapper .payment-method label div span, #checkout-form-b2b .form-wrapper .invoice-info label div span {
   font-family: "OpenSansBold" !important;
   color: #C50026 !important;
 }
-#checkout-form .form-wrapper .payment-method label h5, #checkout-form .form-wrapper .invoice-info label h5 {
+#checkout-form .form-wrapper .payment-method label h5, #checkout-form .form-wrapper .invoice-info label h5, #checkout-form-b2b .form-wrapper .payment-method label h5, #checkout-form-b2b .form-wrapper .invoice-info label h5 {
   margin-bottom: 0rem !important;
 }
-#checkout-form .form-wrapper .payment-method label p, #checkout-form .form-wrapper .invoice-info label p {
+#checkout-form .form-wrapper .payment-method label p, #checkout-form .form-wrapper .invoice-info label p, #checkout-form-b2b .form-wrapper .payment-method label p, #checkout-form-b2b .form-wrapper .invoice-info label p {
   margin-bottom: 0rem !important;
 }
-#checkout-form .form-wrapper .invoice-info {
+#checkout-form .form-wrapper .invoice-info, #checkout-form-b2b .form-wrapper .invoice-info {
   position: relative;
 }
-#checkout-form .form-wrapper .invoice-info input[type=checkbox] {
+#checkout-form .form-wrapper .invoice-info input[type=checkbox], #checkout-form-b2b .form-wrapper .invoice-info input[type=checkbox] {
   content: "";
   position: absolute;
   left: 2rem;
@@ -9739,13 +9739,13 @@ body.stop-scrolling {
   border-radius: 100%;
   background: #fff;
 }
-#checkout-form .form-wrapper .invoice-info input[type=checkbox] + label {
+#checkout-form .form-wrapper .invoice-info input[type=checkbox] + label, #checkout-form-b2b .form-wrapper .invoice-info input[type=checkbox] + label {
   cursor: pointer;
 }
-#checkout-form .form-wrapper .invoice-info input[type=checkbox]:checked + label {
+#checkout-form .form-wrapper .invoice-info input[type=checkbox]:checked + label, #checkout-form-b2b .form-wrapper .invoice-info input[type=checkbox]:checked + label {
   border: 1px solid #C50026;
 }
-#checkout-form .form-wrapper .invoice-info input[type=checkbox]:checked + label::after {
+#checkout-form .form-wrapper .invoice-info input[type=checkbox]:checked + label::after, #checkout-form-b2b .form-wrapper .invoice-info input[type=checkbox]:checked + label::after {
   content: "";
   width: 12px;
   height: 12px;
@@ -9757,72 +9757,73 @@ body.stop-scrolling {
   border-radius: 100%;
   transition: all 0.2s ease;
 }
-#checkout-form .form-wrapper .payment-method label {
+#checkout-form .form-wrapper .payment-method label, #checkout-form-b2b .form-wrapper .payment-method label {
   height: 9rem;
   eight: 9rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
-#checkout-form .form-wrapper .payment-method label h5 {
+#checkout-form .form-wrapper .payment-method label h5, #checkout-form-b2b .form-wrapper .payment-method label h5 {
   color: #111111 !important;
 }
-#checkout-form .form-wrapper .payment-method [type=radio]:checked + label h5 {
+#checkout-form .form-wrapper .payment-method [type=radio]:checked + label h5, #checkout-form-b2b .form-wrapper .payment-method [type=radio]:checked + label h5 {
   color: #C50026 !important;
 }
 #checkout-form .form-wrapper .payment-method [type=radio]:checked + label:after,
-#checkout-form .form-wrapper .payment-method [type=radio]:not(:checked) + label:after {
+#checkout-form .form-wrapper .payment-method [type=radio]:not(:checked) + label:after, #checkout-form-b2b .form-wrapper .payment-method [type=radio]:checked + label:after,
+#checkout-form-b2b .form-wrapper .payment-method [type=radio]:not(:checked) + label:after {
   top: 43% !important;
 }
-#checkout-form .form-wrapper textarea {
+#checkout-form .form-wrapper textarea, #checkout-form-b2b .form-wrapper textarea {
   width: 100%;
   height: 9.5rem;
 }
-#checkout-form .form-wrapper .form-con {
+#checkout-form .form-wrapper .form-con, #checkout-form-b2b .form-wrapper .form-con {
   display: flex;
 }
-#checkout-form .form-wrapper .form-con .form-group, #checkout-form .form-wrapper .form-con .select-container {
+#checkout-form .form-wrapper .form-con .form-group, #checkout-form .form-wrapper .form-con .select-container, #checkout-form-b2b .form-wrapper .form-con .form-group, #checkout-form-b2b .form-wrapper .form-con .select-container {
   width: 50%;
 }
-#checkout-form .form-wrapper .form-con .form-group input, #checkout-form .form-wrapper .form-con .form-group select, #checkout-form .form-wrapper .form-con .select-container input, #checkout-form .form-wrapper .form-con .select-container select {
+#checkout-form .form-wrapper .form-con .form-group input, #checkout-form .form-wrapper .form-con .form-group select, #checkout-form .form-wrapper .form-con .select-container input, #checkout-form .form-wrapper .form-con .select-container select, #checkout-form-b2b .form-wrapper .form-con .form-group input, #checkout-form-b2b .form-wrapper .form-con .form-group select, #checkout-form-b2b .form-wrapper .form-con .select-container input, #checkout-form-b2b .form-wrapper .form-con .select-container select {
   height: 5rem;
   font-size: 1.4rem !important;
   padding: 3.2rem 2rem 2rem 2rem;
   border: 1px solid transparent;
 }
-#checkout-form .form-wrapper .form-con .form-group input:focus, #checkout-form .form-wrapper .form-con .form-group select:focus, #checkout-form .form-wrapper .form-con .select-container input:focus, #checkout-form .form-wrapper .form-con .select-container select:focus {
+#checkout-form .form-wrapper .form-con .form-group input:focus, #checkout-form .form-wrapper .form-con .form-group select:focus, #checkout-form .form-wrapper .form-con .select-container input:focus, #checkout-form .form-wrapper .form-con .select-container select:focus, #checkout-form-b2b .form-wrapper .form-con .form-group input:focus, #checkout-form-b2b .form-wrapper .form-con .form-group select:focus, #checkout-form-b2b .form-wrapper .form-con .select-container input:focus, #checkout-form-b2b .form-wrapper .form-con .select-container select:focus {
   border: 1px solid #C50026 !important;
 }
-#checkout-form .form-wrapper .form-con .form-group label, #checkout-form .form-wrapper .form-con .select-container label {
+#checkout-form .form-wrapper .form-con .form-group label, #checkout-form .form-wrapper .form-con .select-container label, #checkout-form-b2b .form-wrapper .form-con .form-group label, #checkout-form-b2b .form-wrapper .form-con .select-container label {
   font-size: 1.4rem;
 }
-#checkout-form .form-wrapper .form-con .form-group:nth-child(odd), #checkout-form .form-wrapper .form-con .select-container:nth-child(odd) {
+#checkout-form .form-wrapper .form-con .form-group:nth-child(odd), #checkout-form .form-wrapper .form-con .select-container:nth-child(odd), #checkout-form-b2b .form-wrapper .form-con .form-group:nth-child(odd), #checkout-form-b2b .form-wrapper .form-con .select-container:nth-child(odd) {
   margin-right: 0.7rem !important;
 }
 @media (max-width: 576px) {
-  #checkout-form .form-wrapper .form-con .form-group:nth-child(odd), #checkout-form .form-wrapper .form-con .select-container:nth-child(odd) {
+  #checkout-form .form-wrapper .form-con .form-group:nth-child(odd), #checkout-form .form-wrapper .form-con .select-container:nth-child(odd), #checkout-form-b2b .form-wrapper .form-con .form-group:nth-child(odd), #checkout-form-b2b .form-wrapper .form-con .select-container:nth-child(odd) {
     margin-right: 0rem !important;
   }
 }
-#checkout-form .form-wrapper .form-con .form-group:nth-child(even), #checkout-form .form-wrapper .form-con .select-container:nth-child(even) {
+#checkout-form .form-wrapper .form-con .form-group:nth-child(even), #checkout-form .form-wrapper .form-con .select-container:nth-child(even), #checkout-form-b2b .form-wrapper .form-con .form-group:nth-child(even), #checkout-form-b2b .form-wrapper .form-con .select-container:nth-child(even) {
   margin-left: 0.7rem !important;
 }
 @media (max-width: 576px) {
-  #checkout-form .form-wrapper .form-con .form-group:nth-child(even), #checkout-form .form-wrapper .form-con .select-container:nth-child(even) {
+  #checkout-form .form-wrapper .form-con .form-group:nth-child(even), #checkout-form .form-wrapper .form-con .select-container:nth-child(even), #checkout-form-b2b .form-wrapper .form-con .form-group:nth-child(even), #checkout-form-b2b .form-wrapper .form-con .select-container:nth-child(even) {
     margin-left: 0rem !important;
   }
 }
-#checkout-form .form-wrapper .form-con .select-container {
+#checkout-form .form-wrapper .form-con .select-container, #checkout-form-b2b .form-wrapper .form-con .select-container {
   height: 5.4rem;
   position: relative;
   position: relative;
 }
-#checkout-form .form-wrapper .form-con .select-container.has-content label {
+#checkout-form .form-wrapper .form-con .select-container.has-content label, #checkout-form-b2b .form-wrapper .form-con .select-container.has-content label {
   top: 1.5rem;
   font-size: 1.2rem;
   color: #C50026;
 }
-#checkout-form .form-wrapper .form-con .select-container label {
+#checkout-form .form-wrapper .form-con .select-container label, #checkout-form-b2b .form-wrapper .form-con .select-container label {
   position: absolute;
   left: 2rem;
   top: 50%;
@@ -9830,126 +9831,126 @@ body.stop-scrolling {
   transition: all 0.3s;
   font-family: "OpenSans" !important;
 }
-#checkout-form .form-wrapper .form-con .select-container select {
+#checkout-form .form-wrapper .form-con .select-container select, #checkout-form-b2b .form-wrapper .form-con .select-container select {
   background-color: transparent !important;
   position: absolute;
   height: 5.4rem;
   padding: 1.2rem 2rem 1rem 2rem;
 }
-#checkout-form .basket {
+#checkout-form .basket, #checkout-form-b2b .basket {
   margin-bottom: 2rem;
 }
-#checkout-form .basket .header-basket {
+#checkout-form .basket .header-basket, #checkout-form-b2b .basket .header-basket {
   background: #DCDCDC;
 }
-#checkout-form .basket .header-basket h4 {
+#checkout-form .basket .header-basket h4, #checkout-form-b2b .basket .header-basket h4 {
   color: #C50026 !important;
   font-family: "OpenSansBold" !important;
   padding: 1.5rem 3rem;
 }
-#checkout-form .basket .items-container {
+#checkout-form .basket .items-container, #checkout-form-b2b .basket .items-container {
   background-color: #f3f3f3;
   max-height: 32rem;
   overflow-y: scroll;
 }
-#checkout-form .basket .items-container .single-item {
+#checkout-form .basket .items-container .single-item, #checkout-form-b2b .basket .items-container .single-item {
   display: flex;
   align-items: center;
   padding: 2rem;
   border-bottom: 1px solid #DCDCDC;
 }
-#checkout-form .basket .items-container .single-item .image-container {
+#checkout-form .basket .items-container .single-item .image-container, #checkout-form-b2b .basket .items-container .single-item .image-container {
   margin-right: 2rem;
 }
-#checkout-form .basket .items-container .single-item .image-container img {
+#checkout-form .basket .items-container .single-item .image-container img, #checkout-form-b2b .basket .items-container .single-item .image-container img {
   height: 9rem;
   width: 9rem;
   -o-object-fit: contain;
      object-fit: contain;
 }
-#checkout-form .basket .items-container .single-item .details > p {
+#checkout-form .basket .items-container .single-item .details > p, #checkout-form-b2b .basket .items-container .single-item .details > p {
   font-size: 1.4rem;
   margin-bottom: 1rem !important;
 }
-#checkout-form .basket .items-container .single-item .quantity {
+#checkout-form .basket .items-container .single-item .quantity, #checkout-form-b2b .basket .items-container .single-item .quantity {
   margin-bottom: 1rem;
 }
-#checkout-form .basket .items-container .single-item .quantity span {
+#checkout-form .basket .items-container .single-item .quantity span, #checkout-form-b2b .basket .items-container .single-item .quantity span {
   margin: 0 0.5rem;
 }
-#checkout-form .basket .items-container .single-item .price {
+#checkout-form .basket .items-container .single-item .price, #checkout-form-b2b .basket .items-container .single-item .price {
   display: flex;
   align-items: flex-end;
 }
-#checkout-form .basket .items-container .single-item .price p {
+#checkout-form .basket .items-container .single-item .price p, #checkout-form-b2b .basket .items-container .single-item .price p {
   color: #666666 !important;
   font-size: 1.4rem !important;
   margin-right: 0.5rem;
 }
-#checkout-form .basket .items-container .single-item .price span {
+#checkout-form .basket .items-container .single-item .price span, #checkout-form-b2b .basket .items-container .single-item .price span {
   font-size: 1.6rem !important;
   color: #C50026;
   font-family: "OpenSansBold" !important;
 }
-#checkout-form .slider-products {
+#checkout-form .slider-products, #checkout-form-b2b .slider-products {
   margin-bottom: 2rem;
   background-color: #f3f3f3;
 }
-#checkout-form .slider-products .single-item {
+#checkout-form .slider-products .single-item, #checkout-form-b2b .slider-products .single-item {
   padding: 2rem 3rem 4rem 3rem;
 }
-#checkout-form .slider-products .single-item > div {
+#checkout-form .slider-products .single-item > div, #checkout-form-b2b .slider-products .single-item > div {
   display: flex;
   align-items: center;
   margin-bottom: 1rem;
 }
-#checkout-form .slider-products .single-item > div .image-container {
+#checkout-form .slider-products .single-item > div .image-container, #checkout-form-b2b .slider-products .single-item > div .image-container {
   margin-right: 2rem;
 }
-#checkout-form .slider-products .single-item > div .image-container img {
+#checkout-form .slider-products .single-item > div .image-container img, #checkout-form-b2b .slider-products .single-item > div .image-container img {
   height: 9rem;
   width: 9rem;
   -o-object-fit: cover;
      object-fit: cover;
 }
-#checkout-form .slider-products .single-item > div .details > p {
+#checkout-form .slider-products .single-item > div .details > p, #checkout-form-b2b .slider-products .single-item > div .details > p {
   font-size: 1.2rem;
   margin-bottom: 1rem !important;
 }
-#checkout-form .slider-products .single-item > div .quantity {
+#checkout-form .slider-products .single-item > div .quantity, #checkout-form-b2b .slider-products .single-item > div .quantity {
   margin-bottom: 1rem;
 }
-#checkout-form .slider-products .single-item > div .quantity span {
+#checkout-form .slider-products .single-item > div .quantity span, #checkout-form-b2b .slider-products .single-item > div .quantity span {
   margin: 0 0.5rem;
 }
-#checkout-form .slider-products .single-item > div .price {
+#checkout-form .slider-products .single-item > div .price, #checkout-form-b2b .slider-products .single-item > div .price {
   display: flex;
   align-items: flex-end;
 }
-#checkout-form .slider-products .single-item > div .price p {
+#checkout-form .slider-products .single-item > div .price p, #checkout-form-b2b .slider-products .single-item > div .price p {
   color: #666666 !important;
   font-size: 1.4rem !important;
   margin-right: 0.5rem;
 }
-#checkout-form .slider-products .single-item > div .price span {
+#checkout-form .slider-products .single-item > div .price span, #checkout-form-b2b .slider-products .single-item > div .price span {
   font-size: 1.6rem !important;
   color: #C50026;
   font-family: "OpenSansBold" !important;
 }
-#checkout-form .slider-products .single-item .primary-btn.outline {
+#checkout-form .slider-products .single-item .primary-btn.outline, #checkout-form-b2b .slider-products .single-item .primary-btn.outline {
   color: #C50026 !important;
   padding: 0.5rem 4rem;
   border: 1px solid #C50026 !important;
 }
-#checkout-form .slider-products .single-item .primary-btn.outline:hover {
+#checkout-form .slider-products .single-item .primary-btn.outline:hover, #checkout-form-b2b .slider-products .single-item .primary-btn.outline:hover {
   color: #ffffff !important;
 }
-#checkout-form .slider-products .arrow-con {
+#checkout-form .slider-products .arrow-con, #checkout-form-b2b .slider-products .arrow-con {
   height: 10rem;
   width: 3rem;
   transition: all 0.3s;
 }
-#checkout-form .slider-products .arrow-con.next {
+#checkout-form .slider-products .arrow-con.next, #checkout-form-b2b .slider-products .arrow-con.next {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -9958,13 +9959,13 @@ body.stop-scrolling {
   right: 0;
   cursor: pointer;
 }
-#checkout-form .slider-products .arrow-con.next i {
+#checkout-form .slider-products .arrow-con.next i, #checkout-form-b2b .slider-products .arrow-con.next i {
   border-color: #C50026;
   padding: 0.7rem;
   margin-top: 0.8rem;
   margin-right: 0.6rem;
 }
-#checkout-form .slider-products .arrow-con.prev {
+#checkout-form .slider-products .arrow-con.prev, #checkout-form-b2b .slider-products .arrow-con.prev {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -9974,13 +9975,13 @@ body.stop-scrolling {
   z-index: 1;
   cursor: pointer;
 }
-#checkout-form .slider-products .arrow-con.prev i {
+#checkout-form .slider-products .arrow-con.prev i, #checkout-form-b2b .slider-products .arrow-con.prev i {
   border-color: #C50026;
   padding: 0.7rem;
   margin-top: 0.6rem;
   margin-left: 0.6rem;
 }
-#checkout-form .slider-products .slick-dots {
+#checkout-form .slider-products .slick-dots, #checkout-form-b2b .slider-products .slick-dots {
   display: inline-flex;
   align-items: center;
   padding: 1.5rem 1rem;
@@ -9990,13 +9991,13 @@ body.stop-scrolling {
   transform: translateX(-50%);
   border-radius: 100%;
 }
-#checkout-form .slider-products .slick-dots .slick-active {
+#checkout-form .slider-products .slick-dots .slick-active, #checkout-form-b2b .slider-products .slick-dots .slick-active {
   background-color: #C50026 !important;
   height: 1.4rem;
   width: 1.4rem;
   border-radius: 100%;
 }
-#checkout-form .slider-products .slick-dots li {
+#checkout-form .slider-products .slick-dots li, #checkout-form-b2b .slider-products .slick-dots li {
   height: 1.2rem;
   width: 1.2rem;
   background-color: #DCDCDC !important;
@@ -10004,197 +10005,197 @@ body.stop-scrolling {
   transition: all 0.3s;
   border-radius: 100%;
 }
-#checkout-form .slider-products .slick-dots li button {
+#checkout-form .slider-products .slick-dots li button, #checkout-form-b2b .slider-products .slick-dots li button {
   opacity: 0;
 }
-#checkout-form .purchase-details {
+#checkout-form .purchase-details, #checkout-form-b2b .purchase-details {
   background-color: #f3f3f3;
   padding: 2.5rem;
 }
-#checkout-form .purchase-details .sum, #checkout-form .purchase-details .vat, #checkout-form .purchase-details .total-price {
+#checkout-form .purchase-details .sum, #checkout-form .purchase-details .vat, #checkout-form .purchase-details .total-price, #checkout-form-b2b .purchase-details .sum, #checkout-form-b2b .purchase-details .vat, #checkout-form-b2b .purchase-details .total-price {
   display: flex;
   align-items: baseline;
   margin-bottom: 1.5rem;
 }
-#checkout-form .purchase-details .sum p, #checkout-form .purchase-details .vat p, #checkout-form .purchase-details .total-price p {
+#checkout-form .purchase-details .sum p, #checkout-form .purchase-details .vat p, #checkout-form .purchase-details .total-price p, #checkout-form-b2b .purchase-details .sum p, #checkout-form-b2b .purchase-details .vat p, #checkout-form-b2b .purchase-details .total-price p {
   margin-right: 0.5rem;
 }
-#checkout-form .purchase-details .sum span, #checkout-form .purchase-details .vat span, #checkout-form .purchase-details .total-price span {
+#checkout-form .purchase-details .sum span, #checkout-form .purchase-details .vat span, #checkout-form .purchase-details .total-price span, #checkout-form-b2b .purchase-details .sum span, #checkout-form-b2b .purchase-details .vat span, #checkout-form-b2b .purchase-details .total-price span {
   font-family: "OpenSansBold" !important;
   font-size: 2rem !important;
 }
-#checkout-form .purchase-details .delivery-price {
+#checkout-form .purchase-details .delivery-price, #checkout-form-b2b .purchase-details .delivery-price {
   margin-bottom: 1.5rem;
 }
-#checkout-form .purchase-details .delivery-price p {
+#checkout-form .purchase-details .delivery-price p, #checkout-form-b2b .purchase-details .delivery-price p {
   margin-right: 0.5rem;
 }
-#checkout-form .purchase-details .delivery-price .sm-text {
+#checkout-form .purchase-details .delivery-price .sm-text, #checkout-form-b2b .purchase-details .delivery-price .sm-text {
   font-size: 1.2rem !important;
   color: #666666 !important;
 }
-#checkout-form .purchase-details .delivery-price div {
+#checkout-form .purchase-details .delivery-price div, #checkout-form-b2b .purchase-details .delivery-price div {
   display: flex;
   align-items: baseline;
 }
-#checkout-form .purchase-details .delivery-price div span {
+#checkout-form .purchase-details .delivery-price div span, #checkout-form-b2b .purchase-details .delivery-price div span {
   font-family: "OpenSansBold" !important;
 }
-#checkout-form .purchase-details .total-price {
+#checkout-form .purchase-details .total-price, #checkout-form-b2b .purchase-details .total-price {
   align-items: center !important;
 }
-#checkout-form .purchase-details .total-price span {
+#checkout-form .purchase-details .total-price span, #checkout-form-b2b .purchase-details .total-price span {
   font-size: 3rem !important;
   color: #C50026;
 }
 @media (max-width: 576px) {
-  #checkout-form .purchase-details .total-price span {
+  #checkout-form .purchase-details .total-price span, #checkout-form-b2b .purchase-details .total-price span {
     font-size: 2.5rem !important;
   }
 }
-#checkout-form .purchase-details .border-line {
+#checkout-form .purchase-details .border-line, #checkout-form-b2b .purchase-details .border-line {
   width: 100%;
   height: 0.2rem;
   background-color: #DCDCDC;
   display: block;
   margin: 1rem 0;
 }
-#checkout-form .purchase-details label {
+#checkout-form .purchase-details label, #checkout-form-b2b .purchase-details label {
   font-size: 1.2rem !important;
   font-family: "OpenSans" !important;
 }
-#checkout-form .purchase-details .checkbox-cont {
+#checkout-form .purchase-details .checkbox-cont, #checkout-form-b2b .purchase-details .checkbox-cont {
   display: flex;
   margin-bottom: 2.5rem;
   margin-top: 2.5rem;
 }
-#checkout-form .purchase-details .checkbox-cont label {
+#checkout-form .purchase-details .checkbox-cont label, #checkout-form-b2b .purchase-details .checkbox-cont label {
   margin-left: 1rem;
   width: 90%;
 }
-#checkout-form .purchase-details .checkbox-cont input {
+#checkout-form .purchase-details .checkbox-cont input, #checkout-form-b2b .purchase-details .checkbox-cont input {
   margin-top: 0.4rem !important;
 }
-#checkout-form .purchase-details .checkbox-cont.radio-cont.has-content [type=radio]:checked + label {
+#checkout-form .purchase-details .checkbox-cont.radio-cont.has-content [type=radio]:checked + label, #checkout-form-b2b .purchase-details .checkbox-cont.radio-cont.has-content [type=radio]:checked + label {
   border: none !important;
   padding-left: 2rem !important;
 }
-#checkout-form .purchase-details .checkbox-cont.radio-cont.has-content [type=radio]:checked + label.phone-confirm-yes {
+#checkout-form .purchase-details .checkbox-cont.radio-cont.has-content [type=radio]:checked + label.phone-confirm-yes, #checkout-form-b2b .purchase-details .checkbox-cont.radio-cont.has-content [type=radio]:checked + label.phone-confirm-yes {
   margin-bottom: 1.5rem;
 }
-#checkout-form .purchase-details .checkbox-cont.radio-cont {
+#checkout-form .purchase-details .checkbox-cont.radio-cont, #checkout-form-b2b .purchase-details .checkbox-cont.radio-cont {
   flex-direction: column;
   margin-bottom: 0 !important;
 }
-#checkout-form .purchase-details .checkbox-cont.radio-cont [type=radio]:not(:checked) + label {
+#checkout-form .purchase-details .checkbox-cont.radio-cont [type=radio]:not(:checked) + label, #checkout-form-b2b .purchase-details .checkbox-cont.radio-cont [type=radio]:not(:checked) + label {
   padding-left: 2rem !important;
 }
-#checkout-form .purchase-details .checkbox-cont.radio-cont [type=radio]:not(:checked) + label.phone-confirm-yes {
+#checkout-form .purchase-details .checkbox-cont.radio-cont [type=radio]:not(:checked) + label.phone-confirm-yes, #checkout-form-b2b .purchase-details .checkbox-cont.radio-cont [type=radio]:not(:checked) + label.phone-confirm-yes {
   margin-bottom: 1.5rem;
 }
-#checkout-form .purchase-details .checkbox-cont.radio-cont label::before {
+#checkout-form .purchase-details .checkbox-cont.radio-cont label::before, #checkout-form-b2b .purchase-details .checkbox-cont.radio-cont label::before {
   left: -1rem;
 }
-#checkout-form .purchase-details .checkbox-cont.radio-cont label::after {
+#checkout-form .purchase-details .checkbox-cont.radio-cont label::after, #checkout-form-b2b .purchase-details .checkbox-cont.radio-cont label::after {
   left: -0.7rem;
   top: 23% !important;
 }
-#checkout-form .purchase-details button {
+#checkout-form .purchase-details button, #checkout-form-b2b .purchase-details button {
   border: 1px solid transparent;
   width: 100%;
 }
 
 @media (max-width: 576px) {
-  #checkout-form .row {
+  #checkout-form .row, #checkout-form-b2b .row {
     flex-direction: column-reverse;
   }
-  #checkout-form .row .form-wrapper {
+  #checkout-form .row .form-wrapper, #checkout-form-b2b .row .form-wrapper {
     padding: 2rem 2rem 4rem 2rem !important;
   }
-  #checkout-form .row .form-wrapper h3 {
+  #checkout-form .row .form-wrapper h3, #checkout-form-b2b .row .form-wrapper h3 {
     font-size: 2rem !important;
     margin-top: 2rem !important;
   }
-  #checkout-form .row .form-wrapper .delivery-meth-cont, #checkout-form .row .form-wrapper .payment-method, #checkout-form .row .form-wrapper .invoice-info {
+  #checkout-form .row .form-wrapper .delivery-meth-cont, #checkout-form .row .form-wrapper .payment-method, #checkout-form .row .form-wrapper .invoice-info, #checkout-form-b2b .row .form-wrapper .delivery-meth-cont, #checkout-form-b2b .row .form-wrapper .payment-method, #checkout-form-b2b .row .form-wrapper .invoice-info {
     margin-bottom: 2rem;
   }
-  #checkout-form .row .form-wrapper .delivery-meth-cont label, #checkout-form .row .form-wrapper .payment-method label, #checkout-form .row .form-wrapper .invoice-info label {
+  #checkout-form .row .form-wrapper .delivery-meth-cont label, #checkout-form .row .form-wrapper .payment-method label, #checkout-form .row .form-wrapper .invoice-info label, #checkout-form-b2b .row .form-wrapper .delivery-meth-cont label, #checkout-form-b2b .row .form-wrapper .payment-method label, #checkout-form-b2b .row .form-wrapper .invoice-info label {
     width: 100% !important;
   }
-  #checkout-form .row .form-wrapper .delivery-meth-cont label h5, #checkout-form .row .form-wrapper .payment-method label h5, #checkout-form .row .form-wrapper .invoice-info label h5 {
+  #checkout-form .row .form-wrapper .delivery-meth-cont label h5, #checkout-form .row .form-wrapper .payment-method label h5, #checkout-form .row .form-wrapper .invoice-info label h5, #checkout-form-b2b .row .form-wrapper .delivery-meth-cont label h5, #checkout-form-b2b .row .form-wrapper .payment-method label h5, #checkout-form-b2b .row .form-wrapper .invoice-info label h5 {
     font-size: 1.6rem !important;
   }
-  #checkout-form .row .form-wrapper .delivery-meth-cont label p, #checkout-form .row .form-wrapper .payment-method label p, #checkout-form .row .form-wrapper .invoice-info label p {
+  #checkout-form .row .form-wrapper .delivery-meth-cont label p, #checkout-form .row .form-wrapper .payment-method label p, #checkout-form .row .form-wrapper .invoice-info label p, #checkout-form-b2b .row .form-wrapper .delivery-meth-cont label p, #checkout-form-b2b .row .form-wrapper .payment-method label p, #checkout-form-b2b .row .form-wrapper .invoice-info label p {
     font-size: 1.2rem !important;
     margin-bottom: 1rem !important;
     color: #666666;
   }
-  #checkout-form .row .form-wrapper .delivery-meth-cont label div, #checkout-form .row .form-wrapper .payment-method label div, #checkout-form .row .form-wrapper .invoice-info label div {
+  #checkout-form .row .form-wrapper .delivery-meth-cont label div, #checkout-form .row .form-wrapper .payment-method label div, #checkout-form .row .form-wrapper .invoice-info label div, #checkout-form-b2b .row .form-wrapper .delivery-meth-cont label div, #checkout-form-b2b .row .form-wrapper .payment-method label div, #checkout-form-b2b .row .form-wrapper .invoice-info label div {
     display: flex;
   }
-  #checkout-form .row .form-wrapper .delivery-meth-cont label div p, #checkout-form .row .form-wrapper .payment-method label div p, #checkout-form .row .form-wrapper .invoice-info label div p {
+  #checkout-form .row .form-wrapper .delivery-meth-cont label div p, #checkout-form .row .form-wrapper .payment-method label div p, #checkout-form .row .form-wrapper .invoice-info label div p, #checkout-form-b2b .row .form-wrapper .delivery-meth-cont label div p, #checkout-form-b2b .row .form-wrapper .payment-method label div p, #checkout-form-b2b .row .form-wrapper .invoice-info label div p {
     margin-right: 0.5rem;
   }
-  #checkout-form .row .form-wrapper .delivery-meth-cont label div span, #checkout-form .row .form-wrapper .payment-method label div span, #checkout-form .row .form-wrapper .invoice-info label div span {
+  #checkout-form .row .form-wrapper .delivery-meth-cont label div span, #checkout-form .row .form-wrapper .payment-method label div span, #checkout-form .row .form-wrapper .invoice-info label div span, #checkout-form-b2b .row .form-wrapper .delivery-meth-cont label div span, #checkout-form-b2b .row .form-wrapper .payment-method label div span, #checkout-form-b2b .row .form-wrapper .invoice-info label div span {
     font-family: "OpenSansBold" !important;
     color: #C50026 !important;
   }
-  #checkout-form .row .form-wrapper .invoice-info label {
+  #checkout-form .row .form-wrapper .invoice-info label, #checkout-form-b2b .row .form-wrapper .invoice-info label {
     padding: 1.5rem 0rem 1.5rem 6rem !important;
   }
-  #checkout-form .row .form-wrapper .invoice-info label p {
+  #checkout-form .row .form-wrapper .invoice-info label p, #checkout-form-b2b .row .form-wrapper .invoice-info label p {
     font-size: 1.4rem !important;
     margin-bottom: 0 !important;
   }
-  #checkout-form .row .form-wrapper .form-con {
+  #checkout-form .row .form-wrapper .form-con, #checkout-form-b2b .row .form-wrapper .form-con {
     display: flex;
     flex-direction: column;
   }
-  #checkout-form .row .form-wrapper .form-con .form-group, #checkout-form .row .form-wrapper .form-con .select-container {
+  #checkout-form .row .form-wrapper .form-con .form-group, #checkout-form .row .form-wrapper .form-con .select-container, #checkout-form-b2b .row .form-wrapper .form-con .form-group, #checkout-form-b2b .row .form-wrapper .form-con .select-container {
     margin-bottom: 1rem;
     width: 100% !important;
     height: 5rem !important;
   }
-  #checkout-form .row .form-wrapper .form-con .form-group input, #checkout-form .row .form-wrapper .form-con .form-group select, #checkout-form .row .form-wrapper .form-con .select-container input, #checkout-form .row .form-wrapper .form-con .select-container select {
+  #checkout-form .row .form-wrapper .form-con .form-group input, #checkout-form .row .form-wrapper .form-con .form-group select, #checkout-form .row .form-wrapper .form-con .select-container input, #checkout-form .row .form-wrapper .form-con .select-container select, #checkout-form-b2b .row .form-wrapper .form-con .form-group input, #checkout-form-b2b .row .form-wrapper .form-con .form-group select, #checkout-form-b2b .row .form-wrapper .form-con .select-container input, #checkout-form-b2b .row .form-wrapper .form-con .select-container select {
     height: 5rem !important;
     font-size: 1.4rem !important;
     padding: 2.6rem 2rem 1rem 2rem !important;
     border: 1px solid transparent;
   }
-  #checkout-form .row .form-wrapper .form-con .form-group input:focus, #checkout-form .row .form-wrapper .form-con .form-group select:focus, #checkout-form .row .form-wrapper .form-con .select-container input:focus, #checkout-form .row .form-wrapper .form-con .select-container select:focus {
+  #checkout-form .row .form-wrapper .form-con .form-group input:focus, #checkout-form .row .form-wrapper .form-con .form-group select:focus, #checkout-form .row .form-wrapper .form-con .select-container input:focus, #checkout-form .row .form-wrapper .form-con .select-container select:focus, #checkout-form-b2b .row .form-wrapper .form-con .form-group input:focus, #checkout-form-b2b .row .form-wrapper .form-con .form-group select:focus, #checkout-form-b2b .row .form-wrapper .form-con .select-container input:focus, #checkout-form-b2b .row .form-wrapper .form-con .select-container select:focus {
     border: 1px solid #C50026 !important;
   }
-  #checkout-form .row .form-wrapper .form-con .form-group label, #checkout-form .row .form-wrapper .form-con .select-container label {
+  #checkout-form .row .form-wrapper .form-con .form-group label, #checkout-form .row .form-wrapper .form-con .select-container label, #checkout-form-b2b .row .form-wrapper .form-con .form-group label, #checkout-form-b2b .row .form-wrapper .form-con .select-container label {
     font-size: 1.4rem;
   }
-  #checkout-form .row .form-wrapper .form-con .select-container.has-content label {
+  #checkout-form .row .form-wrapper .form-con .select-container.has-content label, #checkout-form-b2b .row .form-wrapper .form-con .select-container.has-content label {
     top: 1.2rem !important;
   }
-  #checkout-form .row .form-wrapper .form-con .select-container select {
+  #checkout-form .row .form-wrapper .form-con .select-container select, #checkout-form-b2b .row .form-wrapper .form-con .select-container select {
     padding: 2rem 2rem 0rem 1.8rem !important;
   }
-  #checkout-form .row .purchase-details p {
+  #checkout-form .row .purchase-details p, #checkout-form-b2b .row .purchase-details p {
     font-size: 1.4rem !important;
   }
-  #checkout-form .row .purchase-details span {
+  #checkout-form .row .purchase-details span, #checkout-form-b2b .row .purchase-details span {
     font-size: 1.8rem !important;
   }
-  #checkout-form .row .purchase-details .total-price span {
+  #checkout-form .row .purchase-details .total-price span, #checkout-form-b2b .row .purchase-details .total-price span {
     font-size: 2.5rem !important;
   }
-  #checkout-form .row .basket .header-basket h4 {
+  #checkout-form .row .basket .header-basket h4, #checkout-form-b2b .row .basket .header-basket h4 {
     font-size: 1.4rem !important;
   }
-  #checkout-form .row .basket .details p {
+  #checkout-form .row .basket .details p, #checkout-form-b2b .row .basket .details p {
     font-size: 1.2rem !important;
   }
-  #checkout-form .row .basket .details .price p {
+  #checkout-form .row .basket .details .price p, #checkout-form-b2b .row .basket .details .price p {
     font-size: 1.2rem !important;
   }
-  #checkout-form .row .slider-products {
+  #checkout-form .row .slider-products, #checkout-form-b2b .row .slider-products {
     margin-bottom: 4rem;
   }
-  #checkout-form .row .slider-products .single-item {
+  #checkout-form .row .slider-products .single-item, #checkout-form-b2b .row .slider-products .single-item {
     display: flex;
     flex-direction: column;
     align-items: center;
