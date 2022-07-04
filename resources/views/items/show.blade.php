@@ -152,7 +152,7 @@
                     <input type="hidden" id="promo" value="{{ $item->promo }}">
                     <meta itemprop="price" content="{{ number_format($item->promo, 2) }}">
                     <span id="p1" class="actual">{{ number_format($item->promo, 2) }} лв.</span>
-                    <span id="p2" class="old">
+                    <span id="p2" class="old ml-5">
                         <p></p>{{ number_format($item->price, 2) }} лв.
                     </span>
                     <span id="p3" class="discount">Отстъпка: <strong>{{ $item->getPromoPercent() }}%</strong><br>Спестявате: <strong>{{ $item->getPromoDifference() }} лв.</strong></span>
