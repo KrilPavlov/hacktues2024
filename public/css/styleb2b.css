@@ -405,6 +405,15 @@ span.count.b2b .download strong {
   transform: translateY(-52%);
 }
 
+#checkout-form-b2b .form-wrapper .delivery-meth-cont label {
+  height: 10rem;
+}
+#checkout-form-b2b .form-wrapper .delivery-meth-cont label::after {
+  top: 44%;
+}
+#checkout-form-b2b .form-wrapper .delivery-meth-cont label h5 {
+  font-size: 1.6rem !important;
+}
 #checkout-form-b2b .purchase-details .sum, #checkout-form-b2b .purchase-details .vat {
   margin-bottom: 1rem;
 }
@@ -460,4 +469,6 @@ span.count.b2b .download strong {
   margin-left: 3rem !important;
   font-family: "OpenSansBold" !important;
   text-align: left;
+  margin-bottom: 1rem !important;
+  padding-top: 0.1rem;
 }

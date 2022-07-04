@@ -267,7 +267,7 @@ span.count.b2b
 
         svg
           margin-right: 1rem
-// Listing 
+
 .filters.b2b
   .type 
     @media screen and ( max-width: 992px )
@@ -318,6 +318,14 @@ span.count.b2b
     transform: translateY(-52%)
     
 #checkout-form-b2b 
+  .form-wrapper 
+    .delivery-meth-cont 
+      label
+        height: 10rem
+        &::after
+          top: 44%
+        h5 
+          font-size: 1.6rem !important
   .purchase-details 
     .sum, .vat
       margin-bottom: 1rem
@@ -361,3 +369,5 @@ span.count.b2b
         margin-left: 3rem !important
         font-family: "OpenSansBold" !important
         text-align: left
+        margin-bottom: 1rem !important
+        padding-top: 0.1rem
