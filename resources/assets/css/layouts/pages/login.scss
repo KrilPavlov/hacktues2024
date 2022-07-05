@@ -37,7 +37,7 @@ label.accept a {
 .button.acc.show, .button.acc-b2b.show  {
     display: block !important;
 }
-#lresult, #sresult, #fresult  {
+#lresult, #lresult-b2b, #sresult, #sresult-b2b, #fresult, #fresult-b2b  {
     display: block;
     margin: 2rem 0;
     font-size: 1.2rem;
@@ -46,11 +46,11 @@ label.accept a {
     display: flex;
     align-items: center; 
 }
-#sresult {
+#sresult, #sresult-b2b {
     margin: 1rem 0 0 0 i !important
 }
 
-#lresult img {
+#lresult, #lresult-b2b img {
     margin-right: 1rem;
 }
 #sresult img {

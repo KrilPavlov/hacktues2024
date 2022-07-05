@@ -554,7 +554,14 @@ $(document).ready(function () {
   }
 
   if ($("#psend-b2b").length > 0) {
-    $(document).on("click", "#psend-b2b", sendPassword);
+    $(document).on("click", "#psend-b2b", sendPasswordb2b);
+  }
+
+  if ($("div.sigin.b2b a.button").length > 0) {
+    $(document).on("click", "div.sigin.b2b a.button.acc-b2b", sendRegistrationb2b);
+    $("#name, #mail, #phone, #password, #again").keypress(function (a) {
+      13 == a.which && sendRegistrationb2b();
+    });
   }
 
   if ($("div.sigin a.button").length > 0) {
@@ -669,7 +676,7 @@ $(document).ready(function () {
     var a = !1,
         b = $("#b2b-user").val(),
         c = $("#b2b-pass").val();
-    "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#b2b-user").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length ? (a = !0, $("#b2b-user").addClass("error")) : $("#b2b-user").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#b2b-pass").addClass("error")) : $("#b2b-pass").removeClass("error"), a ? $("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+    "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#b2b-user").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length ? (a = !0, $("#b2b-user").addClass("error")) : $("#b2b-user").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#b2b-pass").addClass("error")) : $("#b2b-pass").removeClass("error"), a ? $("#lresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#lresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
       url: siteDir + "b2b/login",
       type: "POST",
       data: {
@@ -681,11 +688,11 @@ $(document).ready(function () {
         if (a == 'success') {
           window.location.reload(!0);
         } else {
-          $("#lresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+          $("#lresult-b2b").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
         }
       },
       error: function error() {
-        $("#lresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+        $("#lresult-b2b").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
       }
     }));
   }
@@ -705,6 +712,25 @@ $(document).ready(function () {
       },
       error: function error() {
         $("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      }
+    }));
+  }
+
+  function sendPasswordb2b() {
+    "use strict";
+
+    var a = $("#email-b2b").val();
+    "" === a || null === a || void 0 === a || "undefined" === a ? ($("#email-b2b").removeClass("error").addClass("error"), $("#fresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u0432\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u0432\u0430\u0448\u0438\u044F\u0442 e-mail \u0430\u0434\u0440\u0435\u0441!")) : a.indexOf("@") < 1 || a.lastIndexOf(".") < a.indexOf("@") + 2 || a.lastIndexOf(".") + 2 >= a.length ? ($("#email").removeClass("error").addClass("error"), $("#fresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u043A\u043E\u0440\u0435\u043A\u0442\u0435\u043D e-mail \u0430\u0434\u0440\u0435\u0441!")) : ($("#email-b2b").removeClass("error"), $("#fresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+      url: siteDir + "forgot-password-b2b",
+      type: "POST",
+      data: {
+        mail: a
+      },
+      success: function success(a) {
+        "success" === a ? ($("#email").val(""), $("#fresult-b2b").removeClass("error-b2b").removeClass("loading").removeClass("success").addClass("success").html(successIcon + "\u041F\u0430\u0440\u043E\u043B\u0430\u0442\u0430 \u0412\u0438 \u0435 \u0441\u043C\u0435\u043D\u0435\u043D\u0430 \u0438 \u0438\u0437\u043F\u0440\u0430\u0442\u0435\u043D\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u043E!")) : $("#fresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+      },
+      error: function error() {
+        $("#fresult-b2b").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
       }
     }));
   }
@@ -739,6 +765,48 @@ $(document).ready(function () {
         },
         error: function error() {
           $("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+        }
+      }));
+    }
+
+    if ($("#edit").length > 0) {
+      $(document).on("click", "#edit", sendEdit);
+      $("#name, #surname, #mail, #phone").keypress(function (a) {
+        13 === a.which && sendEdit();
+      });
+    }
+  }
+
+  function sendRegistrationb2b() {
+    if ($("#registration-b2b").is(":hidden")) $("#registration-b2b").animate({
+      height: "toggle"
+    }), $(this).html("\u0421\u044A\u0437\u0434\u0430\u0439 \u0430\u043A\u0430\u0443\u043D\u0442");else {
+      var a = !1,
+          b = $("#name-b2b").val(),
+          c = $("#mail-b2b").val(),
+          d = $("#phone-b2b").val(),
+          e = $("#password-b2b").val(),
+          f = $("#again-b2b").val();
+      "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#name-b2b").addClass("error")) : $("#name-b2b").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#mail-b2b").addClass("error")) : c.indexOf("@") < 1 || c.lastIndexOf(".") < c.indexOf("@") + 2 || c.lastIndexOf(".") + 2 >= c.length ? (a = !0, $("#mail-b2b").addClass("error")) : $("#mail-b2b").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#phone-b2b").addClass("error")) : $("#phone-b2b").removeClass("error"), "" === e || null === e || void 0 === e || "undefined" === e ? (a = !0, $("#password-b2b").addClass("error")) : $("#password-b2b").removeClass("error"), "" === f || null === f || void 0 === f || "undefined" === f ? (a = !0, $("#again-b2b").addClass("error")) : $("#again-b2b").removeClass("error"), e.length > 0 && f.length > 0 && (e !== f ? (a = !0, $("#password-b2b").addClass("error"), $("#again-b2b").addClass("error")) : ($("#password-b2b").removeClass("error"), $("#again-b2b").removeClass("error"))), a ? $("#sresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
+        url: siteDir + "register",
+        type: "POST",
+        data: {
+          name: b,
+          mail: c,
+          phone: d,
+          password: e,
+          newsletter: $("#subscrib-b2b").is(":checked") ? "add" : ""
+        },
+        success: function success(a) {
+          "success" === a ? (fbq("track", "CompleteRegistration", {
+            value: 0,
+            currency: "EUR",
+            content_name: "Signup",
+            status: "complete"
+          }), window.location.reload(!0)) : $("#sresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html("registered" === a ? errorIcon + "\u0412\u0435\u0447\u0435 \u0438\u043C\u0430\u0442\u0435 \u0441\u044A\u0437\u0434\u0430\u0434\u0435\u043D \u043F\u0440\u043E\u0444\u0438\u043B \u0432 \u043D\u0430\u0448\u0438\u044F \u0441\u0430\u0439\u0442!" : errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
+        },
+        error: function error() {
+          $("#sresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430, \u043C\u043E\u043B\u044F \u043E\u043F\u0438\u0442\u0430\u0439\u0442\u0435 \u043E\u0442\u043D\u043E\u0432\u043E!");
         }
       }));
     }
@@ -803,7 +871,7 @@ $(document).ready(function () {
   }
 
   $(document).on("click", "#csend", sendContactSend), $("#theme, #subject, #other, #name, #company, #phone, #email, #state, #city, #zip, #address").keypress(function (a) {
-    13 == a.which && sendContactSend(); // alert('kur')
+    13 == a.which && sendContactSend();
   });
   $("#gsend").length > 0 && ($(document).on("click", "#gsend", sendWarranty), $("#name, #company, #phone, #mail, #date, #number, #item, #codenumber, #text").keypress(function (a) {
     13 == a.which && sendWarranty();

@@ -367,7 +367,7 @@ span.count.b2b .download strong {
 }
 .filters.b2b .switch label.active {
   color: #C50026;
-  font-family: "OpenSansBold";
+  -webkit-text-stroke-width: 1px;
 }
 .filters.b2b .switch input[type=checkbox] {
   height: 0;
@@ -382,7 +382,7 @@ span.count.b2b .download strong {
 .filters.b2b .switch label.toggle {
   cursor: pointer;
   width: 30px;
-  height: 15px;
+  height: 16px;
   background: #E6E6E6;
   display: block;
   border-radius: 24px;
