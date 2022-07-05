@@ -36,6 +36,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\B2B\LoginController as B2bLoginController;
 use App\Http\Controllers\B2B\RegisterController as B2bRegisterController;
 use App\Http\Controllers\B2B\ProfileController as B2bProfileController;
+use App\Http\Controllers\B2B\PriceController as B2bPriceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -125,6 +126,9 @@ Route::get('/checkout-b2b', [CheckoutControllerb2b::class, 'index'])->name('chec
 Route::post('/b2b/login', [B2bLoginController::class, 'login'])->name('b2b.login');
 Route::post('/b2b/register', [B2bRegisterController::class, 'register'])->name('b2b.register');
 Route::get('/za-turgovci', [B2bProfileController::class, 'profile'])->name('b2b.profile');
+
+Route::post('/b2b/prices-cookie', [B2bPriceController::class, 'setPricesCookie'])->name('b2b.set-prices-cookie');
+Route::post('/b2b/remove-prices-cookie', [B2bPriceController::class, 'removePricesCookie'])->name('b2b.remove-prices-cookie');
 
 // b2b Links end
 

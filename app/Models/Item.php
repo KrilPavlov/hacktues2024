@@ -6,6 +6,8 @@ use App\Scopes\ItemSortScope;
 use App\Scopes\ItemStatusScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
 
 class Item extends Model
 {
@@ -216,6 +218,11 @@ class Item extends Model
 
     public function getFinalPrice()
     {
+        // b2b
+        if (Auth::check() && Auth::user()->isB2b() && Cookie::has('b2b-prices')) {
+            return number_format($this->value, 2, '.', '');
+        }
+
         if ($this->hasPromo()) {
             return number_format($this->promo, 2, '.', '');
         }

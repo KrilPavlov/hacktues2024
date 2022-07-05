@@ -10,4 +10,5 @@ class RegisterRequest extends Model
     use HasFactory;
 
     protected $table = 'requests';
+    public $timestamps = false;
 }

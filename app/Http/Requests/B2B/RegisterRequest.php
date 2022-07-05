@@ -24,8 +24,8 @@ class RegisterRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|string|max:150',
-            'surname' => 'required|string|max:150',
+            'first_name' => 'required|string|max:150',
+            'last_name' => 'required|string|max:150',
             'phone' => 'required|string|max:90',
             'mail' => 'required|string|email|unique:users,email|max:150',
             'company' => 'required|string|max:150',

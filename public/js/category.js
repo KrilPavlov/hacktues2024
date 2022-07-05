@@ -85,10 +85,25 @@ $(document).ready(function () {
   $('input#b2b-price').on('change', function () {
     if ($(this).is(':checked')) {
       $('.price').removeClass("active");
-      $('.b2b-price').addClass("active");
+      $('.b2b-price').addClass("active"); // set back-end cookie
+
+      $.ajax('/b2b/prices-cookie', {
+        method: 'POST'
+      }).done(function (res) {
+        location.reload();
+      }).fail(function (err) {
+        console.log(err);
+      });
     } else {
       $('.price').addClass("active");
       $('.b2b-price').removeClass("active");
+      $.ajax('/b2b/remove-prices-cookie', {
+        method: 'POST'
+      }).done(function (res) {
+        location.reload();
+      }).fail(function (err) {
+        console.log(err);
+      });
     }
   });
 });
