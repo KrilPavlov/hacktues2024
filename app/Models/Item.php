@@ -216,18 +216,28 @@ class Item extends Model
         return round(100 - (($this->promo / $this->price) * 100));
     }
 
+    public function getDifferenceB2b()
+    {
+        return priceFormat($this->value - $this->getFinalPriceB2b());
+    }
+
     public function getFinalPrice()
     {
-        // b2b
-        if (Auth::check() && Auth::user()->isB2b() && Cookie::has('b2b-prices')) {
-            return number_format($this->value, 2, '.', '');
-        }
-
         if ($this->hasPromo()) {
-            return number_format($this->promo, 2, '.', '');
+            return priceFormat($this->promo);
         }
 
-        return number_format($this->price, 2, '.', '');
+        return priceFormat($this->price);
+    }
+
+    public function getFinalPriceB2b()
+    {
+        if (Auth::check() && Auth::user()->isB2b()) {
+            $discountedB2bPrice = removePercent($this->value, Auth::user()->percentage);
+            return priceFormat($discountedB2bPrice);
+        }
+
+        return priceFormat($this->value);
     }
 
     public function getAverageRating()
