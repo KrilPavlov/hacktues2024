@@ -50,7 +50,7 @@
     <meta property="og:image" content="@yield('og_image', asset('Images/Others/social.jpg'))" />
 
     <meta name="msvalidate.01" content="B835F4CF3DC94C611B35ABB08F442039" />
-    <meta name="yandex-verification" content="8e3cc3c71181bdfb" />
+    <meta name="yandex-verification" content="29ac7ca53623f91b" />
     <meta name="google-site-verification" content="mDCWCYkEY4Zw_sU0A4x4_zRH4gguEzkHiwSHn7tPjzM" />
 
     @section('canonical')
