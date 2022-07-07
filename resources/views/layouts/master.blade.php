@@ -73,8 +73,12 @@
     <link rel="stylesheet" href="{{ asset('css/footer.css?v=2') }}">
     <!-- Custom css  -->
     <link rel="stylesheet" href="{{ asset('css/maxauto.css') }}">
-</head>
 
+    @stack('head_styles')
+
+    @stack('head_scripts')
+    <script>fbq("track", "PageView");</script>
+</head>
 <body>
 <style>
     /* important fixer */
