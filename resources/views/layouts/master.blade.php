@@ -73,17 +73,9 @@
     <link rel="stylesheet" href="{{ asset('css/footer.css?v=2') }}">
     <!-- Custom css  -->
     <link rel="stylesheet" href="{{ asset('css/maxauto.css') }}">
-
-    @stack('head_styles')
-
-    @stack('head_scripts')
-    <script>fbq("track", "PageView");</script>
 </head>
 
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <style>
     /* important fixer */
     .swal2-popup {
@@ -111,6 +103,9 @@
  ]
 }
 </script>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <div id="fb-root"></div>
     @include('partials.header')
 
