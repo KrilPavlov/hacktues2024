@@ -59,7 +59,9 @@ class CheckoutController extends Controller
         $free = $this->getFree();
 
         if (isB2b()) {
-            return view('checkout.checkout-b2b', compact("states", "free"));
+            $billings = Auth::user()->billings;
+
+            return view('checkout.checkout-b2b', compact("states", "free", "billings"));
         }
 
         return view('checkout.checkout', compact("states", "free"));

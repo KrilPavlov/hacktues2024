@@ -76,13 +76,13 @@
 
     @stack('head_styles')
 
-    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=872783643158228&ev=PageView&noscript=1" alt="Facebok pixel" title="Facebok pixel - MaxAuto24.com" /></noscript>
-
     @stack('head_scripts')
-    <script>fbq("track", "PageView");</script>
 </head>
 
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <style>
     /* important fixer */
     .swal2-popup {
@@ -110,9 +110,6 @@
  ]
 }
 </script>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <div id="fb-root"></div>
     @include('partials.header')
 

@@ -57,8 +57,9 @@ class CheckoutControllerb2b extends Controller
     {
         $states = State::where('country', 1)->orderBy('name')->get();
         $free = $this->getFree();
+        $billings = Auth::user()->billings;
 
-        return view('checkout.checkout-b2b', compact("states", "free"));
+        return view('checkout.checkout-b2b', compact("states", "free", "billings"));
     }
 
     public function deliveries(Request $request)

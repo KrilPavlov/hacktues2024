@@ -332,25 +332,21 @@
                 </div>
                 <div class="clear"></div>
                 @if($tbi)
-                            <br>
+                    <br>
 
-                            @include('partials.tbi')
-                        @endif
+                    @include('partials.tbi')
+                @endif
+                @if(!isB2b())
                 <div class="support">
                     <img width="65px" height="65px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Support/'.mt_rand(1, 5).'.jpg') }}" style="">
                     @php $altCount++ @endphp
                     <strong>Имате въпроси?</strong>Попитайте специалистите ни:<br>
-                    @if(Auth::check() && Auth::user()->isB2b())
-                        <a href="tel:070050006" class="telephone">070050006</a>
-                    @else
-                        <a href="tel:070050006" class="telephone">070050006</a>
-                    @endif
+                    <a href="tel:070050006" class="telephone">070050006</a>
                     <p>или</p>
                     <a href="//www.facebook.com/MaxAuto24/" target="_blank" class="facebook">Facebook</a>
-                    @if(!(Auth::check() && Auth::user()->isB2b()))
-                        <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Massenger</a>
-                    @endif
+                    <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Massenger</a>
                 </div>
+                @endif
             </div>
             @else
                 <!-- Normal customers -->

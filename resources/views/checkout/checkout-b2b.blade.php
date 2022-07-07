@@ -36,9 +36,9 @@
 @endpush
 
 @section('content')
-<script>
+<!--<script>
     fbq("track", "InitiateCheckout");
-</script>
+</script>-->
 
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
 <link rel="stylesheet" href="{{ asset('css/styleb2b.css') }}">
@@ -61,13 +61,11 @@
     <section id="checkout-form-b2b" class="b2b">
         <form action="{{ route('checkout.store') }}" method="POST">
             @csrf
-            <input type="hidden" name="delivery_price" v-model="delivery_price">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-8">
                         <div class="form-wrapper">
                             <h3>Начин на доставката</h3>
-                            <input type="hidden" value="{{ $free }}" id="free_delivery">
                             <div class="delivery-meth-cont">
                                 <template v-for="delivery_method in delivery_methods">
                                     <input type="radio" name="shipping-method" v-model="selected_delivery_method" :value="delivery_method.id" :id="'shipping-method'+delivery_method.id">
@@ -75,14 +73,11 @@
                                         <div>
                                             <h5>@{{ delivery_method.name }}</h5>
                                         </div>
-                                        <div>
-                                            <p>Ще се достави в рамките на @{{ delivery_method.time }} работни дни</p>
-                                        </div>
                                     </label>
                                 </template>
                             </div>
 
-                            <template v-if="selected_delivery_method && selected_delivery_method_object.courier !== 1">
+                            <template v-if="selected_delivery_method && selected_delivery_method_object.requires_address">
                                 <h3>Данни за доставка</h3>
                                 <div class="form-con">
                                     <div class="select-container">
@@ -94,17 +89,17 @@
                                         </select>
                                     </div>
                                     <div class="form-group">
-                                        <input :class="{ hasContent: place }" v-model="place" type="text" id="city" name="city" value="{{ old('city') }}" required>
+                                        <input :class="{ hasContent: city }" v-model="city" type="text" id="city" name="city" required>
                                         <label for="city">Населено място *</label>
                                     </div>
                                 </div>
                                 <div class="form-con">
                                     <div class="form-group">
-                                        <input :class="{ hasContent: addr }" v-model="addr" type="text" id="address" name="address" value="{{ old('address') }}" required>
+                                        <input :class="{ hasContent: addr }" v-model="addr" type="text" id="address" name="address" required>
                                         <label for="address">Адрес *</label>
                                     </div>
                                     <div class="form-group">
-                                        <input :class="{ hasContent: postCode }" type="text" v-model=postCode id="postcode" name="post_code" value="{{ old('post_code') }}" required>
+                                        <input :class="{ hasContent: post_code }" type="text" v-model="post_code" id="postcode" name="post_code" required>
                                         <label for="postcode">Пощенски код *</label>
                                     </div>
                                 </div>
@@ -126,77 +121,74 @@
                                     <input type="text" id="phone" name="phone" value="{{ old('phone') }}" required>
                                     <label for="phone">Телефон *</label>
                                 </div>
+                                <div class="form-group">
+                                    <input type="email" id="email" name="email" value="{{ old('email') }}" required>
+                                    <label for="email">Email *</label>
+                                </div>
                             </div>
 
                             <template>
                                 <h3>Данни за фактуриране</h3>
                                 <div class="d-flex align-items-center mb-4">
-                                    <input type="checkbox" name="invoice" v-model="wantInvoice" id="wantInvoice">
-                                    <label class="ml-3 mb-0" for="wantInvoice">Желая фактура</label>
+                                    <input type="checkbox" name="invoice" v-model="want_invoice" id="want-invoice">
+                                    <label class="ml-3 mb-0" for="want-invoice">Желая фактура</label>
                                 </div>
-                                <div class="invoice-b2b" v-if="wantInvoice">
+                                <div class="invoice-b2b" v-if="want_invoice">
                                     <!-- Ако има адрес за фактура  -->
                                     <div class="labels">
-                                        <input type="radio" name="invoice-details" value="1" id="invoice-details-1">
-                                        <label class="label" for="invoice-details-1">
+                                        @foreach($billings as $billing)
+                                        <input type="radio" name="invoice-details" value="{{ $billing->id }}" id="invoice-details-{{ $billing->id }}">
+                                        <label class="label" for="invoice-details-{{ $billing->id }}">
                                             <div class="invoice-label">
-                                                <h5 class="w-75">Фирма 1</h5>
-                                                <p>Фирма:<span>Serviz2001EOOD</span></p>
-                                                <p>ЕйК:<span>1231251ksakdaga</span></p>
-                                                <p>Област:<span>Sofia</span></p>
-                                                <p>Населено място:<span>Sofia</span></p>
-                                                <p>Адрес:<span>Jerusalem 51</span></p>
-                                                <p>Пощенски код:<span>1000</span></p>
+                                                <h5 class="w-75">{{ $billing->company }}</h5>
+                                                <p>Фирма:<span>{{ $billing->company }}</span></p>
+                                                <p>ЕйК:<span>{{ $billing->vat }}</span></p>
+                                                @if($billing->state)
+                                                    <p>Област:<span>{{ $billing->state }}</span></p>
+                                                @endif
+                                                <p>Населено място:<span>{{ $billing->city }}</span></p>
+                                                <p>Адрес:<span>{{ $billing->adress }}</span></p>
+                                                <p>Пощенски код:<span>{{ $billing->zip }}</span></p>
                                             </div>
                                         </label>
-                                        <input type="radio" name="invoice-details" value="2" id="invoice-details-2">
-                                        <label class="label" for="invoice-details-2">
-                                            <div class="invoice-label">
-                                                <h5 class="w-75">Фирма 2</h5>
-                                                <p>Фирма:<span>Serviz2001EOOD</span></p>
-                                                <p>ЕйК:<span>1231251ksakdaga</span></p>
-                                                <p>Област:<span>Sofia</span></p>
-                                                <p>Населено място:<span>Sofia</span></p>
-                                                <p>Адрес:<span>Jerusalem 51</span></p>
-                                                <p>Пощенски код:<span>1000</span></p>
-                                            </div>
-                                        </label>
+                                        @endforeach
                                     </div>
 
-                                <!-- Ако няма адрес за фактура  -->
-                                <div class="form-con">
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: comp }" v-model="comp" type="text" id="invoice-company" name="invoice_company" value="" required>
-                                        <label for="invoice-company">Фирма *</label>
+                                    <!-- Ако няма адрес за фактура  -->
+                                    <div class="form-con">
+                                        <div class="form-group">
+                                            <input :class="{ hasContent: company }" v-model="company" type="text" id="invoice-company" name="invoice_company">
+                                            <label for="invoice-company">Фирма *</label>
+                                        </div>
+                                        <div class="form-group">
+                                            <input :class="{ hasContent: eik }" v-model="eik" type="text" id="invoice-uic" name="invoice_uic">
+                                            <label for="invoice-uic">ЕИК *</label>
+                                        </div>
                                     </div>
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: eik }" v-model="eik" type="text" id="invoice-uic" name="invoice_uic" value="" required>
-                                        <label for="invoice-uic">ЕИК *</label>
-                                    </div>
-                                </div>
-                                <div class="form-con">
-                                    <div class="select-container">
-                                        <select id="invoice-state" name="invoice_state">
-                                            <option value="" selected disabled hidden>Област *</option>
-                                            @foreach($states as $state)
-                                            <option value="{{ $state->id }}">{{ $state->name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
+                                    <div class="form-con">
+                                        <div class="select-container">
+                                            <select id="invoice-state" name="invoice_state">
+                                                <option value="" selected disabled hidden>Област *</option>
+                                                @foreach($states as $state)
+                                                <option value="{{ $state->id }}">{{ $state->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
 
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: place2 }" v-model="place2" type="text" id="invoice-city" name="invoice_city" value="" required>
-                                        <label for="invoice-city">Населено място *</label>
+                                        <div class="form-group">
+                                            <input :class="{ hasContent: billing_city }" v-model="billing_city" type="text" id="invoice-city" name="invoice_city" required>
+                                            <label for="invoice-city">Населено място *</label>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="form-con">
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: addr2 }" v-model="addr2" type="text" id="invoice-address" name="invoice_address" value="" required>
-                                        <label for="invoice-address">Адрес *</label>
-                                    </div>
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: postCode2 }" v-model="postCode2" type="text" id="invoice-postcode" name="invoice_post_code" value="" required>
-                                        <label for="invoice-postcode">Пощенски код *</label>
+                                    <div class="form-con">
+                                        <div class="form-group">
+                                            <input :class="{ hasContent: billing_address }" v-model="billing_address" type="text" id="invoice-address" name="invoice_address" required>
+                                            <label for="invoice-address">Адрес *</label>
+                                        </div>
+                                        <div class="form-group">
+                                            <input :class="{ hasContent: billing_post_code }" v-model="billing_post_code" type="text" id="invoice-postcode" name="invoice_post_code" required>
+                                            <label for="invoice-postcode">Пощенски код *</label>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -211,12 +203,6 @@
                                     </div>
                                     <div>
                                         <p>Наложен платеж с пощенски париченпревод</p>
-                                    </div>
-                                </label>
-                                <input type="radio" name="payment" value="4" id="debit-card">
-                                <label for="debit-card">
-                                    <div>
-                                        <h5 class="w-75">Кредитна или дебитна карта</h5>
                                     </div>
                                 </label>
                                 <input type="radio" name="payment" value="2" id="bank-trans">
@@ -276,7 +262,7 @@
                                 </div>
                                 <div>
                                     <p>{{ Auth::user()->percentage }}% Отстъпка:</p>
-                                    <span>6.60 лв.</span>
+{{--                                    <span>6.60 лв.</span>--}}
                                 </div>
                                 <span class="border-line"></span>
                                 <div class="total-price">
@@ -299,6 +285,7 @@
                         </div>
                     </div>
                 </div>
+            </div>
         </form>
     </section>
 </main>

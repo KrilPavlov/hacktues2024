@@ -39673,9 +39673,9 @@ if (document.getElementById('checkout-form')) {
   });
 }
 
-if (document.getElementById('checkout-form-b2b')) {
+if (document.getElementById('checkout-form-b2b-old')) {
   var _checkout_cart = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
-    el: '#checkout-form-b2b',
+    el: '#checkout-form-b2b-old',
     store: store,
     data: {
       all_delivery_methods: [{
@@ -39848,6 +39848,60 @@ if (document.getElementById('checkout-form-b2b')) {
       //             console.log(err)
       //         })
       // },
+    }
+  });
+}
+
+if (document.getElementById('checkout-form-b2b')) {
+  var checkout_b2b = new vue__WEBPACK_IMPORTED_MODULE_0__.default({
+    el: '#checkout-form-b2b',
+    store: store,
+    data: {
+      delivery_methods: [{
+        id: 2,
+        requires_address: false,
+        name: 'склад Димитровград'
+      }, {
+        id: 3,
+        requires_address: false,
+        name: 'склад София'
+      }, {
+        id: 4,
+        requires_address: true,
+        name: 'с куриер'
+      }, {
+        id: 1,
+        requires_address: true,
+        name: 'с транспорт на фирма ПАОЛО'
+      }],
+      selected_delivery_method: null,
+      city: null,
+      addr: null,
+      post_code: null,
+      want_invoice: false,
+      company: null,
+      eik: null,
+      billing_city: null,
+      billing_address: null,
+      billing_post_code: null
+    },
+    computed: {
+      total: function total() {
+        return this.$store.state.total;
+      },
+      tax: function tax() {
+        return this.$store.state.tax;
+      },
+      final_price: function final_price() {
+        return parseFloat(this.total);
+      },
+      selected_delivery_method_object: function selected_delivery_method_object() {
+        if (this.selected_delivery_method) {
+          return _.find(this.delivery_methods, ['id', this.selected_delivery_method]);
+        }
+
+        return {};
+      }
     }
   });
 }
