@@ -1,6 +1,7 @@
 <?php
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 
 function isOpen() {
@@ -71,4 +72,8 @@ function removePercent($price, $percent) {
     }
 
     return $price * ((100 - $percent) / 100);
+}
+
+function isB2b() {
+    return (Auth::check() && Auth::user()->isB2b());
 }

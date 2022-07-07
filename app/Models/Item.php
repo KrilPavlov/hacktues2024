@@ -117,6 +117,11 @@ class Item extends Model
         return $this->hasMany(ItemMedia::class, 'item');
     }
 
+    public function mediaB2b()
+    {
+        return $this->hasMany(ItemMediaB2b::class, 'item');
+    }
+
     public function brand()
     {
         return $this->belongsTo(Brand::class, 'manufacturer');

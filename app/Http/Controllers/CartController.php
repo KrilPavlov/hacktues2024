@@ -6,6 +6,7 @@ use App\Models\Item;
 use App\Models\ItemType;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class CartController extends Controller
@@ -21,11 +22,19 @@ class CartController extends Controller
         $itemColor = DB::table('items_types')->where('id', $request->color)->first();
 
         $typesSum = $itemTypes->sum('price');
-        $price = $item->getFinalPrice() + $typesSum;
-        $price = round($price, 2);
-        $price = number_format($price, 2, '.', '');
+        if (Auth::check() && Auth::user()->isB2b()) {
+            $price = $item->getFinalPriceB2b() + $typesSum;
+        } else {
+            $price = $item->getFinalPrice() + $typesSum;
+        }
+        $price = priceFormat($price);
 
-        Cart::add($item->id, $item->name, 1, $price, $item->delivery, [
+        $quantity = 1;
+        if ($request->quantity) {
+            $quantity = $request->quantity;
+        }
+
+        Cart::add($item->id, $item->name, $quantity, $price, $item->delivery, [
             'image' => $item->getImagePath('Small'),
             'weight' => $item->delivery,
             'types' => $itemTypes,

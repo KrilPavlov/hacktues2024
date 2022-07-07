@@ -58,6 +58,10 @@ class CheckoutController extends Controller
         $states = State::where('country', 1)->orderBy('name')->get();
         $free = $this->getFree();
 
+        if (isB2b()) {
+            return view('checkout.checkout-b2b', compact("states", "free"));
+        }
+
         return view('checkout.checkout', compact("states", "free"));
     }
 
@@ -88,20 +92,11 @@ class CheckoutController extends Controller
             return response()->json([]);
         }
 
-        /*if (Cart::total() >= 100) {
-            $deliveries = $deliveries->map(function ($delivery) {
-                $delivery->price = 0;
-                return $delivery;
-            });
-        }*/
-
         return response()->json($deliveries);
     }
 
     public function store(StoreCheckoutRequest $request)
     {
-//        dd($request->all());
-
         $number = $this->generateOrderNumber();
         $date = time();
 

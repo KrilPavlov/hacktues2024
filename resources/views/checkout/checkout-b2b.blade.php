@@ -275,7 +275,7 @@
                                     <span>@{{ tax }} лв.</span>
                                 </div>
                                 <div>
-                                    <p>20% Отстъпка:</p>
+                                    <p>{{ Auth::user()->percentage }}% Отстъпка:</p>
                                     <span>6.60 лв.</span>
                                 </div>
                                 <span class="border-line"></span>

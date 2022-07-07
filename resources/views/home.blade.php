@@ -33,7 +33,23 @@
 <main id="products-app">
 <section id="hero">
         <div class="container-fluid">
-            <div class="slider hero">
+            @if($banners->count())
+                @foreach($banners as $banner)
+                <div class="slider hero">
+                    <div>
+                        <div class="image-container">
+                            <img src="{{ $banner->getImagePath() }}" alt="Red car slider image">
+                        </div>
+                        <div class="slogan-cont">
+                            <div class="title-container">
+                                <h1 class="h2">{{ $banner->text }}</h1>
+                            </div>
+                            <a class="primary-btn white" target="{{ $banner->target }}" href="{{ $banner->link }}">Разгледай</a>
+                        </div>
+                    </div>
+                @endforeach
+            @else
+                <div class="slider hero">
                 <div>
                     <div class="image-container">
                         <img src="{{ asset('images/slider/slider-image.jpg') }}" alt="Red car slider image">
@@ -68,6 +84,7 @@
                     </div>
                 </div>
             </div>
+            @endif
         </div>
     </section>
 

@@ -39248,6 +39248,7 @@ if (document.getElementById('products-app')) {
     el: '#products-app',
     store: store,
     data: {
+      quantity: 1,
       types: [],
       color: null,
       errorTypes: false
@@ -39281,7 +39282,8 @@ if (document.getElementById('products-app')) {
 
         axios.post(route, {
           type: this.types,
-          color: this.color
+          color: this.color,
+          quantity: this.quantity
         }).then(function (res) {
           _this.$store.commit('products', res.data.products);
 

@@ -104,12 +104,21 @@
                     <div class="bx-wrapper" style="max-width: 100%;">
                         <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: auto;">
                             <ul id="images" style="width: 4215%; position: relative; transition-duration: 0s; transform: translate3d(0px, 0px, 0px);">
-                                @foreach($item->media->sortBy('sort') as $image)
-                                <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="false">
-                                    <img width="700px" height="700px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" itemprop="image" class="lazy" src="{{ asset('Images/Items/Big/'.$image->image) }}" style="">
-                                </li>
-                                @php $altCount++ @endphp
-                                @endforeach
+                                @if(Auth::check() && Auth::user()->isB2b() && $item->mediaB2b->count() > 0)
+                                    @foreach($item->mediaB2b->sortBy('sort') as $image)
+                                        <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="false">
+                                        <img width="700px" height="700px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" itemprop="image" class="lazy" src="{{ asset('Images/Items/Big/'.$image->image) }}" style="">
+                                    </li>
+                                        @php $altCount++ @endphp
+                                    @endforeach
+                                @else
+                                    @foreach($item->media->sortBy('sort') as $image)
+                                    <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="false">
+                                        <img width="700px" height="700px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" itemprop="image" class="lazy" src="{{ asset('Images/Items/Big/'.$image->image) }}" style="">
+                                    </li>
+                                    @php $altCount++ @endphp
+                                    @endforeach
+                                @endif
                             </ul>
                         </div>
                         <div class="bx-controls"></div>
@@ -117,13 +126,23 @@
                 </div>
                 <div id="thumbs" class="thumbs">
                     <span id="theight">
-                        @foreach($item->media->sortBy('sort') as $image)
-                        <a data-slide-index="{{ $loop->index }}" href="" class="active">
-                            <p></p>
-                            <img width="120px" height="120px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Items/Small/'.$image->image) }}" style="">
-                        </a>
-                        @php $altCount++ @endphp
-                        @endforeach
+                        @if(Auth::check() && Auth::user()->isB2b() && $item->mediaB2b->count() > 0)
+                            @foreach($item->mediaB2b->sortBy('sort') as $image)
+                                <a data-slide-index="{{ $loop->index }}" href="" class="active">
+                                <p></p>
+                                <img width="120px" height="120px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Items/Small/'.$image->image) }}" style="">
+                            </a>
+                                @php $altCount++ @endphp
+                            @endforeach
+                        @else
+                            @foreach($item->media->sortBy('sort') as $image)
+                            <a data-slide-index="{{ $loop->index }}" href="" class="active">
+                                <p></p>
+                                <img width="120px" height="120px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Items/Small/'.$image->image) }}" style="">
+                            </a>
+                            @php $altCount++ @endphp
+                            @endforeach
+                        @endif
                     </span>
                     <a class="all" style="display: none;">
                         <p></p>
@@ -225,7 +244,7 @@
                         <a class="btn btn-minus">
                         <span>&#8722;</span>
                         </a>
-                        <input class="form-control quantity" id="product-qty" min="0" value="1" name="quantity" type="text">
+                        <input class="form-control quantity" id="product-qty" min="0" v-model="quantity" name="quantity" type="number">
                         <a class="btn btn-plus">
                        <span>&#43;</span>
                         </a>
@@ -321,10 +340,16 @@
                     <img width="65px" height="65px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Support/'.mt_rand(1, 5).'.jpg') }}" style="">
                     @php $altCount++ @endphp
                     <strong>Имате въпроси?</strong>Попитайте специалистите ни:<br>
-                    <a href="tel:070050006" class="telephone">070050006</a>
+                    @if(Auth::check() && Auth::user()->isB2b())
+                        <a href="tel:070050006" class="telephone">070050006</a>
+                    @else
+                        <a href="tel:070050006" class="telephone">070050006</a>
+                    @endif
                     <p>или</p>
                     <a href="//www.facebook.com/MaxAuto24/" target="_blank" class="facebook">Facebook</a>
-                    <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Massenger</a>
+                    @if(!(Auth::check() && Auth::user()->isB2b()))
+                        <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Massenger</a>
+                    @endif
                 </div>
             </div>
             @else
@@ -509,7 +534,11 @@
                     <div class="clear"></div>
                 </div>
                 <div id="tab1" data-id="1" class="content witout" style="display: block;">
-                    {!! $item->description !!}
+                    @if(Auth::check() && Auth::user()->isB2b() && $item->description_b2b)
+                        {!! $item->description_b2b !!}
+                    @else
+                        {!! $item->description !!}
+                    @endif
                 </div>
                <div id="tab2" data-id="2" class="content">
                     @if($compatibles->count())
