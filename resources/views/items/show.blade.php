@@ -279,7 +279,7 @@
                     <a href="tel:0895536988" class="telephone">0895 536 988</a>
 					<br>
 					<a href="tel:0887092850" class="telephone">0887 092 850</a>
-                    <p></p>или<p></p> 
+                    <p></p>или<p></p>
                     <a href="//www.facebook.com/MaxAuto24/" target="_blank" class="facebook">Facebook</a>
                     <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Massenger</a>
                 </div>

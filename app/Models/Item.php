@@ -48,7 +48,7 @@ class Item extends Model
      */
     public function scopeNew($query)
     {
-        return $query->where('new', '>', 0);
+        return $query->where('new', '>', time());
     }
 
     public function scopeSearch($query, $term = null)
@@ -390,13 +390,18 @@ class Item extends Model
         return $this->media()->orderBy('sort')->limit($limit)->get();
     }
 
+    public function isNew()
+    {
+        return $this->new > time();
+    }
+
     public function getLabelsHtml()
     {
         $labels = '';
         if ($this->hasPromo()) {
             $labels .= '<span class="promo">намален</span>';
         }
-        if ($this->new) {
+        if ($this->isNew()) {
             $labels .= '<span class="new">ново</span>';
         }
 
