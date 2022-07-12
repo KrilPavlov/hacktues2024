@@ -19842,7 +19842,7 @@ process.umask = function() { return 0; };
 /***/ (function(module) {
 
 /*!
-* sweetalert2 v11.4.5
+* sweetalert2 v11.4.6
 * Released under the MIT License.
 */
 (function (global, factory) {
@@ -23243,7 +23243,7 @@ process.umask = function() { return 0; };
     };
   });
   SweetAlert.DismissReason = DismissReason;
-  SweetAlert.version = '11.4.5';
+  SweetAlert.version = '11.4.6';
 
   const Swal = SweetAlert; // @ts-ignore
 
@@ -39860,19 +39860,23 @@ if (document.getElementById('checkout-form-b2b')) {
       delivery_methods: [{
         id: 2,
         requires_address: false,
-        name: 'склад Димитровград'
+        name: 'склад Димитровград',
+        min_price: 0
       }, {
         id: 3,
         requires_address: false,
-        name: 'склад София'
+        name: 'склад София',
+        min_price: 0
       }, {
         id: 4,
         requires_address: true,
-        name: 'с куриер'
+        name: 'с куриер',
+        min_price: 0
       }, {
         id: 1,
         requires_address: true,
-        name: 'с транспорт на фирма ПАОЛО'
+        name: 'с транспорт на фирма ПАОЛО',
+        min_price: 100
       }],
       selected_delivery_method: null,
       city: null,

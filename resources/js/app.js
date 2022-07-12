@@ -690,10 +690,10 @@ if (document.getElementById('checkout-form-b2b')) {
         store: store,
         data: {
             delivery_methods: [
-                {id: 2, requires_address: false, name: 'склад Димитровград'},
-                {id: 3, requires_address: false, name: 'склад София'},
-                {id: 4, requires_address: true, name: 'с куриер'},
-                {id: 1, requires_address: true, name: 'с транспорт на фирма ПАОЛО'}
+                {id: 2, requires_address: false, name: 'склад Димитровград', min_price: 0},
+                {id: 3, requires_address: false, name: 'склад София', min_price: 0},
+                {id: 4, requires_address: true, name: 'с куриер', min_price: 0},
+                {id: 1, requires_address: true, name: 'с транспорт на фирма ПАОЛО', min_price: 100}
             ],
             selected_delivery_method: null,
             city: null,

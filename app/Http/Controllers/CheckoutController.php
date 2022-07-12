@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Checkout\StoreCheckoutRequest;
 use App\Libraries\Borica;
+use App\Models\Country;
 use App\Models\Delivery;
 use App\Models\Order;
 use App\Models\OrderBilling;
@@ -22,6 +23,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
+use PHPUnit\Framework\Constraint\Count;
 
 class CheckoutController extends Controller
 {
@@ -55,13 +57,15 @@ class CheckoutController extends Controller
 
     public function index()
     {
+        $countries = Country::all();
         $states = State::where('country', 1)->orderBy('name')->get();
         $free = $this->getFree();
 
         if (isB2b()) {
             $billings = Auth::user()->billings;
+            $shippings = Auth::user()->shippings;
 
-            return view('checkout.checkout-b2b', compact("states", "free", "billings"));
+            return view('checkout.checkout-b2b', compact("states", "free", "billings", "shippings", "countries"));
         }
 
         return view('checkout.checkout', compact("states", "free"));
@@ -283,6 +287,10 @@ class CheckoutController extends Controller
         $number = '';
         for($count = 1; $count <= 9; $count++) {
             $number .= mt_rand(1,9);
+        }
+
+        if (Order::where('number', $number)->exists()) {
+            return $this->generateOrderNumber();
         }
 
         return $number;

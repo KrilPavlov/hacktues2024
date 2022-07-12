@@ -10,6 +10,7 @@ use App\Http\Controllers\BoricaController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\B2B\CheckoutController as B2bCheckoutController;
 use App\Http\Controllers\CheckoutControllerb2b;
 use App\Http\Controllers\CompatabilityController;
 use App\Http\Controllers\ContactController;
@@ -121,8 +122,6 @@ Route::get('/documenti', function () {
     return view('auth.documents');
 })->name('documenti');
 
-Route::get('/checkout-b2b', [CheckoutControllerb2b::class, 'index'])->name('checkout-b2b');
-
 Route::post('/b2b/login', [B2bLoginController::class, 'login'])->name('b2b.login');
 Route::post('/b2b/register', [B2bRegisterController::class, 'register'])->name('b2b.register');
 Route::get('/za-turgovci', [B2bProfileController::class, 'profile'])->name('b2b.profile');
@@ -168,6 +167,7 @@ Route::put('/cart/add-quantity', [CartController::class, 'addQty'])->name('cart.
 
 Route::get('/porachvane', [CheckoutController::class, 'index'])->name('checkout');
 Route::post('/porachvane', [CheckoutController::class, 'store'])->name('checkout.store');
+Route::post('/b2b/porachvane', [B2bCheckoutController::class, 'store'])->name('checkout.store-b2b');
 Route::get('/deliveries', [DeliveryController::class, 'getDeliveries'])->name('deliveries');
 Route::get('/deliveries/speedy-offices', [DeliveryController::class, 'getSpeedyOffices'])->name('deliveries.speedy-offices');
 Route::get('/deliveries/ekont-offices', [DeliveryController::class, 'getEkontOffices'])->name('deliveries.ekont-offices');
