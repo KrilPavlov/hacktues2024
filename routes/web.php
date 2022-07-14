@@ -32,6 +32,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfileOrderController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SitemapController;
+use App\Models\Category;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\B2B\LoginController as B2bLoginController;

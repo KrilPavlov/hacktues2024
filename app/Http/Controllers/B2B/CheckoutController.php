@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\B2B;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\B2B\StoreOrderRequest;
 use App\Models\Order;
 use App\Models\OrderShipping;
 use App\Models\Status;
@@ -26,7 +27,7 @@ class CheckoutController extends Controller
         $this->b2bOrderService = $b2bOrderService;
     }
 
-    public function store(Request $request)
+    public function store(StoreOrderRequest $request)
     {
         $total = Cart::total(2, '.', '');
 
@@ -59,7 +60,10 @@ class CheckoutController extends Controller
             $orderBilling = $this->b2bOrderService->insertOrderBilling($order, $billing);
         }
 
-        // TODO insert cart items
+        // Insert order items
+        foreach (Cart::content() as $cartProduct) {
+            $this->b2bOrderService->insertOrderItem($cartProduct, $order);
+        }
         // TODO send mail
         // TODO validations
         // TODO fix required attributes in front-end
