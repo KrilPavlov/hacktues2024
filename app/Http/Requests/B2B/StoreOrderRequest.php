@@ -31,14 +31,17 @@ class StoreOrderRequest extends FormRequest
             'email' => 'required|string|email'
         ];
 
-        if (!$this->shipping_details) {
-            $rules['shipping_country'] = 'required|integer|exists:countries,id';
-            $rules['shipping_state'] = 'required|string';
-            $rules['shipping_city'] = 'required|string';
-            $rules['shipping_address'] = 'required|string';
-            $rules['shipping_post_code'] = 'required|string';
-        } else {
-            $rules['shipping_details'] = 'required|integer';
+        // If shipping requires address
+        if ($this->shipping_method == 4 || $this->shipping_method == 1) {
+            if (!$this->shipping_details) {
+                $rules['shipping_country'] = 'required|integer|exists:countries,id';
+                $rules['shipping_state'] = 'required|string';
+                $rules['shipping_city'] = 'required|string';
+                $rules['shipping_address'] = 'required|string';
+                $rules['shipping_post_code'] = 'required|string';
+            } else {
+                $rules['shipping_details'] = 'required|integer';
+            }
         }
 
         if ($this->invoice) {

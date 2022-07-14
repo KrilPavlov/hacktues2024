@@ -4,7 +4,6 @@
 <!-- Custom CSS  -->
 <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
-<link rel="stylesheet" href="{{ asset('css/styleb2b.css') }}">
 
 <main class="cookie">
 	<section class="headline">
@@ -18,7 +17,6 @@
 						<p></p>
 					</li>
 					<li>
-                        <!-- <a href="{{ route('profile.orders') }}">Поръчки и връщания</a> -->
                         <a href="{{ route('profile.orders') }}">Поръчки</a>
 						<p></p>
 					</li>
@@ -26,7 +24,7 @@
 				</ul>
 			</span>
 		</div>
-		<span class="count b2b">
+		<span class="count">
 			<h1>
 				<strong>Вашите </strong>поръчки
 			</h1>
@@ -37,12 +35,6 @@
                 </a>
                 @endif
                 <a id="print" onclick="window.print()" class="btn p-3">разпечатай</a>
-
-				<!-- B2B customers -->
-                <a type="button" class="btn-primary" data-toggle="modal" data-target="#orders-editing">
-                    Редактирай поръчката
-                </a>
-
             </div>
 		</span>
 	</section>
@@ -187,9 +179,6 @@
 				<strong>Обща сума</strong>{{ $order->getProductsTotal() }} лв.<br>
                 <strong>Доставка</strong>{{ number_format($order->deliveryRelation->price, 2) }} лв.<br>
 				<strong>ДДС 20% (включено)</strong>{{ number_format($order->getVat(), 2) }} лв.<br>
-				<!-- B2B customers -->
-				<strong>20% отстъпка</strong>3.40 лв.<br><br>
-				<strong>Тотал</strong>{{ number_format($order->amount, 2) }} лв.
 			</span>
 			<div class="cleall"></div>
 		</span>

@@ -77,34 +77,6 @@
                                 </template>
                             </div>
 
-                            <template v-if="selected_delivery_method && selected_delivery_method_object.requires_address">
-                                <h3>Данни за доставка</h3>
-                                <div class="form-con">
-                                    <div class="select-container">
-                                        <select id="state" name="state">
-                                            <option value="" selected disabled hidden>Област *</option>
-                                            @foreach($states as $state)
-                                            <option value="{{ $state->id }}">{{ $state->name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: city }" v-model="city" type="text" id="city" name="city" required>
-                                        <label for="city">Населено място *</label>
-                                    </div>
-                                </div>
-                                <div class="form-con">
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: addr }" v-model="addr" type="text" id="address" name="address" required>
-                                        <label for="address">Адрес *</label>
-                                    </div>
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: post_code }" type="text" v-model="post_code" id="postcode" name="post_code" required>
-                                        <label for="postcode">Пощенски код *</label>
-                                    </div>
-                                </div>
-                            </template>
-
                             <h3>Данни за контакт</h3>
                             <div class="form-con">
                                 <div class="form-group">
@@ -127,59 +99,76 @@
                                 </div>
                             </div>
 
-                            <h3>Данни за доставка</h3>
-                            <div class="invoice-b2b">
-                                <div class="labels">
-                                    @foreach($shippings as $shipping)
-                                        <input type="radio" name="shipping_details" value="{{ $shipping->id }}" id="shipping-details-{{ $shipping->id }}">
-                                        <label class="label" for="shipping-details-{{ $shipping->id }}">
-                                            <div class="invoice-label">
-                                                @if($shipping->countryRelation)
-                                                    <p>Държава:<span>{{ $shipping->countryRelation->name }}</span></p>
-                                                @endif
-                                                @if($shipping->state)
-                                                    <p>Област:<span>{{ $shipping->state }}</span></p>
-                                                @endif
-                                                <p>Населено място:<span>{{ $shipping->city }}</span></p>
-                                                <p>Адрес:<span>{{ $shipping->address }}</span></p>
-                                                <p>Пощенски код:<span>{{ $shipping->zip }}</span></p>
-                                            </div>
-                                        </label>
-                                    @endforeach
-                                </div>
-
-                                <div class="form-con">
-                                    <div class="select-container">
-                                        <select id="shipping-country" name="shipping_country">
-                                            <option value="" selected disabled hidden>Държава *</option>
-                                            @foreach($countries as $country)
-                                                <option value="{{ $country->id }}">{{ $country->name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="form-con">
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: shipping_state }" v-model="shipping_state" type="text" id="shipping-state" name="shipping_state" required>
-                                        <label for="shipping-city">Област *</label>
+                            <template v-if="selected_delivery_method && selected_delivery_method_object.requires_address">
+                                <h3>Данни за доставка</h3>
+                                <div class="invoice-b2b">
+                                    <div class="labels">
+                                        @foreach($shippings as $shipping)
+                                            <input type="radio" name="shipping_details" v-model="shipping_details" value="{{ $shipping->id }}" id="shipping-details-{{ $shipping->id }}">
+                                            <label class="label" for="shipping-details-{{ $shipping->id }}">
+                                                <div class="invoice-label">
+                                                    @if($shipping->countryRelation)
+                                                        <p>Държава:<span>{{ $shipping->countryRelation->name }}</span></p>
+                                                    @endif
+                                                    @if($shipping->state)
+                                                        <p>Област:<span>{{ $shipping->state }}</span></p>
+                                                    @endif
+                                                    <p>Населено място:<span>{{ $shipping->city }}</span></p>
+                                                    <p>Адрес:<span>{{ $shipping->address }}</span></p>
+                                                    <p>Пощенски код:<span>{{ $shipping->zip }}</span></p>
+                                                </div>
+                                            </label>
+                                        @endforeach
                                     </div>
 
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: shipping_city }" v-model="shipping_city" type="text" id="shipping-city" name="shipping_city" required>
-                                        <label for="shipping-city">Населено място *</label>
+                                    <div class="form-con">
+                                        <div class="select-container">
+                                            <select id="shipping-country" name="shipping_country">
+                                                <option value="" selected disabled hidden>
+                                                    Държава
+                                                    <template v-if="shipping_details == null">&ast;</template>
+                                                </option>
+                                                @foreach($countries as $country)
+                                                    <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-con">
+                                        <div class="form-group">
+                                            <input :class="{ hasContent: shipping_state }" v-model="shipping_state" type="text" id="shipping-state" name="shipping_state" :required="shipping_details == null">
+                                            <label for="shipping-city">
+                                                Област
+                                                <template v-if="shipping_details == null">&ast;</template>
+                                            </label>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <input :class="{ hasContent: shipping_city }" v-model="shipping_city" type="text" id="shipping-city" name="shipping_city" :required="shipping_details == null">
+                                            <label for="shipping-city">
+                                                Населено място
+                                                <template v-if="shipping_details == null">&ast;</template>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-con">
+                                        <div class="form-group">
+                                            <input :class="{ hasContent: shipping_address }" v-model="shipping_address" type="text" id="shipping-address" name="shipping_address" :required="shipping_details == null">
+                                            <label for="shipping-address">
+                                                Адрес
+                                                <template v-if="shipping_details == null">&ast;</template>
+                                            </label>
+                                        </div>
+                                        <div class="form-group">
+                                            <input :class="{ hasContent: shipping_post_code }" v-model="shipping_post_code" type="text" id="shipping-postcode" name="shipping_post_code" :required="shipping_details == null">
+                                            <label for="shipping-postcode">
+                                                Пощенски код
+                                                <template v-if="shipping_details == null">&ast;</template>
+                                            </label>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="form-con">
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: shipping_address }" v-model="shipping_address" type="text" id="shipping-address" name="shipping_address" required>
-                                        <label for="shipping-address">Адрес *</label>
-                                    </div>
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: shipping_post_code }" v-model="shipping_post_code" type="text" id="shipping-postcode" name="shipping_post_code" required>
-                                        <label for="shipping-postcode">Пощенски код *</label>
-                                    </div>
-                                </div>
-                            </div>
+                            </template>
 
                             <template>
                                 <h3>Данни за фактуриране</h3>
@@ -192,7 +181,7 @@
                                     <!-- Ако има адрес за фактура  -->
                                     <div class="labels">
                                         @foreach($billings as $billing)
-                                        <input type="radio" name="invoice_details" value="{{ $billing->id }}" id="invoice-details-{{ $billing->id }}">
+                                        <input type="radio" name="invoice_details" v-model="invoice_details" value="{{ $billing->id }}" id="invoice-details-{{ $billing->id }}">
                                         <label class="label" for="invoice-details-{{ $billing->id }}">
                                             <div class="invoice-label">
                                                 <h5 class="w-75">{{ $billing->company }}</h5>
@@ -213,17 +202,26 @@
                                     <div class="form-con">
                                         <div class="form-group">
                                             <input :class="{ hasContent: company }" v-model="company" type="text" id="invoice-company" name="invoice_company">
-                                            <label for="invoice-company">Фирма *</label>
+                                            <label for="invoice-company">
+                                                Фирма
+                                                <template v-if="invoice_details == null">&ast;</template>
+                                            </label>
                                         </div>
                                         <div class="form-group">
                                             <input :class="{ hasContent: eik }" v-model="eik" type="text" id="invoice-uic" name="invoice_uic">
-                                            <label for="invoice-uic">ЕИК *</label>
+                                            <label for="invoice-uic">
+                                                ЕИК
+                                                <template v-if="invoice_details == null">&ast;</template>
+                                            </label>
                                         </div>
                                     </div>
                                     <div class="form-con">
                                         <div class="select-container">
                                             <select id="invoice-country" name="invoice_country">
-                                                <option value="" selected disabled hidden>Държава *</option>
+                                                <option value="" selected disabled hidden>
+                                                    Държава
+                                                    <template v-if="invoice_details == null">&ast;</template>
+                                                </option>
                                                 @foreach($countries as $country)
                                                     <option value="{{ $country->id }}">{{ $country->name }}</option>
                                                 @endforeach
@@ -233,22 +231,34 @@
                                     <div class="form-con">
                                         <div class="form-group">
                                             <input :class="{ hasContent: billing_state }" v-model="billing_state" type="text" id="invoice-state" name="invoice_state" required>
-                                            <label for="invoice-state">Област *</label>
+                                            <label for="invoice-state">
+                                                Област
+                                                <template v-if="invoice_details == null">&ast;</template>
+                                            </label>
                                         </div>
 
                                         <div class="form-group">
                                             <input :class="{ hasContent: billing_city }" v-model="billing_city" type="text" id="invoice-city" name="invoice_city" required>
-                                            <label for="invoice-city">Населено място *</label>
+                                            <label for="invoice-city">
+                                                Населено място
+                                                <template v-if="invoice_details == null">&ast;</template>
+                                            </label>
                                         </div>
                                     </div>
                                     <div class="form-con">
                                         <div class="form-group">
                                             <input :class="{ hasContent: billing_address }" v-model="billing_address" type="text" id="invoice-address" name="invoice_address" required>
-                                            <label for="invoice-address">Адрес *</label>
+                                            <label for="invoice-address">
+                                                Адрес
+                                                <template v-if="invoice_details == null">&ast;</template>
+                                            </label>
                                         </div>
                                         <div class="form-group">
                                             <input :class="{ hasContent: billing_post_code }" v-model="billing_post_code" type="text" id="invoice-postcode" name="invoice_post_code" required>
-                                            <label for="invoice-postcode">Пощенски код *</label>
+                                            <label for="invoice-postcode">
+                                                Пощенски код
+                                                <template v-if="invoice_details == null">&ast;</template>
+                                            </label>
                                         </div>
                                     </div>
                                 </div>

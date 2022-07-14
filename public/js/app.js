@@ -39887,7 +39887,13 @@ if (document.getElementById('checkout-form-b2b')) {
       eik: null,
       billing_city: null,
       billing_address: null,
-      billing_post_code: null
+      billing_post_code: null,
+      shipping_state: null,
+      shipping_city: null,
+      shipping_address: null,
+      shipping_post_code: null,
+      shipping_details: null,
+      invoice_details: null
     },
     computed: {
       total: function total() {

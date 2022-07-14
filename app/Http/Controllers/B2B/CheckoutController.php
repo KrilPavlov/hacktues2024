@@ -29,6 +29,7 @@ class CheckoutController extends Controller
 
     public function store(StoreOrderRequest $request)
     {
+//        dd($request->all());
         $total = Cart::total(2, '.', '');
 
         // Default status
@@ -37,18 +38,20 @@ class CheckoutController extends Controller
         DB::beginTransaction();
 
         $number = $this->generateOrderNumber();
-        $order = $this->b2bOrderService->store($number, Auth::id(), Cart::count(), $total, $request->invoice, $request->shipping_method, $request->text, $status->id);
+        $order = $this->b2bOrderService->store($number, Auth::id(), Cart::count(), $total, $request->invoice, $request->shipping_method, $request->text, $status->id, $request->payment);
 
         $this->b2bOrderService->insertOrderHistory($order);
-        $this->b2bOrderService->insertOrderUser($order, $request->mail, $request->first_name, $request->surname, $request->phone);
+        $this->b2bOrderService->insertOrderUser($order, $request->email, $request->first_name, $request->surname, $request->phone);
 
-        if ($request->shipping_details) {
-            $shipping = Auth::user()->shippings()->where('id', $request->shipping_details)->first();
-        } else {
-            $shipping = $this->b2bOrderService->insertUserShipping(Auth::id(), $request->shipping_country, $request->shipping_state, $request->shipping_city, $request->shipping_post_code, $request->shipping_address);
+        if ($request->shipping_method == 4 || $request->shipping_method == 1) {
+            if ($request->shipping_details) {
+                $shipping = Auth::user()->shippings()->where('id', $request->shipping_details)->first();
+            } else {
+                $shipping = $this->b2bOrderService->insertUserShipping(Auth::id(), $request->shipping_country, $request->shipping_state, $request->shipping_city, $request->shipping_post_code, $request->shipping_address);
+            }
+
+            $orderShipping = $this->b2bOrderService->insertOrderShipping($order, $shipping);
         }
-
-        $orderShipping = $this->b2bOrderService->insertOrderShipping($order, $shipping);
 
         if ($request->invoice) {
             if ($request->invoice_details) {
@@ -64,9 +67,11 @@ class CheckoutController extends Controller
         foreach (Cart::content() as $cartProduct) {
             $this->b2bOrderService->insertOrderItem($cartProduct, $order);
         }
+
+        DB::commit();
         // TODO send mail
-        // TODO validations
-        // TODO fix required attributes in front-end
+
+        // TODO redirect to success
     }
 
     private function generateOrderNumber()
