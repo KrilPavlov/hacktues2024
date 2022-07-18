@@ -25,7 +25,11 @@
         <div class="descrition">{!! $item->getTextCutted() !!}</div>
     @endif
     <div class="price">
-        {{ $item->getFinalPrice() }}<sub> лв.</sub>
+        @if(Auth::check() && Auth::user()->isB2b() && Cookie::has('b2b-prices'))
+            {{ $item->getFinalPriceB2b() }}<sub> лв.</sub>
+        @else
+            {{ $item->getFinalPrice() }}<sub> лв.</sub>
+        @endif
         @if($item->hasPromo())
             <p>Вие спестявате <strong>{{ $item->getPromoDifference() }} лв.</strong></p>
         @endif

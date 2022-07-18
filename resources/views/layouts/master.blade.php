@@ -146,7 +146,7 @@
     <script type="text/javascript" src="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.min.js"></script>
     <!-- Alerts -->
     <script src="{{ asset('js/others.js') }}"></script>
-{{--    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>--}}
+    {{-- <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>--}}
     <!-- Lazy loading  -->
     <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.min.js"></script>
     <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.plugins.min.js"></script>

@@ -6,6 +6,8 @@ use App\Scopes\ItemSortScope;
 use App\Scopes\ItemStatusScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
 
 class Item extends Model
 {
@@ -115,6 +117,11 @@ class Item extends Model
         return $this->hasMany(ItemMedia::class, 'item');
     }
 
+    public function mediaB2b()
+    {
+        return $this->hasMany(ItemMediaB2b::class, 'item');
+    }
+
     public function brand()
     {
         return $this->belongsTo(Brand::class, 'manufacturer');
@@ -214,13 +221,28 @@ class Item extends Model
         return round(100 - (($this->promo / $this->price) * 100));
     }
 
+    public function getDifferenceB2b()
+    {
+        return priceFormat($this->value - $this->getFinalPriceB2b());
+    }
+
     public function getFinalPrice()
     {
         if ($this->hasPromo()) {
-            return number_format($this->promo, 2, '.', '');
+            return priceFormat($this->promo);
         }
 
-        return number_format($this->price, 2, '.', '');
+        return priceFormat($this->price);
+    }
+
+    public function getFinalPriceB2b()
+    {
+        if (Auth::check() && Auth::user()->isB2b()) {
+            $discountedB2bPrice = removePercent($this->value, Auth::user()->percentage);
+            return priceFormat($discountedB2bPrice);
+        }
+
+        return priceFormat($this->value);
     }
 
     public function getAverageRating()
@@ -245,6 +267,18 @@ class Item extends Model
             return '<em class="warning"></em>доставка по заявка';
         }
 
+        if (isB2b()) {
+            if ($this->qty < 1) {
+                return '<p class="out-of-stock">Изчерпан</p>';
+            } else if ($this->qty >= 1 && $this->qty <= 10) {
+                return '<p class="exhausted">Последни бройки</p>';
+            } else if ($this->qty > 10 && $this->qty <= 20) {
+                return '<p class="exhausted">На изчерпване</p>';
+            } else if ($this->qty > 20) {
+                return '<p class="in-stock">Налично</p>';
+            }
+        }
+
         $statuses = [
             1 => '<p class="in-stock">Налично</p>',
             2 => '<p class="exhausted">На изчерпване</p>',
@@ -259,6 +293,18 @@ class Item extends Model
     {
         if ($this->status_delivery_on_request) {
             return '<em class="warning"></em>доставка по заявка';
+        }
+
+        if (isB2b()) {
+            if ($this->qty < 1) {
+                return '<em class="exhausted"></em>Изчерпан';
+            } else if ($this->qty >= 1 && $this->qty <= 10) {
+                return '<em class="warning"></em>Последни бройки';
+            } else if ($this->qty > 10 && $this->qty <= 20) {
+                return '<em class="warning"></em>На изчерпване';
+            } else if ($this->qty > 20) {
+                return '<em class="available"></em>Налично';
+            }
         }
 
         if ($this->status == 1) {

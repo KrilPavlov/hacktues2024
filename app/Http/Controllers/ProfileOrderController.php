@@ -24,6 +24,10 @@ class ProfileOrderController extends Controller
 
     public function show(Order $order)
     {
+        if (isB2b()) {
+            return view('auth.purchase-b2b', compact("order"));
+        }
+
         return view('auth.purchase', compact("order"));
     }
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreAddressRequest;
+use App\Models\Country;
 use App\Models\State;
 use App\Models\UserBilling;
 use App\Models\UserShipping;
@@ -23,6 +24,11 @@ class AddressController extends Controller
         $shippings = Auth::user()->shippings;
         $billings = Auth::user()->billings;
 
+        if (isB2b()) {
+            $countries = Country::all();
+            return view('auth.address-b2b', compact("states", "shippings", "billings", "countries"));
+        }
+
         return view('auth.address', compact("states", "shippings", "billings"));
     }
 
@@ -37,6 +43,9 @@ class AddressController extends Controller
         }
 
         $address->userRelation()->associate(Auth::user());
+        if ($request->country) {
+            $address->country = $request->country;
+        }
         $address->state = $request->state;
         $address->city = $request->city;
         $address->zip = $request->zip;
@@ -59,6 +68,11 @@ class AddressController extends Controller
             $address = UserShipping::findOrFail($address);
         }
 
+        if (isB2b()) {
+            $countries = Country::all();
+            return view('auth.address-b2b', compact("states", "shippings", "billings", "countries", "type", "address"));
+        }
+
         return view('auth.address', compact("states", "shippings", "billings", "address", "type"));
     }
 
@@ -72,6 +86,9 @@ class AddressController extends Controller
             $address = UserShipping::findOrFail($address);
         }
 
+        if ($request->country) {
+            $address->country = $request->country;
+        }
         $address->state = $request->state;
         $address->city = $request->city;
         $address->zip = $request->zip;

@@ -60,7 +60,7 @@ class Order extends Model
     {
         $clientName = "{$this->orderUser->name} {$this->orderUser->surname}";
 
-        if ($this->billing->company) {
+        if ($this->billing && $this->billing->company) {
             return '<strong>'.$clientName.'</strong> - '.$this->billing->company;
         }
 
@@ -123,5 +123,21 @@ class Order extends Model
         }
 
         return $this->deliveryRelation->price;
+    }
+
+    public function getB2bDeliveryName()
+    {
+        $deliveryMap = [
+            1 => 'с транспорт на фирма ПАОЛО',
+            2 => 'склад Димитровград',
+            3 => 'склад София',
+            4 => 'с куриер'
+        ];
+
+        if (array_key_exists($this->b2b_delivery_method, $deliveryMap)) {
+            return $deliveryMap[$this->b2b_delivery_method];
+        }
+
+        return null;
     }
 }

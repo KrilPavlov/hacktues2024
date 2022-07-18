@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Scopes\CategoryVisibilityScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -14,6 +15,16 @@ class Category extends Model
     public function getRouteKeyName()
     {
         return 'url';
+    }
+
+    /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        static::addGlobalScope(new CategoryVisibilityScope());
     }
 
     /**
