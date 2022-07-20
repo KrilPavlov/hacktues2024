@@ -47,24 +47,24 @@
                 </div>
                 <div>
                     <div class="image-container">
-                        <img src="{{ asset('images/slider/slider-frogum-stelki.jpg') }}" alt="Frogum slider image">
+                        <img src="{{ asset('images/slider/slider-rizline.jpg') }}" alt="Rizline slider image">
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
-                            <h1 class="h2">Потърсете всички налични стелки за вашата кола</h1>
+                            <h1 class="h2">Качествени гумени стелки за вашата кола</h1>
                         </div>
-                        <a class="primary-btn white" href="https://maxauto24.com/stelki">Разгледай</a>
+                        <a class="primary-btn white" href="/proizvoditeli/rizline">Разгледай</a>
                     </div>
                 </div>
                 <div>
                     <div class="image-container">
-                          <img src="{{ asset('images/slider/carbonax.jpg') }}" alt="Carbonax slider image">
+                          <img src="{{ asset('images/slider/slider-moje-auto.jpg') }}" alt="Moje Auto slider image">
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
-                            <h1 class="h2">Погрижи се за твоят автомобил с  "Carbonax"</h1>
+                            <h1 class="h2">Погрижи се за твоят автомобил с "Moje Auto"</h1>
                         </div>
-                        <a class="primary-btn white" href="https://maxauto24.com/avtokozmetika/stranitsa/2 ">Разгледай</a>
+                        <a class="primary-btn white" href="/proizvoditeli/moje-auto ">Разгледай</a>
                     </div>
                 </div>
             </div>
