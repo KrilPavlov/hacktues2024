@@ -734,6 +734,7 @@ if (document.getElementById('checkout-form-b2b')) {
             want_invoice: false,
             company: null,
             eik: null,
+            billing_state: null,
             billing_city: null,
             billing_address: null,
             billing_post_code: null,
