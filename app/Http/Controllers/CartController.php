@@ -38,7 +38,8 @@ class CartController extends Controller
             'image' => $item->getImagePath('Small'),
             'weight' => $item->delivery,
             'types' => $itemTypes,
-            'color' => $itemColor
+            'color' => $itemColor,
+            'original_price' => $item->value
         ]);
 
         return $this->cartResponse($item->name);
@@ -80,10 +81,17 @@ class CartController extends Controller
         // Delivery prices
         $weight = round($this->getTotalWeight(), 2);
 
+        $originalTotal = 0;
+
+        foreach (Cart::content() as $cartProduct) {
+            $originalTotal += $cartProduct->options->original_price*$cartProduct->qty;
+        }
+
         return [
             'productsCount' => Cart::count(),
             'products' => Cart::content(),
             'total' => $cartTotal,
+            'original_total' => priceFormat($originalTotal),
             'tax' => $vat,
             'weight' => $weight,
             'addedProductName' => $product

@@ -2353,6 +2353,9 @@ __webpack_require__.r(__webpack_exports__);
     total: function total() {
       return this.$store.state.total;
     },
+    original_total: function original_total() {
+      return this.$store.state.original_total;
+    },
     productsCount: function productsCount() {
       return this.$store.state.productsCount;
     }
@@ -2420,6 +2423,7 @@ __webpack_require__.r(__webpack_exports__);
     updateStore: function updateStore(res) {
       this.$store.commit('products', res.data.products);
       this.$store.commit('total', res.data.total);
+      this.$store.commit('original_total', res.data.original_total);
       this.$store.commit('tax', res.data.tax);
       this.$store.commit('weight', res.data.weight);
       this.$store.commit('productsCount', res.data.productsCount);
@@ -39213,6 +39217,7 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__.default.Store({
   state: {
     products: [],
     total: 0,
+    original_total: 0,
     tax: 0,
     weight: 0,
     productsCount: 0
@@ -39223,6 +39228,9 @@ var store = new vuex__WEBPACK_IMPORTED_MODULE_1__.default.Store({
     },
     total: function total(state, _total) {
       state.total = _total;
+    },
+    original_total: function original_total(state, _original_total) {
+      state.original_total = _original_total;
     },
     tax: function tax(state, _tax) {
       state.tax = _tax;
@@ -39288,6 +39296,8 @@ if (document.getElementById('products-app')) {
           _this.$store.commit('products', res.data.products);
 
           _this.$store.commit('total', res.data.total);
+
+          _this.$store.commit('original_total', res.data.original_total);
 
           _this.$store.commit('productsCount', res.data.productsCount); // TODO replace with sweet alert
 
@@ -39929,6 +39939,12 @@ if (document.getElementById('checkout-form-b2b')) {
     computed: {
       total: function total() {
         return this.$store.state.total;
+      },
+      original_total: function original_total() {
+        return this.$store.state.original_total;
+      },
+      save_total: function save_total() {
+        return parseFloat(this.original_total - this.total).toFixed(2);
       },
       tax: function tax() {
         return this.$store.state.tax;

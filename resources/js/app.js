@@ -23,6 +23,7 @@ const store = new Vuex.Store({
     state: {
         products: [],
         total: 0,
+        original_total: 0,
         tax: 0,
         weight: 0,
         productsCount: 0
@@ -33,6 +34,9 @@ const store = new Vuex.Store({
         },
         total: function (state, total) {
             state.total = total
+        },
+        original_total: function (state, original_total) {
+            state.original_total = original_total
         },
         tax: function (state, tax) {
             state.tax = tax
@@ -101,6 +105,7 @@ if (document.getElementById('products-app')) {
                     .then(res => {
                         this.$store.commit('products', res.data.products)
                         this.$store.commit('total', res.data.total)
+                        this.$store.commit('original_total', res.data.original_total)
                         this.$store.commit('productsCount', res.data.productsCount)
                         // TODO replace with sweet alert
                         Swal.fire({
@@ -748,6 +753,12 @@ if (document.getElementById('checkout-form-b2b')) {
         computed: {
             total: function() {
                 return this.$store.state.total
+            },
+            original_total: function() {
+                return this.$store.state.original_total
+            },
+            save_total: function() {
+                return parseFloat(this.original_total - this.total).toFixed(2)
             },
             tax: function() {
                 return this.$store.state.tax

@@ -25,6 +25,7 @@ class CheckoutController extends Controller
     public function __construct(B2bOrderService $b2bOrderService)
     {
         // TODO middleware
+        $this->middleware('auth');
         $this->b2bOrderService = $b2bOrderService;
     }
 
