@@ -270,7 +270,7 @@
                     @endif
                     <div class="clear"></div>
                 </div>
-                @if($item->quantity)
+                @if($item->minimum_quantity)
                     <p>Минимално количество за поръчка - {{ $item->minimum_quantity }}</p>
                 @endif
                 <div id="tellform" class="tellpopup">
