@@ -241,23 +241,28 @@
                     @if($item->quantity > 0)
                         <p>К-во</p>
                         <div class="input-cont">
-                        <a class="btn btn-minus">
+                        <a class="btn btn-minus" @click="quantity--">
                         <span>&#8722;</span>
                         </a>
                         <input class="form-control quantity" id="product-qty" min="0" v-model="quantity" name="quantity" type="number">
-                        <a class="btn btn-plus">
+                        <a class="btn btn-plus" @click="quantity++">
                        <span>&#43;</span>
                         </a>
                     </div>
-                        <a id="buy" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button" @click="addToCart('{{ route('cart.add', $item->url) }}')">Закупи</a>
+                        @if($item->minimum_quantity)
+                            <a v-if="quantity < {{ $item->minimum_quantity }}" id="buy" dir="{{ $item->id }}" data-name="{{ $item->name }}" disabled class="button">Закупи</a>
+                            <a v-else id="buy" dir="{{ $item->id }}" data-name="{{ $item->name }}" :disabled="quantity < {{ $item->minimum_quantity }}" class="button" @click="addToCart('{{ route('cart.add', $item->url) }}')">Закупи</a>
+                        @else
+                            <a id="buy" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button" @click="addToCart('{{ route('cart.add', $item->url) }}')">Закупи</a>
+                        @endif
                     @else
                         <p>К-во</p>
                         <div class="input-cont">
-                        <a class="btn btn-minus">
+                        <a class="btn btn-minus" @click="quantity--">
                         <span>&#8722;</span>
                         </a>
                         <input class="form-control quantity" id="product-qty" min="0" v-model="quantity" name="quantity" type="text">
-                        <a class="btn btn-plus">
+                        <a class="btn btn-plus" @click="quantity++">
                         <span>&#43;</span>
                         </a>
                     </div>
@@ -265,6 +270,9 @@
                     @endif
                     <div class="clear"></div>
                 </div>
+                @if($item->quantity)
+                    <p>Минимално количество за поръчка - {{ $item->minimum_quantity }}</p>
+                @endif
                 <div id="tellform" class="tellpopup">
                     <div>
                         <div class="title">Осведоми ме</div>
@@ -429,11 +437,11 @@
                     @if($item->quantity > 0)
                     <a id="call" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn">Бърза поръчка</a>
                     <div class="input-cont">
-                        <a class="btn btn-minus">
+                        <a class="btn btn-minus" @click="quantity--">
                         <span>&#8722;</span>
                         </a>
                         <input class="form-control quantity" id="product-qty" min="0" v-model="quantity" name="quantity" type="text">
-                        <a class="btn btn-plus">
+                        <a class="btn btn-plus" @click="quantity++">
                         <span>&#43;</span>
                     </a>
                     </div>
@@ -441,11 +449,11 @@
                     @else
                         <a dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn" disabled>Бърза поръчка</a>
                         <div class="input-cont">
-                            <a class="btn btn-minus">
+                            <a class="btn btn-minus" @click="quantity--">
                             <span>&#8722;</span>
                             </a>
                             <input class="form-control quantity" id="product-qty" min="0" v-model="quantity" name="quantity" type="text">
-                            <a class="btn btn-plus">
+                            <a class="btn btn-plus" @click="quantity++">
                             <span>&#43;</span>
                             </a>
                         </div>
@@ -666,7 +674,7 @@
     <script>
         $(document).ready(function () {
 
-        $(".btn-minus").click(function(){
+        /*$(".btn-minus").click(function(){
                 var currentVal = $("#product-qty").val()
                 if(currentVal > 0) {
                     $("#product-qty").val(parseFloat(currentVal) - 1);
@@ -676,7 +684,7 @@
             $(".btn-plus").click(function(){
                 var currentVal =  $("#product-qty").val()
                     $("#product-qty").val( parseFloat(currentVal) + 1);
-            });
+            });*/
 
             $('.toggle-btn').on('click', function () {
                 $('#p2').toggleClass('d-none')
