@@ -30,6 +30,9 @@ class LoginController extends Controller
         if ($user) {
             Auth::login($user);
 
+            $user->last_login = now();
+            $user->save();
+
             // Authentication passed...
             /*if($user->is_admin == 1){
                 return redirect()->route('admin.home');

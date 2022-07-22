@@ -22,6 +22,9 @@ class LoginController extends Controller
         if ($user) {
             Auth::login($user);
 
+            $user->last_login = now();
+            $user->save();
+
             if ($request->ajax()) {
                 return 'success';
             }
