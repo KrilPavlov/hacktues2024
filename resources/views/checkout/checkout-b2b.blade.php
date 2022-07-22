@@ -331,10 +331,10 @@
                                     <p>ДДС 20% (включено):</p>
                                     <span>@{{ tax }} лв.</span>
                                 </div>
-                                <div>
+<!--                                <div>
                                     <p>{{ Auth::user()->percentage }}% Отстъпка:</p>
-{{--                                    <span>6.60 лв.</span>--}}
-                                </div>
+                                    <span>6.60 лв.</span>
+                                </div>-->
                                 <span class="border-line"></span>
                                 <div class="total-price">
                                     <p>Крайно салдо:</p>
