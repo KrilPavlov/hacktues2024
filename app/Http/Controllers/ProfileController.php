@@ -15,6 +15,10 @@ class ProfileController extends Controller
 
     public function index()
     {
+        if (isB2b()) {
+            return view('auth.profile-b2b');
+        }
+
         return view('auth.profile');
     }
 

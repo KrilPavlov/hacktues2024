@@ -1,0 +1,491 @@
+#favourite-b2b
+  #content
+    .order
+      padding: 10px 10px
+    .type
+      float: left
+      padding: 10px 20px
+      @media screen and ( max-width: 567px )
+        padding: 10px
+    .btn-cont
+      float: right
+      @media screen and ( max-width: 992px )
+        margin-top: 2rem
+        width: 100%
+        display: grid
+      a 
+        font-size: 1.2rem
+        svg
+          width: 1.5rem
+          height: 1.5rem
+          margin-right: 1rem
+  .filters
+    #scount
+      margin: 0 0 0
+
+.b2b-login
+  float: left
+  margin: 8rem 0rem
+  .login.b2b
+    margin-right: 12rem
+    @media screen and ( max-width: 992px )
+      margin-right: 0rem
+      margin-bottom: 4rem
+
+#checkout-form-b2b.b2b
+  section.headline
+    padding: 0 !important
+  .basket
+    .items-container
+      max-height: 72rem
+      .single-item 
+        .image-container
+          width: 9rem
+        .details
+          width: 65% !important
+          .price
+            align-items: baseline
+          .buttons
+            .quantity
+              display: flex
+              align-items: center
+              justify-content: space-between
+              .delete-btn
+                background-color: #C50026
+                width: 2rem
+                height: 2rem
+                display: flex
+                align-items: center
+                justify-content: center
+                a 
+                  height: 24px
+span.count.b2b
+  display: flex 
+  align-items: center
+  justify-content: space-between
+  @media screen and ( max-width: 567px )
+    flex-direction: column
+    align-items: baseline
+  h1 
+    margin-top: 1rem !important
+  #print
+    font-family: "OpenSansLight" !important
+    font-size: 12px
+    border-radius: 0 !important
+    background-color: #ffba07
+    color: #000
+    text-transform: capitalize
+    line-height: 12px
+    padding: 2px 15px 5px
+    margin: 0 10px 0 0
+    height: 30px
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    transition: all 0.3s
+    @media screen and ( max-width: 567px )
+      margin: 10px 10px 10px 0
+    &:hover
+      color: #000 !important
+      background-color: darken(#ffba07,5%) !important
+  .btn-primary
+    font-family: "OpenSansLight" !important
+    font-size: 12px
+    border-radius: 0 !important
+    background-color: #C50026
+    text-transform: inherit
+    line-height: 12px
+    padding: 2px 15px 5px
+    margin: 0 10px 0 0
+    height: 30px
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    color: #ffffff !important
+    transition: all 0.3s
+    @media screen and ( max-width: 567px )
+      margin: 10px 10px 10px 0 
+    &:hover
+      background-color: darken( #C50026, 10% ) !important
+  .download
+    font-family: "OpenSansLight"
+    font-size: 12px
+    color: #666
+    text-decoration: none
+    text-transform: lowercase
+    line-height: 16px
+    padding: 0 15px 3px
+    margin: 15px 0 0
+    em 
+      width: 16px
+      height: 16px
+      display: inline-block
+      background-image: url(https://maxauto24.com/Images/Icons/all.png)
+      background-position: -249px -111px
+      background-repeat: no-repeat
+      vertical-align: middle
+      padding: 0
+      margin: 0 5px 0 0
+    strong
+      font-family: "OpenSansSemiBold"
+      color: #252525
+      text-decoration: none
+      font-weight: 400
+
+#orders-editing
+  .modal-dialog
+    width: 700px
+    max-width: 700px
+    top: 10rem
+    @media screen and ( max-width: 567px )
+    width: auto
+  .modal-content 
+    border-radius: 0
+    padding: 0 1.5rem
+  .modal-header
+    justify-content: flex-start
+    border-bottom: none
+    margin-top: 1.5rem
+    h5 
+      font-family: 'OpenSans', sans-serif !important
+    .close
+      top: 1.5rem
+      right: 3.5rem
+      span 
+        display: none
+    .close:before, .close:after
+      height: 3rem
+      width: 0.3rem
+  .modal-body
+    form 
+      display: flex
+      flex-direction: column
+      align-items: center
+      textarea
+        background-color: #fff !important
+        border: 1px solid #C50026
+        height: 25rem
+    button 
+      border: none
+      width: 28rem 
+      height: 5rem
+      margin: 1rem
+
+#products-app
+  a.like
+    @media screen and ( max-width: 567px )
+      text-align: left
+    svg 
+      width: 1.6rem
+      height: 1.6rem
+      margin-right: 0.5rem
+  a.share
+    @media screen and ( max-width: 567px )
+      text-align: left
+  .rside 
+    .price 
+      height: 5rem
+      display: flex
+      align-items: center
+      @media screen and ( max-width: 567px )
+        height: auto
+        margin-bottom: 2rem
+        span.actual, span.old
+          font-size: 1.6rem  
+      .toggle-btn
+        float: left !important
+        font-size: 2rem
+        margin: 0 1.5rem
+        @media screen and ( max-width: 567px )
+          margin: 0 1rem
+        svg 
+          width: 2.5rem
+          height: 2.5rem
+          @media screen and ( max-width: 567px )
+            width: 2rem
+            height: 2rem
+      span
+        width: auto
+      .discount
+        margin-left: 2.5rem
+        @media screen and ( max-width: 567px )
+          margin-left: 1.5rem
+  .action
+    display: flex
+    align-items: center
+    @media screen and ( max-width: 567px )
+      flex-direction: column
+      align-items: baseline
+    p 
+      color: #C50026
+      margin-right: 2.5rem
+      @media screen and ( max-width: 567px )
+        margin-bottom: 1rem !important
+  #buy, #call
+    height: 5rem
+    line-height: 50px
+    border-radius: 0
+    @media screen and ( max-width: 567px )
+      width: 100%
+  #call
+    @media screen and ( max-width: 567px )
+      margin-bottom: 2rem !important
+  .input-cont
+    display: flex
+    margin-right: 1.5rem
+    input 
+      width: 5rem
+      height: 5rem
+      text-align: center 
+      font-weight: 700
+      font-size: 1.6rem
+      border-left: 0
+      border-right: 0
+      border-radius: 0
+      border-color: #fff
+      border: 1px solid #707070
+    a 
+      background-color:  #fff
+      border: 1px solid #C50026
+      width: 3rem
+      height: 5rem
+      border-radius: 0
+      margin-right: 0
+    .btn-minus
+      background-color: #C50026
+      display: flex
+      align-items: center
+      justify-content: center
+      margin-top: 0
+      span 
+        font-size: 1.8rem
+        color: #fff
+        font-weight: 500
+    .btn-plus
+      background-color: #C50026
+      display: flex
+      align-items: center
+      justify-content: center
+      margin-top: 0
+      span 
+        font-size: 1.8rem
+        color: #fff
+        font-weight: 500
+
+#documents
+  section.page
+    .order 
+      display: flex
+      align-items: center
+      margin-top: 3rem
+      .slct
+        width: 14rem
+        margin-left: 1rem
+        margin-bottom: 0
+    .trc5
+      width: 15rem
+      text-align: left
+      span.paid
+        color: #49F530
+      span.not-paid
+        color: #FB0015
+    .trc6.download-btn
+      height: 5.2rem
+      display: flex
+      align-items: center
+      a 
+
+        svg
+          margin-right: 1rem
+
+.filters.b2b
+  .type 
+    @media screen and ( max-width: 992px )
+      float: left
+      padding: 0 10px 20px 10px
+  .switch 
+    display: inline-flex
+    align-items: flex-end
+    @media screen and ( max-width: 992px )
+      padding: 1rem
+    label
+      font-size: 1.2rem
+      margin-bottom: 0.6rem
+      font-weight: 400 !important
+      &.active 
+        color: #C50026
+        -webkit-text-stroke-width: 1px
+  .switch input[type=checkbox]
+    height: 0
+    width: 0
+    border: none
+    visibility: hidden
+  .switch input[type=checkbox]:checked + label.toggle::after 
+    left: calc(100% - 3px)
+    transform: translateY(-52%) translateX(-100%)
+  .switch label.toggle
+    cursor: pointer
+    width: 30px
+    height: 16px
+    background: #E6E6E6
+    display: block
+    border-radius: 24px
+    position: relative
+    transform: translateY(-50%)
+    margin-bottom: 0
+    margin-left: 1rem 
+    margin-right: 1rem
+  .switch label.toggle::after
+    content: ""
+    position: absolute
+    top: 50%
+    left: 3px
+    width: 12px
+    height: 12px
+    background: #C50026
+    border-radius: 16px
+    transition: 0.3s
+    transform: translateY(-52%)
+    
+#checkout-form-b2b 
+  .form-wrapper 
+    .payment-method
+      [type=radio]:checked + label:after
+          top: 40% !important
+      label
+        height: 6rem
+        div 
+          margin-bottom: 0rem !important
+    .delivery-meth-cont 
+      label
+        height: 6rem
+        display: flex
+        align-items: center
+        &::after
+          top: 40%
+        h5 
+          font-size: 1.6rem !important
+          margin-bottom: 0 !important
+          &::first-letter
+            text-transform: capitalize
+  .purchase-details
+    padding: 3.5rem
+    @media screen and ( max-width: 567px )
+      padding: 2.5rem
+    .sum, .vat, .disc
+      margin-bottom: 1rem
+      @media screen and ( max-width: 567px )
+        margin-bottom: 0.5rem
+    .vat
+      align-items: baseline
+    .delivery-price
+      align-items: baseline
+      margin-bottom: 0rem
+      p 
+        font-size: 1.8rem 
+      span
+        font-size: 2rem 
+    .total-price
+      align-items: baseline !important
+      span 
+        line-height: 1
+  .purchase-details
+    .checkbox-cont
+      margin-top: 1.5rem
+      margin-bottom: 2rem
+    .delivery-price 
+      div
+        align-items: flex-start
+  
+  .form-wrapper 
+    .invoice-b2b
+      .labels
+        display: flex
+        justify-content: space-between
+        flex-wrap: wrap
+        margin-bottom: 2rem
+        @media screen and ( max-width: 567px )
+          flex-direction: column
+      .label
+        background-color: #fff
+        padding: 1rem 2rem
+        width: 49%
+        margin-bottom: 1rem
+        border: 1px solid transparent
+        overflow: hidden
+        @media screen and ( max-width: 567px )
+          width: 100%
+        &::before
+          left: 2rem
+          top: 2rem
+        &::after
+          left: 2.3rem
+          top: 1.4rem
+        .invoice-label
+          display: flex
+          flex-direction: column
+          align-items: baseline
+        p 
+          margin: 0.5rem 0
+          span
+            font-family: "OpenSansBold"
+            margin-left: 0.3rem
+        h5
+          margin-left: 3rem !important
+          font-family: "OpenSansBold" !important
+          text-align: left
+          margin-bottom: 1rem !important
+          padding-top: 0.1rem
+      .form-con
+        .select-container
+          width: 100%
+          margin-right: 0rem !important
+          margin-bottom: 2rem
+          @media screen and ( max-width: 567px ) 
+            margin-bottom: 1rem !important
+  .form-wrapper 
+    .delivery-b2b
+      .labels
+        display: flex
+        justify-content: space-between
+        flex-wrap: wrap
+        margin-bottom: 2rem
+        @media screen and ( max-width: 567px )
+          flex-direction: column
+      .label
+        background-color: #fff
+        padding: 1rem 2rem 1rem 6rem
+        width: 49%
+        margin-bottom: 1rem
+        border: 1px solid transparent
+        overflow: hidden
+        @media screen and ( max-width: 567px )
+          width: 100%
+          padding: 1rem 2rem 1rem 4rem
+          &::before
+            left: 1rem
+          &::after
+            left: 1.3rem
+            top: 46%
+        .invoice-label
+          display: flex
+          flex-direction: column
+          align-items: baseline
+        p 
+          margin: 0.5rem 0
+          span
+            font-family: "OpenSansBold"
+            margin-left: 0.3rem
+        h5
+          margin-left: 3rem !important
+          font-family: "OpenSansBold" !important
+          text-align: left
+          margin-bottom: 1rem !important
+          padding-top: 0.1rem
+      .form-con
+        .select-container
+          width: 100%
+          margin-right: 0rem !important
+          margin-bottom: 2rem
+          @media screen and ( max-width: 567px ) 
+            margin-bottom: 1rem !important

@@ -14,7 +14,7 @@
     <script>
         $(document).ready(function() {
             $('#submit-form-btn').on('click', function (e) {
-                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '') {
+                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '' && $('#delivery-price-input').val() != '') {
                     e.preventDefault();
                     this.disabled = true;
                     this.form.submit();
@@ -23,7 +23,7 @@
                 }
             });
             $('#submit-form-btn-mobile').on('click', function (e) {
-                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '') {
+                if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '' && $('#delivery-price-input').val() != '') {
                     e.preventDefault();
                     this.disabled = true;
                     this.form.submit();
@@ -56,9 +56,9 @@
         </span>
     </section>
     <section id="checkout-form">
-        <form action="{{ route('checkout.store') }}" method="POST">
+        <form action="{{ route('checkout.store') }}" method="POST" id="ch-form">
             @csrf
-            <input type="hidden" name="delivery_price" v-model="delivery_price">
+            <input type="hidden" name="delivery_price" id="delivery-price-input" v-model="delivery_price">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8">
@@ -373,7 +373,7 @@
                             <input type="checkbox" name="privacy_policy_accept" id="privacy-policy">
                             <label for="privacy-policy">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
                         </div>
-                        <button class="primary-btn" type="submit" id="submit-form-btn">Финализирай поръчката
+                        <button class="primary-btn" type="submit" id="submit-form-btn" @click.prevent="submitForm()">Финализирай поръчката
                             <div id="loadingSpinner" class="d-none">
                                 &nbsp;
                                 <div class="spinner-border text-dark" role="status">

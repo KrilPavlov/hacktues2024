@@ -1,3 +1,33 @@
+
+RewriteOptions inherit
+<IfModule mod_fcgid.c>
+AddHandler fcgid-script .php
+FcgidWrapper /home/qyn828xa/max0184/public/php.fcgi .php
+</IfModule>
+
+RewriteEngine On
+RewriteBase /
+
+RewriteCond %{REQUEST_URI} ^/lebedki/$
+RewriteRule ^.*$ https://maxauto24.com/lebedki-148? [R=301,L]
+
+RewriteCond %{REQUEST_URI} ^/lebedki-148/elektricheska-lebedka-5500lbs$
+RewriteRule ^.*$ https://maxauto24.com/pr-elektricheska-lebedka-5500lbs? [R=301,L]
+
+RewriteCond %{REQUEST_URI} ^/kamioni/topki-za-volan-111$
+RewriteRule ^.*$ https://maxauto24.com/kamioni? [R=301,L]
+
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+RewriteCond %{THE_REQUEST} ^.*/index\.php 
+RewriteRule ^(.*)index.php$ /$1 [R=301,L] 
+
+RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+RewriteCond %{HTTP_HOST} ^www.maxauto24.com [NC]
+RewriteRule ^(.*)$ https://maxauto24.com/$1 [L,R=301]
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
@@ -10,12 +40,110 @@
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
     # Redirect Trailing Slashes If Not A Folder...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    #RewriteCond %{REQUEST_FILENAME} !-d
+    #RewriteCond %{REQUEST_URI} (.+)/$
+    #RewriteRule ^ %1 [L,R=301]
 
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html
+	AddOutputFilterByType DEFLATE text/css
+	AddOutputFilterByType DEFLATE text/javascript
+	AddOutputFilterByType DEFLATE text/xml
+	AddOutputFilterByType DEFLATE text/plain
+	AddOutputFilterByType DEFLATE image/x-icon
+	AddOutputFilterByType DEFLATE image/gif
+	AddOutputFilterByType DEFLATE image/jpg
+	AddOutputFilterByType DEFLATE image/jpeg
+	AddOutputFilterByType DEFLATE image/png
+	AddOutputFilterByType DEFLATE image/svg+xml
+	AddOutputFilterByType DEFLATE application/rss+xml
+	AddOutputFilterByType DEFLATE application/javascript
+	AddOutputFilterByType DEFLATE application/x-javascript
+	AddOutputFilterByType DEFLATE application/xml
+	AddOutputFilterByType DEFLATE application/xhtml+xml
+	AddOutputFilterByType DEFLATE application/x-font
+	AddOutputFilterByType DEFLATE application/x-font-truetype
+	AddOutputFilterByType DEFLATE application/x-font-ttf
+	AddOutputFilterByType DEFLATE application/x-font-otf
+	AddOutputFilterByType DEFLATE application/x-font-opentype
+	AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
+	AddOutputFilterByType DEFLATE font/ttf
+	AddOutputFilterByType DEFLATE font/otf
+	AddOutputFilterByType DEFLATE font/opentype
+
+	BrowserMatch ^Mozilla/4 gzip-only-text/html
+	BrowserMatch ^Mozilla/4\.0[678] no-gzip
+	BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+</IfModule>
+
+<files ".(js|css|html|htm|php|xml)$">
+	SetOutputFilter DEFLATE
+</files>
+
+# <FilesMatch "\.(ico|jpg|jpeg|png|gif|js|css|swf)$">
+# <IfModule mod_expires.c>
+# 		ExpiresActive on
+# 		ExpiresDefault "access plus 30 days"
+# 	</IfModule>
+# Header unset ETag
+# FileETag None
+# </FilesMatch>
+
+<IfModule mod_headers.c>
+
+<FilesMatch "\.(ico|jpg|jpeg|png|gif|js|css|swf|pdf)$">
+	Header set Cache-Control "max-age=604800, public, must-revalidate"
+</FilesMatch>
+
+<FilesMatch "\.(html|htm|xml|txt|xsl)$">
+	Header set Cache-Control "max-age=86400, public, must-revalidate"
+</FilesMatch>
+
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType application/javascript "access plus 5 days"
+ExpiresByType text/javascript "access plus 5 days"
+ExpiresByType text/css "access plus 5 days"
+ExpiresByType image/gif "access plus 5 days"
+ExpiresByType image/jpeg "access plus 5 days"
+ExpiresByType image/png "access plus 5 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+	ServerSignature Off
+	Header unset X-Powered-By
+	Header set X-Content-Type-Options nosniff
+	Header set X-XSS-Protection "1; mode=block"
+	Header set Strict-Transport-Security "max-age=31536000" env=HTTPS
+	Header always append X-Frame-Options SAMEORIGIN
+	Header always edit Set-Cookie (.*) "$1; SameSite=strict"
+</IfModule>
+
+<Files 403.shtml>
+order allow,deny
+allow from all
+</Files>
+
+deny from 162.55.85.217
+
+RewriteCond %{HTTP_HOST} ^bicycles\.maxauto24\.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.bicycles\.maxauto24\.com$
+RewriteRule ^/?$ "https\:\/\/maxauto24\.com\/" [R=301,L]
+RewriteCond %{HTTP_HOST} ^jeeps\.maxauto24\.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.jeeps\.maxauto24\.com$
+RewriteRule ^/?$ "http\:\/\/maxauto24\.com\/" [R=301,L]
+RewriteCond %{HTTP_HOST} ^motorcycle\.maxauto24\.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.motorcycle\.maxauto24\.com$
+RewriteRule ^/?$ "https\:\/\/maxauto24\.com\/" [R=301,L]
+RewriteCond %{HTTP_HOST} ^truck\.maxauto24\.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.truck\.maxauto24\.com$
+RewriteRule ^/?$ "https\:\/\/maxauto24\.com\/" [R=301,L]
+

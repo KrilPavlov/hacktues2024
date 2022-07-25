@@ -14,6 +14,7 @@
                     <span v-for="type in product.options.types">{{ type.value }}: {{ type.name }}</span>
                     <div class="buttons">
                         <div class="quantity">
+                            <div>
                             <a href="javascript:;" @click.prevent="removeOne(product.rowId)">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                                     <g id="Group_252" data-name="Group 252" transform="translate(0 0.081)">
@@ -44,10 +45,22 @@
                                     </g>
                                 </svg>
                             </a>
+                            </div>
+                            <div class="delete-btn">
+                                <a href="javascript:;" @click.prevent="remove(product.rowId)">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="8" height="12" viewBox="0 0 15.19 22.484">
+                                        <g id="trash-can" transform="translate(-83.057)">
+                                            <path id="XMLID_1089_" d="M98.22,92.5l-.49-1.47a.725.725,0,0,0-.687-.5H84.262a.725.725,0,0,0-.687.5l-.49,1.47a.514.514,0,0,0,.488.677h14.16a.514.514,0,0,0,.488-.677Z" transform="translate(0 -86.555)" fill="#fff" />
+                                            <path id="XMLID_835_" d="M102.568,194.351a1,1,0,0,0,.993.889h8.507a1,1,0,0,0,.993-.889l1.518-13.661H101.05Z" transform="translate(-17.203 -172.755)" fill="#fff" />
+                                            <path id="XMLID_831_" d="M197.207,1.888a.571.571,0,0,1,.571-.571h1.941a.571.571,0,0,1,.571.571v.77h1.317v-.77A1.89,1.89,0,0,0,199.719,0h-1.941a1.89,1.89,0,0,0-1.888,1.888v.77h1.317Z" transform="translate(-107.878)" fill="#fff" />
+                                        </g>
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
                     </div>
                     <div class="price">
-                        <p>Цена: </p><span>{{ product.price }}</span>
+                        <p>Цена: </p><span>{{ product.price }} лв.</span>
                     </div>
                 </div>
             </div>

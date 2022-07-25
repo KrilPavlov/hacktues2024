@@ -1,7 +1,7 @@
 
 .headline
     margin-bottom: 4rem !important
-#checkout-form
+#checkout-form, #checkout-form-b2b
     margin-bottom: 7rem
     .form-wrapper
         background-color: $light-bg
@@ -76,7 +76,6 @@
         .payment-method
             label
                 height: 9rem
-                eight: 9rem
                 display: flex
                 flex-direction: column
                 justify-content: center
@@ -151,17 +150,31 @@
                 padding: 2rem
                 border-bottom: 1px solid $secondary
                 .image-container   
-                    margin-right: 2rem                 
+                    margin-right: 2rem        
+                    width: 9rem 
                     img 
                         height: 9rem 
                         width: 9rem 
                         object-fit: contain
                 .details
+                    width: 65% !important
                     >p
                         font-size: 1.4rem
                         margin-bottom: 1rem !important
                 .quantity
                     margin-bottom: 1rem
+                    display: flex
+                    align-items: center
+                    justify-content: space-between
+                    .delete-btn
+                        background-color: #C50026
+                        width: 2rem
+                        height: 2rem
+                        display: flex
+                        align-items: center
+                        justify-content: center
+                        a 
+                            height: 24px
                     span
                         margin: 0 0.5rem
                 .price
@@ -275,7 +288,7 @@
     .purchase-details
         background-color: $light-bg
         padding: 2.5rem
-        .sum, .vat, .total-price
+        .sum, .vat, .total-price, .disc
             display: flex
             align-items: baseline
             margin-bottom: 1.5rem
@@ -308,7 +321,7 @@
             height: 0.2rem
             background-color: $secondary
             display: block
-            margin: 1rem 0
+            margin: 2rem 0
         label
             font-size: 1.2rem !important
             font-family: 'OpenSans' !important
@@ -344,7 +357,7 @@
             width: 100%
 
 @include media-sm 
-    #checkout-form
+    #checkout-form, #checkout-form-b2b
         .row
             flex-direction: column-reverse
             .form-wrapper 
@@ -397,6 +410,8 @@
                                 top: 1.2rem !important
                         select
                             padding: 2rem 2rem 0rem 1.8rem !important
+                            &.b2b
+                                padding: 0.5rem 2rem 0rem 2rem !important
             .purchase-details
                 p
                     font-size: 1.4rem !important 

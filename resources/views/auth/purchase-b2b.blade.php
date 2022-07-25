@@ -1,0 +1,206 @@
+@extends('layouts.master')
+@section('content')
+
+    <!-- Custom CSS  -->
+    <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/styleb2b.css') }}">
+
+    <main class="cookie">
+        <section class="headline">
+            <div class="breadcrumbs">
+			<span class="count">
+				<ul>
+					<li><a href="{{ route('home') }}">Начало</a>
+						<p></p>
+					</li>
+					<li><a href="{{ route('login') }}">Профил</a>
+						<p></p>
+					</li>
+					<li>
+                        <!-- <a href="{{ route('profile.orders') }}">Поръчки и връщания</a> -->
+                            <a href="{{ route('profile.orders') }}">Поръчки</a>
+						<p></p>
+					</li>
+					<li>Поръчка {{ $order->number }}</li>
+				</ul>
+			</span>
+            </div>
+            <span class="count b2b">
+			<h1>
+				<strong>Вашите </strong>поръчки
+			</h1>
+            <div>
+                @if(!empty($order->file))
+                    <a href="{{ route('profile.orders.pdf', $order->number) }}" class="download">
+                    <em></em>Запази като <strong>PDF</strong>
+                </a>
+                @endif
+                <a id="print" onclick="window.print()" class="btn p-3">Pазпечатай</a>
+
+                <!-- B2B customers -->
+                <a type="button" class="btn-primary" data-toggle="modal" data-target="#orders-editing">
+                    Редактирай поръчката
+                </a>
+
+            </div>
+		</span>
+        </section>
+        <section class="page purchase">
+		<span class="count">
+			<strong>Дата: </strong>{{ convert(strftime("%d %B %Y" . ' в ' . "%H:%M", $order->date)) }}<br>
+			<strong>Статус: </strong><span style="color:{{ $order->statusRelation->color}}; text-transform:capitalize">{{ $order->statusRelation->name }}</span><hr>
+			<article>
+				<div class="h4">Данни за фактуриране</div>
+                <hr>
+                @if($order->billing)
+                    @if($order->billing->company)
+                        <strong>Фирма: </strong>{{ $order->billing->company }}<br />
+                    @endif
+                    @if($order->billing->vat)
+                        <strong>ЕИК: </strong>{{ $order->billing->vat }}<br /><br />
+                    @endif
+                    @if($order->billing->stateRelation)
+                        <strong>Област: </strong>{{ $order->billing->stateRelation->name }}<br />
+                    @endif
+                    @if($order->billing->city)
+                        <strong>Населено място: </strong>{{ $order->billing->city }}<br />
+                    @endif
+                    @if($order->billing->zip)
+                        <strong>Пощенски код: </strong>{{ $order->billing->zip }}<br />
+                    @endif
+                    @if($order->billing->address)
+                        <strong>Адрес: </strong>{{ $order->billing->address }}<br />
+                    @endif
+                @endif
+                <div class="h5">Метод на плащане: </div>
+                <br>
+                @if($order->payment == 1)
+                    Плащане при доставка<br>
+
+                    @if($order->status > 4)
+                        Моля, палатете на доставчика в момента на пристигане на Вашата поръчка.
+                    @endif
+                @elseif($order->payment == 2)
+                    <strong>Банков превод</strong><br>
+
+                    @if($order->status > 5)
+                        Моля осъществете Вашето плащане посредством избрания метод използвайки следните данни: <br><br>
+                        <strong>Титуляр: </strong>{{ config('app.name') }} <br>
+                        <strong>IBAN: </strong>{{ config('website.iban') }} <br>
+                        <strong>Основание: </strong>{{ $order->number }} <br>
+                    @endif
+                @elseif($order->payment == 3)
+                    Чрез системата на PayPal <br>
+
+                    @if($order->status != 2)
+                        Моля, финализирайте успешно Вашето плащане: <br><br>
+                        {{-- TODO --}}
+                        {{--<ul>
+							<li><a href="' . DIR . $url[15] . '/8/' . $row['id'] . '/">посредством Вашия акаун в PayPal</a><br /></li>
+							<li><a href="' . DIR . $url[15] . '/8/' . $row['id'] . '/">чрез кредитна или дебитна карта през системата на PayPal</a><br /></li>
+						</ul>--}}
+                    @endif
+                @elseif($order->payment == 4)
+                    Кредитна или дебитна карта <br>
+
+                    @if($order->bank != '00')
+                        Моля, осъществете Вашето плащане: <a href="javascript:;">посредством Борика</a>
+                    @endif
+                @elseif($order->payment == 5)
+                    През офис на EasyPay <br>
+
+                    @if($order->status > 4)
+                        Клиентски номер (КИН): {{ config('website.kin') }} <br>
+                        Клиент: {{ config('app.name') }} <br>
+                        Необходимо е да посочите номера на поръчката като основание на плащането.
+                    @endif
+                @endif
+            </article>
+			<article>
+				<div class="h4">Данни за доставка</div>
+                @if($order->shipping)
+                    @if(empty(unserialize($order->shipping->office)['name']))
+                        @if(!empty($order->shipping->stateRelation))
+                            <strong>Област:</strong> {{ $order->shipping->stateRelation->name }} <br>
+                        @endif
+                        @if(!empty($order->shipping->city))
+                            <strong>Населено място:</strong> {{ $order->shipping->city }} <br>
+                        @endif
+                        @if(!empty($order->shipping->zip))
+                            <strong>Пощенски код:</strong> {{ $order->shipping->zip }} <br><br>
+                        @endif
+                        @if(!empty($order->shipping->address))
+                            <strong>Адрес:</strong> {{ $order->shipping->address }} <br><br>
+                            <hr>
+                        @endif
+                    @endif
+                @endif
+
+                <div class="h5">Тип на доставка: </div><br>
+                <strong>{{ $order->getB2bDeliveryName() }}</strong><br>
+            </article>
+			<div class="clear"></div>
+			<div class="h4">Закупени продукти</div>
+
+			<table class="mb-4" width="100%" border="0" cellpadding="0" cellspacing="0">
+				<tbody>
+                <tr>
+					<th align="left" valign="middle" class="trci1">Наименование на продукта</th>
+					<th width="90px" align="center" valign="middle" class="trci2">Цена</th>
+					<th width="50px" align="center" valign="middle" class="trci3">Количество</th>
+					<th width="100px" align="center" valign="middle" class="trci4">Крайна цена</th>
+				</tr>
+                @foreach($order->itemsRelation as $item)
+                    <tr>
+                    <td align="left" valign="middle" class="trci1">
+                        <a href="{{ route('items.show', $item->itemRelation->url) }}">
+                            <img class="mr-5" width="80px" height="80px" alt="Вашите поръчки" title="Вашите  поръчки - MaxAuto24.com" class="lazy" src="{{ asset('Images/Items/Small/'.$item->itemRelation->getImage()) }}">
+                        <div>
+                            <div class="h5 mb-2"><strong>{{ $item->getItemName() }}</strong></div>
+                            @if(!empty($item->itemRelation->code))Код: <em>{{ $item->itemRelation->code }}</em> @endif
+                            @foreach($item->getItemOptionsArray() as $option)
+                            <br> {{ $option['type'] }} <em>{{ $option['name'] }}</em>
+                            @endforeach
+                        </div>    
+                            <div class="clear"></div>
+                        </a>
+                    </td>
+                    <td align="center" valign="middle" class="trci2">{{ $item->getPrice() }} лв.</td>
+                    <td align="center" valign="middle" class="trci3">{{ $item->quantity }}</td>
+                    <td align="center" valign="middle" class="trci4"><strong>{{ $item->getTotalPrice() }} лв.</strong></td>
+                </tr>
+                @endforeach
+                </tbody></table>
+			<span class="total">
+				<strong class="mb-3">Обща сума</strong>{{ $order->getProductsTotal() }} лв.<br>
+				<strong class="mb-3">Доставка</strong>3.50 лв.<br>
+				<strong class="mb-3">ДДС 20% (включено)</strong>{{ number_format($order->getVat(), 2) }} лв.<br>
+                <!-- B2B customers -->
+				<strong class="mb-5">{{ Auth::user()->percentage }}% отстъпка</strong>3.40 лв.<br>
+				<strong>Тотал</strong>{{ number_format($order->amount, 2) }} лв.
+			</span>
+			<div class="cleall"></div>
+		</span>
+        </section>
+    </main>
+    <!-- Modal -->
+    <div class="modal" id="orders-editing" tabindex="-1" role="dialog" aria-labelledby="еditing" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">РЕДАКЦИЯ НА ПОРЪЧКАТА</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ route('profile.order-edits.store', $order->id) }}">
+                        <textarea name="message" id="message" placeholder="Напишете Вашите промени по поръчката тук (напр.: Смяна на кол. на продукт)"></textarea>
+                        <button class="primary-btn" type="submit">Изпрати</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

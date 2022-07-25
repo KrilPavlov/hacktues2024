@@ -105,7 +105,44 @@ class Econt
             ],
             'mode' => 'calculate'
         ];
-        
+
+        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url.'Shipments/LabelService.createLabel.json', $data);
+
+        return $response->json();
+    }
+
+    public function claculateDeliveryOffice($officeCode, $weight)
+    {
+        $data = [
+            'label' => [
+                'senderClient' => [
+                    'name' => 'ПАОЛО',
+                    'phones' => ['0888888888']
+                ],
+                'senderAddress' => [
+                    'city' => [
+                        'country' => [
+                            'code3' => 'BGR'
+                        ],
+                        'name' => 'София',
+                        'postCode' => '1000'
+                    ],
+                    'street' => 'ул. Проф. Георги Брадистилов',
+                    'num' => '6'
+                ],
+                'receiverClient' => [
+                    'name' => 'Иван Иванов',
+                    'phones' => ['0888888888']
+                ],
+                'receiverOfficeCode' => $officeCode,
+                'packCount' => 1,
+                'shipmentType' => 'PACK',
+                'weight' => (float) $weight,
+                'shipmentDescription' => 'Автомобилни аксесоари'
+            ],
+            'mode' => 'calculate'
+        ];
+
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url.'Shipments/LabelService.createLabel.json', $data);
 
         return $response->json();

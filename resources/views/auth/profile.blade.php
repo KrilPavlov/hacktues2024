@@ -75,6 +75,7 @@
         </aside>
         <a href="{{ route('newsletter.edit') }}" class="button">Промени</a>
         <div class="cleall"></div>
+        <hr>
     </span>
 </section>
 

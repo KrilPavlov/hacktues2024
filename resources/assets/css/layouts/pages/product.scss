@@ -180,7 +180,7 @@ section.page div.rside .price span{width:33.3334%;display:block;position:relativ
 section.page div.rside .price span.actual{font-family:'OpenSansSemiBold';font-size:28px;color:#2e2e2e;text-decoration:none;font-weight:400;font-style:normal;line-height:32px;padding:0;margin:0;}
 section.page div.rside .price span strong{font-family:'OpenSansSemiBold';color:#000;font-weight:400;}
 section.page div.rside .price span.old{font-size:24px;color:#787878;text-decoration:none;line-height:32px;}
-section.page div.rside .price span.old p{width:116px;height:25px;display:block;position:absolute;left:0;top:50%;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-position:-334px -141px;background-repeat:no-repeat;padding:0;margin:-13px 0 0;z-index:99;}
+section.page div.rside .price span.old p{width:100%;height:25px;display:block;position:absolute;left:0;top:50%;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-position:-334px -141px;background-repeat:no-repeat;padding:0;margin:-13px 0 0;z-index:99;}
 section.page div.brand{position:relative;border-bottom:1px solid #ededed;padding:0;margin:0;}
 section.page div.brand img{float:left;padding:0;margin:0 10px 0 0;}
 section.page div.brand p{width:-moz-calc(100% - 180px);width:-webkit-calc(100% - 180px);width:-o-calc(100% - 180px);width:calc(100% - 180px);display:block;float:left;font-size:12px;line-height:16px;padding:20px 0 0;margin:0; color: #666;}
@@ -193,7 +193,7 @@ section.page div.action a.btn:hover{background-color:#c30027;text-decoration:non
 section.page div.action a.button{width:-moz-calc(50% - 8px);width:-webkit-calc(50% - 8px);width:-o-calc(50% - 8px);width:calc(50% - 8px);float:left;background-color:#079124;font-family:'OpenSansSemiBold';font-size:14px;color:#FFF !important;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;text-align:center;line-height:55px;padding:0;margin:0;-webkit-border-radius:3px;-moz-border-radius:3px;border-radius:3px;}
 section.page div.action a.button:hover{background-color:#066d1c;text-decoration:none;}
 section.page div.action a.button[disabled]{ cursor: not-allowed; opacity: 0.6;}
-section.page a.like{width:-moz-calc(50% - 8px);width:-webkit-calc(50% - 8px);width:-o-calc(50% - 8px);width:calc(50% - 8px);display:block;float:left;font-size:14px;color:#333;text-decoration:none;text-align:center;padding:0;margin:15px 16px 0 0;}
+section.page a.like{width:-moz-calc(36%);width:-webkit-calc(36%);width:-o-calc(36%);width:calc(36%);display:block;float:left;font-size:14px;color:#333;text-decoration:none;text-align:center;padding:0;margin:15px 16px 0 0;}
 section.page a.like em{width:17px;height:16px;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-repeat:no-repeat;vertical-align:middle;margin:0 10px 0 0;}
 section.page a.like.no{color:#666 !important;text-decoration:none;}
 section.page a.like.no em{display:inline-block;background-position:-198px 0;}

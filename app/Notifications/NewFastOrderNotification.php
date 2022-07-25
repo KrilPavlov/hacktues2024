@@ -46,7 +46,7 @@ class NewFastOrderNotification extends Notification
     public function toMail($notifiable)
     {
         return (new MailMessage)
-                    ->from('noreplay@maxauto24.com', $this->number)
+                    ->from('sales@maxauto24.com', $this->number)
                     ->subject('Бърза поръчка')
                     ->view('mails.fast_order', ['body' => $this->body]);
     }

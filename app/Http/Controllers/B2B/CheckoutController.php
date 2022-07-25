@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Controllers\B2B;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\B2B\StoreOrderRequest;
+use App\Models\Order;
+use App\Models\OrderShipping;
+use App\Models\Status;
+use App\Models\UserShipping;
+use App\Services\B2bOrderService;
+use Gloudemans\Shoppingcart\Facades\Cart;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
+
+class CheckoutController extends Controller
+{
+    /**
+     * @var B2bOrderService
+     */
+    private $b2bOrderService;
+
+    public function __construct(B2bOrderService $b2bOrderService)
+    {
+        // TODO middleware
+        $this->middleware('auth');
+        $this->b2bOrderService = $b2bOrderService;
+    }
+
+    public function store(StoreOrderRequest $request)
+    {
+//        dd($request->all());
+        $total = Cart::total(2, '.', '');
+
+        // Default status
+        $status = Status::where('type', 1)->first();
+
+        DB::beginTransaction();
+
+        $number = $this->generateOrderNumber();
+        $order = $this->b2bOrderService->store($number, Auth::id(), Cart::count(), $total, $request->invoice, $request->shipping_method, $request->text, $status->id, $request->payment);
+
+        $this->b2bOrderService->insertOrderHistory($order);
+        $this->b2bOrderService->insertOrderUser($order, $request->email, $request->first_name, $request->surname, $request->phone);
+
+        if ($request->shipping_method == 4 || $request->shipping_method == 1) {
+            if ($request->shipping_details) {
+                $shipping = Auth::user()->shippings()->where('id', $request->shipping_details)->first();
+            } else {
+                $shipping = $this->b2bOrderService->insertUserShipping(Auth::id(), $request->shipping_country, $request->shipping_state, $request->shipping_city, $request->shipping_post_code, $request->shipping_address);
+            }
+
+            $orderShipping = $this->b2bOrderService->insertOrderShipping($order, $shipping);
+        }
+
+        if ($request->invoice) {
+            if ($request->invoice_details) {
+                $billing = Auth::user()->billings()->where('id', $request->invoice_details)->first();
+            } else {
+                $billing = $this->b2bOrderService->insertUserBilling(Auth::id(), $request->invoice_company, $request->invoice_uic, $request->billing_country, $request->invoice_state, $request->invoice_city, $request->invoice_post_code, $request->invoice_address);
+            }
+
+            $orderBilling = $this->b2bOrderService->insertOrderBilling($order, $billing);
+        }
+
+        // Insert order items
+        foreach (Cart::content() as $cartProduct) {
+            $this->b2bOrderService->insertOrderItem($cartProduct, $order);
+        }
+
+        DB::commit();
+        // TODO send mail
+
+        return redirect(URL::signedRoute('success', ['order' => $order->number]));
+    }
+
+    private function generateOrderNumber()
+    {
+        $number = '';
+        for($count = 1; $count <= 9; $count++) {
+            $number .= mt_rand(1,9);
+        }
+
+        if (Order::where('number', $number)->exists()) {
+            return $this->generateOrderNumber();
+        }
+
+        return $number;
+    }
+}

@@ -89,20 +89,37 @@
                     </a>
 
                     <div class="account-dropdown">
+                        @if(isB2b())
+                            <a href="{{ route('b2b.profile') }}"> <i> <svg xmlns="http://www.w3.org/2000/svg" width="16.813" height="16.813" viewBox="0 0 16.813 16.813">
+                                        <path id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#c50026" />
+                                    </svg> </i>
+                                Профил</a>
+                            <a href="{{ route('favorite') }}"><i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20.593" height="18.332" viewBox="0 0 20.593 18.332">
+                                        <g id="like_4_" data-name="like (4)" transform="translate(0.65 -29.35)">
+                                            <g id="Group_240" data-name="Group 240" transform="translate(0 30)">
+                                                <path id="Path_166" data-name="Path 166" d="M14.168,30a4.568,4.568,0,0,0-2.853.986,6.5,6.5,0,0,0-1.669,2.007,6.5,6.5,0,0,0-1.669-2.007A4.568,4.568,0,0,0,5.125,30,5.237,5.237,0,0,0,0,35.558c0,3.423,2.749,5.766,6.909,9.312.707.6,1.507,1.285,2.34,2.013a.6.6,0,0,0,.794,0c.833-.728,1.633-1.411,2.34-2.013,4.16-3.545,6.909-5.888,6.909-9.311A5.237,5.237,0,0,0,14.168,30Z" transform="translate(0 -30)" fill="none" stroke="#c50026" stroke-width="1.3" />
+                                            </g>
+                                        </g>
+                                    </svg>
+                                </i>Избрани продукти
+                            </a>
+                        @else
                         <a href="{{ route('login') }}"> <i> <svg xmlns="http://www.w3.org/2000/svg" width="16.813" height="16.813" viewBox="0 0 16.813 16.813">
                                     <path id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#c50026" />
                                 </svg> </i>
                             Профил</a>
-                        <a href="{{ route('favorite') }}"><i>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20.593" height="18.332" viewBox="0 0 20.593 18.332">
-                                    <g id="like_4_" data-name="like (4)" transform="translate(0.65 -29.35)">
-                                        <g id="Group_240" data-name="Group 240" transform="translate(0 30)">
-                                            <path id="Path_166" data-name="Path 166" d="M14.168,30a4.568,4.568,0,0,0-2.853.986,6.5,6.5,0,0,0-1.669,2.007,6.5,6.5,0,0,0-1.669-2.007A4.568,4.568,0,0,0,5.125,30,5.237,5.237,0,0,0,0,35.558c0,3.423,2.749,5.766,6.909,9.312.707.6,1.507,1.285,2.34,2.013a.6.6,0,0,0,.794,0c.833-.728,1.633-1.411,2.34-2.013,4.16-3.545,6.909-5.888,6.909-9.311A5.237,5.237,0,0,0,14.168,30Z" transform="translate(0 -30)" fill="none" stroke="#c50026" stroke-width="1.3" />
+                            <a href="{{ route('favorite') }}"><i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20.593" height="18.332" viewBox="0 0 20.593 18.332">
+                                        <g id="like_4_" data-name="like (4)" transform="translate(0.65 -29.35)">
+                                            <g id="Group_240" data-name="Group 240" transform="translate(0 30)">
+                                                <path id="Path_166" data-name="Path 166" d="M14.168,30a4.568,4.568,0,0,0-2.853.986,6.5,6.5,0,0,0-1.669,2.007,6.5,6.5,0,0,0-1.669-2.007A4.568,4.568,0,0,0,5.125,30,5.237,5.237,0,0,0,0,35.558c0,3.423,2.749,5.766,6.909,9.312.707.6,1.507,1.285,2.34,2.013a.6.6,0,0,0,.794,0c.833-.728,1.633-1.411,2.34-2.013,4.16-3.545,6.909-5.888,6.909-9.311A5.237,5.237,0,0,0,14.168,30Z" transform="translate(0 -30)" fill="none" stroke="#c50026" stroke-width="1.3" />
+                                            </g>
                                         </g>
-                                    </g>
-                                </svg>
-                            </i>Любими продукти
-                        </a>
+                                    </svg>
+                                </i>Любими продукти
+                            </a>
+                        @endif
                         <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                             <i><svg xmlns="http://www.w3.org/2000/svg" width="19.325" height="19.325" viewBox="0 0 19.325 19.325">
                                     <g id="Group_244" data-name="Group 244" transform="translate(0.15 0.15)">
