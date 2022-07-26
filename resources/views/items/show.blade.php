@@ -9,6 +9,21 @@
 
 @section('og_image', $item->getImagePath('Big'))
 
+@push('head_scripts')
+    <!-- Facebook Pixel Code -->
+    <script>
+        fbq('track', 'ViewContent', {
+            content_name: '{{ $item->name }}',
+            content_category: '{{ $item->getCategoryNames() }}',
+            content_ids: ['{{ $item->id }}'],
+            content_type: 'product',
+            value: {{ $item->getSeoPrice() }},
+            currency: 'BGN'
+        });
+    </script>
+    <!-- End Facebook Pixel Code -->
+@endpush
+
 @section('content')
 
 <!-- Custom css  -->
