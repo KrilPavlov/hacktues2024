@@ -30,7 +30,7 @@
                                     </g>
                                 </svg>
                             </a>
-                            <span>{{ product.qty }}</span>
+                            <input @change.prevent="changeQuantity(product.rowId)" v-model="product.qty" type="number">
                             <a href="javascript:;" @click.prevent="addOne(product.rowId)">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                                     <g id="Group_253" data-name="Group 253" transform="translate(-164 -77.919)">

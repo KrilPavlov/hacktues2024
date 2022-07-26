@@ -64,6 +64,21 @@
             <div class="container">
                 <div class="row">
                     <div class="col-lg-8">
+                    
+                        <!-- <div class="error-messages">
+                            <ul>
+                                <li>
+                                    <p>Грешка, бла, бла бла. </p>
+                                </li>
+                                <li>
+                                    <p>Грешка, бла, бла бла. </p>
+                                </li>
+                                <li>
+                                    <p>Грешка, бла, бла бла. </p>
+                                </li>
+                            </ul>
+                        </div> -->
+
                         <div class="form-wrapper">
                             <h3>Начин на доставката</h3>
                             <div class="delivery-meth-cont">

@@ -727,10 +727,10 @@ if (document.getElementById('checkout-form-b2b')) {
         store: store,
         data: {
             delivery_methods: [
-                {id: 2, requires_address: false, name: 'склад Димитровград', min_price: 0},
-                {id: 3, requires_address: false, name: 'склад София', min_price: 0},
-                {id: 4, requires_address: true, name: 'с куриер', min_price: 0},
-                {id: 1, requires_address: true, name: 'с транспорт на фирма ПАОЛО', min_price: 100}
+                {id: 2, requires_address: false, name: 'До склад Димитровград', min_price: 0},
+                {id: 3, requires_address: false, name: 'До склад София', min_price: 0},
+                {id: 4, requires_address: true, name: 'С куриерска фирма', min_price: 0},
+                {id: 1, requires_address: true, name: 'С транспорт на фирма ПАОЛО', min_price: 100}
             ],
             selected_delivery_method: null,
             city: null,

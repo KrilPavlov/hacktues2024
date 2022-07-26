@@ -32,6 +32,7 @@
 @include('partials.microdata.auto-parts-store')
 <main id="products-app">
 <section id="hero">
+        <h1 hidden >H1 title</h1>
         <div class="container-fluid">
             @if($banners->count())
                 @foreach($banners as $banner)
@@ -42,7 +43,7 @@
                         </div>
                         <div class="slogan-cont">
                             <div class="title-container">
-                                <h1 class="h2">{{ $banner->text }}</h1>
+                                <h2>{{ $banner->text }}</h2>
                             </div>
                             <a class="primary-btn white" target="{{ $banner->target }}" href="{{ $banner->link }}">Разгледай</a>
                         </div>
@@ -56,7 +57,7 @@
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
-                            <h1 class="h2">Аксесоари за коли, мотори, камиони и велосипеди</h1>
+                            <h2>Аксесоари за коли, мотори, камиони и велосипеди</h2>
                         </div>
                         <a class="primary-btn white" href="{{ route('products') }}">Разгледай</a>
                     </div>
@@ -67,7 +68,7 @@
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
-                            <h1 class="h2">Потърсете всички налични стелки за вашата кола</h1>
+                            <h2>Потърсете всички налични стелки за вашата кола</h2>
                         </div>
                         <a class="primary-btn white" href="https://maxauto24.com/stelki">Разгледай</a>
                     </div>
@@ -78,7 +79,7 @@
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
-                            <h1 class="h2">Погрижи се за твоят автомобил с  "Carbonax"</h1>
+                            <h2>Погрижи се за твоят автомобил с  "Carbonax"</h2>
                         </div>
                         <a class="primary-btn white" href="https://maxauto24.com/avtokozmetika/stranitsa/2 ">Разгледай</a>
                     </div>

@@ -128,10 +128,10 @@ class Order extends Model
     public function getB2bDeliveryName()
     {
         $deliveryMap = [
-            1 => 'с транспорт на фирма ПАОЛО',
-            2 => 'склад Димитровград',
-            3 => 'склад София',
-            4 => 'с куриер'
+            1 => 'С транспорт на фирма ПАОЛО',
+            2 => 'До склад Димитровград',
+            3 => 'До склад София',
+            4 => 'С куриерска фирма'
         ];
 
         if (array_key_exists($this->b2b_delivery_method, $deliveryMap)) {

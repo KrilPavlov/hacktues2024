@@ -18,8 +18,7 @@
 						<p></p>
 					</li>
 					<li>
-                        <!-- <a href="{{ route('profile.orders') }}">Поръчки и връщания</a> -->
-                            <a href="{{ route('profile.orders') }}">Поръчки</a>
+                        <a href="{{ route('profile.orders') }}">Поръчки</a>
 						<p></p>
 					</li>
 					<li>Поръчка {{ $order->number }}</li>
@@ -52,7 +51,6 @@
 			<strong>Статус: </strong><span style="color:{{ $order->statusRelation->color}}; text-transform:capitalize">{{ $order->statusRelation->name }}</span><hr>
 			<article>
 				<div class="h4">Данни за фактуриране</div>
-                <hr>
                 @if($order->billing)
                     @if($order->billing->company)
                         <strong>Фирма: </strong>{{ $order->billing->company }}<br />
@@ -73,8 +71,8 @@
                         <strong>Адрес: </strong>{{ $order->billing->address }}<br />
                     @endif
                 @endif
-                <div class="h5">Метод на плащане: </div>
-                <br>
+                <hr>
+                <div class="h4">Метод на плащане: </div>
                 @if($order->payment == 1)
                     Плащане при доставка<br>
 
@@ -117,6 +115,7 @@
                     @endif
                 @endif
             </article>
+            <hr class="d-block d-md-none">
 			<article>
 				<div class="h4">Данни за доставка</div>
                 @if($order->shipping)
@@ -137,10 +136,12 @@
                     @endif
                 @endif
 
-                <div class="h5">Тип на доставка: </div><br>
+                <div class="h4">Тип на доставка: </div>
                 <strong>{{ $order->getB2bDeliveryName() }}</strong><br>
             </article>
 			<div class="clear"></div>
+            <hr>
+
 			<div class="h4">Закупени продукти</div>
 
 			<table class="mb-4" width="100%" border="0" cellpadding="0" cellspacing="0">
