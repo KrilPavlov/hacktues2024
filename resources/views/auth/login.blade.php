@@ -91,19 +91,19 @@
 					<form action="{{ route('b2b.register') }}" method="POST" id="b2b-reg-form">
 							@csrf
 							<div class="h4">Създай персонален акаунт</div>Въведените данни ще бъдат запазени във Вашия акаунт за да улеснят бъдещите Ви покупки в нашия сайт.<br><br>
-							<input type="text" id="first-name" name="first_name" placeholder="Име" value="{{ old('first_name') }}">
-                            @if($errors->b2b->has('first_name')) <span class="error">{{ $errors->b2b->first('first_name') }}</span> @endif
-							<input type="text" id="last-name" name="last_name" placeholder="Фамилия" value="{{ old('last_name') }}">
-                            @if($errors->b2b->has('last_name')) <span class="error">{{ $errors->b2b->first('last_name') }}</span> @endif
-							<input type="email" id="mail" name="mail" placeholder="E-mail" value="{{ old('mail') }}">
-                            @if($errors->b2b->has('mail')) <span class="error">{{ $errors->b2b->first('mail') }}</span> @endif
-							<input type="tel" id="phone" placeholder="Телефон" name="phone" value="{{ old('phone') }}">
-                            @if($errors->b2b->has('phone')) <span class="error">{{ $errors->b2b->first('phone') }}</span> @endif
-                            <br>
-							<input type="text" id="company" placeholder="Фирма" name="company" value="{{ old('company') }}">
-                            @if($errors->b2b->has('company')) <span class="error">{{ $errors->b2b->first('company') }}</span> @endif
-							<input type="text" id="vat" placeholder="ЕИК" name="vat" value="{{ old('vat') }}">
-                            @if($errors->b2b->has('vat')) <span class="error">{{ $errors->b2b->first('vat') }}</span> @endif
+							<input @if($errors->b2b->has('first_name')) class="error" @endif type="text" id="first-name" name="first_name" placeholder="Име" value="{{ old('first_name') }}">
+								@if($errors->b2b->has('first_name')) <span class="error">{{ $errors->b2b->first('first_name') }}</span> @endif
+							<input @if($errors->b2b->has('last_name')) class="error" @endif type="text" id="last-name" name="last_name" placeholder="Фамилия" value="{{ old('last_name') }}">
+								@if($errors->b2b->has('last_name')) <span class="error">{{ $errors->b2b->first('last_name') }}</span> @endif
+							<input 	@if($errors->b2b->has('mail')) class="error" @endif type="email" id="mail" name="mail" placeholder="E-mail" value="{{ old('mail') }}">
+								@if($errors->b2b->has('mail')) <span class="error">{{ $errors->b2b->first('mail') }}</span> @endif
+							<input @if($errors->b2b->has('phone')) class="error" @endif type="tel" id="phone" placeholder="Телефон" name="phone" value="{{ old('phone') }}">
+								@if($errors->b2b->has('phone')) <span class="error">{{ $errors->b2b->first('phone') }}</span> @endif
+								<br>
+							<input @if($errors->b2b->has('company')) class="error" @endif type="text" id="company" placeholder="Фирма" name="company" value="{{ old('company') }}">
+								@if($errors->b2b->has('company')) <span class="error">{{ $errors->b2b->first('company') }}</span> @endif
+							<input @if($errors->b2b->has('vat')) class="error" @endif type="text" id="vat" placeholder="ЕИК" name="vat" value="{{ old('vat') }}">
+								@if($errors->b2b->has('vat')) <span class="error">{{ $errors->b2b->first('vat') }}</span> @endif
 							<div class="clear"></div>
 							<strong id="code">Код за сигурност: </strong>
 							<div class="g-recaptcha mt-3" data-sitekey="{{ config('website.captcha_key') }}"></div>

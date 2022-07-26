@@ -100,6 +100,8 @@ section.page div.sigin a.button{margin:15px 0 0;}
 section.page div.sigin .registration{display:none;}
 section.page div.sigin .registration-b2b{display:none;}
 section.page div.sigin .registration-b2b label.txt{display:inline-block;padding:5px 0 0; font-size: 14px !important;}
+section.page div.sigin .registration-b2b span.error{font-size: 1.2rem; font-family: OpenSansLight,sans-serif; color: #c30027; display: flex; align-items: center; margin-top: -1.5rem; margin-bottom: 1rem;}
+
 section.page{font-size:14px;}
 section.page input{max-width:680px; background-color: #E6E6E6; margin: 0 0 15px !important}
 section.page a.button{width:120px;display:block;float:left;text-align:center;padding:0 10px;margin:0;}
