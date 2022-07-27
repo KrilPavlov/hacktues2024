@@ -170,7 +170,9 @@
                     @if(Auth::user()->percentage)
                         <input type="hidden" id="promo" value="{{ $item->getFinalPriceB2b() }}">
                         <meta itemprop="price" content="{{ $item->getFinalPriceB2b() }}">
-                        <span id="p1" class="actual">{{ $item->getFinalPriceB2b() }} лв.</span>
+                        <span id="p2" class="old">
+                        <p class="line-t d-none"></p>{{ number_format($item->value, 2) }} лв.
+                        </span>
                         <a class="toggle-btn" href="javascript:;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                     <g id="Group_359" data-name="Group 359" transform="translate(-899 -341)">
@@ -183,9 +185,7 @@
                     </g>
                     </svg>
                     </a>
-                        <span id="p2" class="old d-none">
-                        <p></p>{{ number_format($item->value, 2) }} лв.
-                    </span>
+                        <span id="p1" class="actual d-none">{{ $item->getFinalPriceB2b() }} лв.</span>
                         <span id="p3" class="discount d-none">Отстъпка: <strong>{{ Auth::user()->percentage }}%</strong><br>Спестявате: <strong>{{ $item->getDifferenceB2b() }} лв.</strong></span>
                     @else
                         <meta itemprop="price" content="{{ number_format($item->value, 2) }}" />
@@ -691,8 +691,9 @@
             });*/
 
             $('.toggle-btn').on('click', function () {
-                $('#p2').toggleClass('d-none')
+                $('#p1').toggleClass('d-none')
                 $('#p3').toggleClass('d-none')
+                $('.line-t').toggleClass('d-none')
             })
 
             $.ajaxSetup({

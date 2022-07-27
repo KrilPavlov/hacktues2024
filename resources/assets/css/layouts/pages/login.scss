@@ -140,3 +140,19 @@ section.page a.button{width:125px;float:none;margin:15px 0 0;}
 section.page div.h3{font-size:18px;line-height:18px;}
 section.page div.h4{font-size:14px;line-height:14px;}
 }
+
+.alert-message {
+    position: fixed;
+    z-index: 9999;
+    padding: 1rem 2rem 1rem 2rem;
+    right: 2rem;
+    bottom: 2rem;
+    border-radius: 0;
+    background-color: #f3f3f3;
+    border: none;
+    border-left: 1rem solid #048645;
+    max-width: 32rem;
+    p {
+        color: #048645;
+    }
+}
