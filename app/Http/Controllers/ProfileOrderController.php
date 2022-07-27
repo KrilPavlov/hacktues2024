@@ -57,6 +57,7 @@ class ProfileOrderController extends Controller
 
         $path = readlink(storage_path('app/invoice_files'));
 
-        return readfile('/'.$path.'/'.$order->invoice_file);
+        header('Content-Disposition: attachment; filename="'.$order->invoice_file.'"');
+        readfile('/'.$path.'/'.$order->invoice_file);
     }
 }
