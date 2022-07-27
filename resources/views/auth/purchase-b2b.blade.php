@@ -163,7 +163,7 @@
                             @foreach($item->getItemOptionsArray() as $option)
                             <br> {{ $option['type'] }} <em>{{ $option['name'] }}</em>
                             @endforeach
-                        </div>    
+                        </div>
                             <div class="clear"></div>
                         </a>
                     </td>
@@ -175,10 +175,7 @@
                 </tbody></table>
 			<span class="total">
 				<strong class="mb-3">Обща сума</strong>{{ $order->getProductsTotal() }} лв.<br>
-				<strong class="mb-3">Доставка</strong>3.50 лв.<br>
 				<strong class="mb-3">ДДС 20% (включено)</strong>{{ number_format($order->getVat(), 2) }} лв.<br>
-                <!-- B2B customers -->
-				<strong class="mb-5">{{ Auth::user()->percentage }}% отстъпка</strong>3.40 лв.<br>
 				<strong>Тотал</strong>{{ number_format($order->amount, 2) }} лв.
 			</span>
 			<div class="cleall"></div>
