@@ -59,7 +59,7 @@ return [
         ],
         'stock_bills' => [
             'driver' => 'local',
-            'root' => storage_path('app/stock_biils')
+            'root' => storage_path('app/stock_bills')
         ],
         'invoice_files' => [
             'driver' => 'local',
