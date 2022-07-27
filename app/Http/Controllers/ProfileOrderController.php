@@ -39,4 +39,22 @@ class ProfileOrderController extends Controller
 
         return Storage::disk('pdfs')->download('pdfs/'.$order->file);
     }
+
+    public function downloadStockBill(Order $order)
+    {
+        if (Auth::check() && $order->user != Auth::id()) {
+            abort(403);
+        }
+
+        return Storage::disk('stock_bills')->download($order->stock_bill_file);
+    }
+
+    public function downloadInvoice(Order $order)
+    {
+        if (Auth::check() && $order->user != Auth::id()) {
+            abort(403);
+        }
+
+        return Storage::disk('invoice_files')->download($order->invoice_file);
+    }
 }

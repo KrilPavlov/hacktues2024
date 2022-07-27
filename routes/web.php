@@ -139,6 +139,8 @@ Route::get('/garage', function () {
 Route::get('/profil/porachki', [ProfileOrderController::class, 'index'])->name('profile.orders');
 Route::get('/profil/porachki/{order}', [ProfileOrderController::class, 'show'])->name('profile.orders.show');
 Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('profile.orders.pdf');
+Route::get('/profil/porachki/{order}/stock_bill/', [ProfileOrderController::class, 'downloadPdfdownloadStockBill'])->name('profile.orders.stock_bill');
+Route::get('/profil/porachki/{order}/invoice/', [ProfileOrderController::class, 'downloadInvoice'])->name('profile.orders.invoice');
 Route::get('/profil/porachki/{order:id}/iztegli/', [OrderEditRequestController::class, 'store'])->name('profile.order-edits.store');
 
 Route::post('/items/{item}/review', [ReviewController::class, 'store'])->name('reviews.store');
