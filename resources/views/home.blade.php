@@ -34,9 +34,9 @@
 <section id="hero">
         <h1 hidden >H1 title</h1>
         <div class="container-fluid">
+            <div class="slider hero">
             @if($banners->count())
                 @foreach($banners as $banner)
-                <div class="slider hero">
                     <div>
                         <div class="image-container">
                             <img src="{{ $banner->getImagePath() }}" alt="Banner - {{ $banner->id }}">
@@ -48,10 +48,8 @@
                             <a class="primary-btn white" target="{{ $banner->target }}" href="{{ $banner->link }}">Разгледай</a>
                         </div>
                     </div>
-                </div>
                 @endforeach
             @else
-            <div class="slider hero">
                 <div>
                     <div class="image-container">
                         <img src="{{ asset('images/slider/slider-image.jpg') }}" alt="Red car slider image">
@@ -85,7 +83,6 @@
                         <a class="primary-btn white" href="https://maxauto24.com/avtokozmetika/stranitsa/2 ">Разгледай</a>
                     </div>
                 </div>
-            </div>
             @endif
         </div>
     </section>
