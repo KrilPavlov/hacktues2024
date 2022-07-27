@@ -57,8 +57,6 @@ class ProfileOrderController extends Controller
 
         $path = readlink(storage_path('app/invoice_files'));
 
-        dd($path);
-
         return Storage::download($path.$order->invoice_file);
     }
 }
