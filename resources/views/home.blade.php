@@ -32,7 +32,7 @@
 @include('partials.microdata.auto-parts-store')
 <main id="products-app">
 <section id="hero">
-        <h1 hidden >H1 title</h1>
+        <h1 hidden>{{ $mainTitle }}</h1>
         <div class="container-fluid">
             <div class="slider hero">
                 <div>
