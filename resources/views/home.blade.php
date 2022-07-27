@@ -39,7 +39,7 @@
                 <div class="slider hero">
                     <div>
                         <div class="image-container">
-                            <img src="{{ $banner->getImagePath() }}" alt="Red car slider image">
+                            <img src="{{ $banner->getImagePath() }}" alt="Banner - {{ $banner->id }}">
                         </div>
                         <div class="slogan-cont">
                             <div class="title-container">
@@ -48,9 +48,10 @@
                             <a class="primary-btn white" target="{{ $banner->target }}" href="{{ $banner->link }}">Разгледай</a>
                         </div>
                     </div>
+                </div>
                 @endforeach
             @else
-                <div class="slider hero">
+            <div class="slider hero">
                 <div>
                     <div class="image-container">
                         <img src="{{ asset('images/slider/slider-image.jpg') }}" alt="Red car slider image">
