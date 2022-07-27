@@ -46,7 +46,10 @@ class ProfileOrderController extends Controller
             abort(403);
         }
 
-        return Storage::disk('stock_bills')->download($order->stock_bill_file);
+        $path = readlink(storage_path('app/stock_bills'));
+
+        header('Content-Disposition: attachment; filename="'.$order->stock_bill_file.'"');
+        readfile('/'.$path.'/'.$order->stock_bill_file);
     }
 
     public function downloadInvoice(Order $order)
