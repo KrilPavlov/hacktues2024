@@ -55,6 +55,8 @@ class ProfileOrderController extends Controller
             abort(403);
         }
 
-        return Storage::download(readlink(storage_path('app/invoice_files/'.$order->invoice_file)));
+        $path = readlink(storage_path('app/invoice_files/'.$order->invoice_file));
+
+        return Storage::download($path);
     }
 }
