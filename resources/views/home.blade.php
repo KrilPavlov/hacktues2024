@@ -32,6 +32,7 @@
 @include('partials.microdata.auto-parts-store')
 <main id="products-app">
 <section id="hero">
+        <h1 hidden >H1 title</h1>
         <div class="container-fluid">
             <div class="slider hero">
                 <div>
@@ -40,7 +41,7 @@
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
-                            <h1 class="h2">Аксесоари за коли, мотори, камиони и велосипеди</h1>
+                            <h2>Аксесоари за коли, мотори, камиони и велосипеди</h2>
                         </div>
                         <a class="primary-btn white" href="{{ route('products') }}">Разгледай</a>
                     </div>
@@ -51,7 +52,7 @@
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
-                            <h1 class="h2">Качествени гумени стелки за вашата кола</h1>
+                            <h2>Качествени гумени стелки за вашата кола</h2>
                         </div>
                         <a class="primary-btn white" href="/proizvoditeli/rizline">Разгледай</a>
                     </div>
@@ -62,7 +63,7 @@
                     </div>
                     <div class="slogan-cont">
                         <div class="title-container">
-                            <h1 class="h2">Погрижи се за твоят автомобил с "Moje Auto"</h1>
+                            <h2>Погрижи се за твоят автомобил с "Moje Auto"</h2>
                         </div>
                         <a class="primary-btn white" href="/proizvoditeli/moje-auto ">Разгледай</a>
                     </div>
