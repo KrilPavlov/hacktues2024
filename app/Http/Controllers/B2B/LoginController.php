@@ -19,6 +19,8 @@ class LoginController extends Controller
             ['wholesale', 1]
         ])->first();
 
+        dd($user);
+
         if ($user) {
             Auth::login($user);
 

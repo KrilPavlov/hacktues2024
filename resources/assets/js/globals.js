@@ -651,7 +651,7 @@ $('#brand').on('change', function() {
                         data: { type: "Login", mail: b, pass: c },
                         success: function (a) {
                             if (a == 'success') {
-                                window.location.reload(!0)
+                                window.location.replace('/za-turgovci')
                             } else {
                                 $("#lresult-b2b").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
                             }
