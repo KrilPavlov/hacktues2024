@@ -1175,7 +1175,7 @@ section.page div.action a.button[disabled] {
   opacity: 0.6;
 }
 
-section.page a.like {
+section.page a.like, section.page a.like-b2b {
   width: -o-calc(36%);
   width: 36%;
   display: block;
@@ -1189,7 +1189,7 @@ section.page a.like {
   white-space: nowrap;
 }
 
-section.page a.like em {
+section.page a.like em, section.page a.like-b2b em {
   width: 17px;
   height: 16px;
   background-image: url(https://maxauto24.com/Images/Icons/all.png);
@@ -1198,17 +1198,17 @@ section.page a.like em {
   margin: 0 10px 0 0;
 }
 
-section.page a.like.no {
+section.page a.like.no, section.page a.like-b2b.no {
   color: #666 !important;
   text-decoration: none;
 }
 
-section.page a.like.no em {
+section.page a.like.no em, section.page a.like-b2b.no em {
   display: inline-block;
   background-position: -198px 0;
 }
 
-section.page a.like:hover {
+section.page a.like:hover, section.page a.like-b2b:hover {
   color: #c30027 !important;
   text-decoration: none;
 }
@@ -1871,7 +1871,7 @@ div.tellpopup label.txt {
   }
 }
 @media only screen and (max-width: 450px) {
-  section.page div.price span, section.page div.action a.btn, section.page div.action a.button, section.page a.like, section.page a.share {
+  section.page div.price span, section.page div.action a.btn, section.page div.action a.button, section.page a.like, section.page a.like-b2b, section.page a.share {
     width: auto;
     display: block;
     float: none;

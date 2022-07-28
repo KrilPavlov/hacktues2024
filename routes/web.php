@@ -169,6 +169,7 @@ Route::post('/cart/add/{item}', [CartController::class, 'add'])->name('cart.add'
 Route::delete('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
 Route::put('/cart/remove-quantity', [CartController::class, 'removeQty'])->name('cart.remove-qty');
 Route::put('/cart/add-quantity', [CartController::class, 'addQty'])->name('cart.add-qty');
+Route::put('/cart/update-quantity', [CartController::class, 'updateQty'])->name('cart.update-qty');
 
 Route::get('/porachvane', [CheckoutController::class, 'index'])->name('checkout');
 Route::post('/porachvane', [CheckoutController::class, 'store'])->name('checkout.store');

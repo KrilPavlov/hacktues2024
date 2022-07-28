@@ -28,7 +28,8 @@ class StoreOrderRequest extends FormRequest
             'first_name' => 'required|string',
             'surname' => 'required|string',
             'phone' => 'required|string',
-            'email' => 'required|string|email'
+            'email' => 'required|string|email',
+            'privacy_policy_accept' => 'required|accepted'
         ];
 
         // If shipping requires address

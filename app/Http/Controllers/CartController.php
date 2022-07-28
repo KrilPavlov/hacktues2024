@@ -70,6 +70,15 @@ class CartController extends Controller
         return $this->cartResponse();
     }
 
+    public function updateQty(Request $request)
+    {
+        $cartItem = Cart::get($request->row_id);
+
+        Cart::update($request->row_id, $request->quantity);
+
+        return $this->cartResponse();
+    }
+
     private function cartResponse($product = null)
     {
         // Calculate VAT
