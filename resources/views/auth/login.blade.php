@@ -119,9 +119,3 @@
 		</section>
 </main>
 @endsection
-
-@if(session()->has('success'))
-    <div class="alert-message">
-			<p>{{ session()->get('success') }}</p>
-    </div>
-@endif

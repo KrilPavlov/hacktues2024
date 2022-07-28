@@ -123,6 +123,13 @@
     }
 </style>
 
+@if(Auth::check() && Auth::user()->isB2b())
+<script>
+    document.documentElement.style
+    .setProperty('--primary', '#fe7804')
+</script>
+@endif
+
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->

@@ -2,9 +2,9 @@
 .clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
 .cleall{height:0;display:block;clear:both;font-size:0;line-height:0;}
 hr{height:1px;background-color:#CCC;border:none;color:#CCC;margin:30px 0;}
-a{color:#c30027;text-decoration:none;cursor:pointer;}
-a:hover{color:#c30027;text-decoration:underline;}
-a.button{display:inline-block;position:relative;background-color:#c30027;font-family:'OpenSansLight';font-size:12px;color:#FFF !important;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
+a{color: var(--primary);text-decoration:none;cursor:pointer;}
+a:hover{color: var(--primary);text-decoration:underline;}
+a.button{display:inline-block;position:relative;background-color: var(--primary);font-family:'OpenSansLight';font-size:12px;color:#FFF !important;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 a.button:hover{background-color:#2e2e2e;text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 input{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);height:38px;display:block;position:relative;background-color:#FFF;border:none;font-family:'OpenSansLight';font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;text-transform:none;line-height:38px;padding:0 15px;margin:0 0 15px ;}
@@ -66,7 +66,7 @@ section.page div.contacts aside{width:-moz-calc(25% - 12px);width:-webkit-calc(2
 section.page div.contacts aside:first-of-type{margin:0;}
 section.page div.contacts aside a.button{margin:15px 0 0; color: #FFF !important;}
 section.page div.contacts aside p {color: #666 !important; font-size: 13px !important; font-family: 'OpenSansLight' !important;}
-section.page div.contacts aside a {color: #c30027 !important; font-size: 13px !important; font-family: 'OpenSansLight' !important;}
+section.page div.contacts aside a {color:  var(--primary) !important; font-size: 13px !important; font-family: 'OpenSansLight' !important;}
 section.page div.social{position:relative;background-image:url(https://maxauto24.com/Images/Backgrounds/contacts.jpg);background-position:center;background-repeat:no-repeat;background-size:cover;padding:30px;margin:0 0 30px;}
 section.page div.social .info{float:left;padding:0;margin:0;}
 section.page div.social .info p{display:block;font-family:'OpenSans';font-size:16px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;line-height:20px;padding:0;margin:0;}
@@ -117,7 +117,7 @@ section.page div.social .info .title{font-size:18px;line-height:22px;}
         display: block;
         font-size: 1.2rem;
         font-family: "OpenSansLight", sans-serif;
-        color: #c30027;
+        color:  var(--primary);
         display: flex;
         align-items: center; 
         img {

@@ -39,7 +39,7 @@ textarea
         font-size: 1.2rem !important
         left: 2rem
         transition: all .15s
-        color: $primary 
+        color: var(--primary) 
         @include media-sm 
             top: 1.8rem
 
@@ -51,7 +51,7 @@ textarea
     &::after
         position: absolute
         content: ""
-        border: solid $primary
+        border: solid var(--primary)
         border-width: 0 2px 2px 0
         display: inline-block
         padding: 3.5px
@@ -75,7 +75,7 @@ textarea
         background-color: transparent
 .select-container:focus-within
     select
-        outline: 1px solid $primary !important
+        outline: 1px solid var(--primary) !important
     &::after
         transform: rotate(-45deg) !important
         -webkit-transform: rotate(-45deg) !important
@@ -115,13 +115,13 @@ textarea
     background: #fff
 
 [type="radio"]:checked + label
-    border: 1px solid $primary !important
+    border: 1px solid var(--primary) !important
 [type="radio"]:checked + label:after,
 [type="radio"]:not(:checked) + label:after 
     content: ''
     width: 12px
     height: 12px
-    background: $primary
+    background: var(--primary)
     position: absolute
     left: 2.3rem
     top: 46%
@@ -153,10 +153,10 @@ input[type="checkbox"]
     appearance: none
     position: relative
     margin-right: 10px
-    border: 1px solid $primary
+    border: 1px solid var(--primary)
 
 input[type="checkbox"]:checked 
-    background: $primary        
+    background: var(--primary)        
 
 input[type="checkbox"]:checked:before, input[type="checkbox"]:checked:after 
     content: ""

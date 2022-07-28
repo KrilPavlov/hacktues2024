@@ -1,9 +1,9 @@
 // NEWSLETTER SECTION
 *{outline:none;padding:0;margin:0;}
 .clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
-a{color:#c30027;text-decoration:none;cursor:pointer;}
-a:hover{color:#c30027;text-decoration:underline;}
-a.button{display:inline-block;position:relative;background-color:#c30027;font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
+a{color: var(--primary);text-decoration:none;cursor:pointer;}
+a:hover{color: var(--primary);text-decoration:underline;}
+a.button{display:inline-block;position:relative;background-color: var(--primary);font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 a.button:hover{background-color:#2e2e2e;text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 small{display:none;font-family:Gotham,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;text-decoration:none;padding:10px 0;margin:0 0 15px;}
@@ -128,8 +128,8 @@ section.bottom{display:none;}
 *{outline:none;padding:0;margin:0;}
 .clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
 .cleall{height:0;display:block;clear:both;font-size:0;line-height:0;}
-a{color:#c30027;text-decoration:none;cursor:pointer;}
-a:hover{color:#c30027;text-decoration:underline;}
+a{color: var(--primary);text-decoration:none;cursor:pointer;}
+a:hover{color: var(--primary);text-decoration:underline;}
 span.clever-link{text-decoration:underline;cursor:pointer;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 footer{width:100%;display:block;position:relative;background-color:#222;font-size:12px;color:#999;text-decoration:none;text-align:center;line-height:16px;padding:70px 0 0;margin:0;}
@@ -146,7 +146,7 @@ footer div.menu{width:-moz-calc(20% - 1px);width:-webkit-calc(20% - 1px);width:-
 footer div.menu a{display:block;font-family:'OpenSans';font-size:13px !important; color:#7a7a7a !important;text-decoration:none;font-weight:400;font-style:normal;line-height:18px;padding:0;margin:0;}
 footer div.menu a span {font-size:13px}
 footer div.menu a:hover{color:rgb(226, 226, 0) !important; text-decoration:none; transition: all 0.3s;}
-footer div.menu a.active{color:#c30027 !important; text-decoration:none;}
+footer div.menu a.active{color: var(--primary) !important; text-decoration:none;}
 footer div.long{width:-moz-calc(40% - 30px);width:-webkit-calc(40% - 30px);width:-o-calc(40% - 30px);width:calc(40% - 30px);float:left;text-align:left;padding:0 15px;margin:0 0 30px;}
 footer div.long em{display:inline-block;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-repeat:no-repeat;vertical-align:middle;padding:0;margin:0 10px 5px 0;}
 footer div.long em.visa{width:44px;height:15px;background-position:0 -85px;}
@@ -172,7 +172,7 @@ footer div.socket .copyright em{color:#666;font-style:normal;}
 footer div.socket .copyright strong{display:block;color:#FFF;font-weight:400;}
 footer div.socket .copyright .website-by {font-size: 12px; font-family: OpenSansLight; color: white;}
 footer div.socket .copyright .website-by a {color: white !important; font-size: 12px;}
-footer div.socket .copyright .website-by a:hover {color: #c30027 !important;}
+footer div.socket .copyright .website-by a:hover {color:  var(--primary) !important;}
 footer div.socket a.ssl{width:97px;height:30px;display:block;float:left;position:relative;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-position:-166px -22px;background-repeat:no-repeat;text-indent:-9999px;padding:0;margin:7px 0 7px 20px;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 footer div.socket a.ssl:hover{opacity:.5;}
 

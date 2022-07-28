@@ -13,6 +13,15 @@
                     <li><a href="https://maxauto24.com/">Начало</a>
                         <p></p>
                     </li>
+                    @if(Auth::check() && Auth::user()->isB2b())
+                    <li><a href="{{ route('b2b.profile') }}">Профил</a>
+                    <p></p>
+                    </li>
+                    @else
+                    <li><a href="{{ route('login') }}">Профил</a>
+                    <p></p>
+                    </li>
+                    @endif
                     <li>Обща информация</li>
                 </ul>
             </span>

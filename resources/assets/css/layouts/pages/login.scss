@@ -1,9 +1,9 @@
 *{outline:none;padding:0;margin:0;}
 .clear{height:0;display:block;clear:left;font-size:0;line-height:0;}
 .cleall{height:0;display:block;clear:both;font-size:0;line-height:0;}
-a{color:#c30027;text-decoration:none;cursor:pointer;}
-a:hover{color:#c30027;text-decoration:underline;}
-a.button{display:inline-block;position:relative;background-color:#c30027;font-family:'OpenSansLight';font-size:12px;color:#FFF !important;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
+a{color: var(--primary);text-decoration:none;cursor:pointer;}
+a:hover{color: var(--primary);text-decoration:underline;}
+a.button{display:inline-block;position:relative;background-color: var(--primary);font-family:'OpenSansLight';font-size:12px;color:#FFF !important;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 a.button:hover{background-color:#2e2e2e;text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 small{display:none;font-family:Gotham,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;text-decoration:none;padding:10px 0;margin:0 0 15px;}
@@ -26,7 +26,7 @@ label.accept {
 }
 label.accept a {
     font-size: 14px !important;
-    color: #c30027 !important;
+    color:  var(--primary) !important;
 }
 .button.regist.hide {
     display: none !important;
@@ -42,7 +42,7 @@ label.accept a {
     margin: 2rem 0;
     font-size: 1.2rem;
     font-family: "OpenSansLight", sans-serif;
-    color: #c30027;
+    color:  var(--primary);
     display: flex;
     align-items: center; 
 }
@@ -83,8 +83,8 @@ section.page div.h4{display:block;font-family:'OpenSans';font-size:18px;color:#2
 section.page div.login{width:-moz-calc(38% - 20px);width:-webkit-calc(38% - 20px);width:-o-calc(38% - 20px);width:calc(38% - 20px);position:relative;float:left;font-size:14px;text-align:left;padding:0;margin:0;font-family: 'OpenSansLight' !important;}
 section.page div.login a.forgot{display:block;float:right;font-family:'OpenSansLight' !important;font-size:14px;color:#666 !important;text-decoration:none;font-style:normal;font-weight:400;text-transform:uppercase;line-height:14px;padding:0;margin:10px 0 0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 section.page div.login a.forgot-b2b{display:block;float:right;font-family:'OpenSansLight' !important;font-size:14px;color:#666 !important;text-decoration:none;font-style:normal;font-weight:400;text-transform:uppercase;line-height:14px;padding:0;margin:10px 0 0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
-section.page div.login a.forgot:hover{color:#c30027;text-decoration:none;}
-section.page div.login a.forgot-b2b:hover{color:#c30027;text-decoration:none;}
+section.page div.login a.forgot:hover{color: var(--primary);text-decoration:none;}
+section.page div.login a.forgot-b2b:hover{color: var(--primary);text-decoration:none;}
 section.page div.login .password{display:none;}
 section.page div.login .password div.h3{margin:30px 0 15px;}
 section.page div.login .password input{margin:15px 0 !important; font-size: 12px !important;}
@@ -100,7 +100,7 @@ section.page div.sigin a.button{margin:15px 0 0;}
 section.page div.sigin .registration{display:none;}
 section.page div.sigin .registration-b2b{display:none;}
 section.page div.sigin .registration-b2b label.txt{display:inline-block;padding:5px 0 0; font-size: 14px !important;}
-section.page div.sigin .registration-b2b span.error{font-size: 1.2rem; font-family: OpenSansLight,sans-serif; color: #c30027; display: flex; align-items: center; margin-top: -1.5rem; margin-bottom: 1rem;}
+section.page div.sigin .registration-b2b span.error{font-size: 1.2rem; font-family: OpenSansLight,sans-serif; color:  var(--primary); display: flex; align-items: center; margin-top: -1.5rem; margin-bottom: 1rem;}
 
 section.page{font-size:14px;}
 section.page input{max-width:680px; background-color: #E6E6E6; margin: 0 0 15px !important}

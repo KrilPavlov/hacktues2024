@@ -41,7 +41,7 @@ header
                         svg
                             path
                                 transition: all 0.3s
-                                fill: $primary !important
+                                fill: var(--primary) !important
             .contacts
                 display: flex
                 align-items: center
@@ -51,7 +51,7 @@ header
                     align-items: center
                     transition: all 0.3s
                     &:hover
-                        color: $primary !important
+                        color: var(--primary) !important
 
                 p
                     color: $white !important
@@ -163,17 +163,17 @@ header
                             justify-content: flex-end
                             margin-right: 2.5rem
                             span
-                                color: $primary
+                                color: var(--primary)
                                 font-weight: bold
                                 font-size: 2rem !important
                         .primary-btn.outline
-                            background-color: $primary !important
+                            background-color: var(--primary) !important
                             padding: 1rem
                             &:hover
                                 background-color: $white !important
                                 svg
                                     path
-                                        fill: $primary
+                                        fill: var(--primary)
             .basket-login
                 display: flex
                 align-items: center
@@ -195,7 +195,7 @@ header
                         padding: 0 2rem
                         &:hover
                             p
-                                color: $primary
+                                color: var(--primary)
                         svg
                             margin-right: 1.5rem
                         p
@@ -211,7 +211,7 @@ header
                         &:hover
                             .name
                                 p
-                                    color: $primary !important
+                                    color: var(--primary) !important
                         svg
                             margin-right: 1.5rem
                         .name
@@ -219,7 +219,7 @@ header
                             align-items: center
                         .arrow
                             margin-left: 1rem
-                            border-color: $primary
+                            border-color: var(--primary)
                             transition: all 0.3s
                     .account-dropdown
                         position: absolute
@@ -261,7 +261,7 @@ header
                     position: relative
                     .cart-label
                         position: absolute
-                        background-color: $primary
+                        background-color: var(--primary)
                         border-radius: 100%
                         height: 1.5rem
                         width: 1.5rem
@@ -315,7 +315,7 @@ header
                             //     height: 2.2rem
                             //     background: url('/images/icons.png') -555px -219px
                         h3
-                            color: $primary !important
+                            color: var(--primary) !important
                             font-size: 2rem !important
                             font-family: 'OpenSansBold', sans-serif !important
                             margin: 0 0.5rem 0 1.5rem !important
@@ -367,7 +367,7 @@ header
                                             //     left: 50%
                                             //     transform: translate(-50%, -50%)
                                             //     border-radius: 100%
-                                            //     background-color: $primary
+                                            //     background-color: var(--primary)
                                             //     z-index: 0
                                         span
                                             display: block
@@ -408,7 +408,7 @@ header
                                         margin-right: 0.5rem !important
                                     span
                                         font-size: 1.6rem !important
-                                        color: $primary
+                                        color: var(--primary)
                                         font-family: 'OpenSansBold' !important
                     .price-details
                         background-color: $gray-c
@@ -430,7 +430,7 @@ header
                             .total-sum
                                 font-size: 3rem !important
                                 font-family: 'OpenSansBold' !important
-                                color: $primary
+                                color: var(--primary)
                     .primary-btn
                         width: 100%
     // Dropdown menu
@@ -460,11 +460,11 @@ header
                     transition: all 0.3s
                 &:hover
                     >a
-                        color: $primary !important
+                        color: var(--primary) !important
                     >.arrow
                         transform: rotate(-45deg)
                         -webkit-transform: rotate(-45deg)
-                        border-color: $primary
+                        border-color: var(--primary)
                         margin-top: 0.3rem
                         @include media-md 
                             transform: rotate(135deg) !important
@@ -549,45 +549,45 @@ header
             display: block !important
         .cat-cont:hover > .hover-con-cat:hover > .cat-scroll > div:first-child 
             &:hover
-                background-color: $primary
-                border: 1px solid $primary
+                background-color: var(--primary)
+                border: 1px solid var(--primary)
                 .cat-btn
                     a
                         color: $white !important
                         @include media-md
-                            color: $primary !important
+                            color: var(--primary) !important
                     .arrow
                         border-color: $white !important
                         @include media-md
-                            border-color: $primary !important
+                            border-color: var(--primary) !important
                     .icon-cont  
                         svg
                             path:nth-child(2)
                                 fill: $white !important
                                 @include media-md
-                                    fill: $primary !important
+                                    fill: var(--primary) !important
             background-color: $white
             border: 1px solid $white
             .cat-btn
                 a
-                    color: $primary !important
+                    color: var(--primary) !important
                     @include media-md
-                        color: $primary !important
+                        color: var(--primary) !important
                         width: fit-content
                         pointer-events: all
                 .arrow
-                    border-color: $primary !important
+                    border-color: var(--primary) !important
                     @include media-md
-                        border-color: $primary !important
+                        border-color: var(--primary) !important
                 .icon-cont  
                     svg
                         path:nth-child(2)
-                            fill: $primary !important
+                            fill: var(--primary) !important
                             @include media-md
-                                fill: $primary !important
+                                fill: var(--primary) !important
         .cat-cont:hover > .hover-con-cat > .cat-scroll > div:first-child
-            background-color: $primary
-            border: 1px solid $primary
+            background-color: var(--primary)
+            border: 1px solid var(--primary)
             @include media-md
                 background-color: $white !important
                 border: 1px solid $white !important
@@ -596,19 +596,19 @@ header
                 a
                     color: $white !important
                     @include media-md
-                        color: $primary !important
+                        color: var(--primary) !important
                         width: fit-content
                         pointer-events: all
                 .arrow
                     border-color: $white !important
                     @include media-md
-                        border-color: $primary !important
+                        border-color: var(--primary) !important
                 .icon-cont  
                     svg
                         path:nth-child(2)
                             fill: $white !important
                             @include media-md
-                                fill: $primary !important
+                                fill: var(--primary) !important
             & div
                 z-index: 1 !important
         // #bike.cat-cont:hover > .hover-con-cat
@@ -653,7 +653,7 @@ header
                 >div
                     >a
                         text-transform: uppercase
-                        color: $primary !important
+                        color: var(--primary) !important
                         width: 100%
                         display: flex
                         align-items: center
@@ -697,7 +697,7 @@ header
                         right: 4rem
                         top: 20% 
                         margin-top: 1.5rem
-                        border-color: $primary
+                        border-color: var(--primary)
                         width: 1.2rem
                         height: 1.2rem
                         @include media-md
@@ -737,7 +737,7 @@ header
                             font-size: 1.6rem
                             // text-transform: uppercase
                         a:hover
-                            color: $primary !important
+                            color: var(--primary) !important
             // .images
             //     position: absolute
             //     top: 0
@@ -755,14 +755,14 @@ header
             //             width: 100%
             //             object-fit: cover
             .category:hover
-                background-color: $primary
+                background-color: var(--primary)
                 .cat-btn
                     .icon-cont
                         svg
                             path:nth-child(2)
                                 fill: $white
                                 @include media-md
-                                    fill: $primary !important
+                                    fill: var(--primary) !important
                 // border: 1px solid $red
                 @include media-md
                     background-color: $white
@@ -774,12 +774,12 @@ header
                     display: flex
                     align-items: center
                     @include media-md
-                        color: $primary !important
+                        color: var(--primary) !important
                         width: fit-content
                 .arrow
                     border-color: $white !important
                     @include media-md
-                        border-color: $primary !important
+                        border-color: var(--primary) !important
                 & div
                     z-index: 1 !important
                     display: flex
@@ -963,7 +963,7 @@ header
                         margin-top: 1.3rem
                         transform: rotate(-135deg)
                         -webkit-transform: rotate(-135deg)
-                        border-color: $primary
+                        border-color: var(--primary)
                 .account-dropdown
                     display: flex
                     flex-direction: column
@@ -1001,11 +1001,11 @@ header
                     
                     i
                         padding: 5.5px
-                        border-color: $primary
+                        border-color: var(--primary)
                         margin-right: 2rem
                         margin-top: 0.5rem
                     a
-                        color: $primary !important
+                        color: var(--primary) !important
                         font-size: 2rem !important
                         font-family: "OpenSansBold" !important
                 .category
@@ -1137,11 +1137,11 @@ header
                         justify-content: flex-end
                         margin-right: 1rem
                         span
-                            color: $primary
+                            color: var(--primary)
                             font-weight: bold
                             font-size: 1.4rem !important
                     .primary-btn.outline
-                        background-color: $primary !important
+                        background-color: var(--primary) !important
                         padding: 0.5rem
                         svg
                             width: 1.5rem
