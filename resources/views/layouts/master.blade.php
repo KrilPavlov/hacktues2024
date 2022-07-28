@@ -99,6 +99,30 @@
     <script>fbq("track", "PageView");</script>
 </head>
 <body>
+
+@if(session()->has('success'))
+    <div class="alert-message">
+        <p>{{ session()->get('success') }}</p>
+    </div>
+@endif
+<style>
+    .alert-message {
+        position: fixed;
+        z-index: 9999;
+        padding: 1rem 2rem 1rem 2rem;
+        right: 2rem;
+        bottom: 2rem;
+        border-radius: 0;
+        background-color: #f3f3f3;
+        border: none;
+        border-left: 1rem solid #048645;
+        max-width: 32rem;
+        }
+    .alert-message  p {
+        color: #048645;
+    }
+</style>
+
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
