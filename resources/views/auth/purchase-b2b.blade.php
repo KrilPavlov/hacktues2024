@@ -36,10 +36,15 @@
 				<strong>Вашите </strong>поръчки
 			</h1>
             <div>
-                @if(!empty($order->file))
-                    <a href="{{ route('profile.orders.pdf', $order->number) }}" class="download">
-                    <em></em>Запази като <strong>PDF</strong>
-                </a>
+                @if(!empty($order->stock_bill_file))
+                    <a href="{{ route('profile.orders.stock_bill', $order->number) }}" class="download">
+                        <em></em>Стокова разписка
+                    </a>
+                @endif
+                @if(!empty($order->invoice_file))
+                    <a href="{{ route('profile.orders.invoice', $order->number) }}" class="download">
+                        <em></em>Фактура
+                    </a>
                 @endif
                 <a id="print" onclick="window.print()" class="btn p-3">Pазпечатай</a>
 

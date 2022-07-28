@@ -64,20 +64,17 @@
             <div class="container">
                 <div class="row">
                     <div class="col-lg-8">
-                    
-                        <!-- <div class="error-messages">
+                        @if($errors->any())
+                        <div class="error-messages">
                             <ul>
-                                <li>
-                                    <p>Грешка, бла, бла бла. </p>
-                                </li>
-                                <li>
-                                    <p>Грешка, бла, бла бла. </p>
-                                </li>
-                                <li>
-                                    <p>Грешка, бла, бла бла. </p>
-                                </li>
+                                @foreach($errors->all() as $error)
+                                    <li>
+                                        <p>{{ $error }}</p>
+                                    </li>
+                                @endforeach
                             </ul>
-                        </div> -->
+                        </div>
+                        @endif
 
                         <div class="form-wrapper">
                             <h3>Начин на доставката</h3>

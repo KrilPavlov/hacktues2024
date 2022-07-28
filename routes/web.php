@@ -139,6 +139,8 @@ Route::get('/garage', function () {
 Route::get('/profil/porachki', [ProfileOrderController::class, 'index'])->name('profile.orders');
 Route::get('/profil/porachki/{order}', [ProfileOrderController::class, 'show'])->name('profile.orders.show');
 Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('profile.orders.pdf');
+Route::get('/profil/porachki/{order}/stock_bill/', [ProfileOrderController::class, 'downloadStockBill'])->name('profile.orders.stock_bill');
+Route::get('/profil/porachki/{order}/invoice/', [ProfileOrderController::class, 'downloadInvoice'])->name('profile.orders.invoice');
 Route::get('/profil/porachki/{order:id}/iztegli/', [OrderEditRequestController::class, 'store'])->name('profile.order-edits.store');
 
 Route::post('/items/{item}/review', [ReviewController::class, 'store'])->name('reviews.store');
@@ -169,6 +171,7 @@ Route::post('/cart/add/{item}', [CartController::class, 'add'])->name('cart.add'
 Route::delete('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
 Route::put('/cart/remove-quantity', [CartController::class, 'removeQty'])->name('cart.remove-qty');
 Route::put('/cart/add-quantity', [CartController::class, 'addQty'])->name('cart.add-qty');
+Route::put('/cart/update-quantity', [CartController::class, 'updateQty'])->name('cart.update-qty');
 
 Route::get('/porachvane', [CheckoutController::class, 'index'])->name('checkout');
 Route::post('/porachvane', [CheckoutController::class, 'store'])->name('checkout.store');

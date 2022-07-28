@@ -73,9 +73,10 @@ export default {
                     console.log(err)
                 })
         },
-        changeQuantity: function(row_id) {
-            axios.put('/cart/add-quantity', {
-                row_id: row_id
+        changeQuantity: function(row_id, quantity) {
+            axios.put('/cart/update-quantity', {
+                row_id: row_id,
+                quantity: quantity
             })
                 .then(res => {
                     this.updateStore(res)

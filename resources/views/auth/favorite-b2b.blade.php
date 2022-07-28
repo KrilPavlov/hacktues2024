@@ -80,3 +80,7 @@
 </section>
 </main>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/category.js') }}"></script>
+@endpush
