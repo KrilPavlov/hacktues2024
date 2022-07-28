@@ -31,7 +31,7 @@
                         <p></p>
                     </li>
                     <li>
-                        <a href="{{ route('compatibility.brand', ['brand' => $brand->url]) }}">Audi</a>
+                        <a href="{{ route('compatibility.brand', ['brand' => $brand->url]) }}">{{ $brand->name }}</a>
                         <p></p>
                     </li>
                     @if($brandModelYear)
