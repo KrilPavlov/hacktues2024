@@ -184,8 +184,8 @@ a.button:hover{background-color:#2e2e2e;text-decoration:none;}
 .slct select:disabled,.slct select:disabled option{color:#CCC;}
 section.page em{color:#999;}
 section.page strong{color:#2e2e2e;}
-a.item{width:-moz-calc(20% - 12px);width:-webkit-calc(20% - 12px);width:-o-calc(20% - 12px);width:calc(20% - 12px);max-width:244px;display:block;position:relative;float:left;padding:0;margin:0 0 30px 15px;}
-a.item:nth-of-type(5n + 1){clear:left;margin:0 0 30px;}
+>a.item{width:-moz-calc(20% - 12px);width:-webkit-calc(20% - 12px);width:-o-calc(20% - 12px);width:calc(20% - 12px);max-width:244px;display:block;position:relative;float:left;padding:0;margin:0 0 30px 15px;}
+>a.item:nth-of-type(5n + 1){clear:left;margin:0 0 30px;}
 a.item img{width:100%;max-width:100%;display:block;padding:0;margin:0 auto 15px;}
 a.item.list{width:auto;max-width:none;float:none;margin:30px 0 0;}
 a.item.list div.img{width:245px;position:relative;float:left;padding:0;margin:0 25px 0 0;}

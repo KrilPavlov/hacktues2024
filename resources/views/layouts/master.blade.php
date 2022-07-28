@@ -122,6 +122,50 @@
         color: #048645;
     }
 </style>
+<style>
+    a.item div.status {
+    width: 60%;
+    height: 3rem;
+    }
+    a.item div.info div.name {
+        height: 5.5rem;
+        overflow: hidden;
+    }
+    a.item div.price {
+        height: 7rem;
+        overflow: hidden;
+    }
+    .btn-cont-item  {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 1rem;
+    }
+    .btn-cont-item button {
+        padding: 1.2rem 1.2rem;
+        border: none;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        pointer-events: auto;
+    }
+    @media (max-width: 576px) {
+        .btn-cont-item button {
+            font-size: 1.2rem;
+            padding: 0.8rem 1.2rem;
+        }
+    }
+    .btn-cont-item .outline  {
+        padding: 1.2rem 1.2rem;
+        margin-left: 0.5rem;
+        width: 30%;
+        pointer-events: auto;
+
+    }
+    .btn-cont-item .primary-btn.outline:hover svg path {
+        fill: #ffffff !important;
+    }
+</style>
 
 @if(Auth::check() && Auth::user()->isB2b())
 <script>

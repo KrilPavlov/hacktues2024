@@ -75,7 +75,7 @@
 					<input type="text" id="b2b-user" placeholder="E-mail адрес">
 					<input type="password" id="b2b-pass" placeholder="Парола">
 					<span id="lresult-b2b"></span>
-					<a id="lsend-b2b" class="button">Вход</a>
+					<a id="lsend-b2b" class="button">Вход за Търговци</a>
 					<a class="forgot-b2b">Забравена парола за достъп?</a>
 					<div class="clear"></div>
 					<div id="forgot-b2b" class="password">
