@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\EcontController;
 use App\Http\Controllers\Api\SpeedyController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\B2B\DocumentController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BoricaController;
 use App\Http\Controllers\CartController;
@@ -120,9 +121,7 @@ Route::get('/obshti-usloviya-b2b', function () {
     return view('infoPages.terms-b2b');
 })->name('terms-b2b');
 
-Route::get('/documenti', function () {
-    return view('auth.documents');
-})->name('documenti');
+Route::get('/documenti', [DocumentController::class, 'index'])->name('documenti');
 
 Route::post('/b2b/login', [B2bLoginController::class, 'login'])->name('b2b.login');
 Route::post('/b2b/register', [B2bRegisterController::class, 'register'])->name('b2b.register');
@@ -168,6 +167,7 @@ Route::get('/success/{order}', [CheckoutController::class, 'success'])->name('su
 
 Route::get('/cart', [CartController::class, 'get']);
 Route::post('/cart/add/{item}', [CartController::class, 'add'])->name('cart.add');
+Route::post('/cart/add-favorites', [CartController::class, 'addFavorites'])->name('cart.add-favorites');
 Route::delete('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
 Route::put('/cart/remove-quantity', [CartController::class, 'removeQty'])->name('cart.remove-qty');
 Route::put('/cart/add-quantity', [CartController::class, 'addQty'])->name('cart.add-qty');
