@@ -79,6 +79,31 @@ class CartController extends Controller
         return $this->cartResponse();
     }
 
+    public function addFavorites(Request $request)
+    {
+        $items = Auth::user()->favoriteItems;
+
+        foreach ($items as $item) {
+            if (Auth::check() && Auth::user()->isB2b()) {
+                $price = $item->getFinalPriceB2b();
+            } else {
+                $price = $item->getFinalPrice();
+            }
+            $price = priceFormat($price);
+            $quantity = 1;
+
+            Cart::add($item->id, $item->name, $quantity, $price, $item->delivery, [
+                'image' => $item->getImagePath('Small'),
+                'weight' => $item->delivery,
+                'types' => collect([]),
+                'color' => collect([]),
+                'original_price' => $item->value
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Продуктите бяха добавени в количката');
+    }
+
     private function cartResponse($product = null)
     {
         // Calculate VAT

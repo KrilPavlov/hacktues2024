@@ -28,6 +28,6 @@ class RegisterController extends Controller
             config('b2b.email') => config('b2b.name'),
         ])->notify(new RegisterNotification($regRequest));
 
-        return redirect()->back()->with(['success', 'Успешно изпращане на заявка за регистрация']);
+        return redirect()->back()->with('success', 'Успешно изпращане на заявка за регистрация');
     }
 }
