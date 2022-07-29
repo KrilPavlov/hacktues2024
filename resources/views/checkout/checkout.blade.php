@@ -78,7 +78,7 @@
                                     <div v-if="selected_delivery_method == delivery_method.id">
                                         <p>Цена:</p>
                                         @if($free > 0)
-                                            <template v-if="total < {{ $free }}">
+                                            <template v-if="total < {{ $free }} || delivery_method.type == 0">
                                                 <span v-if="delivery_price">@{{ parseFloat(delivery_price).toFixed(2) }} лв.</span>
                                                 <span v-else>Попълни адрес за доставка</span>
                                             </template>
@@ -278,12 +278,12 @@
                             <div>
                                 <p>Доставка:</p>
                                 @if($free > 0)
-                                    <template v-if="total < {{ $free }}">
+                                    <template v-if="total < {{ $free }} || (delivery_method_object.hasOwnProperty('type') && delivery_method_object.type == 0)">
                                         <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв.</span>
                                         <span v-else>Попълни адрес за доставка</span>
                                     </template>
                                     <template v-else>
-                                        <span v-else>Безплатна</span>
+                                        <span>Безплатна</span>
                                     </template>
                                 @else
                                     <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв.</span>
@@ -292,7 +292,7 @@
                             </div>
                             <p class="sm-text">@{{ selected_delivery_method_object.name }} </p>
                             @if($free > 0)
-                            <p class="sm-text">(Безплатна доставка при поръчка над {{ $free }} лв.)</p>
+                            <p class="sm-text" v-if="(delivery_method_object && delivery_method_object.type != 0)">(Безплатна доставка при поръчка над {{ $free }} лв.)</p>
                             @endif
                         </div>
                         <div class="vat">
@@ -337,12 +337,12 @@
                             <div>
                                 <p>Доставка:</p>
                                 @if($free > 0)
-                                    <template v-if="total < {{ $free }}">
+                                    <template v-if="total < {{ $free }} || (delivery_method_object && delivery_method_object.type == 0)">
                                         <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв.</span>
                                         <span v-else>Попълни адрес за доставка</span>
                                     </template>
                                     <template v-else>
-                                        <span v-else>Безплатна</span>
+                                        <span>Безплатна</span>
                                     </template>
                                 @else
                                     <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв.</span>

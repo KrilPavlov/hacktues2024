@@ -63,7 +63,7 @@ class CheckoutController extends Controller
 
     public function deliveries(Request $request)
     {
-        $free = $this->getFree();
+//        $free = $this->getFree();
 
         $limit = Delivery::where('weight', '>=', $request->weight)->orderBy('weight')->first();
 
@@ -78,9 +78,9 @@ class CheckoutController extends Controller
             ->orderBy('sort')
             ->orderBy('weight');
 
-        if ($free > 0 && Cart::total() >= $free) {
+        /*if ($free > 0 && Cart::total() >= $free) {
             $deliveries = $deliveries->where('type', 1);
-        }
+        }*/
 
         $deliveries = $deliveries->get();
 
@@ -121,7 +121,7 @@ class CheckoutController extends Controller
             // Check if delivery is free
             $free = Setting::where('name', 'free')->first();
 
-            if(($free->value > 0 && $total >= $free->value) || ($delivery->free == 1)){
+            if($delivery->type != 0 && (($free->value > 0 && $total >= $free->value) || ($delivery->free == 1))){
                 $deliveryPrice = 0.00;
             }
         }
