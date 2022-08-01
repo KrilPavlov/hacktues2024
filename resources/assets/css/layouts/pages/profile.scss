@@ -5,7 +5,7 @@ hr{height:1px;background-color:#CCC;border:none;color:#CCC;margin:30px 0;}
 a{color:var(--primary);text-decoration:none;cursor:pointer;}
 a:hover{color:var(--primary);text-decoration:underline;}
 a.button{display:inline-block;position:relative;background-color:var(--primary);font-family:'OpenSansLight';font-size:12px;color:#FFF !important;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
-a.button:hover{background-color:#2e2e2e;text-decoration:none;}
+a.button:hover{background-color:var(--hovercolor);text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto; font-family: "OpenSansLight" !important; color: #666; font-size: 14px !important;}
 span.count label.txt {font-size: 14px !important;}
 small{display:none;font-family:Gotham,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;text-decoration:none;padding:10px 0;margin:0 0 15px;}
@@ -52,7 +52,7 @@ section.page div.h4{font-size:14px;line-height:14px;}
 a{color:var(--primary);text-decoration:none;cursor:pointer;}
 a:hover{color:var(--primary);text-decoration:underline;}
 a.button{display:inline-block;position:relative;background-color:var(--primary);font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
-a.button:hover{background-color:#2e2e2e;text-decoration:none;}
+a.button:hover{background-color:var(--hovercolor);text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 small{display:none;font-family:Gotham,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;text-decoration:none;padding:10px 0;margin:0 0 15px;}
 input{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);height:38px;display:block;position:relative;background-color:#FFF;border:none;font-family:'OpenSansLight';font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;text-transform:none;line-height:38px;padding:0 15px;margin:0 0 15px;}
@@ -105,7 +105,7 @@ section.page div.h5{font-size:14px;}
 a{color:var(--primary);text-decoration:none;cursor:pointer;}
 a:hover{color:var(--primary);text-decoration:underline;}
 a.button{display:inline-block;position:relative;background-color:var(--primary);font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
-a.button:hover{background-color:#2e2e2e;text-decoration:none;}
+a.button:hover{background-color:var(--hovercolor);text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 small{display:none;font-family:Gotham,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;text-decoration:none;padding:10px 0;margin:0 0 15px;}
 input{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);height:38px;display:block;position:relative;background-color:#FFF;border:none;font-family:'OpenSansLight';font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;text-transform:none;line-height:38px;padding:0 15px;margin:0 0 15px !important; background-color: #E6E6E6 !important; font-size: 12px !important;}
@@ -140,7 +140,7 @@ img{max-width:100%;height:auto;border:none;}
 a{color:var(--primary);text-decoration:none;cursor:pointer;}
 a:hover{color:var(--primary);text-decoration:underline;}
 a.button{display:inline-block;position:relative;background-color:var(--primary);font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
-a.button:hover{background-color:#2e2e2e;text-decoration:none;}
+a.button:hover{background-color:var(--hovercolor);text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 .slct{width:100%;height:38px;display:inline-block;overflow:hidden;background-color:#FFF;background-image:url(https://maxauto24.com/Images/Icons/select.png);background-position:calc(100% - 10px) 50%;background-repeat:no-repeat;border:none;vertical-align:middle;padding:0;margin:0 0 15px;}
 .slct select{width:-moz-calc(100% - 20px);width:-webkit-calc(100% - 20px);width:-o-calc(100% - 20px);width:calc(100% - 20px);background:transparent;border:0;line-height:1;font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;padding:13px 3px;margin:0;border-radius:0;-webkit-appearance:none;}
@@ -185,10 +185,10 @@ a.item:hover{text-decoration:none;}
 div.filters{position:relative;background-color:#f3f3f3;padding:0;margin:0 0 15px;}
 div.filters strong{display:inline-block;font-family:'OpenSansLight';font-size:12px; color:#111!important;text-decoration:none;font-weight:400;font-style:normal;vertical-align:middle;padding:0;margin:0;}
 div.filters a.button{display:none;background-color:#2e2e2e;text-align:center;}
-div.filters a.button:hover{background-color:#fab607;color:#2e2e2e;}
+div.filters a.button:hover{background-color:#fab607;color:var(--hovercolor);}
 div.filters .show{position:relative;float:left;line-height:26px;padding:10px;margin:0;}
 div.filters .show a{width:24px;height:24px;display:inline-block;background-color:#FFF;font-family:'OpenSansLight';font-size:12px;color:#2e2e2e;text-decoration:none;font-weight:400;font-style:normal;text-align:center;line-height:24px;vertical-align:middle;padding:0;margin:0 0 0 3px;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
-div.filters .show a:hover{background-color:#2e2e2e !important; color:#FFF !important;}
+div.filters .show a:hover{background-color:var(--hovercolor) !important; color:#FFF !important;}
 div.filters .show a.select{background-color:var(--primary) !important;color:#FFF !important;}
 div.filters .order{min-width:260px;position:relative;float:none;line-height:26px;padding:10px;margin:0; display: inline-flex;}
 div.filters .order span.slct{max-width:150px;height:26px;display:inline-block;vertical-align:middle;margin:0 0 0 3px;cursor:pointer; }
@@ -248,18 +248,18 @@ img{max-width:100%;height:auto;border:none;}
 a{color:var(--primary);text-decoration:none;cursor:pointer;}
 a:hover{color:var(--primary);text-decoration:underline;}
 a.button{display:inline-block;position:relative;background-color:var(--primary);font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
-a.button:hover{background-color:#2e2e2e;text-decoration:none;}
+a.button:hover{background-color:var(--hovercolor);text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 .slct{width:100%;height:38px;display:inline-block;overflow:hidden;background-color:#FFF;background-image:url(https://maxauto24.com/Images/Icons/select.png);background-position:calc(100% - 10px) 50%;background-repeat:no-repeat;border:none;vertical-align:middle;padding:0;margin:0 0 15px;}
 .slct select{width:-moz-calc(100% - 20px);width:-webkit-calc(100% - 20px);width:-o-calc(100% - 20px);width:calc(100% - 20px);background:transparent;border:0;line-height:1;font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;padding:13px 3px;margin:0;border-radius:0;-webkit-appearance:none;}
 .slct select option{color:#666;padding:0 10px;}
 .slct select:disabled,.slct select:disabled option{color:#CCC;}
 section.page em{color:#999;}
-section.page strong{color:#2e2e2e;}
+section.page strong{color:var(--hovercolor);}
 a.item{width:-moz-calc(20% - 12px);width:-webkit-calc(20% - 12px);width:-o-calc(20% - 12px);width:calc(20% - 12px);max-width:244px;display:block;position:relative;float:left;padding:0;margin:0 0 30px 15px;}
 a.item:nth-of-type(5n + 1){clear:left;margin:0 0 30px;}
 a.item img{width:100%;max-width:100%;display:block;padding:0;margin:0 auto 15px;}
-a.item div.promotion{ display: flex;align-items: center;justify-content: center; width:32px;height:32px;display:block;position:absolute;left:0;top:0;background-image:linear-gradient(var(--primary),var(--primary));font-family:'BebasNeueBold';font-size:16px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;text-align:center;padding:0;margin:0;-webkit-border-radius:50% 50% 10% 50%;-moz-border-radius:50% 50% 10%;border-radius:50% 50% 10% 50%;}
+a.item div.promotion{ display: flex;align-items: center;justify-content: center; width:32px;height:32px;display:block;position:absolute;left:0;top:0;background-image:linear-gradient(var(--primary),);font-family:'BebasNeueBold';font-size:16px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;text-align:center;padding:0;margin:0;-webkit-border-radius:50% 50% 10% 50%;-moz-border-radius:50% 50% 10%;border-radius:50% 50% 10% 50%;}
 a.item div.promotion sub{display:inline-block;font-size:16px;vertical-align:middle;line-height:32px;margin:0 0 0 2px; margin-bottom: 8px;}
 a.item big{display:block;position:absolute;background-color:#ffba07;font-size:12px;color:#2e2e2e;text-decoration:none;line-height:23px;padding:0 10px 1px;margin:-40px 0 0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;pointer-events:all;}
 a.item big:hover{background-color:var(--primary);color:#FFF;}
@@ -332,7 +332,7 @@ hr{height:1px;background-color:#CCC;border:none;color:#CCC;margin:30px 0;}
 a{color:var(--primary);text-decoration:none;cursor:pointer;}
 a:hover{color:var(--primary);text-decoration:underline;}
 a.button{display:inline-block;position:relative;background-color:var(--primary);font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
-a.button:hover{background-color:#2e2e2e;text-decoration:none;}
+a.button:hover{background-color:var(--hovercolor);text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 small{display:none;font-family:Gotham,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;text-decoration:none;padding:10px 0;margin:0 0 15px;}
 input{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);height:38px;display:block;position:relative;background-color:#FFF;border:none;font-family:'OpenSansLight';font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;text-transform:none;line-height:38px;padding:0 15px;margin:0 0 15px;}
