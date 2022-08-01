@@ -57,8 +57,9 @@ class CheckoutController extends Controller
     {
         $states = State::where('country', 1)->orderBy('name')->get();
         $free = $this->getFree();
+        $items = Cart::content();
 
-        return view('checkout.checkout', compact("states", "free"));
+        return view('checkout.checkout', compact("states", "free", "items"));
     }
 
     public function deliveries(Request $request)

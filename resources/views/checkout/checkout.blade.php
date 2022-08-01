@@ -35,8 +35,15 @@
     </script>
 @endpush
 
+@push('head_scripts')
+    <script>
+        fbq("track", "InitiateCheckout", {
+            content_ids: [{{ $items->implode('id', ',') }}]
+        });
+    </script>
+@endpush
+
 @section('content')
-<script>fbq("track", "InitiateCheckout");</script>
 
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
 <main class="cookie">

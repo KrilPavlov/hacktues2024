@@ -2,6 +2,13 @@
 
 @push('head_scripts')
     <script>
+        fbq('track', 'Purchase', {
+            content_ids: [{{ $order->itemsRelation->implode('item', ',') }}],
+            content_type: 'product',
+            value: {{ $order->getProductsTotal() }},
+            currency: 'BGN'
+        });
+
         @if(in_array($order->payment, array(1,2,3)))
         window.dataLayer = window.dataLayer || [];
         dataLayer.push({
@@ -59,13 +66,6 @@
                     @endif
                 @endforeach
             ]
-        });
-
-        fbq('track', 'Purchase', {
-            content_ids: [{{ $order->itemsRelation->implode('item', ',') }}],
-            content_type: 'product',
-            value: {{ $order->getProductsTotal() }},
-            currency: 'BGN'
         });
     </script>
 @endpush

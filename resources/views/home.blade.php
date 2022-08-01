@@ -35,7 +35,22 @@
         <h1 hidden>{{ $mainTitle }}</h1>
         <div class="container-fluid">
             <div class="slider hero">
-                <div>
+                @foreach($sliders as $slider)
+                    <div>
+                        <div class="image-container">
+                            <img src="{{ $slider->getImagePath() }}">
+                        </div>
+                        <div class="slogan-cont">
+                            @if($slider->text)
+                            <div class="title-container">
+                                <h2>{{ $slider->text }}</h2>
+                            </div>
+                            @endif
+                            <a class="primary-btn white" href="{{ $slider->link }}" {{ $slider->target == 'blank' ? 'target="_blank"' : '' }}>Разгледай</a>
+                        </div>
+                    </div>
+                @endforeach
+<!--                <div>
                     <div class="image-container">
                         <img src="{{ asset('images/slider/slider-image.jpg') }}" alt="Red car slider image">
                     </div>
@@ -67,7 +82,7 @@
                         </div>
                         <a class="primary-btn white" href="/proizvoditeli/moje-auto ">Разгледай</a>
                     </div>
-                </div>
+                </div>-->
             </div>
         </div>
     </section>
