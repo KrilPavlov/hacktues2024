@@ -76,9 +76,14 @@
         <div class="container-fluid wrapper">
             <div class="image-container">
                 <a href="{{ route('home') }}">
-                    <img class="d-none d-lg-flex" src="{{ asset('images/maxauto.png') }}" alt="Logo">
-                    <img class="d-block d-lg-none" style="height: 3.5rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
-                </a>
+                @if(Auth::check() && Auth::user()->isB2b())
+                <img  class="d-none d-lg-flex" style="height: 4rem" src="{{ asset('images/paolo.png') }}" alt="Logo">
+                <img class="d-block d-lg-none" style="height: 3rem" src="{{ asset('images/paolo.png') }}" alt="Logo">
+                @else 
+                <img class="d-none d-lg-flex" src="{{ asset('images/maxauto.png') }}" alt="Logo">
+                <img class="d-block d-lg-none" style="height: 3.5rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
+                @endif
+            </a>
             </div>
             <search class="d-none d-lg-block disabled" search="{{ $search }}"></search>
             <div class="basket-login">
