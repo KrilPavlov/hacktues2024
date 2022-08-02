@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Libraries\Gensoft;
 use App\Models\Item;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 class SyncGensoft extends Command
 {
@@ -46,6 +47,10 @@ class SyncGensoft extends Command
         $gensoft = new Gensoft;
         $products = $gensoft->getProducts($lastSyncDT);
 
+        if (!is_array($products)) {
+            Log::debug('Gensoft fail: ');
+            Log::debug(var_dump($products));
+        }
         // insert into DB
         foreach ($products as $genSoftProduct) {
             $product = Item::where('code', $genSoftProduct['Code'])->first();
