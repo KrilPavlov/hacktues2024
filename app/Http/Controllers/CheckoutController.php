@@ -247,7 +247,7 @@ class CheckoutController extends Controller
         if ($request->payment == 4) {
             $borica = new Borica;
             if ($request->email == 'test@weband.bg') {
-                $borica->setAmount(number_format(1, 2, '.', ''));
+                $borica->setAmount(number_format(0.01, 2, '.', ''));
             } else {
                 $borica->setAmount(number_format($order->amount, 2, '.', ''));
             }
