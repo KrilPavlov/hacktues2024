@@ -5,7 +5,7 @@
         $title = config('app.name') . ' :: ' . config('website.slogan');
     @endphp
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, maximum-scale=10.0, user-scalable=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     <!-- Google Tag Manager -->
@@ -61,6 +61,7 @@
     <meta name="twitter:image:alt" content="@yield('title', $title)" />
     <meta name="twitter:image" content="@yield('og_image', asset('Images/Others/social.jpg'))" />
     <meta property="fb:app_id" content="{{ config('website.fb_app_id') }}" />
+	<meta property="og:type" content="website" /> 
     <meta property="og:locale" content="bg_BG" />
     <meta property="og:title" content="@yield('title', $title)" />
     <meta property="og:description" content="@yield('description', config('website.description'))" />
