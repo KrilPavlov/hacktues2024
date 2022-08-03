@@ -29,9 +29,9 @@ class Kernel extends ConsoleKernel
         $schedule->command('increase:product-ratings')->daily();*/
         $schedule->command('sync:gensoft')->everyFifteenMinutes();
         $schedule->command('generate:sitemap')->daily();
-        $schedule->command('generate:sitemap-items-images')->daily();
-        $schedule->command('generate:products-export-xml')->daily();
-        $schedule->command('generate:products-export-b2b-xml')->daily();
+        $schedule->command('generate:sitemap-items-images')->dailyAt('01:00');
+        $schedule->command('generate:products-export-xml')->dailyAt('02:00');
+        $schedule->command('generate:products-export-b2b-xml')->dailyAt('03:00');
         $schedule->command('queue:work --tries=3 --stop-when-empty --timeout=200')->everyMinute()->withoutOverlapping();
     }
 

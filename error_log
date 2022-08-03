@@ -969,3 +969,8 @@ Stack trace:
 [02-Aug-2022 00:00:25 Europe/Sofia] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 364
 [02-Aug-2022 00:00:26 Europe/Sofia] PHP Warning:  Packets out of order. Expected 21 received 2. Packet size=254 in Unknown on line 0
 [02-Aug-2022 00:00:32 Europe/Sofia] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /home/qyn828xa/max0184/app/helpers.php on line 56
+[03-Aug-2022 01:00:15 Europe/Sofia] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php on line 496
+[03-Aug-2022 02:00:20 Europe/Sofia] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 366
+[03-Aug-2022 03:00:21 Europe/Sofia] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 364
+[03-Aug-2022 03:00:21 Europe/Sofia] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 266240 bytes) in /home/qyn828xa/max0184/vendor/nunomaduro/collision/src/Highlighter.php on line 138
+[03-Aug-2022 03:00:21 Europe/Sofia] PHP Warning:  Packets out of order. Expected 23 received 2. Packet size=254 in Unknown on line 0
