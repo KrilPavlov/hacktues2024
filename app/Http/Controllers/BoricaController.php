@@ -70,7 +70,7 @@ class BoricaController extends Controller
     public function pay(Request $request)
     {
         Log::debug('Borica pay');
-        Log::debug(print_r($request->all()));
+        Log::debug($request->all());
         // verify response
         $validPayment = $this->verifyResponse($request);
 
