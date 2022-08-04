@@ -38,7 +38,8 @@
                 @foreach($sliders as $slider)
                     <div>
                         <div class="image-container">
-                            <img src="{{ $slider->getImagePath() }}">
+                            <img class="d-none d-md-block" src="{{ $slider->getImagePath() }}">
+                            <img class="d-block d-md-none" src="{{ $slider->getImageMobilePath() }}">
                         </div>
                         <div class="slogan-cont">
                             @if($slider->text)
@@ -50,39 +51,6 @@
                         </div>
                     </div>
                 @endforeach
-<!--                <div>
-                    <div class="image-container">
-                        <img src="{{ asset('images/slider/slider-image.jpg') }}" alt="Red car slider image">
-                    </div>
-                    <div class="slogan-cont">
-                        <div class="title-container">
-                            <h2>Аксесоари за коли, мотори, камиони и велосипеди</h2>
-                        </div>
-                        <a class="primary-btn white" href="{{ route('products') }}">Разгледай</a>
-                    </div>
-                </div>
-                <div>
-                    <div class="image-container">
-                        <img src="{{ asset('images/slider/slider-rizline.jpg') }}" alt="Rizline slider image">
-                    </div>
-                    <div class="slogan-cont">
-                        <div class="title-container">
-                            <h2>Качествени гумени стелки за вашата кола</h2>
-                        </div>
-                        <a class="primary-btn white" href="/proizvoditeli/rizline">Разгледай</a>
-                    </div>
-                </div>
-                <div>
-                    <div class="image-container">
-                          <img src="{{ asset('images/slider/slider-moje-auto.jpg') }}" alt="Moje Auto slider image">
-                    </div>
-                    <div class="slogan-cont">
-                        <div class="title-container">
-                            <h2>Погрижи се за твоят автомобил с "Moje Auto"</h2>
-                        </div>
-                        <a class="primary-btn white" href="/proizvoditeli/moje-auto ">Разгледай</a>
-                    </div>
-                </div>-->
             </div>
         </div>
     </section>
