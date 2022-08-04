@@ -53,7 +53,7 @@ a.button {
 }
 
 a.button:hover {
-  background-color: #2e2e2e;
+  background-color: var(--hovercolor);
   text-decoration: none;
 }
 
@@ -248,7 +248,7 @@ a.button {
 }
 
 a.button:hover {
-  background-color: #2e2e2e;
+  background-color: var(--hovercolor);
   text-decoration: none;
 }
 
@@ -506,7 +506,7 @@ a.button {
 }
 
 a.button:hover {
-  background-color: #2e2e2e;
+  background-color: var(--hovercolor);
   text-decoration: none;
 }
 
@@ -671,7 +671,7 @@ a.button {
 }
 
 a.button:hover {
-  background-color: #2e2e2e;
+  background-color: var(--hovercolor);
   text-decoration: none;
 }
 
@@ -1043,7 +1043,7 @@ div.filters a.button {
 
 div.filters a.button:hover {
   background-color: #fab607;
-  color: #2e2e2e;
+  color: var(--hovercolor);
 }
 
 div.filters .show {
@@ -1074,7 +1074,7 @@ div.filters .show a {
 }
 
 div.filters .show a:hover {
-  background-color: #2e2e2e !important;
+  background-color: var(--hovercolor) !important;
   color: #FFF !important;
 }
 
@@ -1330,7 +1330,7 @@ a.button {
 }
 
 a.button:hover {
-  background-color: #2e2e2e;
+  background-color: var(--hovercolor);
   text-decoration: none;
 }
 
@@ -1390,7 +1390,7 @@ section.page em {
 }
 
 section.page strong {
-  color: #2e2e2e;
+  color: var(--hovercolor);
 }
 
 a.item {
@@ -1427,7 +1427,7 @@ a.item div.promotion {
   position: absolute;
   left: 0;
   top: 0;
-  background-image: linear-gradient(var(--primary), var(--primary));
+  background-image: linear-gradient(var(--primary));
   font-family: "BebasNeueBold";
   font-size: 16px;
   color: #FFF;
@@ -1823,7 +1823,7 @@ a.button {
 }
 
 a.button:hover {
-  background-color: #2e2e2e;
+  background-color: var(--hovercolor);
   text-decoration: none;
 }
 

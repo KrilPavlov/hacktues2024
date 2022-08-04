@@ -49,7 +49,7 @@ a.button {
 }
 
 a.button:hover {
-  background-color: #2e2e2e;
+  background-color: var(--hovercolor);
   text-decoration: none;
 }
 

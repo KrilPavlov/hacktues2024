@@ -216,7 +216,7 @@ a.button {
 }
 
 a.button:hover {
-  background-color: #2e2e2e;
+  background-color: var(--hovercolor);
   text-decoration: none;
 }
 
@@ -496,7 +496,7 @@ div.filters a.button {
 
 div.filters a.button:hover {
   background-color: #fab607;
-  color: #2e2e2e;
+  color: var(--hovercolor);
 }
 
 div.filters .show {
@@ -527,7 +527,7 @@ div.filters .show a {
 }
 
 div.filters .show a:hover {
-  background-color: #2e2e2e !important;
+  background-color: var(--hovercolor) !important;
   color: #FFF !important;
 }
 

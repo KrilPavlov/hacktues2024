@@ -47,7 +47,7 @@ a.button {
 }
 
 a.button:hover {
-  background-color: #2e2e2e !important;
+  background-color: var(--hovercolor) !important;
   color: #FFF !important;
   text-decoration: none;
 }
@@ -154,7 +154,7 @@ section.page div.thanks a.button {
 }
 
 section.page div.thanks a.btn:hover, section.page div.thanks a.button:hover {
-  background-color: #232323;
+  background-color: var(--hovercolor);
   color: #FFF;
   text-decoration: none;
 }

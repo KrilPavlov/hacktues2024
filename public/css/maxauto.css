@@ -144,6 +144,7 @@ form, input, textarea, a, button, [type=button], [type=submit] {
 
 html:root {
   --primary: #C50026;
+  --hovercolor: #92001C;
 }
 
 html {
@@ -8368,7 +8369,7 @@ td.visible-print {
 }
 
 .primary-btn:hover {
-  background-color: #92001c;
+  background-color: var(--hovercolor);
   color: #ffffff !important;
 }
 .primary-btn:hover.white {
@@ -8662,7 +8663,7 @@ input[type=checkbox]:focus {
   transition: all 0.3s;
 }
 #hero .arrow-con:hover {
-  background-color: #92001c !important;
+  background-color: var(--hovercolor) !important;
 }
 #hero .arrow-con.next {
   background-color: var(--primary);
@@ -8930,7 +8931,7 @@ input[type=checkbox]:focus {
   transition: all 0.3s;
 }
 #brands-sliders .arrow-con:hover {
-  background-color: #92001c !important;
+  background-color: var(--hovercolor) !important;
 }
 #brands-sliders .arrow-con.next {
   background-color: var(--primary);

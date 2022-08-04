@@ -144,6 +144,7 @@ form, input, textarea, a, button, [type=button], [type=submit] {
 
 html:root {
   --primary: #C50026;
+  --hovercolor: #92001C;
 }
 
 html {
@@ -8368,7 +8369,7 @@ td.visible-print {
 }
 
 .primary-btn:hover {
-  background-color: #92001c;
+  background-color: var(--hovercolor);
   color: #ffffff !important;
 }
 .primary-btn:hover.white {

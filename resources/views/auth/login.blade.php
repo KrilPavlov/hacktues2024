@@ -71,11 +71,11 @@
 				</div>
 				<div class="b2b-login">
 				<div class="login b2b">
-					<div class="h3">ВХОД КЛИЕНТИ НА ЕДРО</div>Имате регистриран акаунт в нашия сайт, моля влезте в него.<br><br>
+					<div class="h3">Вход за Търговци</div>Имате регистриран акаунт в нашия сайт, моля влезте в него.<br><br>
 					<input type="text" id="b2b-user" placeholder="E-mail адрес">
 					<input type="password" id="b2b-pass" placeholder="Парола">
 					<span id="lresult-b2b"></span>
-					<a id="lsend-b2b" class="button">Вход за Търговци</a>
+					<a id="lsend-b2b" class="button">Вход</a>
 					<a class="forgot-b2b">Забравена парола за достъп?</a>
 					<div class="clear"></div>
 					<div id="forgot-b2b" class="password">

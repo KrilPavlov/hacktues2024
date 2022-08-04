@@ -194,7 +194,7 @@ a.button {
 }
 
 a.button:hover {
-  background-color: #2e2e2e;
+  background-color: var(--hovercolor);
   text-decoration: none;
 }
 
@@ -260,7 +260,7 @@ section.warning div.title a.button {
 
 section.warning div.title a.button:hover {
   background-color: #FFF;
-  color: #2e2e2e !important;
+  color: var(--hovercolor) !important;
 }
 
 section.warning a.model {
@@ -446,7 +446,7 @@ a.button {
 }
 
 a.button:hover {
-  background-color: #2e2e2e;
+  background-color: var(--hovercolor);
   text-decoration: none;
 }
 
@@ -780,7 +780,7 @@ div.filters a.button {
 
 div.filters a.button:hover {
   background-color: #fab607;
-  color: #2e2e2e;
+  color: var(--hovercolor);
 }
 
 div.filters .show {
@@ -811,7 +811,7 @@ div.filters .show a {
 }
 
 div.filters .show a:hover {
-  background-color: #2e2e2e;
+  background-color: var(--hovercolor);
   color: #FFF !important;
 }
 
@@ -1112,7 +1112,7 @@ a.button {
 }
 
 a.button:hover {
-  background-color: #2e2e2e;
+  background-color: var(--hovercolor);
   text-decoration: none;
 }
 
@@ -1179,7 +1179,7 @@ section.warning div.title a.button {
 
 section.warning div.title a.button:hover {
   background-color: #FFF;
-  color: #2e2e2e;
+  color: var(--hovercolor);
 }
 
 section.warning a.year {

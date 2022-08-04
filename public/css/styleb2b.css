@@ -139,7 +139,7 @@ span.count.b2b .btn-primary {
   }
 }
 span.count.b2b .btn-primary:hover {
-  background-color: #92001c !important;
+  background-color: var(--hovercolor) !important;
 }
 span.count.b2b .download {
   font-family: "OpenSansLight";

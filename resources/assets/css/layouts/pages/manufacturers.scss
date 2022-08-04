@@ -50,7 +50,7 @@ img{max-width:100%;height:auto;border:none;}
 a{color:var(--primary);text-decoration:none;cursor:pointer;}
 a:hover{color:var(--primary);text-decoration:underline;}
 a.button{display:inline-block;position:relative;background-color:var(--primary);font-family:'OpenSansLight';font-size:12px;color:#FFF;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
-a.button:hover{background-color:#2e2e2e;text-decoration:none;}
+a.button:hover{background-color:var(--hovercolor);text-decoration:none;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 .slct{width:100%;height:38px;display:inline-block;overflow:hidden;background-color:#FFF;background-image:url(https://maxauto24.com/Images/Icons/select.png);background-position:calc(100% - 10px) 50%;background-repeat:no-repeat;border:none;vertical-align:middle;padding:0;margin:0 0 15px;}
 .slct select{width:-moz-calc(100% - 20px);width:-webkit-calc(100% - 20px);width:-o-calc(100% - 20px);width:calc(100% - 20px);background:transparent;border:0;line-height:1;font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;padding:13px 3px;margin:0;border-radius:0;-webkit-appearance:none;}
@@ -85,10 +85,10 @@ a.item:hover{text-decoration:none;}
 div.filters{position:relative;background-color:#f3f3f3;padding:0;margin:0 0 15px;}
 div.filters strong{display:inline-block;font-family:'OpenSansLight';font-size:12px; color:#111!important;text-decoration:none;font-weight:400;font-style:normal;vertical-align:middle;padding:0;margin:0;}
 div.filters a.button{display:none;background-color:#2e2e2e;text-align:center;}
-div.filters a.button:hover{background-color:#fab607;color:#2e2e2e;}
+div.filters a.button:hover{background-color:#fab607;color:var(--hovercolor)}
 div.filters .show{position:relative;float:left;line-height:26px;padding:10px;margin:0;}
 div.filters .show a{width:24px;height:24px;display:inline-block;background-color:#FFF;font-family:'OpenSansLight';font-size:12px;color:#2e2e2e;text-decoration:none;font-weight:400;font-style:normal;text-align:center;line-height:24px;vertical-align:middle;padding:0;margin:0 0 0 3px;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
-div.filters .show a:hover{background-color:#2e2e2e !important; color:#FFF !important;}
+div.filters .show a:hover{background-color:var(--hovercolor) !important; color:#FFF !important;}
 div.filters .show a.select{background-color:var(--primary);color:#FFF !important;}
 div.filters .order{min-width:260px;position:relative;float:none;line-height:26px;padding:10px;margin:0; display: inline-flex;}
 div.filters .order span.slct{max-width:150px;height:26px;display:inline-block;vertical-align:middle;margin:0 0 0 3px;cursor:pointer; }
