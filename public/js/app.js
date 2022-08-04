@@ -40080,7 +40080,7 @@ if (document.getElementById('checkout-form-b2b')) {
         id: 4,
         requires_address: true,
         name: 'С куриерска фирма',
-        min_price: 0
+        min_price: 50
       }, {
         id: 1,
         requires_address: true,
