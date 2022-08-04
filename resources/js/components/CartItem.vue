@@ -10,7 +10,7 @@
             <div class="buttons">
                 <div class="quantity">
                     <div>
-                        <a href="javascript:;" @click.prevent="removeOne(product.rowId)">
+                        <a href="javascript:;" @click.prevent="quantity--">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                                 <g id="Group_252" data-name="Group 252" transform="translate(0 0.081)">
                                     <g id="Group_251" data-name="Group 251">
@@ -26,7 +26,7 @@
                             </svg>
                         </a>
                         <input v-model="quantity" type="number">
-                        <a href="javascript:;" @click.prevent="addOne(product.rowId)">
+                        <a href="javascript:;" @click.prevent="quantity++">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                                 <g id="Group_253" data-name="Group 253" transform="translate(-164 -77.919)">
                                     <g id="Ellipse_5" data-name="Ellipse 5" transform="translate(164 77.919)" fill="#fff" stroke="var(--primary)" stroke-width="1">
@@ -77,6 +77,9 @@ export default {
         quantity: _.debounce(function (newv, oldv) {
             this.changeQuantity(this.product.rowId, newv)
         }, 500)
+    },
+    methods: {
+
     }
 }
 </script>
