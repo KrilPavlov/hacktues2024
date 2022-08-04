@@ -238,7 +238,7 @@
                     </template>
                 </span>
                 <div class="action">
-                    @if($item->quantity > 0)
+                    @if($item->qty > 0)
                         <p>К-во</p>
                         <div class="input-cont">
                         <a class="btn btn-minus" @click="quantity--">
