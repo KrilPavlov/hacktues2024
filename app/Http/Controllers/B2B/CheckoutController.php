@@ -73,6 +73,8 @@ class CheckoutController extends Controller
         DB::commit();
         // TODO send mail
 
+        // clear cart
+        Cart::destroy();
         return redirect(URL::signedRoute('success', ['order' => $order->number]));
     }
 
