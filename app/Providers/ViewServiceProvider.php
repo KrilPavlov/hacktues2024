@@ -92,6 +92,10 @@ class ViewServiceProvider extends ServiceProvider
             $view->with('brandsGrouped', $brandsGrouped);
         });
 
+        View::composer('partials.featured-offers', function ($view) {
+            $items = Item::inRandomOrder()->limit(8)->get();
+            $view->with('items', $items);
+        });
         /*View::composer('partials.products.sorting', function ($view) {
             $showOptions = [20, 40, 60];
             $show = Cookie::get('shows') ?? 20;
