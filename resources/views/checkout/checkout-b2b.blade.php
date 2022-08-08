@@ -79,6 +79,10 @@
                         <div class="form-wrapper">
                             <h3>Начин на доставката</h3>
                             <div class="delivery-meth-cont">
+                                <div class="info-msg-cont">
+                                    <p class="info-msg">Минималната цена за доставка с куриер е 50лв.</p>
+                                    <p class="info-msg">Минималната цена за доставка с транспорт на фирма ПАОЛО е 100лв.</p>
+                                </div>
                                 <template v-for="delivery_method in delivery_methods" v-if="total >= delivery_method.min_price">
                                     <input type="radio" name="shipping_method" v-model="selected_delivery_method" :value="delivery_method.id" :id="'shipping-method'+delivery_method.id">
                                     <label class="delivery-method" :for="'shipping-method'+delivery_method.id">
