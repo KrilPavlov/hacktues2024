@@ -352,14 +352,25 @@ span.count.b2b
     min-height: 5rem 
     background-color: #f3f3f3
     margin-bottom: 2rem
-    padding: 1rem 2rem
+    padding: 1rem 2rem 1rem 3rem
     ul
       list-style-type: none !important
       margin: 0
       li
         list-style: none !important
+        position: relative
+        &::after
+          content: ''
+          position: absolute
+          background-color: #C50026
+          width: 0.5rem
+          height: 0.5rem
+          border-radius: 100%
+          left: -1.5rem
+          top: 50%
+          transform: translateY(-50%)
         p 
-          color: var(--primary)
+          color: #C50026
           font-size: 1.4rem
           padding: 0.3rem 0
   .form-wrapper 
@@ -503,3 +514,12 @@ span.count.b2b
           margin-bottom: 2rem
           @media screen and ( max-width: 567px ) 
             margin-bottom: 1rem !important
+
+
+.info-msg-cont
+  margin-bottom: 2rem
+  .info-msg
+    font-size: 1.2rem
+    &:first-child
+      @media screen and ( max-width: 567px ) 
+        margin-bottom: 1rem !important
