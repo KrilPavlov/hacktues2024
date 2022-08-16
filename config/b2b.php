@@ -4,5 +4,6 @@ return [
     'email' => 'paologordan@gmail.com',
     'name' => 'Паоло ЕООД',
     'slogan' => 'Платформа за партньори и дистрибутори',
-    'phone' => '+359 886 105 090'
+    'phone' => '+359 886 105 090',
+    'url' => env('B2B_APP_URL', null)
 ];
