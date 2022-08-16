@@ -34,9 +34,15 @@ class CartController extends Controller
             $quantity = $request->quantity;
         }
 
-        Cart::add($item->id, $item->name, $quantity, $price, $item->delivery, [
+        if ($item->delivery) {
+            $delivery = $item->delivery;
+        } else {
+            $delivery = 0;
+        }
+
+        Cart::add($item->id, $item->name, $quantity, $price, $delivery, [
             'image' => $item->getImagePath('Small'),
-            'weight' => $item->delivery,
+            'weight' => $delivery,
             'types' => $itemTypes,
             'color' => $itemColor,
             'original_price' => $item->value
