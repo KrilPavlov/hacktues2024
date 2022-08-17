@@ -69,6 +69,31 @@
 
 <main class="cookie">
     <section class="headline">
+   {{-- <div class="breadcrumbs">
+        <span class="count">
+                <ul>
+                    <li>
+                        <a href="{{ route('home') }}">Начало</a>
+                        <p></p>
+                    </li>
+                    @if($category->type != 1)
+                        <li>
+                            <a href="{{ route('types.show', $category->typeRelation->url) }}">{{ $category->typeRelation->name }}</a>
+                            <p></p>
+                        </li>
+                    @endif
+                    @foreach($category->getParents() as $parent)
+                        <li>
+                            <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
+                            <p></p>
+                        </li>
+                    @endforeach
+                    <li>{{ $category->name }}  <p></p></li>
+                    <li>{{ $item->name }}</li>
+                </ul>
+            </span>
+        </div>  --}}
+
         <div class="breadcrumbs">
             <span class="count">
                 <ul>
@@ -77,13 +102,14 @@
                         <p></p>
                     </li>
                     <li>
-                        <a href="{{ route('products') }}">Продукти</a>
+                        <a href="{{ url()->previous() }}">Продукти</a>
                         <p></p>
                     </li>
                     <li>{{ $item->name }}</li>
                 </ul>
             </span>
         </div>
+
         <span class="count">
             <h1><strong>{{ $item->name }}</strong></h1>
         </span>

@@ -81,7 +81,7 @@
                 <img class="d-block d-lg-none" style="height: 3rem" src="{{ asset('images/paolo.png') }}" alt="Logo">
                 @else 
                 <img class="d-none d-lg-flex" src="{{ asset('images/maxauto.png') }}" alt="Logo">
-                <img class="d-block d-lg-none" style="height: 3.5rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
+                <img class="d-block d-lg-none" style="height: 3rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
                 @endif
             </a>
             </div>
@@ -163,6 +163,30 @@
                     </div>
                     @endauth
                 </div>
+
+
+
+                <!-- guest -->
+                @guest
+                <div class="login-mb">
+                    <a href="{{ route('login') }}" class="login">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24.813" height="24.813" viewBox="0 0 20.813 20.813">
+                            <path width="20.813" height="20.813" id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#ffffff"/>
+                        </svg>
+                    </a>
+                </div>
+                @endguest
+                <!-- loggedin -->
+                @auth
+                <div class="login-mb">
+                <a href="{{ route('login') }}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24.813" height="24.813" viewBox="0 0 24.813 24.813">
+                            <path style="transform: scale(1.4);" id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#ffffff" />
+                        </svg>
+                    </a>
+                </div>
+                @endauth
+                
                 <cart></cart>
                 <div class="burgur-menu d-flex d-lg-none">
                     <div class="menu-btn">
