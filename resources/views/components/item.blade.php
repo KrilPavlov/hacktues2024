@@ -14,7 +14,7 @@
         </div>
         @endif
         <img width="244px" height="244px" alt="{{ $item->name }}" title="{{ $item->name }} - MaxAuto24.com" itemprop="image" class="lazy" src="{{ $item->getImagePath() }}" style="">
-        @if($listType == 1)
+    @if($listType == 1)
     </div>
     @endif
     <div class="info">

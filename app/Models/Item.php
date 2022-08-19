@@ -50,7 +50,12 @@ class Item extends Model
      */
     public function scopeNew($query)
     {
-        return $query->where('new', '>', time());
+        return $query->where('new', '>=', time());
+    }
+
+    public function scopeUp($query)
+    {
+        return $query->where('up', '>=', time());
     }
 
     public function scopeSearch($query, $term = null)
@@ -441,14 +446,25 @@ class Item extends Model
         return $this->new > time();
     }
 
+    public function isUp()
+    {
+        return $this->up > time();
+    }
+
     public function getLabelsHtml()
     {
         $labels = '';
         if ($this->hasPromo()) {
             $labels .= '<span class="promo">намален</span>';
         }
-        if ($this->isNew()) {
-            $labels .= '<span class="new">ново</span>';
+        if (isB2b()) {
+            if ($this->isUp()) {
+                $labels .= '<span class="new">ново</span>';
+            }
+        } else {
+            if ($this->isNew()) {
+                $labels .= '<span class="new">ново</span>';
+            }
         }
 
         $itemLabel = unserialize($this->label);
