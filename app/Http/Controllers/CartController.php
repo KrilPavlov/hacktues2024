@@ -102,7 +102,7 @@ class CartController extends Controller
                 'image' => $item->getImagePath('Small'),
                 'weight' => $item->delivery,
                 'types' => collect([]),
-                'color' => collect([]),
+                'color' => null,
                 'original_price' => $item->value
             ]);
         }
