@@ -48,6 +48,8 @@
             @if(!isB2b())
                 <a href="{{ route('products.new') }}" itemprop="url"><span itemprop="name">Нови предложения</span></a>
                 <a href="{{ route('categories.show', 'promotsii') }}" itemprop="url"><span itemprop="name">Намалени продукти</span></a>
+            @else
+                <a href="{{ route('products.new-b2b') }}" itemprop="url"><span itemprop="name">Нови предложения</span></a>
             @endif
             <a href="{{ route('manufacturers.index') }}" itemprop="url"><span itemprop="name">Производители</span></a>
             <a href="{{ route('compatibility') }}" itemprop="url"><span itemprop="name">Съвместимост</span></a>
