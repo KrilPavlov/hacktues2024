@@ -144,25 +144,31 @@
                                     </div>
                                     <div v-if="is_delivery_speedy_to_address" class="form-group">
                                         <input type="hidden" name="city" id="city-text" v-model="place">
-                                        <select id="city" class="select2" v-model="city" data-ajax-url="{{ route('speedy.cities') }}">
+                                        <input type="hidden" name="post_code" id="post-code" v-model="postCode">
+                                        <select id="speedy-city" class="select2" v-model="city">
                                             <option value="" selected disabled hidden>Населено място *</option>
                                         </select>
                                     </div>
                                     <div v-if="is_delivery_econt_to_address" class="form-group">
-                                        <input :class="{ hasContent: place }" v-model="place" type="text" id="city" name="city" value="{{ old('city') }}" required>
-                                        <label for="city">Населено място *</label>
+                                        <input type="hidden" name="city" id="city-text" v-model="place">
+                                        <input type="hidden" name="post_code" id="post-code" v-model="postCode">
+                                        <select id="econt-city" class="select2" v-model="city">
+                                            <option value="" selected disabled hidden>Населено място *</option>
+                                        </select>
+<!--                                        <input :class="{ hasContent: place }" v-model="place" type="text" id="city" name="city" value="{{ old('city') }}" required>
+                                        <label for="city">Населено място *</label>-->
                                     </div>
                                 </div>
-                                <div class="form-con">
+{{--                                <div class="form-con">--}}
                                     <div class="form-group">
                                         <input :class="{ hasContent: addr }" v-model="addr" type="text" id="address" name="address" value="{{ old('address') }}" required>
                                         <label for="address">Адрес *</label>
                                     </div>
-                                    <div class="form-group">
+<!--                                    <div class="form-group">
                                         <input :class="{ hasContent: postCode }" type="text" v-model=postCode id="postcode" name="post_code" value="{{ old('post_code') }}" required>
                                         <label for="postcode">Пощенски код *</label>
-                                    </div>
-                                </div>
+                                    </div>-->
+{{--                                </div>--}}
                             </template>
                             <template v-if="is_delivery_speedy_to_office">
                             <h3>Данни за доставка</h3>
