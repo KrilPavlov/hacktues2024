@@ -227,6 +227,8 @@ const checkout_cart = new Vue({
             this.delivery_price = null
             this.destroyOfficeSelect()
             this.destroyCitySelect()
+            this.destroyEcontCitySelect()
+            this.destroySpeedyCitySelect()
 
             if (this.address_filled) {
                 if (this.is_delivery_econt_to_address) {
@@ -243,7 +245,12 @@ const checkout_cart = new Vue({
 
             this.$nextTick(() => {
                 this.initOfficeSelect(this.city)
-                this.initCitySelect()
+
+                if (newv.type == 0 && newv.courier == 1) {
+                    this.initEcontCitySelect()
+                } else if (newv.type == 0 && newv.courier == 2) {
+                    this.initSpeedyCitySelect()
+                }
             })
         },
         address_string: _.debounce(function() {
@@ -335,65 +342,214 @@ const checkout_cart = new Vue({
         initCitySelect: function() {
             let app = this
 
-            $('select#city').select2({
-                allowClear: true,
-                placeholder: 'Изберете град',
-                language: "bg",
-                minimumInputLength: 2,
-                ajax: {
-                    type: "POST",
-                    data: function (params) {
-                        let region = null
-                        if ($('#state option:selected').val()) {
-                            region = $('#state option:selected').text()
-                        }
+            this.$nextTick(() => {
+                $('select.city').select2({
+                    allowClear: true,
+                    placeholder: 'Изберете град',
+                    language: "bg",
+                    minimumInputLength: 2,
+                    ajax: {
+                        type: "POST",
+                        data: function (params) {
+                            let region = null
+                            if ($('#state option:selected').val()) {
+                                region = $('#state option:selected').text()
+                            }
 
-                        var query = {
-                            q: params.term,
-                            region: region
-                        }
+                            var query = {
+                                q: params.term,
+                                region: region
+                            }
 
-                        // Query parameters will be ?search=[term]&type=public
-                        return query;
+                            // Query parameters will be ?search=[term]&type=public
+                            return query;
+                        },
+                        processResults: function (data) {
+                            return {
+                                results: $.map(data.data, function (item) {
+                                    return {
+                                        text: item.text,
+                                        id: item.id,
+                                        post_code: item.post_code
+                                    }
+                                })
+                            };
+                        },
+                        delay: 500
                     },
-                    processResults: function (data) {
-                        return {
-                            results: $.map(data.data, function (item) {
-                                return {
-                                    text: item.text,
-                                    id: item.id
-                                }
-                            })
-                        };
-                    },
-                    delay: 500
-                },
-                language: {
-                    // You can find all of the options in the language files provided in the
-                    // build. They all must be functions that return the string that should be
-                    // displayed.
-                    inputTooShort: function () {
-                        return "Моля въведете 2 или повече символа";
+                    language: {
+                        // You can find all of the options in the language files provided in the
+                        // build. They all must be functions that return the string that should be
+                        // displayed.
+                        inputTooShort: function () {
+                            return "Моля въведете 2 или повече символа";
+                        }
                     }
-                }
-            });
+                });
+            })
 
             $('select#city').on('select2:select', function(e) {
                 let data = e.params.data
 
                 app.city = data.id
                 app.place = data.text
-                app.region = data.region
+                if (data.hasOwnProperty('region')) {
+                    app.region = data.region
+                }
+                if (data.hasOwnProperty('post_code')) {
+                    app.postCode = data.post_code
+                }
+            })
+        },
+        initEcontCitySelect: function() {
+            let app = this
+
+            this.$nextTick(() => {
+                $('select#econt-city').select2({
+                    allowClear: true,
+                    placeholder: 'Изберете град',
+                    language: "bg",
+                    minimumInputLength: 2,
+                    ajax: {
+                        url: '/econt/cities',
+                        type: "POST",
+                        data: function (params) {
+                            let region = null
+                            if ($('#state option:selected').val()) {
+                                region = $('#state option:selected').text()
+                            }
+
+                            var query = {
+                                q: params.term,
+                                region: region
+                            }
+
+                            // Query parameters will be ?search=[term]&type=public
+                            return query;
+                        },
+                        processResults: function (data) {
+                            return {
+                                results: $.map(data.data, function (item) {
+                                    return {
+                                        text: item.text,
+                                        id: item.id,
+                                        post_code: item.post_code
+                                    }
+                                })
+                            };
+                        },
+                        delay: 500
+                    },
+                    language: {
+                        // You can find all of the options in the language files provided in the
+                        // build. They all must be functions that return the string that should be
+                        // displayed.
+                        inputTooShort: function () {
+                            return "Моля въведете 2 или повече символа";
+                        }
+                    }
+                });
+            })
+
+            $('select#econt-city').on('select2:select', function(e) {
+                let data = e.params.data
+
+                app.city = data.id
+                app.place = data.text
+                if (data.hasOwnProperty('region')) {
+                    app.region = data.region
+                }
+                if (data.hasOwnProperty('post_code')) {
+                    app.postCode = data.post_code
+                }
+            })
+        },
+        initSpeedyCitySelect: function() {
+            let app = this
+
+            this.$nextTick(() => {
+                $('select#speedy-city').select2({
+                    allowClear: true,
+                    placeholder: 'Изберете град',
+                    language: "bg",
+                    minimumInputLength: 2,
+                    ajax: {
+                        url: '/speedy/cities',
+                        type: "POST",
+                        data: function (params) {
+                            let region = null
+                            if ($('#state option:selected').val()) {
+                                region = $('#state option:selected').text()
+                            }
+
+                            var query = {
+                                q: params.term,
+                                region: region
+                            }
+
+                            // Query parameters will be ?search=[term]&type=public
+                            return query;
+                        },
+                        processResults: function (data) {
+                            return {
+                                results: $.map(data.data, function (item) {
+                                    return {
+                                        text: item.text,
+                                        id: item.id,
+                                        post_code: item.post_code
+                                    }
+                                })
+                            };
+                        },
+                        delay: 500
+                    },
+                    language: {
+                        // You can find all of the options in the language files provided in the
+                        // build. They all must be functions that return the string that should be
+                        // displayed.
+                        inputTooShort: function () {
+                            return "Моля въведете 2 или повече символа";
+                        }
+                    }
+                });
+            })
+
+            $('select#speedy-city').on('select2:select', function(e) {
+                let data = e.params.data
+
+                app.city = data.id
+                app.place = data.text
+                if (data.hasOwnProperty('region')) {
+                    app.region = data.region
+                }
+                if (data.hasOwnProperty('post_code')) {
+                    app.postCode = data.post_code
+                }
             })
         },
         destroyCitySelect: function() {
-            if ($('select#city').data('select2')) {
+            if ($('select#city').hasClass("select2-hidden-accessible")) {
                 this.city = null
 
-                this.$nextTick(function() {
-                    $('select#city').val(null).trigger('change');
-                    $('select#city').select2('destroy');
-                })
+                $('select#city').select2('destroy');
+                $('select#city').val(null).trigger('change');
+            }
+        },
+        destroyEcontCitySelect: function() {
+            if ($('select#econt-city').hasClass("select2-hidden-accessible")) {
+                this.city = null
+
+                $('select#econt-city').val(null).trigger('change');
+                $('select#econt-city').select2('destroy');
+            }
+        },
+        destroySpeedyCitySelect: function() {
+            if ($('select#speedy-city').hasClass("select2-hidden-accessible")) {
+                this.city = null
+
+                $('select#speedy-city').val(null).trigger('change');
+                $('select#speedy-city').select2('destroy');
+
             }
         },
         calculateEcontOfficeDelivery: function(office) {

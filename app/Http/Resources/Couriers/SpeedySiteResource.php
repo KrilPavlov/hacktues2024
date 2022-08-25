@@ -17,7 +17,8 @@ class SpeedySiteResource extends JsonResource
         return [
             'id' => $this['id'],
             'text' => $this['name'],
-            'region' => $this['region']
+            'region' => $this['region'],
+            'post_code' => $this['postCode']
         ];
     }
 }
