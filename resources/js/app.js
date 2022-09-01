@@ -8,6 +8,7 @@ Vue.use(Vuex)
 Vue.component('search', require('./components/Search').default);
 Vue.component('search-by-car', require('./components/SearchByCar').default);
 Vue.component('cart', require('./components/Cart').default)
+Vue.component('cart-item', require('./components/CartItem').default)
 Vue.component('checkout-cart', require('./components/CheckoutCart').default)
 
 // import plugin
@@ -23,6 +24,7 @@ const store = new Vuex.Store({
     state: {
         products: [],
         total: 0,
+        original_total: 0,
         tax: 0,
         weight: 0,
         productsCount: 0
@@ -33,6 +35,9 @@ const store = new Vuex.Store({
         },
         total: function (state, total) {
             state.total = total
+        },
+        original_total: function (state, original_total) {
+            state.original_total = original_total
         },
         tax: function (state, tax) {
             state.tax = tax
@@ -60,6 +65,7 @@ if (document.getElementById('products-app')) {
         el: '#products-app',
         store: store,
         data: {
+            quantity: 1,
             types: [],
             color: null,
             errorTypes: false
@@ -94,11 +100,13 @@ if (document.getElementById('products-app')) {
 
                 axios.post(route, {
                     type: this.types,
-                    color: this.color
+                    color: this.color,
+                    quantity: this.quantity
                 })
                     .then(res => {
                         this.$store.commit('products', res.data.products)
                         this.$store.commit('total', res.data.total)
+                        this.$store.commit('original_total', res.data.original_total)
                         this.$store.commit('productsCount', res.data.productsCount)
                         // TODO replace with sweet alert
                         Swal.fire({
@@ -168,7 +176,6 @@ const checkout_cart = new Vue({
             if (this.selected_delivery_method) {
                 return _.find(this.all_delivery_methods, ['id', this.selected_delivery_method])
             }
-
             return {}
         },
         final_price: function() {
@@ -684,4 +691,250 @@ const checkout_cart = new Vue({
         }
     }
 })
+}
+if (document.getElementById('checkout-form-b2b-old')) {
+
+const checkout_cart = new Vue({
+    el: '#checkout-form-b2b-old',
+    store: store,
+    data: {
+        all_delivery_methods: [
+            {
+                courier:1,
+                free:0,
+                id:1,
+                name:"До склад Димитровград",
+                price:10,
+                time:"1-2",
+            },
+            {
+                courier:2,
+                free:0,
+                id:2,
+                name:"С куриер на фирма ПАОЛО",
+                price:50,
+                time:"1-2",
+            },
+            {
+                courier:2,
+                free:0,
+                id:2,
+                name:"С куриерска фирма",
+                price:100,
+                time:"1-2",
+            },
+            {
+                courier:4,
+                free:0,
+                id:4,
+                name:"До склад София",
+                price:200,
+                time:"1-2",
+            }
+        ],
+        delivery_methods: [
+            {
+                courier:1,
+                free:0,
+                id:1,
+                name:"До склад Димитровград",
+                price:10,
+                time:"1-2",
+            },
+            {
+                courier:2,
+                free:0,
+                id:2,
+                name:"С куриер на фирма ПАОЛО",
+                price:50,
+                time:"1-2",
+            },
+            {
+                courier:3,
+                free:0,
+                id:3,
+                name:"С куриерска фирма",
+                price:100,
+                time:"1-2",
+            }
+        ],
+        selected_delivery_method: null,
+        invoice: null,
+        wantInvoice: false,
+        postCode: '',
+        postCode2: '',
+        addr: '',
+        addr2: '',
+        place: '',
+        place2: '',
+        area: '',
+        eik: '',
+        comp: '',
+        free: 0,
+        office: null,
+        office_code: null,
+        city: null,
+        delivery_price: null,
+        delivery_method_object: null,
+        region: null
+    },
+    computed: {
+        total: function() {
+            return this.$store.state.total
+        },
+        tax: function() {
+            return this.$store.state.tax
+        },
+        // weight: function() {
+        //     return this.$store.state.weight
+        // },
+        selected_delivery_method_object: function() {
+            if (this.selected_delivery_method) {
+                return _.find(this.all_delivery_methods, ['id', this.selected_delivery_method])
+            }
+
+            return {}
+        },
+        final_price: function() {
+            let total = parseFloat(this.total);
+            if (this.delivery_price) {
+                if ((this.free > 0 && total < this.free) || this.free == 0) {
+                    total += parseFloat(this.delivery_price);
+                }
+            }
+
+            return total
+        },
+    },
+    watch: {
+        // weight: function(newv, oldv) {
+        //     this.getDeliveryMethods()
+        // },
+        office: function(newv, oldv) {
+            if (this.is_delivery_econt_to_office) {
+                this.calculateEcontOfficeDelivery(newv)
+            } else if (this.is_delivery_speedy_to_office) {
+                this.calculateSpeedyOfficeDelivery(newv)
+            }
+        },
+        selected_delivery_method: function(newv, oldv) {
+            this.delivery_price = null
+
+            if (this.address_filled) {
+                if (this.is_delivery_econt_to_address) {
+                    this.calculateEcontAddressDelivery()
+                } else if (this.is_delivery_speedy_to_address) {
+                    this.calculateSpeedyAddressDelivery()
+                }
+            }
+        },
+        selected_delivery_method_object: function(newv, oldv) {
+            this.delivery_method_object = newv
+            this.office = null
+            this.city = null
+
+            this.$nextTick(() => {
+                // this.initOfficeSelect(this.city)
+                // this.initCitySelect()
+            })
+        },
+        address_string: _.debounce(function() {
+            if (this.address_filled) {
+                if (this.is_delivery_econt_to_address) {
+                    this.calculateEcontAddressDelivery()
+                } else if (this.is_delivery_speedy_to_address) {
+                    this.calculateSpeedyAddressDelivery()
+                }
+            }
+        }, 500)
+        /*selected_delivery_method_object: function(newv, oldv) {
+            this.loadOffices(newv.courier)
+        }*/
+    },
+    created: function() {
+        // this.getAllDeliveryMethods()
+        // this.setFreeDelivery()
+    },
+    methods: {
+        // setFreeDelivery: function() {
+        //     this.free = document.getElementById('free_delivery').value
+        // },
+        // getAllDeliveryMethods: function() {
+        //     axios.get('/deliveries')
+        //         .then(res => {
+        //             this.all_delivery_methods = res.data
+        //         })
+        //         .catch(err => {
+        //             console.log(err)
+        //         })
+        // },
+        // getDeliveryMethods: function() {
+        //     axios.post('/porachvane/deliveries', {
+        //         weight: this.weight
+        //     })
+        //         .then(res => {
+        //             this.delivery_methods = res.data
+        //         })
+        //         .catch(err => {
+        //             console.log(err)
+        //         })
+        // },
+    }
+})
+}
+
+if (document.getElementById('checkout-form-b2b')) {
+    const checkout_b2b = new Vue({
+        el: '#checkout-form-b2b',
+        store: store,
+        data: {
+            delivery_methods: [
+                {id: 2, requires_address: false, name: 'До склад Димитровград', min_price: 0},
+                {id: 3, requires_address: false, name: 'До склад София', min_price: 0},
+                {id: 4, requires_address: true, name: 'С куриерска фирма', min_price: 50},
+                {id: 1, requires_address: true, name: 'С транспорт на фирма ПАОЛО', min_price: 100}
+            ],
+            selected_delivery_method: null,
+            city: null,
+            addr: null,
+            post_code: null,
+            want_invoice: false,
+            company: null,
+            eik: null,
+            billing_state: null,
+            billing_city: null,
+            billing_address: null,
+            billing_post_code: null,
+            shipping_state: null,
+            shipping_city: null,
+            shipping_address: null,
+            shipping_post_code: null,
+            shipping_details: null,
+            invoice_details: null
+        },
+        computed: {
+            total: function() {
+                return this.$store.state.total
+            },
+            original_total: function() {
+                return this.$store.state.original_total
+            },
+            save_total: function() {
+                return parseFloat(this.original_total - this.total).toFixed(2)
+            },
+            tax: function() {
+                return this.$store.state.tax
+            },
+            final_price: function() {
+                return parseFloat(this.total)
+            },
+            selected_delivery_method_object: function() {
+                if (this.selected_delivery_method) {
+                    return _.find(this.delivery_methods, ['id', this.selected_delivery_method])
+                }
+
+                return {}
+            }
+        },
+    })
 }

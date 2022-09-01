@@ -64,4 +64,9 @@ class User extends Authenticatable
     {
         return "{$this->name} {$this->surname}";
     }
+
+    public function isB2b()
+    {
+        return $this->wholesale;
+    }
 }

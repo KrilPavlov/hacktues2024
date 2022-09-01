@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Setting;
 use App\Models\Slider;
-use Illuminate\Http\Request;
+use App\Models\BannerB2b;
 
 class HomeController extends Controller
 {
@@ -13,6 +13,12 @@ class HomeController extends Controller
         $mainTitle = Setting::where('name', 'main_title')->first()->value;
         $sliders = Slider::where('published', 1)->where('type', 1)->orderBy('sort')->get();
 
-        return view('home', compact("mainTitle", "sliders"));
+        $banners = collect([]);
+
+        if (isB2b()) {
+            $banners = BannerB2b::orderBy('position')->get();
+        }
+
+        return view('home', compact("banners", "mainTitle", "sliders"));
     }
 }

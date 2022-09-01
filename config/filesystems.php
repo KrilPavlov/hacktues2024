@@ -57,6 +57,14 @@ return [
             'driver' => 'local',
             'root' => storage_path('app')
         ],
+        'stock_bills' => [
+            'driver' => 'local',
+            'root' => storage_path('app/stock_bills')
+        ],
+        'invoice_files' => [
+            'driver' => 'local',
+            'root' => storage_path('app/invoice_files')
+        ],
         'certificates' => [
             'driver' => 'local',
             'root' => storage_path('certificates')

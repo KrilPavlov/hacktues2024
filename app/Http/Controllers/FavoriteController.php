@@ -54,6 +54,10 @@ class FavoriteController extends Controller
 
         $altCount = 1;
 
+        if (isB2b()) {
+            return view('auth.favorite-b2b', compact("items", "showOptions", "sortOptions", "show", "sort", "listType", "altCount", "page", "allPages", "pages"));
+        }
+
         return view('auth.favorite', compact("items", "showOptions", "sortOptions", "show", "sort", "listType", "altCount", "page", "allPages", "pages"));
     }
 

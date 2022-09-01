@@ -100,6 +100,81 @@
     <script>fbq("track", "PageView");</script>
 </head>
 <body>
+
+@if(session()->has('success'))
+    <div class="alert-message">
+        <p>{{ session()->get('success') }}</p>
+    </div>
+@endif
+<style>
+    .alert-message {
+        position: fixed;
+        z-index: 9999;
+        padding: 1rem 2rem 1rem 2rem;
+        right: 2rem;
+        bottom: 2rem;
+        border-radius: 0;
+        background-color: #f3f3f3;
+        border: none;
+        border-left: 1rem solid #048645;
+        max-width: 32rem;
+        }
+    .alert-message  p {
+        color: #048645;
+    }
+</style>
+<style>
+    a.item div.status {
+    width: 60%;
+    height: 3rem;
+    }
+    a.item div.info div.name {
+        height: 5.5rem;
+        overflow: hidden;
+    }
+    a.item div.price {
+        height: 7rem;
+        overflow: hidden;
+    }
+    .btn-cont-item  {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 1rem;
+    }
+    .btn-cont-item button {
+        padding: 1.2rem 1.2rem;
+        border: none;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        pointer-events: auto;
+    }
+    @media (max-width: 576px) {
+        .btn-cont-item button {
+            font-size: 1.2rem;
+            padding: 0.8rem 1.2rem;
+        }
+    }
+    .btn-cont-item .outline  {
+        padding: 1.2rem 1.2rem;
+        margin-left: 0.5rem;
+        width: 30%;
+        pointer-events: auto;
+
+    }
+    .btn-cont-item .primary-btn.outline:hover svg path {
+        fill: #ffffff !important;
+    }
+</style>
+
+@if(Auth::check() && Auth::user()->isB2b())
+<script>
+    document.documentElement.style.setProperty('--primary', '#fe7804')
+    document.documentElement.style.setProperty('--hovercolor', '#999')
+</script>
+@endif
+
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
@@ -147,7 +222,7 @@
     <script type="text/javascript" src="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.min.js"></script>
     <!-- Alerts -->
     <script src="{{ asset('js/others.js') }}"></script>
-{{--    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>--}}
+    {{-- <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>--}}
     <!-- Lazy loading  -->
     <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.min.js"></script>
     <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.plugins.min.js"></script>

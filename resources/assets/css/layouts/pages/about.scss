@@ -1,7 +1,7 @@
 *{outline:none;padding:0;margin:0;}
 .cleall{height:0;display:block;clear:both;font-size:0;line-height:0;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
-section.mission{display:block;position:relative;background-color:#c30027;font-family:'OpenSansLight';font-size:16px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;line-height:22px;padding:30px 0;margin:0;z-index:1;}
+section.mission{display:block;position:relative;background-color: var(--primary);font-family:'OpenSansLight';font-size:16px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;line-height:22px;padding:30px 0;margin:0;z-index:1;}
 section.mission strong{font-family:'OpenSansSemiBold';font-weight:400;}
 section.mission div.title{display:block;font-family:'BebasNeueLight';font-size:38px;color:#FFF;text-decoration:none;font-weight:400;font-style:normal;line-height:42px;padding:0;margin:0 0 15px;}
 section.mission div.title strong{font-family:'BebasNeueBold';font-weight:400;}
@@ -53,8 +53,8 @@ section.page article:first-of-type{margin:0;}
 
 *{outline:none;padding:0;margin:0;}
 .cleall{height:0;display:block;clear:both;font-size:0;line-height:0;}
-section.contacts a{color:#c30027 !important;text-decoration:none;cursor:pointer; font-size: 14px !important;}
-a:hover{color:#c30027;text-decoration:underline !important;}
+section.contacts a{color: var(--primary) !important;text-decoration:none;cursor:pointer; font-size: 14px !important;}
+a:hover{color: var(--primary);text-decoration:underline !important;}
 span.count{width:-moz-calc(100% - 30px);width:-webkit-calc(100% - 30px);width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto;}
 section.contacts{display:block;position:relative;background-color:#f0f0f0;padding:30px 0;margin:0;z-index:1;}
 section.contacts div.social{position:relative;float:left;padding:0;margin:0;}

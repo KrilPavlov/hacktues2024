@@ -13,10 +13,17 @@
 					<li><a href="{{ route('home') }}">Начало</a>
 						<p></p>
 					</li>
-					<li><a href="{{ route('login') }}">Профил</a>
-						<p></p>
-					</li>
-					<li><a href="{{ route('profile.orders') }}">Поръчки и връщания</a>
+                    @if(Auth::check() && Auth::user()->isB2b())
+                    <li><a href="{{ route('b2b.profile') }}">Профил</a>
+                    <p></p>
+                    </li>
+                    @else
+                    <li><a href="{{ route('login') }}">Профил</a>
+                    <p></p>
+                    </li>
+					@endif
+					<li>
+                        <a href="{{ route('profile.orders') }}">Поръчки</a>
 						<p></p>
 					</li>
 					<li>Поръчка {{ $order->number }}</li>
@@ -26,13 +33,15 @@
 		<span class="count">
 			<h1>
 				<strong>Вашите </strong>поръчки
-                <a id="print" onclick="window.print()" class="btn">разпечатай</a>
+			</h1>
+            <div>
                 @if(!empty($order->file))
                 <a href="{{ route('profile.orders.pdf', $order->number) }}" class="download">
                     <em></em>Запази като <strong>PDF</strong>
                 </a>
                 @endif
-			</h1>
+                <a id="print" onclick="window.print()" class="btn p-3">разпечатай</a>
+            </div>
 		</span>
 	</section>
 	<section class="page purchase">
@@ -157,29 +166,49 @@
                 <tr>
                     <td align="left" valign="middle" class="trci1">
                         <a href="{{ route('items.show', $item->itemRelation->url) }}">
-                            <img width="120px" height="120px" alt="Вашите поръчки" title="Вашите  поръчки - MaxAuto24.com" class="lazy" src="{{ asset('Images/Items/Small/'.$item->itemRelation->getImage()) }}">
-                            <div class="h5">{{ $item->getItemName() }}</div>
+                            <img class="mr-5" width="80px" height="80px" alt="Вашите поръчки" title="Вашите  поръчки - MaxAuto24.com" class="lazy" src="{{ asset('Images/Items/Small/'.$item->itemRelation->getImage()) }}">
+                            <div>
+                            <div class="h5 mb-2"><strong>{{ $item->getItemName() }}</strong></div>
                             @if(!empty($item->itemRelation->code))Код: <em>{{ $item->itemRelation->code }}</em> @endif
                             @foreach($item->getItemOptionsArray() as $option)
                                 <br> {{ $option['type'] }} <em>{{ $option['name'] }}</em>
                             @endforeach
+                            </div>
                             <div class="clear"></div>
                         </a>
                     </td>
                     <td align="center" valign="middle" class="trci2">{{ $item->getPrice() }} лв.</td>
                     <td align="center" valign="middle" class="trci3">{{ $item->quantity }}</td>
-                    <td align="center" valign="middle" class="trci4">{{ $item->getTotalPrice() }} лв.</td>
+                    <td align="center" valign="middle" class="trci4"><strong>{{ $item->getTotalPrice() }} лв.</strong></td>
                 </tr>
                 @endforeach
                 </tbody></table>
 			<span class="total">
 				<strong>Обща сума</strong>{{ $order->getProductsTotal() }} лв.<br>
                 <strong>Доставка</strong>{{ number_format($order->deliveryRelation->price, 2) }} лв.<br>
-				<strong>ДДС 20% (включено)</strong>{{ number_format($order->getVat(), 2) }} лв.<br><br>
-				<strong>Тотал</strong>{{ number_format($order->amount, 2) }} лв.
+				<strong>ДДС 20% (включено)</strong>{{ number_format($order->getVat(), 2) }} лв.<br>
 			</span>
 			<div class="cleall"></div>
 		</span>
 	</section>
 </main>
+<!-- Modal -->
+<div class="modal" id="orders-editing" tabindex="-1" role="dialog" aria-labelledby="еditing" aria-hidden="true">
+<div class="modal-dialog" role="document">
+    <div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title">РЕДАКЦИЯ НА ПОРЪЧКАТА</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+    <form action="">
+        <textarea name="" id="" cols="30" rows="10" placeholder="Напишете Вашите промени по поръчката тук (напр.: Смяна на кол. на продукт)"></textarea>
+        <button class="primary-btn" type="submit">Изпрати</button>
+    </form>
+    </div>
+    </div>
+</div>
+</div>
 @endsection

@@ -6,6 +6,7 @@ use App\Models\Item;
 use App\Models\ItemType;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class CartController extends Controller
@@ -21,15 +22,30 @@ class CartController extends Controller
         $itemColor = DB::table('items_types')->where('id', $request->color)->first();
 
         $typesSum = $itemTypes->sum('price');
-        $price = $item->getFinalPrice() + $typesSum;
-        $price = round($price, 2);
-        $price = number_format($price, 2, '.', '');
+        if (Auth::check() && Auth::user()->isB2b()) {
+            $price = $item->getFinalPriceB2b() + $typesSum;
+        } else {
+            $price = $item->getFinalPrice() + $typesSum;
+        }
+        $price = priceFormat($price);
 
-        Cart::add($item->id, $item->name, 1, $price, $item->delivery, [
+        $quantity = 1;
+        if ($request->quantity) {
+            $quantity = $request->quantity;
+        }
+
+        if ($item->delivery) {
+            $delivery = $item->delivery;
+        } else {
+            $delivery = 0;
+        }
+
+        Cart::add($item->id, $item->name, $quantity, $price, $delivery, [
             'image' => $item->getImagePath('Small'),
-            'weight' => $item->delivery,
+            'weight' => $delivery,
             'types' => $itemTypes,
-            'color' => $itemColor
+            'color' => $itemColor,
+            'original_price' => $item->value
         ]);
 
         return $this->cartResponse($item->name);
@@ -60,6 +76,40 @@ class CartController extends Controller
         return $this->cartResponse();
     }
 
+    public function updateQty(Request $request)
+    {
+        $cartItem = Cart::get($request->row_id);
+
+        Cart::update($request->row_id, $request->quantity);
+
+        return $this->cartResponse();
+    }
+
+    public function addFavorites(Request $request)
+    {
+        $items = Auth::user()->favoriteItems;
+
+        foreach ($items as $item) {
+            if (Auth::check() && Auth::user()->isB2b()) {
+                $price = $item->getFinalPriceB2b();
+            } else {
+                $price = $item->getFinalPrice();
+            }
+            $price = priceFormat($price);
+            $quantity = 1;
+
+            Cart::add($item->id, $item->name, $quantity, $price, $item->delivery, [
+                'image' => $item->getImagePath('Small'),
+                'weight' => $item->delivery,
+                'types' => collect([]),
+                'color' => null,
+                'original_price' => $item->value
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Продуктите бяха добавени в количката');
+    }
+
     private function cartResponse($product = null)
     {
         // Calculate VAT
@@ -71,10 +121,17 @@ class CartController extends Controller
         // Delivery prices
         $weight = round($this->getTotalWeight(), 2);
 
+        $originalTotal = 0;
+
+        foreach (Cart::content() as $cartProduct) {
+            $originalTotal += $cartProduct->options->original_price*$cartProduct->qty;
+        }
+
         return [
             'productsCount' => Cart::count(),
             'products' => Cart::content(),
             'total' => $cartTotal,
+            'original_total' => priceFormat($originalTotal),
             'tax' => $vat,
             'weight' => $weight,
             'addedProductName' => $product

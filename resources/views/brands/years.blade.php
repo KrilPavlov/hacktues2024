@@ -17,6 +17,9 @@
 <!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
 <link rel="stylesheet" href="{{ asset('css/brands.css') }}">
+<link rel="stylesheet" href="{{ asset('css/category.css') }}">
+<link rel="stylesheet" href="{{ asset('css/styleb2b.css') }}">
+
 <main class="cookie">
     <section class="headline brands">
         <div class="breadcrumbs">
@@ -75,7 +78,15 @@
         <meta itemprop="numberOfItems" content="21">
 
         <span class="count">
-            @include('partials.products.sorting')
+
+            <!-- Normal customers -->
+            <!-- @include('partials.products.sorting') -->
+            
+            <!-- B2B customers -->
+            @include('partials.products.sorting-b2b-products')
+
+
+
             @foreach($items as $item)
                 @php
                     $alt = 'Автоаксесоари и консумативи за '. $brand->name . ' ' . $brandModel->name . ' - ';
