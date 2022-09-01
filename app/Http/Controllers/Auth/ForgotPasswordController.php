@@ -13,17 +13,22 @@ class ForgotPasswordController extends Controller
 {
     public function sendPasswordResetLink(Request $request)
     {
-        $user = User::where('email', $request->password)->first();
+        $user = User::where('email', $request->mail)->first();
 
         if (!$user) {
             throw new \Exception('User not found');
         }
 
-        // TODO send notification about the password
+        // send notification about the password
         $token = Str::random(20);
         $user->password_reset_token = $token;
         $user->save();
         $user->notify(new ResetPasswordNotification($token));
+
+        if ($request->ajax()) {
+            return 'success';
+        }
+        return redirect()->back();
     }
 
     public function resetPasswordForm(Request $request)
@@ -32,15 +37,27 @@ class ForgotPasswordController extends Controller
             abort(403);
         }
 
-        $user_id = $request->user;
+        $user = $request->user;
         $email = $request->email;
         $token = $request->token;
 
-        return view('passwords.reset', compact("user_id", "email", "token"));
+        return view('passwords.reset', compact("user", "email", "token"));
     }
 
     public function resetPassword(Request $request)
     {
-        $user = User::where('id', $request->user_id);
+        $request->validate(['password' => 'required|string|min:3|max:150|confirmed']);
+
+        $user = User::where('id', $request->user_id)->where('password_reset_token', $request->password_reset_token)->first();
+
+        if (!$user) {
+            throw new \Exception('User not found');
+        }
+
+//        $user->password_reset_token = null;
+        $user->password = md5($user->email . md5($request->password));
+        $user->save();
+
+        return redirect()->route('home')->with('success', 'Паролата беше променена успешно');
     }
 }

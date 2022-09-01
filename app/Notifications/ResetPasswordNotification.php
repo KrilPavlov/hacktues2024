@@ -24,7 +24,7 @@ class ResetPasswordNotification extends Notification
      *
      * @return void
      */
-    private function __construct($token)
+    public function __construct($token)
     {
         $this->token = $token;
     }
