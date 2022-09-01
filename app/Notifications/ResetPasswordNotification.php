@@ -6,6 +6,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Facades\URL;
 
 class ResetPasswordNotification extends Notification
 {
@@ -16,23 +17,16 @@ class ResetPasswordNotification extends Notification
      *
      * @var string
      */
-    public $token;
-
-    /**
-     * The callback that should be used to create the reset password URL.
-     *
-     * @var \Closure|null
-     */
-    public static $createUrlCallback;
+    private $token;
 
     /**
      * Create a new notification instance.
      *
      * @return void
      */
-    public function __construct()
+    private function __construct($token)
     {
-        //
+        $this->token = $token;
     }
 
     /**
@@ -54,15 +48,14 @@ class ResetPasswordNotification extends Notification
      */
     public function toMail($notifiable)
     {
-        // TODO signed url
-        // TODO password reset form
-//        $url = ;
+        $minutes = config('auth.passwords.users.expire');
+        $url = URL::temporarySignedRoute('password.reset', now()->addMinutes($minutes), ['user' => $notifiable->id, 'email' => $notifiable->email, 'token' => $this->token]);
 
         return (new MailMessage)
                     ->subject('Забравена парола')
                     ->line('Получавате този имейл, защото е получена заявка за рестартиране на паролата за вашия акаунт в MaxAuto24.')
                     ->action('Промяна на парола', $url)
-                    ->line('Линкът за промяна на парола ще изтече след '.config('auth.passwords.users.expire') . ' минути')
+                    ->line('Линкът за промяна на парола ще изтече след '. $minutes . ' минути')
                     ->line('Ако не сте заявявали рестартиране на паролата, не е нужно да правите нищо.');
     }
 

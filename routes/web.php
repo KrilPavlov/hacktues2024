@@ -3,6 +3,7 @@
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\Api\EcontController;
 use App\Http\Controllers\Api\SpeedyController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\B2B\DocumentController;
@@ -108,6 +109,9 @@ Route::get('/profil/adresi/redaktiray/{type}/{address}', [AddressController::cla
 Route::put('/profil/adresi/redaktiray/{type}/{address}', [AddressController::class, 'update'])->name('profile.address.update');
 Route::delete('/profil/adresi/delete/{type}/{address}', [AddressController::class, 'destroy'])->name('profile.address.destroy');
 
+Route::post('/forgot-password', [ForgotPasswordController::class, 'sendPasswordResetLink'])->name('password.send-reset');
+Route::get('/password-reset', [ForgotPasswordController::class, 'resetPasswordForm'])->name('password.reset');
+Route::post('/password-reset', [ForgotPasswordController::class, 'resetPassword'])->name('password.reset');
 
 // b2b Links
 
