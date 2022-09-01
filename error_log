@@ -974,3 +974,23 @@ Stack trace:
 [03-Aug-2022 03:00:21 Europe/Sofia] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 364
 [03-Aug-2022 03:00:21 Europe/Sofia] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 266240 bytes) in /home/qyn828xa/max0184/vendor/nunomaduro/collision/src/Highlighter.php on line 138
 [03-Aug-2022 03:00:21 Europe/Sofia] PHP Warning:  Packets out of order. Expected 23 received 2. Packet size=254 in Unknown on line 0
+[04-Aug-2022 01:00:14 Europe/Sofia] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Collections/Collection.php on line 679
+[04-Aug-2022 01:00:14 Europe/Sofia] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 266240 bytes) in /home/qyn828xa/max0184/vendor/nunomaduro/collision/src/Highlighter.php on line 138
+[04-Aug-2022 02:00:20 Europe/Sofia] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 366
+[04-Aug-2022 03:00:17 Europe/Sofia] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 366
+[16-Aug-2022 16:05:07 Europe/Sofia] PHP Fatal error:  Uncaught ReflectionException: Class config does not exist in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php:877
+Stack trace:
+#0 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(877): ReflectionClass->__construct('config')
+#1 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(758): Illuminate\Container\Container->build('config')
+#2 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(851): Illuminate\Container\Container->resolve('config', Array, true)
+#3 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(694): Illuminate\Foundation\Application->resolve('config', Array)
+#4 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(836): Illuminate\Container\Container->make('config', Array)
+#5 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(119): Illuminate\Fou in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 879
+[16-Aug-2022 16:05:07 Europe/Sofia] PHP Fatal error:  Uncaught ReflectionException: Class config does not exist in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php:877
+Stack trace:
+#0 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(877): ReflectionClass->__construct('config')
+#1 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(758): Illuminate\Container\Container->build('config')
+#2 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(851): Illuminate\Container\Container->resolve('config', Array, true)
+#3 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(694): Illuminate\Foundation\Application->resolve('config', Array)
+#4 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(836): Illuminate\Container\Container->make('config', Array)
+#5 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(119): Illuminate\Fou in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 879
