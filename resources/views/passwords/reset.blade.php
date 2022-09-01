@@ -30,16 +30,17 @@
         <section class="page">
 			<span class="count">
 				<div class="login">
-					<div class="h3">Регистрирани клиенти</div>Имате регистриран акаунт в нашия сайт, моля влезте в него.<br><br>
-                    <form action="{{ route('password.reset') }}" method="POST">
+					От тук можете да зададете новата си парола.<br><br>
+                    <form action="{{ route('password.reset') }}" method="POST" id="password-form">
                         @csrf
                         <input type="hidden" name="password_reset_token" value="{{ $token }}">
                         <input type="hidden" name="email" value="{{ $email }}">
                         <input type="hidden" name="user_id" value="{{ $user }}">
-                        <input type="password" placeholder="Нова парола">
-                        <input type="password" placeholder="Потвърдете новата парола">
+                        <input type="password" name="password" placeholder="Нова парола">
+                        @if($errors->has('password')) <span class="error">{{ $errors->first('password') }}</span> @endif
+                        <input type="password" name="password_confirmation" placeholder="Потвърдете новата парола">
                         <span id="lresult"></span>
-                        <a id="lsend" class="button">Сменете паролата</a>
+                        <a class="button" onclick="event.preventDefault(); document.getElementById('password-form').submit();">Запази</a>
                     </form>
 				</div>
 				<div class="clear"></div>
