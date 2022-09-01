@@ -20,10 +20,10 @@ class ForgotPasswordController extends Controller
         }
 
         // TODO send notification about the password
-        /*$token = Str::random(20);
+        $token = Str::random(20);
         $user->password_reset_token = $token;
         $user->save();
-        $user->notify(new ResetPasswordNotification($token));*/
+        $user->notify(new ResetPasswordNotification($token));
     }
 
     public function resetPasswordForm(Request $request)
