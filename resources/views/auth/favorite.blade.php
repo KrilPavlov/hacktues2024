@@ -19,6 +19,9 @@
                     <li><a href="{{ route('home') }}">Начало</a>
                         <p></p>
                     </li>
+                    <li><a href="{{ route('login') }}">Профил</a>
+                    <p></p>
+                    </li>
                     <li>Любими</li>
                 </ul>
             </span>
@@ -69,3 +72,7 @@
 </section>
 </main>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/category.js') }}"></script>
+@endpush

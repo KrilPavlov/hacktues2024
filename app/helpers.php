@@ -1,6 +1,7 @@
 <?php
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 
 function isOpen() {
@@ -52,7 +53,7 @@ function convert($str){
     return str_replace($en, $bg, $str);
 }
 
-function decode_string($text){
+function decode_string($text) {
     return htmlspecialchars(preg_replace("/&#?[a-z0-9]+;/i","",strip_tags(html_entity_decode($text))), ENT_XML1, 'UTF-8');
 }
 
@@ -63,4 +64,16 @@ function removeVat($price) {
 
 function priceFormat($price) {
     return number_format(round($price, 2), 2, '.', '');
+}
+
+function removePercent($price, $percent) {
+    if ($percent == 0) {
+        return $price;
+    }
+
+    return $price * ((100 - $percent) / 100);
+}
+
+function isB2b() {
+    return (Auth::check() && Auth::user()->isB2b());
 }

@@ -9,6 +9,8 @@
     <!-- Header css -->
     <link rel="stylesheet" href="{{ asset('css/category.css') }}">
     <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/styleb2b.css') }}">
+
     <main class="cookie">
         <section class="headline">
             <div class="breadcrumbs">
@@ -206,7 +208,12 @@
 				<a id="go" class="button">Филтрирай</a>
 			</aside>
 			<article>
-				@include('partials.products.sorting')
+
+                <!-- Normal customers -->
+                <!-- @include('partials.products.sorting') -->
+                
+				<!-- B2B customers -->
+				@include('partials.products.sorting-b2b-products')
 
                 @foreach($items as $item)
                     @php

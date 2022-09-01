@@ -18,7 +18,12 @@ class ItemStatusScope implements Scope
     public function apply(Builder $builder, Model $model)
     {
         $showStatuses = [1, 2 ,3, 4];
+        $visibility = [0, 1];
 
-        $builder->published()->whereIn('visibility', [0, 1])->whereIn('status', $showStatuses);
+        if (isB2b()) {
+            $visibility = [0, 2];
+        }
+
+        $builder->published()->whereIn('visibility', $visibility)->whereIn('status', $showStatuses);
     }
 }

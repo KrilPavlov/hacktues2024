@@ -35,6 +35,21 @@
         <h1 hidden>{{ $mainTitle }}</h1>
         <div class="container-fluid">
             <div class="slider hero">
+            @if($banners->count() && isB2b())
+                @foreach($banners as $banner)
+                    <div>
+                        <div class="image-container">
+                            <img src="{{ $banner->getImagePath() }}" alt="Banner - {{ $banner->id }}">
+                        </div>
+                        <div class="slogan-cont">
+                            <div class="title-container">
+                                <h2>{{ $banner->text }}</h2>
+                            </div>
+                            <a class="primary-btn white" target="{{ $banner->target }}" href="{{ $banner->link }}">Разгледай</a>
+                        </div>
+                    </div>
+                @endforeach
+            @else
                 @foreach($sliders as $slider)
                     <div>
                         <div class="image-container">
@@ -43,15 +58,15 @@
                         </div>
                         <div class="slogan-cont">
                             @if($slider->text)
-                            <div class="title-container">
-                                <h2>{{ $slider->text }}</h2>
-                            </div>
+                                <div class="title-container">
+                                    <h2>{{ $slider->text }}</h2>
+                                </div>
                             @endif
                             <a class="primary-btn white" href="{{ $slider->link }}" {{ $slider->target == 'blank' ? 'target="_blank"' : '' }}>Разгледай</a>
                         </div>
                     </div>
                 @endforeach
-            </div>
+            @endif
         </div>
     </section>
 

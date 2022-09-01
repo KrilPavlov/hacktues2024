@@ -14,7 +14,7 @@
         "guzzlehttp/guzzle": "^7.0.1",
         "laravel/framework": "^8.40",
         "laravel/tinker": "^2.5",
-        "maatwebsite/excel": "^3.1",
+        "maatwebsite/excel": "^3.0.1",
         "michaloravec/laravel-paginateroute": "^1.0",
         "spatie/laravel-sitemap": "^5.9"
     },

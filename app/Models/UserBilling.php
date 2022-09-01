@@ -18,6 +18,11 @@ class UserBilling extends Model
         return $this->belongsTo(User::class, 'user');
     }
 
+    public function countryRelation()
+    {
+        return $this->belongsTo(Country::class, 'country');
+    }
+
     public function stateRelation()
     {
         return $this->belongsTo(State::class, 'state');

@@ -24,6 +24,10 @@ class ProfileOrderController extends Controller
 
     public function show(Order $order)
     {
+        if (isB2b()) {
+            return view('auth.purchase-b2b', compact("order"));
+        }
+
         return view('auth.purchase', compact("order"));
     }
 
@@ -34,5 +38,29 @@ class ProfileOrderController extends Controller
         }
 
         return Storage::disk('pdfs')->download('pdfs/'.$order->file);
+    }
+
+    public function downloadStockBill(Order $order)
+    {
+        if (Auth::check() && $order->user != Auth::id()) {
+            abort(403);
+        }
+
+        $path = readlink(storage_path('app/stock_bills'));
+
+        header('Content-Disposition: attachment; filename="'.$order->stock_bill_file.'"');
+        readfile('/'.$path.'/'.$order->stock_bill_file);
+    }
+
+    public function downloadInvoice(Order $order)
+    {
+        if (Auth::check() && $order->user != Auth::id()) {
+            abort(403);
+        }
+
+        $path = readlink(storage_path('app/invoice_files'));
+
+        header('Content-Disposition: attachment; filename="'.$order->invoice_file.'"');
+        readfile('/'.$path.'/'.$order->invoice_file);
     }
 }

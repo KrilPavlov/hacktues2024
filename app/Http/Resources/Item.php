@@ -20,6 +20,25 @@ class Item extends JsonResource
             $category = $this->categories->first()->name;
         }
 
+        $canBuy = true;
+        if (isB2b()) {
+            if ($this->qty > 0) {
+                if ($this->minimum_quantity > 1) {
+                    $canBuy = false;
+                } else {
+                    $canBuy = true;
+                }
+            } else {
+                $canBuy = false;
+            }
+        } else {
+            if ($this->quantity > 0) {
+                $canBuy = true;
+            } else {
+                $canBuy = false;
+            }
+        }
+
         return [
             'image' => $this->getImage(),
             'name' => $this->name,
@@ -28,6 +47,7 @@ class Item extends JsonResource
             'code' => $this->code,
             'category' => $category,
             'has_options' => ($this->hasTypes() || $this->hasColors()),
+            'can_buy' => $canBuy,
             'add_to_cart_route' => route('cart.add', $this->url)
         ];
     }

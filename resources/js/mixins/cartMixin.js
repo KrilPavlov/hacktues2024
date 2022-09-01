@@ -6,6 +6,9 @@ export default {
         total: function() {
             return this.$store.state.total
         },
+        original_total: function() {
+            return this.$store.state.original_total
+        },
         productsCount: function() {
             return this.$store.state.productsCount
         }
@@ -70,9 +73,22 @@ export default {
                     console.log(err)
                 })
         },
+        changeQuantity: function(row_id, quantity) {
+            axios.put('/cart/update-quantity', {
+                row_id: row_id,
+                quantity: quantity
+            })
+                .then(res => {
+                    this.updateStore(res)
+                })
+                .catch(err => {
+                    console.log(err)
+                })
+        },
         updateStore: function(res) {
             this.$store.commit('products', res.data.products)
             this.$store.commit('total', res.data.total)
+            this.$store.commit('original_total', res.data.original_total)
             this.$store.commit('tax', res.data.tax)
             this.$store.commit('weight', res.data.weight)
             this.$store.commit('productsCount', res.data.productsCount)

@@ -1,5 +1,5 @@
 .primary-btn
-    background-color: $primary
+    background-color: var(--primary)
     color: $white !important
     padding: 1.6rem 3.2rem
     display: inline-flex
@@ -7,20 +7,20 @@
     transition: all 0.3s
     &.white
         background-color: $white
-        color: $primary !important
+        color: var(--primary) !important
     &.outline
         background-color: transparent
-        border: 2px solid $primary
+        border: 2px solid var(--primary)
 
 .primary-btn:hover
-    background-color: darken($primary, 10%)
+    background-color: var(--hovercolor)
     color: $white !important
     &.white
-        background-color: $primary
+        background-color: var(--primary)
         color: $white !important
     &.outline
-        background-color: $primary !important
+        background-color: var(--primary) !important
         .cart
             background: url(/images/icons.png) -555px -280px !important
 a:hover
-    color: $primary !important
+    color: var(--primary) !important

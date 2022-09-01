@@ -5,11 +5,14 @@ use App\Http\Controllers\Api\EcontController;
 use App\Http\Controllers\Api\SpeedyController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\B2B\DocumentController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BoricaController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\B2B\CheckoutController as B2bCheckoutController;
+use App\Http\Controllers\CheckoutControllerb2b;
 use App\Http\Controllers\CompatabilityController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Data\BrandController;
@@ -17,6 +20,7 @@ use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\FavoriteControllerb2b;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
@@ -24,12 +28,19 @@ use App\Http\Controllers\ItemXmlController;
 use App\Http\Controllers\JoomlaExportController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderEditRequestController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfileOrderController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SitemapController;
+use App\Models\Category;
 use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\B2B\LoginController as B2bLoginController;
+use App\Http\Controllers\B2B\RegisterController as B2bRegisterController;
+use App\Http\Controllers\B2B\ProfileController as B2bProfileController;
+use App\Http\Controllers\B2B\PriceController as B2bPriceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -97,12 +108,39 @@ Route::get('/profil/adresi/redaktiray/{type}/{address}', [AddressController::cla
 Route::put('/profil/adresi/redaktiray/{type}/{address}', [AddressController::class, 'update'])->name('profile.address.update');
 Route::delete('/profil/adresi/delete/{type}/{address}', [AddressController::class, 'destroy'])->name('profile.address.destroy');
 
+
+// b2b Links
+
+Route::get('/profil-b2b', function () {
+    return view('auth.profile-b2b');
+})->name('profile-b2b');
+
+Route::get('/lyubimi-b2b', [FavoriteControllerb2b::class, 'index'])->name('favorite-b2b');
+
+Route::get('/obshti-usloviya-b2b', function () {
+    return view('infoPages.terms-b2b');
+})->name('terms-b2b');
+
+Route::get('/documenti', [DocumentController::class, 'index'])->name('documenti');
+
+Route::post('/b2b/login', [B2bLoginController::class, 'login'])->name('b2b.login');
+Route::post('/b2b/register', [B2bRegisterController::class, 'register'])->name('b2b.register');
+Route::get('/za-turgovci', [B2bProfileController::class, 'profile'])->name('b2b.profile');
+
+Route::post('/b2b/prices-cookie', [B2bPriceController::class, 'setPricesCookie'])->name('b2b.set-prices-cookie');
+Route::post('/b2b/remove-prices-cookie', [B2bPriceController::class, 'removePricesCookie'])->name('b2b.remove-prices-cookie');
+
+// b2b Links end
+
 Route::get('/garage', function () {
     return view('auth.garage ');
 })->name('garage');
 Route::get('/profil/porachki', [ProfileOrderController::class, 'index'])->name('profile.orders');
 Route::get('/profil/porachki/{order}', [ProfileOrderController::class, 'show'])->name('profile.orders.show');
 Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('profile.orders.pdf');
+Route::get('/profil/porachki/{order}/stock_bill/', [ProfileOrderController::class, 'downloadStockBill'])->name('profile.orders.stock_bill');
+Route::get('/profil/porachki/{order}/invoice/', [ProfileOrderController::class, 'downloadInvoice'])->name('profile.orders.invoice');
+Route::get('/profil/porachki/{order:id}/iztegli/', [OrderEditRequestController::class, 'store'])->name('profile.order-edits.store');
 
 Route::post('/items/{item}/review', [ReviewController::class, 'store'])->name('reviews.store');
 Route::post('/items/like', [FavoriteController::class, 'like'])->name('item.like');
@@ -127,15 +165,17 @@ Route::get('/poveritelnost', function () {
 
 Route::get('/success/{order}', [CheckoutController::class, 'success'])->name('success');
 
-
 Route::get('/cart', [CartController::class, 'get']);
 Route::post('/cart/add/{item}', [CartController::class, 'add'])->name('cart.add');
+Route::post('/cart/add-favorites', [CartController::class, 'addFavorites'])->name('cart.add-favorites');
 Route::delete('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
 Route::put('/cart/remove-quantity', [CartController::class, 'removeQty'])->name('cart.remove-qty');
 Route::put('/cart/add-quantity', [CartController::class, 'addQty'])->name('cart.add-qty');
+Route::put('/cart/update-quantity', [CartController::class, 'updateQty'])->name('cart.update-qty');
 
 Route::get('/porachvane', [CheckoutController::class, 'index'])->name('checkout');
 Route::post('/porachvane', [CheckoutController::class, 'store'])->name('checkout.store');
+Route::post('/b2b/porachvane', [B2bCheckoutController::class, 'store'])->name('checkout.store-b2b');
 Route::get('/deliveries', [DeliveryController::class, 'getDeliveries'])->name('deliveries');
 Route::get('/deliveries/speedy-offices', [DeliveryController::class, 'getSpeedyOffices'])->name('deliveries.speedy-offices');
 Route::get('/deliveries/ekont-offices', [DeliveryController::class, 'getEkontOffices'])->name('deliveries.ekont-offices');
@@ -155,6 +195,10 @@ Route::get('/produkti', [ItemController::class, 'index'])->name('products');
 Route::get('/produkti/stranitsa/{page}', [ItemController::class, 'index'])->name('products.page');
 Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
 Route::get('/produkti/novi-predlozheniya/stranitsa/{page}', [ItemController::class, 'new'])->name('products.new.page');
+
+// B2B
+Route::get('/produkti-b2b/novi-predlozheniya', [ItemController::class, 'newB2b'])->name('products.new-b2b');
+Route::get('/produkti-b2b/novi-predlozheniya/stranitsa/{page}', [ItemController::class, 'newB2b'])->name('products.new-b2b.page');
 
 Route::get('/tarsene/{query}', [ItemController::class, 'search'])->name('items.search');
 Route::get('/tarsene/{query}/stranitsa/{page}', [ItemController::class, 'search'])->name('items.search.page');

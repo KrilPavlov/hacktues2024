@@ -369,11 +369,10 @@ class CategoryController extends Controller
         $categoryIds = $category->children->pluck('id')->toArray();
         $categoryIds[] = $category->id;
 
-        $allItems = DB::table('items')
-            ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
+        $allItems = Item::selectRaw('manufacturer, id, coalesce(promo, price) as total')
             ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
             ->where('published', 1)
-            ->whereIn('visibility', [0, 1])
+            /*->whereIn('visibility', [0, 1])*/
             ->get(['manufacturer', 'id', 'total']);
         $allItemIds = $allItems->pluck('id')->toArray();
 

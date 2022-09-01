@@ -50,7 +50,7 @@ class SyncGensoft extends Command
         if (is_array($products)) {
             // insert into DB
             foreach ($products as $genSoftProduct) {
-                $product = Item::where('code', $genSoftProduct['Code'])->first();
+                $product = Item::where('sync_gensoft', 1)->where('code', $genSoftProduct['Code'])->first();
 
                 if ($product) {
                     if (empty($genSoftProduct['WholeSalePrice']['Amount'])) {
