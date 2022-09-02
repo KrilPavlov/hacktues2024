@@ -28,6 +28,7 @@ class LoginController extends Controller
             if ($request->ajax()) {
                 return 'success';
             }
+
             return redirect()->intended('home');
         }
 
