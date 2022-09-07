@@ -75,7 +75,7 @@
         <div class="container-fluid wrapper">
             <div class="image-container">
                 <a href="{{ route('home') }}">
-                @if(Auth::check() && Auth::user()->isB2b())
+                @if(isB2b())
                 <img  class="d-none d-lg-flex" style="height: 4rem" src="{{ asset('images/paolo.png') }}" alt="Logo">
                 <img class="d-block d-lg-none" style="height: 3rem" src="{{ asset('images/paolo.png') }}" alt="Logo">
                 @else

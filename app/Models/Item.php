@@ -242,7 +242,7 @@ class Item extends Model
 
     public function getFinalPriceB2b()
     {
-        if (Auth::check() && Auth::user()->isB2b()) {
+        if (isB2b()) {
             $discountedB2bPrice = removePercent($this->value, Auth::user()->percentage);
             return priceFormat($discountedB2bPrice);
         }

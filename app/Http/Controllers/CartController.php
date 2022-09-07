@@ -22,7 +22,7 @@ class CartController extends Controller
         $itemColor = DB::table('items_types')->where('id', $request->color)->first();
 
         $typesSum = $itemTypes->sum('price');
-        if (Auth::check() && Auth::user()->isB2b()) {
+        if (isB2b()) {
             $price = $item->getFinalPriceB2b() + $typesSum;
         } else {
             $price = $item->getFinalPrice() + $typesSum;
@@ -90,7 +90,7 @@ class CartController extends Controller
         $items = Auth::user()->favoriteItems;
 
         foreach ($items as $item) {
-            if (Auth::check() && Auth::user()->isB2b()) {
+            if (isB2b()) {
                 $price = $item->getFinalPriceB2b();
             } else {
                 $price = $item->getFinalPrice();
