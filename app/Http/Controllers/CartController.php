@@ -88,6 +88,9 @@ class CartController extends Controller
     public function addFavorites(Request $request)
     {
         $items = Auth::user()->favoriteItems;
+        $items = $items->filter(function($item, $key) {
+            return $item->canOrder();
+        });
 
         foreach ($items as $item) {
             if (isB2b()) {
