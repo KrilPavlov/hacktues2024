@@ -493,4 +493,13 @@ class Item extends Model
 
         return 'NO';
     }
+
+    public function canOrder()
+    {
+        if (isB2b()) {
+            return $this->qty > 0;
+        }
+
+        return $this->quantity > 0;
+    }
 }
