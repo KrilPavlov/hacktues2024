@@ -497,7 +497,7 @@ class Item extends Model
     public function canOrder()
     {
         if (isB2b()) {
-            if ($this->station == 0) {
+            if ($this->station == 1) {
                 return false;
             }
 
