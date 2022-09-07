@@ -3,6 +3,7 @@
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Session;
 
 function isOpen() {
     $isWorkday = (now()->dayOfWeekIso <= 5);
@@ -75,5 +76,5 @@ function removePercent($price, $percent) {
 }
 
 function isB2b() {
-    return (Auth::check() && Auth::user()->isB2b());
+    return (Auth::check() && (Auth::user()->isB2b() || Session::get('b2b-login')));
 }

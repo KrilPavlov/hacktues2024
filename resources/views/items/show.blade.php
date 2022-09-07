@@ -145,7 +145,7 @@
                     <div class="bx-wrapper" style="max-width: 100%;">
                         <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: auto;">
                             <ul id="images" style="width: 4215%; position: relative; transition-duration: 0s; transform: translate3d(0px, 0px, 0px);">
-                                @if(Auth::check() && Auth::user()->isB2b() && $item->mediaB2b->count() > 0)
+                                @if(isB2b() && $item->mediaB2b->count() > 0)
                                     @foreach($item->mediaB2b->sortBy('sort') as $image)
                                         <li style="float: left; list-style: none; position: relative; width: 597px;" aria-hidden="false">
                                         <img width="700px" height="700px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" itemprop="image" class="lazy" src="{{ asset('Images/Items/Big/'.$image->image) }}" style="">
@@ -167,7 +167,7 @@
                 </div>
                 <div id="thumbs" class="thumbs">
                     <span id="theight">
-                        @if(Auth::check() && Auth::user()->isB2b() && $item->mediaB2b->count() > 0)
+                        @if(isB2b() && $item->mediaB2b->count() > 0)
                             @foreach($item->mediaB2b->sortBy('sort') as $image)
                                 <a data-slide-index="{{ $loop->index }}" href="" class="active">
                                 <p></p>
@@ -192,7 +192,7 @@
                 <div class="cleall"></div>
             </div>
 
-            @if(Auth::check() && Auth::user()->isB2b())
+            @if(isB2b())
                 <!-- B2B -->
 
                 <div class="rside">
@@ -589,7 +589,7 @@
                     <div class="clear"></div>
                 </div>
                 <div id="tab1" data-id="1" class="content witout" style="display: block;">
-                    @if(Auth::check() && Auth::user()->isB2b() && $item->description_b2b)
+                    @if(isB2b() && $item->description_b2b)
                         {!! $item->description_b2b !!}
                     @else
                         {!! $item->description !!}

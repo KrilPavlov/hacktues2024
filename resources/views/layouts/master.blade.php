@@ -168,7 +168,7 @@
     }
 </style>
 
-@if(Auth::check() && Auth::user()->isB2b())
+@if(isB2b())
 <script>
     document.documentElement.style.setProperty('--primary', '#fe7804')
     document.documentElement.style.setProperty('--hovercolor', '#999')

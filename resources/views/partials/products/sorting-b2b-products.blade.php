@@ -18,14 +18,6 @@
                 </select>
             </span>
         </div>
-        {{--@if(Auth::check() && Auth::user()->isB2b())
-        <div class="switch">
-            <label class="price @if(!Cookie::has('b2b-prices')) active @endif" for="b2b-price">Цени на дребно</label>
-            <input type="checkbox" @if(Cookie::has('b2b-prices')) checked @endif id="b2b-price" />
-            <label class="toggle" for="b2b-price"></label>
-            <label class="b2b-price @if(Cookie::has('b2b-prices')) active @endif" for="b2b-price">Цени на едро</label>
-        </div>
-        @endif--}}
         <div class="type">
             <strong>Покажи: </strong>
             <a dir="0" class="types grile {{ is_null($listType) || $listType == 0 ? 'select' : '' }}">Решетка</a>

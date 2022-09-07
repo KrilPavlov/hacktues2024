@@ -67,7 +67,7 @@ class User extends Authenticatable
 
     public function isB2b()
     {
-        if ($this->admin && $this->email != 'info@weband.bg') {
+        if ($this->admin) {
             return false;
         }
 
