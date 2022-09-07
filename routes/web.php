@@ -144,7 +144,7 @@ Route::get('/profil/porachki/{order}', [ProfileOrderController::class, 'show'])-
 Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('profile.orders.pdf');
 Route::get('/profil/porachki/{order}/stock_bill/', [ProfileOrderController::class, 'downloadStockBill'])->name('profile.orders.stock_bill');
 Route::get('/profil/porachki/{order}/invoice/', [ProfileOrderController::class, 'downloadInvoice'])->name('profile.orders.invoice');
-Route::get('/profil/porachki/{order:id}/iztegli/', [OrderEditRequestController::class, 'store'])->name('profile.order-edits.store');
+Route::get('/profil/porachki/{order:id}/edit-request/', [OrderEditRequestController::class, 'store'])->name('profile.order-edits.store');
 
 Route::post('/items/{item}/review', [ReviewController::class, 'store'])->name('reviews.store');
 Route::post('/items/like', [FavoriteController::class, 'like'])->name('item.like');
