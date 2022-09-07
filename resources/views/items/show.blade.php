@@ -279,7 +279,7 @@
                     </template>
                 </span>
                 <div class="action">
-                    @if($item->qty > 0)
+                    @if($item->canOrder())
                         <p>К-во</p>
                         <div class="input-cont">
                         <a class="btn btn-minus" @click="quantity--">
