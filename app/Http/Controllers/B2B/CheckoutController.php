@@ -4,6 +4,7 @@ namespace App\Http\Controllers\B2B;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\B2B\StoreOrderRequest;
+use App\Models\DbCart;
 use App\Models\Order;
 use App\Models\OrderShipping;
 use App\Models\Status;
@@ -75,6 +76,10 @@ class CheckoutController extends Controller
 
         // clear cart
         Cart::destroy();
+        if (DbCart::where('user', Auth::id())->exists()) {
+            $cart = DbCart::where('user', Auth::id())->first();
+            $cart->delete();
+        }
         return redirect(URL::signedRoute('success', ['order' => $order->number]));
     }
 

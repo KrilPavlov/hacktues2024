@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DbCart;
 use App\Models\Item;
 use App\Models\ItemType;
 use Gloudemans\Shoppingcart\Facades\Cart;
@@ -13,6 +14,38 @@ class CartController extends Controller
 {
     public function get()
     {
+        if (isB2b() && Cart::content()->count() == 0) {
+            // load from DB
+            if (DbCart::where('user', Auth::id())->exists()) {
+                $cart = DbCart::where('user', Auth::id())->first();
+
+                $contentProducts = unserialize($cart->content);
+
+                foreach ($contentProducts as $itemId => $quantityContainer) {
+                    $item = Item::find($itemId);
+
+                    if ($item) {
+                        $price = priceFormat($item->getFinalPriceB2b());
+                        $quantity = $quantityContainer['qty'];
+
+                        if ($item->delivery) {
+                            $delivery = $item->delivery;
+                        } else {
+                            $delivery = 0;
+                        }
+
+                        Cart::add($item->id, $item->name, $quantity, $price, $delivery, [
+                            'image' => $item->getImagePath('Small'),
+                            'weight' => $delivery,
+                            'types' => collect([]),
+                            'color' => null,
+                            'original_price' => $item->value
+                        ]);
+                    }
+                }
+            }
+        }
+
         return $this->cartResponse();
     }
 
@@ -126,8 +159,23 @@ class CartController extends Controller
 
         $originalTotal = 0;
 
+        $contentProducts = [];
         foreach (Cart::content() as $cartProduct) {
             $originalTotal += $cartProduct->options->original_price*$cartProduct->qty;
+            $contentProducts[$cartProduct->id] = ['qty' => $cartProduct->qty];
+        }
+
+        // Update the cart
+        if (isB2b()) {
+            $cart = DbCart::where('user', Auth::id())->first();
+
+            if (!$cart) {
+                $cart = new DbCart;
+                $cart->user = Auth::id();
+            }
+
+            $cart->content = serialize($contentProducts);
+            $cart->save();
         }
 
         return [
