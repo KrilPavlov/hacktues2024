@@ -13,7 +13,11 @@ class ForgotPasswordController extends Controller
 {
     public function sendPasswordResetLink(Request $request)
     {
-        $user = User::where('email', $request->mail)->first();
+        if ($request->has('b2b') && $request->b2b) {
+            $user = User::where('email', $request->mail)->where('wholesale', 1)->first();
+        } else {
+            $user = User::where('email', $request->mail)->first();
+        }
 
         if (!$user) {
             throw new \Exception('User not found');
