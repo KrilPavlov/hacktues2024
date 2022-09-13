@@ -22,21 +22,13 @@ class Item extends JsonResource
 
         $canBuy = true;
         if (isB2b()) {
-            if ($this->qty > 0) {
-                if ($this->minimum_quantity > 1) {
-                    $canBuy = false;
-                } else {
-                    $canBuy = true;
-                }
-            } else {
+            $canBuy = $this->canOrder();
+
+            if ($this->minimum_quantity > 1) {
                 $canBuy = false;
             }
         } else {
-            if ($this->quantity > 0) {
-                $canBuy = true;
-            } else {
-                $canBuy = false;
-            }
+            $canBuy = $this->canOrder();
         }
 
         return [
