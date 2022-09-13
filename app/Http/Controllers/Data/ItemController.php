@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Data;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\ItemSelectResource;
 use App\Models\Item;
 use App\Http\Resources\Item as ItemResource;
 use Illuminate\Http\Request;
