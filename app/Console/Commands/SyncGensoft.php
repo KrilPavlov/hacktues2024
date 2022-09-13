@@ -14,7 +14,7 @@ class SyncGensoft extends Command
      *
      * @var string
      */
-    protected $signature = 'sync:gensoft';
+    protected $signature = 'sync:gensoft {products?*}';
 
     /**
      * The console command description.
@@ -40,37 +40,44 @@ class SyncGensoft extends Command
      */
     public function handle()
     {
-        // In format - 2020-10-18T22:00:00.000
-        $dateTime = now()->subMinutes(30);
-        $lastSyncDT = $dateTime->format('Y-m-d') . 'T' . $dateTime->format('H:i:s.000');
+        $productIds = $this->argument('products');
 
-        $gensoft = new Gensoft;
-        $products = $gensoft->getProducts($lastSyncDT);
+        if (!empty($productIds)) {
+            $gensoft = new Gensoft;
+            $products = $gensoft->getProductsByCodes($productIds);
+        } else {
+            // In format - 2020-10-18T22:00:00.000
+            $dateTime = now()->subHours(4);
+            $lastSyncDT = $dateTime->format('Y-m-d') . 'T' . $dateTime->format('H:i:s.000');
+
+            $gensoft = new Gensoft;
+            $products = $gensoft->getProducts($lastSyncDT);
+        }
 
         if (is_array($products)) {
             // insert into DB
             foreach ($products as $genSoftProduct) {
-                $product = Item::where('sync_gensoft', 1)->where('code', $genSoftProduct['Code'])->first();
+                $productsWithCode = Item::where('sync_gensoft', 1)->where('code', $genSoftProduct['Code'])->get();
 
-                if ($product) {
-                    if (empty($genSoftProduct['WholeSalePrice']['Amount'])) {
-                        $product->value = null;
-                    } else {
-                        $product->value = ($genSoftProduct['WholeSalePrice']['Amount'] / 0.65);
+                if ($productsWithCode) {
+                    foreach ($productsWithCode as $product) {
+                        if (empty($genSoftProduct['WholeSalePrice']['Amount'])) {
+                            $product->value = null;
+                        } else {
+                            $product->value = ($genSoftProduct['WholeSalePrice']['Amount'] / 0.65);
+                        }
+
+                        $quantity = 0;
+                        $warehouse = [];
+                        foreach ($genSoftProduct['WarehouseInformation'] as $warehouseInfo) {
+                            $quantity += $warehouseInfo['Quantity'];
+                            $warehouse[$warehouseInfo['Name']] = $warehouseInfo['Quantity'];
+                        }
+
+                        $product->qty = $quantity;
+                        $product->warehouse = serialize($warehouse);
+                        $product->save();
                     }
-
-                    $quantity = 0;
-                    $warehouse = [];
-                    foreach ($genSoftProduct['WarehouseInformation'] as $warehouseInfo) {
-                        $quantity += $warehouseInfo['Quantity'];
-                        $warehouse[$warehouseInfo['Name']] = $warehouseInfo['Quantity'];
-                    }
-
-                    $product->qty = $quantity;
-                    $product->warehouse = serialize($warehouse);
-                    $product->save();
-
-    //                $this->info($product->code . ' updated');
                 }
             }
         }
