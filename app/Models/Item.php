@@ -506,4 +506,27 @@ class Item extends Model
 
         return $this->quantity > 0;
     }
+
+    public function getWarehousesAvailability()
+    {
+        if ($this->station != 1) {
+            $warehouses = Warehouse::all();
+
+            $warehouse = unserialize($this->warehouse);
+
+            $av = [];
+
+            if (!empty($warehouse)) {
+                foreach ($warehouse as $name => $qty) {
+                    if ($qty > 0) {
+                        $av[] = $warehouses->where('name', $name)->first()->short;
+                    }
+                }
+            }
+
+            return $av;
+        }
+
+        return null;
+    }
 }
