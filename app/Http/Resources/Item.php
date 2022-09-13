@@ -20,16 +20,7 @@ class Item extends JsonResource
             $category = $this->categories->first()->name;
         }
 
-        $canBuy = true;
-        if (isB2b()) {
-            $canBuy = $this->canOrder();
-
-            if ($this->minimum_quantity > 1) {
-                $canBuy = false;
-            }
-        } else {
-            $canBuy = $this->canOrder();
-        }
+        $canBuy = $this->canOrderSingle();
 
         return [
             'image' => $this->getImage(),

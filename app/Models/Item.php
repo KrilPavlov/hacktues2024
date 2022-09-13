@@ -507,6 +507,23 @@ class Item extends Model
         return $this->quantity > 0;
     }
 
+    public function canOrderSingle()
+    {
+        if (isB2b()) {
+            if ($this->station == 1) {
+                return false;
+            }
+
+            if ($this->minimum_quantity > 1) {
+                return false;
+            }
+
+            return $this->qty > 0;
+        }
+
+        return $this->quantity > 0;
+    }
+
     public function getWarehousesAvailability()
     {
         if ($this->station != 1) {
