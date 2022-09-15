@@ -308,10 +308,12 @@
                                 <p>Обща сума:</p>
                                 <span>@{{ total }} лв.</span>
                             </div>
+                            @if(Auth::user()->see_vat)
                             <div class="vat">
                                 <p>ДДС 20% (включено):</p>
                                 <span>@{{ tax }} лв.</span>
                             </div>
+                            @endif
                             <div class="disc">
                                 <p>{{ Auth::user()->percentage }}% Отстъпка:</p>
                                 <span>@{{ save_total }} лв.</span>
@@ -344,10 +346,12 @@
                                 <span>@{{ original_total }} лв.</span>
                             </div>
                             <div class="delivery-price">
+                                @if(Auth::user()->see_vat)
                                 <div class="vat">
                                     <p>ДДС 20% (включено):</p>
                                     <span>@{{ tax }} лв.</span>
                                 </div>
+                                @endif
                                 <div class="disc">
                                     <p>{{ Auth::user()->percentage }}% Отстъпка:</p>
                                     <span>@{{ save_total }} лв.</span>
