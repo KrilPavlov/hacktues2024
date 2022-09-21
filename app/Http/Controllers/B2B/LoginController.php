@@ -4,6 +4,7 @@ namespace App\Http\Controllers\B2B;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -22,6 +23,7 @@ class LoginController extends Controller
 
         if ($user) {
             Auth::login($user);
+            Cart::destroy();
             Session::put('b2b-login', true);
 
             $user->last_login = now();

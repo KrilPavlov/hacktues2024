@@ -200,11 +200,11 @@
     </div>
     @endif
 
-    @if($tbi)
+    {{--@if($tbi)
         <br>
 
         @include('partials.tbi')
-    @endif
+    @endif--}}
     @if(!isB2b())
         <div class="support">
             <img width="65px" height="65px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Support/'.mt_rand(1, 5).'.jpg') }}" style="">
