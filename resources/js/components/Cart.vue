@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="px-3">
         <div class="basket-button-con">
             <a href="javascript:;">
                 <span class="cart-label">{{ productsCount }}</span>
