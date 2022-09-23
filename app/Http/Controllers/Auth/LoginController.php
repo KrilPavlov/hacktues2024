@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -24,12 +25,14 @@ class LoginController extends Controller
 
         $user = User::where([
             ['email', $request->mail],
-            ['password', $pass],
-            ['wholesale', 0]
+            ['password', $pass]
         ])->first();
 
         if ($user) {
             Auth::login($user);
+            if ($user->isB2b()) {
+                Cart::destroy();
+            }
 
             $user->last_login = now();
             $user->save();
