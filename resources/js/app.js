@@ -889,8 +889,8 @@ if (document.getElementById('checkout-form-b2b')) {
         store: store,
         data: {
             delivery_methods: [
-                {id: 2, requires_address: false, name: 'До склад Димитровград', min_price: 0},
-                {id: 3, requires_address: false, name: 'До склад София', min_price: 0},
+                {id: 2, requires_address: false, name: 'До склад Димитровград', min_price: 50},
+                {id: 3, requires_address: false, name: 'До склад София', min_price: 50},
                 {id: 4, requires_address: true, name: 'С куриерска фирма', min_price: 50},
                 {id: 1, requires_address: true, name: 'С транспорт на фирма ПАОЛО', min_price: 100}
             ],
