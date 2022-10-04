@@ -475,6 +475,16 @@ class Item extends Model
         return $labels;
     }
 
+    public function getLabel()
+    {
+        $itemLabel = unserialize($this->label);
+        if (!empty($itemLabel['text'])) {
+            return $itemLabel['text'];
+        }
+
+        return null;
+    }
+
     public function getDeliveryTime()
     {
         if($this->types()->count()) {
@@ -545,5 +555,14 @@ class Item extends Model
         }
 
         return null;
+    }
+
+    public function getAvailabilityForFacebookExport()
+    {
+        if (($this->total > 0 || $this->quantity > 0) && $this->status !=3) {
+            return 'in stock';
+        }
+
+        return 'out of stock';
     }
 }
