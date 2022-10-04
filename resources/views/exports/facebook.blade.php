@@ -1,4 +1,8 @@
+<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
 <channel>
+    <title>MaxAuto24 - Магазин за Автоаксесоари и Консумативи</title>
+    <link>{{ route('home') }}</link>
+    <description>Голям избор на автоаксесоари и консумативи за интериора и екстериора на много добри цени и за различни марки автомобили: БМВ, Мерцедес, Опел, Пежо, Рено и др.</description>
 @php $labelCount = 0; @endphp
 @foreach($items as $item)
     <item>
@@ -36,3 +40,4 @@
     </item>
 @endforeach
 </channel>
+</rss>

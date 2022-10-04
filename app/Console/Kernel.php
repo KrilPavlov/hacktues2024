@@ -24,9 +24,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
-        /*$schedule->command('add:fake-reviews')->twiceDaily(13, 19);
-        $schedule->command('increase:product-ratings')->daily();*/
+        $schedule->command('export:facebook')->daily();
         $schedule->command('sync:gensoft')->everyTwoHours();
         $schedule->command('generate:sitemap')->daily();
         $schedule->command('generate:sitemap-items-images')->dailyAt('01:00');
