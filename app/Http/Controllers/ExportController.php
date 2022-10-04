@@ -16,9 +16,11 @@ class ExportController extends Controller
 
     public function facebook()
     {
-        $items = Item::published()->where('bazar', 1)->whereIn('visibility', [0, 1])->get();
+        $items = Item::all();
+//        $items = Item::published()->where('bazar', 1)->whereIn('visibility', [0, 1])->get();
 
-        return response()->view('export', compact("items"))->header('Content-Type', 'text/xml');
+//        return response()->view('export', compact("items"))->header('Content-Type', 'text/xml');
+        return response()->view('exports/facebook', compact("items"))->header('Content-Type', 'text/xml');
     }
 
     public function googleads()

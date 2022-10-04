@@ -58,6 +58,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('joomla-export', [JoomlaExportController::class, 'index']);
 Route::get('joomla-export/prices', [JoomlaExportController::class, 'prices']);
+Route::get('/facebook', [ExportController::class, 'facebook']);
 //Route::get('/export.php', [ExportController::class, 'index']);
 /*Route::get('/facebook.php', [ExportController::class, 'facebook']);
 Route::get('/googleads.php', [ExportController::class, 'googleads']);*/
