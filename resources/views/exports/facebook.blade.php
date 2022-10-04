@@ -1,4 +1,3 @@
-<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
 <channel>
     <title>MaxAuto24 - Магазин за Автоаксесоари и Консумативи</title>
     <link>{{ route('home') }}</link>
@@ -40,4 +39,3 @@
     </item>
 @endforeach
 </channel>
-</rss>
