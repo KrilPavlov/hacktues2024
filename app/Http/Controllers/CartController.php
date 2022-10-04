@@ -81,7 +81,7 @@ class CartController extends Controller
             'original_price' => $item->value
         ]);
 
-        return $this->cartResponse($item->name);
+        return $this->cartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
     }
 
     public function remove(Request $request)
@@ -146,7 +146,7 @@ class CartController extends Controller
         return redirect()->back()->with('success', 'Продуктите бяха добавени в количката');
     }
 
-    private function cartResponse($product = null)
+    private function cartResponse($productName = null, $productId = null, $productPrice = null, $productCategory = null)
     {
         // Calculate VAT
         $cartTotal = Cart::total(2, '.', '');
@@ -185,7 +185,10 @@ class CartController extends Controller
             'original_total' => priceFormat($originalTotal),
             'tax' => $vat,
             'weight' => $weight,
-            'addedProductName' => $product
+            'addedProductName' => $productName,
+            'addedProductId' => $productId,
+            'addedProductPrice' => $productPrice,
+            'addedProductCategory' => $productCategory
         ];
     }
 

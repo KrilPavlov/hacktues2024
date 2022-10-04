@@ -26,11 +26,11 @@
             t.src=v;s=b.getElementsByTagName(e)[0];
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '872783643158228');
+        fbq('init', '557565821528487');
         fbq('track', 'PageView');
     </script>
     <noscript><img height="1" width="1" style="display:none"
-                   src="https://www.facebook.com/tr?id=872783643158228&ev=PageView&noscript=1"
+                   src="https://www.facebook.com/tr?id=557565821528487&ev=PageView&noscript=1"
         /></noscript>
     <!-- End Meta Pixel Code -->
 
@@ -95,8 +95,6 @@
     @stack('head_styles')
 
     @stack('head_scripts')
-
-    <script>fbq("track", "PageView");</script>
 </head>
 <body>
 

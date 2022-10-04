@@ -108,7 +108,6 @@ if (document.getElementById('products-app')) {
                         this.$store.commit('total', res.data.total)
                         this.$store.commit('original_total', res.data.original_total)
                         this.$store.commit('productsCount', res.data.productsCount)
-                        // TODO replace with sweet alert
                         Swal.fire({
                             title: 'Добавихте към количката продукт:',
                             text: res.data.addedProductName,
@@ -117,6 +116,16 @@ if (document.getElementById('products-app')) {
                             confirmButtonText: '<a href="/porachvane" style="color: white !important;">Към количката</a>',
                             cancelButtonText: 'Пазарувай още'
                         })
+
+                        fbq('track', 'AddToCart', {
+                            content_name: res.data.addedProductName,
+                            content_category: res.data.addedProductCategory,
+                            content_ids: res.data.addedProductId,
+                            content_type: 'product',
+                            value: res.data.addedProductPrice,
+                            currency: 'BGN'
+                        });
+
                         /*this.$toastr.Add({
                             name: 'add_to_cart_success',
                             title: 'Продуктът беше добавен в количката.',
