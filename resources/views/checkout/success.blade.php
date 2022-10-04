@@ -5,7 +5,7 @@
         fbq('track', 'Purchase', {
             content_ids: [{{ $order->itemsRelation->implode('item', ',') }}],
             content_type: 'product',
-            value: {{ $order->getProductsTotal() }},
+            value: {{ $order->amount }},
             currency: 'BGN'
         });
 
@@ -71,11 +71,9 @@
 @endpush
 
 @section('content')
-{{--  TODO SEO  --}}
-
-    <!-- Custom CSS  -->
-    <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/success.css') }}">
+<!-- Custom CSS  -->
+<link rel="stylesheet" href="{{ asset('css/headline.css') }}">
+<link rel="stylesheet" href="{{ asset('css/success.css') }}">
 
 <main class="cookie">
 <section class="headline">

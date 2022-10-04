@@ -11,4 +11,16 @@ class OrderFast extends Model
 
     protected $table = 'orders_fast';
     public $timestamps = false;
+
+    // Relations
+    public function itemRelation()
+    {
+        return $this->belongsTo(Item::class, 'item');
+    }
+
+    // Helper functions
+    public function getPrice()
+    {
+        return $this->itemRelation->getFinalPrice();
+    }
 }
