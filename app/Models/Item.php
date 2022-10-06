@@ -507,9 +507,22 @@ class Item extends Model
     public function canOrder()
     {
         if (isB2b()) {
-            if ($this->station == 1) {
-                return false;
+            // Warehouse 1 - dimitrovgrad, Warehouse 9 - sofiq
+            if (Auth::user()->operatorRelation) {
+                if (Auth::user()->operatorRelation->warehouse == 1) {
+                    if ($this->warehouse_1_status == 1) {
+                        return false;
+                    }
+                } else if (Auth::user()->operatorRelation->warehouse == 2) {
+                    if ($this->warehouse_9_status == 1) {
+                        return false;
+                    }
+                }
             }
+
+            /*if ($this->station == 1) {
+                return false;
+            }*/
 
             return $this->qty > 0;
         }
@@ -536,9 +549,18 @@ class Item extends Model
 
     public function getWarehousesAvailability()
     {
-        if ($this->station != 1) {
-            $warehouses = Warehouse::all();
+        $warehouses = collect([]);
+        // dimitrovgrad
+        if ($this->warehouse_1_status != 1) {
+            $warehouses->push(Warehouse::find(1));
+        }
 
+        // sofiq
+        if ($this->warehouse_9_status != 1) {
+            $warehouses->push(Warehouse::find(2));
+        }
+
+        if ($warehouses->count()) {
             $warehouse = unserialize($this->warehouse);
 
             $av = [];
@@ -546,7 +568,10 @@ class Item extends Model
             if (!empty($warehouse)) {
                 foreach ($warehouse as $name => $qty) {
                     if ($qty > 0) {
-                        $av[] = $warehouses->where('name', $name)->first()->short;
+                        $wh = $warehouses->where('name', $name)->first();
+                        if ($wh) {
+                            $av[] = $warehouses->where('name', $name)->first()->short;
+                        }
                     }
                 }
             }
