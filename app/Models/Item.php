@@ -555,6 +555,7 @@ class Item extends Model
             $warehouses->push(Warehouse::find(1));
         }
 
+        // sofiq
         if ($this->warehouse_9_status != 1) {
             $warehouses->push(Warehouse::find(2));
         }
