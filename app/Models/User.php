@@ -59,6 +59,11 @@ class User extends Authenticatable
         return $this->hasMany(UserBilling::class, 'user');
     }
 
+    public function operatorRelation()
+    {
+        return $this->belongsTo(User::class, 'responsible');
+    }
+
     // Helper functions
     public function getFullName()
     {

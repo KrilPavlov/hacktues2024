@@ -213,7 +213,7 @@
             <a href="tel:070050006" class="telephone">070050006</a>
             <p>или</p>
             <a href="//www.facebook.com/MaxAuto24/" target="_blank" class="facebook">Facebook</a>
-            <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Massenger</a>
+            <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Messenger</a>
         </div>
     @endif
 </div>
