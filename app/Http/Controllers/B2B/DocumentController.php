@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\B2B;
 
 use App\Http\Controllers\Controller;
+use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -22,12 +23,20 @@ class DocumentController extends Controller
         }
 
         if ($orderInput == 0) {
-            $orders = Auth::user()->orders()->whereNotNull('stock_bill_file')->orWhereNotNull('invoice_file')->orderBy('date', 'desc')->get();
+            $orders = Order::where('user', Auth::id())->where(function($query) {
+                $query->whereNotNull('stock_bill_file')->orWhereNotNull('invoice_file');
+            })->orderBy('date', 'desc')->get();
         } else if ($orderInput == 1) {
-            $orders = Auth::user()->orders()->whereNotNull('stock_bill_file')->orWhereNotNull('invoice_file')->orderBy('document_paid', 'asc')->get();
+            $orders = Order::where('user', Auth::id())->where(function($query) {
+                $query->whereNotNull('stock_bill_file')->orWhereNotNull('invoice_file');
+            })->orderBy('document_paid', 'asc')->get();
         } else if ($orderInput == 2) {
-            $orders = Auth::user()->orders()->whereNotNull('stock_bill_file')->orWhereNotNull('invoice_file')->orderBy('document_paid', 'desc')->get();
+            $orders = Order::where('user', Auth::id())->where(function($query) {
+                $query->whereNotNull('stock_bill_file')->orWhereNotNull('invoice_file');
+            })->orderBy('document_paid', 'desc')->get();
         }
+
+//        dd($orders);
 
         return view('auth.documents', compact("orders", "orderInput"));
     }
