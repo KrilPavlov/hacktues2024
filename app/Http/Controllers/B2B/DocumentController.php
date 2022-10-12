@@ -36,8 +36,6 @@ class DocumentController extends Controller
             })->orderBy('document_paid', 'desc')->get();
         }
 
-//        dd($orders);
-
         return view('auth.documents', compact("orders", "orderInput"));
     }
 }
