@@ -286,13 +286,7 @@
                                 <input type="radio" name="payment" value="1" id="in-cash">
                                 <label for="in-cash">
                                     <div class="mb-2">
-                                        <h5>Наложен платеж</h5>
-                                    </div>
-                                </label>
-                                <input type="radio" name="payment" value="2" id="bank-trans">
-                                <label for="bank-trans" class='center-radio'>
-                                    <div>
-                                        <h5>Банков превод</h5>
+                                        <h5>В брой</h5>
                                     </div>
                                 </label>
                             </div>

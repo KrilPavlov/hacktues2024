@@ -275,9 +275,10 @@
         else window.addEventListener("load", loadDeferredStyles);
     </script>
 
-    @if(isOpen())
+    @if(isOpen() && !isB2b())
         <div class="fb-customerchat" attribution="setup_tool" page_id="1079397702104446" theme_color="#c30027" logged_in_greeting="Здравей, можем ли да ти помогнем?" logged_out_greeting="Здравей, ще отговорим на всичките ти въпроси, задай ги сега?" greeting_dialog_display="hide"></div>
     @endif
+    @if(!isB2b())
     <script>
         $(document).ready(function() {
             setTimeout(loadFb, 5000)
@@ -302,6 +303,7 @@
         })
 
     </script>
+    @endif
 </body>
 
 </html>
