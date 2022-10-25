@@ -78,3 +78,20 @@ function removePercent($price, $percent) {
 function isB2b() {
     return (Auth::check() && (Auth::user()->isB2b() || Session::get('b2b-login')));
 }
+
+function convertCurrency($price, $currency = 'BGN') {
+    $rate = 1;
+    if ($currency == 'EUR') {
+        $rate = config('website.eur_bgn_rate');
+    }
+
+    return $price / $rate;
+}
+
+function getCurrencySymbol($currency = 'BGN') {
+    if ($currency == 'EUR') {
+        return '&euro;';
+    }
+
+    return 'лв.';
+}

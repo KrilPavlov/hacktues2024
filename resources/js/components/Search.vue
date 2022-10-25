@@ -21,7 +21,7 @@
                     </div>
                 </div>
                 <div class="price-container">
-                    <span v-html="item.price + ' лв.'"></span>
+                    <span v-html="item.price + ' ' + currency_symbol"></span>
                     <a href="#"></a>
                 </div>
                 <a v-if="!item.has_options && item.can_buy" href="javascript:;" @click="addToCart(item.add_to_cart_route)" class="primary-btn outline">
@@ -37,7 +37,7 @@
 
 <script>
     export default {
-        props: ['search'],
+        props: ['search', 'currency', 'currency_symbol'],
         data: function() {
             return {
                 query: this.search,

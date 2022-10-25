@@ -23,7 +23,7 @@
 			<span class="count">
 				<ul>
 					<li>
-							<a href="{{ route('home') }}">Начало</a>			
+							<a href="{{ route('home') }}">Начало</a>
 						<p></p>
 					</li>
 							@if($category->type != 1)
@@ -309,7 +309,7 @@
 
 				<!-- Normal customers -->
 				<!-- @include('partials.products.sorting') -->
-				
+
 				<!-- B2B customers -->
 				@include('partials.products.sorting-b2b-products')
 

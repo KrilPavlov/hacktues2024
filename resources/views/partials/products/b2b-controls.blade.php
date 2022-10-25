@@ -12,12 +12,12 @@
     </a>
     <div class="cleall"></div>
     <div class="price">
-        <input type="hidden" id="price" value="{{ $item->value }}">
+        <input type="hidden" id="price" value="{{ $item->getFinalValue(true) }}">
         @if(Auth::user()->percentage)
-            <input type="hidden" id="promo" value="{{ $item->getFinalPriceB2b() }}">
-            <meta itemprop="price" content="{{ $item->getFinalPriceB2b() }}">
+            <input type="hidden" id="promo" value="{{ $item->getFinalPriceB2b(true) }}">
+            <meta itemprop="price" content="{{ $item->getFinalPriceB2b(true) }}">
             <span id="p2" class="old">
-                        <p class="line-t d-none"></p>{{ number_format($item->value, 2) }} лв.
+                        <p class="line-t d-none"></p>{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}
                         </span>
             <a class="toggle-btn" href="javascript:;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
@@ -31,11 +31,11 @@
                     </g>
                 </svg>
             </a>
-            <span id="p1" class="actual d-none">{{ $item->getFinalPriceB2b() }} лв.</span>
-            <span id="p3" class="discount d-none">Отстъпка: <strong>{{ Auth::user()->percentage }}%</strong><br>Спестявате: <strong>{{ $item->getDifferenceB2b() }} лв.</strong></span>
+            <span id="p1" class="actual d-none">{{ $item->getFinalPriceB2b(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
+            <span id="p3" class="discount d-none">Отстъпка: <strong>{{ Auth::user()->percentage }}%</strong><br>Спестявате: <strong>{{ $item->getDifferenceB2b(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</strong></span>
         @else
-            <meta itemprop="price" content="{{ number_format($item->value, 2) }}" />
-            <span id="p1" class="actual">{{ number_format($item->value, 2) }} лв.</span>
+            <meta itemprop="price" content="{{ $item->getFinalValue(true) }}" />
+            <span id="p1" class="actual">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
         @endif
         <div class="clear"></div>
     </div>
@@ -69,7 +69,7 @@
                 <div class="slct">
                     <select id="{{ $setid }}" v-model="types[{{ $loop->index }}]">
                         @foreach($itemType->getSubTypes($item->id, false) as $subType)
-                            <option value="{{ $subType->id }}" rel="0">{{ $subType->name }}{{ $subType->price > 0 ? ' (+'.$subType->price.'лв.)' : '' }}</option>
+                            <option value="{{ $subType->id }}" rel="0">{{ $subType->name }}{!! $subType->price > 0 ? ' (+'.$subType->price.getCurrencySymbol(Cookie::get('currency')).')' : '' !!}</option>
                         @endforeach
                     </select>
                     <span class="label">Моля посочете вариация</span>
@@ -198,22 +198,5 @@
     <div class="mt-4">
         <p style="font-size: 14px;">Налично в: {{ implode(', ', $av) }}</p>
     </div>
-    @endif
-
-    {{--@if($tbi)
-        <br>
-
-        @include('partials.tbi')
-    @endif--}}
-    @if(!isB2b())
-        <div class="support">
-            <img width="65px" height="65px" alt="{{ $item->name }} - {{ $altCount }}" title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Support/'.mt_rand(1, 5).'.jpg') }}" style="">
-            @php $altCount++ @endphp
-            <strong>Имате въпроси?</strong>Попитайте специалистите ни:<br>
-            <a href="tel:070050006" class="telephone">070050006</a>
-            <p>или</p>
-            <a href="//www.facebook.com/MaxAuto24/" target="_blank" class="facebook">Facebook</a>
-            <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Messenger</a>
-        </div>
     @endif
 </div>

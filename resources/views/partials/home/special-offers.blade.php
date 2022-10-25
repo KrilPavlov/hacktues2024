@@ -11,19 +11,25 @@
                         <div class="img-cont">
                         <a href="{{ route('items.show', ['item' => $item->url]) }}">
                             <img src="{{ $item->getImagePath() }}" alt="{!! $item->name !!}">
-                            @if($item->hasPromo())
-                                <span class="label">-{{ $item->getPromoPercent() }}%</span>
+                            @if(!isB2b())
+                                @if($item->hasPromo())
+                                    <span class="label">-{{ $item->getPromoPercent() }}%</span>
+                                @endif
                             @endif
                         </a>
                         </div>
                         <a class="title" href="{{ route('items.show', ['item' => $item->url]) }}">{!! $item->name !!}</a>
                         <div class="price-cont">
-                            @if($item->hasPromo())
-                                <span class="old-price">{{ number_format($item->price, 2) }}лв. </span>
-                                <span class="new-price">{{ number_format($item->promo, 2) }} лв.</span>
-                                <p class="saving-m">Вие спестявате: <span>{{ $item->getPromoDifference() }} лв.</span> </p>
+                            @if(isB2b())
+                                <span class="new-price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
                             @else
-                                <span class="new-price">{{ number_format($item->price, 2) }} лв.</span>
+                                @if($item->hasPromo())
+                                    <span class="old-price">{{ number_format($item->price, 2) }}лв. </span>
+                                    <span class="new-price">{{ number_format($item->promo, 2) }} лв.</span>
+                                    <p class="saving-m">Вие спестявате: <span>{{ $item->getPromoDifference() }} лв.</span> </p>
+                                @else
+                                    <span class="new-price">{{ number_format($item->price, 2) }} лв.</span>
+                                @endif
                             @endif
                             {!! $item->getStatusHtml() !!}
                         </div>

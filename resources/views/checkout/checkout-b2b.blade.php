@@ -333,27 +333,44 @@
                         </div>
                     </div>
                     <div class="col-lg-4">
-                        <checkout-cart></checkout-cart>
+                        <checkout-cart currency="{{ Cookie::get('currency', 'BGN') }}" currency_symbol="{!! getCurrencySymbol(Cookie::get('currency', 'BGN')) !!}" rate="{{ config('website.eur_bgn_rate') }}"></checkout-cart>
                         <div class="purchase-details d-none d-md-block">
                             <div class="sum">
                                 <p>Обща сума:</p>
-                                <span>@{{ original_total }} лв.</span>
+                                @if(Cookie::get('currency', 'BGN') == 'EUR')
+                                    <span>@{{ original_total_eur }} &euro;</span>
+                                @else
+                                    <span>@{{ original_total }} лв.</span>
+                                @endif
                             </div>
                             <div class="delivery-price">
                                 @if(Auth::user()->see_vat)
                                 <div class="vat">
                                     <p>ДДС 20% (включено):</p>
-                                    <span>@{{ tax }} лв.</span>
+                                    @if(Cookie::get('currency', 'BGN') == 'EUR')
+                                        <span>@{{ tax_eur }} &euro;</span>
+                                    @else
+                                        <span>@{{ tax }} лв.</span>
+                                    @endif
+
                                 </div>
                                 @endif
                                 <div class="disc">
                                     <p>{{ Auth::user()->percentage }}% Отстъпка:</p>
-                                    <span>@{{ save_total }} лв.</span>
+                                    @if(Cookie::get('currency', 'BGN') == 'EUR')
+                                        <span>@{{ save_total_eur }} &euro;</span>
+                                    @else
+                                        <span>@{{ save_total }} лв.</span>
+                                    @endif
                                 </div>
                                 <span class="border-line"></span>
                                 <div class="total-price">
                                     <p>Крайно салдо:</p>
-                                    <span>@{{ final_price.toFixed(2) }} лв.</span>
+                                    @if(Cookie::get('currency', 'BGN') == 'EUR')
+                                        <span>@{{ final_price_eur }} &euro;</span>
+                                    @else
+                                        <span>@{{ final_price.toFixed(2) }} лв.</span>
+                                    @endif
                                 </div>
                                 <div class="checkbox-cont">
                                     <input type="checkbox" name="privacy_policy_accept" id="privacy-policy">
