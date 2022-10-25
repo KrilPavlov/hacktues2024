@@ -1,5 +1,7 @@
 <header id="header">
-@include('partials.messages')
+    @if(!isB2b())
+        @include('partials.messages')
+    @endif
     <div class="top-line d-none d-lg-flex">
         <div class="container">
             <div class="social-m">

@@ -173,24 +173,6 @@
 
     @endif
 
-    <a href="javascript:;" class="share" data-fancybox="share" data-src="#share">
-        <em></em>Сподели продукта
-    </a>
-
-    <div id="share" class="shere">
-                    <span data-link="https://www.facebook.com/sharer.php?u={{ rawurlencode(url()->current()) }}&t={{ rawurlencode($item->name) }}" target="_blank" class="social-link facebook">
-                        <p></p>Facebook
-                    </span>
-        <span data-link="https://twitter.com/share?url={{ rawurlencode(url()->current()) }}&via={{ rawurlencode($item->name) }}" target="_blank" class="social-link twitter">
-                        <p></p>Twitter
-                    </span>
-        <span data-link="https://pinterest.com/pin/create/button/?url={{ rawurlencode(url()->current()) }}&media={{ rawurlencode($item->getImagePath()) }}&description={{ rawurlencode($item->name) }}" target="_blank" class="social-link pinterest">
-                        <p></p>Pinterest
-                    </span>
-        <span data-link="https://www.linkedin.com/shareArticle?mini=true&url={{ rawurlencode(url()->current()) }}&title={{ rawurlencode($item->name) }}" target="_blank" class="social-link linkedin">
-                        <p></p>LinkedIn
-                    </span>
-    </div>
     <div class="clear"></div>
 
     @php $av = $item->getWarehousesAvailability(); @endphp
