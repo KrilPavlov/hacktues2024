@@ -257,7 +257,7 @@
                     </form>
                 </div>
                 <div id="tab5" data-id="5" class="content">
-{{--                    @auth--}}
+                    @auth
                         <div class="add">
                             <form action="{{ route('reviews.store', $item->url) }}" method="POST" id="review-form">
                                 @csrf
@@ -278,7 +278,7 @@
                                 <a id="reviewsend" rel="{{ $item->id }}" onclick="event.preventDefault(); document.getElementById('review-form').submit();" class="button">Изпрати</a>
                             </form>
                         </div>
-{{--                    @endauth--}}
+                    @endauth
                     @foreach($item->reviews as $review)
                         <div class="review">
                             @if($review->userRelation)
