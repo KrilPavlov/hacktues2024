@@ -47,6 +47,9 @@
             <div class="clear"></div>
         </div>
     @endif
+    @if($item->text)
+        <div class="description">{!! $item->text !!}</div>
+    @endif
     @if($itemColors->count())
         <div class="color">
             <input type="hidden" id="color" rel="0" v-model="color">
