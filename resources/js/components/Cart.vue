@@ -110,23 +110,15 @@
                             </div>
                         </div>
                         <div class="price">
-                            <p>Цена: </p><span>{{ product.price }}</span>
+                            <p>Цена: </p><span>{{ convertRate(product.price) }} {{ currency_symbol }}</span>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="price-details dynamic">
-<!--                <div class="sum">
-                    <p>Обща сума:</p>
-                    <span>9.99 лв.</span>
-                </div>
-                <div class="dds">
-                    <p>Обща сума:</p>
-                    <span>4.49 лв.</span>
-                </div>-->
                 <div class="total">
                     <p>Крайно салдо:</p>
-                    <span class="total-sum">{{ total }} лв.</span>
+                    <span class="total-sum">{{ convertRate(total) }} {{ currency_symbol }}</span>
                 </div>
             </div>
             <a class="primary-btn dynamic" href="/porachvane">Преглед на количката</a>
@@ -139,10 +131,21 @@ import cartMixin from '../mixins/cartMixin'
 
 export default {
     name: "Cart",
+    props: ['currency', 'currency_symbol', 'rate'],
     mixins: [cartMixin],
     data: function () {
         return {
 
+        }
+    },
+    methods: {
+        convertRate: function(price) {
+            if (this.currency == 'EUR') {
+                let priceA = price / this.rate
+                return Math.round(priceA * 100) / 100
+            }
+
+            return price
         }
     }
 }

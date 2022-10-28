@@ -226,9 +226,9 @@ class Item extends Model
         return round(100 - (($this->promo / $this->price) * 100));
     }
 
-    public function getDifferenceB2b()
+    public function getDifferenceB2b($convert = false)
     {
-        return priceFormat($this->value - $this->getFinalPriceB2b());
+        return priceFormat($this->getFinalValue($convert) - $this->getFinalPriceB2b($convert));
     }
 
     public function getFinalPrice()
@@ -240,11 +240,33 @@ class Item extends Model
         return priceFormat($this->price);
     }
 
-    public function getFinalPriceB2b()
+    public function getFinalPriceB2b($convert = false)
     {
+        $currency = Cookie::get('currency', 'BGN');
+
         if (isB2b()) {
             $discountedB2bPrice = removePercent($this->value, Auth::user()->percentage);
+
+            if ($convert) {
+                return priceFormat(convertCurrency($discountedB2bPrice, $currency));
+            }
+
             return priceFormat($discountedB2bPrice);
+        }
+
+        if ($convert) {
+            return priceFormat(convertCurrency($this->value, $currency));
+        }
+
+        return priceFormat($this->value);
+    }
+
+    public function getFinalValue($convert = false)
+    {
+        $currency = Cookie::get('currency', 'BGN');
+
+        if ($convert) {
+            return priceFormat(convertCurrency($this->value, $currency));
         }
 
         return priceFormat($this->value);
@@ -454,14 +476,14 @@ class Item extends Model
     public function getLabelsHtml()
     {
         $labels = '';
-        if ($this->hasPromo()) {
-            $labels .= '<span class="promo">намален</span>';
-        }
         if (isB2b()) {
             if ($this->isUp()) {
                 $labels .= '<span class="new">ново</span>';
             }
         } else {
+            if ($this->hasPromo()) {
+                $labels .= '<span class="promo">намален</span>';
+            }
             if ($this->isNew()) {
                 $labels .= '<span class="new">ново</span>';
             }

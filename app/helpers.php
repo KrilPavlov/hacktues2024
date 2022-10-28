@@ -78,3 +78,32 @@ function removePercent($price, $percent) {
 function isB2b() {
     return (Auth::check() && (Auth::user()->isB2b() || Session::get('b2b-login')));
 }
+
+function convertCurrency($price, $currency = 'BGN') {
+    // TODO seperate dependency on function - change the currency param to rate instead. Should fix in all places that the function is called
+    $rate = getRate($currency);
+
+    return $price / $rate;
+}
+
+function getCurrencySymbol($currency = 'BGN') {
+    if ($currency == 'EUR') {
+        return '&euro;';
+    }
+
+    return 'лв.';
+}
+
+function getRate($currency = 'BGN') {
+    // TODO extract maps to config
+    $map = [
+        'BGN' => 1,
+        'EUR' => config('website.eur_bgn_rate')
+    ];
+
+    if (array_key_exists($currency, $map)) {
+        return $map[$currency];
+    }
+
+    return 1;
+}

@@ -1,8 +1,17 @@
 <header id="header">
-@include('partials.messages')
+    @if(!isB2b())
+        @include('partials.messages')
+    @endif
     <div class="top-line d-none d-lg-flex">
         <div class="container">
             <div class="social-m">
+                @if(isB2b())
+                    <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('currency-form').submit();" style="color:#fff!important;">EUR/BGN</a>
+                    <form action="{{ route('change-currency') }}" method="POST" id="currency-form" style="display: none;">
+                        @csrf
+                        <input type="hidden" name="currency" value="{{ Cookie::get('currency') }}">
+                    </form>
+                @else
                 <a href="{{ $social['facebook'] }}" rel="nofollow noreferrer noopener" target="_blank">
                     <svg id="facebook-logo" xmlns="http://www.w3.org/2000/svg" width="10.327" height="19.101" viewBox="0 0 10.327 19.101">
                         <path id="Path_120" data-name="Path 120" d="M32.015,0,29.538,0a4.35,4.35,0,0,0-4.581,4.7V6.868h-2.49a.39.39,0,0,0-.389.39V10.4a.389.389,0,0,0,.389.389h2.49v7.924a.389.389,0,0,0,.389.389H28.6a.389.389,0,0,0,.389-.389V10.787H31.9a.389.389,0,0,0,.389-.389V7.258a.39.39,0,0,0-.39-.39H28.985V5.031c0-.883.21-1.331,1.361-1.331h1.669a.389.389,0,0,0,.389-.389V.393A.39.39,0,0,0,32.015,0Z" transform="translate(-22.077)" fill="#fff" />
@@ -33,6 +42,7 @@
                         </g>
                     </svg>
                 </a>
+                @endif
             </div>
             <div class="contacts">
                 <p>Свържете се с нас:</p>
@@ -84,7 +94,7 @@
                 @endif
             </a>
             </div>
-            <search class="d-none d-lg-block disabled" search="{{ $search }}"></search>
+            <search class="d-none d-lg-block disabled" search="{{ $search }}" currency="{{ Cookie::get('currency', 'BGN') }}" currency_symbol="{!! getCurrencySymbol(Cookie::get('currency', 'BGN')) !!}"></search>
             <div class="basket-login">
                 <div class="login-con d-none d-lg-flex">
                     <!-- guest -->
@@ -186,7 +196,7 @@
                 </div>
                 @endauth
 
-                <cart></cart>
+                <cart currency="{{ Cookie::get('currency', 'BGN') }}" currency_symbol="{!! getCurrencySymbol(Cookie::get('currency', 'BGN')) !!}" rate="{{ config('website.eur_bgn_rate') }}"></cart>
                 <div class="burgur-menu d-flex d-lg-none">
                     <div class="menu-btn">
                         <div class="menu-btn__burger"></div>
@@ -436,6 +446,6 @@
         </div>
     </nav>
     <div class="search-mobile">
-        <search class="d-flex d-lg-none" search="{{ $search }}"></search>
+        <search class="d-flex d-lg-none" search="{{ $search }}" currency="{{ Cookie::get('currency', 'BGN') }}" currency_symbol="{!! getCurrencySymbol(Cookie::get('currency', 'BGN')) !!}"></search>
     </div>
 </header>
