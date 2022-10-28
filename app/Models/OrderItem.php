@@ -89,7 +89,7 @@ class OrderItem extends Model
     {
         $price = convertCurrency($this->getPrice(), $this->orderRelation->currency);
 
-        return priceFormat($price);
+        return priceFormat($price/$this->orderRelation->rate);
     }
 
     public function getTotalPrice()
@@ -102,7 +102,7 @@ class OrderItem extends Model
     public function getTotalPriceConverted()
     {
         $total = $this->getTotalPrice();
-        $total = convertCurrency($total, $this->orderRelation->currency);
+        $total = $total / $this->orderRelation->rate;
 
         return priceFormat($total);
     }

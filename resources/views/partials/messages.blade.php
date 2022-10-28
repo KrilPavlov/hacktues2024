@@ -11,10 +11,10 @@
                 <p class="text-content">{!! $message->text !!} </p>
                 @if($message->show_time)
                     <div id="count-down-timer" data-date="{{ $messageDate }}">
-                        <p><span id="countdown-days"></span> Дни</p>
-                        <p><span id="countdown-hours"></span> Часa</p>
-                        <p><span id="countdown-minutes"></span> Минути</p>
-                        <p><span id="countdown-seconds"></span> Секунди</p>
+                        <p style="color: black !important;"><span id="countdown-days"></span> Дни</p>
+                        <p style="color: black !important;"><span id="countdown-hours"></span> Часa</p>
+                        <p style="color: black !important;"><span id="countdown-minutes"></span> Минути</p>
+                        <p style="color: black !important;"><span id="countdown-seconds"></span> Секунди</p>
                     </div>
                 @endif
             </div>
@@ -28,10 +28,10 @@
                 @endif
                 @if($message->show_time)
                     <div id="count-down-timer" data-date="{{ $messageDate }}">
-                        <p><span id="countdown-days"></span> Дни</p>
-                        <p><span id="countdown-hours"></span> Часa</p>
-                        <p><span id="countdown-minutes"></span> Минути</p>
-                        <p><span id="countdown-seconds"></span> Секунди</p>
+                        <p style="color: black !important;"><span id="countdown-days"></span> Дни</p>
+                        <p style="color: black !important;"><span id="countdown-hours"></span> Часa</p>
+                        <p style="color: black !important;"><span id="countdown-minutes"></span> Минути</p>
+                        <p style="color: black !important;"><span id="countdown-seconds"></span> Секунди</p>
                     </div>
                 @endif
             @endif

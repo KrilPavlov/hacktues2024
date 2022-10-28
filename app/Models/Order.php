@@ -95,9 +95,9 @@ class Order extends Model
 
     public function getProductsTotalConverted()
     {
-        $total = convertCurrency($this->getProductsTotal(), $this->currency);
+        $total = $this->getProductsTotal()/$this->rate;
 
-        return number_format($total, 2, '.', '');
+        return priceFormat($total);
     }
 
     public function getPaymentMethodName()
@@ -126,7 +126,7 @@ class Order extends Model
     public function getVatConverted()
     {
         $vatvalue = $this->getVat();
-        return convertCurrency($vatvalue, $this->currency);
+        return priceFormat($vatvalue/$this->rate);
     }
 
     public function getDeliveryPrice()
@@ -156,7 +156,7 @@ class Order extends Model
 
     public function getAmountConverted()
     {
-        return convertCurrency($this->amount, $this->currency);
+        return priceFormat($this->amount/$this->rate);
     }
 
     public function getCurrencySymbol()
