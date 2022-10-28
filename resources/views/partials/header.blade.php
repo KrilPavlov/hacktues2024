@@ -6,7 +6,7 @@
         <div class="container">
             <div class="social-m">
                 @if(isB2b())
-                    <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('currency-form').submit();">EUR/BGN</a>
+                    <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('currency-form').submit();" style="color:#fff!important;">EUR/BGN</a>
                     <form action="{{ route('change-currency') }}" method="POST" id="currency-form" style="display: none;">
                         @csrf
                         <input type="hidden" name="currency" value="{{ Cookie::get('currency') }}">

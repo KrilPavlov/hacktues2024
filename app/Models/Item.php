@@ -476,14 +476,14 @@ class Item extends Model
     public function getLabelsHtml()
     {
         $labels = '';
-        if ($this->hasPromo()) {
-            $labels .= '<span class="promo">намален</span>';
-        }
         if (isB2b()) {
             if ($this->isUp()) {
                 $labels .= '<span class="new">ново</span>';
             }
         } else {
+            if ($this->hasPromo()) {
+                $labels .= '<span class="promo">намален</span>';
+            }
             if ($this->isNew()) {
                 $labels .= '<span class="new">ново</span>';
             }

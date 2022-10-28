@@ -93,6 +93,13 @@ class Order extends Model
         return number_format($total, 2, '.', '');
     }
 
+    public function getProductsTotalConverted()
+    {
+        $total = convertCurrency($this->getProductsTotal(), $this->currency);
+
+        return number_format($total, 2, '.', '');
+    }
+
     public function getPaymentMethodName()
     {
         $paymentMethods = [
@@ -114,6 +121,12 @@ class Order extends Model
     {
         $vatvalue = ($this->amount/100)*20;
         return $vatvalue;
+    }
+
+    public function getVatConverted()
+    {
+        $vatvalue = $this->getVat();
+        return convertCurrency($vatvalue, $this->currency);
     }
 
     public function getDeliveryPrice()
@@ -139,5 +152,25 @@ class Order extends Model
         }
 
         return null;
+    }
+
+    public function getAmountConverted()
+    {
+        return convertCurrency($this->amount, $this->currency);
+    }
+
+    public function getCurrencySymbol()
+    {
+        // TODO extract map to config
+        $map = [
+            'BGN' => 'лв.',
+            'EUR' => '&euro;'
+        ];
+
+        if (array_key_exists($this->currency, $map)) {
+            return $map[$this->currency];
+        }
+
+        return '';
     }
 }

@@ -49,7 +49,7 @@
 						<td align="center" valign="middle" class="trc1"><strong>{{ $order->number }}</strong></td>
 						<td align="center" valign="middle" class="trc2">{{ strftime("%d/%m/%y %H:%M", $order->date) }}</td>
 						<td align="left" valign="middle" class="trc3"><strong>{!! $order->getClientNameHtml() !!}</strong></td>
-						<td align="center" valign="middle" class="trc4">{{ number_format($order->amount, 2) }} лв.</td>
+						<td align="center" valign="middle" class="trc4">{{ number_format($order->getAmountConverted(), 2) }} {!! $order->getCurrencySymbol() !!}</td>
 						<td align="center" valign="middle" class="trc5"><span style="color:{{ $order->statusRelation->color }}">{{ $order->statusRelation->name }}</span></td>
 						<td align="center" valign="middle" class="trc6">
 							<a href="{{ route('profile.orders.show', $order->number) }}">

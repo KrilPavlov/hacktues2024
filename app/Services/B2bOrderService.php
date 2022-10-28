@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Auth;
 
 class B2bOrderService
 {
-    public function store($number, $user_id, $quantity, $total, $invoice, $shipping_method, $text, $status_id, $payment)
+    public function store($number, $user_id, $quantity, $total, $invoice, $shipping_method, $text, $status_id, $payment, $currency = 'BGN')
     {
         $order = new Order;
         $order->type = 1;
@@ -29,6 +29,8 @@ class B2bOrderService
         $order->status = $status_id;
         $order->date = time();
         $order->payment = $payment;
+        $order->currency = $currency;
+        $order->rate = getRate($currency);
         $order->save();
 
         return $order;

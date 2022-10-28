@@ -178,16 +178,16 @@
                             <div class="clear"></div>
                         </a>
                     </td>
-                    <td align="center" valign="middle" class="trci2">{{ $item->getPrice() }} лв.</td>
+                    <td align="center" valign="middle" class="trci2">{{ $item->getPriceConverted() }} {!! $order->getCurrencySymbol() !!}</td>
                     <td align="center" valign="middle" class="trci3">{{ $item->quantity }}</td>
-                    <td align="center" valign="middle" class="trci4"><strong>{{ $item->getTotalPrice() }} лв.</strong></td>
+                    <td align="center" valign="middle" class="trci4"><strong>{{ $item->getTotalPriceConverted() }} {!! $order->getCurrencySymbol() !!}</strong></td>
                 </tr>
                 @endforeach
                 </tbody></table>
 			<span class="total">
-				<strong class="mb-3">Обща сума</strong>{{ $order->getProductsTotal() }} лв.<br>
-				<strong class="mb-3">ДДС 20% (включено)</strong>{{ number_format($order->getVat(), 2) }} лв.<br>
-				<strong>Тотал</strong>{{ number_format($order->amount, 2) }} лв.
+				<strong class="mb-3">Обща сума</strong>{{ $order->getProductsTotalConverted() }} {!! $order->getCurrencySymbol() !!}<br>
+				<strong class="mb-3">ДДС 20% (включено)</strong>{{ number_format($order->getVatConverted(), 2) }} {!! $order->getCurrencySymbol() !!}<br>
+				<strong>Тотал</strong>{{ number_format($order->getAmountConverted(), 2) }} {!! $order->getCurrencySymbol() !!}
 			</span>
 			<div class="cleall"></div>
 		</span>

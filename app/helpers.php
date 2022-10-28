@@ -80,10 +80,8 @@ function isB2b() {
 }
 
 function convertCurrency($price, $currency = 'BGN') {
-    $rate = 1;
-    if ($currency == 'EUR') {
-        $rate = config('website.eur_bgn_rate');
-    }
+    // TODO seperate dependency on function - change the currency param to rate instead. Should fix in all places that the function is called
+    $rate = getRate($currency);
 
     return $price / $rate;
 }
@@ -94,4 +92,18 @@ function getCurrencySymbol($currency = 'BGN') {
     }
 
     return 'лв.';
+}
+
+function getRate($currency = 'BGN') {
+    // TODO extract maps to config
+    $map = [
+        'BGN' => 1,
+        'EUR' => config('website.eur_bgn_rate')
+    ];
+
+    if (array_key_exists($currency, $map)) {
+        return $map[$currency];
+    }
+
+    return 1;
 }
