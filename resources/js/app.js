@@ -919,7 +919,8 @@ if (document.getElementById('checkout-form-b2b')) {
             shipping_address: null,
             shipping_post_code: null,
             shipping_details: null,
-            invoice_details: null
+            invoice_details: null,
+            eur_rate: 1.95583
         },
         computed: {
             total: function() {
@@ -928,14 +929,34 @@ if (document.getElementById('checkout-form-b2b')) {
             original_total: function() {
                 return this.$store.state.original_total
             },
+            original_total_eur: function() {
+                let calc = this.original_total / this.eur_rate
+                calc = _.round(calc, 2)
+                return parseFloat(calc).toFixed(2)
+            },
             save_total: function() {
                 return parseFloat(this.original_total - this.total).toFixed(2)
+            },
+            save_total_eur: function() {
+                let calc = this.save_total / this.eur_rate
+                calc = _.round(calc, 2)
+                return parseFloat(calc).toFixed(2)
             },
             tax: function() {
                 return this.$store.state.tax
             },
+            tax_eur: function() {
+                let calc = this.tax / this.eur_rate
+                calc = _.round(calc, 2)
+                return parseFloat(calc).toFixed(2)
+            },
             final_price: function() {
                 return parseFloat(this.total)
+            },
+            final_price_eur: function() {
+                let calc = this.final_price / this.eur_rate
+                calc = _.round(calc, 2)
+                return parseFloat(calc).toFixed(2)
             },
             selected_delivery_method_object: function() {
                 if (this.selected_delivery_method) {

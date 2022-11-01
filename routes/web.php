@@ -16,6 +16,7 @@ use App\Http\Controllers\B2B\CheckoutController as B2bCheckoutController;
 use App\Http\Controllers\CheckoutControllerb2b;
 use App\Http\Controllers\CompatabilityController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\Data\BrandController;
 use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\ExportController;
@@ -83,6 +84,8 @@ Route::group(['prefix' => 'polezno'], function() {
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
 Route::get('/blog/stranitsa/{page}', [BlogController::class, 'index'])->name('blog.page');
 Route::get('/blog/{blog}', [BlogController::class, 'show'])->name('blog.show');
+
+Route::post('/change-currency', [CurrencyController::class, 'changeCurrency'])->name('change-currency');
 
 /*Route::get('/replacement', function () {
     return view('infoPages.replacement');

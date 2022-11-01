@@ -13,6 +13,11 @@ class OrderItem extends Model
     public $timestamps = false;
 
     // Relations
+    public function orderRelation()
+    {
+        return $this->belongsTo(Order::class, 'order');
+    }
+
     public function itemRelation()
     {
         return $this->belongsTo(Item::class, 'item');
@@ -80,10 +85,25 @@ class OrderItem extends Model
         return number_format($this->price, 2);
     }
 
+    public function getPriceConverted()
+    {
+        $price = convertCurrency($this->getPrice(), $this->orderRelation->currency);
+
+        return priceFormat($price/$this->orderRelation->rate);
+    }
+
     public function getTotalPrice()
     {
         $price = number_format($this->price, 2, '.', '');
         $total = $price * $this->quantity;
-        return number_format($total, 2, '.', '');
+        return priceFormat($total);
+    }
+
+    public function getTotalPriceConverted()
+    {
+        $total = $this->getTotalPrice();
+        $total = $total / $this->orderRelation->rate;
+
+        return priceFormat($total);
     }
 }

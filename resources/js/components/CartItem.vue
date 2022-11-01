@@ -55,7 +55,7 @@
                 </div>
             </div>
             <div class="price">
-                <p>Цена: </p><span>{{ product.price }} лв.</span>
+                <p>Цена: </p><span>{{ convertRate(product.price) }} {{ currency_symbol }}</span>
             </div>
         </div>
     </div>
@@ -67,7 +67,7 @@ import cartMixin from "../mixins/cartMixin";
 export default {
     name: "CartItem",
     mixins: [cartMixin],
-    props: ['product'],
+    props: ['product', 'currency', 'currency_symbol', 'rate'],
     data: function() {
         return {
             quantity: this.product.qty
@@ -79,7 +79,14 @@ export default {
         }, 500)
     },
     methods: {
+        convertRate: function(price) {
+            if (this.currency == 'EUR') {
+                let priceA = price / this.rate
+                return Math.round(priceA * 100) / 100
+            }
 
+            return price
+        }
     }
 }
 </script>

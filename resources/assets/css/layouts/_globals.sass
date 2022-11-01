@@ -40,6 +40,9 @@ body::-webkit-scrollbar-thumb
 .category-listing::-webkit-scrollbar-thumb
   background-color: var(--primary)
 
+.cat-scroll
+  scrollbar-width: none
+
 .cat-scroll::-webkit-scrollbar
   width: 0rem
   @include media-xxl
@@ -221,6 +224,7 @@ div.message
       width: 100%
       object-fit: cover
 .cookiealert.show
+  padding-top: 0.5rem
   @include media-sm
     height: auto !important
     padding: 0 !important

@@ -22,11 +22,17 @@ class Item extends JsonResource
 
         $canBuy = $this->canOrderSingle();
 
+        if (isB2b()) {
+            $price = $this->getFinalValue(true);
+        } else {
+            $price = $this->getFinalPrice();
+        }
+
         return [
             'image' => $this->getImage(),
             'name' => $this->name,
             'url' => route('items.show', $this->url),
-            'price' => $this->getFinalPrice(),
+            'price' => $price,
             'code' => $this->code,
             'category' => $category,
             'has_options' => ($this->hasTypes() || $this->hasColors()),

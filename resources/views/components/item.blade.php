@@ -4,14 +4,16 @@
     @endif
     @if($listType == 1)
     <div class="img">
-        @endif
-        @if($item->hasPromo())
-        <div class="promotion">-{{ $item->getPromoPercent() }}<sub>%</sub></div>
-        @endif
-        @if(!empty($item->getLabelsHtml()))
-        <div class="label">
-            {!! $item->getLabelsHtml() !!}
-        </div>
+    @endif
+        @if(!isB2b())
+            @if($item->hasPromo())
+            <div class="promotion">-{{ $item->getPromoPercent() }}<sub>%</sub></div>
+            @endif
+            @if(!empty($item->getLabelsHtml()))
+            <div class="label">
+                {!! $item->getLabelsHtml() !!}
+            </div>
+            @endif
         @endif
         <img width="244px" height="244px" alt="{{ $item->name }}" title="{{ $item->name }} - MaxAuto24.com" itemprop="image" class="lazy" src="{{ $item->getImagePath() }}" style="">
     @if($listType == 1)
@@ -26,12 +28,11 @@
     @endif
     <div class="price">
         @if(isB2b())
-{{--            <div class="not-b2b"><strong>{{ $item->getFinalPrice() }}лв.</strong><span> Цена на дребно</span></div>--}}
-            {{ priceFormat($item->value) }}<sub> лв.</sub>
+            {{ $item->getFinalValue(true) }}<sub> {!! getCurrencySymbol(Cookie::get('currency')) !!}</sub>
         @else
-            {{ $item->getFinalPrice() }}<sub> лв.</sub>
+            {{ $item->getFinalPrice() }}<sub> {!! getCurrencySymbol(Cookie::get('currency')) !!}</sub>
             @if($item->hasPromo())
-                <p>Вие спестявате <strong style="color:#c30027">{{ $item->getPromoDifference() }} лв.</strong></p>
+                <p>Вие спестявате <strong style="color:#c30027">{{ $item->getPromoDifference() }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</strong></p>
             @endif
         @endif
     </div>

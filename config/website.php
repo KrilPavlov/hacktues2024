@@ -36,5 +36,7 @@ return [
         'kamioni' => 'Аксесоари за камиони и тирове'
     ],
 
-    'captcha_key' => env('GOOGLE_RECAPTCHA_KEY', null)
+    'captcha_key' => env('GOOGLE_RECAPTCHA_KEY', null),
+    'eur_bgn_rate' => 1.95583,
+    'bgn_eur_rate' => 0.51129
 ];
