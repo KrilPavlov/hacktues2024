@@ -93,7 +93,7 @@
                 <a class="btn btn-minus" @click="quantity--">
                     <span>&#8722;</span>
                 </a>
-                <input class="form-control quantity" id="product-qty" min="0" v-model="quantity" name="quantity" type="number">
+                <input class="form-control quantity" id="product-qty" min="0" v-model="quantity" name="quantity" type="text">
                 <a class="btn btn-plus" @click="quantity++">
                     <span>&#43;</span>
                 </a>

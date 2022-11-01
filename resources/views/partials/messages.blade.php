@@ -13,8 +13,8 @@
                     <div id="count-down-timer" data-date="{{ $messageDate }}">
                         <p style="color: black !important;"><span id="countdown-days"></span> Дни</p>
                         <p style="color: black !important;"><span id="countdown-hours"></span> Часa</p>
-                        <p style="color: black !important;"><span id="countdown-minutes"></span> Минути</p>
-                        <p style="color: black !important;"><span id="countdown-seconds"></span> Секунди</p>
+                        <p style="color: black !important;"><span id="countdown-minutes"></span> Мин.</p>
+                        <p style="color: black !important;"><span id="countdown-seconds"></span> Сек.</p>
                     </div>
                 @endif
             </div>
@@ -30,8 +30,8 @@
                     <div id="count-down-timer" data-date="{{ $messageDate }}">
                         <p style="color: black !important;"><span id="countdown-days"></span> Дни</p>
                         <p style="color: black !important;"><span id="countdown-hours"></span> Часa</p>
-                        <p style="color: black !important;"><span id="countdown-minutes"></span> Минути</p>
-                        <p style="color: black !important;"><span id="countdown-seconds"></span> Секунди</p>
+                        <p style="color: black !important;"><span id="countdown-minutes"></span> Мин.</p>
+                        <p style="color: black !important;"><span id="countdown-seconds"></span> Сек.</p>
                     </div>
                 @endif
             @endif
@@ -41,5 +41,3 @@
         <a class="close-btn acceptcookies" id="close-cookie" rel="{{ $message->id }}"></a>
     </div>
 @endif
-
-
