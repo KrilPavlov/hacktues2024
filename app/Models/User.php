@@ -78,4 +78,9 @@ class User extends Authenticatable
 
         return $this->wholesale;
     }
+
+    public function hasRole($role)
+    {
+        return $this->roles->contains('alias', $role);
+    }
 }
