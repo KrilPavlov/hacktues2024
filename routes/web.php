@@ -44,6 +44,12 @@ use App\Http\Controllers\B2B\RegisterController as B2bRegisterController;
 use App\Http\Controllers\B2B\ProfileController as B2bProfileController;
 use App\Http\Controllers\B2B\PriceController as B2bPriceController;
 
+use App\Http\Controllers\Admin\BlogPostController as AdminBlogPostController;
+use App\Http\Controllers\Admin\ChangePasswordController;
+use App\Http\Controllers\Admin\WysiwygMediaController;
+use App\Http\Controllers\Admin\LoginController as AdminLoginController;
+use App\Http\Controllers\Admin\HomeController as AdminHomeController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes

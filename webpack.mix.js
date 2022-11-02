@@ -34,6 +34,7 @@ mix.js('resources/assets/js/globals.js', 'public/js')
     .js('resources/assets/js/old-js/functions.js', 'public/js')
     .js('resources/js/category.js', 'public/js')
     .js('resources/js/checkout-b2b.js', 'public/js')
+    .js("resources/js/admin/blog-posts-datatable.js", "public/assets/js/weband/datatables")
 
 mix.js('resources/js/app.js', 'public/js')
     .vue();

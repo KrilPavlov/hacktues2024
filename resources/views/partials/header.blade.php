@@ -303,7 +303,7 @@
                 @if(isB2b())
                     <a class="primary-btn" href="{{ route('products.new-b2b') }}">Ново</a>
                 @else
-                    <a class="primary-btn" href="{{ route('categories.show', 'trotinetki') }}">Тротинетки</a>
+                    <a class="primary-btn" href="{{ route('categories.show', 'trotinetki') }}">Сезонни предложения</a>
                 @endif
             </div>
             @if($blackFridayBtn)
