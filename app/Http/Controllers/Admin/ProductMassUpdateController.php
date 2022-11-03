@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Item;
+use Illuminate\Http\Request;
+
+class ProductMassUpdateController extends Controller
+{
+    public function update(Request $request)
+    {
+        $products = Item::whereIn('id', $request->products)->get();
+
+        foreach ($products as $product) {
+            if ($request->quantity) {
+                $product->quantity = $request->quantity;
+            }
+            if ($request->price) {
+                $product->price = $request->price;
+            }
+            $product->save();
+        }
+
+        return redirect()->back()->with('success', $products->count().' продукта бяха редактирани');
+    }
+
+    public function removePromo(Request $request)
+    {
+        $products = Item::whereIn('id', $request->products)->get();
+
+        foreach ($products as $product) {
+            $product->promo = null;
+            $product->fdate = null;
+            $product->tdate = null;
+            $product->save();
+        }
+
+        return redirect()->back()->with('success', 'Промоциите на '.$products->count().' продукта бяха премахнати');
+    }
+}
