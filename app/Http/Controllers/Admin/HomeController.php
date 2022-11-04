@@ -14,6 +14,7 @@ class HomeController extends Controller
 
     public function index()
     {
-        return view('admin.home');
+        return redirect()->route('admin.products.index');
+//        return view('admin.home');
     }
 }
