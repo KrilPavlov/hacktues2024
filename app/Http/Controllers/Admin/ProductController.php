@@ -57,7 +57,7 @@ class ProductController extends Controller
             })->editColumn('name', function(Item $item) {
                 return $item->name;
             })->editColumn('manufacturer', function (Item $item) {
-                return $item->brand->name;
+                return $item->brand ? $item->brand->name : null;
             })->editColumn('price', function(Item $item) {
                 $value = $item->price;
                 $route = route('admin.products.update-price', $item->id);
@@ -86,16 +86,18 @@ class ProductController extends Controller
         return view('admin.items.index', compact("categories", "manufacturers"));
     }
 
-    public function updatePrice(Request $request, Item $item)
+    public function updatePrice(Request $request, $item)
     {
+        $item = Item::withoutGLobalScopes()->find($item);
         $item->price = $request->price;
         $item->save();
 
         return response()->json(['success' => true, 'message' => 'Цената беше редактирана']);
     }
 
-    public function updateQuantity(Request $request, Item $item)
+    public function updateQuantity(Request $request, $item)
     {
+        $item = Item::withoutGLobalScopes()->find($item);
         $item->quantity = $request->quantity;
         $item->save();
 
