@@ -44,7 +44,8 @@ use App\Http\Controllers\B2B\RegisterController as B2bRegisterController;
 use App\Http\Controllers\B2B\ProfileController as B2bProfileController;
 use App\Http\Controllers\B2B\PriceController as B2bPriceController;
 
-use App\Http\Controllers\Admin\BlogPostController as AdminBlogPostController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\ProductMassUpdateController as AdminProductMassUpdateController;
 use App\Http\Controllers\Admin\ChangePasswordController;
 use App\Http\Controllers\Admin\WysiwygMediaController;
 use App\Http\Controllers\Admin\LoginController as AdminLoginController;
@@ -222,6 +223,22 @@ Route::post('/items/question/{item}', [ItemController::class, 'sendQuestion'])->
 
 Route::get('/items-xml', [ItemXmlController::class, 'index']);
 
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/login', [AdminLoginController::class, 'showLoginForm'])->name('login');
+    Route::get('/', [AdminHomeController::class, 'index'])->name('home');
+
+    Route::post('/store-media', [WysiwygMediaController::class, 'store'])->name('wysiwyg-media.store');
+
+    Route::get('/change-password', [ChangePasswordController::class, 'editPassword'])->name('edit_password');
+    Route::put('/update-password', [ChangePasswordController::class, 'changePassword'])->name('change_password');
+
+    Route::resource('products', AdminProductController::class);
+    Route::put('products/{item:id}/price', [AdminProductController::class, 'updatePrice'])->name('products.update-price');
+    Route::put('products/{item:id}/quantity', [AdminProductController::class, 'updateQuantity'])->name('products.update-quantity');
+    Route::put('/products-mass/update', [AdminProductMassUpdateController::class, 'update'])->name('products-mass.update');
+    Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
+});
+
 Route::get('/{type}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show');
 Route::get('/{type}/stranitsa/{page}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show.page');
 Route::group(['prefix' => TypesHelper::setType()], function() {
@@ -269,4 +286,6 @@ Route::name('data.')->prefix('data')->group(function() {
     Route::get('/brands', [BrandController::class, 'getBrands']);
     Route::get('/brands/{brand}/models', [BrandController::class, 'getModels']);
     Route::get('/models/{brand_model}/years', [BrandController::class, 'getYears']);
+    Route::post('/products/datatable', [AdminProductController::class, 'getDatatable'])->name('products.datatable');
 });
+

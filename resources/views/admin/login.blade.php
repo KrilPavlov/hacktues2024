@@ -31,12 +31,12 @@
 <!--begin::Root-->
 <div class="d-flex flex-column flex-root">
     <!--begin::Authentication - Sign-in -->
-    <div class="d-flex flex-column flex-column-fluid bgi-position-y-bottom position-x-center bgi-no-repeat bgi-size-contain bgi-attachment-fixed" style="background-image: url('{{ asset('assets/media/illustrations/sketchy-1/14.png') }}')">
+    <div class="d-flex flex-column flex-column-fluid bgi-position-y-bottom position-x-center bgi-no-repeat bgi-size-contain bgi-attachment-fixed" style="background: #333;">
         <!--begin::Content-->
         <div class="d-flex flex-center flex-column flex-column-fluid p-10 pb-lg-20">
             <!--begin::Logo-->
             <a href="#" class="mb-12">
-                <img alt="Logo" src="{{ asset('images/logos/logo.webp') }}" class="h-40px" />
+                <img alt="Logo" src="{{ asset('images/maxauto.png') }}" class="h-40px" />
             </a>
             <!--end::Logo-->
             <!--begin::Wrapper-->
@@ -57,8 +57,8 @@
                         <label class="form-label fs-6 fw-bolder text-dark">Email</label>
                         <!--end::Label-->
                         <!--begin::Input-->
-                        <input class="form-control form-control-lg form-control-solid" type="email" name="email" autocomplete="off" value="{{ old('email') }}" required autofocus />
-                        @error('email') {{ $message }} @enderror
+                        <input class="form-control form-control-lg form-control-solid" type="email" name="mail" autocomplete="off" value="{{ old('mail') }}" required autofocus />
+                        @error('mail') {{ $message }} @enderror
                     <!--end::Input-->
                     </div>
                     <!--end::Input group-->
@@ -72,14 +72,14 @@
                         </div>
                         <!--end::Wrapper-->
                         <!--begin::Input-->
-                        <input class="form-control form-control-lg form-control-solid" type="password" name="password" required autocomplete="current-password" />
+                        <input class="form-control form-control-lg form-control-solid" type="password" name="pass" required autocomplete="current-password" />
                         <!--end::Input-->
                     </div>
                     <!--end::Input group-->
                     <!--begin::Actions-->
                     <div class="text-center">
                         <!--begin::Submit button-->
-                        <button type="submit" class="btn btn-lg btn-primary w-100 mb-5">
+                        <button type="submit" class="btn btn-lg btn-primary w-100 mb-5" style="background-color: #c50026;">
                             <span class="indicator-label">Вход</span>
                         </button>
                         <!--end::Submit button-->
