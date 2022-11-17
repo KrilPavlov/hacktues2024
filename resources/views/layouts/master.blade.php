@@ -319,7 +319,7 @@
             function googleTranslateElementInit() {
                 new google.translate.TranslateElement({
                     pageLanguage: 'bg',
-                    includedLanguages: 'en,el,ro,sr,mk',
+                    includedLanguages: 'en,el,ro,sr,mk,bg',
                     autoDisplay: false,
                     gaTrack: true,
                     gaId: 'UA-23386526-25'
