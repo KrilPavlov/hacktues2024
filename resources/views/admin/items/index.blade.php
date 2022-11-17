@@ -18,7 +18,7 @@
         <!--begin::Card body-->
         <div class="card-body pt-0">
             <div class="collapse" id="mass-action-wrapper">
-                <span class="text-gray-400 mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> продукта</span>
+                <span class="mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> продукта</span>
 
                 <div class="row">
                     <div class="col-md-10">
@@ -68,7 +68,7 @@
                 <!--begin::Table head-->
                 <thead>
                 <!--begin::Table row-->
-                <tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
+                <tr class="text-start fw-bolder fs-7 text-uppercase gs-0">
                     <th>ID</th>
                     <th>Име</th>
                     <th>Код</th>
@@ -81,7 +81,7 @@
                 </thead>
                 <!--end::Table head-->
                 <!--begin::Table body-->
-                <tbody class="fw-bold text-gray-600">
+                <tbody class="fw-bold">
 
                 </tbody>
                 <!--end::Table body-->
