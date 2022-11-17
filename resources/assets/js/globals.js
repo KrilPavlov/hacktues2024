@@ -4,6 +4,18 @@ $.ajaxSetup({
   }
 });
 
+// Countdown Timer
+$(document).ready(function () {
+
+    console.log($('#count-down-timer'))
+    if ($('#count-down-timer')) {
+        console.log('count down')
+        let countdownTo = $('#count-down-timer').data('date');
+        countDownTimer(countdownTo);
+    }
+
+})
+
 $(document).ready(function () {
 
   let header = $('header');
@@ -1010,13 +1022,3 @@ function countDownTimer(date) {
 
     }, 0);
 }
-
-    // Countdown Timer
-    $(document).ready(function () {
-
-      if ($('#count-down-timer')) {
-        let countdownTo = $('#count-down-timer').data('date');
-        countDownTimer(countdownTo);
-      }
-
-    })
