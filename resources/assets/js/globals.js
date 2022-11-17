@@ -4,6 +4,18 @@ $.ajaxSetup({
   }
 });
 
+// Countdown Timer
+$(document).ready(function () {
+
+    console.log($('#count-down-timer'))
+    if ($('#count-down-timer')) {
+        console.log('count down')
+        let countdownTo = $('#count-down-timer').data('date');
+        countDownTimer(countdownTo);
+    }
+
+})
+
 $(document).ready(function () {
 
   let header = $('header');
@@ -1018,4 +1030,6 @@ $(document).ready(function () {
     let countdownTo = $('#count-down-timer').data('date');
     countDownTimer(countdownTo);
   }
+
 })
+

@@ -10,7 +10,7 @@ class ProductMassUpdateController extends Controller
 {
     public function update(Request $request)
     {
-        $products = Item::withoutGlobalsScopes()->whereIn('id', $request->products)->get();
+        $products = Item::withoutGlobalScopes()->whereIn('id', $request->products)->get();
 
         foreach ($products as $product) {
             if ($request->quantity) {
@@ -27,7 +27,7 @@ class ProductMassUpdateController extends Controller
 
     public function removePromo(Request $request)
     {
-        $products = Item::withoutGlobalsScopes()->whereIn('id', $request->products)->get();
+        $products = Item::withoutGlobalScopes()->whereIn('id', $request->products)->get();
 
         foreach ($products as $product) {
             $product->promo = null;
