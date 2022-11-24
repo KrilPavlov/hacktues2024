@@ -479,7 +479,7 @@ class ItemController extends Controller
             });
 
         $itemColors = $item->types()->where('class', 1)->where('quantity', '>', 0)->orderBy('sort')->get();
-        $itemTypes = $item->types()->where('class', '!=', 1)->orderBy('value')->get()->unique('value');
+        $itemTypes = $item->types()->where('class', '!=', 1)->where('is_filter_only', false)->orderBy('value')->get()->unique('value');
 
         $bestSellers = Item::published()->where('id', '!=', $item->id)->inRandomOrder()->limit(6)->get();
 
