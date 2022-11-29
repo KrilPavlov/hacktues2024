@@ -137,7 +137,11 @@ class CategoryController extends Controller
             foreach ($additionalFilter as $filterValue) {
                 if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
-                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                    if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
+                        $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
+                    } else {
+                        $filterAdditionalValues[$filterValue->value] = [$filterValue->name];
+                    }
                 }
             }
         }
@@ -226,7 +230,11 @@ class CategoryController extends Controller
             foreach ($additionalFilter as $filterValue) {
                 if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
-                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                    if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
+                        $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
+                    } else {
+                        $filterAdditionalValues[$filterValue->value] = [$filterValue->name];
+                    }
                 }
             }
         }
@@ -307,7 +315,11 @@ class CategoryController extends Controller
             foreach ($additionalFilter as $filterValue) {
                 if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
-                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                    if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
+                        $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
+                    } else {
+                        $filterAdditionalValues[$filterValue->value] = [$filterValue->name];
+                    }
                 }
             }
         }
@@ -387,7 +399,11 @@ class CategoryController extends Controller
             foreach ($additionalFilter as $filterValue) {
                 if ($filterValue->value != 'Размер' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
-                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                    if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
+                        $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
+                    } else {
+                        $filterAdditionalValues[$filterValue->value] = [$filterValue->name];
+                    }
                 }
             }
         }
@@ -474,7 +490,11 @@ class CategoryController extends Controller
             foreach ($additionalFilter as $filterValue) {
                 if ($filterValue->value != 'Тип' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
-                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                    if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
+                        $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
+                    } else {
+                        $filterAdditionalValues[$filterValue->value] = [$filterValue->name];
+                    }
                 }
             }
         }
@@ -561,7 +581,11 @@ class CategoryController extends Controller
             foreach ($additionalFilter as $filterValue) {
                 if ($filterValue->value != 'Вид' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
-                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                    if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
+                        $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
+                    } else {
+                        $filterAdditionalValues[$filterValue->value] = [$filterValue->name];
+                    }
                 }
             }
         }
@@ -682,7 +706,11 @@ class CategoryController extends Controller
             foreach ($additionalFilter as $filterValue) {
                 if ($filterValue->value != 'Размер' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
-                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                    if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
+                        $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
+                    } else {
+                        $filterAdditionalValues[$filterValue->value] = [$filterValue->name];
+                    }
                 }
             }
         }
@@ -805,12 +833,20 @@ class CategoryController extends Controller
                 if ($viskozitet) {
                     if ($filterValue->value != 'Вискозитет' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
                         $filterAdditional[] = $filterValue->id;
-                        $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                        if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
+                            $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
+                        } else {
+                            $filterAdditionalValues[$filterValue->value] = [$filterValue->name];
+                        }
                     }
                 } else {
                     if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
                         $filterAdditional[] = $filterValue->id;
-                        $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                        if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
+                            $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
+                        } else {
+                            $filterAdditionalValues[$filterValue->value] = [$filterValue->name];
+                        }
                     }
                 }
             }

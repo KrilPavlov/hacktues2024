@@ -9,6 +9,7 @@ use App\Models\BrandModel;
 use App\Models\Item;
 use App\Models\ItemType;
 use App\Models\Status;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 
@@ -133,10 +134,11 @@ class ItemService
             })
             ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
                 $values = array_keys($filterAdditionalValues);
+                $names = Arr::flatten($filterAdditionalValues);
                 return $query->addSelect('items_types.value as item_type_value', 'items_types.name')
                     ->join('items_types', 'items_types.item', '=', 'items.id')
                     ->whereIn('items_types.value', $values)
-                    ->whereIn('items_types.name', $filterAdditionalValues);
+                    ->whereIn('items_types.name', $names);
             })
             ->count();
         $allPages = ceil($itemsOnPages / $show);
@@ -167,10 +169,11 @@ class ItemService
             })
             ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
                 $values = array_keys($filterAdditionalValues);
+                $names = Arr::flatten($filterAdditionalValues);
                 return $query->addSelect('items_types.value as item_type_value', 'items_types.name as item_type_name')
                     ->join('items_types', 'items_types.item', '=', 'items.id')
                     ->whereIn('items_types.value', $values)
-                    ->whereIn('items_types.name', $filterAdditionalValues);
+                    ->whereIn('items_types.name', $names);
             })
             ->when(Cookie::has('fprice'), function($query) {
                 return $query->where(function($query) {
