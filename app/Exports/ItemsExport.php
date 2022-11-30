@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Models\Category;
 use App\Models\Item;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -21,7 +22,11 @@ class ItemsExport implements FromCollection, WithMapping, WithHeadings
     */
     public function collection()
     {
-        return Item::limit($this->limit)->get();
+        // Samo telki
+        $category = Category::find(16);
+        $categoryIds = $category->children->pluck('id')->toArray();
+        $categoryIds[] = $category->id;
+        return Item::whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')->get();
     }
 
     /**
@@ -40,7 +45,7 @@ class ItemsExport implements FromCollection, WithMapping, WithHeadings
             $item->categories->first()->name,
             $item->name,
             $item->getFinalPrice(),
-            'RON',
+            'BGN',
             $item->description,
             $item->published,
             $item->quantity,
