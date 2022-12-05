@@ -31,16 +31,12 @@ class PricesExport implements FromCollection, WithMapping, WithHeadings
     {
         $brandName = null;
 
-        if ($item->brand) {
-            $brandName = $item->brand->name;
-        }
-
         return [
             $item->code,
             'Default Shopper Group',
             '',
             $item->getFinalPrice(),
-            'RON',
+            'BGN',
             1,
             100
         ];
