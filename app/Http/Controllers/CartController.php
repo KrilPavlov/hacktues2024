@@ -23,8 +23,11 @@ class CartController extends Controller
 
                 foreach ($contentProducts as $itemId => $itemInfo) {
                     // TODO check if item id is with the old format
-//                    $item = Item::find($itemId);
-                    $item = Item::find($itemInfo['id']);
+                    if (array_key_exists('id', $itemInfo)) {
+                        $item = Item::find($itemInfo['id']);
+                    } else {
+                        $item = Item::find($itemId);
+                    }
 
                     if ($item) {
                         $price = priceFormat($item->getFinalPriceB2b());
@@ -45,7 +48,7 @@ class CartController extends Controller
                         if (array_key_exists('color', $itemInfo)) {
                             $color = $itemInfo['color'];
                         } else {
-                            $color = collect([]);
+                            $color = null;
                         }
 
                         Cart::add($item->id, $item->name, $quantity, $price, $delivery, [
