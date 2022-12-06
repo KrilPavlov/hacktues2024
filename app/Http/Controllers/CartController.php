@@ -21,12 +21,17 @@ class CartController extends Controller
 
                 $contentProducts = unserialize($cart->content);
 
-                foreach ($contentProducts as $itemId => $quantityContainer) {
-                    $item = Item::find($itemId);
+                foreach ($contentProducts as $itemId => $itemInfo) {
+                    // TODO check if item id is with the old format
+                    if (array_key_exists('id', $itemInfo)) {
+                        $item = Item::find($itemInfo['id']);
+                    } else {
+                        $item = Item::find($itemId);
+                    }
 
                     if ($item) {
                         $price = priceFormat($item->getFinalPriceB2b());
-                        $quantity = $quantityContainer['qty'];
+                        $quantity = $itemInfo['qty'];
 
                         if ($item->delivery) {
                             $delivery = $item->delivery;
@@ -34,11 +39,23 @@ class CartController extends Controller
                             $delivery = 0;
                         }
 
+                        if (array_key_exists('types', $itemInfo)) {
+                            $types = $itemInfo['types'];
+                        } else {
+                            $types = collect([]);
+                        }
+
+                        if (array_key_exists('color', $itemInfo)) {
+                            $color = $itemInfo['color'];
+                        } else {
+                            $color = null;
+                        }
+
                         Cart::add($item->id, $item->name, $quantity, $price, $delivery, [
                             'image' => $item->getImagePath('Small'),
                             'weight' => $delivery,
-                            'types' => collect([]),
-                            'color' => null,
+                            'types' => $types,
+                            'color' => $color,
                             'original_price' => $item->value
                         ]);
                     }
@@ -159,10 +176,11 @@ class CartController extends Controller
 
         $originalTotal = 0;
 
+//        $contentProducts = Cart::content();
         $contentProducts = [];
-        foreach (Cart::content() as $cartProduct) {
+        foreach (Cart::content() as $rowId => $cartProduct) {
             $originalTotal += $cartProduct->options->original_price*$cartProduct->qty;
-            $contentProducts[$cartProduct->id] = ['qty' => $cartProduct->qty];
+            $contentProducts[$rowId] = ['id' => $cartProduct->id, 'qty' => $cartProduct->qty, 'color' => $cartProduct->options->color, 'types' => $cartProduct->options->types];
         }
 
         // Update the cart
