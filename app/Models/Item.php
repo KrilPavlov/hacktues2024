@@ -612,4 +612,21 @@ class Item extends Model
 
         return 'out of stock';
     }
+
+    public function isOutOfStock()
+    {
+        if (isB2b()) {
+            if ($this->qty < 1) {
+                return true;
+            }
+
+            return false;
+        }
+
+        if ($this->status == 4) {
+            return true;
+        }
+
+        return false;
+    }
 }
