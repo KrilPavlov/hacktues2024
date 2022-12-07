@@ -13,17 +13,21 @@
     <div class="cleall"></div>
     <div class="price">
         <input type="hidden" id="price" value="{{ $item->price }}">
-        @if($item->hasPromo())
-            <input type="hidden" id="promo" value="{{ $item->promo }}">
-            <meta itemprop="price" content="{{ number_format($item->promo, 2) }}">
-            <span id="p1" class="actual">{{ number_format($item->promo, 2) }} лв.</span>
-            <span id="p2" class="old ml-5">
+        @if($item->quantity < 1 && $item->hide_price_when_out_of_stock)
+            <span id="p1" class="actual">Изчерпан</span>
+        @else
+            @if($item->hasPromo())
+                <input type="hidden" id="promo" value="{{ $item->promo }}">
+                <meta itemprop="price" content="{{ number_format($item->promo, 2) }}">
+                <span id="p1" class="actual">{{ number_format($item->promo, 2) }} лв.</span>
+                <span id="p2" class="old ml-5">
                         <p></p>{{ number_format($item->price, 2) }} лв.
                     </span>
-            <span id="p3" class="discount">Отстъпка: <strong>{{ $item->getPromoPercent() }}%</strong><br>Спестявате: <strong>{{ $item->getPromoDifference() }} лв.</strong></span>
-        @else
-            <meta itemprop="price" content="{{ number_format($item->price, 2) }}" />
-            <span id="p1" class="actual">{{ number_format($item->price, 2) }} лв.</span>
+                <span id="p3" class="discount">Отстъпка: <strong>{{ $item->getPromoPercent() }}%</strong><br>Спестявате: <strong>{{ $item->getPromoDifference() }} лв.</strong></span>
+            @else
+                <meta itemprop="price" content="{{ number_format($item->price, 2) }}" />
+                <span id="p1" class="actual">{{ number_format($item->price, 2) }} лв.</span>
+            @endif
         @endif
         <div class="clear"></div>
     </div>
@@ -69,11 +73,11 @@
         @endforeach
     @endif
     <span id="result" :class="{error: errorTypes}">
-                    <template v-if="errorTypes">
-                        <img src="{{ asset('images/error.png') }}" width="18px" height="16px" alt="Грешка: ">
-                        Моля, отстранете възникналите грешки!
-                    </template>
-                </span>
+        <template v-if="errorTypes">
+            <img src="{{ asset('images/error.png') }}" width="18px" height="16px" alt="Грешка: ">
+            Моля, отстранете възникналите грешки!
+        </template>
+    </span>
     <div class="action">
         @if($item->quantity > 0)
             <a id="call" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn">Бърза поръчка</a>
