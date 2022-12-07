@@ -30,7 +30,7 @@
         @if(isB2b())
             {{ $item->getFinalValue(true) }}<sub> {!! getCurrencySymbol(Cookie::get('currency')) !!}</sub>
         @else
-            @if($item->quantity < 1 && $item->hide_price_when_out_of_stock)
+            @if($item->quantity < 1)
                 Изчерпан
             @else
                 {{ $item->getFinalPrice() }}<sub> {!! getCurrencySymbol(Cookie::get('currency')) !!}</sub>

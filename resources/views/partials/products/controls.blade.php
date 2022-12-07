@@ -13,7 +13,7 @@
     <div class="cleall"></div>
     <div class="price">
         <input type="hidden" id="price" value="{{ $item->price }}">
-        @if($item->quantity < 1 && $item->hide_price_when_out_of_stock)
+        @if($item->quantity < 1)
             <span id="p1" class="actual">Изчерпан</span>
         @else
             @if($item->hasPromo())
