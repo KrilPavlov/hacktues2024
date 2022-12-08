@@ -1,6 +1,22 @@
 $(document).ready(function() {
+    $('#search').val(localStorage.getItem('admin_products_search'))
+    $('#category').val(localStorage.getItem('admin_products_category'))
+    $('#category').trigger('change')
+    $('#published').val(localStorage.getItem('admin_products_published'))
+    $('#manufacturer').val(localStorage.getItem('admin_products_manufacturer'))
+    $('#manufacturer').trigger('change')
+
     function fill_datatable() {
         let route = $('#products_datatable').data('load-route')
+
+        let search = $('#search').val()
+        let category = $('#category').val()
+        let published = $('#published').val()
+        let manufacturer = $('#manufacturer').val()
+        localStorage.setItem('admin_products_search', search)
+        localStorage.setItem('admin_products_category', category)
+        localStorage.setItem('admin_products_published', published)
+        localStorage.setItem('admin_products_manufacturer', manufacturer)
 
         return $('#products_datatable').DataTable({
             processing: true,
@@ -10,10 +26,10 @@ $(document).ready(function() {
                 url: route,
                 type: 'POST',
                 data: {
-                    search: $('#search').val(),
-                    category: $('#category').val(),
-                    published: $('#published').val(),
-                    manufacturer: $('#manufacturer').val()
+                    search: search,
+                    category: category,
+                    published: published,
+                    manufacturer: manufacturer
                 }
             },
             // Selecting rows with checkboxes
