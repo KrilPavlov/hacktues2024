@@ -89,8 +89,8 @@
                 <img  class="d-none d-lg-flex" style="height: 4rem" src="{{ asset('images/paolo.png') }}" alt="Logo">
                 <img class="d-block d-lg-none" style="height: 3rem" src="{{ asset('images/paolo.png') }}" alt="Logo">
                 @else
-                <img class="d-none d-lg-flex" src="{{ asset('images/maxauto.png') }}" alt="Logo">
-                <img class="d-block d-lg-none" style="height: 3rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
+                <img class="d-none d-lg-flex" src="{{ asset('images/maxautochristmas.png') }}" alt="Logo">
+                <img class="d-block d-lg-none" style="height: 3rem" src="{{ asset('images/maxautochristmas.png') }}" alt="Logo">
                 @endif
             </a>
             </div>
@@ -233,7 +233,7 @@
                                     <img src="{{ asset('Images/Categories/Icons/Small/'.$category->header_icon) }}" alt="{{ $category->name }} image">
                                 </div>
                             @endif
-                            
+
                             @if($category->url == 'tubi' && $type->name == 'Камиони')
                                 <a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $category->name }}</a>
                             @else
