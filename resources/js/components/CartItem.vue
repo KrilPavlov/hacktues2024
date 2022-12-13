@@ -25,7 +25,7 @@
                                 </g>
                             </svg>
                         </a>
-                        <input v-model="quantity" type="number">
+                        <input v-model="quantity" type="number" autocomplete="off" :name="'product-quantity-'+product.id">
                         <a href="javascript:;" @click.prevent="quantity++">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                                 <g id="Group_253" data-name="Group 253" transform="translate(-164 -77.919)">
