@@ -348,6 +348,7 @@ class ItemController extends Controller
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
+            ->orderBy('up', 'desc')
             ->get();
 
         $altCount = 1;
