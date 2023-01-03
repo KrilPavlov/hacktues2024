@@ -27,7 +27,8 @@ const store = new Vuex.Store({
         original_total: 0,
         tax: 0,
         weight: 0,
-        productsCount: 0
+        productsCount: 0,
+        free: 0
     },
     mutations: {
         products: function (state, products) {
@@ -47,6 +48,9 @@ const store = new Vuex.Store({
         },
         productsCount: function (state, productsCount) {
             state.productsCount = productsCount
+        },
+        free: function (state, free) {
+            state.free = free
         }
     }
 })
@@ -362,7 +366,7 @@ const checkout_cart = new Vue({
                 $('select.city').select2({
                     allowClear: true,
                     placeholder: 'Изберете град',
-                    language: "bg",
+                    // language: "bg",
                     minimumInputLength: 2,
                     ajax: {
                         type: "POST",
@@ -424,7 +428,7 @@ const checkout_cart = new Vue({
                 $('select#econt-city').select2({
                     allowClear: true,
                     placeholder: 'Изберете град',
-                    language: "bg",
+                    // language: "bg",
                     minimumInputLength: 2,
                     ajax: {
                         url: '/econt/cities',
@@ -487,7 +491,7 @@ const checkout_cart = new Vue({
                 $('select#speedy-city').select2({
                     allowClear: true,
                     placeholder: 'Изберете град',
-                    language: "bg",
+                    // language: "bg",
                     minimumInputLength: 2,
                     ajax: {
                         url: '/speedy/cities',

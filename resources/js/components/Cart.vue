@@ -120,6 +120,12 @@
                     <p>Крайно салдо:</p>
                     <span class="total-sum">{{ convertRate(total) }} {{ currency_symbol }}</span>
                 </div>
+                <div v-if="free > 0 && sum_until_free_delivery > 0">
+                    <p>Остават {{ convertRate(sum_until_free_delivery.toFixed(2)) }} {{ currency_symbol }} до безплатна доставка</p>
+                </div>
+                <div v-if="free > 0 && sum_until_free_delivery <= 0">
+                    <p>Безплатна доставка</p>
+                </div>
             </div>
             <a class="primary-btn dynamic" href="/porachvane">Преглед на количката</a>
         </div>
@@ -136,6 +142,15 @@ export default {
     data: function () {
         return {
 
+        }
+    },
+    computed: {
+        sum_until_free_delivery: function() {
+            if (this.free > 0) {
+                return this.free - this.total
+            }
+
+            return 0
         }
     },
     methods: {

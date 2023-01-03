@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Setting;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
@@ -201,4 +202,14 @@ function getSvgIcon($path, $iconClass = "", $svgClass = "") {
     }
 
     return "<span class=\"" . implode(" ", $cls) . "\">" . $string . "</span>";
+}
+
+function getFree() {
+    $free = Setting::where('name', 'free')->first();
+
+    if ($free && !isB2b()) {
+        return $free->value;
+    }
+
+    return 0;
 }

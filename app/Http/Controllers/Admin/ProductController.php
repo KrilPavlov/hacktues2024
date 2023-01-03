@@ -86,6 +86,20 @@ class ProductController extends Controller
         return view('admin.items.index', compact("categories", "manufacturers"));
     }
 
+    public function edit($item)
+    {
+        $item = Item::withoutGlobalScopes()->find($item);
+
+        return view('admin.items.edit', compact("item"));
+    }
+
+    public function update(Request $request, $item)
+    {
+        $item = Item::withoutGlobalScopes()->find($item);
+
+
+    }
+
     public function updatePrice(Request $request, $item)
     {
         $item = Item::withoutGLobalScopes()->find($item);
