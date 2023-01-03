@@ -38,17 +38,6 @@ class CheckoutController extends Controller
      */
     private $orderService;
 
-    private function getFree()
-    {
-        $free = Setting::where('name', 'free')->first();
-
-        if ($free) {
-            return $free->value;
-        } else {
-            return 0;
-        }
-    }
-
     public function __construct(ItemService $itemService, OrderService $orderService)
     {
         $this->itemService = $itemService;
@@ -59,7 +48,7 @@ class CheckoutController extends Controller
     {
         $countries = Country::all();
         $states = State::where('country', 1)->orderBy('name')->get();
-        $free = $this->getFree();
+        $free = getFree();
         $items = Cart::content();
 
         if (isB2b()) {
@@ -74,8 +63,6 @@ class CheckoutController extends Controller
 
     public function deliveries(Request $request)
     {
-//        $free = $this->getFree();
-
         $limit = Delivery::where('weight', '>=', $request->weight)->orderBy('weight')->first();
 
         if (!$limit) {

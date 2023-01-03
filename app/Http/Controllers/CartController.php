@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\DbCart;
 use App\Models\Item;
-use App\Models\ItemType;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -196,6 +195,9 @@ class CartController extends Controller
             $cart->save();
         }
 
+        // TODO get free delivery
+        $free = getFree();
+
         return [
             'productsCount' => Cart::count(),
             'products' => Cart::content(),
@@ -206,7 +208,8 @@ class CartController extends Controller
             'addedProductName' => $productName,
             'addedProductId' => $productId,
             'addedProductPrice' => $productPrice,
-            'addedProductCategory' => $productCategory
+            'addedProductCategory' => $productCategory,
+            'free' => $free
         ];
     }
 
