@@ -305,7 +305,9 @@
                             </div>
                             <p class="sm-text">@{{ selected_delivery_method_object.name }} </p>
                             @if($free > 0)
-                            <p class="sm-text" v-if="(delivery_method_object && delivery_method_object.type != 0)">(Безплатна доставка при поръчка над {{ $free }} лв.)</p>
+                                @if(Cart::total() < $free)
+                                    <p class="sm-text">(Остават {{ priceFormat($free - Cart::total()) }} лв. до безплатна доставка)</p>
+                                @endif
                             @endif
                         </div>
                         <div class="vat">
@@ -364,7 +366,9 @@
                             </div>
                             <p class="sm-text">@{{ selected_delivery_method_object.name }}</p>
                             @if($free > 0)
-                            <p class="sm-text">(Безплатна доставка при поръчка над {{ $free }} лв.)</p>
+                                @if(Cart::total() < $free)
+                                    <p class="sm-text">(Остават {{ priceFormat($free - Cart::total()) }} лв. до безплатна доставка)</p>
+                                @endif
                             @endif
                         </div>
                         <div class="vat">
