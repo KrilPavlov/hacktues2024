@@ -304,14 +304,16 @@
                                 @endif
                             </div>
                             <p class="sm-text">@{{ selected_delivery_method_object.name }} </p>
-                            @if($free > 0)
-                            <p class="sm-text" v-if="(delivery_method_object && delivery_method_object.type != 0)">(Безплатна доставка при поръчка над {{ $free }} лв.)</p>
-                            @endif
                         </div>
                         <div class="vat">
                             <p>ДДС 20% (включено):</p>
                             <span>@{{ tax }} лв.</span>
                         </div>
+                            @if($free > 0)
+                                @if(Cart::total() < $free)
+                                    <p class="sm-text red-color-text">(Остават {{ priceFormat($free - Cart::total()) }} лв. до безплатна доставка)</p>
+                                @endif
+                            @endif
                         <span class="border-line"></span>
                         <div class="total-price">
                             <p>Крайно салдо:</p>
@@ -364,7 +366,9 @@
                             </div>
                             <p class="sm-text">@{{ selected_delivery_method_object.name }}</p>
                             @if($free > 0)
-                            <p class="sm-text">(Безплатна доставка при поръчка над {{ $free }} лв.)</p>
+                                @if(Cart::total() < $free)
+                                    <p class="sm-text red-color-text">(Остават {{ priceFormat($free - Cart::total()) }} лв. до безплатна доставка)</p>
+                                @endif
                             @endif
                         </div>
                         <div class="vat">
