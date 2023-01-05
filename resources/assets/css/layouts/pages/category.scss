@@ -66,7 +66,7 @@ a.item div.info{min-height:55px;padding:0;margin:0;}
 a.item div.info div.name{display:block;font-family:'OpenSansSemiBold';font-size:14px;color:#232323;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;line-height:18px;padding:0;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 a.item div.info p{display:block;font-family:'OpenSansLight';font-size:11px;color:#999;text-decoration:none;font-weight:400;font-style:normal;padding:0;margin:0;}
 a.item div.info p strong{color:#666;font-weight:400;}
-a.item div.price{min-height:45px;display:block;position:relative;font-family:'OpenSansBold';font-size:30px;color:#111;text-decoration:none;font-weight:400;font-style:normal;padding:0;margin: 5px 0 15px 0; height: 8rem;;}
+a.item div.price{min-height:45px;display:block;position:relative;font-family:'OpenSansBold';font-size:25px;color:#111;text-decoration:none;font-weight:400;font-style:normal;padding:0;margin: 5px 0 15px 0; height: 8rem;;}
 a.item div.price div{font-size: 1.6rem;  color: #7C7C7C; line-height: 1;}
 a.item div.price div strong{text-decoration: line-through; line-height: 1;}
 a.item div.price div span{font-size: 1.2rem; text-decoration: none !important; color: #7C7C7C; line-height: 1;}
@@ -200,7 +200,7 @@ a.item div.info{min-height:55px;padding:0;margin:0;}
 a.item div.info div.name{display:block;font-family:'OpenSansSemiBold';font-size:14px;color:#232323;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;line-height:18px;padding:0;margin:0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 a.item div.info p{display:block;font-family:'OpenSansLight';font-size:11px;color:#999;text-decoration:none;font-weight:400;font-style:normal;padding:0;margin:0;}
 a.item div.info p strong{color:#666;font-weight:400;}
-a.item div.price{min-height:45px;display:block;position:relative;font-family:'OpenSansBold';font-size:30px;color:#111;text-decoration:none;font-weight:400;font-style:normal;padding:0;margin: 5px 0 15px 0; height: 8rem;}
+a.item div.price{min-height:45px;display:block;position:relative;font-family:'OpenSansBold';font-size:25px;color:#111;text-decoration:none;font-weight:400;font-style:normal;padding:0;margin: 5px 0 15px 0; height: 8rem;}
 a.item div.price div{font-size: 1.6rem; color: #7C7C7C; line-height: 1;}
 a.item div.price div strong{text-decoration: line-through; line-height: 1;}
 a.item div.price div span{font-size: 1.2rem; text-decoration: none !important; color: #7C7C7C; line-height: 1;}
@@ -433,7 +433,7 @@ div.price {
 
 .old-price {
     text-decoration: line-through;
-    color: #7C7C7C !important;
+    color: #111111 !important;
     font-family: 'OpenSansBold' !important;
     display: block;
     font-size: 2rem;
@@ -461,11 +461,12 @@ div.price {
         }
     }
 .price {
-    font-size: 3rem !important;
+    font-size: 2.5rem !important;
     font-family: 'OpenSansBold' !important;
     line-height: 1;
     margin-bottom: 3rem;
     display: block;
+    color: #111111;
 }
 .in-stock {
     color: #048645 !important;
