@@ -30,13 +30,24 @@
         @if(isB2b())
             {{ $item->getFinalValue(true) }}<sub> {!! getCurrencySymbol(Cookie::get('currency')) !!}</sub>
         @else
+        
             @if($item->quantity < 1)
                 Изчерпан
             @else
-                {{ $item->getFinalPrice() }}<sub> {!! getCurrencySymbol(Cookie::get('currency')) !!}</sub>
+            
+            @if($item->hasPromo())
+                <span class="old-price">{{ number_format($item->price, 2) }}лв. </span>
+                <span class="new-price">{{ number_format($item->promo, 2) }} лв.</span>
+                <p class="saving-m">Вие спестявате: <span>{{ $item->getPromoDifference() }} лв.</span> </p>
+            @else
+                <span class="new-price">{{ number_format($item->price, 2) }} лв.</span>
+            @endif
+
+                <!-- {{ $item->getFinalPrice() }}<sub> {!! getCurrencySymbol(Cookie::get('currency')) !!}</sub>
                 @if($item->hasPromo())
                     <p>Вие спестявате <strong style="color:#c30027">{{ $item->getPromoDifference() }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</strong></p>
-                @endif
+                @endif -->
+                
             @endif
 
         @endif
@@ -51,4 +62,3 @@
     </div>
     <div class="cleall"></div>
 </a>
-

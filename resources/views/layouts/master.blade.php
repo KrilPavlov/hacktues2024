@@ -144,6 +144,7 @@
     a.item div.status {
     width: 60%;
     height: 3rem;
+    display: contents;
     }
     a.item div.info div.name {
         height: 5.5rem;
@@ -152,12 +153,16 @@
     a.item div.price {
         height: 7rem;
         overflow: hidden;
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        margin-bottom: 0rem !important;
     }
     .btn-cont-item  {
         display: flex;
         justify-content: space-between;
         width: 100%;
-        margin-top: 1rem;
+        margin-top: 1.5rem;
     }
     .btn-cont-item button {
         padding: 1.2rem 1.2rem;
@@ -172,6 +177,9 @@
             font-size: 1.2rem;
             padding: 0.8rem 1.2rem;
         }
+        a.item.list {
+            margin-bottom: 2rem !important;
+        }
     }
     .btn-cont-item .outline  {
         padding: 1.2rem 1.2rem;
@@ -182,6 +190,14 @@
     }
     .btn-cont-item .primary-btn.outline:hover svg path {
         fill: #ffffff !important;
+    }
+    a.item div.label {
+        top: 8px !important;
+    }
+    a.item div.promotion {
+        width: 40px !important;
+        height: 26px !important;
+        border-radius: 0 !important;
     }
 </style>
 
