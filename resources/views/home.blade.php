@@ -102,7 +102,7 @@
                         <!-- Desktop -->
                         <img class="img-fluid d-none d-md-block" src="{{ asset('images/1.webp') }}" alt="Banner image">
                         <!-- Mobile -->
-                        <img class="img-fluid d-sm-block d-md-none" src="{{ asset('images/1.webp') }}" alt="Banner image">
+                        <img class="img-fluid d-sm-block d-md-none" src="{{ asset('images/1-mobile.webp') }}" alt="Banner image">
                     </a>
                 </div>
             </div>
