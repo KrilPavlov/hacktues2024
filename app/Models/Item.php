@@ -406,7 +406,7 @@ class Item extends Model
 
     public function hasTypes()
     {
-        return $this->types()->where('class', '!=', 1)->orderBy('sort')->count() > 0;
+        return $this->types()->where('class', '!=', 1)->where('is_filter_only', false)->orderBy('sort')->count() > 0;
     }
 
     public function getSeoStatus()
