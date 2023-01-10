@@ -75,8 +75,11 @@ section.page div.social .links{float:right;padding:0;margin:0;}
 section.page div.social .links a{width:48px;height:47px;display:inline-block;position:relative;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-repeat:no-repeat;vertical-align:middle;text-indent:-99999px;padding:0;margin:10px 5px 0 0;-webkit-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-o-transition:all .3s ease-in-out;transition:all .3s ease-in-out;}
 section.page div.social .links a:hover{opacity:.75;}
 section.page div.social .links a.facebook{background-position:0 -203px;}
+section.page div.social .links a.youtube{background-position:-192px -203px;}
+section.page div.social .links a.pinterest{background-position:-143px -203px}
 section.page div.social .links a.twitter{background-position:-48px -203px;}
 section.page div.social .links a.instagram{background-position:-96px -203px;}
+
 @media only screen and (max-width: 1250px){
 section.page div.social .info p{font-size:15px;line-height:19px;}
 section.page div.social .info .title{font-size:28px;line-height:32px;}
