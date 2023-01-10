@@ -79,30 +79,30 @@
             <div class="row">
                 <div class="col-cont col-lg-6">
                     <a href="https://maxauto24.com/gumeni-stelki">
-                        <img class="img-fluid" src="{{ asset('images/1-1.webp') }}" alt="Banner image">
+                        <img class="img-fluid" src="{{ asset('Images/Banners/1-1.webp') }}" alt="Banner image">
                     </a>
                 </div>
                 <div class="col-cont col-lg-6">
                     <a href="https://maxauto24.com/topki-za-skorosten-lost">
-                        <img class="img-fluid" src="{{ asset('images/1-2.webp') }}" alt="Banner image">
+                        <img class="img-fluid" src="{{ asset('Images/Banners/1-2.webp') }}" alt="Banner image">
                     </a>
                 </div>
                 <div class="col-cont col-lg-6">
                     <a href="https://maxauto24.com/osvetlenie">
-                        <img class="img-fluid" src="{{ asset('images/1-3.webp') }}" alt="Banner image">
+                        <img class="img-fluid" src="{{ asset('Images/Banners/1-3.webp') }}" alt="Banner image">
                     </a>
                 </div>
                 <div class="col-cont col-lg-6">
                     <a href="https://maxauto24.com/konsumativi">
-                        <img class="img-fluid" src="{{ asset('images/1-4.webp') }}" alt="Banner image">
+                        <img class="img-fluid" src="{{ asset('Images/Banners/1-4.webp') }}" alt="Banner image">
                     </a>
                 </div>
                 <div class="col-cont col-12">
                     <a href="https://maxauto24.com/eksterior">
                         <!-- Desktop -->
-                        <img class="img-fluid d-none d-md-block" src="{{ asset('images/1.webp') }}" alt="Banner image">
+                        <img class="img-fluid d-none d-md-block" src="{{ asset('Images/Banners/1.webp') }}" alt="Banner image">
                         <!-- Mobile -->
-                        <img class="img-fluid d-sm-block d-md-none" src="{{ asset('images/1-mobile.webp') }}" alt="Banner image">
+                        <img class="img-fluid d-sm-block d-md-none" src="{{ asset('Images/Banners/1-mobile.webp') }}" alt="Banner image">
                     </a>
                 </div>
             </div>
