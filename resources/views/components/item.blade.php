@@ -28,7 +28,7 @@
     @endif
     <div class="price">
         @if(isB2b())
-            {{ $item->getFinalValue(true) }}<sub> {!! getCurrencySymbol(Cookie::get('currency')) !!}</sub>
+          <span class="price">{{ $item->getFinalValue(true) }} лв.</span>
         @else
         
             @if($item->quantity < 1)
