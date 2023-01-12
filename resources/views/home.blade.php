@@ -77,25 +77,12 @@
     <section id="banners">
         <div class="container">
             <div class="row">
-                @foreach($homeBanners as $homeBanner)
-                    @if($loop->last && $loop->odd)
-                        <div class="col-cont col-12">
-                            <a href="{{ $homeBanner->url }}" target="{{ $homeBanner->target }}">
-                                <!-- Desktop -->
-                                <img class="img-fluid d-none d-md-block" src="{{ $homeBanner->getImagePath() }}" alt="Banner image">
-                                <!-- Mobile -->
-                                <img class="img-fluid d-sm-block d-md-none" src="{{ $homeBanner->getImageMobilePath() }}" alt="Banner image">
-                            </a>
-                        </div>
-                    @else
-                        <div class="col-cont col-lg-6">
-                            <a href="{{ $homeBanner->url }}" target="{{ $homeBanner->target }}">
-                                <img class="img-fluid" src="{{ $homeBanner->getImagePath() }}" alt="Banner image">
-                            </a>
-                        </div>
-                    @endif
-                @endforeach
-<!--                <div class="col-cont col-lg-6">
+                <div class="col-cont col-lg-6">
+                    <a href="https://maxauto24.com/gumeni-stelki">
+                        <img class="img-fluid" src="{{ asset('Images/Banners/1-1.webp') }}" alt="Banner image">
+                    </a>
+                </div>
+                <div class="col-cont col-lg-6">
                     <a href="https://maxauto24.com/topki-za-skorosten-lost">
                         <img class="img-fluid" src="{{ asset('Images/Banners/1-2.webp') }}" alt="Banner image">
                     </a>
@@ -109,7 +96,15 @@
                     <a href="https://maxauto24.com/konsumativi">
                         <img class="img-fluid" src="{{ asset('Images/Banners/1-4.webp') }}" alt="Banner image">
                     </a>
-                </div>-->
+                </div>
+                <div class="col-cont col-12">
+                    <a href="https://maxauto24.com/eksterior">
+                        <!-- Desktop -->
+                        <img class="img-fluid d-none d-md-block" src="{{ asset('Images/Banners/1.webp') }}" alt="Banner image">
+                        <!-- Mobile -->
+                        <img class="img-fluid d-sm-block d-md-none" src="{{ asset('Images/Banners/1-mobile.webp') }}" alt="Banner image">
+                    </a>
+                </div>
             </div>
         </div>
     </section>
