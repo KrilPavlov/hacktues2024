@@ -29,6 +29,7 @@ class StoreBannerRequest extends FormRequest
             'link' => 'nullable|string',
             'target' => 'required|string|in:_self,_blank',
             'image' => 'required|image',
+            'image_mobile' => 'nullable|image',
             'position' => 'required|integer'
         ];
     }

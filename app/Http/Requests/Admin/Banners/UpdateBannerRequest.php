@@ -29,6 +29,7 @@ class UpdateBannerRequest extends FormRequest
             'link' => 'nullable|string',
             'target' => 'required|string|in:_self,_blank',
             'image' => 'nullable|image',
+            'image_mobile' => 'nullable|image',
             'position' => 'required|integer'
         ];
     }

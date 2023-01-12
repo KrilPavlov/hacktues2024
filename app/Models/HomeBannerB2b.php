@@ -17,4 +17,9 @@ class HomeBannerB2b extends Model
     {
         return asset('home_banner_images/'.$this->image);
     }
+
+    public function getImageMobilePath()
+    {
+        return asset('home_banner_images/'.$this->image_mobile);
+    }
 }

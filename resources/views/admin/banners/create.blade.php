@@ -47,6 +47,11 @@
                     <input type="file" name="image" id="image" class="form-control">
                     @error('image') <span class="form-text text-danger">{{ $message }}</span> @enderror
                 </div>
+                <div class="form-group mb-2">
+                    <label for="image-mobile" class="col-form-label">Снимка (мобилна)<br></label>
+                    <input type="file" name="image_mobile" id="image-mobile" class="form-control">
+                    @error('image_mobile') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                </div>
             </div>
             <div class="card-footer">
                 <button type="submit" class="btn btn-primary">Запази</button>

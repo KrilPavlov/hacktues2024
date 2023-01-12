@@ -25,6 +25,9 @@ class BannerService
         if (array_key_exists('image', $data)) {
             $banner->image = $this->saveImage('banner_images', $data['image']);
         }
+        if (array_key_exists('image_mobile', $data)) {
+            $banner->image_mobile = $this->saveImage('banner_images', $data['image_mobile']);
+        }
 
         $banner->save();
 
@@ -42,6 +45,10 @@ class BannerService
         if (array_key_exists('image', $data)) {
             $banner->deleteImage();
             $banner->image = $this->saveImage('banner_images', $data['image']);
+        }
+        if (array_key_exists('image_mobile', $data)) {
+            $banner->deleteImageMobile();
+            $banner->image_mobile = $this->saveImage('banner_images', $data['image_mobile']);
         }
 
         $banner->save();

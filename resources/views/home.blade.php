@@ -84,7 +84,7 @@
                                 <!-- Desktop -->
                                 <img class="img-fluid d-none d-md-block" src="{{ $homeBanner->getImagePath() }}" alt="Banner image">
                                 <!-- Mobile -->
-                                <img class="img-fluid d-sm-block d-md-none" src="{{ $homeBanner->getImagePath() }}" alt="Banner image">
+                                <img class="img-fluid d-sm-block d-md-none" src="{{ $homeBanner->getImageMobilePath() }}" alt="Banner image">
                             </a>
                         </div>
                     @else

@@ -53,6 +53,16 @@
                         </div>
                     @endif
                 </div>
+                <div class="form-group mb-2">
+                    <label for="image-mobile" class="col-form-label">Снимка (мобилна)<br></label>
+                    <input type="file" name="image_mobile" id="image-mobile" class="form-control mb-2">
+                    @error('image_mobile') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                    @if($banner->image_mobile)
+                        <div class="col-md-4">
+                            <img src="{{ $banner->getImageMobilePath() }}" alt="{{ $banner->title }}" class="img-fluid">
+                        </div>
+                    @endif
+                </div>
             </div>
             <div class="card-footer">
                 <button type="submit" class="btn btn-primary">Запази</button>
