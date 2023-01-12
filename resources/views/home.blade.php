@@ -80,7 +80,7 @@
                 @foreach($homeBanners as $homeBanner)
                     @if($loop->last && $loop->odd)
                         <div class="col-cont col-12">
-                            <a href="{{ $homeBanner->url }}" target="{{ $homeBanner->target }}">
+                            <a href="{{ $homeBanner->link }}" target="{{ $homeBanner->target }}">
                                 <!-- Desktop -->
                                 <img class="img-fluid d-none d-md-block" src="{{ $homeBanner->getImagePath() }}" alt="Banner image">
                                 <!-- Mobile -->
@@ -89,7 +89,7 @@
                         </div>
                     @else
                         <div class="col-cont col-lg-6">
-                            <a href="{{ $homeBanner->url }}" target="{{ $homeBanner->target }}">
+                            <a href="{{ $homeBanner->link }}" target="{{ $homeBanner->target }}">
                                 <img class="img-fluid" src="{{ $homeBanner->getImagePath() }}" alt="Banner image">
                             </a>
                         </div>
