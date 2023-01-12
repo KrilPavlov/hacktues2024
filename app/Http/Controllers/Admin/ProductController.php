@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Item;
+use App\Models\Status;
+use App\Models\Type;
 use App\Services\Admin\ItemService;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
@@ -89,15 +91,29 @@ class ProductController extends Controller
     public function edit($item)
     {
         $item = Item::withoutGlobalScopes()->find($item);
+        $statuses = [
+            1 => 'В наличност',
+            2 => 'На изчерпване',
+            3 => 'Временно изчерпан',
+            4 => 'Изчерпан'
+        ];
+        $brands = Brand::all();
+        $types = Type::all();
 
-        return view('admin.items.edit', compact("item"));
+        return view('admin.items.edit', compact("item", "statuses", "brands", "types"));
     }
 
     public function update(Request $request, $item)
     {
         $item = Item::withoutGlobalScopes()->find($item);
 
+        dd($request->all());
 
+        $item->name = $request->name;
+        $item->code = $request->code;
+        $item->ean = $request->ean;
+        $item->s_code = $request->s_code;
+        $item->save();
     }
 
     public function updatePrice(Request $request, $item)

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HomeBanner;
+use App\Models\HomeBannerB2b;
 use App\Models\Setting;
 use App\Models\Slider;
 use App\Models\BannerB2b;
@@ -17,8 +19,12 @@ class HomeController extends Controller
 
         if (isB2b()) {
             $banners = BannerB2b::orderBy('position')->get();
+            $homeBanners = HomeBannerB2b::orderBy('position')->get();
+        } else {
+            $homeBanners = HomeBanner::orderBy('position')->get();
         }
 
-        return view('home', compact("banners", "mainTitle", "sliders"));
+
+        return view('home', compact("banners", "mainTitle", "sliders", "homeBanners"));
     }
 }
