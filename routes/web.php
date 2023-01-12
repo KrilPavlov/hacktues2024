@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AddressController;
+use App\Http\Controllers\Admin\BannerController as AdminBannerController;
 use App\Http\Controllers\Api\EcontController;
 use App\Http\Controllers\Api\SpeedyController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -13,7 +14,6 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\B2B\CheckoutController as B2bCheckoutController;
-use App\Http\Controllers\CheckoutControllerb2b;
 use App\Http\Controllers\CompatabilityController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CurrencyController;
@@ -36,7 +36,6 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfileOrderController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SitemapController;
-use App\Models\Category;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\B2B\LoginController as B2bLoginController;
@@ -237,6 +236,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('products/{item:id}/quantity', [AdminProductController::class, 'updateQuantity'])->name('products.update-quantity');
     Route::put('/products-mass/update', [AdminProductMassUpdateController::class, 'update'])->name('products-mass.update');
     Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
+
+    Route::resource('banners', AdminBannerController::class);
 });
 
 Route::get('/{type}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show');
@@ -287,5 +288,6 @@ Route::name('data.')->prefix('data')->group(function() {
     Route::get('/brands/{brand}/models', [BrandController::class, 'getModels']);
     Route::get('/models/{brand_model}/years', [BrandController::class, 'getYears']);
     Route::post('/products/datatable', [AdminProductController::class, 'getDatatable'])->name('products.datatable');
+    Route::post('/banners', [AdminBannerController::class, 'getDatatable'])->name('banners.datatable');
 });
 

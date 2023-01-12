@@ -1,11 +1,17 @@
 @extends('layouts.admin')
 
+@push('styles')
+    <link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css"/>
+@endpush
+
 @section('title', 'Продукти')
 @section('header_title', 'Продукти')
 
 @section('content')
     <!--begin::Form-->
     <form method="POST" action="{{ route('admin.products.update', $item->id) }}" id="kt_ecommerce_add_product_form" class="form d-flex flex-column flex-lg-row">
+        @csrf
+        @method('PUT')
         <!--begin::Aside column-->
         <div class="d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10">
             <!--begin::Status-->
@@ -26,18 +32,11 @@
                 <!--end::Card header-->
                 <!--begin::Card body-->
                 <div class="card-body pt-0">
-                    <!--begin::Select2-->
-                    <select class="form-select mb-2" data-control="select2" data-hide-search="true" data-placeholder="Select an option" id="kt_ecommerce_add_product_status_select">
-                        <option></option>
-                        <option value="published" selected="selected">Published</option>
-                        <option value="draft">Draft</option>
-                        <option value="scheduled">Scheduled</option>
-                        <option value="inactive">Inactive</option>
+                    <select class="form-select mb-2">
+                        @foreach($statuses as $key => $value)
+                            <option value="{{ $key }}" {{ $item->status == $key ? 'selected' : '' }}>{{ $value }}</option>
+                        @endforeach
                     </select>
-                    <!--end::Select2-->
-                    <!--begin::Description-->
-                    <div class="text-muted fs-7">Set the product status.</div>
-                    <!--end::Description-->
                     <!--begin::Datepicker-->
                     <div class="d-none mt-10">
                         <label for="kt_ecommerce_add_product_status_datepicker" class="form-label">Select publishing date and time</label>
@@ -54,7 +53,7 @@
                 <div class="card-header">
                     <!--begin::Card title-->
                     <div class="card-title">
-                        <h2>Product Details</h2>
+                        <h2>Детайли за продукта</h2>
                     </div>
                     <!--end::Card title-->
                 </div>
@@ -63,49 +62,25 @@
                 <div class="card-body pt-0">
                     <!--begin::Input group-->
                     <!--begin::Label-->
-                    <label class="form-label">Categories</label>
+                    <label class="form-label">Категории</label>
                     <!--end::Label-->
                     <!--begin::Select2-->
                     <select class="form-select mb-2" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
                         <option></option>
-                        <option value="Computers">Computers</option>
-                        <option value="Watches">Watches</option>
-                        <option value="Headphones">Headphones</option>
-                        <option value="Footwear">Footwear</option>
-                        <option value="Cameras">Cameras</option>
-                        <option value="Shirts">Shirts</option>
-                        <option value="Household">Household</option>
-                        <option value="Handbags">Handbags</option>
-                        <option value="Wines">Wines</option>
-                        <option value="Sandals">Sandals</option>
+                        @foreach($types as $type)
+                            <option value="Computers">{{ $type->name }}</option>
+                        @endforeach
                     </select>
                     <!--end::Select2-->
-                    <!--begin::Description-->
-                    <div class="text-muted fs-7 mb-7">Add product to a category.</div>
-                    <!--end::Description-->
                     <!--end::Input group-->
-                    <!--begin::Button-->
-                    <a href="../../demo1/dist/apps/ecommerce/catalog/add-category.html" class="btn btn-light-primary btn-sm mb-10">
-                        <!--begin::Svg Icon | path: icons/duotune/arrows/arr087.svg-->
-                        <span class="svg-icon svg-icon-2">
-													<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-														<rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
-														<rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
-													</svg>
-												</span>
-                        <!--end::Svg Icon-->Create new category</a>
-                    <!--end::Button-->
-                    <!--begin::Input group-->
-                    <!--begin::Label-->
-                    <label class="form-label d-block">Tags</label>
-                    <!--end::Label-->
-                    <!--begin::Input-->
-                    <input id="kt_ecommerce_add_product_tags" name="kt_ecommerce_add_product_tags" class="form-control mb-2" value="new, trending, sale" />
-                    <!--end::Input-->
-                    <!--begin::Description-->
-                    <div class="text-muted fs-7">Add tags to a product.</div>
-                    <!--end::Description-->
-                    <!--end::Input group-->
+                    <label class="form-label">Производител</label>
+                    <select class="form-select mb-2" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
+                        <option></option>
+                        @foreach($brands as $brand)
+                        <option value="{{ $brand->id }}">{{ $brand->name }}</option>
+                        @endforeach
+                    </select>
+                    <!--end::Select2-->
                 </div>
                 <!--end::Card body-->
             </div>
@@ -174,12 +149,9 @@
                                             <div class="form-label">
                                                 Допълнителен код
                                             </div>
-                                            <input type="text" name="ean" class="form-control" value="{{ $item->s_code }}" />
+                                            <input type="text" name="s_code" class="form-control" value="{{ $item->s_code }}" />
                                         </div>
                                     </div>
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">A product name is required and recommended to be unique.</div>
-                                    <!--end::Description-->
                                 </div>
                                 <!--end::Input group-->
                                 <!--begin::Input group-->
@@ -204,7 +176,7 @@
                             <!--begin::Card header-->
                             <div class="card-header">
                                 <div class="card-title">
-                                    <h2>Media</h2>
+                                    <h2>Снимки</h2>
                                 </div>
                             </div>
                             <!--end::Card header-->
@@ -242,56 +214,52 @@
                             <!--begin::Card header-->
                             <div class="card-header">
                                 <div class="card-title">
-                                    <h2>Pricing</h2>
+                                    <h2>Цени</h2>
                                 </div>
                             </div>
                             <!--end::Card header-->
                             <!--begin::Card body-->
                             <div class="card-body pt-0">
-                                <!--begin::Input group-->
-                                <div class="mb-10 fv-row">
-                                    <!--begin::Label-->
-                                    <label class="required form-label">Цена</label>
-                                    <!--end::Label-->
-                                    <!--begin::Input-->
-                                    <input type="text" name="price" class="form-control mb-2" placeholder="Product price" value="{{ $item->price }}" />
-                                    <!--end::Input-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Set the product price.</div>
-                                    <!--end::Description-->
-                                </div>
-                                <!--end::Input group-->
                                 <!--begin::Tax-->
                                 <div class="d-flex flex-wrap gap-5">
                                     <!--begin::Input group-->
-                                    <div class="fv-row w-100 flex-md-root">
+                                    <div class="fv-row flex-md-root">
                                         <!--begin::Label-->
-                                        <label class="required form-label">Tax Class</label>
+                                        <label class="required form-label">Цена</label>
                                         <!--end::Label-->
-                                        <!--begin::Select2-->
-                                        <select class="form-select mb-2" name="tax" data-control="select2" data-hide-search="true" data-placeholder="Select an option">
-                                            <option></option>
-                                            <option value="0">Tax Free</option>
-                                            <option value="1" selected="selected">Taxable Goods</option>
-                                            <option value="2">Downloadable Product</option>
-                                        </select>
-                                        <!--end::Select2-->
-                                        <!--begin::Description-->
-                                        <div class="text-muted fs-7">Set the product tax class.</div>
-                                        <!--end::Description-->
+                                        <!--begin::Input-->
+                                        <input type="text" name="price" class="form-control mb-2" placeholder="Product price" value="{{ $item->price }}" />
+                                        <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
                                     <!--begin::Input group-->
-                                    <div class="fv-row w-100 flex-md-root">
+                                    <div class="fv-row flex-md-root">
                                         <!--begin::Label-->
-                                        <label class="form-label">VAT Amount (%)</label>
+                                        <label class="form-label">Промоция</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" class="form-control mb-2" value="35" />
+                                        <input type="text" name="promo" class="form-control mb-2" value="{{ $item->promo }}" />
                                         <!--end::Input-->
-                                        <!--begin::Description-->
-                                        <div class="text-muted fs-7">Set the product VAT about.</div>
-                                        <!--end::Description-->
+                                    </div>
+                                    <!--end::Input group-->
+                                    <!--begin::Input group-->
+                                    <div class="fv-row flex-md-root">
+                                        <!--begin::Label-->
+                                        <label class="form-label">От</label>
+                                        <!--end::Label-->
+                                        <!--begin::Input-->
+                                        <input type="text" name="fdate" class="form-control mb-2 datepicker" value="{{ $item->fdate }}" />
+                                        <!--end::Input-->
+                                    </div>
+                                    <!--end::Input group-->
+                                    <!--begin::Input group-->
+                                    <div class="fv-row flex-md-root">
+                                        <!--begin::Label-->
+                                        <label class="form-label">До</label>
+                                        <!--end::Label-->
+                                        <!--begin::Input-->
+                                        <input type="text" name="tdate" class="form-control mb-2 datepicker" value="{{ $item->tdate }}" />
+                                        <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
                                 </div>
@@ -1676,13 +1644,12 @@
             <!--end::Tab content-->
             <div class="d-flex justify-content-end">
                 <!--begin::Button-->
-                <a href="../../demo1/dist/apps/ecommerce/catalog/products.html" id="kt_ecommerce_add_product_cancel" class="btn btn-light me-5">Cancel</a>
+                <a href="{{ url()->previous() }}" id="kt_ecommerce_add_product_cancel" class="btn btn-light me-5">Назад</a>
                 <!--end::Button-->
                 <!--begin::Button-->
                 <button type="submit" id="kt_ecommerce_add_product_submit" class="btn btn-primary">
-                    <span class="indicator-label">Save Changes</span>
-                    <span class="indicator-progress">Please wait...
-												<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                    <span class="indicator-label">Запази</span>
+                    <span class="indicator-progress">Please wait...<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
                 </button>
                 <!--end::Button-->
             </div>
@@ -1716,5 +1683,16 @@
                 convert_urls : true
             });
         });
+    </script>
+
+    <script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
+    <script>
+        $(document).ready(function() {
+            $(".datepicker").daterangepicker({
+                singleDatePicker: true,
+                showDropdowns: true,
+                autoUpdateInput: false
+            });
+        })
     </script>
 @endpush
