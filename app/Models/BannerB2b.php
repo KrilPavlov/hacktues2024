@@ -15,6 +15,6 @@ class BannerB2b extends Model
     // Helper functions
     public function getImagePath()
     {
-        return asset('banner_images/'.$this->image);
+        return asset('b2b_banner_images/'.$this->image);
     }
 }
