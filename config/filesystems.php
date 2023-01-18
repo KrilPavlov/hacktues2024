@@ -68,6 +68,11 @@ return [
         'certificates' => [
             'driver' => 'local',
             'root' => storage_path('certificates')
+        ],
+        'banner_images' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/banner_images'),
+            'visibility' => 'public'
         ]
     ],
 
