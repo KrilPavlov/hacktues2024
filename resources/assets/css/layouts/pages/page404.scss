@@ -84,3 +84,101 @@ a.item.list div.img{width:auto;float:none;margin:0;}
 a.item{width:auto;max-width:none;float:none;margin:0 0 15px;}
 a.item:nth-of-type(5n + 1),a.item:nth-of-type(4n + 1),a.item:nth-of-type(3n + 1),a.item:nth-of-type(2n + 1){clear:none;margin:0 0 15px;}
 }
+
+div.price { 
+
+  .old-price {
+      text-decoration: line-through;
+      color: #111111 !important;
+      font-family: 'OpenSansBold' !important;
+      display: block;
+      font-size: 2rem;
+  }
+  .new-price {
+      color: var(--primary);
+      font-size: 2.5rem !important;
+      font-family: 'OpenSansBold' !important;
+      line-height: 1;
+  }
+  .saving-m {
+      font-size: 1.4rem !important;
+      color: #505050 !important;
+      margin-bottom: 1rem !important;
+      @media only screen and (max-width: 550px) {
+          font-size: 1.2rem !important;
+          }
+      span {
+          font-size: 1.4rem !important;
+          color: #000000 !important;
+          font-family: 'OpenSansBold' !important;
+          @media only screen and (max-width: 550px) {
+              font-size: 1.2rem !important;
+              }
+          }
+      }
+  .price {
+      font-size: 2.5rem !important;
+      font-family: 'OpenSansBold' !important;
+      line-height: 1;
+      margin-bottom: 3rem;
+      display: block;
+      color: #111111;
+  }
+  .in-stock {
+      color: #048645 !important;
+      font-family: 'OpenSansSemiBold' !important;
+      font-size: 1.2rem !important;
+      position: relative;
+      margin-left: 1.5rem;
+      margin-bottom: 2rem !important;
+      &::before {
+          position: absolute;
+          content: '';
+          background-color: #048645;
+          width: 1.2rem;
+          height: 1.2rem;
+          border-radius: 100%;
+          top: 50%;
+          left: -1.5rem;
+          transform: translateY(-50%);
+      }
+  }
+  .exhausted {
+      color: #ffcc00 !important;
+      font-family: 'OpenSansSemiBold' !important;
+      font-size: 1.2rem !important;
+      position: relative;
+      margin-left: 1.5rem;
+      margin-bottom: 2rem !important;
+      &::before {
+          position: absolute;
+          content: '';
+          background-color: #ffcc00;
+          width: 1.2rem;
+          height: 1.2rem;
+          border-radius: 100%;
+          top: 50%;
+          left: -1.5rem;
+          transform: translateY(-50%);
+          }
+      }
+  .out-of-stock {
+      color: #C50026 !important;
+      font-family: 'OpenSansSemiBold' !important;
+      font-size: 1.2rem !important;
+      position: relative;
+      margin-left: 1.5rem;
+      margin-bottom: 2rem !important;
+      &::before {
+          position: absolute;
+          content: '';
+          background-color: #C50026;
+          width: 1.2rem;
+          height: 1.2rem;
+          border-radius: 100%;
+          top: 50%;
+          left: -1.5rem;
+          transform: translateY(-50%);
+          }
+      }
+  }
