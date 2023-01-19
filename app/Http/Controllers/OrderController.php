@@ -17,7 +17,7 @@ class OrderController extends Controller
     public function fast(Request $request)
     {
         // TODO extract mail logic and body in the notification class
-        if (!empty($request->id) && !empty($request->person) && !empty($request->number)) {
+        if (!empty($request->id) && !empty($request->person) && !empty($request->number) && $request->quantity > 0) {
             $options = json_decode($request->options, true);
             $item = Item::findOrFail($request->id);
 
@@ -37,6 +37,7 @@ class OrderController extends Controller
 
             $orderFast = new OrderFast;
             $orderFast->item = $item->id;
+            $orderFast->quantity = $request->quantity;
             $orderFast->options = $optionsSql;
             $orderFast->name = $request->person;
             $orderFast->phone = $request->number;
