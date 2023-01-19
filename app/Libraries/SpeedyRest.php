@@ -74,6 +74,10 @@ class SpeedyRest
                 'additionalServices' => [
                     'cod' => [
                         'amount' => $amount
+                    ],
+                    'declaredValue' => [
+                        'amount' => $amount,
+                        'fragile' => true
                     ]
                 ]
             ],
