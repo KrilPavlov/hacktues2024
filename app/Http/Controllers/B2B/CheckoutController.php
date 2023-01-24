@@ -10,6 +10,7 @@ use App\Models\OrderShipping;
 use App\Models\Status;
 use App\Models\UserShipping;
 use App\Services\B2bOrderService;
+use App\Traits\Settings;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -19,6 +20,8 @@ use Illuminate\Support\Facades\URL;
 
 class CheckoutController extends Controller
 {
+    use Settings;
+
     /**
      * @var B2bOrderService
      */
@@ -81,7 +84,18 @@ class CheckoutController extends Controller
             $cart = DbCart::where('user', Auth::id())->first();
             $cart->delete();
         }
-        return redirect(URL::signedRoute('success', ['order' => $order->number]));
+        return redirect(URL::signedRoute('b2b.success', ['order' => $order->number]));
+    }
+
+    public function success(Request $request, Order $order)
+    {
+        if (! $request->hasValidSignature()) {
+            abort(401);
+        }
+
+        $email = $this->getEmail();
+        $data = [];
+        return view('checkout.b2b-success', compact("order", "email", "data"));
     }
 
     private function generateOrderNumber()
