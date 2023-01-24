@@ -173,4 +173,26 @@ class Order extends Model
 
         return '';
     }
+
+    public function getAddress()
+    {
+        $courierMap = [
+            1 => 'Еконт',
+            2 => 'Speedy'
+        ];
+
+        $address = '';
+
+        $courier = $this->deliveryRelation->courier;
+
+        if ($this->shipping) {
+            if ($this->shipping->office) {
+                $address = 'офис на '.$courierMap[$courier].' '.$this->shipping->address;
+            } else {
+                $address = 'гр. '.$this->shipping->city.' '.$this->shipping->zip.', '.$this->shipping->address;
+            }
+        }
+
+        return $address;
+    }
 }

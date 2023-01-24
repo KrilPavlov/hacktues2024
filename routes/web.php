@@ -14,6 +14,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\B2B\CheckoutController as B2bCheckoutController;
+use App\Http\Controllers\CheckoutControllerb2b;
 use App\Http\Controllers\CompatabilityController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CurrencyController;
@@ -178,6 +179,7 @@ Route::get('/poveritelnost', function () {
 })->name('privacy_policy');
 
 Route::get('/success/{order}', [CheckoutController::class, 'success'])->name('success');
+Route::get('/success-b2b/{order}', [B2bCheckoutController::class, 'success'])->name('b2b.success');
 
 Route::get('/cart', [CartController::class, 'get']);
 Route::post('/cart/add/{item}', [CartController::class, 'add'])->name('cart.add');

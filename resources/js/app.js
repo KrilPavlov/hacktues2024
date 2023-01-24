@@ -222,7 +222,7 @@ const checkout_cart = new Vue({
             return this.is_delivery_to_address && this.selected_delivery_method_object.courier == '1'
         },
         address_filled: function() {
-            if (this.eis_delivery_speedy_to_address) {
+            if (this.is_delivery_speedy_to_address) {
                 return (this.place != null && this.place != '')
             }
 

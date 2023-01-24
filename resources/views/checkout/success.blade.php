@@ -105,7 +105,7 @@
                 @if($order->confirm)
                     Скоро ще получите обаждане от наш служител<br>за потвърждение на Вашата поръчка.<br><br>
                 @else
-                    Вашата поръчка ще бъде изпратена.<br><br>
+                    Вашата поръчка ще бъде изпратена до <strong>{{ $order->getAddress() }}.</strong><br><br>
                 @endif
                 @if($order->payment == 2)
                     <strong>Банка: </strong>{{ config('website.bank') }}<br />
