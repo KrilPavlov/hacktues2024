@@ -101,11 +101,12 @@
         <div class="thanks">
             @if(in_array($order->payment, [1,2,5]))
                 <span class="success"></span>
-                <div class="h3">Благодарим Ви за извършената поръчка!</div><br><br>
+                <div class="h3">Поръчката е приета успешно!</div><br><br>
                 @if($order->confirm)
                     Скоро ще получите обаждане от наш служител<br>за потвърждение на Вашата поръчка.<br><br>
                 @else
-                    Вашата поръчка ще бъде изпратена до <strong>{{ $order->getAddress() }}.</strong><br><br>
+                    Вие сте потвърдили поръчката си, в рамките на три работни дни пратката ще бъде доставена до <strong>{{ $order->getAddress() }}. Ще получите SMS, когато пратката е в офиса на куриера.</strong><br><br>
+                    <strong>В случай, че не може да доставим продуктите в посочения срок, ще се свържем с Вас.</strong>
                 @endif
                 @if($order->payment == 2)
                     <strong>Банка: </strong>{{ config('website.bank') }}<br />
