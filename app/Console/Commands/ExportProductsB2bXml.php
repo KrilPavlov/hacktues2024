@@ -38,7 +38,7 @@ class ExportProductsB2bXml extends Command
      */
     public function handle()
     {
-        $items = Item::withoutGlobalScopes()->published()->whereIn('visibility', [0,2])->get();
+        $items = Item::withoutGlobalScopes()->published()->whereIn('visibility', [0,2])->where('qty', '>', 0)->get();
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
         $xml .= '<Products>' . PHP_EOL;
