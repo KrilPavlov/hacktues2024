@@ -28,9 +28,9 @@
     @endif
     <div class="price">
         @if(isB2b())
-          <span class="price">{{ $item->getFinalValue(true) }} лв.</span>
+          <span class="price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
         @else
-        
+
             @if($item->quantity < 1)
                 Изчерпан
             @else
@@ -47,7 +47,7 @@
                 @if($item->hasPromo())
                     <p>Вие спестявате <strong style="color:#c30027">{{ $item->getPromoDifference() }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</strong></p>
                 @endif -->
-                
+
             @endif
 
         @endif
