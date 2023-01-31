@@ -5,6 +5,7 @@ namespace App\Libraries;
 
 
 use App\Models\Item;
+use Illuminate\Support\Str;
 
 class TBI
 {
@@ -359,7 +360,7 @@ class TBI
 
     public function getItemName()
     {
-        return $this->item->name;
+        return Str::replace('\'', ' ', $this->item->name);
     }
 
     public function isMobile()
