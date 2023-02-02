@@ -676,6 +676,24 @@ const checkout_cart = new Vue({
             })
         },
         submitForm: function() {
+            // TODO check for delivery price
+            // TODO check for response from delivery API
+            if (!this.delivery_price) {
+                this.$toastr.Add({
+                    name: 'delivery_price_missing',
+                    title: 'Моля попълнете валиден адрес, за да се калкулира цена за доставка',
+                    msg: '',
+                    position: 'toast-top-center',
+                    type: 'error'
+                });
+
+                return
+            }
+
+            /*if ((this.free > 0 && total < this.free) || this.free == 0) {
+
+            }*/
+
             if (this.is_delivery_speedy_to_address || this.is_delivery_econt_to_address) {
                 if (!this.address_filled) {
                     this.$toastr.Add({
