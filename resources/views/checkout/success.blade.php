@@ -67,6 +67,25 @@
                 @endforeach
             ]
         });
+
+        gtag("event", "purchase", {
+            transaction_id: "{{ $order->number }}",
+            value: {{ $order->getProductsTotal() }},
+            currency: "BGN",
+            items: [
+                @foreach($order->itemsRelation as $orderItem)
+                {
+                    item_id: "{{ $orderItem->itemRelation->code ?? $orderItem->item }}",
+                    item_name: "{{ $orderItem->getItemName() }}",
+                    index: {{ $loop->index }},
+                    price: {{ number_format($orderItem->price, 2) }},
+                    quantity: {{ $orderItem->quantity }},
+                    item_category: '{{ $orderItem->itemRelation->getCategoryNames() }}',
+                },
+                @endforeach
+            ]
+        });
+
     </script>
 @endpush
 
