@@ -8,6 +8,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
+    <!--Consent Preferences -->
+    <script>
+        // Define dataLayer and the gtag function.
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+
+        // Default ad_storage to 'denied' as a placeholder
+        // Determine actual values based on your own requirements
+        gtag('consent', 'default', {
+            'analytics_storage': 'granted' ,
+            'ad_storage': 'denied'
+        });
+    </script>
+
+    <!-- Initial Datalayer -->
+    <script>
+        window.dataLayer.push({
+            'user': {
+                'id': '12345',
+                'tipe': 'internal'
+            },
+            'page': {
+                'type': 'thankyou',
+                'category': 'Contacs'
+            }
+        });
+    </script>
+
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
                 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -15,6 +43,20 @@
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
         })(window,document,'script','dataLayer','GTM-NVZLHD4');</script>
     <!-- End Google Tag Manager -->
+
+    <!-- Lead Submit Event -->
+    <script>
+        window.dataLayer.push({
+            'event': 'lead_submit'
+            'lead': {
+                'id': 'XYZ',
+                'type': 'contact'
+                'value': 100
+            },
+            _clear: true
+        });
+    </script>
+
 
     <!-- Meta Pixel Code -->
     <script>
