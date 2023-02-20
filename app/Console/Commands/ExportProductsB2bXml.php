@@ -45,7 +45,7 @@ class ExportProductsB2bXml extends Command
 
         foreach ($items as $item) {
             $xml .= '<Product>' . PHP_EOL;
-            $xml .= '<Identifier>' . $item->code . '</Identifier>' . PHP_EOL;
+            $xml .= '<Identifier>' . $item->id . '</Identifier>' . PHP_EOL;
 
             if ($item->brand) {
                 $xml .= '<Manufacturer>'.decode_string($item->brand->name).'</Manufacturer>';
@@ -54,6 +54,7 @@ class ExportProductsB2bXml extends Command
             }
 
             $xml .= '<Name>'.decode_string($item->name).'</Name>';
+            $xml .= '<Code>'.$item->code.'</Code>';
             $xml .= '<Product_url>'.route('items.show', $item->url).'</Product_url>';
             $xml .= '<Price>'.$item->getFinalPrice().'</Price>';
             $xml .= '<Category>'.$item->getCategoryForExport().'</Category>';
