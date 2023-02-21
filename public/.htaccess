@@ -134,16 +134,15 @@ allow from all
 
 deny from 162.55.85.217
 
-RewriteCond %{HTTP_HOST} ^bicycles\.maxauto24\.com$ [OR]
-RewriteCond %{HTTP_HOST} ^www\.bicycles\.maxauto24\.com$
-RewriteRule ^/?$ "https\:\/\/maxauto24\.com\/" [R=301,L]
-RewriteCond %{HTTP_HOST} ^jeeps\.maxauto24\.com$ [OR]
-RewriteCond %{HTTP_HOST} ^www\.jeeps\.maxauto24\.com$
-RewriteRule ^/?$ "http\:\/\/maxauto24\.com\/" [R=301,L]
-RewriteCond %{HTTP_HOST} ^motorcycle\.maxauto24\.com$ [OR]
-RewriteCond %{HTTP_HOST} ^www\.motorcycle\.maxauto24\.com$
-RewriteRule ^/?$ "https\:\/\/maxauto24\.com\/" [R=301,L]
-RewriteCond %{HTTP_HOST} ^truck\.maxauto24\.com$ [OR]
-RewriteCond %{HTTP_HOST} ^www\.truck\.maxauto24\.com$
-RewriteRule ^/?$ "https\:\/\/maxauto24\.com\/" [R=301,L]
-
+RewriteCond %{HTTP_HOST} ^bicycles.maxauto24.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www.bicycles.maxauto24.com$
+RewriteRule ^(.*)$ https://maxauto24.com/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^jeeps.maxauto24.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www.jeeps.maxauto24.com$
+RewriteRule ^(.*)$ https://maxauto24.com/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^motorcycle.maxauto24.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www.motorcycle.maxauto24.com$
+RewriteRule ^(.*)$ https://maxauto24.com/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^truck.maxauto24.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www.truck.maxauto24.com$
+RewriteRule ^(.*)$ https://maxauto24.com/$1 [R=301,L]
