@@ -12,20 +12,20 @@
         @if(in_array($order->payment, array(1,2,3)))
         window.dataLayer = window.dataLayer || [];
         dataLayer.push({
-            'event': 'purchase',
-            'ecommerce': {
-                'transaction_id': '{{ $order->number }}',
-                'currency': 'BGN',
-                'value': {{ $order->getProductsTotal() }},
-                'items': [
+            even: 'purchase',
+            ecommerce: {
+                transaction_id: '{{ $order->number }}',
+                currency: 'BGN',
+                value: {{ $order->getProductsTotal() }},
+                items: [
                     @foreach($order->itemsRelation as $orderItem)
                         {
-                            'item_id': "{{ $orderItem->itemRelation->code ?? $orderItem->item }}",
-                            'item_name': "{{ $orderItem->getItemName() }}",
-                            'index': {{ $loop->index }},
-                            'price': {{ number_format($orderItem->price, 2) }},
-                            'quantity': {{ $orderItem->quantity }},
-                            'item_category': '{{ $orderItem->itemRelation->getCategoryNames() }}',
+                            item_id: "{{ $orderItem->itemRelation->code ?? $orderItem->item }}",
+                            item_name: "{{ $orderItem->getItemName() }}",
+                            index: {{ $loop->index }},
+                            price: {{ number_format($orderItem->price, 2) }},
+                            quantity: {{ $orderItem->quantity }},
+                            item_category: '{{ $orderItem->itemRelation->getCategoryNames() }}',
                         },
                     @endforeach
                 ]
