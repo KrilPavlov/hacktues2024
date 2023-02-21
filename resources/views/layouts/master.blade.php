@@ -27,7 +27,7 @@
         window.dataLayer.push({
             'user': {
                 'id': '12345',
-                'tipe': 'internal'
+                'type': 'internal'
             },
             'page': {
                 'type': 'thankyou',
