@@ -12,7 +12,7 @@
         @if(in_array($order->payment, array(1,2,3)))
         window.dataLayer = window.dataLayer || [];
         dataLayer.push({
-            even: 'purchase',
+            event: 'purchase',
             ecommerce: {
                 transaction_id: '{{ $order->number }}',
                 currency: 'BGN',
