@@ -99,8 +99,9 @@ class ProductController extends Controller
         ];
         $brands = Brand::all();
         $types = Type::all();
+        $categories = Category::published()->get();
 
-        return view('admin.items.edit', compact("item", "statuses", "brands", "types"));
+        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories"));
     }
 
     public function update(Request $request, $item)
@@ -109,11 +110,7 @@ class ProductController extends Controller
 
         dd($request->all());
 
-        $item->name = $request->name;
-        $item->code = $request->code;
-        $item->ean = $request->ean;
-        $item->s_code = $request->s_code;
-        $item->save();
+        $this->itemService->update($request->all(), $item);
     }
 
     public function updatePrice(Request $request, $item)
