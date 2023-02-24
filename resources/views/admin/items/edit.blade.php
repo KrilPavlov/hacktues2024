@@ -37,12 +37,6 @@
                             <option value="{{ $key }}" {{ $item->status == $key ? 'selected' : '' }}>{{ $value }}</option>
                         @endforeach
                     </select>
-                    <!--begin::Datepicker-->
-                    <div class="d-none mt-10">
-                        <label for="kt_ecommerce_add_product_status_datepicker" class="form-label">Select publishing date and time</label>
-                        <input class="form-control" id="kt_ecommerce_add_product_status_datepicker" placeholder="Pick date &amp; time" />
-                    </div>
-                    <!--end::Datepicker-->
                 </div>
                 <!--end::Card body-->
             </div>
@@ -60,19 +54,20 @@
                 <!--end::Card header-->
                 <!--begin::Card body-->
                 <div class="card-body pt-0">
-                    <!--begin::Input group-->
-                    <!--begin::Label-->
-                    <label class="form-label">Категории</label>
-                    <!--end::Label-->
-                    <!--begin::Select2-->
-                    <select class="form-select mb-2" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
+                    <label class="form-label">Съвместимост</label>
+                    <select class="form-select mb-2" name="type" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
                         <option></option>
                         @foreach($types as $type)
-                            <option value="Computers">{{ $type->name }}</option>
+                            <option value="{{ $type->id }}">{{ $type->name }}</option>
                         @endforeach
                     </select>
-                    <!--end::Select2-->
-                    <!--end::Input group-->
+                    <label class="form-label">Категории</label>
+                    <select class="form-select mb-2" name="category" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
+                        <option></option>
+                        @foreach($categories as $category)
+                            <option value="{{ $category->id }}">{{ $category->getTreeName() }}</option>
+                        @endforeach
+                    </select>
                     <label class="form-label">Производител</label>
                     <select class="form-select mb-2" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
                         <option></option>
@@ -80,7 +75,7 @@
                         <option value="{{ $brand->id }}">{{ $brand->name }}</option>
                         @endforeach
                     </select>
-                    <!--end::Select2-->
+
                 </div>
                 <!--end::Card body-->
             </div>
@@ -150,6 +145,18 @@
                                                 Допълнителен код
                                             </div>
                                             <input type="text" name="s_code" class="form-control" value="{{ $item->s_code }}" />
+                                        </div>
+                                        <div class="fv-row w-100 flex-md-root">
+                                            <div class="required form-label">
+                                                Количество
+                                            </div>
+                                            <input type="number" name="quantity" class="form-control" value="{{ $item->quantity }}" />
+                                        </div>
+                                        <div class="fv-row w-100 flex-md-root">
+                                            <div class="form-label">
+                                                Тегло
+                                            </div>
+                                            <input type="number" step="0.01" name="weight" class="form-control" value="{{ $item->weight }}" />
                                         </div>
                                     </div>
                                 </div>
@@ -268,6 +275,60 @@
                             <!--end::Card header-->
                         </div>
                         <!--end::Pricing-->
+                        <!--begin::General options-->
+                        <div class="card card-flush py-4">
+                            <!--begin::Card header-->
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <h2>SEO</h2>
+                                </div>
+                            </div>
+                            <!--end::Card header-->
+                            <!--begin::Card body-->
+                            <div class="card-body pt-0">
+                                <!--begin::Input group-->
+                                <div class="mb-10 fv-row">
+                                    <label class="form-label">SEO заглавие</label>
+                                    <input type="text" name="seot" class="form-control mb-2" value="{{ $item->seot }}" />
+
+                                    <label class="form-label">SEO описание</label>
+                                    <textarea name="seod" class="form-control mb-2">{{ $item->seod }}</textarea>
+
+                                    <label class="form-label">SEO ключови думи</label>
+                                    <input type="text" name="seok" class="form-control mb-2" value="{{ $item->seok }}" />
+                                    <!--end::Input-->
+<!--                                    <div class="d-flex flex-wrap gap-5">
+                                        <div class="fv-row w-100 flex-md-root">
+                                            <div class="required form-label">
+                                                Код
+                                            </div>
+                                            <input type="text" name="code" class="form-control" value="{{ $item->code }}" />
+                                        </div>
+                                        <div class="fv-row w-100 flex-md-root">
+                                            <div class="form-label">
+                                                EAN
+                                            </div>
+                                            <input type="text" name="ean" class="form-control" value="{{ $item->ean }}" />
+                                        </div>
+                                        <div class="fv-row w-100 flex-md-root">
+                                            <div class="form-label">
+                                                Допълнителен код
+                                            </div>
+                                            <input type="text" name="s_code" class="form-control" value="{{ $item->s_code }}" />
+                                        </div>
+                                        <div class="fv-row w-100 flex-md-root">
+                                            <div class="form-label">
+                                                Тегло
+                                            </div>
+                                            <input type="number" step="0.01" name="weight" class="form-control" value="{{ $item->weight }}" />
+                                        </div>
+                                    </div>-->
+                                </div>
+                                <!--end::Input group-->
+                            </div>
+                            <!--end::Card header-->
+                        </div>
+                        <!--end::General options-->
                     </div>
                 </div>
                 <!--end::Tab pane-->

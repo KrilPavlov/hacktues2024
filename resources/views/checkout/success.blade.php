@@ -31,7 +31,81 @@
                 ]
             }
         });
+
+        dataLayer.push({
+            'ecommerce': {
+                'currencyCode': 'BGN',
+                'purchase': {
+                    'actionField': {
+                        'id': '{{ $order->id }}',
+                        'revenue': '{{ number_format($order->amount, 2) }}'
+                    },
+                    'products': [
+                        @foreach($order->itemsRelation as $orderItem)
+                            @if($loop->last)
+                                {
+                                    'name': '{{ $orderItem->getItemName() }}',
+                                    'id': '{{ $orderItem->itemRelation->code ?? $orderItem->item }}',
+                                    'price': '{{ number_format($orderItem->price, 2) }}',
+                                    'category': '{{ $orderItem->itemRelation->getCategoryNames() }}',
+                                    'quantity': {{ $orderItem->quantity }}
+                                }
+                            @else
+                                {
+                                    'name': '{{ $orderItem->getItemName() }}',
+                                    'id': '{{ $orderItem->itemRelation->code ?? $orderItem->item }}',
+                                    'price': '{{ number_format($orderItem->price, 2) }}',
+                                    'category': '{{ $orderItem->itemRelation->getCategoryNames() }}',
+                                    'quantity': {{ $orderItem->quantity }}
+                                },
+                            @endif
+                        @endforeach
+                    ]
+                },
+                'event': 'gtm-ee-event',
+                'gtm-ee-event-category': 'Enhanced Ecommerce',
+                'gtm-ee-event-action': 'Purchase',
+                'gtm-ee-event-non-interaction': 'False'
+            }
+        })
         @endif
+
+        gtag('event','purchase', {
+            'value': {{ $order->getProductsTotal() }},
+            'items': [
+                @foreach($order->itemsRelation as $orderItem)
+                    @if($loop->last)
+                        {
+                        'id': {{ $orderItem->item }},
+                        'google_business_vertical': 'custom'
+                    }
+                    @else
+                    {
+                        'id': {{ $orderItem->item }},
+                        'google_business_vertical': 'custom'
+                    },
+                    @endif
+                @endforeach
+            ]
+        });
+
+        gtag("event", "purchase", {
+            transaction_id: "{{ $order->number }}",
+            value: {{ $order->getProductsTotal() }},
+            currency: "BGN",
+            items: [
+            @foreach($order->itemsRelation as $orderItem)
+                {
+                    item_id: "{{ $orderItem->itemRelation->code ?? $orderItem->item }}",
+                    item_name: "{{ $orderItem->getItemName() }}",
+                    index: {{ $loop->index }},
+                    price: {{ number_format($orderItem->price, 2) }},
+                    quantity: {{ $orderItem->quantity }},
+                    item_category: '{{ $orderItem->itemRelation->getCategoryNames() }}',
+                },
+            @endforeach
+            ]
+        });
 
     </script>
 @endpush

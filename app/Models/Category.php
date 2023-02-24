@@ -83,4 +83,9 @@ class Category extends Model
 
         return $parents->reverse();
     }
+
+    public function getTreeName()
+    {
+        return $this->getParents()->implode('name', ' > ');
+    }
 }
