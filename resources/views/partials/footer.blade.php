@@ -100,7 +100,7 @@
                 <p>Доставяме с:</p><span class="googleplay clever-link" data-link="//www.speedy.bg">Speedy</span><span class="appstore clever-link" data-link="//www.econt.com">EKONT</span>
             </div>
             <div class="copyright">
-                <strong><span itemprop="copyrightYear">2022</span> © <span itemprop="copyrightHolder" itemscope="" itemtype="http://schema.org/Organization"><span itemprop="name">MaxAuto24</span></span></strong>Всички права запазени. <em>BG126622996</em>
+                <strong><span itemprop="copyrightYear">2023</span> © <span itemprop="copyrightHolder" itemscope="" itemtype="http://schema.org/Organization"><span itemprop="name">MaxAuto24</span></span></strong>Всички права запазени. <em>BG126622996</em>
                 <br><span class="website-by">Онлайн магазин от <a href="https://weband.bg" target="_blank">Weband</a> &reg;</span>
             </div>
             <a href="#" rel="noreferrer" target="_blank" class="ssl">Comodo SSL защита на сайта</a>
