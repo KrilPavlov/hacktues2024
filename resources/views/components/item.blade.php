@@ -28,7 +28,13 @@
     @endif
     <div class="price">
         @if(isB2b())
-          <span class="price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
+            @if(Cookie::get('show-discounts') && Auth::user()->percentage)
+                <span class="old-price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
+                <span class="new-price">{{ $item->getFinalPriceB2b(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
+                <p class="saving-m">Вие спестявате: <span>{{ $item->getDifferenceB2b(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span> </p>
+            @else
+                <span class="price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
+            @endif
         @else
 
             @if($item->quantity < 1)

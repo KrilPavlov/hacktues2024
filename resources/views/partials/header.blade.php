@@ -11,6 +11,14 @@
                         @csrf
                         <input type="hidden" name="currency" value="{{ Cookie::get('currency') }}">
                     </form>
+
+                    <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('discount-form').submit();" style="color:#fff!important;">
+                        Отстъпки
+                    </a>
+                    <form action="{{ route('change-discounts') }}" method="POST" id="discount-form" style="display: none;">
+                        @csrf
+                        <input type="hidden" name="show-discounts" value="{{ Cookie::get('show-discounts') }}">
+                    </form>
                 @else
                 <a href="{{ $social['facebook'] }}" rel="nofollow noreferrer noopener" target="_blank">
                     <svg id="facebook-logo" xmlns="http://www.w3.org/2000/svg" width="10.327" height="19.101" viewBox="0 0 10.327 19.101">
