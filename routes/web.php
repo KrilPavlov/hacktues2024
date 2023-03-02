@@ -20,6 +20,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\Data\BrandController;
 use App\Http\Controllers\DeliveryController;
+use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\FavoriteController;
@@ -93,6 +94,7 @@ Route::get('/blog/stranitsa/{page}', [BlogController::class, 'index'])->name('bl
 Route::get('/blog/{blog}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::post('/change-currency', [CurrencyController::class, 'changeCurrency'])->name('change-currency');
+Route::post('/change-discounts', [DiscountController::class, 'changeDiscount'])->name('change-discounts');
 
 /*Route::get('/replacement', function () {
     return view('infoPages.replacement');

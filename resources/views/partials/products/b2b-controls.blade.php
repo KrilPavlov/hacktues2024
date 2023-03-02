@@ -3,8 +3,8 @@
 <div class="rside">
     <span class="sku" itemprop="sku">{{ $item->code }}</span>
     <span class="status">
-                    {!! $item->getStatusBadgeHtml() !!}
-                </span>
+        {!! $item->getStatusBadgeHtml() !!}
+    </span>
     <a class="reviews">
         {!! $item->getRatingHtml(false) !!}
         <br>
@@ -17,8 +17,8 @@
             <input type="hidden" id="promo" value="{{ $item->getFinalPriceB2b(true) }}">
             <meta itemprop="price" content="{{ $item->getFinalPriceB2b(true) }}">
             <span id="p2" class="old">
-                        <p class="line-t d-none"></p>{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}
-                        </span>
+                <p class="line-t d-none"></p>{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}
+            </span>
             <a class="toggle-btn" href="javascript:;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                     <g id="Group_359" data-name="Group 359" transform="translate(-899 -341)">
