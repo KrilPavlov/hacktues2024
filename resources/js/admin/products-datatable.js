@@ -79,6 +79,11 @@ $(document).ready(function() {
                     width: 120
                 },
                 {
+                    data: "promo",
+                    name: "promo",
+                    width: 120
+                },
+                {
                     data: "price",
                     name: "price",
                     width: 120
