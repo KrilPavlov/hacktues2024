@@ -58,6 +58,8 @@ class ProductController extends Controller
                 return 'item-'.$item->id;
             })->editColumn('name', function(Item $item) {
                 return $item->name;
+            })->editColumn('promo', function (Item $item) {
+                return $item->promo ? $item->getPromoPercent().'%' : '0 %';
             })->editColumn('manufacturer', function (Item $item) {
                 return $item->brand ? $item->brand->name : null;
             })->editColumn('price', function(Item $item) {
