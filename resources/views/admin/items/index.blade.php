@@ -30,13 +30,19 @@
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label for="price">Цена</label>
-                                        <input class="form-control" type="number" step="0.01" name="price">
+                                        <input class="form-control" id="price" type="number" step="0.01" name="price">
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="form-group">
-                                        <label for="price">Наличност</label>
-                                        <input class="form-control" type="number" name="quantity">
+                                        <label for="quantity">Наличност</label>
+                                        <input class="form-control" id="quantity" type="number" name="quantity">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="promo">Отстъпка %</label>
+                                        <input class="form-control" id="promo" type="number" name="promo_percent">
                                     </div>
                                 </div>
                                 <div class="col-md-3">
