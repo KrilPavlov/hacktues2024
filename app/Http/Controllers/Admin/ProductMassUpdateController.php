@@ -19,6 +19,14 @@ class ProductMassUpdateController extends Controller
             if ($request->price) {
                 $product->price = $request->price;
             }
+            if ($request->promo_percent) {
+                // calculate percent promotion
+                $divide = round(100 / $request->promo_percent, 2);
+                $promo = round($product->price / $divide, 2);
+                $product->promo = $product->price - $promo;
+                $product->fdate = null;
+                $product->tdate = null;
+            }
             $product->save();
         }
 
