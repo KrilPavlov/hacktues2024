@@ -155,6 +155,7 @@ class CheckoutControllerb2b extends Controller
         if ($deliveryPrice == 0) {
             $order->free_delivery = true;
         }
+        $order->user_agent = $request->header('User-Agent');
         $order->save();
 
         // Insert in orders_history
