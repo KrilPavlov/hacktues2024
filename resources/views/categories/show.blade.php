@@ -23,21 +23,21 @@
 			<span class="count">
 				<ul>
 					<li>
-							<a href="{{ route('home') }}">Начало</a>
+                        <a href="{{ route('home') }}">Начало</a>
 						<p></p>
 					</li>
-							@if($category->type != 1)
-									<li>
-											<a href="{{ route('types.show', $category->typeRelation->url) }}">{{ $category->typeRelation->name }}</a>
-											<p></p>
-									</li>
-							@endif
-							@foreach($category->getParents() as $parent)
-									<li>
-											<a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
-											<p></p>
-									</li>
-							@endforeach
+                        @if($category->type != 1)
+                        <li>
+                                <a href="{{ route('types.show', $category->typeRelation->url) }}">{{ $category->typeRelation->name }}</a>
+                                <p></p>
+                        </li>
+                        @endif
+                        @foreach($category->getParents() as $parent)
+                        <li>
+                                <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
+                                <p></p>
+                        </li>
+                        @endforeach
 					<li>{{ $category->name }}</li>
 				</ul>
 			</span>
@@ -91,83 +91,16 @@
 			<aside id="filters">
 
                 @if($category->children->count())
-				<!-- main category filter -->
-				<div class="h3">Категория</div>
-				<ul id="cat-h" class="height cut category" data-button="morecategories">
-                    @foreach($category->children as $child)
-                        <li><a href="{{ route('categories.show', $child->url) }}">{{ $child->name }}</a></li>
-                    @endforeach
-				</ul>
-				<a id="morecategories" class="more cat" style="display: block;">
-					<p>+</p><span class="show-m-c show">покажи всички</span><span class="hide-m-c">покажи по-малко</span>
-				</a>
+                    @include('partials.category.subcategories-filters')
                 @endif
 
-				<div class="h3">производители</div>
-				<ul id="manu-cat" class="height cut manu" data-button="moremanufacturer">
-					@foreach($manufacturers as $manufacturer)
-					<li>
-                        @if(in_array($category->url, config('smart-filters.manufacturer')))
-                            @if(empty($filterManufacturers))
-                                <a href="{{ route('categories.show.manufacturer-filter', ['category' => $category->url, 'manufacturer' => $manufacturer->url]) }}">
-                            @endif
-                            @include('components.category.manufacturer-smart-filter')
-                            @if(empty($filterManufacturers))
-                                </a>
-                            @endif
-                        @elseif(in_array($category->url, config('smart-filters.manufacturer-brand')))
-                            @include('components.category.manufacturer-brand-smart-filter')
-                        @elseif(in_array($category->url, config('smart-filters.brand-visko')))
-                            @include('components.category.brand-viskozitet-smart-filter')
-                        @else
-                            @include('components.category.manufacturer-filter')
-                        @endif
-                    @endforeach
-				</ul>
-				<a id="moremanufacturer" class="more cat" style="display: block;">
-                <p>+</p><span class="show-ma-b show">покажи всички</span><span class="hide-ma-b">покажи по-малко</span>
-				</a>
+				@include('partials.category.manufacturer-filters')
+
 				@if($brands->count())
-				<div class="h3">Марка</div>
-				<ul id="brand-cat" class="height cut brands" data-button="morebrands">
-					@foreach($brands as $brand)
-					<li>
-                        @if(in_array($category->url, config('smart-filters.brand')))
-                            @if(empty($filterBrands))
-                                <a href="{{ route('categories.show.brand-filter', ['category' => $category->url, 'brand' => $brand->url]) }}">
-                            @endif
-                            @include('components.category.brand-smart-filter')
-                            @if(empty($filterBrands))
-                                </a>
-                            @endif
-                        @elseif(in_array($category->url, config('smart-filters.manufacturer-brand')))
-                            @include('components.category.brand-manufacturer-smart-filter')
-                        @else
-                            @include('components.category.brand-filter')
-                        @endif
-					</li>
-					@endforeach
-				</ul>
-				<a id="morebrands" class="more cat" style="display: block;">
-					<p>+</p><span class="show-m-b show">покажи всички</span><span class="hide-m-b">покажи по-малко</span>
-				</a>
+                    @include('partials.category.brands-filters')
 				@endif
 				@if($models->count())
-				<div class="h3">Модел</div>
-				<ul class="height cut models" data-button="moremodels">
-					@foreach($models as $model)
-					<li>
-						<div class="checkbox">
-							<input type="checkbox" {{ in_array($model->id, $filterModels) ? 'checked' : '' }} id="m{{ $model->id }}" name="model" value="{{ $model->id }}">
-							<label id="checkbox" for="m{{ $model->id }}"></label>
-						</div>
-						<label class="txt" for="m{{ $model->id }}">{{ $model->name }}</label>
-					</li>
-					@endforeach
-				</ul>
-				<a id="moremodels" class="more" style="display: block;">
-					<p>+</p><span class="show-m-m show">покажи всички</span><span class="hide-m-m">покажи по-малко</span>
-				</a>
+                    @include('partials.category.models-filters')
 				@endif
 				@foreach($additionalFilters as $filterName => $additionalFilterValues)
 				<div class="h3">{{ $filterName }}</div>
