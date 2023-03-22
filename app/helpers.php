@@ -213,3 +213,13 @@ function getFree() {
 
     return 0;
 }
+
+function getItemVisibility() {
+    if (isB2b()) {
+        // All and b2b
+        return [0, 2];
+    }
+
+    // All and maxauto
+    return [0, 1];
+}

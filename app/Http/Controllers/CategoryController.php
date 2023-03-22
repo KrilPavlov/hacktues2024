@@ -122,7 +122,7 @@ class CategoryController extends Controller
             ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
             ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
             ->where('published', 1)
-            ->whereIn('visibility', [0, 1])
+            ->whereIn('visibility', getItemVisibility())
             ->get(['manufacturer', 'id', 'total']);
         $allItemIds = $allItems->pluck('id')->toArray();
 
