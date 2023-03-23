@@ -16,7 +16,7 @@ class ProductMassUpdateController extends Controller
             if ($request->quantity) {
                 $product->quantity = $request->quantity;
             }
-            if ($request->price) {
+            if ($request->price && !$request->price_change) {
                 $product->price = $request->price;
             }
             if ($request->promo_percent) {
@@ -27,6 +27,22 @@ class ProductMassUpdateController extends Controller
                 $product->fdate = null;
                 $product->tdate = null;
             }
+            if ($request->price_change_mode && $request->price_change_method && $request->price_change_amount) {
+                if ($request->price_change_method == 'percent') {
+                    if ($request->price_change_mode == '+') {
+                        $product->price = addPercent($product->price, $request->price_change_amount);
+                    } else if ($request->price_change_mode == '-') {
+                        $product->price = removePercent($product->price, $request->price_change_amount);
+                    }
+                } else if ($request->price_change_method == 'amount') {
+                    if ($request->price_change_mode == '+') {
+                        $product->price += $request->price_change_amount;
+                    } else if ($request->price_change_mode == '-') {
+                        $product->price -= $request->price_change_amount;
+                    }
+                }
+            }
+
             $product->save();
         }
 
