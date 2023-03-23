@@ -69,11 +69,22 @@ function priceFormat($price) {
 }
 
 function removePercent($price, $percent) {
+    if ($percent == 0 || $percent > 100) {
+        return $price;
+    }
+
+    return priceFormat($price * ((100 - $percent) / 100));
+}
+
+function addPercent($price, $percent) {
     if ($percent == 0) {
         return $price;
     }
 
-    return $price * ((100 - $percent) / 100);
+    $divider = 100 / $percent;
+    $priceToAdd = $price / $divider;
+
+    return priceFormat($price + priceFormat($priceToAdd));
 }
 
 function isB2b() {
