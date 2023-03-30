@@ -18,7 +18,7 @@ class HomeController extends Controller
         $banners = collect([]);
 
         if (isB2b()) {
-            $banners = BannerB2b::orderBy('position')->get();
+            $banners = BannerB2b::active()->orderBy('position')->get();
             $homeBanners = HomeBannerB2b::orderBy('position')->get();
         } else {
             $homeBanners = HomeBanner::orderBy('position')->get();

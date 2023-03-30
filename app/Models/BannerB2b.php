@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,6 +12,11 @@ class BannerB2b extends Model
 
     protected $connection = 'b2b_admin';
     protected $table = 'banners';
+
+    public function scopeActive(Builder $query): void
+    {
+        $query->where('active', true);
+    }
 
     // Helper functions
     public function getImagePath()
