@@ -555,6 +555,19 @@ class Item extends Model
     public function canOrderSingle()
     {
         if (isB2b()) {
+            // Warehouse 1 - dimitrovgrad, Warehouse 9 - sofiq
+            if (Auth::user()->operatorRelation) {
+                if (Auth::user()->operatorRelation->warehouse == 1) {
+                    if ($this->warehouse_1_status == 1) {
+                        return false;
+                    }
+                } else if (Auth::user()->operatorRelation->warehouse == 2) {
+                    if ($this->warehouse_9_status == 1) {
+                        return false;
+                    }
+                }
+            }
+
             if ($this->station == 1) {
                 return false;
             }
