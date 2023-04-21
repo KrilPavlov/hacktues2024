@@ -181,7 +181,7 @@
     @php $av = $item->getWarehousesAvailability(); @endphp
     @if($av)
     <div class="mt-4">
-        <p style="font-size: 14px;">Налично в: <strong>{{ implode(', ', $av) }}</strong></p>
+        <p style="font-size: 14px;">Налично в: <strong style="font-family: 'OpenSansBold'">{{ implode(', ', $av) }}</strong></p>
     </div>
     @endif
 </div>
