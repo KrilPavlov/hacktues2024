@@ -676,8 +676,6 @@ const checkout_cart = new Vue({
             })
         },
         submitForm: function() {
-            // TODO check for delivery price
-            // TODO check for response from delivery API
             if (!this.delivery_price) {
                 this.$toastr.Add({
                     name: 'delivery_price_missing',
