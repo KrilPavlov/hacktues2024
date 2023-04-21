@@ -81,11 +81,11 @@
         @endforeach
     @endif
     <span id="result" :class="{error: errorTypes}">
-                    <template v-if="errorTypes">
-                        <img src="{{ asset('images/error.png') }}" width="18px" height="16px" alt="Грешка: ">
-                        Моля, отстранете възникналите грешки!
-                    </template>
-                </span>
+        <template v-if="errorTypes">
+            <img src="{{ asset('images/error.png') }}" width="18px" height="16px" alt="Грешка: ">
+            Моля, отстранете възникналите грешки!
+        </template>
+    </span>
     <div class="action">
         @if($item->canOrder())
             <p>К-во</p>
