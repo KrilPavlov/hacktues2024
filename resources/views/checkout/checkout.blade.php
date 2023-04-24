@@ -14,8 +14,8 @@
     <script>
         $(document).ready(function() {
             $('#submit-form-btn').on('click', function (e) {
+                e.preventDefault();
                 if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '' && $('#delivery-price-input').val() != '') {
-                    e.preventDefault();
                     this.disabled = true;
                     this.form.submit();
                     $(this).addClass('disabled');
@@ -23,8 +23,9 @@
                 }
             });
             $('#submit-form-btn-mobile').on('click', function (e) {
+                e.preventDefault();
                 if($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '' && $('#delivery-price-input').val() != '') {
-                    e.preventDefault();
+                    console.log($('#delivery-price-input').val())
                     this.disabled = true;
                     this.form.submit();
                     $(this).addClass('disabled');
@@ -329,7 +330,7 @@
                             <input type="checkbox" name="privacy_policy_accept" id="privacy-policy-m">
                             <label for="privacy-policy-m">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
                         </div>
-                        <button class="primary-btn" type="submit" id="submit-form-btn-mobile">
+                        <button class="primary-btn" type="submit" id="submit-form-btn-mobile" @click.prevent="submitForm()">
                             Финализирай поръчката
                             <div id="loadingSpinnerMobile" class="d-none">
                                 &nbsp;
