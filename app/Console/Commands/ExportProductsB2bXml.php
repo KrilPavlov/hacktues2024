@@ -12,7 +12,7 @@ class ExportProductsB2bXml extends Command
      *
      * @var string
      */
-    protected $signature = 'generate:products-export-b2b-xml';
+    protected $signature = 'generate:products-export-b2b-xml {--warehouse=}';
 
     /**
      * The console command description.
@@ -38,7 +38,15 @@ class ExportProductsB2bXml extends Command
      */
     public function handle()
     {
+        $warehouse = $this->option('warehouse');
+
         $items = Item::withoutGlobalScopes()->published()->whereIn('visibility', [0,2])->where('qty', '>', 0)->get();
+
+        if ($warehouse) {
+            $items = $items->filter(function ($item) use ($warehouse) {
+                    return $item->isAvailableInWarehouse($warehouse);
+                });
+        }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
         $xml .= '<Products>' . PHP_EOL;
@@ -71,6 +79,10 @@ class ExportProductsB2bXml extends Command
 
         $xml .= '</Products>';
 
-        file_put_contents(public_path('b2b-export.xml'), $xml);
+        if ($warehouse) {
+            file_put_contents(public_path('b2b-export-warehouse-'.$warehouse.'.xml'), $xml);
+        } else {
+            file_put_contents(public_path('b2b-export.xml'), $xml);
+        }
     }
 }

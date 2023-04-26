@@ -654,4 +654,19 @@ class Item extends Model
 
         return false;
     }
+
+    public function isAvailableInWarehouse($warehouse)
+    {
+        if ($warehouse == 1) {
+            if ($this->warehouse_1_status == 1) {
+                return false;
+            }
+        } else if ($warehouse == 2) {
+            if ($this->warehouse_9_status == 1) {
+                return false;
+            }
+        }
+
+        return $this->qty > 0;
+    }
 }

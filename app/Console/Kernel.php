@@ -30,6 +30,8 @@ class Kernel extends ConsoleKernel
         $schedule->command('generate:sitemap-items-images')->dailyAt('01:00');
         $schedule->command('generate:products-export-xml')->dailyAt('02:00');
         $schedule->command('generate:products-export-b2b-xml')->dailyAt('03:00');
+        $schedule->command('generate:products-export-b2b-xml --warehouse=1')->dailyAt('04:00');
+        $schedule->command('generate:products-export-b2b-xml --warehouse=2')->dailyAt('05:00');
         $schedule->command('queue:work --tries=3 --stop-when-empty --timeout=200')->everyMinute()->withoutOverlapping();
     }
 
