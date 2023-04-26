@@ -661,7 +661,7 @@ class Item extends Model
             if ($this->warehouse_1_status == 1) {
                 return false;
             }
-        } else if ($warehouse == 2) {
+        } else if ($warehouse == 9) {
             if ($this->warehouse_9_status == 1) {
                 return false;
             }
