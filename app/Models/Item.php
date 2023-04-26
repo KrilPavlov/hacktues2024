@@ -657,13 +657,27 @@ class Item extends Model
 
     public function isAvailableInWarehouse($warehouse)
     {
+        $warehouseInfo = unserialize($this->warehouse);
+
         if ($warehouse == 1) {
             if ($this->warehouse_1_status == 1) {
                 return false;
             }
+
+            if (!empty($warehouseInfo)) {
+                if (array_key_exists('СКЛАД 1', $warehouseInfo)) {
+                    return $warehouseInfo['СКЛАД 1'] > 0;
+                }
+            }
         } else if ($warehouse == 9) {
             if ($this->warehouse_9_status == 1) {
                 return false;
+            }
+
+            if (!empty($warehouseInfo)) {
+                if (array_key_exists('СКЛАД 9  СОФИЯ"', $warehouseInfo)) {
+                    return $warehouseInfo['СКЛАД 9  СОФИЯ"'] > 0;
+                }
             }
         }
 
