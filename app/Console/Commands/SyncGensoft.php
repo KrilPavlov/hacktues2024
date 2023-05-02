@@ -57,7 +57,7 @@ class SyncGensoft extends Command
         if (is_array($products)) {
             // insert into DB
             foreach ($products as $genSoftProduct) {
-                $productsWithCode = Item::where('sync_gensoft', 1)->where('code', $genSoftProduct['Code'])->get();
+                $productsWithCode = Item::withoutGlobalScopes()->where('sync_gensoft', 1)->where('code', $genSoftProduct['Code'])->get();
 
                 if ($productsWithCode) {
                     foreach ($productsWithCode as $product) {
