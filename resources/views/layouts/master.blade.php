@@ -265,7 +265,47 @@
  ]
 }
 </script>
-<div id="fb-root"></div>
+
+@if(!isB2b())
+    <!-- Messenger Chat Plugin Code -->
+    <div id="fb-root"></div>
+
+    <!-- Your Chat Plugin code -->
+    <div id="fb-customer-chat" class="fb-customerchat">
+    </div>
+
+    <script>
+        var chatbox = document.getElementById('fb-customer-chat');
+        chatbox.setAttribute("page_id", "1079397702104446");
+        chatbox.setAttribute("attribution", "biz_inbox");
+    </script>
+
+    <!-- Your SDK code -->
+    <script>
+        $(document).ready(function() {
+            setTimeout(loadFb, 5000)
+
+            function loadFb() {
+                window.fbAsyncInit = function() {
+                    FB.init({
+                        xfbml            : true,
+                        version          : 'v16.0'
+                    });
+                };
+
+                (function(d, s, id) {
+                    var js, fjs = d.getElementsByTagName(s)[0];
+                    if (d.getElementById(id)) return;
+                    js = d.createElement(s); js.id = id;
+                    js.src = 'https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js';
+                    fjs.parentNode.insertBefore(js, fjs);
+                }(document, 'script', 'facebook-jssdk'));
+            }
+        })
+
+    </script>
+@endif
+
     @include('partials.header')
 
     @yield('content')
@@ -324,35 +364,6 @@
         else window.addEventListener("load", loadDeferredStyles);
     </script>
 
-    @if(isOpen() && !isB2b())
-        <div class="fb-customerchat" attribution="setup_tool" page_id="1079397702104446" theme_color="#c30027" logged_in_greeting="Здравей, можем ли да ти помогнем?" logged_out_greeting="Здравей, ще отговорим на всичките ти въпроси, задай ги сега?" greeting_dialog_display="hide"></div>
-    @endif
-    @if(!isB2b())
-    <script>
-        $(document).ready(function() {
-            setTimeout(loadFb, 5000)
-
-            function loadFb() {
-                window.fbAsyncInit = function(){
-                    FB.init({ appId : "570833946803966", cookie : true, xfbml : true, version : "v5.0" });
-                    FB.AppEvents.logPageView();
-                };
-
-                (function(d, s, id){
-                    var js, fjs = d.getElementsByTagName(s)[0];
-                    if (d.getElementById(id)) {return;}
-                    js = d.createElement(s); js.id = id;
-                    js.src = "https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js";
-                    js.async = true;
-                    fjs.parentNode.insertBefore(js, fjs);
-                }(document, "script", "facebook-jssdk"));
-
-                // console.log('load fb')
-            }
-        })
-
-    </script>
-    @endif
     @if(isB2b())
         <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
