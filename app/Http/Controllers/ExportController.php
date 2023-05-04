@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\GoogleAdsExport;
 use App\Models\Item;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ExportController extends Controller
 {
@@ -29,6 +31,6 @@ class ExportController extends Controller
 
     public function googleads()
     {
-
+        return Excel::download(new GoogleAdsExport, 'google_ads.csv', \Maatwebsite\Excel\Excel::CSV);
     }
 }

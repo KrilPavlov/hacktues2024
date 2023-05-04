@@ -70,7 +70,8 @@ Route::get('joomla-export/prices', [JoomlaExportController::class, 'prices']);
 Route::get('/facebook', [ExportController::class, 'facebook']);
 //Route::get('/export.php', [ExportController::class, 'index']);
 /*Route::get('/facebook.php', [ExportController::class, 'facebook']);
-Route::get('/googleads.php', [ExportController::class, 'googleads']);*/
+*/
+Route::get('/googleads', [ExportController::class, 'googleads']);
 Route::get('/savmestimost', [CompatabilityController::class, 'index'])->name('compatibility');
 Route::get('/savmestimost/{brand}', [CompatabilityController::class, 'brand'])->name('compatibility.brand');
 Route::get('/savmestimost/{brand}/stranitsa/{page}', [CompatabilityController::class, 'brand'])->name('compatibility.brand.page');

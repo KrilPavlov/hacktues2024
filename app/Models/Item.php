@@ -683,4 +683,18 @@ class Item extends Model
 
         return $this->qty > 0;
     }
+
+    public function getBrandName()
+    {
+        if ($this->brand) {
+            return $this->brand->name;
+        }
+
+        return '';
+    }
+
+    public function getFirstCategory()
+    {
+        return $this->categories->first();
+    }
 }
