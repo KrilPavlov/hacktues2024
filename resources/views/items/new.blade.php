@@ -43,21 +43,7 @@
 				    </a>
                     @endif
 
-				<div class="h3">производители</div>
-				<ul class="height" data-button="moremanufacturer">
-					@foreach($manufacturers as $manufacturer)
-                        <li>
-						<div class="checkbox">
-							<input type="checkbox" id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}">
-							<label id="checkbox" for="m{{ $manufacturer->id }}"></label>
-						</div>
-						<label class="txt" for="m{{ $manufacturer->id }}">{{ $manufacturer->name }}</label>
-					</li>
-                    @endforeach
-				</ul>
-				<a id="moremanufacturer" class="more" style="display: none;">
-					<p>+</p>покажи всички
-				</a>
+                @include('partials.category.manufacturer-filters')
 				@if($brands->count())
                         <div class="h3">Марка</div>
                         <ul class="height cut brands" data-button="morebrands">
