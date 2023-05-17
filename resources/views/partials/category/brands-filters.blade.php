@@ -2,7 +2,7 @@
 <ul id="brand-cat" class="height cut brands" data-button="morebrands">
     @foreach($brands as $brand)
         <li>
-            @if(in_array($category->url, config('smart-filters.brand')))
+            @if(isset($category) && in_array($category->url, config('smart-filters.brand')))
                 @if(empty($filterBrands))
                     <a href="{{ route('categories.show.brand-filter', ['category' => $category->url, 'brand' => $brand->url]) }}">
                         @endif
@@ -10,7 +10,7 @@
                         @if(empty($filterBrands))
                     </a>
                 @endif
-            @elseif(in_array($category->url, config('smart-filters.manufacturer-brand')))
+            @elseif(isset($category) && in_array($category->url, config('smart-filters.manufacturer-brand')))
                 @include('components.category.brand-manufacturer-smart-filter')
             @else
                 @include('components.category.brand-filter')
