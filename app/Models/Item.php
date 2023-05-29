@@ -607,6 +607,10 @@ class Item extends Model
             $warehouses->push(Warehouse::find(2));
         }
 
+        if ($this->warehouse_plovdiv_status != 1) {
+            $warehouses->push(Warehouse::find(3));
+        }
+
         if ($warehouses->count()) {
             $warehouse = unserialize($this->warehouse);
 

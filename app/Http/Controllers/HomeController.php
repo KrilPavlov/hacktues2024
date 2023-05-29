@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Libraries\Gensoft;
 use App\Models\HomeBanner;
 use App\Models\HomeBannerB2b;
 use App\Models\Setting;
@@ -26,5 +27,17 @@ class HomeController extends Controller
 
 
         return view('home', compact("banners", "mainTitle", "sliders", "homeBanners"));
+    }
+
+    public function test()
+    {
+        // In format - 2020-10-18T22:00:00.000
+        $dateTime = now()->subHours(4);
+        $lastSyncDT = $dateTime->format('Y-m-d') . 'T' . $dateTime->format('H:i:s.000');
+
+        $gensoft = new Gensoft;
+        $products = $gensoft->getProducts($lastSyncDT);
+
+        dd($products[5]);
     }
 }
