@@ -32,10 +32,10 @@
 @include('partials.microdata.auto-parts-store')
 <main id="products-app">
 <section id="hero">
-        <h1 hidden>{{ $mainTitle }}</h1>
-        <div class="container-fluid">
+    <h1 hidden>{{ $mainTitle }}</h1>
+    <div class="container-fluid">
         @if($banners->count() && isB2b())
-            <div class="slider hero"
+            <div class="slider hero">
                 @foreach($banners as $banner)
                     <div>
                         <div class="image-container">
@@ -76,7 +76,8 @@
                 @endforeach
             </div>
         @endif
-    </section>
+    </div>
+</section>
 
     <section id="search-by-car">
         <search-by-car></search-by-car>
