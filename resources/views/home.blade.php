@@ -34,8 +34,8 @@
 <section id="hero">
         <h1 hidden>{{ $mainTitle }}</h1>
         <div class="container-fluid">
-            <div class="slider hero">
-            @if($banners->count() && isB2b())
+        @if($banners->count() && isB2b())
+            <div class="slider hero"
                 @foreach($banners as $banner)
                     <div>
                         <div class="image-container">
@@ -49,12 +49,20 @@
                         </div>
                     </div>
                 @endforeach
-            @else
+            </div>
+        @else
+            <div class="slider hero" id="hero-slider"
+                 data-pagination="{{ $sliderSettings['show_pagination'] }}"
+                 data-arrows="{{ $sliderSettings['show_navigation'] }}"
+                 data-autoplay="{{ $sliderSettings['show_autoplay'] }}"
+                 data-pause-on-hover="{{ $sliderSettings['pause_on_hover'] }}"
+                 data-timeout="{{ $sliderSettings['autoplay_timeout'] }}"
+                 data-slide-speed="{{ $sliderSettings['slide_speed'] }}">
                 @foreach($sliders as $slider)
                     <div>
                         <div class="image-container">
-                            <img class="d-none d-md-block" src="{{ $slider->getImagePath() }}">
-                            <img class="d-block d-md-none" src="{{ $slider->getImageMobilePath() }}">
+                            <img class="d-none d-md-block" src="{{ $slider->getImagePath() }}" alt="{{ $slider->image_alt_text }}">
+                            <img class="d-block d-md-none" src="{{ $slider->getImageMobilePath() }}" alt="{{ $slider->image_alt_text }}">
                         </div>
                         <div class="slogan-cont">
                             @if($slider->text)
@@ -62,12 +70,12 @@
                                     <h2>{{ $slider->text }}</h2>
                                 </div>
                             @endif
-                            <a class="primary-btn white" href="{{ $slider->link }}" {{ $slider->target == 'blank' ? 'target="_blank"' : '' }}>Разгледай</a>
+                            <a class="primary-btn white" href="{{ $slider->url }}">{{ $slider->button_text }}</a>
                         </div>
                     </div>
                 @endforeach
-            @endif
-        </div>
+            </div>
+        @endif
     </section>
 
     <section id="search-by-car">

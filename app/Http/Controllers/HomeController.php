@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Libraries\Gensoft;
 use App\Models\HomeBanner;
 use App\Models\HomeBannerB2b;
+use App\Models\HomeSlider;
+use App\Models\HomeSliderSetting;
 use App\Models\Setting;
 use App\Models\Slider;
 use App\Models\BannerB2b;
@@ -14,7 +16,14 @@ class HomeController extends Controller
     public function index()
     {
         $mainTitle = Setting::where('name', 'main_title')->first()->value;
-        $sliders = Slider::where('published', 1)->where('type', 1)->orderBy('sort')->get();
+        $sliders = HomeSlider::where('published', 1)->orderBy('position')->get();
+
+        $sliderSettingsDb = HomeSliderSetting::all();
+        $sliderSettings = [];
+
+        foreach ($sliderSettingsDb as $sliderSetting) {
+            $sliderSettings[$sliderSetting->key] = $sliderSetting->value;
+        }
 
         $banners = collect([]);
 
@@ -26,7 +35,7 @@ class HomeController extends Controller
         }
 
 
-        return view('home', compact("banners", "mainTitle", "sliders", "homeBanners"));
+        return view('home', compact("banners", "mainTitle", "sliders", "homeBanners", "sliderSettings"));
     }
 
     public function test()

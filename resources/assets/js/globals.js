@@ -451,15 +451,33 @@ $(document).ready(function () {
     dots: true
   });
 
+    let slider_arrows = true
+    let pagination = true
+    let autoplay = true
+    let pause_on_hover = false
+    let slider_timeout = 2000
+    let slider_slide_speed = 400
+
+    if ($('#hero-slider').length != 0) {
+        let slider_arrows = $('#hero-slider').data('arrows') ? true : false
+        let pagination = $('#hero-slider').data('pagination') ? true : false
+        let autoplay = $('#hero-slider').data('autoplay') ? true : false
+        let pause_on_hover = $('#hero-slider').data('pause-on-hover') ? true : false
+        let slider_timeout = $('#hero-slider').data('timeout')
+        let slider_slide_speed = $('#hero-slider').data('slide-speed')
+    }
+
   $('.slider').slick({
     slidesToShow: 1,
     slidesToScroll: 1,
-    arrows: true,
-    speed: 400,
+    arrows: slider_arrows,
+    speed: slider_slide_speed,
     infinite: true,
-    autoplay: true,
+    autoplay: autoplay,
+    autoplaySpeed: slider_timeout,
     fade: true,
-    dots: true,
+    dots: pagination,
+    pauseOnHover: pause_on_hover,
     nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
     prevArrow: '<div class="arrow-con prev"><i class="arrow left"></i> </div>',
   });
