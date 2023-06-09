@@ -32,11 +32,14 @@
                         <span class="menu-section text-muted text-uppercase fs-8 ls-1">Основни</span>
                     </div>
                 </div>
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.products.index'), 'active' => request()->is('amp-admin/products*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.products.index'), 'active' => request()->is('admin/products*')])
                     Продукти
                 @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.banners.index'), 'active' => request()->is('amp-admin/banners*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.banners.index'), 'active' => request()->is('admin/banners*')])
                     Банери
+                @endcomponent
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.sliders.index'), 'active' => request()->is('admin/slider*')])
+                    Слайдър
                 @endcomponent
                 <div class="menu-item">
                     <div class="menu-content">

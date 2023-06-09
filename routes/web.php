@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\Admin\BannerController as AdminBannerController;
+use App\Http\Controllers\Admin\SliderController as AdminSliderController;
+use App\Http\Controllers\Admin\SliderSettingController;
 use App\Http\Controllers\Api\EcontController;
 use App\Http\Controllers\Api\SpeedyController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -243,6 +245,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
 
     Route::resource('banners', AdminBannerController::class);
+    Route::resource('sliders', AdminSliderController::class);
+    Route::post('slider-settings/update', [SliderSettingController::class, 'update'])->name('slider-settings.update');
 });
 
 Route::get('/{type}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show');
@@ -294,5 +298,6 @@ Route::name('data.')->prefix('data')->group(function() {
     Route::get('/models/{brand_model}/years', [BrandController::class, 'getYears']);
     Route::post('/products/datatable', [AdminProductController::class, 'getDatatable'])->name('products.datatable');
     Route::post('/banners', [AdminBannerController::class, 'getDatatable'])->name('banners.datatable');
+    Route::post('/sliders', [AdminSliderController::class, 'getDatatable'])->name('sliders.datatable');
 });
 
