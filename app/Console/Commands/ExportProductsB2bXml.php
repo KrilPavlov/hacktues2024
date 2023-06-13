@@ -43,7 +43,7 @@ class ExportProductsB2bXml extends Command
         $items = Item::withoutGlobalScopes()->published()->whereIn('visibility', [0,2])->where('qty', '>', 0)->get();
 
         if ($warehouse) {
-            $items = $items->filter(function ($item) use ($warehouse) {
+            $items = $items->filter(function (Item $item) use ($warehouse) {
                     return $item->isAvailableInWarehouse($warehouse);
                 });
         }
