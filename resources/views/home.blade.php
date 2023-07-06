@@ -91,9 +91,9 @@
                         <div class="col-cont col-12">
                             <a href="{{ $homeBanner->link }}" target="{{ $homeBanner->target }}">
                                 <!-- Desktop -->
-                                <img class="img-fluid d-none d-md-block" src="{{ $homeBanner->getImagePath() }}" alt="Banner image">
+                                <img class="img-fluid d-none d-md-block" src="{{ $homeBanner->getImagePath() }}" alt="{{ $homeBanner->image_alt_text }}">
                                 <!-- Mobile -->
-                                <img class="img-fluid d-sm-block d-md-none" src="{{ $homeBanner->getImageMobilePath() }}" alt="Banner image">
+                                <img class="img-fluid d-sm-block d-md-none" src="{{ $homeBanner->getImageMobilePath() }}" alt="{{ $homeBanner->mobile_image_alt_text }}">
                             </a>
                         </div>
                     @else
