@@ -459,13 +459,15 @@ $(document).ready(function () {
     let slider_slide_speed = 400
 
     if ($('#hero-slider').length != 0) {
-        let slider_arrows = $('#hero-slider').data('arrows') ? true : false
-        let pagination = $('#hero-slider').data('pagination') ? true : false
-        let autoplay = $('#hero-slider').data('autoplay') ? true : false
-        let pause_on_hover = $('#hero-slider').data('pause-on-hover') ? true : false
-        let slider_timeout = $('#hero-slider').data('timeout')
-        let slider_slide_speed = $('#hero-slider').data('slide-speed')
+        slider_arrows = $('#hero-slider').data('arrows') ? true : false
+        pagination = $('#hero-slider').data('pagination') ? true : false
+        autoplay = $('#hero-slider').data('autoplay') ? true : false
+        pause_on_hover = $('#hero-slider').data('pause-on-hover') ? true : false
+        slider_timeout = $('#hero-slider').data('timeout')
+        slider_slide_speed = $('#hero-slider').data('slide-speed')
     }
+
+    console.log(slider_timeout)
 
   $('.slider').slick({
     slidesToShow: 1,
