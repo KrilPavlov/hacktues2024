@@ -31,7 +31,7 @@ class HomeController extends Controller
             $banners = BannerB2b::active()->orderBy('position')->get();
             $homeBanners = HomeBannerB2b::orderBy('position')->get();
         } else {
-            $homeBanners = HomeBanner::orderBy('position')->get();
+            $homeBanners = HomeBanner::active()->orderBy('position')->get();
         }
 
 

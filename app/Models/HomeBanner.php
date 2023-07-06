@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
@@ -9,6 +10,11 @@ use Illuminate\Support\Facades\Storage;
 class HomeBanner extends Model
 {
     use HasFactory;
+
+    public function scopeActive(Builder $query): void
+    {
+        $query->where('active', true);
+    }
 
     // Helper functions
     public function getImagePath()

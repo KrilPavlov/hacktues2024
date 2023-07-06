@@ -54,6 +54,11 @@
                     @endif
                 </div>
                 <div class="form-group mb-2">
+                    <label for="image_alt_text" class="col-form-label">Снимка - Alt текст</label>
+                    <input type="text" name="image_alt_text" id="image_alt_text" class="form-control" value="{{ old('image_alt_text') ?? $banner->image_alt_text }}">
+                    @error('image_alt_text') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                </div>
+                <div class="form-group mb-2">
                     <label for="image-mobile" class="col-form-label">Снимка (мобилна)<br></label>
                     <input type="file" name="image_mobile" id="image-mobile" class="form-control mb-2">
                     @error('image_mobile') <span class="form-text text-danger">{{ $message }}</span> @enderror
@@ -62,6 +67,17 @@
                             <img src="{{ $banner->getImageMobilePath() }}" alt="{{ $banner->title }}" class="img-fluid">
                         </div>
                     @endif
+                </div>
+                <div class="form-group mb-2">
+                    <label for="mobile_image_alt_text" class="col-form-label">Снимка (мобилна) - Alt текст</label>
+                    <input name="mobile_image_alt_text" id="mobile_image_alt_text" class="form-control" value="{{ old('mobile_image_alt_text') ?? $banner->mobile_image_alt_text }}">
+                    @error('mobile_image_alt_text') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                </div>
+                <div class="form-check form-switch form-check-custom form-check-solid">
+                    <input class="form-check-input" name="active" type="checkbox" value="1" id="active" {{ $banner->active ? 'checked' : '' }} />
+                    <label class="form-check-label" for="active">
+                        Активен
+                    </label>
                 </div>
             </div>
             <div class="card-footer">

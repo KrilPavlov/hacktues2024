@@ -18,6 +18,8 @@ class BannerService
 
         $banner->name = $data['name'];
         $banner->text = $data['text'];
+        $banner->image_alt_text = $data['image_alt_text'];
+        $banner->mobile_image_alt_text = $data['mobile_image_alt_text'];
         $banner->link = $data['link'];
         $banner->target = $data['target'];
         $banner->position = $data['position'];
@@ -29,6 +31,12 @@ class BannerService
             $banner->image_mobile = $this->saveImage('banner_images', $data['image_mobile']);
         }
 
+        if (array_key_exists('active', $data)) {
+            $banner->active = $data['active'];
+        } else {
+            $banner->active = false;
+        }
+
         $banner->save();
 
         return $banner;
@@ -38,6 +46,8 @@ class BannerService
     {
         $banner->name = $data['name'];
         $banner->text = $data['text'];
+        $banner->image_alt_text = $data['image_alt_text'];
+        $banner->mobile_image_alt_text = $data['mobile_image_alt_text'];
         $banner->link = $data['link'];
         $banner->target = $data['target'];
         $banner->position = $data['position'];
@@ -51,6 +61,11 @@ class BannerService
             $banner->image_mobile = $this->saveImage('banner_images', $data['image_mobile']);
         }
 
+        if (array_key_exists('active', $data)) {
+            $banner->active = $data['active'];
+        } else {
+            $banner->active = false;
+        }
         $banner->save();
 
         return $banner;
