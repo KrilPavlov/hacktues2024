@@ -89,6 +89,11 @@ $(document).ready(function() {
                     width: 120
                 },
                 {
+                    data: "promo_price",
+                    name: "promo_price",
+                    width: 120
+                },
+                {
                     data: "quantity",
                     name: "quantity",
                     width: 120
@@ -197,6 +202,28 @@ $(document).ready(function() {
             data: {
                 _method: 'PUT',
                 price: price
+            }
+        }).done(function(res) {
+            if (res.success) {
+                toastr.success(res.message, {
+                    positionClass: "toastr-top-center"
+                })
+            }
+        }).fail(function() {
+
+        })
+    })
+
+    datatable.on('keyup', '.promo-input', function() {
+        let route = $(this).data('route')
+        let price = $(this).val()
+
+        $.ajax({
+            url: route,
+            method: 'POST',
+            data: {
+                _method: 'PUT',
+                promo: price
             }
         }).done(function(res) {
             if (res.success) {
