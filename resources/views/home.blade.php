@@ -99,7 +99,7 @@
                     @else
                         <div class="col-cont col-lg-6">
                             <a href="{{ $homeBanner->link }}" target="{{ $homeBanner->target }}">
-                                <img class="img-fluid" src="{{ $homeBanner->getImagePath() }}" alt="Banner image">
+                                <img class="img-fluid" src="{{ $homeBanner->getImagePath() }}" alt="{{ $homeBanner->image_alt_text }}">
                             </a>
                         </div>
                     @endif

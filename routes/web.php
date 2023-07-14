@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\Admin\BannerController as AdminBannerController;
+use App\Http\Controllers\Admin\ProductSliderController as AdminProductSliderController;
 use App\Http\Controllers\Admin\SliderController as AdminSliderController;
 use App\Http\Controllers\Admin\SliderSettingController;
 use App\Http\Controllers\Api\EcontController;
@@ -240,11 +241,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('products', AdminProductController::class);
     Route::put('products/{item:id}/price', [AdminProductController::class, 'updatePrice'])->name('products.update-price');
+    Route::put('products/{item:id}/promo', [AdminProductController::class, 'updatePromo'])->name('products.update-promo');
     Route::put('products/{item:id}/quantity', [AdminProductController::class, 'updateQuantity'])->name('products.update-quantity');
     Route::put('/products-mass/update', [AdminProductMassUpdateController::class, 'update'])->name('products-mass.update');
     Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
 
     Route::resource('banners', AdminBannerController::class);
+    Route::resource('product-sliders', AdminProductSliderController::class);
     Route::resource('sliders', AdminSliderController::class);
     Route::post('slider-settings/update', [SliderSettingController::class, 'update'])->name('slider-settings.update');
 });
@@ -299,5 +302,6 @@ Route::name('data.')->prefix('data')->group(function() {
     Route::post('/products/datatable', [AdminProductController::class, 'getDatatable'])->name('products.datatable');
     Route::post('/banners', [AdminBannerController::class, 'getDatatable'])->name('banners.datatable');
     Route::post('/sliders', [AdminSliderController::class, 'getDatatable'])->name('sliders.datatable');
+    Route::post('/product-sliders', [AdminProductSliderController::class, 'getDatatable'])->name('product-sliders.datatable');
 });
 

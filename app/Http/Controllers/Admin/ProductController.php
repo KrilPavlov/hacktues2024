@@ -68,6 +68,12 @@ class ProductController extends Controller
                 $class = 'price-input';
 
                 return view('components.admin.datatables.input', compact("value", "route", "class"));
+            })->addColumn('promo_price', function(Item $item) {
+                $value = $item->promo;
+                $route = route('admin.products.update-promo', $item->id);
+                $class = 'promo-input';
+
+                return view('components.admin.datatables.input', compact("value", "route", "class"));
             })->editColumn('quantity', function(Item $item) {
                 $value = $item->quantity;
                 $route = route('admin.products.update-quantity', $item->id);
@@ -119,6 +125,15 @@ class ProductController extends Controller
     {
         $item = Item::withoutGLobalScopes()->find($item);
         $item->price = $request->price;
+        $item->save();
+
+        return response()->json(['success' => true, 'message' => 'Цената беше редактирана']);
+    }
+
+    public function updatePromo(Request $request, $item)
+    {
+        $item = Item::withoutGLobalScopes()->find($item);
+        $item->promo = $request->promo;
         $item->save();
 
         return response()->json(['success' => true, 'message' => 'Цената беше редактирана']);
