@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Item;
+use App\Http\Resources\Select\Item as ItemResource;
 use App\Models\Status;
 use App\Models\Type;
 use App\Services\Admin\ItemService;
@@ -146,5 +147,16 @@ class ProductController extends Controller
         $item->save();
 
         return response()->json(['success' => true, 'message' => 'Количеството беше редактирано']);
+    }
+
+    public function getSelectData(Request $request)
+    {
+        if ($request->has('q') && $request->q) {
+            $items = Item::select('id', 'name')->where('name', 'like', '%'.$request->q.'%')->get();
+        } else {
+            $items = Item::select('id', 'name')->get();
+        }
+
+        return ItemResource::collection($items);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Libraries\Gensoft;
 use App\Models\HomeBanner;
 use App\Models\HomeBannerB2b;
+use App\Models\HomeProductSlider;
 use App\Models\HomeSlider;
 use App\Models\HomeSliderSetting;
 use App\Models\Setting;
@@ -30,12 +31,13 @@ class HomeController extends Controller
         if (isB2b()) {
             $banners = BannerB2b::active()->orderBy('position')->get();
             $homeBanners = HomeBannerB2b::orderBy('position')->get();
+            $homeProductSliders = [];
         } else {
             $homeBanners = HomeBanner::active()->orderBy('position')->get();
+            $homeProductSliders = HomeProductSlider::active()->orderBy('order')->get();
         }
 
-
-        return view('home', compact("banners", "mainTitle", "sliders", "homeBanners", "sliderSettings"));
+        return view('home', compact("banners", "mainTitle", "sliders", "homeBanners", "sliderSettings", "homeProductSliders"));
     }
 
     public function test()
