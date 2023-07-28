@@ -303,5 +303,6 @@ Route::name('data.')->prefix('data')->group(function() {
     Route::post('/banners', [AdminBannerController::class, 'getDatatable'])->name('banners.datatable');
     Route::post('/sliders', [AdminSliderController::class, 'getDatatable'])->name('sliders.datatable');
     Route::post('/product-sliders', [AdminProductSliderController::class, 'getDatatable'])->name('product-sliders.datatable');
+    Route::post('/products', [AdminProductController::class, 'getSelectData'])->name('products.select-data');
 });
 

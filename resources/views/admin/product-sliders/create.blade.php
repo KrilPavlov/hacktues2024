@@ -7,7 +7,7 @@
     <div class="card shadow-sm">
         <div class="card-header">
             <h3 class="card-title align-items-start flex-column">
-                <span class="card-label fw-bolder fs-3 mb-1">Създай нова страница</span>
+                <span class="card-label fw-bolder fs-3 mb-1">Създай нова слайдър</span>
             </h3>
         </div>
         <form method="POST" action="{{ route('admin.product-sliders.store') }}" enctype="multipart/form-data">
@@ -15,52 +15,46 @@
 
             <div class="card-body">
                 <div class="form-group mb-2">
-                    <label for="name" class="form-label">Име</label>
-                    <input type="text" id="name" class="form-control" name="name" value="{{ old('name') }}" />
-                    @error('name') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                    <label for="title" class="form-label">Име</label>
+                    <input type="text" id="title" class="form-control" name="title" value="{{ old('title') }}" />
+                    @error('title') <span class="form-text text-danger">{{ $message }}</span> @enderror
                 </div>
                 <div class="form-group mb-2">
-                    <label for="link" class="form-label">Линк</label>
-                    <input type="text" id="link" class="form-control" name="link" value="{{ old('link') }}" />
-                    @error('link') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                    <label for="products-count" class="form-label">Брой продукти</label>
+                    <input type="text" id="products-count" class="form-control" name="products_count" value="{{ old('products_count') }}" />
+                    @error('products_count') <span class="form-text text-danger">{{ $message }}</span> @enderror
                 </div>
                 <div class="form-group mb-2">
-                    <label for="target" class="form-label">Отваряне</label>
-                    <select name="target" id="target" class="form-control">
-                        <option value="_self" {{ old('target') == '_self' ? 'selected' : '' }}>В същия прозорец</option>
-                        <option value="_blank" {{ old('target') == '_blank' ? 'selected' : '' }}>В нов прозорец</option>
+                    <label for="order" class="form-label">Позиция</label>
+                    <input type="number" id="order" class="form-control" name="order" value="{{ old('order') }}" />
+                    @error('order') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                </div>
+                <div class="form-group mb-4">
+                    <label for="type" class="form-label">Тип</label>
+                    <select name="type" id="type" class="form-control">
+                        <option value="custom">Избрани продукти</option>
                     </select>
-                    @error('target') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                    @error('type') <span class="form-text text-danger">{{ $message }}</span> @enderror
                 </div>
-                <div class="form-group mb-2">
-                    <label for="text" class="col-form-label">Текст</label>
-                    <textarea name="text" id="text" class="form-control">{{ old('text') }}</textarea>
-                    @error('text') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                @component('components.admin.forms.multiple-select-ajax', ['label' => 'Продукти', 'id' => 'products', 'name' => 'products[]', 'placeholder' => 'Избери продукти...', 'selectedCollection' => [], 'url' => route('data.products.select-data'), 'optionLabel' => 'name'])
+                @endcomponent
+                <div class="form-check form-switch form-check-custom form-check-solid mb-4">
+                    <input class="form-check-input" name="show_price" type="checkbox" value="1" id="show-price" checked />
+                    <label class="form-check-label" for="show-price">
+                        Покажи цена
+                    </label>
                 </div>
-                <div class="form-group mb-2">
-                    <label for="position" class="form-label">Позиция</label>
-                    <input type="number" id="position" class="form-control" name="position" value="{{ old('position') }}" />
-                    @error('position') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                <div class="form-check form-switch form-check-custom form-check-solid mb-4">
+                    <input class="form-check-input" name="show_view_btn" type="checkbox" value="1" id="show-view-btn" checked />
+                    <label class="form-check-label" for="show-view-btn">
+                        Покажи бутон за преглед
+                    </label>
                 </div>
-                <div class="form-group mb-2">
-                    <label for="image" class="col-form-label">Снимка<br></label>
-                    <input type="file" name="image" id="image" class="form-control">
-                    @error('image') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                </div>
-                <div class="form-group mb-2">
-                    <label for="image_alt_text" class="col-form-label">Снимка - Alt текст</label>
-                    <textarea name="image_alt_text" id="image_alt_text" class="form-control">{{ old('image_alt_text') }}</textarea>
-                    @error('image_alt_text') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                </div>
-                <div class="form-group mb-2">
-                    <label for="image-mobile" class="col-form-label">Снимка (мобилна)<br></label>
-                    <input type="file" name="image_mobile" id="image-mobile" class="form-control">
-                    @error('image_mobile') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                </div>
-                <div class="form-group mb-2">
-                    <label for="mobile_image_alt_text" class="col-form-label">Снимка (мобилна) - Alt текст</label>
-                    <textarea name="mobile_image_alt_text" id="mobile_image_alt_text" class="form-control">{{ old('mobile_image_alt_text') }}</textarea>
-                    @error('mobile_image_alt_text') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                <div class="form-check form-switch form-check-custom form-check-solid mb-4">
+                    <input class="form-check-input" name="show_quantity" type="checkbox" value="1" id="show-quantity" checked />
+                    <label class="form-check-label" for="show-quantity">
+                        Покажи количество
+                    </label>
                 </div>
                 <div class="form-check form-switch form-check-custom form-check-solid">
                     <input class="form-check-input" name="active" type="checkbox" value="1" id="active" checked />
@@ -75,3 +69,7 @@
         </form>
     </div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('assets/js/weband/product-select.js') }}"></script>
+@endpush

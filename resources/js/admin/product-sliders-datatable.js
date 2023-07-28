@@ -16,8 +16,8 @@ $(document).ready(function() {
                 "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>",
             columns: [
                 {
-                    data: "name",
-                    name: "name",
+                    data: "title",
+                    name: "title",
                     width: 120
                 },
                 {
@@ -48,19 +48,6 @@ $(document).ready(function() {
             return false;
         }
     })
-
-    datatable
-        .on('select', function ( e, dt, type, indexes ) {
-            var rowData = datatable.rows( indexes ).data().toArray();
-            var count = datatable.rows( { selected: true } ).count();
-
-            console.log(count)
-        } )
-        .on( 'deselect', function ( e, dt, type, indexes ) {
-            var rowData = datatable.rows( indexes ).data().toArray();
-            var count = datatable.rows( { selected: true } ).count();
-            console.log(count)
-        } );
 
     // Resource delete
     datatable.on('click', '.delete-resource', function(event) {

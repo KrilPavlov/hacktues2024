@@ -33,10 +33,10 @@
     <!-- Lead Submit Event -->
     <script>
         window.dataLayer.push({
-            'event': 'lead_submit'
+            'event': 'lead_submit',
             'lead': {
                 'id': 'XYZ',
-                'type': 'contact'
+                'type': 'contact',
                 'value': 100
             },
             _clear: true

@@ -83,6 +83,9 @@
         <search-by-car></search-by-car>
     </section>
 
+{{--  TODO implement product sliders  --}}
+    @include('partials.home.product-sliders')
+
     <section id="banners">
         <div class="container">
             <div class="row">
