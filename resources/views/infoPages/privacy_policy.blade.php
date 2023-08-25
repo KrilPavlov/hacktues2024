@@ -1,4 +1,8 @@
 @extends('layouts.master')
+@section('meta_robots')
+    <meta name="robots" content="noindex, follow" />
+@endsection
+
 @section('content')
 
 <!-- Custom CSS  -->
