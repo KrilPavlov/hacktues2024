@@ -2,6 +2,7 @@
 
 return [
     'email' => 'paologordan@gmail.com',
+    'email_2' => 'taniodinkov1989@gmail.com',
     'name' => 'Паоло ЕООД',
     'slogan' => 'Платформа за партньори и дистрибутори',
     'phone' => '+359 886 105 090',
