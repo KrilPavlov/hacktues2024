@@ -27,6 +27,7 @@ class OrderEditRequestController extends Controller
         $orderEditRequest->save();
 
         Notification::route('mail', config('b2b.email'))->notify(new NewOrderEditRequestNotification($orderEditRequest));
+        Notification::route('mail', config('b2b.email_2'))->notify(new NewOrderEditRequestNotification($orderEditRequest));
 
         return redirect()->back()->with('success', 'Заявката за редакция е изпратена');
     }
