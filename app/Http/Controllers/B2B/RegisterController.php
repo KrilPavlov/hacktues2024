@@ -25,7 +25,7 @@ class RegisterController extends Controller
 
         // TODO send mail to admin
         Notification::route('mail', [
-            config('b2b.email') => config('b2b.name'),
+            config('b2b.email_2') => config('b2b.name'),
         ])->notify(new RegisterNotification($regRequest));
 
         return redirect()->back()->with('success', 'Успешно изпращане на заявка за регистрация');
