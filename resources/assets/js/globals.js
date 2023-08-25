@@ -7,12 +7,11 @@ $.ajaxSetup({
 // Countdown Timer
 $(document).ready(function () {
 
-    console.log($('#count-down-timer'))
-    if ($('#count-down-timer')) {
-        console.log('count down')
-        let countdownTo = $('#count-down-timer').data('date');
-        countDownTimer(countdownTo);
-    }
+  if ($('#count-down-timer')) {
+    console.log('count down')
+    let countdownTo = $('#count-down-timer').data('date');
+    countDownTimer(countdownTo);
+  }
 
 })
 
@@ -445,29 +444,25 @@ $(document).ready(function () {
   }
 
   //   Slider
-  $('.slider-products').slick({
-    nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
-    prevArrow: '<div class="arrow-con prev"><i class="arrow left"></i> </div>',
-    dots: true
-  });
 
-    let slider_arrows = true
-    let pagination = true
-    let autoplay = true
-    let pause_on_hover = false
-    let slider_timeout = 2000
-    let slider_slide_speed = 400
 
-    if ($('#hero-slider').length != 0) {
-        slider_arrows = $('#hero-slider').data('arrows') ? true : false
-        pagination = $('#hero-slider').data('pagination') ? true : false
-        autoplay = $('#hero-slider').data('autoplay') ? true : false
-        pause_on_hover = $('#hero-slider').data('pause-on-hover') ? true : false
-        slider_timeout = $('#hero-slider').data('timeout')
-        slider_slide_speed = $('#hero-slider').data('slide-speed')
-    }
+  let slider_arrows = true
+  let pagination = true
+  let autoplay = true
+  let pause_on_hover = false
+  let slider_timeout = 2000
+  let slider_slide_speed = 400
 
-    console.log(slider_timeout)
+  if ($('#hero-slider').length != 0) {
+    slider_arrows = $('#hero-slider').data('arrows') ? true : false
+    pagination = $('#hero-slider').data('pagination') ? true : false
+    autoplay = $('#hero-slider').data('autoplay') ? true : false
+    pause_on_hover = $('#hero-slider').data('pause-on-hover') ? true : false
+    slider_timeout = $('#hero-slider').data('timeout')
+    slider_slide_speed = $('#hero-slider').data('slide-speed')
+  }
+
+  console.log(slider_timeout)
 
   $('.slider').slick({
     slidesToShow: 1,
@@ -483,6 +478,7 @@ $(document).ready(function () {
     nextArrow: '<div class="arrow-con next"><i class="arrow right"></i> </div>',
     prevArrow: '<div class="arrow-con prev"><i class="arrow left"></i> </div>',
   });
+
 
   $('.brands-carousel').slick({
     slidesToShow: 3,
@@ -547,6 +543,50 @@ $(document).ready(function () {
       }
     ]
   });
+
+
+  $('.js-slider-products').slick({
+    infinite: false,
+    arrows: true,
+    slidesToShow: 4,
+    slidesToScroll: 4,
+    swipe: true,
+    prevArrow: `<button class="arrow-left">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left-short" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M12 8a.5.5 0 0 1-.5.5H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H11.5a.5.5 0 0 1 .5.5z"/>
+      </svg>
+    </button>`,
+    nextArrow: `<button class="arrow-right">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right-short" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"/>
+          </svg>
+    </button>`,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 3,
+        }
+      },
+      {
+        breakpoint: 700,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2
+        }
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1
+        }
+      }
+    ]
+  });
+
+
 
   if ($("#lsend").length > 0) {
     $(document).on("click", "#lsend", sendLogin)
@@ -896,14 +936,14 @@ $("#color").length > 0 && $(document).on("click", "div.color a", function () {
   $("#color").val($(this).attr("dir")).attr("rel", $(this).attr("rev") > 0 ? $(this).attr("rev") : 0), $("#setcolor").html($(this).attr("rel")), $("div.color a").removeClass("active"), $(this).addClass("active")
 })
 
-/*window.dataLayer = window.dataLayer || []
-gtag("js", new Date)
-gtag("config", "UA-23386526-23")
-!function (a, b, c, d, e, f, g) {
-  a.fbq || (e = a.fbq = function () {
-    e.callMethod ? e.callMethod.apply(e, arguments) : e.queue.push(arguments)
-  }, a._fbq || (a._fbq = e), e.push = e, e.loaded = !0, e.version = "2.0", e.queue = [], f = b.createElement(c), f.async = !0, f.src = d, g = b.getElementsByTagName(c)[0], g.parentNode.insertBefore(f, g))
-}*/
+  /*window.dataLayer = window.dataLayer || []
+  gtag("js", new Date)
+  gtag("config", "UA-23386526-23")
+  !function (a, b, c, d, e, f, g) {
+    a.fbq || (e = a.fbq = function () {
+      e.callMethod ? e.callMethod.apply(e, arguments) : e.queue.push(arguments)
+    }, a._fbq || (a._fbq = e), e.push = e, e.loaded = !0, e.version = "2.0", e.queue = [], f = b.createElement(c), f.async = !0, f.src = d, g = b.getElementsByTagName(c)[0], g.parentNode.insertBefore(f, g))
+  }*/
   (window, document, "script", "https://connect.facebook.net/en_US/fbevents.js")
 fbq("init", "872783643158228");
 fbq("track", "PageView");
@@ -1052,4 +1092,3 @@ $(document).ready(function () {
   }
 
 })
-

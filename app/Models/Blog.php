@@ -41,6 +41,6 @@ class Blog extends Model
 
     public function getTextCutted()
     {
-        return substr(strip_tags($this->text), 0, 130).'...';
+        return mb_substr(strip_tags($this->text), 0, 130).'...';
     }
 }
