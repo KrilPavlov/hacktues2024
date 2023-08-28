@@ -23,7 +23,7 @@ class RegisterController extends Controller
         $regRequest->date = time();
         $regRequest->save();
 
-        // TODO send mail to admin
+        // send mail to admin
         Notification::route('mail', [
             config('b2b.email_2') => config('b2b.name'),
         ])->notify(new RegisterNotification($regRequest));
