@@ -1,5 +1,5 @@
  @foreach ($homeProductSliders as $homeProductSlider)
-<section id="products-slider">
+<section id="products-slider" style="display: none;">
     <div class="container">
         <h2 style="background-color: #c50026; font-size: 3.5rem !important; color: #fff !important; padding: 1rem 2.5rem; text-transform: none;">
             {{ $homeProductSlider->title }}
