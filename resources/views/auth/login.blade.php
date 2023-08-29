@@ -1,5 +1,9 @@
 @extends('layouts.master')
 
+@section('meta_robots')
+    <meta name="robots" content="noindex, follow" />
+@endsection
+
 @push('head_scripts')
     <script src="https://www.google.com/recaptcha/api.js"></script>
 @endpush
