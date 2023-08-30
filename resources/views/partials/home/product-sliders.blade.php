@@ -1,4 +1,4 @@
- @foreach ($homeProductSliders as $homeProductSlider)
+@foreach ($homeProductSliders as $homeProductSlider)
 <section id="products-slider">
     <div class="container">
         <h2 style="background-color: #c50026; font-size: 3.5rem !important; color: #fff !important; padding: 1rem 2.5rem; text-transform: none;">
@@ -21,15 +21,19 @@
                                     <span class="price" style="font-size: 20px font-weight: bold">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
                                 @endif
                             </div>
-                                <div class="status">
-                                    {!! $item->getStatusBadgeHtml() !!}
-                                </div>
-                            {!! $item->getRatingHtml() !!}    
-                            <div class="cleall"></div>
-                            <div class="btn-cont-item">
-                                <a class="primary-btn" href="{{ route('items.show', $item->url) }}">Разгледай</a>
+                            @if($homeProductSlider->show_quantity)
+                            <div class="status">
+                                {!! $item->getStatusBadgeHtml() !!}
                             </div>
+                            @endif
+                            {!! $item->getRatingHtml() !!}
                             <div class="cleall"></div>
+                            @if($homeProductSlider->show_view_btn)
+                                <div class="btn-cont-item">
+                                    <a class="primary-btn" href="{{ route('items.show', $item->url) }}">Разгледай</a>
+                                </div>
+                                <div class="cleall"></div>
+                            @endif
                         </a>
                     </div>
                 @endforeach
