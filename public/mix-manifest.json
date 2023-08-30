@@ -12,7 +12,6 @@
     "/assets/js/weband/product-select.js": "/assets/js/weband/product-select.js",
     "/js/app.js": "/js/app.js",
     "/css/header.css": "/css/header.css",
-    "/css/maxauto.css": "/css/maxauto.css",
     "/css/product.css": "/css/product.css",
     "/css/category.css": "/css/category.css",
     "/css/app.css": "/css/app.css",
@@ -27,5 +26,6 @@
     "/css/blog.css": "/css/blog.css",
     "/css/manufacturers.css": "/css/manufacturers.css",
     "/css/infoPages.css": "/css/infoPages.css",
-    "/css/brands.css": "/css/brands.css"
+    "/css/brands.css": "/css/brands.css",
+    "/css/maxauto.css": "/css/maxauto.css"
 }

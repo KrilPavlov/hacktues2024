@@ -36,6 +36,6 @@
                 <div class="cleall"></div>
                 <div class="buy" data-id="{{ $item->id }}" data-name="{{ $item->name }}" data-price="{{ $item->getFinalPrice() }}">Разгледай</div>
             </a>
-        @endforeach
+            @endforeach
         </span>
 </section>

@@ -21,17 +21,13 @@
                                     <span class="price" style="font-size: 20px font-weight: bold">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
                                 @endif
                             </div>
-                            @if($homeProductSlider->show_quantity)
                                 <div class="status">
                                     {!! $item->getStatusBadgeHtml() !!}
                                 </div>
-                            @endif
-                            {!! $item->getRatingHtml() !!}
+                            {!! $item->getRatingHtml() !!}    
                             <div class="cleall"></div>
                             <div class="btn-cont-item">
-                                @if($homeProductSlider->show_view_btn)
-                                    <a class="primary-btn" href="{{ route('items.show', $item->url) }}">Разгледай</a>
-                                @endif
+                                <a class="primary-btn" href="{{ route('items.show', $item->url) }}">Разгледай</a>
                             </div>
                             <div class="cleall"></div>
                         </a>
@@ -42,4 +38,3 @@
     </div>
 </section>
  @endforeach
-
