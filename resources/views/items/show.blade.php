@@ -28,7 +28,7 @@
 
 <!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
-<link rel="stylesheet" href="{{ asset('css/product.css?v=2.1') }}">
+<link rel="stylesheet" href="{{ asset('css/product.css?v=2.2') }}">
 <link rel="stylesheet" href="{{ asset('css/styleb2b.css') }}">
 
 

@@ -1,4 +1,4 @@
- @foreach ($homeProductSliders as $homeProductSlider)
+@foreach ($homeProductSliders as $homeProductSlider)
 <section id="products-slider">
     <div class="container">
         <h2 style="background-color: #c50026; font-size: 3.5rem !important; color: #fff !important; padding: 1rem 2.5rem; text-transform: none;">
@@ -22,18 +22,18 @@
                                 @endif
                             </div>
                             @if($homeProductSlider->show_quantity)
-                                <div class="status">
-                                    {!! $item->getStatusBadgeHtml() !!}
-                                </div>
+                            <div class="status">
+                                {!! $item->getStatusBadgeHtml() !!}
+                            </div>
                             @endif
                             {!! $item->getRatingHtml() !!}
                             <div class="cleall"></div>
-                            <div class="btn-cont-item">
-                                @if($homeProductSlider->show_view_btn)
+                            @if($homeProductSlider->show_view_btn)
+                                <div class="btn-cont-item">
                                     <a class="primary-btn" href="{{ route('items.show', $item->url) }}">Разгледай</a>
-                                @endif
-                            </div>
-                            <div class="cleall"></div>
+                                </div>
+                                <div class="cleall"></div>
+                            @endif
                         </a>
                     </div>
                 @endforeach
@@ -42,4 +42,3 @@
     </div>
 </section>
  @endforeach
-
