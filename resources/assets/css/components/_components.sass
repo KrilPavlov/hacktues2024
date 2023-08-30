@@ -252,6 +252,8 @@
     left: 0
   .arrow-right
     right: 0
+
+
   .bi
     width: 30px
     height: 30px
@@ -262,3 +264,23 @@
       opacity: 0.8
   .primary-btn
     width: 100%
+
+
+@media screen and(max-width: 576px)
+  .js-slider-products
+    display: grid
+    grid-template-areas: "c c c c" ". al ar ."
+    .arrow-left,
+    .arrow-right
+      margin: 10px 0 20px
+      position: relative
+      opacity: 1
+      transform: unset
+      top: unset
+    .arrow-left
+      grid-area: al
+      margin-right: 5px
+    .arrow-right
+      grid-area: ar
+    .slick-list.draggable
+      grid-area: c
