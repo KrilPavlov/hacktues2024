@@ -550,6 +550,7 @@ $(document).ready(function () {
     arrows: true,
     slidesToShow: 4,
     slidesToScroll: 4,
+    touchMove: true,
     swipe: true,
     prevArrow: `<button class="arrow-left">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left-short" viewBox="0 0 16 16">
@@ -574,13 +575,6 @@ $(document).ready(function () {
         settings: {
           slidesToShow: 2,
           slidesToScroll: 2
-        }
-      },
-      {
-        breakpoint: 480,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1
         }
       }
     ]
