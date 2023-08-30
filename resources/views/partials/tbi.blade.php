@@ -86,8 +86,8 @@
         /* fontawesom */
         @font-face {
             font-family: 'FontAwesome';
-            src: url('../fonts/fontawesome-webfont.eot?v=4.4.0');
-            src: url('../fonts/fontawesome-webfont.eot?#iefix&v=4.4.0') format('embedded-opentype'), url('../fonts/fontawesome-webfont.woff2?v=4.4.0') format('woff2'), url('../fonts/fontawesome-webfont.woff?v=4.4.0') format('woff'), url('../fonts/fontawesome-webfont.ttf?v=4.4.0') format('truetype'), url('../fonts/fontawesome-webfont.svg?v=4.4.0#fontawesomeregular') format('svg');
+            src: url('../fonts/fontawesome-webfont.eot?v=5');
+            src: url('../fonts/fontawesome-webfont.eot?#iefix&v=4.4.0') format('embedded-opentype'), url('../fonts/fontawesome-webfont.woff2?v=5') format('woff2'), url('../fonts/fontawesome-webfont.woff?v=5') format('woff'), url('../fonts/fontawesome-webfont.ttf?v=5') format('truetype'), url('../fonts/fontawesome-webfont.svg?v=5#fontawesomeregular') format('svg');
             font-weight: normal;
             font-style: normal;
         }
