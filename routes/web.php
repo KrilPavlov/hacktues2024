@@ -222,6 +222,9 @@ Route::get('/produkti/novi-predlozheniya/stranitsa/{page}', [ItemController::cla
 Route::get('/produkti-b2b/novi-predlozheniya', [ItemController::class, 'newB2b'])->name('products.new-b2b');
 Route::get('/produkti-b2b/novi-predlozheniya/stranitsa/{page}', [ItemController::class, 'newB2b'])->name('products.new-b2b.page');
 
+Route::get('/produkti-b2b/special', [ItemController::class, 'specialB2b'])->name('products.special-b2b');
+Route::get('/produkti-b2b/special/stranitsa/{page}', [ItemController::class, 'specialB2b'])->name('products.special-b2b.page');
+
 Route::get('/tarsene/{query}', [ItemController::class, 'search'])->name('items.search');
 Route::get('/tarsene/{query}/stranitsa/{page}', [ItemController::class, 'search'])->name('items.search.page');
 

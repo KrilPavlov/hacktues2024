@@ -58,6 +58,11 @@ class Item extends Model
         return $query->where('up', '>=', time());
     }
 
+    public function scopeSpecialB2b($query)
+    {
+        return $query->where('b2b_special', '>=', time());
+    }
+
     public function scopeSearch($query, $term = null)
     {
         collect(explode('-_-', $term))->filter()->each(function ($term) use ($query) {
