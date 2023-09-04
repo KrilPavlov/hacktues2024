@@ -374,7 +374,7 @@ class ItemController extends Controller
         ];
         $sort = Cookie::get('order') ?? 0;
 
-        $itemsOnPages = Item::published()->up()->count();
+        $itemsOnPages = Item::published()->specialB2b()->count();
         $allPages = ceil($itemsOnPages / $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
