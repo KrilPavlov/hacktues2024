@@ -63,8 +63,11 @@ class ViewServiceProvider extends ServiceProvider
 
             $blackFridayBtn = Category::where('id', 293)->where('published', 1)->first();
 
+            $specialB2b = Category::where('id', 312)->where('published', 1)->first();
+
             $view->with('types', $types);
             $view->with('blackFridayBtn', $blackFridayBtn);
+            $view->with('specialB2b', $specialB2b);
             $view->with('phones', $phones);
             $view->with('social', $social);
             $view->with('search', $search);
