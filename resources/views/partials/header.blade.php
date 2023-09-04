@@ -307,8 +307,6 @@
                     <a class="primary-btn" href="{{ route('products.new-b2b') }}">Ново</a>
                     @if($specialB2b)
                         <a class="primary-btn" href="{{ route('products.special-b2b') }}">{{ $specialB2b->name }}</a>
-                    @else
-                        <a class="primary-btn" href="{{ route('products.special-b2b') }}">Промоции</a>
                     @endif
                 @else
                     <a class="primary-btn" href="{{ route('products.new') }}">Нови предложения</a>
