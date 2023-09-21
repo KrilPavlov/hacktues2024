@@ -133,11 +133,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.css" integrity="sha512-nNlU0WK2QfKsuEmdcTwkeh+lhGs6uyOxuUs+n+0oXSYDok5qy0EI0lt01ZynHq6+p/tbgpZ7P+yUb+r71wqdXg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="stylesheet" href="{{ asset('css/header.css?v=4.5.1') }}">
+    <link rel="stylesheet" href="{{ asset('css/header.css?v=4.5.2') }}">
     <!-- Footer css -->
-    <link rel="stylesheet" href="{{ asset('css/footer.css?v=4.5.1') }}">
+    <link rel="stylesheet" href="{{ asset('css/footer.css?v=4.5.2') }}">
     <!-- Custom css  -->
-    <link rel="stylesheet" href="{{ asset('css/maxauto.css?v=4.5.1') }}">
+    <link rel="stylesheet" href="{{ asset('css/maxauto.css?v=4.5.2') }}">
 
     @stack('head_styles')
 
@@ -283,7 +283,7 @@
     <!-- jQuery and bootstrap -->
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
     <!-- FancyBox -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js" integrity="sha512-uURl+ZXMBrF4AwGaWmEetzrd+J5/8NRkWAvJx5sbPSSuOb0bZLqf+tOzniObO00BjHa/dD7gub9oCGMLPQHtQA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <!-- Slick slider -->
@@ -296,18 +296,15 @@
     <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.plugins.min.js"></script>
 
     <!-- Custom JS -->
-    <script src="{{ asset('js/globals.js?v=4.5.1') }}"></script>
+    <script src="{{ asset('js/globals.js?v=4.5.2') }}"></script>
 
     @stack('scripts')
 
     <!-- Main vue -->
-    <script src="{{ asset('js/app.js?v=4.5.1') }}"></script>
+    <script src="{{ asset('js/app.js?v=4.5.2') }}"></script>
     @stack('vue-scripts')
 
     <script>
-        @if(true)
-            document.oncontextmenu = new Function("return false;");
-        @endif
         var loadDeferredStyles = function(){
             var addStylesNode = document.getElementById("deferred-styles");
 
