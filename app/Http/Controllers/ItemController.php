@@ -288,7 +288,6 @@ class ItemController extends Controller
             ->get(['manufacturer', 'id']);
         $allItemIds = $allItems->pluck('id')->toArray();
 
-//        $manufacturers = $this->itemService->getManufacturers($allItems);
         $manufacturers = Brand::whereIn('id', function($query) {
             $query->select('manufacturer')->from('items')->whereNotNull('manufacturer')->where('published', 1);
         })
@@ -353,6 +352,110 @@ class ItemController extends Controller
         $altCount = 1;
 
         return view('items.new-b2b', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount", "categories", "manufacturers", "brands", "models", "additionalFilters", "filterBrands", "filterModels", "filterRating", "show", "listType", "page", "pages", "allPages"));
+    }
+
+    public function specialB2b(Request $request, $page = 1)
+    {
+        $title = 'Нови предложения';
+
+        $listType = Cookie::get('types');
+
+        $showOptions = [20, 40, 60];
+        $show = Cookie::get('shows') ?? 20;
+        $offset = ($page - 1) * $show;
+
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти',
+            6 => 'Намалени продукти'
+        ];
+        $sort = Cookie::get('order') ?? 0;
+
+        $itemsOnPages = Item::published()->specialB2b()->count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        // Filter data
+        $filterBrands = $this->itemService->getFilterBrands();
+        $filterModels = $this->itemService->getFilterModels();
+        $filterRating = $this->itemService->getFilterRating();
+
+        $categories = Category::published()->doesntHave('parent')->orderBy('sort')->get();
+
+        $allItems = DB::table('items')
+            ->where('b2b_special', '>=', time())
+            ->where('published', 1)
+            ->whereIn('visibility', [0, 2])
+            ->get(['manufacturer', 'id']);
+        $allItemIds = $allItems->pluck('id')->toArray();
+
+        $manufacturers = Brand::whereIn('id', function($query) {
+            $query->select('manufacturer')->from('items')->whereNotNull('manufacturer')->where('published', 1);
+        })
+            ->where('class', 0)
+            ->orderBy('name')
+            ->get();
+
+        $brands = $this->itemService->getBrands($allItemIds);
+        $models = $this->itemService->getModels($filterBrands);
+        $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
+
+        $filterAdditional = [];
+        $filterAdditionalValues = [];
+        foreach ($additionalFilters as $additionalFilter) {
+            foreach ($additionalFilter as $filterValue) {
+                if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                    $filterAdditional[] = $filterValue->id;
+                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                }
+            }
+        }
+
+        $items = Item::select('items.*')
+            ->published()
+            ->specialB2b()
+            ->when(!empty($filterBrands), function($query) use ($filterBrands) {
+                return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
+                    $query->whereIn('brands.id', $filterBrands);
+                });
+            })
+            ->when(!empty($filterModels), function ($query) use ($filterModels) {
+                return $query->whereHas('modelCompatibles', function($query) use ($filterModels) {
+                    $query->whereIn('brands_models.id', $filterModels);
+                });
+            })
+            ->when(!empty($filterRating), function($query) use ($filterRating) {
+                return $query->whereIn('reating', $filterRating);
+            })
+            ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
+                return $query->whereHas('itemTypes', function($query) use ($filterAdditionalValues) {
+                    $values = array_keys($filterAdditionalValues);
+
+                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
+                });
+            })
+            ->when(Cookie::has('fprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '>=', Cookie::get('fprice'));
+            })
+            ->when(Cookie::has('tprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '<=', Cookie::get('tprice'));
+            })
+            ->offset($offset)
+            ->limit($show)
+            ->customOrder($sort)
+            ->orderBy('b2b_special', 'desc')
+            ->get();
+
+        $altCount = 1;
+
+        return view('items.special-b2b', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount", "categories", "manufacturers", "brands", "models", "additionalFilters", "filterBrands", "filterModels", "filterRating", "show", "listType", "page", "pages", "allPages"));
     }
 
     public function showFromType($type, $page = 1)
@@ -481,7 +584,8 @@ class ItemController extends Controller
         $itemColors = $item->types()->where('class', 1)->where('quantity', '>', 0)->orderBy('sort')->get();
         $itemTypes = $item->types()->where('class', '!=', 1)->where('is_filter_only', false)->orderBy('value')->get()->unique('value');
 
-        $bestSellers = Item::published()->where('id', '!=', $item->id)->inRandomOrder()->limit(6)->get();
+        $bestSellers = Item::published()->where('id', '!=', $item->id)->orderBy('id', 'DESC')->limit(100)->get();
+        $bestSellers = $bestSellers->shuffle()->take(6);
 
         $userReview = null;
 
