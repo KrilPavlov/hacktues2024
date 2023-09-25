@@ -310,23 +310,24 @@
                 </article>
                 <div class="cleall"></div>
             </div>
-            <article>
+            <article  style="width: 100%;">
                 <div class="h3">
                     <p></p>Най-продавани продукти<span>
                         <div id="nprev" class="prevs"><a class="bx-prev" href="javascript:;"></a></div> / <div id="nnext" class="nexts"><a class="bx-next" href="javascript:;"></a></div>
                     </span>
                 </div>
-                <div class="bx-wrapper" style="max-width: 632px;">
+                <div class="bx-wrapper">
                     <div class="bx-viewport" aria-live="polite" style="width: 100%; overflow: hidden; position: relative; height: auto;">
-                        <ul class="new" style="width: 6215%; position: relative; transition-duration: 0s; transform: translate3d(-632px, 0px, 0px);">
+                        <ul class="new" style="width: 6215%; position: relative; transition-duration: 0s; transform: translate3d(-632px, 0px, 0px); display: flex; gap: 20px">
                             @foreach($bestSellers as $bestSeller)
-                            <li style="float: left; list-style: none; position: relative; width: 300px; max-width: 316px" aria-hidden="true">
+                            <li style="width: 300px; max-width: 316px" aria-hidden="true">
                                 @component('components.item', ['alt' => $item->name . ' - ' . $altCount, 'listType' => 1, 'item' => $bestSeller])@endcomponent
                             </li>
                             @php $altCount++ @endphp
                             @endforeach
                         </ul>
                     </div>
+                    
                     <div class="bx-controls"></div>
                 </div>
             </article>
