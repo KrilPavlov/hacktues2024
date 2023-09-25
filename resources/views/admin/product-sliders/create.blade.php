@@ -33,11 +33,24 @@
                     <label for="type" class="form-label">Тип</label>
                     <select name="type" id="type" class="form-control">
                         <option value="custom">Избрани продукти</option>
+                        <option value="category">Категория</option>
+                        <option value="brand">Бранд</option>
+                        <option value="promo">Намалени продукти</option>
                     </select>
                     @error('type') <span class="form-text text-danger">{{ $message }}</span> @enderror
                 </div>
-                @component('components.admin.forms.multiple-select-ajax', ['label' => 'Продукти', 'id' => 'products', 'name' => 'products[]', 'placeholder' => 'Избери продукти...', 'selectedCollection' => [], 'url' => route('data.products.select-data'), 'optionLabel' => 'name'])
-                @endcomponent
+                <div id="custom-wrapper" style="display: none;">
+                    @component('components.admin.forms.multiple-select-ajax', ['label' => 'Продукти', 'id' => 'products', 'name' => 'products[]', 'placeholder' => 'Избери продукти...', 'selectedCollection' => [], 'url' => route('data.products.select-data'), 'optionLabel' => 'name'])
+                    @endcomponent
+                </div>
+                <div id="category-wrapper" style="display: none;">
+                    @component('components.admin.forms.category-select', ['label' => 'Категория', 'id' => 'category', 'name' => 'category', 'collection' => $categories, 'placeholder' => 'Избери категория...', 'selectedCollection' => []])
+                    @endcomponent
+                </div>
+                <div id="brand-wrapper" style="display: none;">
+                    @component('components.admin.forms.select', ['label' => 'Бранд', 'id' => 'brand', 'name' => 'brand', 'collection' => $brands, 'placeholder' => 'Избери бранд...', 'selectedCollection' => [], 'optionLabel' => 'name'])
+                    @endcomponent
+                </div>
                 <div class="form-check form-switch form-check-custom form-check-solid mb-4">
                     <input class="form-check-input" name="show_price" type="checkbox" value="1" id="show-price" checked />
                     <label class="form-check-label" for="show-price">
@@ -72,4 +85,5 @@
 
 @push('scripts')
     <script src="{{ asset('assets/js/weband/product-select.js') }}"></script>
+    <script src="{{ asset('assets/js/weband/product-slider.js') }}"></script>
 @endpush

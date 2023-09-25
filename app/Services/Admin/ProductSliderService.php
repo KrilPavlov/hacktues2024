@@ -17,9 +17,13 @@ class ProductSliderService
         $productSlider->products_count = $data['products_count'];
         $productSlider->type = $data['type'];
         $productSlider->order = $data['order'];
+        $productSlider->category_id = $data['category'];
+        $productSlider->brand_id = $data['brand'];
         $productSlider->save();
 
-        $productSlider->items()->sync($data['products']);
+        if (array_key_exists('products', $data)) {
+            $productSlider->items()->sync($data['products']);
+        }
 
         return $productSlider;
     }
@@ -34,9 +38,13 @@ class ProductSliderService
         $productSlider->products_count = $data['products_count'];
         $productSlider->type = $data['type'];
         $productSlider->order = $data['order'];
+        $productSlider->category_id = $data['category'];
+        $productSlider->brand_id = $data['brand'];
         $productSlider->save();
 
-        $productSlider->items()->sync($data['products']);
+        if (array_key_exists('products', $data)) {
+            $productSlider->items()->sync($data['products']);
+        }
 
         return $productSlider;
     }
