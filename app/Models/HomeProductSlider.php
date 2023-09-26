@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -86,13 +88,24 @@ class HomeProductSlider extends Model
 
     private function getPromoItems()
     {
-        $today = Carbon::now()->toDateString();
+        $currentTime = time(); // Get the current Unix timestamp
 
-        return Item::whereNotNull('promo')
-            ->where('fdate', '<=', $today)
-            ->where('tdate', '>=', $today)
-            ->inRandomOrder()
-            ->limit($this->products_count)
-            ->get();
+        return Item::where(function (Builder $query) use ($currentTime) {
+            $query->whereNotNull('promo')
+                ->where('promo', '<>', 0)
+                ->where(function (Builder $subQuery) use ($currentTime) {
+                    $subQuery->where(function (Builder $timeQuery) use ($currentTime) {
+                        $timeQuery->where('fdate', '<=', $currentTime)
+                            ->orWhereNull('fdate');
+                    })
+                        ->where(function (Builder $timeQuery) use ($currentTime) {
+                            $timeQuery->where('tdate', '>=', $currentTime)
+                                ->orWhereNull('tdate');
+                        });
+                });
+        })
+        ->inRandomOrder()
+        ->limit($this->products_count)
+        ->get();
     }
 }
