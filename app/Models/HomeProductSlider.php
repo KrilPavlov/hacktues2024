@@ -44,6 +44,9 @@ class HomeProductSlider extends Model
             case 'brand':
                 $items = $this->getItemsByBrand();
                 break;
+            case 'promo':
+                $items = $this->getPromoItems();
+                break;
             default:
                 $items = collect([]);
                 break;
@@ -79,5 +82,17 @@ class HomeProductSlider extends Model
         }
 
         return $items;
+    }
+
+    private function getPromoItems()
+    {
+        $today = Carbon::now()->toDateString();
+
+        return Item::whereNotNull('promo')
+            ->where('fdate', '<=', $today)
+            ->where('tdate', '>=', $today)
+            ->inRandomOrder()
+            ->limit($this->products_count)
+            ->get();
     }
 }
