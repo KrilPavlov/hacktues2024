@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Brand;
+use App\Models\Category;
 use App\Models\HomeProductSlider;
 use App\Services\Admin\ProductSliderService;
 use Illuminate\Http\Request;
@@ -57,7 +59,10 @@ class ProductSliderController extends Controller
      */
     public function create()
     {
-        return view('admin.product-sliders.create');
+        $categories = Category::all();
+        $brands = Brand::all();
+
+        return view('admin.product-sliders.create', compact("categories", "brands"));
     }
 
     /**
@@ -82,8 +87,10 @@ class ProductSliderController extends Controller
     public function edit(HomeProductSlider $productSlider)
     {
         $selectedProducts = $productSlider->items;
+        $categories = Category::all();
+        $brands = Brand::all();
 
-        return view('admin.product-sliders.edit', compact("productSlider", "selectedProducts"));
+        return view('admin.product-sliders.edit', compact("productSlider", "selectedProducts", "categories", "brands"));
     }
 
     /**

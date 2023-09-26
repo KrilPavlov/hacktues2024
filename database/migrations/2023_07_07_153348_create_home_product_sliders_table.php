@@ -21,7 +21,7 @@ class CreateHomeProductSlidersTable extends Migration
             $table->boolean('show_price')->default(true);
             $table->boolean('show_view_btn')->default(true);
             $table->boolean('show_quantity')->default(true);
-            $table->enum('type', ['custom']);
+            $table->enum('type', ['custom', 'category', 'brand', 'promo']);
             $table->integer('order')->nullable();
             $table->timestamps();
         });
