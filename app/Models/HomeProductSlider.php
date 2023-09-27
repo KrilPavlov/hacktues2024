@@ -62,7 +62,7 @@ class HomeProductSlider extends Model
         $items = collect([]);
         $category = Category::find($this->category_id);
         if ($category) {
-            $items = $category->items()->inRandomOrder()->limit($this->products_count)->get();
+            $items = $category->items()->available()->inRandomOrder()->limit($this->products_count)->get();
         }
 
         return $items;
@@ -70,7 +70,7 @@ class HomeProductSlider extends Model
 
     private function getItemsByProducts()
     {
-        $items = Item::whereIn('id', $this->items->pluck('id')->toArray())->limit($this->products_count)->get();
+        $items = Item::whereIn('id', $this->items->pluck('id')->toArray())->available()->limit($this->products_count)->get();
 
         return $items;
     }
@@ -80,7 +80,7 @@ class HomeProductSlider extends Model
         $items = collect([]);
         $brand = Brand::find($this->brand_id);
         if ($brand) {
-            $items = $brand->items()->inRandomOrder()->limit($this->products_count)->get();
+            $items = $brand->items()->available()->inRandomOrder()->limit($this->products_count)->get();
         }
 
         return $items;
@@ -104,6 +104,7 @@ class HomeProductSlider extends Model
                         });
                 });
         })
+        ->available()
         ->inRandomOrder()
         ->limit($this->products_count)
         ->get();
