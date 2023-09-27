@@ -137,7 +137,7 @@
     <!-- Footer css -->
     <link rel="stylesheet" href="{{ asset('css/footer.css?v=4.5.2') }}">
     <!-- Custom css  -->
-    <link rel="stylesheet" href="{{ asset('css/maxauto.css?v=4.5.2') }}">
+    <link rel="stylesheet" href="{{ asset('css/maxauto.css?v=4.5.3') }}">
 
     @stack('head_styles')
 
