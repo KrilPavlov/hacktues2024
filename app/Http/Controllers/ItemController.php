@@ -314,6 +314,9 @@ class ItemController extends Controller
         $items = Item::select('items.*')
             ->published()
             ->up()
+            ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
+                return $query->whereIn('manufacturer', $filterManufacturers);
+            })
             ->when(!empty($filterBrands), function($query) use ($filterBrands) {
                 return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
                     $query->whereIn('brands.id', $filterBrands);
