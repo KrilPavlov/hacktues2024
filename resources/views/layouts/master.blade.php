@@ -180,10 +180,9 @@
     a.item div.price {
         height: 7rem;
         overflow: visible;
-        display: flex !important;
-        flex-direction: column;
-        justify-content: center;
-        margin: 25px 0 15px;
+        display: grid;
+        grid-template-columns: auto auto;
+        row-gap: 10px
     }
     .btn-cont-item  {
         display: flex;
