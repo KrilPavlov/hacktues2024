@@ -131,6 +131,10 @@ class CategoryController extends Controller
         $models = $this->itemService->getModels($filterBrands);
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
+        $filterManufacturers = array_intersect($filterManufacturers, $manufacturers->pluck('id')->toArray());
+        $filterBrands = array_intersect($filterBrands, $brands->pluck('id')->toArray());
+        $filterModels = array_intersect($filterModels, $models->pluck('id')->toArray());
+
         $filterAdditional = [];
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
