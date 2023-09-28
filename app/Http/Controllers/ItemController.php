@@ -275,6 +275,7 @@ class ItemController extends Controller
         $pages = $this->paginationService->getPages($page, $allPages);
 
         // Filter data
+        $filterManufacturers = $this->itemService->getFilterManufacturers();
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
@@ -351,7 +352,7 @@ class ItemController extends Controller
 
         $altCount = 1;
 
-        return view('items.new-b2b', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount", "categories", "manufacturers", "brands", "models", "additionalFilters", "filterBrands", "filterModels", "filterRating", "show", "listType", "page", "pages", "allPages"));
+        return view('items.new-b2b', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount", "categories", "manufacturers", "brands", "models", "additionalFilters", "filterManufacturers", "filterBrands", "filterModels", "filterRating", "show", "listType", "page", "pages", "allPages"));
     }
 
     public function specialB2b(Request $request, $page = 1)
