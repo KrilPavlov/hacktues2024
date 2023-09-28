@@ -137,7 +137,7 @@
     <!-- Footer css -->
     <link rel="stylesheet" href="{{ asset('css/footer.css?v=4.5.2') }}">
     <!-- Custom css  -->
-    <link rel="stylesheet" href="{{ asset('css/maxauto.css?v=4.5.2') }}">
+    <link rel="stylesheet" href="{{ asset('css/maxauto.css?v=4.5.3') }}">
 
     @stack('head_styles')
 
@@ -296,12 +296,12 @@
     <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.plugins.min.js"></script>
 
     <!-- Custom JS -->
-    <script src="{{ asset('js/globals.js?v=4.5.2') }}"></script>
+    <script src="{{ asset('js/globals.js?v=4.5.3') }}"></script>
 
     @stack('scripts')
 
     <!-- Main vue -->
-    <script src="{{ asset('js/app.js?v=4.5.2') }}"></script>
+    <script src="{{ asset('js/app.js?v=4.5.3') }}"></script>
     @stack('vue-scripts')
 
     <script>

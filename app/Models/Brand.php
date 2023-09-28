@@ -20,6 +20,11 @@ class Brand extends Model
         return $this->hasMany(BrandModel::class, 'brand');
     }
 
+    public function items()
+    {
+        return $this->hasMany(Item::class, 'manufacturer');
+    }
+
     // Helper functions
     public function getTextCutted()
     {

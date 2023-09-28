@@ -23,7 +23,8 @@ class EcontCityResource extends JsonResource
     {
         return [
             'id' => $this['id'],
-            'text' => $this['name'],
+            'text' => $this['name'] . ' - ' . $this['postCode'],
+            'city_name' => $this['name'],
             'post_code' => $this['postCode']
         ];
     }

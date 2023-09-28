@@ -453,7 +453,8 @@ const checkout_cart = new Vue({
                                     return {
                                         text: item.text,
                                         id: item.id,
-                                        post_code: item.post_code
+                                        post_code: item.post_code,
+                                        city_name: item.city_name
                                     }
                                 })
                             };
@@ -475,7 +476,7 @@ const checkout_cart = new Vue({
                 let data = e.params.data
 
                 app.city = data.id
-                app.place = data.text
+                app.place = data.city_name
                 if (data.hasOwnProperty('region')) {
                     app.region = data.region
                 }

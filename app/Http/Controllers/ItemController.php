@@ -275,6 +275,7 @@ class ItemController extends Controller
         $pages = $this->paginationService->getPages($page, $allPages);
 
         // Filter data
+        $filterManufacturers = $this->itemService->getFilterManufacturers();
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
@@ -299,6 +300,10 @@ class ItemController extends Controller
         $models = $this->itemService->getModels($filterBrands);
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
+        $filterManufacturers = array_intersect($filterManufacturers, $manufacturers->pluck('id')->toArray());
+        $filterBrands = array_intersect($filterBrands, $brands->pluck('id')->toArray());
+        $filterModels = array_intersect($filterModels, $models->pluck('id')->toArray());
+
         $filterAdditional = [];
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
@@ -313,6 +318,9 @@ class ItemController extends Controller
         $items = Item::select('items.*')
             ->published()
             ->up()
+            ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
+                return $query->whereIn('manufacturer', $filterManufacturers);
+            })
             ->when(!empty($filterBrands), function($query) use ($filterBrands) {
                 return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
                     $query->whereIn('brands.id', $filterBrands);
@@ -351,7 +359,7 @@ class ItemController extends Controller
 
         $altCount = 1;
 
-        return view('items.new-b2b', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount", "categories", "manufacturers", "brands", "models", "additionalFilters", "filterBrands", "filterModels", "filterRating", "show", "listType", "page", "pages", "allPages"));
+        return view('items.new-b2b', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount", "categories", "manufacturers", "brands", "models", "additionalFilters", "filterManufacturers", "filterBrands", "filterModels", "filterRating", "show", "listType", "page", "pages", "allPages"));
     }
 
     public function specialB2b(Request $request, $page = 1)
@@ -584,7 +592,7 @@ class ItemController extends Controller
         $itemColors = $item->types()->where('class', 1)->where('quantity', '>', 0)->orderBy('sort')->get();
         $itemTypes = $item->types()->where('class', '!=', 1)->where('is_filter_only', false)->orderBy('value')->get()->unique('value');
 
-        $bestSellers = Item::published()->where('id', '!=', $item->id)->orderBy('id', 'DESC')->limit(100)->get();
+        $bestSellers = Item::published()->where('id', '!=', $item->id)->orderBy('id', 'DESC')->limit(200)->get();
         $bestSellers = $bestSellers->shuffle()->take(6);
 
         $userReview = null;

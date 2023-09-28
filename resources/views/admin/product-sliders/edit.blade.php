@@ -34,11 +34,24 @@
                     <label for="type" class="form-label">Тип</label>
                     <select name="type" id="type" class="form-control">
                         <option value="custom" {{ $productSlider->type == 'custom' ? 'selected' : '' }}>Избрани продукти</option>
+                        <option value="category" {{ $productSlider->type == 'category' ? 'selected' : '' }}>Категория</option>
+                        <option value="brand" {{ $productSlider->type == 'brand' ? 'selected' : '' }}>Бранд</option>
+                        <option value="promo" {{ $productSlider->type == 'promo' ? 'selected' : '' }}>Намалени продукти</option>
                     </select>
                     @error('type') <span class="form-text text-danger">{{ $message }}</span> @enderror
                 </div>
-                @component('components.admin.forms.multiple-select-ajax', ['label' => 'Продукти', 'id' => 'products', 'name' => 'products[]', 'placeholder' => 'Избери продукти...', 'selectedCollection' => $selectedProducts, 'url' => route('data.products.select-data'), 'optionLabel' => 'name'])
-                @endcomponent
+                <div id="category-wrapper" style="display: none;">
+                    @component('components.admin.forms.category-select', ['label' => 'Категория', 'id' => 'category', 'name' => 'category', 'collection' => $categories, 'placeholder' => 'Избери категория...', 'selectedCollection' => [$productSlider->category_id]])
+                    @endcomponent
+                </div>
+                <div id="custom-wrapper" style="display: none;">
+                    @component('components.admin.forms.multiple-select-ajax', ['label' => 'Продукти', 'id' => 'products', 'name' => 'products[]', 'placeholder' => 'Избери продукти...', 'selectedCollection' => $selectedProducts, 'url' => route('data.products.select-data'), 'optionLabel' => 'name'])
+                    @endcomponent
+                </div>
+                <div id="brand-wrapper" style="display: none;">
+                    @component('components.admin.forms.select', ['label' => 'Бранд', 'id' => 'brand', 'name' => 'brand', 'collection' => $brands, 'placeholder' => 'Избери бранд...', 'selectedCollection' => [$productSlider->brand_id], 'optionLabel' => 'name'])
+                    @endcomponent
+                </div>
                 <div class="form-check form-switch form-check-custom form-check-solid mb-4">
                     <input class="form-check-input" name="show_price" type="checkbox" value="1" id="show-price" {{ $productSlider->show_price ? 'checked' : '' }} />
                     <label class="form-check-label" for="show-price">
@@ -73,4 +86,5 @@
 
 @push('scripts')
     <script src="{{ asset('assets/js/weband/product-select.js') }}"></script>
+    <script src="{{ asset('assets/js/weband/product-slider.js') }}"></script>
 @endpush

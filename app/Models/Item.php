@@ -116,6 +116,11 @@ class Item extends Model
         }
     }
 
+    public function scopeAvailable($query)
+    {
+        return $query->where('quantity', '>', 0);
+    }
+
     // Relations
     public function categories()
     {
