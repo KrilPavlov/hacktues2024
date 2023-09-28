@@ -166,6 +166,9 @@
         grid-template-columns: auto auto;
         row-gap: 10px
     }
+    a.item div.price .saving-m{
+        grid-column-start: span 2;
+    }
     .btn-cont-item  {
         display: flex;
         justify-content: space-between;
