@@ -10,6 +10,7 @@ use App\Models\Setting;
 use App\Models\Type;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -59,7 +60,12 @@ class ViewServiceProvider extends ServiceProvider
             $social = Setting::where('name', 'social')->first();
             $social = unserialize($social->value);
 
-            $search = Cookie::get('search') ?? null;
+//            $search = Cookie::get('search') ?? null;
+            if (Route::is('items.search')) {
+                $search = request()->route('query');
+            } else {
+                $search = null;
+            }
 
             $blackFridayBtn = Category::where('id', 293)->where('published', 1)->first();
 
