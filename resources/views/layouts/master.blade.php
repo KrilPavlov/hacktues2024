@@ -115,11 +115,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.css" integrity="sha512-nNlU0WK2QfKsuEmdcTwkeh+lhGs6uyOxuUs+n+0oXSYDok5qy0EI0lt01ZynHq6+p/tbgpZ7P+yUb+r71wqdXg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="stylesheet" href="{{ asset('css/header.css?v=4.5.4') }}">
+    <link rel="stylesheet" href="{{ asset('css/header.css?v=4.5.5') }}">
     <!-- Footer css -->
-    <link rel="stylesheet" href="{{ asset('css/footer.css?v=4.5.4') }}">
+    <link rel="stylesheet" href="{{ asset('css/footer.css?v=4.5.5') }}">
     <!-- Custom css  -->
-    <link rel="stylesheet" href="{{ asset('css/maxauto.css?v=4.5.4') }}">
+    <link rel="stylesheet" href="{{ asset('css/maxauto.css?v=4.5.5') }}">
 
     @stack('head_styles')
 
