@@ -198,7 +198,14 @@
             grid-template-columns: auto auto;
             row-gap: 10px
         }
-
+        @media screen and ( max-width: 567px ){
+            a.item div.price .old-price{
+                font-size: 1.1rem !important;
+            }
+            a.item div.price .new-price{
+                font-size: 1.6rem !important;
+            }
+        }
         a.item div.price .saving-m {
             grid-column-start: span 2;
         }
