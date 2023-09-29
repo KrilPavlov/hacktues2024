@@ -8,7 +8,6 @@ $.ajaxSetup({
 $(document).ready(function () {
 
   if ($('#count-down-timer')) {
-    console.log('count down')
     let countdownTo = $('#count-down-timer').data('date');
     countDownTimer(countdownTo);
   }
@@ -45,7 +44,6 @@ $(document).ready(function () {
   }
 
   if ($("#borica-form").length) {
-    console.log('borica')
     $("#borica-form").submit()
   }
 
@@ -252,7 +250,10 @@ $(document).ready(function () {
           content_type: "product",
           value: $("#price").val(),
           currency: "BGN"
-        }), $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("success").html(successIcon + "Вашата поръчка е приета!")) : $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
+        }), $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("success").html(successIcon + "Вашата поръчка е приета!")) : $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!");
+        setTimeout(() => {
+          $.fancybox.close();
+        }, 2000);
       },
       error: function () {
         $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
@@ -462,7 +463,6 @@ $(document).ready(function () {
     slider_slide_speed = $('#hero-slider').data('slide-speed')
   }
 
-  console.log(slider_timeout)
 
   $('.slider').slick({
     slidesToShow: 1,
@@ -1085,4 +1085,4 @@ $(document).ready(function () {
     countDownTimer(countdownTo);
   }
 
-})
+});
