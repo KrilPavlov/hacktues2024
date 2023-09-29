@@ -60,7 +60,6 @@ class ViewServiceProvider extends ServiceProvider
             $social = Setting::where('name', 'social')->first();
             $social = unserialize($social->value);
 
-//            $search = Cookie::get('search') ?? null;
             if (Route::is('items.search')) {
                 $search = request()->route('query');
             } else {

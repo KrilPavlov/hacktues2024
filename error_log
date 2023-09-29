@@ -1273,3 +1273,19 @@ Stack trace:
 #3 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(694): Illuminate\Foundation\Application->resolve('config', Array)
 #4 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(836): Illuminate\Container\Container->make('config', Array)
 #5 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(119): Illuminate\Fou in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 879
+[25-Aug-2023 11:38:51 Europe/Sofia] PHP Fatal error:  Uncaught ReflectionException: Class config does not exist in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php:877
+Stack trace:
+#0 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(877): ReflectionClass->__construct('config')
+#1 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(758): Illuminate\Container\Container->build('config')
+#2 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(851): Illuminate\Container\Container->resolve('config', Array, true)
+#3 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(694): Illuminate\Foundation\Application->resolve('config', Array)
+#4 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(836): Illuminate\Container\Container->make('config', Array)
+#5 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(119): Illuminate\Fou in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 879
+[25-Aug-2023 11:38:51 Europe/Sofia] PHP Fatal error:  Uncaught ReflectionException: Class config does not exist in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php:877
+Stack trace:
+#0 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(877): ReflectionClass->__construct('config')
+#1 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(758): Illuminate\Container\Container->build('config')
+#2 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(851): Illuminate\Container\Container->resolve('config', Array, true)
+#3 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php(694): Illuminate\Foundation\Application->resolve('config', Array)
+#4 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(836): Illuminate\Container\Container->make('config', Array)
+#5 /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(119): Illuminate\Fou in /home/qyn828xa/max0184/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 879
