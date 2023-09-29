@@ -23,14 +23,14 @@
         <div class="name" itemprop="name">{!! $item->name !!}</div>
         <p>Номер на артикул: <strong>{{ $item->code }}</strong></p>
     </div>
-    @if($listType == 1)
+    {{-- @if($listType == 1)
     <div class="descrition">{!! $item->getTextCutted() !!}</div>
-    @endif
+    @endif --}}
     <div class="price">
         @if(isB2b())
             @if(Cookie::get('show-discounts') && Auth::user()->percentage)
-                <span class="old-price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
                 <span class="new-price">{{ $item->getFinalPriceB2b(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
+                <span class="old-price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
                 <p class="saving-m">Вие спестявате: <span>{{ $item->getDifferenceB2b(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span> </p>
             @else
                 <span class="price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
@@ -42,9 +42,11 @@
             @else
 
             @if($item->hasPromo())
-                <span class="old-price">{{ number_format($item->price, 2) }}лв. </span>
-                <span class="new-price">{{ number_format($item->promo, 2) }} лв.</span>
-                <p class="saving-m">Вие спестявате: <span>{{ $item->getPromoDifference() }} лв.</span> </p>
+                <div class="promo-container">
+                    <span class="new-price">{{ number_format($item->promo, 2) }} лв.</span>
+                    <span class="old-price">{{ number_format($item->price, 2) }}лв. </span>
+                    <p class="saving-m">Вие спестявате: <span>{{ $item->getPromoDifference() }} лв.</span> </p>
+                </div>
             @else
                 <span class="price">{{ number_format($item->price, 2) }} лв.</span>
             @endif
