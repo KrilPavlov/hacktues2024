@@ -27,6 +27,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('export:facebook')->daily();
         $schedule->command('sync:gensoft')->everyTwoHours();
         $schedule->command('generate:sitemap')->daily();
+//        $schedule->command('sync:deliveries')->daily();
         $schedule->command('generate:sitemap-items-images')->dailyAt('01:00');
         $schedule->command('generate:products-export-xml')->dailyAt('02:00');
         $schedule->command('generate:products-export-b2b-xml')->dailyAt('03:00');
