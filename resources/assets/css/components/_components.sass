@@ -295,3 +295,41 @@
   a.item 
     div.reating
       float: unset !important
+
+
+.js-toast-msg
+  display: grid
+  place-content: center
+  gap: 10px
+  position: absolute
+  top: 0
+  right: 0
+  opacity: 0
+  width: 30vw
+  height: 110px
+  color: $secondary
+  font-size: $size-4
+  background-color: $dark-gray
+  font-weight: bold
+  &.success
+    background-color: $green
+  &.error
+    background-color: $primary
+  &.warning
+    background-color: $yellow
+  animation: toastAnimation 7s forwards
+
+
+@keyframes toastAnimation
+  0%
+    opacity: 0.5
+    transform: translateY(-100%)
+  20%
+    opacity: 1
+    transform: translateY(0%)
+  90%
+    opacity: 1
+    transform: translateY(0%)
+  100%
+    opacity: 0
+    transform: translateY(-100%)
