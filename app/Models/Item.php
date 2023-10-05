@@ -689,8 +689,8 @@ class Item extends Model
             }
 
             if (!empty($warehouseInfo)) {
-                if (array_key_exists('СКЛАД 9  СОФИЯ"', $warehouseInfo)) {
-                    return $warehouseInfo['СКЛАД 9  СОФИЯ"'] > 0;
+                if (array_key_exists('СКЛАД 9  СОФИЯ', $warehouseInfo)) {
+                    return $warehouseInfo['СКЛАД 9  СОФИЯ'] > 0;
                 }
             }
         }
