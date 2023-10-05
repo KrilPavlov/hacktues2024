@@ -245,20 +245,39 @@ $(document).ready(function () {
       type: "POST",
       data: { id: b, person: c, number: d, email: f, address: g, quantity: quantity, options: JSON.stringify(e) },
       success: function (a) {
-        "success" === a ? ($("#person,#sms,#fast_email,#fast_address,#fast_quantity").val(""), fbq("track", "Purchase", {
-          content_ids: [b],
-          content_type: "product",
-          value: $("#price").val(),
-          currency: "BGN"
-        }), $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("success").html(successIcon + "Вашата поръчка е приета!")) : $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!");
-        // Close popup after 5 seconds
-        setTimeout(() => {
-          $.fancybox.close();
-        }, 5000);
+        if ("success" === a) {
+          $("#person,#sms,#fast_email,#fast_address,#fast_quantity").val(""), fbq("track", "Purchase", {
+            content_ids: [b],
+            content_type: "product",
+            value: $("#price").val(),
+            currency: "BGN"
+          },
+            $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("success"));
+          const toast = $(`<div class="js-toast-msg success">
+            ${successIcon} Вашата поръчка е приета!
+          </div>`);
+
+          const $header = $('header');
+          $header.append(toast);
+
+        } else {
+          $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error");
+          const toast = $(`<div class="js-toast-msg error">
+          ${errorIcon} Възникна грешка. Опитайте отново.
+        </div>`);
+
+          const $header = $('header');
+          $header.append(toast);
+        }
+
+        // Close popup 
+        $.fancybox.close();
+
       },
       error: function () {
         $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
       }
+
     })), $.fancybox.update()
   }
 
