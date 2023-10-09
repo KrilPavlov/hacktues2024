@@ -196,9 +196,16 @@ class ItemController extends Controller
             }
         }
 
+        $filterManufacturers = array_intersect($filterManufacturers, $manufacturers->pluck('id')->toArray());
+        $filterBrands = array_intersect($filterBrands, $brands->pluck('id')->toArray());
+        $filterModels = array_intersect($filterModels, $models->pluck('id')->toArray());
+
         $items = Item::select('items.*')
             ->published()
             ->new()
+            ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
+                return $query->whereIn('manufacturer', $filterManufacturers);
+            })
             ->when(!empty($filterBrands), function($query) use ($filterBrands) {
                 return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
                     $query->whereIn('brands.id', $filterBrands);
@@ -239,6 +246,9 @@ class ItemController extends Controller
         $itemsOnPages = Item::select('items.*')
             ->published()
             ->new()
+            ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
+                return $query->whereIn('manufacturer', $filterManufacturers);
+            })
             ->when(!empty($filterBrands), function($query) use ($filterBrands) {
                 return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
                     $query->whereIn('brands.id', $filterBrands);
