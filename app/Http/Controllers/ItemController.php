@@ -165,10 +165,6 @@ class ItemController extends Controller
         ];
         $sort = Cookie::get('order') ?? 0;
 
-        $itemsOnPages = Item::published()->new()->count();
-        $allPages = ceil($itemsOnPages / $show);
-        $pages = $this->paginationService->getPages($page, $allPages);
-
         // Filter data
         $filterManufacturers = $this->itemService->getFilterManufacturers();
         $filterBrands = $this->itemService->getFilterBrands();
@@ -178,18 +174,11 @@ class ItemController extends Controller
         $categories = Category::published()->doesntHave('parent')->orderBy('sort')->get();
 
         $allItems = DB::table('items')
-            ->where('new', '>', 0)
+            ->where('new', '>', time())
             ->where('published', 1)
             ->whereIn('visibility', [0, 1])
             ->get(['manufacturer', 'id']);
         $allItemIds = $allItems->pluck('id')->toArray();
-
-        /*$manufacturers = Brand::whereIn('id', function($query) {
-            $query->select('manufacturer')->from('items')->whereNotNull('manufacturer')->where('published', 1);
-        })
-        ->where('class', 0)
-        ->orderBy('name')
-        ->get();*/
 
         $manufacturers = $this->itemService->getManufacturers($allItems);
         $brands = $this->itemService->getBrands($allItemIds);
@@ -246,6 +235,44 @@ class ItemController extends Controller
             ->get();
 
         $altCount = 1;
+
+        $itemsOnPages = Item::select('items.*')
+            ->published()
+            ->new()
+            ->when(!empty($filterBrands), function($query) use ($filterBrands) {
+                return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
+                    $query->whereIn('brands.id', $filterBrands);
+                });
+            })
+            ->when(!empty($filterModels), function ($query) use ($filterModels) {
+                return $query->whereHas('modelCompatibles', function($query) use ($filterModels) {
+                    $query->whereIn('brands_models.id', $filterModels);
+                });
+            })
+            ->when(!empty($filterRating), function($query) use ($filterRating) {
+                return $query->whereIn('reating', $filterRating);
+            })
+            ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
+                return $query->whereHas('itemTypes', function($query) use ($filterAdditionalValues) {
+                    $values = array_keys($filterAdditionalValues);
+
+                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
+                });
+            })
+            ->when(Cookie::has('fprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '>=', Cookie::get('fprice'));
+            })
+            ->when(Cookie::has('tprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '<=', Cookie::get('tprice'));
+            })
+            ->count();
+
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
 
         return view('items.new', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount", "categories", "manufacturers", "brands", "models", "additionalFilters", "filterManufacturers", "filterBrands", "filterModels", "filterRating", "show", "listType", "page", "pages", "allPages"));
     }
