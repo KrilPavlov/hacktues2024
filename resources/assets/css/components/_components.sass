@@ -312,6 +312,11 @@
   background-color: $dark-gray
   font-weight: bold
   border-radius: 15px
+  @include media-sm
+    position: fixed
+    top: 5px
+    left: 0
+    z-index: 99
   &.success
     background-color: $green
   &.error
@@ -326,10 +331,10 @@
     opacity: 0.5
     transform: translateY(-100%)
   20%
-    opacity: 0.9
+    opacity: 1
     transform: translateY(5%)
   90%
-    opacity: 0.9
+    opacity: 1
     transform: translateY(0%)
   100%
     opacity: 0

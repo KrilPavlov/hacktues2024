@@ -16,7 +16,7 @@ $(document).ready(function () {
 
 $(document).ready(function () {
 
-  let header = $('header');
+  const header = $('header');
   let headerHight = header.css('height')
   $("main").css("padding-top", headerHight);
   if ($(window).width() < 567) {
@@ -236,8 +236,14 @@ $(document).ready(function () {
   }
 
   function sendSms() {
-    "use strict";
-    var a = !1, b = $("#call").attr("dir"), c = $("#person").val(), d = $("#sms").val(), e = Array(), f = $('#fast_email').val(), g = $('#fast_address').val(), quantity = $('#fast_quantity').val();
+    var a = false,
+        b = $("#call").attr("dir"),
+        c = $("#person").val(),
+        d = $("#sms").val(), e = Array(),
+        f = $('#fast_email').val(),
+        g = $('#fast_address').val(),
+        quantity = $('#fast_quantity').val();
+
     $("#color").length > 0 && e.push($("#color").val()), $("input.types").length > 0 && $("input.types").each(function () {
       e.push($(this).val())
     }), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#person").addClass("error")) : $("#person").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#sms").addClass("error")) : $("#sms").removeClass("error"), "" === f || null === f || void 0 === f || "undefined" === f ? (a = !0, $("#fast_email").addClass("error")) : $("#fast_email").removeClass("error"), "" === g || null === g || void 0 === g || "undefined" === g ? (a = !0, $("#fast_address").addClass("error")) : $("#fast_address").removeClass("error"), a ? $("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f, \u043a\u043e\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!") : ($("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041c\u043e\u043b\u044f, \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."), quantity == null || quantity == '' || quantity < 1 ? $("#fast_quantity").addClass("error") : $("#fast_quantity").removeClass("error"), $.ajax({
@@ -253,34 +259,37 @@ $(document).ready(function () {
             currency: "BGN"
           },
             $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("success"));
-          const toast = $(`<div class="js-toast-msg success">
-            ${successIcon} Вашата поръчка е приета!
-          </div>`);
 
-          const $header = $('header');
-          $header.append(toast);
-
+            toastMsg('success', successIcon, 'Вашата поръчка е приета!');
         } else {
           $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error");
-          const toast = $(`<div class="js-toast-msg error">
-          ${errorIcon} Възникна грешка. Опитайте отново.
-        </div>`);
-
-          const $header = $('header');
-          $header.append(toast);
+          toastMsg('error', errorIcon, 'Възникна грешка, моля опитайте отново');
         }
 
         // Close popup 
         $.fancybox.close();
-
+        setTimeout(() => detachToast(), 10000);
       },
-      error: function () {
-        $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
+      error: function (a) {
+        $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error");
+        $.fancybox.update();
+        $.fancybox.close();
+        toastMsg('error', errorIcon, 'Възникна грешка, моля опитайте отново');
+        setTimeout(() => detachToast(), 10000);
       }
-
-    })), $.fancybox.update()
+    }));
   }
 
+  // Toast notification for successful, error or warning msg
+  // classState options are -> success, error, warning
+  function toastMsg( classState , icon, msg ) {
+    const $toast = $(`<div class="js-toast-msg ${classState}">${icon} ${msg}</div>`);
+    const $header = $('header');
+    $header.append($toast);
+  }
+  function detachToast() {
+    $('.js-toast-msg').detach();
+   }
   if ($("#call").length > 0) {
     $(document).on("click", "#call", function () {
       var a = !1;
