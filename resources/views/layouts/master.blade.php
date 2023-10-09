@@ -174,11 +174,11 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="stylesheet" href="{{ asset('css/header.css?v=4.5.7') }}">
+    <link rel="stylesheet" href="{{ asset('css/header.css?v=4.5.8') }}">
     <!-- Footer css -->
-    <link rel="stylesheet" href="{{ asset('css/footer.css?v=4.5.7') }}">
+    <link rel="stylesheet" href="{{ asset('css/footer.css?v=4.5.8') }}">
     <!-- Custom css  -->
-    <link rel="stylesheet" href="{{ asset('css/maxauto.css?v=4.5.7') }}">
+    <link rel="stylesheet" href="{{ asset('css/maxauto.css?v=4.5.8') }}">
 
     @stack('head_styles')
 
@@ -411,7 +411,7 @@
     </script>
 
     <!-- Custom JS -->
-    <script src="{{ asset('js/globals.js?v=4.5.6') }}"></script>
+    <script src="{{ asset('js/globals.js?v=4.5.7') }}"></script>
 
     @stack('scripts')
 

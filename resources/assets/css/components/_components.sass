@@ -298,19 +298,25 @@
 
 
 .js-toast-msg
-  display: grid
-  place-content: center
-  gap: 10px
+  display: flex
+  align-items: center
+  justify-content: center
+  gap: 15px
   position: absolute
   top: 0
   right: 0
   opacity: 0
-  width: 30vw
-  height: 110px
+  padding: 12px 24px
   color: $secondary
   font-size: $size-4
   background-color: $dark-gray
   font-weight: bold
+  border-radius: 15px
+  @include media-sm
+    position: fixed
+    top: 5px
+    left: 0
+    z-index: 99
   &.success
     background-color: $green
   &.error
@@ -326,7 +332,7 @@
     transform: translateY(-100%)
   20%
     opacity: 1
-    transform: translateY(0%)
+    transform: translateY(5%)
   90%
     opacity: 1
     transform: translateY(0%)
