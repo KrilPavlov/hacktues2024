@@ -143,11 +143,11 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="stylesheet" href="{{ asset('css/header.css?v=4.5.8') }}">
+    <link rel="stylesheet" href="{{ asset('css/header.css?v=4.5.9') }}">
     <!-- Footer css -->
-    <link rel="stylesheet" href="{{ asset('css/footer.css?v=4.5.8') }}">
+    <link rel="stylesheet" href="{{ asset('css/footer.css?v=4.5.9') }}">
     <!-- Custom css  -->
-    <link rel="stylesheet" href="{{ asset('css/maxauto.css?v=4.5.8') }}">
+    <link rel="stylesheet" href="{{ asset('css/maxauto.css?v=4.5.9') }}">
 
     @stack('head_styles')
 
