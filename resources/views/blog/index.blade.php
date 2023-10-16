@@ -31,7 +31,7 @@
                 <img width="100px" height="100px" alt="Актуални публикации - {{ $loop->iteration }}" title="Актуални публикации - {{ $loop->iteration }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Blog/Small/'.$post->getImage()) }}" style="">
                 <div>{!! strftime("<strong>%d</strong>%m / %Y", $post->date) !!}</div>
                 <span class="title">{{ $post->name }}</span>
-                {{ $post->getTextCutted() }}
+                <p>{{ $post->getTextCutted() }}</p>
             </a>
             @endforeach
             <div class="cleall"></div>
