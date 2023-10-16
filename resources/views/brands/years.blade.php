@@ -10,7 +10,7 @@
     @endsection
 @else
     @section('title', $brand->name.' '.$brandModel->name.' ≫ Автоаксесоари | '.config('app.name'))
-    @section('description', 'Аксесоари и консумативи за '.$brand->name.' '.$brandModel->name.' в 【MaxAuto24】 Купете на цени, започващи от '.$items->min('value').' лв. ✆ 0895 536 988 с ✈ доставка до 48 часа.')
+    @section('description', 'Аксесоари и консумативи за '.$brand->name.' '.$brandModel->name.' в 【MaxAuto24】 Купете на цени, започващи от '.priceFormat($items->min('value')).' лв. ✆ 0895 536 988 с ✈ доставка до 48 часа.')
 @endif
 
 @section('content')
