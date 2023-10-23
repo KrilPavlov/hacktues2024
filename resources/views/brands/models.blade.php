@@ -5,7 +5,7 @@
 
 @section('canonical')@endsection
 @section('meta_robots')
-    <meta name="robots" content="noindex, follow" />
+    <meta name="robots" content="index, follow" />
 @endsection
 
 @section('content')
