@@ -72,13 +72,7 @@
         gtag('config', 'AW-803551334');
     </script>
 
-    <!-- End Google Tag Manager -->
 
-        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0"
-
-            style="display:none;visibility:hidden"></iframe></noscript>
-
-    <!-- End Google Tag Manager (noscript) -->
 
     <!-- Lead Submit Event -->
     <script>
@@ -118,16 +112,11 @@
         fbq('track', 'PageView');
     </script>
 
-    {{-- Google Tag Manager (noscript) --}}
-    <noscript><img height="1" width="1" style="display:none"
-            src="https://www.facebook.com/tr?id=872783643158228&ev=PageView&noscript=1" /></noscript>
+<noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=872783643158228&ev=PageView&noscript=1" /></noscript>
     <!-- End Meta Pixel Code -->
+    
 
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0"
-
-        style="display:none;visibility:hidden"></iframe></noscript>
-
-<!-- End Google Tag Manager (noscript) -->
 
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
@@ -540,5 +529,15 @@
     @endif
 
 </body>
+
+
+    <!-- Google Tag Manager -->
+
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0"
+
+        style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- End Google Tag Manager (noscript) -->
+
 
 </html>
