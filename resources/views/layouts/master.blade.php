@@ -75,7 +75,7 @@
 
 
     <!-- Lead Submit Event -->
-    <script>
+    {{-- <script>
         window.dataLayer.push({
             'event': 'lead_submit',
             'lead': {
@@ -85,7 +85,7 @@
             },
             _clear: true
         });
-    </script>
+    </script> --}}
 
 
     <!-- Meta Pixel Code -->
@@ -119,7 +119,7 @@
 
 
     <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
+    {{-- <script type="text/javascript">
         (function(m, e, t, r, i, k, a) {
             m[i] = m[i] || function() {
                 (m[i].a = m[i].a || []).push(arguments)
@@ -146,7 +146,7 @@
     <noscript>
         <div><img src="https://mc.yandex.ru/watch/85139683" style="position:absolute; left:-9999px;" alt="" />
         </div>
-    </noscript>
+    </noscript> --}}
     <!-- /Yandex.Metrika counter -->
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -521,23 +521,16 @@
                         includedLanguages: 'en,el,ro,sr,mk,bg',
                         autoDisplay: false,
                         gaTrack: true,
-                        gaId: 'UA-23386526-25'
+                        gaId: 'UA-23386526-23'
                     },
                     'google_translate_element')
             }
         </script>
     @endif
+        {{-- Google Tag Manager (noscript) --}}
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none; :hidden"></iframe></noscript>
+    {{-- End of google tag manager (noscript) --}}
 
 </body>
-
-
-    <!-- Google Tag Manager -->
-
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0"
-
-        style="display:none;visibility:hidden"></iframe></noscript>
-
-<!-- End Google Tag Manager (noscript) -->
-
 
 </html>
