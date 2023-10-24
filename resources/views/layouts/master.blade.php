@@ -26,23 +26,19 @@
         });
     </script>
 
-    <!-- Google Tag Manager -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-803551334"></script>
     <script>
-        (function(w, d, s, l, i) {
-            w[l] = w[l] || [];
-            w[l].push({
-                'gtm.start': new Date().getTime(),
-                event: 'gtm.js'
-            });
-            var f = d.getElementsByTagName(s)[0],
-                j = d.createElement(s),
-                dl = l != 'dataLayer' ? '&l=' + l : '';
-            j.async = true;
-            j.src =
-                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-            f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-NVZLHD4');
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+
+        gtag('config', 'AW-803551334');
     </script>
+
     <!-- End Google Tag Manager -->
 
     <!-- Lead Submit Event -->
@@ -141,14 +137,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.css"
         integrity="sha512-nNlU0WK2QfKsuEmdcTwkeh+lhGs6uyOxuUs+n+0oXSYDok5qy0EI0lt01ZynHq6+p/tbgpZ7P+yUb+r71wqdXg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <link rel="preload" as="style" onload="this.rel='stylesheet'"  href="{{ asset('css/sweetalert.css') }}">
+        
+    <link rel="preload" as="style" onload="this.rel='stylesheet''"  href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet' " href="{{ asset('css/header.css?v=4.5.12') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'' " href="{{ asset('css/header.css?v=4.5.12') }}">
     <!-- Footer css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet' " href="{{ asset('css/footer.css?v=4.5.12') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'' " href="{{ asset('css/footer.css?v=4.5.12') }}">
     <!-- Custom css  -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet' " href="{{ asset('css/maxauto.css?v=4.5.12') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'' " href="{{ asset('css/maxauto.css?v=4.5.12') }}">
 
     @stack('head_styles')
 
@@ -199,14 +195,17 @@
             grid-template-columns: auto auto;
             row-gap: 10px
         }
-        @media screen and ( max-width: 567px ){
-            a.item div.price .old-price{
+
+        @media screen and (max-width: 567px) {
+            a.item div.price .old-price {
                 font-size: 1.1rem !important;
             }
-            a.item div.price .new-price{
+
+            a.item div.price .new-price {
                 font-size: 1.6rem !important;
             }
         }
+
         a.item div.price .saving-m {
             grid-column-start: span 2;
         }
@@ -268,10 +267,6 @@
         </script>
     @endif
 
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0"
-            style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <style>
         /* important fixer */
         .swal2-popup {
