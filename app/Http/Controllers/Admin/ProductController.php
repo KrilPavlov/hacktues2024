@@ -28,25 +28,24 @@ class ProductController extends Controller
 
     public function getDatatable(Request $request)
     {
-        $items = Item::withoutGlobalScopes()->when($request->search, function($query, $search) {
-            return $query->where('name', 'like', '%'.$search.'%')->orWhere('code', 'like', '%'.$search.'%');
-        })->when($request->category, function($query, $category) {
+        $items = Item::withoutGlobalScopes()->when($request->search, function ($query, $search) {
+            return $query->where('name', 'like', '%' . $search . '%')->orWhere('code', 'like', '%' . $search . '%');
+        })->when($request->category, function ($query, $category) {
             if ($category != 'all') {
                 $categoryModel = Category::find($category);
                 $categoryIds = $categoryModel->children->pluck('id')->toArray();
                 $categoryIds[] = $categoryModel->id;
 
-                return $query->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))');
+                return $query->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))');
             }
-
             return $query;
-        })->when($request->manufacturer, function($query, $manufacturer) {
+        })->when($request->manufacturer, function ($query, $manufacturer) {
             if ($manufacturer != 'all') {
                 return $query->where('manufacturer', $manufacturer);
             }
 
             return $query;
-        })->when(filled($request->published), function($query) use ($request) {
+        })->when(filled($request->published), function ($query) use ($request) {
             if ($request->published != 'all') {
                 return $query->where('published', $request->published);
             }
@@ -56,26 +55,26 @@ class ProductController extends Controller
 
         return DataTables::of($items)
             ->setRowId(function ($item) {
-                return 'item-'.$item->id;
-            })->editColumn('name', function(Item $item) {
+                return 'item-' . $item->id;
+            })->editColumn('name', function (Item $item) {
                 return $item->name;
             })->editColumn('promo', function (Item $item) {
-                return $item->promo ? $item->getPromoPercent().'%' : '0 %';
+                return $item->promo ? $item->getPromoPercent() . '%' : '0 %';
             })->editColumn('manufacturer', function (Item $item) {
                 return $item->brand ? $item->brand->name : null;
-            })->editColumn('price', function(Item $item) {
+            })->editColumn('price', function (Item $item) {
                 $value = $item->price;
                 $route = route('admin.products.update-price', $item->id);
                 $class = 'price-input';
 
                 return view('components.admin.datatables.input', compact("value", "route", "class"));
-            })->addColumn('promo_price', function(Item $item) {
+            })->addColumn('promo_price', function (Item $item) {
                 $value = $item->promo;
                 $route = route('admin.products.update-promo', $item->id);
                 $class = 'promo-input';
 
                 return view('components.admin.datatables.input', compact("value", "route", "class"));
-            })->editColumn('quantity', function(Item $item) {
+            })->editColumn('quantity', function (Item $item) {
                 $value = $item->quantity;
                 $route = route('admin.products.update-quantity', $item->id);
                 $class = 'quantity-input';
@@ -152,7 +151,7 @@ class ProductController extends Controller
     public function getSelectData(Request $request)
     {
         if ($request->has('q') && $request->q) {
-            $items = Item::select('id', 'name')->where('name', 'like', '%'.$request->q.'%')->get();
+            $items = Item::select('id', 'name')->where('name', 'like', '%' . $request->q . '%')->get();
         } else {
             $items = Item::select('id', 'name')->get();
         }

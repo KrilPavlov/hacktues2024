@@ -65,7 +65,7 @@
                     <select class="form-select mb-2" name="category" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
                         <option></option>
                         @foreach($categories as $category)
-                            <option value="{{ $category->id }}">{{ $category->getTreeName() }}</option>
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
                         @endforeach
                     </select>
                     <label class="form-label">Производител</label>
