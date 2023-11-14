@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Item;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class ProductMassUpdateController extends Controller
@@ -24,8 +25,17 @@ class ProductMassUpdateController extends Controller
                 $divide = round(100 / $request->promo_percent, 2);
                 $promo = round($product->price / $divide, 2);
                 $product->promo = $product->price - $promo;
-                $product->fdate = null;
-                $product->tdate = null;
+
+                $fdate = null;
+                if ($request->fdate) {
+                    $fdate = Carbon::parse($request->fdate)->timestamp;
+                }
+                $tdate = null;
+                if ($request->tdate) {
+                    $tdate = Carbon::parse($request->tdate)->timestamp;
+                }
+                $product->fdate = $fdate;
+                $product->tdate = $tdate;
             }
             if ($request->price_change_mode && $request->price_change_method && $request->price_change_amount) {
                 if ($request->price_change_method == 'percent') {

@@ -50,7 +50,7 @@
                                     <button class="btn btn-danger" type="button" id="remove-promo-btn">Премахни промоция</button>
                                 </div>
                             </div>
-                            <div class="row">
+                            <div class="row mb-4">
                                 <div class="col-md-1">
                                     <div class="form-group">
                                         <label for="price-change-mode"></label>
@@ -73,6 +73,26 @@
                                     <div class="form-group">
                                         <label for="price-change-amount">Число</label>
                                         <input class="form-control" id="price-change-amount" type="number" step="0.01" name="price_change_amount">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+<!--                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="promo">Промоция</label>
+                                        <input class="form-control" id="promo" type="number" step="0.01" name="promo">
+                                    </div>
+                                </div>-->
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="fdate">От</label>
+                                        <input class="form-control" id="fdate" type="date" name="fdate">
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="tdate">До</label>
+                                        <input class="form-control" id="tdate" type="date" name="tdate">
                                     </div>
                                 </div>
                             </div>
