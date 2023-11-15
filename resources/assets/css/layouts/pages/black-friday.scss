@@ -3,7 +3,7 @@
         padding-top: 160px;
         background-color: $black;
         @include media-md{
-            padding: 130px 20px;
+            padding: 130px 10px;
         }
     }
     &--hero{
@@ -30,7 +30,7 @@
             min-width: 400px;
         }
         &__tape{
-            background-color: darkred;
+            background-color: $primary;
             position: absolute;
             top: calc(50% - 110px);
             left: -10vw;
@@ -87,9 +87,20 @@
             gap: 30px;
             @include media-md {
                 grid-auto-rows: 1fr;
-                grid-template-columns: repeat(2, auto);
+                grid-template-columns: repeat(2, 50%);
+                gap: 30px 10px;
                 a.item:nth-of-type(5n+1), a.item:nth-of-type(4n+1), a.item:nth-of-type(3n+1){
                     margin: unset !important;
+                }
+                a.item.list{
+                    margin: unset !important;
+                }
+                > * {
+                    padding: 0 7px 12px;
+                    div.img{
+                        margin: 0;
+                        margin-left: -7px;
+                    }
                 }
             }
             > * {
