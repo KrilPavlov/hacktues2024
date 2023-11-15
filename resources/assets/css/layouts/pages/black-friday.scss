@@ -1,0 +1,104 @@
+.black-friday{
+    &--page{
+        padding-top: 160px;
+        background-color: $black;
+        @include media-md{
+            padding: 130px 20px;
+        }
+    }
+    &--hero{
+        position: relative;
+        margin-bottom: 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        h1 {
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+        > p {
+            color: $white;
+            text-align: center;
+            max-width: 700px;
+            margin-top: 20px;
+        }
+        &__img{
+            position: relative;
+            z-index: 10;
+            min-width: 400px;
+        }
+        &__tape{
+            background-color: darkred;
+            position: absolute;
+            top: calc(50% - 110px);
+            left: -10vw;
+            transform: rotate(6deg);
+            width: 120vw;
+            height: 76px;
+            transform-origin: center;
+            background-image: url("/assets/media/black-friday/black-friday-tape.png");
+            background-position: center;
+            background-repeat: repeat-x;
+            &:first-of-type{
+                transform: rotate(-6deg);
+            }
+        }
+    }
+    &--section{
+        .title{
+            background-color: $primary;
+            h2{
+                color: $black;
+                font-size: 60px !important;
+                font-weight: bold;
+                > span{
+                    font-weight: bold;
+                    font-size: 60px !important;
+                    color: $white !important;
+                    font-family: inherit;
+                    margin-left: 1ch;
+                }
+            }
+            + p{
+
+                color: $white !important;
+                margin: 20px 0 60px !important;
+            }
+            @include media-md{
+                background-color: transparent;
+                h2{
+                    color: $primary !important;
+                    font-size: 35px !important;
+                    span{
+                        font-size: 35px !important;
+                    }
+                }
+                + p {
+                    margin: 4px 0 20px !important;
+                }
+
+            }
+        }
+        .products-container{
+            display: grid;
+            grid-template-columns: repeat(4, calc(25% - 30px));
+            gap: 30px;
+            @include media-md {
+                grid-template-columns: repeat(2, calc(50% - 30px));
+            }
+            > * {
+                background-color: $white;
+                padding: 0 20px 20px;
+                .primary-btn{
+                    width: 100%;
+                }
+            }
+        }
+        .col-lg-4 > .primary-btn{
+            margin-top: 40px;
+            margin-bottom: 100px;
+        }
+    }
+}

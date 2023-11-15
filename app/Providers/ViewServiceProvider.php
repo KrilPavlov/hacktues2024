@@ -82,10 +82,6 @@ class ViewServiceProvider extends ServiceProvider
             $view->with('blackFridayBtn', $blackFridayBtn);
         });
 
-        View::composer('categories.show', function ($view) use ($blackFridayBtn) {
-            $view->with('blackFridayBtn', $blackFridayBtn);
-        });
-
         View::composer('partials.home.special-offers', function ($view) {
             $items = Item::inRandomOrder()->limit(8)->get();
             $view->with('items', $items);
