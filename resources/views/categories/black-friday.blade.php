@@ -1,5 +1,10 @@
 @extends('layouts.master')
-{{-- 
+
+@section('title', 'MaxAuto24 - Black Friday')
+@section('meta_robots')
+    <meta name="robots" content="noindex" />
+@endsection
+{{--
 @if ($seo['title'])
     @section('title', $seo['title'])
 @endif
@@ -37,37 +42,15 @@
                         <div class="products-container">
                             {{-- Place actual product card wrapped in a div --}}
                             <div>
-                                <a href="https://maxauto24.com/pr-gumeni-stelki-frogum-za-citroen-c4-aircross-2012-2017"
-                                    class="item " tabindex="0">
-                                    <img width="244px" height="244px"
-                                        alt="Гумени стелки Frogum за Citroen C4 Aircross (2012-2017)"
-                                        title="Гумени стелки Frogum за Citroen C4 Aircross (2012-2017) - MaxAuto24.com"
-                                        itemprop="image" src="https://maxauto24.com/Images/Items/Medium/39996.jpg"
-                                        class="lazy">
-                                    <div class="info">
-                                        <div itemprop="name" class="name">Гумени стелки Frogum за Citroen C4 Aircross
-                                            (2012-2017)</div>
-                                        <p>Номер на артикул: <strong>515578</strong></p>
-                                    </div>
-                                    <div class="price"><span class="old-price">83.00лв. </span> <span class="new-price">59.68
-                                            лв.</span>
-                                        <p class="saving-m">Вие спестявате: <span>23.32 лв.</span></p>
-                                    </div>
-                                    <div class="status"><em class="available"></em>в наличност
-                                    </div>
-                                    <div class="cleall"></div>
-                                </a>
-                                <div class="btn-cont-item"><a
-                                        href="https://maxauto24.com/pr-gumeni-stelki-frogum-za-citroen-c4-aircross-2012-2017"
-                                        class="item " tabindex="0"></a><a
-                                        href="https://maxauto24.com/pr-gumeni-stelki-frogum-za-citroen-c4-aircross-2012-2017"
-                                        class="primary-btn" tabindex="0">Разгледай</a></div>
+                                @foreach($blackFridayProducts as $item)
+                                    @component('components.item', ['listType' => 1, 'item' => $item])@endcomponent
+                                @endforeach
                             </div>
 
                         </div>
                     </div>
                     <div class="col-lg-4">
-                        <a href="" class="primary-btn">Виж още продукти от тази категория</a>
+                        <a href="{{ route('categories.show', $blackFridayCategory->url) }}" class="primary-btn">Виж още продукти от тази категория</a>
                     </div>
                 </div>
             </section>
@@ -84,10 +67,13 @@
                     <div class="col-12">
                         <div class="products-container">
                             {{-- Place actual product cards wrapped in a div --}}
+                            @foreach($products as $item)
+                                @component('components.item', ['listType' => 1, 'item' => $item])@endcomponent
+                            @endforeach
                         </div>
                     </div>
                     <div class="col-lg-4">
-                        <a href="" class="primary-btn">Виж още продукти от тази категория</a>
+                        <a href="{{ route('categories.show', $category->url) }}" class="primary-btn">Виж още продукти от тази категория</a>
                     </div>
                 </div>
             </section>
