@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\B2B\DocumentController;
+use App\Http\Controllers\BlackFridayController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BoricaController;
 use App\Http\Controllers\CartController;
@@ -255,6 +256,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('slider-settings/update', [SliderSettingController::class, 'update'])->name('slider-settings.update');
 });
 
+Route::get('black-friday', [BlackFridayController::class, 'index'])->name('black-friday');
 Route::get('/{type}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show');
 Route::get('/{type}/stranitsa/{page}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show.page');
 Route::group(['prefix' => TypesHelper::setType()], function() {

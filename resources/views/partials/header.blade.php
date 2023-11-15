@@ -316,7 +316,7 @@
             @endif
             @if($blackFridayBtn)
                 <div class="black-friday">
-                    <a class="primary-btn" href="{{ url('/', $blackFridayBtn->url) }}"><span>Black </span> <span class="black">FRIDAY</span></a>
+                    <a class="primary-btn" href="{{ route('black-friday') }}"><span>Black </span> <span class="black">FRIDAY</span></a>
                 </div>
             @endif
             <div class="contacts-mobile d-flex d-lg-none">
