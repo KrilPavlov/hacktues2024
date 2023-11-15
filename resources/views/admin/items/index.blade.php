@@ -51,6 +51,7 @@
                                 </div>
                             </div>
                             <div class="row mb-4">
+                                <span class="mt-2 fw-bold fs-6">Корекция на основната цена на продукта/и</span>
                                 <div class="col-md-1">
                                     <div class="form-group">
                                         <label for="price-change-mode"></label>
