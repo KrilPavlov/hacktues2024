@@ -302,6 +302,7 @@
         </div>
 
         @endforeach
+            @if(!$blackFridayBtn)
             <div class="discounts @if($blackFridayBtn) black @endif">
                 @if(isB2b())
                     <a class="primary-btn" href="{{ route('products.new-b2b') }}">Ново</a>
@@ -312,9 +313,19 @@
                     <a class="primary-btn" href="{{ route('products.new') }}">Нови предложения</a>
                 @endif
             </div>
+            @endif
             @if($blackFridayBtn)
                 <div class="black-friday">
-                    <a class="primary-btn" href="{{ url('/', $blackFridayBtn->url) }}"><span>Black </span> <span class="black">FRIDAY</span></a>
+                    <a class="primary-btn" href="{{ route('black-friday') }}"><span>Black </span> <span class="black">FRIDAY
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18.234" height="13.977" viewBox="0 0 18.234 13.977">
+                            <g id="Group_262" data-name="Group 262" transform="translate(-1086.424 -148.674)">
+                              <path id="Path_1" data-name="Path 1" d="M3.085,9.237H16.1V0H3.085L0,3.142V6.189ZM1.2,4.139a.479.479,0,1,1-.479.479A.479.479,0,0,1,1.2,4.139Z" transform="matrix(0.946, 0.326, -0.326, 0.946, 1089.432, 148.674)" fill="#f6e002"/>
+                              <text id="_" data-name="%" transform="translate(1095.961 157.838)" fill="#1a1a1a" font-size="6" font-family="Arial-BoldMT, Arial" font-weight="700"><tspan x="-2.667" y="0">%</tspan></text>
+                            </g>
+                          </svg>
+                              
+                    
+                    </span></a>
                 </div>
             @endif
             <div class="contacts-mobile d-flex d-lg-none">

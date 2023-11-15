@@ -503,7 +503,13 @@ header
                     span.black
                         color: $black !important
                         font-family: "OpenSansBold" !important
+                        position: relative
                         transition: all 0.3s
+                        > svg
+                            position: absolute
+                            bottom: 0
+                            right: 0
+                            transform: translateX(70%)
                         @include media-md
                             margin-left: 0.5rem
                             display: block
