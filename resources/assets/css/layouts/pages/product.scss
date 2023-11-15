@@ -2633,10 +2633,13 @@ div.price {
             font-size: 1.4rem !important;
             color: #000000 !important;
             font-family: 'OpenSansBold' !important;
+            white-space: nowrap;
 
             @media only screen and (max-width: 550px) {
                 font-size: 1.2rem !important;
                 white-space: nowrap;
+                white-space: nowrap;
+
             }
         }
     }

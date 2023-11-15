@@ -200,6 +200,8 @@ div.price {
           font-family: 'OpenSansBold' !important;
           @media only screen and (max-width: 550px) {
               font-size: 1.2rem !important;
+              white-space: nowrap;
+
               }
           }
       }
