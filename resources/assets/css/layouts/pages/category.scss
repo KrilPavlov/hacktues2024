@@ -2547,6 +2547,7 @@ div.price {
 
         @media only screen and (max-width: 550px) {
             font-size: 1.2rem !important;
+            white-space: nowrap;
         }
 
         span {
@@ -2556,6 +2557,7 @@ div.price {
 
             @media only screen and (max-width: 550px) {
                 font-size: 1.2rem !important;
+                white-space: nowrap;
             }
         }
     }
