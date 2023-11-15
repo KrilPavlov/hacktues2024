@@ -53,7 +53,9 @@ class ViewServiceProvider extends ServiceProvider
             $view->with('messageDate', $messageDate);
         });
 
-        View::composer('partials.header', function ($view) {
+        $blackFridayBtn = Category::where('id', 293)->where('published', 1)->first();
+
+        View::composer('partials.header', function ($view) use ($blackFridayBtn) {
             $types = Type::published()->orderBy('sort')->with('parentCategories.children')->get();
             $phones = Setting::where('name', 'phone')->first();
             $phones = unserialize($phones->value);
@@ -66,8 +68,6 @@ class ViewServiceProvider extends ServiceProvider
                 $search = null;
             }
 
-            $blackFridayBtn = Category::where('id', 293)->where('published', 1)->first();
-
             $specialB2b = Category::where('id', 312)->where('published', 1)->first();
 
             $view->with('types', $types);
@@ -76,6 +76,10 @@ class ViewServiceProvider extends ServiceProvider
             $view->with('phones', $phones);
             $view->with('social', $social);
             $view->with('search', $search);
+        });
+
+        View::composer('partials.footer', function ($view) use ($blackFridayBtn) {
+            $view->with('blackFridayBtn', $blackFridayBtn);
         });
 
         View::composer('partials.home.special-offers', function ($view) {

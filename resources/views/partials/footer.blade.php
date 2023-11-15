@@ -48,6 +48,9 @@
             @if(isB2b())
                 <a href="{{ route('categories.show', 'promotsii') }}" itemprop="url"><span itemprop="name">Намалени продукти</span></a>
             @endif
+            @if($blackFridayBtn)
+                <a href="{{ route('products.new') }}" itemprop="url"><span itemprop="name">Нови предложения</span></a>
+            @endif
             <a href="{{ route('categories.show', 'sezonni-predlojeniq') }}" itemprop="url"><span itemprop="name">Сезонни предложения</span></a>
             <a href="{{ route('manufacturers.index') }}" itemprop="url"><span itemprop="name">Производители</span></a>
             <a href="{{ route('compatibility') }}" itemprop="url"><span itemprop="name">Съвместимост</span></a>

@@ -302,6 +302,7 @@
         </div>
 
         @endforeach
+            @if(!$blackFridayBtn)
             <div class="discounts @if($blackFridayBtn) black @endif">
                 @if(isB2b())
                     <a class="primary-btn" href="{{ route('products.new-b2b') }}">Ново</a>
@@ -312,6 +313,7 @@
                     <a class="primary-btn" href="{{ route('products.new') }}">Нови предложения</a>
                 @endif
             </div>
+            @endif
             @if($blackFridayBtn)
                 <div class="black-friday">
                     <a class="primary-btn" href="{{ url('/', $blackFridayBtn->url) }}"><span>Black </span> <span class="black">FRIDAY</span></a>
