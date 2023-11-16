@@ -13,9 +13,9 @@ class BlackFridayController extends Controller
         $blackFridayCategory = Category::withoutGlobalScopes()->find(293);
         $blackFridayProducts = $blackFridayCategory->items()->inRandomOrder()->limit(8)->get();
 
-        $category = Category::find(76);
-        $products = $category->items()->inRandomOrder()->limit(8)->get();
+        $ids = [61, 317, 78, 181, 44, 46, 75, 148, 115, 210];
+        $categories = Category::whereIn('id', $ids)->orderByRaw(\DB::raw('FIELD(id, ' . implode(',', $ids) . ')'))->get();
 
-        return view('categories.black-friday', compact('blackFridayProducts', 'products', 'category', 'blackFridayCategory'));
+        return view('categories.black-friday', compact('blackFridayProducts', 'categories', 'blackFridayCategory'));
     }
 }

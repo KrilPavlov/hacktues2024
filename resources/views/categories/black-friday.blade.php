@@ -52,26 +52,29 @@
             </section>
         </div>
         <div class="container">
-            <section class="black-friday--section">
-                <div class="row title">
-                    <div class="col-12">
-                        <h2>ПОКРИВАЛА<span>ЗА АВТОМОБИЛИ</span></h2>
-                    </div>
-                </div>
-                <p class="row">РАЗГЛЕДАЙТЕ НАШИТЕ СПЕЦИАЛНИ ПРЕДЛОЖЕНИЯ НА ПРИЯТЕЛСКИ ЦЕНИ</p>
-                <div class="row">
-                    <div class="col-12">
-                        <div class="products-container">
-                            @foreach($products as $item)
-                                @component('components.item', ['listType' => 1, 'item' => $item])@endcomponent
-                            @endforeach
+            @foreach($categories as $category)
+                <section class="black-friday--section">
+                    <div class="row title">
+                        <div class="col-12">
+                            <h2>{!! $category->gatNameSpanned() !!}</h2>
                         </div>
                     </div>
-                    <div class="col-lg-4">
-                        <a href="{{ route('categories.show', $category->url) }}" class="primary-btn d-none d-md-block">Виж още продукти от тази категория</a>
+                    <p class="row">РАЗГЛЕДАЙТЕ НАШИТЕ СПЕЦИАЛНИ ПРЕДЛОЖЕНИЯ НА ПРИЯТЕЛСКИ ЦЕНИ</p>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="products-container">
+                                @foreach($category->getPromoProducts() as $item)
+                                    @component('components.item', ['listType' => 1, 'item' => $item])@endcomponent
+                                @endforeach
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <a href="{{ route('categories.show', $category->url) }}" class="primary-btn d-none d-md-block">Виж още продукти от тази категория</a>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            @endforeach
+
         </div>
 
     </div>
