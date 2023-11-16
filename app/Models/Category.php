@@ -99,7 +99,7 @@ class Category extends Model
         $name = null;
         $nameParts = explode(' ', $this->name);
 
-        $name = $nameParts[0];
+        $name = array_shift($nameParts);
 
         $name .= '<span>'.implode( ' ', $nameParts).'</span>';
 
