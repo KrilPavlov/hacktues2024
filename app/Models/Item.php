@@ -127,6 +127,11 @@ class Item extends Model
         return $this->belongsToMany(Category::class, 'items_categories', 'item', 'category');
     }
 
+    public function seo()
+    {
+        return $this->belongsTo(Seo::class, 'seo', 'value');
+    }
+
     public function media()
     {
         return $this->hasMany(ItemMedia::class, 'item');
@@ -169,7 +174,8 @@ class Item extends Model
 
     public function types()
     {
-        return $this->hasMany(ItemType::class, 'item');
+        //return $this->hasMany(ItemType::class, 'item');
+        return $this->hasMany(Type::class, 'item');
     }
 
     public function reviews()

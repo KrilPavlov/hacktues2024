@@ -9,9 +9,11 @@ use App\Models\Item;
 use App\Http\Resources\Select\Item as ItemResource;
 use App\Models\Status;
 use App\Models\Type;
+use App\Models\Warehouse;
 use App\Services\Admin\ItemService;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
+use App\Models\Seo;
 
 class ProductController extends Controller
 {
@@ -98,6 +100,8 @@ class ProductController extends Controller
 
     public function edit($item)
     {
+        $seo = Seo::where('type' , 8)->where('value', 4)->first();
+        $items = Item::all();
         $item = Item::withoutGlobalScopes()->find($item);
         $statuses = [
             1 => 'В наличност',
@@ -108,16 +112,18 @@ class ProductController extends Controller
         $brands = Brand::all();
         $types = Type::all();
         $categories = Category::published()->get();
+        $label = unserialize($item->label);
+        dd($label);
+        $warehouses = Warehouse::all();
+        $item_warehouses = unserialize($item->warehouse);
 
-        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories"));
+        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "label", "warehouses", "item_warehouses", "items", "seo"));
     }
 
     public function update(Request $request, $item)
     {
-        $item = Item::withoutGlobalScopes()->find($item);
-
         dd($request->all());
-
+        $item = Item::withoutGlobalScopes()->find($item);
         $this->itemService->update($request->all(), $item);
     }
 
