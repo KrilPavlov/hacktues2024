@@ -93,4 +93,16 @@ class Category extends Model
     {
         return $this->items()->inRandomOrder()->limit(8)->get();
     }
+
+    public function gatNameSpanned()
+    {
+        $name = null;
+        $nameParts = explode(' ', $this->name);
+
+        $name = $nameParts[0];
+
+        $name .= '<span>'.implode( ' ', $nameParts).'</span>';
+
+        return $name;
+    }
 }
