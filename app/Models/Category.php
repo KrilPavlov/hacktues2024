@@ -88,4 +88,9 @@ class Category extends Model
     {
         return $this->getParents()->implode('name', ' > ');
     }
+
+    public function getPromoProducts()
+    {
+        return $this->items()->inRandomOrder()->limit(8)->get();
+    }
 }
