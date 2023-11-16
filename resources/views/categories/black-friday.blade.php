@@ -56,7 +56,7 @@
                 <section class="black-friday--section">
                     <div class="row title">
                         <div class="col-12">
-                            <h2>ПОКРИВАЛА<span>ЗА АВТОМОБИЛИ</span></h2>
+                            <h2>{!! $category->gatNameSpanned() !!}</h2>
                         </div>
                     </div>
                     <p class="row">РАЗГЛЕДАЙТЕ НАШИТЕ СПЕЦИАЛНИ ПРЕДЛОЖЕНИЯ НА ПРИЯТЕЛСКИ ЦЕНИ</p>
