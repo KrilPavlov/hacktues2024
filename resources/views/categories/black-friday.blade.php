@@ -40,13 +40,9 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="products-container">
-                            {{-- Place actual product card wrapped in a div --}}
-                            <div>
-                                @foreach($blackFridayProducts as $item)
-                                    @component('components.item', ['listType' => 1, 'item' => $item])@endcomponent
-                                @endforeach
-                            </div>
-
+                            @foreach($blackFridayProducts as $item)
+                                @component('components.item', ['listType' => 1, 'item' => $item])@endcomponent
+                            @endforeach
                         </div>
                     </div>
                     <div class="col-lg-4">
@@ -66,7 +62,6 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="products-container">
-                            {{-- Place actual product cards wrapped in a div --}}
                             @foreach($products as $item)
                                 @component('components.item', ['listType' => 1, 'item' => $item])@endcomponent
                             @endforeach
