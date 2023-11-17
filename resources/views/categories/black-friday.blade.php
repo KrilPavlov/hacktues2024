@@ -68,8 +68,8 @@
                                 @endforeach
                             </div>
                         </div>
-                        <div class="col-lg-4">
-                            <a href="{{ route('categories.show', $category->url) }}" class="primary-btn d-none d-md-block">Виж още продукти от тази категория</a>
+                        <div class="col-lg-4 d-md-block d-flex  justify-content-center">
+                            <a href="{{ route('categories.show', $category->url) }}" class="primary-btn">Виж още продукти от тази категория</a>
                         </div>
                     </div>
                 </section>
