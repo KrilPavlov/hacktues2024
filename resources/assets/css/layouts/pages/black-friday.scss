@@ -61,6 +61,7 @@
                 color: $black;
                 font-size: 60px !important;
                 font-weight: bold;
+                margin-left: 0.5ch;
                 > span{
                     font-weight: bold;
                     font-size: 60px !important;
@@ -80,7 +81,6 @@
                     font-size: 35px !important;
                     span{
                         font-size: 35px !important;
-                        margin-left: 0.5ch;
                     }
                 }
                 + p {
