@@ -61,12 +61,12 @@
                 color: $black;
                 font-size: 60px !important;
                 font-weight: bold;
-                margin-left: 0.5ch;
                 > span{
                     font-weight: bold;
                     font-size: 60px !important;
                     color: $white !important;
                     font-family: inherit;
+                    margin-left: 0.5ch;
                 }
             }
             + p{
