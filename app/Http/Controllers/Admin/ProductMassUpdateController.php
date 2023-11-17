@@ -32,7 +32,6 @@ class ProductMassUpdateController extends Controller
                 }
                 $tdate = null;
                 if ($request->tdate) {
-                    dd(Carbon::parse($request->tdate));
                     $tdate = Carbon::parse($request->tdate)->timestamp;
                 }
                 $product->fdate = $fdate;
