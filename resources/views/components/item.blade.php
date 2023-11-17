@@ -58,10 +58,12 @@
 
         @endif
     </div>
-    <div class="status">
-        {!! $item->getStatusBadgeHtml() !!}
-    </div>
-    {!! $item->getRatingHtml() !!}
+    <div class="d-flex justify-content-between align-items-center">
+        <div class="status">
+            {!! $item->getStatusBadgeHtml() !!}
+        </div>
+        {!! $item->getRatingHtml() !!}
+   </div>
     <div class="cleall"></div>
     <div class="btn-cont-item">
         <button class="primary-btn" href="{{ route('items.show', $item->url) }}">Разгледай</button>

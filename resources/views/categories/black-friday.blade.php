@@ -23,9 +23,8 @@
                     <div class="black-friday--hero__tape d-md-block d-none"></div>
                     <div class="black-friday--hero__tape d-md-block d-none"></div>
                     <h1>Black Friday</h1>
-                    <p>Разгледайте нашите актуални
-                        предложения за кампанията ни “Black Friday”. Използвай възможността да вземеш желаните продукти за
-                        освежаване на своят автомобил на по-ниска цена и с доказано качество от нас.</p>
+                    <p>Разгледайте нашите актуални предложения в седмичната ни кампанията “Black Friday”. Възползвайте се от възможността да вземете желаните продукти за освежаване на вашият автомобил на по-ниска цена и с доказано качество от нас.
+                        Промоционалната кампания ще се проведе в периода 20-27 Ноември.</p>
                 </div>
             </div>
         </section>
@@ -45,7 +44,7 @@
                             @endforeach
                         </div>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-4 d-md-block d-flex  justify-content-center">
                         <a href="{{ route('categories.show', $blackFridayCategory->url) }}" class="primary-btn">Виж още продукти от тази категория</a>
                     </div>
                 </div>
