@@ -23,6 +23,7 @@
             text-align: center;
             max-width: 700px;
             margin-top: 20px;
+            font-size: 1.2rem;
         }
         &__img{
             position: relative;
@@ -39,7 +40,7 @@
         &__tape{
             background-color: $primary;
             position: absolute;
-            top: calc(50% - 110px);
+            top: calc(50% - 60px);
             left: -10vw;
             transform: rotate(6deg);
             width: 120vw;
@@ -65,7 +66,6 @@
                     font-size: 60px !important;
                     color: $white !important;
                     font-family: inherit;
-                    margin-left: 1ch;
                 }
             }
             + p{
@@ -80,6 +80,7 @@
                     font-size: 35px !important;
                     span{
                         font-size: 35px !important;
+                        margin-left: 0.5ch;
                     }
                 }
                 + p {
@@ -113,20 +114,35 @@
             }
             > * {
                 background-color: $white;
-                padding: 0 15px 22px;
+                padding: 0 10px 5px;
                 .primary-btn{
                     width: 100%;
                 }
             }
             a.item.list{
+                margin: unset;
+                display: grid;
+                grid-template-columns: subgrid;
+                .status{
+                    display: flex !important;
+                }
                 div.name{
                     width: 100%;
                 }
-                margin: unset;
+                div.price {
+                    height: fit-content;
+                    min-height: 20px;
+                    span.price{
+                        margin-bottom: 0;
+                    }
+
+                }
                 div.img{
                     margin: 0;
-                    margin-left: -10px;
+                    margin-left: -5px;
                 }
+                .cleall{display: none;}
+
             } 
         }
         .col-lg-4 > .primary-btn{
