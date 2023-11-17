@@ -112,20 +112,30 @@
             }
             > * {
                 background-color: $white;
-                padding: 0 15px 22px;
+                padding: 0 10px 5px;
                 .primary-btn{
                     width: 100%;
                 }
             }
             a.item.list{
+                margin: unset;
                 div.name{
                     width: 100%;
                 }
-                margin: unset;
+                div.price {
+                    height: fit-content;
+                    min-height: 20px;
+                    span.price{
+                        margin-bottom: 0;
+                    }
+
+                }
                 div.img{
                     margin: 0;
-                    margin-left: -10px;
+                    margin-left: -5px;
                 }
+                .cleall{display: none;}
+
             } 
         }
         .col-lg-4 > .primary-btn{
