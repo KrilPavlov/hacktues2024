@@ -206,11 +206,11 @@
 
     <link rel="preload" as="style" onload="this.rel='stylesheet'"  href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.5.21') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.5.22') }}">
     <!-- Footer css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.5.21') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.5.22') }}">
     <!-- Custom css  -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.5.21') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.5.22') }}">
 
     @stack('head_styles')
 
@@ -245,7 +245,7 @@
     <style>
         a.item div.status {
             width: 60%;
-            height: 3rem;
+            height: fit-content;
             display: contents;
         }
 
