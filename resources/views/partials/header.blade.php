@@ -264,7 +264,7 @@
                         @if($category->children->count())
                         <div class="category-listing">
                             <ul>
-                                @foreach($category->children as $child)
+                                @foreach($category->children->where('id', '!=', 317) as $child)
                                     @if(($child->url == 'tubi' || $child->url == 'tubi-za-gorivo-183') && $type->name == 'Камиони')
                                         <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
                                     @else
@@ -323,8 +323,8 @@
                               <text id="_" data-name="%" transform="translate(1095.961 157.838)" fill="#1a1a1a" font-size="6" font-family="Arial-BoldMT, Arial" font-weight="700"><tspan x="-2.667" y="0">%</tspan></text>
                             </g>
                           </svg>
-                              
-                    
+
+
                     </span></a>
                 </div>
             @endif
