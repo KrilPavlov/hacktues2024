@@ -239,7 +239,7 @@
                     <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
                 </div>
                 <div class="cat-scroll">
-                    @foreach($type->parentCategories as $category)
+                    @foreach($type->parentCategories->where('id', '!=', 317) as $category)
                         @if($category->id == 293 || $category->id == 312) <!-- remove black friday and b2b special -->
                             @continue
                         @endif
