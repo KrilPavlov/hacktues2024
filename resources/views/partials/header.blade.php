@@ -303,7 +303,7 @@
 
         @endforeach
             @if(!$blackFridayBtn || isB2b())
-            <div class="discounts @if($blackFridayBtn) black @endif">
+            <div class="discounts @if($blackFridayBtn && !isB2b()) black @endif">
                 @if(isB2b())
                     <a class="primary-btn" href="{{ route('products.new-b2b') }}">Ново</a>
                     @if($specialB2b)
