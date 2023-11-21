@@ -8,6 +8,7 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Item;
 use App\Http\Resources\Select\Item as ItemResource;
+use App\Models\ItemVariationType;
 use App\Models\Status;
 use App\Models\Type;
 use App\Models\Warehouse;
@@ -16,6 +17,8 @@ use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use App\Models\Seo;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Validator;
+
 
 
 class ProductController extends Controller
@@ -104,6 +107,7 @@ class ProductController extends Controller
         $categories = Category::withoutGlobalScopes()->get();
         $manufacturers = Brand::all();
         $items = Item::all();
+        $colors_options = ItemVariationType::where('type', 'color')->get();
         $statuses = [
             1 => 'В наличност',
             2 => 'На изчерпване',
@@ -114,7 +118,7 @@ class ProductController extends Controller
         $brands = Brand::all();
         $categories = Category::published()->get();
         $warehouses = Warehouse::all();
-        return view('admin.items.create', compact('categories', 'manufacturers', 'items', 'statuses', 'types', 'categories', 'warehouses', 'brands'));
+        return view('admin.items.create', compact('categories', 'manufacturers', 'items', 'statuses', 'types', 'categories', 'warehouses', 'brands', 'colors_options'));
     }
 
     public function edit($item)
@@ -163,7 +167,6 @@ class ProductController extends Controller
         $item = Item::withoutGLobalScopes()->find($item);
         $item->promo = $request->promo;
         $item->save();
-
         return response()->json(['success' => true, 'message' => 'Цената беше редактирана']);
     }
 
@@ -172,7 +175,6 @@ class ProductController extends Controller
         $item = Item::withoutGLobalScopes()->find($item);
         $item->quantity = $request->quantity;
         $item->save();
-
         return response()->json(['success' => true, 'message' => 'Количеството беше редактирано']);
     }
 
@@ -183,7 +185,6 @@ class ProductController extends Controller
         } else {
             $items = Item::select('id', 'name')->get();
         }
-
         return ItemResource::collection($items);
     }
 
@@ -198,5 +199,42 @@ class ProductController extends Controller
         if(isset($request->description)){
             return response()->json(['seod' => substr(strip_tags($request->description), 0, 150) . '...']);
         }
+    }
+
+    public function storeColor(Request $request){
+        //dd($request->all());
+        $validator = Validator::make($request->all(), [
+            'color_name' => 'required|string|unique:item_variation_types,name',
+            'color_color' => 'required|unique:item_variation_types,value|regex:/^#[a-fA-F0-9]{6}$/',
+        ], [
+            'color_name.required' => 'Полето за име цвят е празно.',
+            'color_name.unique' => 'Вече има създаден такъв цвят.',
+            'color_color.unique' => 'Вече има създаден такъв цвят.',
+            'color_color.required' => 'Не сте посочили цвят.',
+            'color_color.regex' => 'Форматът на цвета не е правилен.'
+        ]);
+
+        if ($validator->fails()) {
+            $errors = $validator->errors();
+        
+            if ($errors->has('color_name')) {
+                $errorMsg = $errors->first('color_name');
+            } elseif ($errors->has('color_color')) {
+                $errorMsg = $errors->first('color_color');
+            } else {
+                $errorMsg = 'Грешка при валидацията на формата.';
+            }
+        
+            return response()->json(['error' => $errorMsg], 422);
+        }
+        $color = new ItemVariationType;
+        $color->name = $request->input('color_name');
+        $color->value = $request->input('color_color');
+        $color->type = 'color';
+        $color->save();
+
+        return response()->json(['success' => true]);
+
+
     }
 }

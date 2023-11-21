@@ -250,6 +250,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('products/{item:id}/quantity', [AdminProductController::class, 'updateQuantity'])->name('products.update-quantity');
     Route::put('/products-mass/update', [AdminProductMassUpdateController::class, 'update'])->name('products-mass.update');
     Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
+    Route::post('/products/create/color', [AdminProductController::class, 'storeColor'])->name('store.color');
 
     Route::resource('banners', AdminBannerController::class);
     Route::resource('product-sliders', AdminProductSliderController::class);
