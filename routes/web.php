@@ -242,6 +242,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/change-password', [ChangePasswordController::class, 'editPassword'])->name('edit_password');
     Route::put('/update-password', [ChangePasswordController::class, 'changePassword'])->name('change_password');
 
+    Route::get('products/url', [AdminProductController::class, 'getUrl'])->name('getSlug');
+    Route::get('products/seod', [AdminProductController::class, 'generateSeoDescription'])->name('generateSeoDescription');
     Route::resource('products', AdminProductController::class);
     Route::put('products/{item:id}/price', [AdminProductController::class, 'updatePrice'])->name('products.update-price');
     Route::put('products/{item:id}/promo', [AdminProductController::class, 'updatePromo'])->name('products.update-promo');

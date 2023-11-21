@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ProductStore;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Item;
@@ -14,6 +15,8 @@ use App\Services\Admin\ItemService;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use App\Models\Seo;
+use Illuminate\Support\Str;
+
 
 class ProductController extends Controller
 {
@@ -94,12 +97,28 @@ class ProductController extends Controller
     {
         $categories = Category::withoutGlobalScopes()->get();
         $manufacturers = Brand::all();
-
         return view('admin.items.index', compact("categories", "manufacturers"));
     }
 
+    public function create() {
+        $categories = Category::withoutGlobalScopes()->get();
+        $manufacturers = Brand::all();
+        $items = Item::all();
+        $statuses = [
+            1 => 'В наличност',
+            2 => 'На изчерпване',
+            3 => 'Временно изчерпан',
+            4 => 'Изчерпан'
+        ];
+        $types = Type::all();
+        $brands = Brand::all();
+        $categories = Category::published()->get();
+        $warehouses = Warehouse::all();
+        return view('admin.items.create', compact('categories', 'manufacturers', 'items', 'statuses', 'types', 'categories', 'warehouses', 'brands'));
+    }
+
     public function edit($item)
-    {
+    {   
         $seo = Seo::where('type' , 8)->where('value', 4)->first();
         $items = Item::all();
         $item = Item::withoutGlobalScopes()->find($item);
@@ -113,16 +132,19 @@ class ProductController extends Controller
         $types = Type::all();
         $categories = Category::published()->get();
         $label = unserialize($item->label);
-        dd($label);
         $warehouses = Warehouse::all();
         $item_warehouses = unserialize($item->warehouse);
 
         return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "label", "warehouses", "item_warehouses", "items", "seo"));
     }
 
+    public function store(ProductStore $request){
+        $item = new Item;
+        $this->itemService->store($request->all(), $item);
+    }
+
     public function update(Request $request, $item)
     {
-        dd($request->all());
         $item = Item::withoutGlobalScopes()->find($item);
         $this->itemService->update($request->all(), $item);
     }
@@ -163,5 +185,18 @@ class ProductController extends Controller
         }
 
         return ItemResource::collection($items);
+    }
+
+    public function getUrl(Request $request)
+    {
+        if ($request->title) {
+            return response()->json(['slug' => Str::slug($request->title)]);
+        }
+    }
+
+    public function generateSeoDescription(Request $request){
+        if(isset($request->description)){
+            return response()->json(['seod' => substr(strip_tags($request->description), 0, 150) . '...']);
+        }
     }
 }

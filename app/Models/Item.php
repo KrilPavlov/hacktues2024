@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Str;
 
 class Item extends Model
 {
@@ -29,6 +30,13 @@ class Item extends Model
     public function getRouteKeyName()
     {
         return 'url';
+    }
+
+    public function checkUrl($url, $item = null){
+        if ($item) {
+            return Item::where('url', $url)->where('id', '!=', $item->id)->exists();
+        }
+        return Item::where('url', $url)->exists();
     }
 
     /**
@@ -406,6 +414,10 @@ class Item extends Model
 
         return $rating;
     }
+
+    // public function seoTextCutted(){
+        // return substr(strip_tags($this->description), 0, 150).'...';
+    // }
 
     public function getTextCutted()
     {

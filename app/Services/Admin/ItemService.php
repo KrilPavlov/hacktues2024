@@ -10,6 +10,40 @@ use App\Models\Seo;
 
 class ItemService
 {
+
+    public function store(array $data, Item $item)
+    {
+        $item->url = $data['url'];
+        $item->status = $data['status'];
+        $item->manufacturer = $data['manufacturer'];
+        $item->published = $data['published'];
+        $item->name = $data['product_name'];
+        $item->url = $data['url'];
+        $item->code = $data['code'];
+        $item->ean = $data['ean'];
+        $item->s_code = $data['s_code'];
+        $item->quantity = $data['quantity'];
+        $item->label = $this->getLabel($data, $item);
+        $item->text = $data['short_text'];
+        $item->description = $data['description'];
+        $item->guaranty = $data['guaranty'];
+        $item->price = $data['price'];
+        $item->promo = $data['promo'];
+        $item->delivery = $data['weight'];
+        $item->warehouse = serialize($data['warehouse']);
+        $item->promo = $data['promo'];
+        $item->fdate = $this->getFormatedDate($data['fdate']);
+        $item->tdate = $this->getFormatedDate($data['tdate']);
+        $item->save();
+
+        $this->setMarketplace($data, $item);
+        $this->setSeo($data, $item);
+        $this->setCategories($data, $item);
+        $this->setItemRelated($data, $item);
+        
+
+        return $item;
+    }
     public function update(array $data, Item $item)
     {
         $item->status = $data['status'];
@@ -27,8 +61,6 @@ class ItemService
         $item->guaranty = $data['guaranty'];
         $item->price = $data['price'];
         $item->promo = $data['promo'];
-        $item->fdate = $data['fdate'];
-        $item->tdate = $data['tdate'];
         $item->delivery = $data['weight'];
         $item->warehouse = serialize($data['warehouse']);
 
