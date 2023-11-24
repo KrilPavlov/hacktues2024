@@ -3,6 +3,7 @@
 @push('styles')
 <link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
 <link href="{{ asset('admin/plugins/spectrum/spectrum.css') }}" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
 
 @endpush
 
@@ -288,7 +289,7 @@
                             <!--begin::Input group-->
                             <div class="fv-row mb-2">
                                 <!--begin::Dropzone-->
-                                <div class="dropzone" id="kt_ecommerce_add_product_media">
+                                <div class="dropzone" id="product_media" data-route="{{ route('admin.store.dropzone') }}">
                                     <!--begin::Message-->
                                     <div class="dz-message needsclick">
                                         <!--begin::Icon-->
@@ -692,14 +693,7 @@
                     <div class="form-group">
                         <div data-repeater-list="kt_ecommerce_add_product_size" class="d-flex flex-column gap-3">
                             <div data-repeater-item="size" class="form-group d-flex flex-wrap gap-5">
-                                <div class="w-80 w-md-120px" style="width: 200px;">
-                                    <select class="form-select" name="size_id[]" data-control="select2" data-placeholder="Изберете размер" data-kt-ecommerce-catalog-add-product="product_size">
-                                        <option></option>
-                                        @foreach(App\Models\ItemVariationType::where('type', ' size')->get() as $size)
-                                        <option value="{{$size->id}}">{{$size->name}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
+                                <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" />
                                 <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" />
                                 <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" />
                                 <div class="form-check form-check-custom form-check-solid">
@@ -712,7 +706,7 @@
                         </div>
                     </div>
                     <div class="form-group mt-5">
-                        <button type="button" class="btn btn-primary" id="dynamic-add" data-repeater-create="size" class="btn btn-sm btn-light-primary">
+                        <button type="button" class="btn btn-primary" id="dynamic-add-size" data-repeater-create="size" class="btn btn-sm btn-light-primary">
                             <span class="svg-icon svg-icon-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                     <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
@@ -721,16 +715,6 @@
                             </span>
                             Добави размер
                         </button>
-                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_2"> <!--begin::Svg Icon | path: icons/duotune/arrows/arr087.svg-->
-                            <span class="svg-icon svg-icon-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
-                                    <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
-                                </svg>
-                            </span>
-                            Създай нов размер
-                        </button>
-
                     </div>
                 </div>
             </div>
@@ -749,14 +733,7 @@
                     <div class="form-group">
                         <div data-repeater-list="kt_ecommerce_add_product_custom" class="d-flex flex-column gap-3">
                             <div data-repeater-item="custom" class="form-group d-flex flex-wrap gap-5">
-                                <div class="w-80 w-md-120px" style="width: 200px;">
-                                    <select class="form-select" name="custom_id[]" data-control="select2" data-placeholder="Изберете разновидност" data-kt-ecommerce-catalog-add-product="product_custom">
-                                        <option></option>
-                                        @foreach(App\Models\ItemVariationType::where('type', ' custom')->get() as $custom)
-                                        <option value="{{$custom->id}}">{{$custom->name}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
+                                <input type="text" class="form-control mw-100 w-150px" name="custom_name[]" placeholder="Наименование" />
                                 <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" />
                                 <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)" />
                                 <div class="form-check form-check-custom form-check-solid">
@@ -769,7 +746,7 @@
                         </div>
                     </div>
                     <div class="form-group mt-5">
-                        <button type="button" class="btn btn-primary" id="dynamic-add" data-repeater-create="custom" class="btn btn-sm btn-light-primary">
+                        <button type="button" class="btn btn-primary" id="dynamic-add-custom" data-repeater-create="custom" class="btn btn-sm btn-light-primary">
                             <span class="svg-icon svg-icon-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                     <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
@@ -778,16 +755,6 @@
                             </span>
                             Добави разновидност
                         </button>
-                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_3"> <!--begin::Svg Icon | path: icons/duotune/arrows/arr087.svg-->
-                            <span class="svg-icon svg-icon-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
-                                    <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
-                                </svg>
-                            </span>
-                            Създай нова разновидност
-                        </button>
-
                     </div>
                 </div>
             </div>
@@ -837,73 +804,13 @@
         </div>
     </div>
 </div>
-<div class="modal fade" tabindex="-1" id="kt_modal_2">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Създай нов размер
-                    <!--begin::Close-->
-                    <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
-                        <span class="svg-icon svg-icon-2x"></span>
-                    </div>
-                    <!--end::Close-->
-            </div>
-            <form name="size_form" id="size_form" method="POST" action="{{route('admin.store.color')}}">
-                @csrf
-                <div class="modal-body">
-                    <div class="form-group mb-5">
-                        <label for="exampleInputEmail1">Наименование на размера</label>
-                        <input type="text" id="color_name" name="size_name" class="form-control" required="">
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleInputEmail1">Размер</label>
-                        <input type="text" id="color_color" name="size_value" class="form-control" required="">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
-                    <button type="button" id="color_form_submit" onclick="sizeFormSubmit()" class="btn btn-primary">Запази</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-<div class="modal fade" tabindex="-1" id="kt_modal_3">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Създай разновидност
-                    <!--begin::Close-->
-                    <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
-                        <span class="svg-icon svg-icon-2x"></span>
-                    </div>
-                    <!--end::Close-->
-            </div>
-            <form name="custom_form" id="custom_form" method="POST" action="{{route('admin.store.color')}}">
-                @csrf
-                <div class="modal-body">
-                    <div class="form-group mb-5">
-                        <label for="exampleInputEmail1">Наименование на разновидността</label>
-                        <input type="text" id="custom_name" name="custom_name" class="form-control" required="">
-                    </div>
-                    <div class="form-group">
-                        <label for="exampleInputEmail1">Размер</label>
-                        <input type="text" id="custom_value" name="custom_value" class="form-control" required="">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
-                    <button type="button" id="color_form_submit" onclick="customFormSubmit()" class="btn btn-primary">Запази</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
 <!--end::Form-->
 @endsection
 
 @push('scripts')
 <script src="https://cdn.tiny.cloud/1/u692bc9bnhbjp96x7k5ix4vsf1fw6nvy9zawe31ommj61dxy/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+<script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
+
 <script>
     function colorFormSubmit() {
         const form = document.getElementById('color_form');
@@ -997,6 +904,24 @@
 
 <script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
 <script>
+
+
+Dropzone.autoDiscover = false; // Disable auto-initialization
+
+    // Initialize Dropzone
+    let productMediaDropzone = new Dropzone("#product_media", {
+        url: document.getElementById("product_media").getAttribute("data-route"),
+        maxFiles: 10, // Max number of files
+        maxFilesize: 5, // Max file size in MB
+        acceptedFiles: "image/*", // Accept only image files
+        dictDefaultMessage: "Пуснете снимките тук или кликнете за да изберете",
+        dictMaxFilesExceeded: "Можете да качите максимум 10 снимки.",
+        addRemoveLinks: true,
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+        }
+    });
+
     $(document).ready(function() {
 
         ////  First date 
@@ -1067,16 +992,31 @@
 <!-- Dinamicaly add new inputs -->
 <script>
     $(document).ready(function() {
-        var i = 0;
+        const deleteBtn = '<button type="button" data-repeater-delete="" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">			<rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />			<rect x="8.46447" y="7.05029" width="12" height="2" rx="1" transform="rotate(45 8.46447 7.05029)" fill="black" />		</svg>	</span>    <!--end::Svg Icon--></button>';
         $('#dynamic-add-color').on('click', function() {
-            ++i;
             var newItem = $('[data-repeater-item="color"]:first').clone(true);
             newItem.find('input[type="text"]').val('');
-            newItem.find('select').val('').trigger('change');
+            newItem.find('input[type="number"]').val('');
+            newItem.find('select').select2();
             newItem.css('display', 'block');
             newItem.append(deleteBtn);
-            
             $('[data-repeater-list="kt_ecommerce_add_product_color"]').append(newItem);
+        })
+        $('#dynamic-add-size').on('click', function() {
+            var newItem = $('[data-repeater-item="size"]:first').clone(true);
+            newItem.find('input[type="text"]').val('');
+            newItem.find('input[type="number"]').val('');
+            newItem.css('display', 'block');
+            newItem.append(deleteBtn);
+            $('[data-repeater-list="kt_ecommerce_add_product_size"]').append(newItem);
+        })
+        $('#dynamic-add-custom').on('click', function() {
+            var newItem = $('[data-repeater-item="custom"]:first').clone(true);
+            newItem.find('input[type="text"]').val('');
+            newItem.find('input[type="number"]').val('');
+            newItem.css('display', 'block');
+            newItem.append(deleteBtn);
+            $('[data-repeater-list="kt_ecommerce_add_product_custom"]').append(newItem);
         })
 
         $(document).on('click', '[data-repeater-delete=""]', function() {
@@ -1085,20 +1025,18 @@
             }
         });
 
-        $('[name="product_option_type[]"]').on('change', function() {
-            var parentForm = $(this).closest('.form-group');
-            clearAdditionalFields(parentForm);
+        $('input[name="new_size_name[]"]').on('input', function() {
+            const inputText = $(this).val();
+            const select2Input = $(this).siblings('select');
 
-            if ($(this).val() === 'color') {
-                const colorItem = $('.additional-fields-color').first().clone(true).show();
-                parentForm.append(colorItem);
-                appendDeleteBtn(parentForm);
-            } else if ($(this).val() === 'new_type') {
-                const colorItem = $('.additional-fields-type').first().clone(true).show();
-                parentForm.append(colorItem);
-                appendDeleteBtn(parentForm);
+            if (inputText.trim() !== '') {
+                // Задаване на въведения текст като стойност в Select2
+                select2Input.val(inputText).trigger('change');
+                console.log(select2Input.val());
             }
-        })
+        });
+
+
         $('#product_name').change(function(e) {
             let title = $('#product_name').val();
             $('#seo_title').val(title);
@@ -1146,7 +1084,7 @@
         }
 
         function appendDeleteBtn(parentForm) {
-            const existingDeleteBtn = parentForm.find('[data-repeater-delete=""]');
+            const existingDeleteBtn = parentForm.find('[data-repeater-deletе]');
             if (existingDeleteBtn.length > 0) {
                 parentForm.find('[data-repeater-delete=""]').remove();
             }
@@ -1155,13 +1093,6 @@
                 parentForm.append(deleteBtn);
             }
         }
-
-        $(".colorpicker").spectrum({
-            allowEmpty: true,
-            move: function(color) {
-                $(this).parent().parent().next().find('.color_value').val(color.toHexString());
-            }
-        });
     });
 </script>
 <script>

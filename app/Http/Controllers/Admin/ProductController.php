@@ -18,11 +18,13 @@ use Yajra\DataTables\DataTables;
 use App\Models\Seo;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
+use App\Traits\Image;
 
 
 
 class ProductController extends Controller
 {
+    use Image;
     /**
      * @var ItemService
      */
@@ -108,6 +110,7 @@ class ProductController extends Controller
         $manufacturers = Brand::all();
         $items = Item::all();
         $colors_options = ItemVariationType::where('type', 'color')->get();
+        $sizes_options = ItemVariationType::where('type', 'size')->get();
         $statuses = [
             1 => 'В наличност',
             2 => 'На изчерпване',
@@ -118,7 +121,7 @@ class ProductController extends Controller
         $brands = Brand::all();
         $categories = Category::published()->get();
         $warehouses = Warehouse::all();
-        return view('admin.items.create', compact('categories', 'manufacturers', 'items', 'statuses', 'types', 'categories', 'warehouses', 'brands', 'colors_options'));
+        return view('admin.items.create', compact('categories', 'manufacturers', 'items', 'statuses', 'types', 'categories', 'warehouses', 'brands', 'colors_options', 'sizes_options'));
     }
 
     public function edit($item)
@@ -142,7 +145,9 @@ class ProductController extends Controller
         return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "label", "warehouses", "item_warehouses", "items", "seo"));
     }
 
-    public function store(ProductStore $request){
+    public function store(Request $request){//ProductStore $request){
+        $this->storeProductImages(Item::findOrFail(4));
+        dd($request->all());
         $item = new Item;
         $this->itemService->store($request->all(), $item);
     }

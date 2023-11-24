@@ -54,6 +54,7 @@ use App\Http\Controllers\Admin\ChangePasswordController;
 use App\Http\Controllers\Admin\WysiwygMediaController;
 use App\Http\Controllers\Admin\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\HomeController as AdminHomeController;
+use App\Http\Controllers\DropzoneImageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -251,6 +252,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('/products-mass/update', [AdminProductMassUpdateController::class, 'update'])->name('products-mass.update');
     Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
     Route::post('/products/create/color', [AdminProductController::class, 'storeColor'])->name('store.color');
+    Route::post('/products/media', [DropzoneImageController::class, 'store'])->name('store.dropzone');
 
     Route::resource('banners', AdminBannerController::class);
     Route::resource('product-sliders', AdminProductSliderController::class);

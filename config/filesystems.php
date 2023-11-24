@@ -78,6 +78,10 @@ return [
             'driver' => 'local',
             'root' => storage_path('app/public/slider_images'),
             'visibility' => 'public'
+        ],
+        'dropzone_images' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/void'),
         ]
     ],
 
