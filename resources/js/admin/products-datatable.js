@@ -8,7 +8,6 @@ $(document).ready(function() {
 
     function fill_datatable() {
         let route = $('#products_datatable').data('load-route')
-
         let search = $('#search').val()
         let category = $('#category').val()
         let published = $('#published').val()

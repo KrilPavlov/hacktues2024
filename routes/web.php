@@ -55,6 +55,7 @@ use App\Http\Controllers\Admin\WysiwygMediaController;
 use App\Http\Controllers\Admin\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\HomeController as AdminHomeController;
 use App\Http\Controllers\DropzoneImageController;
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -244,7 +245,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('/update-password', [ChangePasswordController::class, 'changePassword'])->name('change_password');
 
     Route::get('products/url', [AdminProductController::class, 'getUrl'])->name('getSlug');
+    Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
     Route::get('products/seod', [AdminProductController::class, 'generateSeoDescription'])->name('generateSeoDescription');
+    Route::get('categories/seod', [AdminCategoryController::class, 'generateSeoDescription'])->name('generateCategorySeoDescription');
     Route::resource('products', AdminProductController::class);
     Route::put('products/{item:id}/price', [AdminProductController::class, 'updatePrice'])->name('products.update-price');
     Route::put('products/{item:id}/promo', [AdminProductController::class, 'updatePromo'])->name('products.update-promo');
@@ -253,6 +256,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
     Route::post('/products/create/color', [AdminProductController::class, 'storeColor'])->name('store.color');
     Route::post('/products/media', [DropzoneImageController::class, 'store'])->name('store.dropzone');
+
+    Route::resource('categories', AdminCategoryController::class);
 
     Route::resource('banners', AdminBannerController::class);
     Route::resource('product-sliders', AdminProductSliderController::class);
@@ -308,6 +313,7 @@ Route::name('data.')->prefix('data')->group(function() {
     Route::get('/brands/{brand}/models', [BrandController::class, 'getModels']);
     Route::get('/models/{brand_model}/years', [BrandController::class, 'getYears']);
     Route::post('/products/datatable', [AdminProductController::class, 'getDatatable'])->name('products.datatable');
+    Route::post('/categories/datatable', [AdminCategoryController::class, 'getDatatable'])->name('categories.datatable');
     Route::post('/banners', [AdminBannerController::class, 'getDatatable'])->name('banners.datatable');
     Route::post('/sliders', [AdminSliderController::class, 'getDatatable'])->name('sliders.datatable');
     Route::post('/product-sliders', [AdminProductSliderController::class, 'getDatatable'])->name('product-sliders.datatable');

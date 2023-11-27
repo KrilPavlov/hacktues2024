@@ -88,4 +88,8 @@ class Category extends Model
     {
         return $this->getParents()->implode('name', ' > ');
     }
+
+    public function getTypeName(){
+        return Type::findOrFail($this->type)->name;
+    }
 }

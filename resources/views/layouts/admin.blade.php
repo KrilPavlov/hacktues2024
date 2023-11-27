@@ -355,6 +355,7 @@ License: For each use you must have a valid license purchased only from above li
 <script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
 <script src="{{ asset('assets/js/scripts.bundle.js') }}"></script>
 <script src="{{ asset('assets/js/weband/global.js') }}"></script>
+
 <!--end::Global Javascript Bundle-->
 <!--begin::Page Custom and Vendor Javascript(used by this page)-->
 @stack('scripts')

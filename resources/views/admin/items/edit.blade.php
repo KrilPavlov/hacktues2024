@@ -1972,14 +1972,4 @@
         }
     });
     </script>
-    <script>
-        $(function () {
-        $('#cp5a').colorpicker({
-          format: 'auto'
-        });
-        $('#cp5b').colorpicker({
-          format: null
-        });
-      });
-    </script>
 @endpush
