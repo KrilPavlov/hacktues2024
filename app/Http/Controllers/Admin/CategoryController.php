@@ -44,7 +44,7 @@ class CategoryController extends Controller
 
     public function getDatatable(Request $request)
     {
-       $categories = Category::all();
+       $categories = Category::query();
 
        return DataTables::of($categories)
             ->addIndexColumn()

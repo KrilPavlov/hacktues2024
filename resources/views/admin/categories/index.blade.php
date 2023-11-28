@@ -51,18 +51,6 @@
                         <div class="row mb-4">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="price">Фиксирана цена</label>
-                                    <input class="form-control" id="price" type="number" step="0.01" name="price">
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="quantity">Наличност</label>
-                                    <input class="form-control" id="quantity" type="number" name="quantity">
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
                                     <label for="promo">Отстъпка %</label>
                                     <input class="form-control" id="promo" type="number" name="promo_percent">
                                 </div>
@@ -205,13 +193,13 @@
                     },
                     {
                         "data": "parent",
-                        "width": "30%"
+                        "width": "25%"
                     },
                     {
                         "data": "action",
                         "className": "text-center mb-5",
                         "margin-bottom": "5px",
-                        "width": "15%",
+                        "width": "20%",
                     },
                 ],
             });

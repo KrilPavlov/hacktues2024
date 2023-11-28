@@ -56,6 +56,7 @@ use App\Http\Controllers\Admin\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\HomeController as AdminHomeController;
 use App\Http\Controllers\DropzoneImageController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 
 /*
 |--------------------------------------------------------------------------
@@ -258,6 +259,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/products/media', [DropzoneImageController::class, 'store'])->name('store.dropzone');
 
     Route::resource('categories', AdminCategoryController::class);
+    Route::resource('orders', AdminOrderController::class);
 
     Route::resource('banners', AdminBannerController::class);
     Route::resource('product-sliders', AdminProductSliderController::class);
@@ -312,6 +314,7 @@ Route::name('data.')->prefix('data')->group(function() {
     Route::get('/brands', [BrandController::class, 'getBrands']);
     Route::get('/brands/{brand}/models', [BrandController::class, 'getModels']);
     Route::get('/models/{brand_model}/years', [BrandController::class, 'getYears']);
+    Route::post('/orders/datatable', [AdminOrderController::class, 'getDatatable'])->name('orders.datatable');
     Route::post('/products/datatable', [AdminProductController::class, 'getDatatable'])->name('products.datatable');
     Route::post('/categories/datatable', [AdminCategoryController::class, 'getDatatable'])->name('categories.datatable');
     Route::post('/banners', [AdminBannerController::class, 'getDatatable'])->name('banners.datatable');

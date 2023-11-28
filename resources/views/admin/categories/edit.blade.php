@@ -51,7 +51,7 @@
                 </div>
                 <!--end::Image input-->
                 <!--begin::Description-->
-                <div class="text-muted fs-7">Set the category thumbnail image. Only *.png, *.jpg and *.jpeg image files are accepted</div>
+                <div class="text-muted fs-7">Позволени са снимки с разширения *.png, *.jpg, *.jpeg и *.webp </div>
                 <!--end::Description-->
             </div>
             <!--end::Card body-->
