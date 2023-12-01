@@ -7,6 +7,8 @@ use PDF;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
+
 
 class Order extends Model
 {
@@ -55,13 +57,18 @@ class Order extends Model
         return $this->belongsTo(Delivery::class, 'delivery');
     }
 
+    public function history()
+    {
+        return $this->hasMany(OrderHistory::class, 'orders');
+    }
+
     // Helper functions
     public function getClientNameHtml()
     {
         $clientName = "{$this->orderUser->name} {$this->orderUser->surname}";
 
         if ($this->billing && $this->billing->company) {
-            return '<strong>'.$clientName.'</strong> - '.$this->billing->company;
+            return '<strong>' . $clientName . '</strong> - ' . $this->billing->company;
         }
 
         return $clientName;
@@ -79,7 +86,7 @@ class Order extends Model
             Storage::disk('pdfs')->delete($file);
         }
 
-        PDF::loadView('orders.pdf', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $deliveryPrice])->save(storage_path('app/pdfs/'.$file));
+        PDF::loadView('orders.pdf', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $deliveryPrice])->save(storage_path('app/pdfs/' . $file));
 
         $this->file = $file;
         $this->save();
@@ -87,7 +94,7 @@ class Order extends Model
 
     public function getProductsTotal()
     {
-        $total = $this->itemsRelation->sum(function($orderItem) {
+        $total = $this->itemsRelation->sum(function ($orderItem) {
             return $orderItem->getTotalPrice();
         });
         return number_format($total, 2, '.', '');
@@ -95,9 +102,19 @@ class Order extends Model
 
     public function getProductsTotalConverted()
     {
-        $total = $this->getProductsTotal()/$this->rate;
+        $total = $this->getProductsTotal() / $this->rate;
 
         return priceFormat($total);
+    }
+
+    public function getPaymentMethodList(){
+        return [
+            1 => 'Плащане при доставка',
+            2 => 'Банков превод',
+            3 => 'Чрез системата на PayPal',
+            4 => 'Кредитна или дебитна карта',
+            5 => 'През офис на EasyPay'
+        ];
     }
 
     public function getPaymentMethodName()
@@ -119,14 +136,14 @@ class Order extends Model
 
     public function getVat()
     {
-        $vatvalue = ($this->amount/100)*20;
-        return $vatvalue;
+        $vatvalue = ($this->amount / 100) * 20;
+        return number_format($vatvalue, 2, '.', '');
     }
 
     public function getVatConverted()
     {
         $vatvalue = $this->getVat();
-        return priceFormat($vatvalue/$this->rate);
+        return priceFormat($vatvalue / $this->rate);
     }
 
     public function getDeliveryPrice()
@@ -135,7 +152,7 @@ class Order extends Model
             return $this->delivery_price;
         }
 
-        return $this->deliveryRelation->price;
+        return $this->deliveryRelation ? $this->deliveryRelation->price : 0;
     }
 
     public function getB2bDeliveryName()
@@ -157,7 +174,7 @@ class Order extends Model
 
     public function getAmountConverted()
     {
-        return priceFormat($this->amount/$this->rate);
+        return priceFormat($this->amount / $this->rate);
     }
 
     public function getCurrencySymbol()
@@ -188,12 +205,83 @@ class Order extends Model
 
         if ($this->shipping) {
             if ($this->shipping->office) {
-                $address = 'офис на '.$courierMap[$courier].' '.$this->shipping->address;
+                $address = 'офис на ' . $courierMap[$courier] . ' ' . $this->shipping->address;
             } else {
-                $address = 'гр. '.$this->shipping->city.' '.$this->shipping->zip.', '.$this->shipping->address;
+                $address = 'гр. ' . $this->shipping->city . ' ' . $this->shipping->zip . ', ' . $this->shipping->address;
             }
         }
 
         return $address;
+    }
+
+    public function getDeliveryMethod()
+    {
+        if ($this->deliveryRelation) {
+            if ($this->deliveryRelation->courier == 1) {
+                if ($this->shipping->office) {
+                    return 'офис на Еконт';
+                }
+                return 'до адрес с Еконт';
+            }
+            if ($this->shipping->office) {
+                return 'офис на Спиди';
+            }
+            return 'до адрес със Спиди';
+        }
+        return $this->getB2bDeliveryName() . ' (B2B)';
+    }
+
+    public function getInvData()
+    {
+        $invoice_data = OrderBilling::where('order', $this->id)->first();
+        if ($invoice_data && $invoice_data->company) {
+            return $invoice_data;
+        }
+        return null;
+    }
+
+    public function getTrackingLink(){
+        $econt_link = 'https://www.econt.com/services/track-shipment/';
+        $speedy_link = 'https://www.speedy.bg/bg/track-shipment?shipmentNumber=';
+        $link = null;
+        if($this->tracking){
+           if($this->deliveryRelation->courier == 1){
+            $link = $econt_link . $this->tracking;
+           }
+           if($this->deliveryRelation->courier == 2){
+            $link = $speedy_link . $this->tracking;
+           }
+
+           return "<a href='" . $link . "' target='_blank'>" . $this->tracking . "</a>";
+        }
+           return  '<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#waybill_modal">Създай</button>';
+    }
+
+    public function getStateName() {
+        $state_name = $this->shipping->stateRelation;
+        if($state_name){
+            return $state_name->name;
+        }
+        return $this->shipping->state;
+    }
+
+    public function getHTMLStatus(){
+        return '<span class="badge badge-' . $this->statusRelation->badge . '">' . $this->statusRelation->name . '</span>';
+    }
+
+    public function getPromocodeName(){
+        $data = DB::table('codes')->where('id', $this->code)->first();
+        return $data ? $data->code : null;
+    }
+
+    public function getPromocodeValue(){
+        $data = DB::table('codes')->where('id', $this->code)->first();
+        if($data){
+            if($data->type == 2){
+                return $data->value;
+            }
+            return ($this->amount / 100) * 20;
+        }
+        return null;
     }
 }

@@ -58,6 +58,7 @@ use App\Http\Controllers\DropzoneImageController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -86,7 +87,7 @@ Route::get('/savmestimost/{brand}/{brand_model}/stranitsa/{page}', [Compatabilit
 Route::get('/savmestimost/{brand}/{brand_model}/{brand_model_year}', [CompatabilityController::class, 'year'])->name('compatibility.year');
 Route::get('/savmestimost/{brand}/{brand_model}/{brand_model_year}/stranitsa/{page}', [CompatabilityController::class, 'year'])->name('compatibility.year.page');
 
-Route::group(['prefix' => 'polezno'], function() {
+Route::group(['prefix' => 'polezno'], function () {
     Route::view('/', 'infoPages.info')->name('info');
     Route::view('/plashtaniya', 'infoPages.payments')->name('payments');
     Route::get('/dostavki', [PageController::class, 'delivery'])->name('delivery');
@@ -260,16 +261,23 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('categories', AdminCategoryController::class);
     Route::resource('orders', AdminOrderController::class);
+    Route::post('orders/add-item/{order}/{item}', [AdminOrderController::class, 'addItemToOrder'])->name('orders.add');
 
     Route::resource('banners', AdminBannerController::class);
     Route::resource('product-sliders', AdminProductSliderController::class);
     Route::resource('sliders', AdminSliderController::class);
     Route::post('slider-settings/update', [SliderSettingController::class, 'update'])->name('slider-settings.update');
+
+
+    Route::get('/orders/{order}/waybill', [OrderWaybillController::class, 'show'])->name('order-waybills.show');
+    Route::post('/orders/{order}/waybill', [OrderWaybillController::class, 'store'])->name('order-waybills.store');
+    Route::post('/orders/{order}/waybill-mail', [OrderWaybillController::class, 'sendMail'])->name('order-waybills.send-mail');
+
 });
 
 Route::get('/{type}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show');
 Route::get('/{type}/stranitsa/{page}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show.page');
-Route::group(['prefix' => TypesHelper::setType()], function() {
+Route::group(['prefix' => TypesHelper::setType()], function () {
     Route::get('/{category}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show');
     Route::get('/{category}/stranitsa/{page}', [CategoryController::class, 'show'])->where('category', '^(?!pr-)[^\/]*')->name('categories.show.page');
 
@@ -309,16 +317,29 @@ Route::group(['prefix' => TypesHelper::setType()], function() {
 
 Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*')->name('items.show');
 
-Route::name('data.')->prefix('data')->group(function() {
+Route::name('data.')->prefix('data')->group(function () {
     Route::get('/items/{query}', [DataItemController::class, 'search']);
     Route::get('/brands', [BrandController::class, 'getBrands']);
     Route::get('/brands/{brand}/models', [BrandController::class, 'getModels']);
     Route::get('/models/{brand_model}/years', [BrandController::class, 'getYears']);
     Route::post('/orders/datatable', [AdminOrderController::class, 'getDatatable'])->name('orders.datatable');
+    Route::post('/orders/edit/datatable', [AdminOrderController::class, 'getEditDatatable'])->name('orders.editDatatable');
+    Route::post('/orders/add/datatable', [AdminOrderController::class, 'getAddItemsDatatable'])->name('orders.addDatatable');
     Route::post('/products/datatable', [AdminProductController::class, 'getDatatable'])->name('products.datatable');
     Route::post('/categories/datatable', [AdminCategoryController::class, 'getDatatable'])->name('categories.datatable');
     Route::post('/banners', [AdminBannerController::class, 'getDatatable'])->name('banners.datatable');
     Route::post('/sliders', [AdminSliderController::class, 'getDatatable'])->name('sliders.datatable');
     Route::post('/product-sliders', [AdminProductSliderController::class, 'getDatatable'])->name('product-sliders.datatable');
     Route::post('/products', [AdminProductController::class, 'getSelectData'])->name('products.select-data');
+
+    
+    Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
+    Route::post('/speedy/streets', [SpeedyController::class, 'streets'])->name('speedy.streets');
+    Route::post('/speedy/offices', [SpeedyController::class, 'offices'])->name('speedy.offices');
+    Route::post('/speedy/delivery', [SpeedyController::class, 'calculateDelivery'])->name('speedy.delivery');
+    
+    Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('econt.cities');
+    Route::post('/speedy/streets', [SpeedyController::class, 'streets'])->name('econt.streets');
+    Route::post('/speedy/offices', [SpeedyController::class, 'offices'])->name('econt.offices');
+    Route::post('/speedy/delivery', [SpeedyController::class, 'calculateDelivery'])->name('econt.delivery');
 });

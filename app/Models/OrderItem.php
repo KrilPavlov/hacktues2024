@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Item;
 
 class OrderItem extends Model
 {
@@ -22,11 +23,19 @@ class OrderItem extends Model
     {
         return $this->belongsTo(Item::class, 'item');
     }
+    public function itemAdminRelation()
+    {
+        return Item::withoutGlobalScopes()->findOrFail( $this->item);
+    }
 
     // Helper functions
     public function getItemName()
     {
-        return $this->itemRelation->name;
+        return $this->itemAdminRelation()->name;
+    }
+
+    public function getImagePath($size = 'small'){
+        return $this->itemAdminRelation()->getImagePath();
     }
 
     public function getItemOptionsArray()
