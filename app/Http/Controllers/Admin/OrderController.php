@@ -150,10 +150,12 @@ class OrderController extends Controller
                     return $item->getTotalPrice() . ' лв.';
                 })
                 ->addColumn('action', function ($item) {
-                    // $showRoute = route('admin.orders.show', $order->number);
+                    $removeItem = $item;
                     // // $deleteRoute = route('admin.orders.destroy', $order->number);
                     // $rowId = 'orders-' . $order->number;
                     // return view('components.admin.datatables.actions', compact("showRoute", "rowId"));
+                    $rowId = 'item-order-' . $item->id;
+                     return view('components.admin.datatables.actions', compact("removeItem", "rowId"));
                 })
                 ->rawColumns(['action', 'image'])
                 ->make(true);
@@ -220,5 +222,13 @@ class OrderController extends Controller
         $order_history->date = Carbon::now()->timestamp;
         $order_history->save();
         return response()->json(['success' => 'Успешно добавихте продукт', 'message' => 'Продуктът вече е добавен към поръчката.']);
+    }
+
+    public function removeItemFromOrder(OrderItem $item){
+        if($item){
+            $item->delete();
+            return response()->json(['success' => true, ]);
+        }
+        return response()->json(['success' => false, ]);
     }
 }

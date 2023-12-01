@@ -183,7 +183,7 @@
                                         </svg>
                                     </span>
                                     <!--end::Svg Icon-->
-                                    <input type="text" data-kt-ecommerce-edit-order-filter="search" class="form-control form-control-solid w-100 w-lg-50 ps-14" placeholder="Search Products" id="search_input" />
+                                    <input type="text" data-kt-ecommerce-edit-order-filter="search" class="form-control form-control-solid w-100 w-lg-50 ps-14" placeholder="Въведете поне 3 символа" id="search_input" />
                                 </div>
                                 <!--end::Search products-->
                                 <!--begin::Table-->
@@ -436,9 +436,10 @@
                     {
                         "data": "final_price",
                     },
-                    // {
-                    //     "data": "action",
-                    // },
+                    {
+                        "data": "action",
+                        "width": "6%"
+                    }
                 ],
 
             });
@@ -528,6 +529,28 @@
         $.ajax({
                 url: route,
                 type: 'POST',
+            })
+            .done(function(data) {
+                if (data.success) {
+                    datatable2.draw()
+                    datatable.draw()
+                } else {
+                    Swal.fire("Опа", data.message, "error");
+                }
+            })
+            .fail(function(err) {
+                Swal.fire("Опа", "Възникна проблем", "error");
+            })
+            .always(function() {
+                // console.log("complete");
+            })
+
+    }
+    function removeItem(event) {
+        const route = event.currentTarget.getAttribute('data-delete-route');
+        $.ajax({
+                url: route,
+                type: 'DELETE',
             })
             .done(function(data) {
                 if (data.success) {
