@@ -156,7 +156,7 @@
                     <a href="{{route('admin.orders.edit', $order->number)}}" class="btn btn-light-primary btn-sm ">Редактирай поръчката</a>
                     <!--end::Button-->
                     <!--begin::Button-->
-                    <a href="../../demo1/dist/apps/ecommerce/sales/add-order.html" class="btn btn-light-primary btn-sm">Добави нова поръчка</a>
+                    <a href="{{route('admin.orders.create')}}" class="btn btn-light-primary btn-sm">Добави нова поръчка</a>
                     <!--end::Button-->
                 </div>
                 <!--begin::Order summary-->

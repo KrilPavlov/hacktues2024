@@ -261,6 +261,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('categories', AdminCategoryController::class);
     Route::resource('orders', AdminOrderController::class);
+    Route::delete('orders/cancell/{order}', [AdminOrderController::class, 'cancell'])->name('orders.cancell');
     Route::delete('orders/remove-item/{item}', [AdminOrderController::class, 'removeItemFromOrder'])->name('orders.remove');
     Route::post('orders/add-item/{order}/{item}', [AdminOrderController::class, 'addItemToOrder'])->name('orders.add');
 

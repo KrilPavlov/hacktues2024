@@ -13,6 +13,7 @@ use App\Models\Item;
 use App\Models\OrderHistory;
 use App\Models\OrderItem;
 use Illuminate\Support\Facades\Auth;
+use App\Models\State;
 
 
 class OrderController extends Controller
@@ -29,6 +30,18 @@ class OrderController extends Controller
 
     public function create()
     {
+        $states = State::all();
+        $order = new Order;
+        $order->user = Auth::user()->id;
+        $order->number = $this->generateOrderNumber();
+        $order->date = time();
+        $order->quantity = 0;
+        $order->amount = 0;
+        $order->payment = 1;
+        $order->delivery_price = 0.00;
+        $order->save();
+
+        return view('admin.orders.create', compact('order', 'states'));
     }
 
     public function submit()
@@ -46,7 +59,8 @@ class OrderController extends Controller
     {
         // $statuses = Status::all();
         // return view('admin.orders.edit', compact('order', 'statuses'));
-        return view('admin.orders.edit', compact('order'));
+        $states = State::all();
+        return view('admin.orders.edit', compact('order', 'states'));
     }
 
     public function update()
@@ -131,7 +145,7 @@ class OrderController extends Controller
             return DataTables::of($items)
                 ->addIndexColumn()
                 ->addColumn('image', function ($item) {
-                    $imagePath = $item->getImagePath();
+                    $imagePath = $item->getImagePath('Small');
                     return "<img src='$imagePath' alt='' width='100' height='70'>";
                 })
                 ->addColumn('item', function ($item) {
@@ -214,21 +228,45 @@ class OrderController extends Controller
         $order_item->quantity = 1;
         $order_item->price = $item->getFinalPrice();
         $order_item->save();
-
-        $order_history = new OrderHistory;
-        $order_history->orders = $order->id;
-        $order_history->user = Auth::user()->id;
-        $order_history->operation = 'Добавен нов продукт';
-        $order_history->date = Carbon::now()->timestamp;
-        $order_history->save();
+        $order->createEventByAdmin('Добавяне на продукт');
         return response()->json(['success' => 'Успешно добавихте продукт', 'message' => 'Продуктът вече е добавен към поръчката.']);
     }
 
     public function removeItemFromOrder(OrderItem $item){
         if($item){
+            $order = Order::where('id', $item->order)->first();
             $item->delete();
+            $order->createEventByAdmin('Премахване на продукт');
             return response()->json(['success' => true, ]);
         }
         return response()->json(['success' => false, ]);
+    }
+
+    public function getFinalPrice(Order $order){
+        $final_price = 0;
+        $order_items = OrderItem::where('order', $order->id)->get();
+        foreach($order_items as $item){
+            $final_price += number_format($item->quantity * $item->price);
+        }
+        return $final_price;
+    }
+
+    private function generateOrderNumber()
+    {
+        $number = '';
+        for($count = 1; $count <= 9; $count++) {
+            $number .= mt_rand(1,9);
+        }
+
+        if (Order::where('number', $number)->exists()) {
+            return $this->generateOrderNumber();
+        }
+
+        return $number;
+    }
+
+    public function cancell(Order $order){
+        $order->delete();
+        return redirect()->route('admin.orders.index');
     }
 }

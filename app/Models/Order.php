@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 
 class Order extends Model
@@ -283,5 +285,14 @@ class Order extends Model
             return ($this->amount / 100) * 20;
         }
         return null;
+    }
+
+    public function createEventByAdmin($event){
+        $order_history = new OrderHistory;
+        $order_history->orders = $this->id;
+        $order_history->user = Auth::user()->id;
+        $order_history->operation = $event;
+        $order_history->date = Carbon::now()->timestamp;
+        $order_history->save();
     }
 }

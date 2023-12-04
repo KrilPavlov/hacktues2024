@@ -50,24 +50,6 @@
                                 </div>
                                 <!--end::Input group-->
                                 <!--begin::Input group-->
-                                {{-- <div class="fv-row">
-                                    <!--begin::Label-->
-                                    <label class="required form-label">Shipping Method</label>
-                                    <!--end::Label-->
-                                    <!--begin::Select2-->
-                                    <select class="form-select mb-2" data-control="select2" data-hide-search="true" data-placeholder="Select an option" name="shipping_method" id="kt_ecommerce_edit_order_shipping">
-                                        <option></option>
-                                        <option value="none">N/A - Virtual Product</option>
-                                        <option value="standard" selected="selected">Standard Rate</option>
-                                        <option value="express">Express Rate</option>
-                                        <option value="speed">Speed Overnight Rate</option>
-                                    </select>
-                                    <!--end::Select2-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Set the date of the order to process.</div>
-                                    <!--end::Description-->
-                                </div>
---}}
                             </div>
                         </div>
                         <!--end::Card header-->
@@ -95,57 +77,6 @@
                                     <label class="form-label">Добави или премахни продукти</label>
                                     <!--end::Label-->
                                     <!--begin::Selected products-->
-                                    {{-- <div class="row row-cols-1 row-cols-xl-3 row-cols-md-2 border border-dashed rounded pt-3 pb-1 px-2 mb-5 mh-300px overflow-scroll" id="kt_ecommerce_edit_order_selected_products">
-                                        <!--begin::Empty message-->
-                                        <span class="w-100 text-muted d-none">Select one or more products from the list below by ticking the checkbox.</span>
-                                        <!--end::Empty message-->
-                                        <div class="col my-2" data-kt-ecommerce-edit-order-filter="product" data-kt-ecommerce-edit-order-id="product_25">
-                                            <div class="d-flex align-items-center border border-dashed p-3 rounded bg-white">
-                                                <!--begin::Thumbnail-->
-                                                <a href="../../demo1/dist/apps/ecommerce/catalog/edit-product.html" class="symbol symbol-50px">
-                                                    <span class="symbol-label" style="background-image:url(assets/media//stock/ecommerce/25.gif);"></span>
-                                                </a>
-                                                <!--end::Thumbnail-->
-                                                <div class="ms-5">
-                                                    <!--begin::Title-->
-                                                    <a href="../../demo1/dist/apps/ecommerce/catalog/edit-product.html" class="text-gray-800 text-hover-primary fs-5 fw-bolder">Product 25</a>
-                                                    <!--end::Title-->
-                                                    <!--begin::Price-->
-                                                    <div class="fw-bold fs-7">Price: $
-                                                        <span data-kt-ecommerce-edit-order-filter="price">199.00</span>
-                                                    </div>
-                                                    <!--end::Price-->
-                                                    <!--begin::SKU-->
-                                                    <div class="text-muted fs-7">SKU: 03867007</div>
-                                                    <!--end::SKU-->
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col my-2" data-kt-ecommerce-edit-order-filter="product" data-kt-ecommerce-edit-order-id="product_98">
-                                            <div class="d-flex align-items-center border border-dashed rounded p-3 bg-white">
-                                                <!--begin::Thumbnail-->
-                                                <a href="../../demo1/dist/apps/ecommerce/catalog/edit-product.html" class="symbol symbol-50px">
-                                                    <span class="symbol-label" style="background-image:url(assets/media//stock/ecommerce/98.gif);"></span>
-                                                </a>
-                                                <!--end::Thumbnail-->
-                                                <div class="ms-5">
-                                                    <!--begin::Title-->
-                                                    <a href="../../demo1/dist/apps/ecommerce/catalog/edit-product.html" class="text-gray-800 text-hover-primary fs-5 fw-bolder">Product 98</a>
-                                                    <!--end::Title-->
-                                                    <!--begin::Price-->
-                                                    <div class="fw-bold fs-7">Price: $
-                                                        <span data-kt-ecommerce-edit-order-filter="price">49.00</span>
-                                                    </div>
-                                                    <!--end::Price-->
-                                                    <!--begin::SKU-->
-                                                    <div class="text-muted fs-7">SKU: 03942007</div>
-                                                    <!--end::SKU-->
-                                                </div>
-                                            </div>
-                                            
-                                        </div>
-                                    </div>
-                                    --}}
                                     <div class="table-responsive">
                                         <table id="orders_table" class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4" data-id="{{$order->id}}">
                                             <thead>
@@ -164,6 +95,9 @@
                                     </div>
                                     <!--begin::Selected products-->
                                     <!--begin::Total price-->
+                                    <div class="text-muted fs-7">Доставка:
+                                        <span id="kt_ecommerce_edit_order_total_price">@if($order->free_delivery) Безплатна доставка @elseif($order->b2b_delivery_method) {{$order->getB2bDeliveryName}} @else {{$order->delivery_price}} лв. @endif</span>
+                                    </div>
                                     <div class="fw-bolder fs-4">Крайна сума:
                                         <span id="kt_ecommerce_edit_order_total_price">{{number_format($order->amount, 2, '.', '')}} лв.</span>
                                     </div>
@@ -204,168 +138,7 @@
                     </div>
                     <!--end::Order details-->
                     <!--begin::Order details-->
-                    <div class="card card-flush py-4">
-                        <!--begin::Card header-->
-                        <div class="card-header">
-                            <div class="card-title">
-                                <h2>Delivery Details</h2>
-                            </div>
-                        </div>
-                        <!--end::Card header-->
-                        <!--begin::Card body-->
-                        <div class="card-body pt-0">
-                            <!--begin::Billing address-->
-                            <div class="d-flex flex-column gap-5 gap-md-7">
-                                <!--begin::Title-->
-                                <div class="fs-3 fw-bolder mb-n2">Billing Address</div>
-                                <!--end::Title-->
-                                <!--begin::Input group-->
-                                <div class="d-flex flex-column flex-md-row gap-5">
-                                    <div class="fv-row flex-row-fluid">
-                                        <!--begin::Label-->
-                                        <label class="required form-label">Address Line 1</label>
-                                        <!--end::Label-->
-                                        <!--begin::Input-->
-                                        <input class="form-control" name="billing_order_address_1" placeholder="Address Line 1" value="1/23 Hastings Road" />
-                                        <!--end::Input-->
-                                    </div>
-                                    <div class="flex-row-fluid">
-                                        <!--begin::Label-->
-                                        <label class="form-label">Address Line 2</label>
-                                        <!--end::Label-->
-                                        <!--begin::Input-->
-                                        <input class="form-control" name="billing_order_address_2" placeholder="Address Line 2" />
-                                        <!--end::Input-->
-                                    </div>
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Input group-->
-                                <div class="d-flex flex-column flex-md-row gap-5">
-                                    <div class="flex-row-fluid">
-                                        <!--begin::Label-->
-                                        <label class="form-label">City</label>
-                                        <!--end::Label-->
-                                        <!--begin::Input-->
-                                        <input class="form-control" name="billing_order_city" placeholder="" value="Melbourne" />
-                                        <!--end::Input-->
-                                    </div>
-                                    <div class="fv-row flex-row-fluid">
-                                        <!--begin::Label-->
-                                        <label class="required form-label">Postcode</label>
-                                        <!--end::Label-->
-                                        <!--begin::Input-->
-                                        <input class="form-control" name="billing_order_postcode" placeholder="" value="3000" />
-                                        <!--end::Input-->
-                                    </div>
-                                    <div class="fv-row flex-row-fluid">
-                                        <!--begin::Label-->
-                                        <label class="required form-label">State</label>
-                                        <!--end::Label-->
-                                        <!--begin::Input-->
-                                        <input class="form-control" name="billing_order_state" placeholder="" value="Victoria" />
-                                        <!--end::Input-->
-                                    </div>
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Input group-->
-                                <div class="fv-row">
-                                    <!--begin::Label-->
-                                    <label class="required form-label">Country</label>
-                                    <!--end::Label-->
-                                    <!--begin::Select2-->
-                                    <div class="form-floating border rounded">
-                                        <select class="form-select" data-placeholder="Select an option" id="kt_ecommerce_edit_order_billing_country" name="billing_order_country">
-                                            <option></option>
-                                            <option value="AF" data-kt-select2-country="assets/media/flags/afghanistan.svg">Afghanistan</option>
-                                        </select>
-                                        <label for="kt_ecommerce_edit_order_billing_country">Select a country</label>
-                                    </div>
-                                    <!--end::Select2-->
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Checkbox-->
-                                <div class="form-check form-check-custom form-check-solid">
-                                    <input class="form-check-input" type="checkbox" value="" id="same_as_billing" />
-                                    <label class="form-check-label" for="same_as_billing">Shipping address is the same as billing address</label>
-                                </div>
-                                <!--end::Checkbox-->
-                                <!--begin::Shipping address-->
-                                <div class="d-flex flex-column gap-5 gap-md-7" id="kt_ecommerce_edit_order_shipping_form">
-                                    <!--begin::Title-->
-                                    <div class="fs-3 fw-bolder mb-n2">Shipping Address</div>
-                                    <!--end::Title-->
-                                    <!--begin::Input group-->
-                                    <div class="d-flex flex-column flex-md-row gap-5">
-                                        <div class="fv-row flex-row-fluid">
-                                            <!--begin::Label-->
-                                            <label class="form-label">Address Line 1</label>
-                                            <!--end::Label-->
-                                            <!--begin::Input-->
-                                            <input class="form-control" name="kt_ecommerce_edit_order_address_1" placeholder="Address Line 1" value="20 Randy Road" />
-                                            <!--end::Input-->
-                                        </div>
-                                        <div class="flex-row-fluid">
-                                            <!--begin::Label-->
-                                            <label class="form-label">Address Line 2</label>
-                                            <!--end::Label-->
-                                            <!--begin::Input-->
-                                            <input class="form-control" name="kt_ecommerce_edit_order_address_2" placeholder="Address Line 2" />
-                                            <!--end::Input-->
-                                        </div>
-                                    </div>
-                                    <!--end::Input group-->
-                                    <!--begin::Input group-->
-                                    <div class="d-flex flex-column flex-md-row gap-5">
-                                        <div class="flex-row-fluid">
-                                            <!--begin::Label-->
-                                            <label class="form-label">City</label>
-                                            <!--end::Label-->
-                                            <!--begin::Input-->
-                                            <input class="form-control" name="kt_ecommerce_edit_order_city" placeholder="" value="Melbourne" />
-                                            <!--end::Input-->
-                                        </div>
-                                        <div class="fv-row flex-row-fluid">
-                                            <!--begin::Label-->
-                                            <label class="form-label">Postcode</label>
-                                            <!--end::Label-->
-                                            <!--begin::Input-->
-                                            <input class="form-control" name="kt_ecommerce_edit_order_postcode" placeholder="" value="3000" />
-                                            <!--end::Input-->
-                                        </div>
-                                        <div class="fv-row flex-row-fluid">
-                                            <!--begin::Label-->
-                                            <label class="form-label">State</label>
-                                            <!--end::Label-->
-                                            <!--begin::Input-->
-                                            <input class="form-control" name="kt_ecommerce_edit_order_state" placeholder="" value="Victoria" />
-                                            <!--end::Input-->
-                                        </div>
-                                    </div>
-                                    <!--end::Input group-->
-                                    <!--begin::Input group-->
-                                    <div class="fv-row">
-                                        <!--begin::Label-->
-                                        <label class="form-label">Country</label>
-                                        <!--end::Label-->
-                                        <!--begin::Select2-->
-                                        <div class="form-floating border rounded">
-                                            <select class="form-select" data-placeholder="Select an option" id="kt_ecommerce_edit_order_shipping_country">
-                                                <option></option>
-                                                <option value="AF" data-kt-select2-country="assets/media/flags/afghanistan.svg">Afghanistan</option>
-
-                                            </select>
-                                            <label for="kt_ecommerce_edit_order_shipping_country">Select a country</label>
-                                        </div>
-                                        <!--end::Select2-->
-                                    </div>
-                                    <!--end::Input group-->
-                                </div>
-                                <!--end::Shipping address-->
-                            </div>
-                            <!--end::Billing address-->
-                        </div>
-                        <!--end::Card body-->
-                    </div>
+                    @include('admin.orders.partials.delivery')
                     <!--end::Order details-->
                     <div class="d-flex justify-content-end">
                         <!--begin::Button-->
@@ -524,6 +297,7 @@
             });
         }
     });
+
     function addItem(event) {
         const route = event.currentTarget.getAttribute('data-delete-route');
         $.ajax({
@@ -546,6 +320,7 @@
             })
 
     }
+
     function removeItem(event) {
         const route = event.currentTarget.getAttribute('data-delete-route');
         $.ajax({
@@ -569,4 +344,31 @@
 
     }
 </script>
+
+
+<script>
+    function deliverySelect(selectedValue) {
+            document.getElementById('address').classList.add("d-none");
+            document.getElementById('office').classList.add("d-none");
+            document.getElementById('delivery').classList.add("d-none");
+
+        if (selectedValue == 6 || selectedValue == 7) {
+            document.getElementById('office').classList.remove("d-none");
+        }
+        if (selectedValue == 8 || selectedValue == 9) {
+            document.getElementById('delivery').classList.remove("d-none");
+            document.getElementById('address').classList.remove("d-none");
+
+        }
+    }
+</script>
 @endpush
+
+
+<style>
+    .hidden {
+        display: none !important;
+    }
+</style>
+
+</style>

@@ -34,8 +34,8 @@ class OrderItem extends Model
         return $this->itemAdminRelation()->name;
     }
 
-    public function getImagePath($size = 'small'){
-        return $this->itemAdminRelation()->getImagePath();
+    public function getImagePath($size = 'Small'){
+        return $this->itemAdminRelation()->getImagePath($size);
     }
 
     public function getItemOptionsArray()
