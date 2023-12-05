@@ -260,9 +260,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/products/media', [DropzoneImageController::class, 'store'])->name('store.dropzone');
 
     Route::resource('categories', AdminCategoryController::class);
-    Route::resource('orders', AdminOrderController::class);
-    Route::delete('orders/cancell/{order}', [AdminOrderController::class, 'cancell'])->name('orders.cancell');
+    Route::delete('orders/cancell/{order}', [AdminOrderController::class, 'cancellOrder'])->name('orders.cancell');
     Route::delete('orders/remove-item/{item}', [AdminOrderController::class, 'removeItemFromOrder'])->name('orders.remove');
+    Route::resource('orders', AdminOrderController::class)->except('cancell');
     Route::post('orders/add-item/{order}/{item}', [AdminOrderController::class, 'addItemToOrder'])->name('orders.add');
 
     Route::resource('banners', AdminBannerController::class);

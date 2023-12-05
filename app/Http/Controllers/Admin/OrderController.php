@@ -63,8 +63,9 @@ class OrderController extends Controller
         return view('admin.orders.edit', compact('order', 'states'));
     }
 
-    public function update()
+    public function update(Order $order)
     {
+        return redirect()->route('admin.orders.index');
     }
 
     public function getDatatable(Request $request)
@@ -95,30 +96,40 @@ class OrderController extends Controller
             });
 
         return DataTables::of($orders)
-            ->addColumn('check', function ($orders) {
+            ->addColumn('check', function ($order) {
                 return '';
             })
-            ->addColumn('status', function ($orders) {
-                return $orders->getHTMLStatus();
+            ->addColumn('status', function ($order) {
+                return $order->getHTMLStatus();
             })
             ->addColumn('number', function ($order) {
                 return $order->number;
             })
             ->addColumn('final_price', function ($order) {
-                $price = $order->getProductsTotal();
-                if (!$order->free_delivery) {
-                    return priceFormat($order->getProductsTotal() + $order->delivery_price) . ' лв.';
-                }
-                return priceFormat($price, 2, '.', '') . ' лв.';
+                // $price = $order->getProductsTotal();
+                // if (!$order->free_delivery) {
+                //     return priceFormat($order->getProductsTotal() + $order->delivery_price) . ' лв.';
+                // }
+                // return priceFormat($price, 2, '.', '') . ' лв.';
+                return priceFormat($order->amount) . ' лв.';
             })
             ->addColumn('names', function ($order) {
-                return $order->orderUser->name . ' ' . $order->orderUser->surname;
+                if ($order->orderUser) {
+                    return $order->orderUser->name . ' ' . $order->orderUser->surname;
+                }
+                return null;
             })
             ->addColumn('email', function ($order) {
-                return $order->orderUser->email;
+                if ($order->orderUser) {
+                    return $order->orderUser->email;
+                }
+                return null;
             })
             ->addColumn('phone', function ($order) {
-                return $order->orderUser->phone;
+                if ($order->orderUser) {
+                    return $order->orderUser->phone;
+                }
+                return null;
             })
             ->addColumn('tracking', function ($order) {
                 return $order->tracking;
@@ -129,9 +140,9 @@ class OrderController extends Controller
             })
             ->addColumn('action', function ($order) {
                 $showRoute = route('admin.orders.show', $order->number);
-                // $deleteRoute = route('admin.orders.destroy', $order->number);
+                $deleteRoute = route('admin.orders.destroy', $order->number);
                 $rowId = 'orders-' . $order->number;
-                return view('components.admin.datatables.actions', compact("showRoute", "rowId"));
+                return view('components.admin.datatables.actions', compact("showRoute", "rowId", "deleteRoute"));
             })
             ->rawColumns(['action', 'status'])
             ->make(true);
@@ -169,7 +180,7 @@ class OrderController extends Controller
                     // $rowId = 'orders-' . $order->number;
                     // return view('components.admin.datatables.actions', compact("showRoute", "rowId"));
                     $rowId = 'item-order-' . $item->id;
-                     return view('components.admin.datatables.actions', compact("removeItem", "rowId"));
+                    return view('components.admin.datatables.actions', compact("removeItem", "rowId"));
                 })
                 ->rawColumns(['action', 'image'])
                 ->make(true);
@@ -183,13 +194,13 @@ class OrderController extends Controller
             $added_items = OrderItem::where('order', $request->id)->pluck('item');
 
             $items = Item::withoutGlobalScopes()->whereNotIn('id', $added_items)
-            ->when($request->filled('name'), function ($query) use ($request) {
-                $query->where(function ($query) use ($request) {
-                    $query->where('name', 'like', '%' . $request->input('name') . '%')
-                        ->orWhere('code', 'like', '%' . $request->input('name') . '%')
-                        ->orWhere('ean', 'like', '%' . $request->input('name') . '%');
-                });
-            })->take(5)->get();
+                ->when($request->filled('name'), function ($query) use ($request) {
+                    $query->where(function ($query) use ($request) {
+                        $query->where('name', 'like', '%' . $request->input('name') . '%')
+                            ->orWhere('code', 'like', '%' . $request->input('name') . '%')
+                            ->orWhere('ean', 'like', '%' . $request->input('name') . '%');
+                    });
+                })->take(5)->get();
 
             return DataTables::of($items)
                 ->addIndexColumn()
@@ -200,26 +211,35 @@ class OrderController extends Controller
                 ->addColumn('availability', function ($item) {
                     return $item->quantity;
                 })
-                ->addColumn('action', function ($item) use ($order){
+                ->addColumn('action', function ($item) use ($order) {
                     $addItem = $item;
                     $rowId = 'item-' . $item->id;
-                     return view('components.admin.datatables.actions', compact("addItem", "rowId", "order"));
+                    return view('components.admin.datatables.actions', compact("addItem", "rowId", "order"));
                 })
                 ->rawColumns(['action', 'item'])
                 ->make(true);
         }
     }
 
-    public function destroy()
+    public function destroy(Order $order)
     {
+        if($order){
+            $order->delete();        
+            return response()->json(['success' => true, 'message' => 'Успешно изтри поръчката.']);
 
+        }
+        else {
+            // Върнете отговор в случай на грешка
+            return response()->json(['success' => false, 'message' => 'Поръчката не е открита'], 404);
+        }
     }
 
-    public function addItemToOrder(Order $order, Item $item){
-        if(OrderItem::where('order', $order->id)->where('item', $item->id)->exists()){
+    public function addItemToOrder(Order $order, Item $item)
+    {
+        if (OrderItem::where('order', $order->id)->where('item', $item->id)->exists()) {
             return response()->json(['message' => 'Продуктът вече е добавен към поръчката.']);
         }
-        if($item->quantity < 1){
+        if ($item->quantity < 1) {
             return response()->json(['message' => 'Няма достатъчно наличност.']);
         }
         $order_item = new OrderItem;
@@ -232,20 +252,22 @@ class OrderController extends Controller
         return response()->json(['success' => 'Успешно добавихте продукт', 'message' => 'Продуктът вече е добавен към поръчката.']);
     }
 
-    public function removeItemFromOrder(OrderItem $item){
-        if($item){
+    public function removeItemFromOrder(OrderItem $item)
+    {
+        if ($item) {
             $order = Order::where('id', $item->order)->first();
             $item->delete();
             $order->createEventByAdmin('Премахване на продукт');
-            return response()->json(['success' => true, ]);
+            return response()->json(['success' => true,]);
         }
-        return response()->json(['success' => false, ]);
+        return response()->json(['success' => false,]);
     }
 
-    public function getFinalPrice(Order $order){
+    public function getFinalPrice(Order $order)
+    {
         $final_price = 0;
         $order_items = OrderItem::where('order', $order->id)->get();
-        foreach($order_items as $item){
+        foreach ($order_items as $item) {
             $final_price += number_format($item->quantity * $item->price);
         }
         return $final_price;
@@ -254,8 +276,8 @@ class OrderController extends Controller
     private function generateOrderNumber()
     {
         $number = '';
-        for($count = 1; $count <= 9; $count++) {
-            $number .= mt_rand(1,9);
+        for ($count = 1; $count <= 9; $count++) {
+            $number .= mt_rand(1, 9);
         }
 
         if (Order::where('number', $number)->exists()) {
@@ -265,8 +287,9 @@ class OrderController extends Controller
         return $number;
     }
 
-    public function cancell(Order $order){
+    public function cancellOrder(Order $order)
+    {
         $order->delete();
-        return redirect()->route('admin.orders.index');
+        return response()->json(['success' => true]);
     }
 }

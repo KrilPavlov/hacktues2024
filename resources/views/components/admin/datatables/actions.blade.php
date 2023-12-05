@@ -1,14 +1,14 @@
 @if(isset($showRoute))
-<a href="{{ $showRoute }}" class="btn btn-sm btn-info" style=" display: inline-flex; width: 35px; aspect-ratio: 1 / 1; padding: unset; align-items: center; justify-content: center; " data-toggle="tooltip" title="Виж">
+<a href="{{ $showRoute }}" class="btn btn-icon btn-info btn-sm" data-toggle="tooltip" title="Покажи">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/art/art005.svg-->
-    <span class="svg-icon svg-icon-5" style="display: flex; justify-content: center; width: 100%; margin-left: 6px;">
+    <span class="svg-icon svg-icon-5">
         <i class="fas fa-eye"></i>
     </span>
     <!--end::Svg Icon-->
 </a>
 @endif
 @if(isset($editRoute))
-<a href="{{ $editRoute }}" class="btn btn-sm btn-info">
+<a href="{{ $editRoute }}" class="btn btn-icon btn-info btn-sm" data-toggle="tooltip" title="Редактирай">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/art/art005.svg-->
     <span class="svg-icon svg-icon-5">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -22,7 +22,7 @@
 
 
 @if(isset($editRouteModal))
-<a href="javascript:;" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#editModal">    
+<a href="javascript:;" class="btn btn-icon btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#editModal"  data-toggle="tooltip" title="Редактирай">    
     <!--begin::Svg Icon | path: assets/media/icons/duotune/art/art005.svg-->
     <span class="svg-icon svg-icon-5">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -31,14 +31,13 @@
         </svg>
     </span>
     <!--end::Svg Icon-->
-    <strong>Редактирай</strong>
 </a>
 @endif
 
 
 
 @if(isset($showModal))
-    <a href="javascript:;" class="btn btn-icon btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#{{ $showModal }}">
+    <a href="javascript:;" class="btn btn-icon btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#{{ $showModal }}"  data-toggle="tooltip" title="Покажи">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/communication/com003.svg-->
     <span class="svg-icon svg-icon-5">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -50,7 +49,7 @@
     </a>
 @endif
 @if(isset($deleteRoute))
-<a href="javascript:;" class="btn btn-icon btn-sm btn-danger delete-resource" data-delete-route="{{ $deleteRoute }}" data-row-id="{{ $rowId }}">
+<a href="javascript:;" class="btn btn-icon btn-sm btn-danger delete-resource" data-delete-route="{{ $deleteRoute }}" data-row-id="{{ $rowId }}"  data-toggle="tooltip" title="Изчисти">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/general/gen027.svg-->
     <span class="svg-icon svg-icon-5">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -90,22 +89,22 @@
 @endif
 
 @if(isset($addItem))
-<a href="javascript:;" class="btn btn-success add-item-order" data-delete-route="{{route('admin.orders.add', [$order, $addItem])}}" data-row-id="{{ $rowId }}" onclick="addItem(event)">
+<a href="javascript:;" class="btn btn-success btn-sm add-item-order" data-delete-route="{{route('admin.orders.add', [$order, $addItem])}}" data-row-id="{{ $rowId }}" onclick="addItem(event)" data-toggle="tooltip" title="Добави">
    <!--begin::Svg Icon | path: assets/media/icons/duotune/arrows/arr013.svg-->
-<span class="svg-icon svg-icon-muted svg-icon-2hx"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+<span class="svg-icon svg-icon-muted svg-icon-2x"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
 <path opacity="0.3" d="M11 13H7C6.4 13 6 12.6 6 12C6 11.4 6.4 11 7 11H11V13ZM17 11H13V13H17C17.6 13 18 12.6 18 12C18 11.4 17.6 11 17 11Z" fill="black"/>
 <path d="M22 12C22 17.5 17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2C17.5 2 22 6.5 22 12ZM17 11H13V7C13 6.4 12.6 6 12 6C11.4 6 11 6.4 11 7V11H7C6.4 11 6 11.4 6 12C6 12.6 6.4 13 7 13H11V17C11 17.6 11.4 18 12 18C12.6 18 13 17.6 13 17V13H17C17.6 13 18 12.6 18 12C18 11.4 17.6 11 17 11Z" fill="black"/>
 </svg></span>
-<!--end::Svg Icon-->Добави
+<!--end::Svg Icon-->
 </a>
 @endif
 @if(isset($removeItem))
-<a href="javascript:;" class="btn btn-danger  remove-item-order" data-delete-route="{{route('admin.orders.remove', $removeItem)}}" data-row-id="{{ $rowId }}" onclick="removeItem(event)">
+<a href="javascript:;" class="btn btn-danger  remove-item-order btn-sm" data-delete-route="{{route('admin.orders.remove', $removeItem)}}" data-row-id="{{ $rowId }}" onclick="removeItem(event)"  data-toggle="tooltip" title="Премахни">
    <!--begin::Svg Icon | path: assets/media/icons/duotune/arrows/arr014.svg-->
-<span class="svg-icon svg-icon-muted svg-icon-2hx"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+<span class="svg-icon svg-icon-muted svg-icon-2x"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
 <path d="M22 12C22 17.5 17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2C17.5 2 22 6.5 22 12ZM18 12C18 11.4 17.6 11 17 11H7C6.4 11 6 11.4 6 12C6 12.6 6.4 13 7 13H17C17.6 13 18 12.6 18 12Z" fill="black"/>
 </svg></span>
-<!--end::Svg Icon-->Премахни
+<!--end::Svg Icon-->
 </a>
 @endif
 

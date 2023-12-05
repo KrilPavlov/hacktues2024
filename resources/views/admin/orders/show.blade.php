@@ -53,50 +53,13 @@
                                     <select class="form-select form-select-solid" data-kt-select2="true" data-placeholder="Select option" data-dropdown-parent="#kt_menu_6220ed7c5f1e3" data-allow-clear="true" name="status">
                                         <option></option>
                                         @foreach($statuses as $status)
-                                        <option value="{{$status->id}}" @if( old('status')==$status->id || $order->statusRelation->id == $status->id) selected @endif>{{$status->name}}</option>
+                                        <option value="{{$status->id}}" @if( old('status')==$status->id ) selected @elseif($order->statusRelation && $order->statusRelation->id == $status->id) selected @endif>{{$status->name}}</option>
                                         @endforeach
                                     </select>
                                 </div>
                                 <!--end::Input-->
                             </div>
-                            <!--end::Input group-->
-                            <!--begin::Input group-->
-                            {{-- <div class="mb-10">
-                                <!--begin::Label-->
-                                <label class="form-label fw-bold">Member Type:</label>
-                                <!--end::Label-->
-                                <!--begin::Options-->
-                                <div class="d-flex">
-                                    <!--begin::Options-->
-                                    <label class="form-check form-check-sm form-check-custom form-check-solid me-5">
-                                        <input class="form-check-input" type="checkbox" value="1" />
-                                        <span class="form-check-label">Author</span>
-                                    </label>
-                                    <!--end::Options-->
-                                    <!--begin::Options-->
-                                    <label class="form-check form-check-sm form-check-custom form-check-solid">
-                                        <input class="form-check-input" type="checkbox" value="2" checked="checked" />
-                                        <span class="form-check-label">Customer</span>
-                                    </label>
-                                    <!--end::Options-->
-                                </div>
-                                <!--end::Options-->
-                            </div>                      
-                            <!--end::Input group-->
-                            <!--begin::Input group-->
-                            <div class="mb-10">
-                                <!--begin::Label-->
-                                <label class="form-label fw-bold">Notifications:</label>
-                                <!--end::Label-->
-                                <!--begin::Switch-->
-                                <div class="form-check form-switch form-switch-sm form-check-custom form-check-solid">
-                                    <input class="form-check-input" type="checkbox" value="" name="notifications" checked="checked" />
-                                    <label class="form-check-label">Enabled</label>
-                                </div>
-                                <!--end::Switch-->
-                            </div>                          --}}
-                            <!--end::Input group-->
-                            <!--begin::Actions-->
+                            
                             <div class="d-flex justify-content-end">
                                 <button type="reset" class="btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true">Откажи</button>
                                 <button type="submit" class="btn btn-sm btn-primary" data-kt-menu-dismiss="true">Запази</button>
@@ -107,10 +70,6 @@
                     </div>
                     <!--end::Menu 1-->
                 </div>
-                <!--end::Filter menu-->
-                <!--begin::Secondary button-->
-                <!--end::Secondary button-->
-                <!--begin::Primary button-->
                 <a href="../../demo1/dist/.html" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_create_app">Редактирай</a>
                 <!--end::Primary button-->
             </div>
@@ -126,37 +85,10 @@
             <!--begin::Order details page-->
             <div class="d-flex flex-column gap-7 gap-lg-10">
                 <div class="d-flex flex-wrap flex-stack gap-5 gap-lg-10">
-                    {{-- <!--begin:::Tabs-->
-                    <ul class="nav nav-custom nav-tabs nav-line-tabs nav-line-tabs-2x border-0 fs-4 fw-bold mb-lg-n2 me-auto">
-                        <!--begin:::Tab item-->
-                        <li class="nav-item">
-                            <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#kt_ecommerce_sales_order_summary">Детайли за поръчката</a>
-                        </li>
-                        <!--end:::Tab item-->
-                        <!--begin:::Tab item-->
-                        <li class="nav-item">
-                            <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_sales_order_history">Всички поръчки на клиента</a>
-                        </li>
-                        <!--end:::Tab item-->
-                    </ul>
-                    <!--end:::Tabs-->
-                    <!--begin::Button-->
-                    <a href="../../demo1/dist/apps/ecommerce/sales/listing.html" class="btn btn-icon btn-light-primary btn-sm ms-auto me-lg-n7">
-                        <!--begin::Svg Icon | path: icons/duotune/arrows/arr074.svg-->
-                        <span class="svg-icon svg-icon-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <path d="M11.2657 11.4343L15.45 7.25C15.8642 6.83579 15.8642 6.16421 15.45 5.75C15.0358 5.33579 14.3642 5.33579 13.95 5.75L8.40712 11.2929C8.01659 11.6834 8.01659 12.3166 8.40712 12.7071L13.95 18.25C14.3642 18.6642 15.0358 18.6642 15.45 18.25C15.8642 17.8358 15.8642 17.1642 15.45 16.75L11.2657 12.5657C10.9533 12.2533 10.9533 11.7467 11.2657 11.4343Z" fill="black" />
-                            </svg>
-                        </span>
-                        <!--end::Svg Icon-->
-                    </a>
-                    <!--end::Button-->
-                    --}}
                     <!--begin::Button-->
                     <a href="{{route('admin.orders.edit', $order->number)}}" class="btn btn-light-primary btn-sm ">Редактирай поръчката</a>
                     <!--end::Button-->
                     <!--begin::Button-->
-                    <a href="{{route('admin.orders.create')}}" class="btn btn-light-primary btn-sm">Добави нова поръчка</a>
                     <!--end::Button-->
                 </div>
                 <!--begin::Order summary-->
@@ -297,7 +229,7 @@
                                             <td class="fw-bolder text-end">
                                                 <div class="d-flex align-items-center justify-content-end">
                                                     <!--begin:: Avatar -->
-                                                    <p class="text-gray-600 text-hover-primary">{{$order->orderUser->getFullName()}}</p>
+                                                    <p class="text-gray-600 text-hover-primary">@if($order->orderUser) {{$order->orderUser->getFullName()}} @endif</p>
                                                     <!--end::Name-->
                                                 </div>
                                             </td>
@@ -318,7 +250,7 @@
                                                 </div>
                                             </td>
                                             <td class="fw-bolder text-end">
-                                                <a href="../../demo1/dist/apps/user-management/users/view.html" class="text-gray-600 text-hover-primary">{{$order->orderUser->email}}</a>
+                                                <a href="../../demo1/dist/apps/user-management/users/view.html" class="text-gray-600 text-hover-primary">@if($order->orderUser){{$order->orderUser->email}} @endif</a>
                                             </td>
                                         </tr>
                                         <!--end::Payment method-->
@@ -336,7 +268,7 @@
                                                     <!--end::Svg Icon-->Тел. номер
                                                 </div>
                                             </td>
-                                            <td class="fw-bolder text-end">{{$order->orderUser->phone}}</td>
+                                            <td class="fw-bolder text-end">@if($order->orderUser) {{$order->orderUser->phone}} @endif</td>
                                         </tr>
                                         <tr>
                                             <td class="text-muted">
@@ -351,7 +283,7 @@
                                                     <!--end::Svg Icon-->Всички поръчки
                                                 </div>
                                             </td>
-                                            <td class="fw-bolder text-end">{{$order->orderUser->getAllOrdersCount()}}</td>
+                                            <td class="fw-bolder text-end">@if($order->orderUser) {{$order->orderUser->getAllOrdersCount()}} @endif</td>
                                         </tr>
                                         <!--end::Date-->
                                     </tbody>
@@ -561,7 +493,7 @@
                                     <div class="card-body pt-0">{{$order->getAddress()}},
 
                                     </div>
-                                    @else
+                                    @elseif($order->shipping)
                                     <div class="card-body pt-0">{{$order->getDeliveryMethod()}},
                                         <br />@if(isset($order->deliveryRelation) && $order->deliveryRelation->name){{$order->deliveryRelation->name}}
                                         @else {{$order->getStateName()}}, {{$order->shipping->city}} {{$order->shipping->zip}} @endif,

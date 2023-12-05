@@ -221,16 +221,16 @@ class Order extends Model
         if ($this->deliveryRelation) {
             if ($this->deliveryRelation->courier == 1) {
                 if ($this->shipping->office) {
-                    return 'офис на Еконт';
+                    return 'До офис на Еконт';
                 }
-                return 'до адрес с Еконт';
+                return 'До адрес с Еконт';
             }
             if ($this->shipping->office) {
-                return 'офис на Спиди';
+                return 'До офис на Спиди';
             }
-            return 'до адрес със Спиди';
+            return 'До адрес със Спиди';
         }
-        return $this->getB2bDeliveryName() . ' (B2B)';
+        return $this->getB2bDeliveryName();
     }
 
     public function getInvData()
@@ -268,7 +268,10 @@ class Order extends Model
     }
 
     public function getHTMLStatus(){
-        return '<span class="badge badge-' . $this->statusRelation->badge . '">' . $this->statusRelation->name . '</span>';
+        if($this->status){
+            return '<span class="badge badge-' . $this->statusRelation->badge . '">' . $this->statusRelation->name . '</span>';
+        }
+        return '<span class="badge badge-dark">Чернова</span>';
     }
 
     public function getPromocodeName(){

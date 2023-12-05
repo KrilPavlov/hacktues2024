@@ -10,7 +10,9 @@
         <!--begin::Container-->
         <div id="kt_content_container" class="container-xxl">
             <!--begin::Form-->
-            <form id="kt_ecommerce_edit_order_form" class="form d-flex flex-column flex-lg-row" data-kt-redirect="../../demo1/dist/apps/ecommerce/sales/listing.html">
+            <form id="create_order_form" class="form d-flex flex-column flex-lg-row" action="{{route('admin.orders.update', $order)}}">
+                @csrf
+                @method('PUT')
                 <!--begin::Aside column-->
                 <div class="w-100 flex-lg-row-auto w-lg-300px mb-7 me-7 me-lg-10">
                     <!--begin::Order details-->
@@ -66,15 +68,10 @@
                     <!--end::Order details-->
                     <div class="d-flex justify-content-end">
                         <!--begin::Button-->
-                        <form method="POST" action="{{ route('admin.orders.cancell', $order) }}">
-                            @csrf
-                            @method('DELETE')
-
-                            <button type="submit" class="btn btn-light me-5" onclick="return confirm('Сигурни ли сте, че искате да откажете поръчката?')">Откажи</button>
-                        </form>
+                        <button id="cancellOrderBtn" data-order-route="{{ route('admin.orders.cancell', $order) }}" class="btn btn-light me-5" onclick="cancellOrder(event)">Откажи</button>
                         <!--end::Button-->
                         <!--begin::Button-->
-                        <button type="submit" id="kt_ecommerce_edit_order_submit" class="btn btn-primary">
+                        <button id="saveOrderBtn" data-action-type="save" class="btn btn-primary" onclick="storeOrder(event)">
                             <span class="indicator-label">Създай поръчка</span>
                             <span class="indicator-progress">Please wait...
                                 <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
@@ -98,102 +95,101 @@
 <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
 <script>
     let datatable, datatable2;
-    $(document).ready(function() {
-        console.log($('#orders_table').data('id'));
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
+    let saveOrderBtnClicked = false;
 
-        ///                 Items thats are already in the order        ///
-        datatable = initDatatable();
-
-        function initDatatable() {
-            return $('#orders_table').DataTable({
-                "processing": true,
-                "serverSide": true,
-                "pageLength": 25,
-                "ajax": {
-                    "url": "{{ route('data.orders.editDatatable') }}",
-                    "type": "POST",
-                    "data": function(d) {
-                        d['id'] = $('#orders_table').data('id');
-                    },
-                },
-                "columns": [{
-                        "data": "image",
-                    },
-                    {
-                        "data": "item",
-                    },
-                    {
-                        "data": "code",
-                    },
-                    {
-                        "data": "qty",
-                    },
-                    {
-                        "data": "price",
-                    },
-                    {
-                        "data": "final_price",
-                    },
-                    {
-                        "data": "action",
-                        "width": "6%"
-                    }
-                ],
-
-            });
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
+    });
 
-        ///                 Items thats are already in the order        ///
-        datatable2 = initDatatable2();
-        $('#search_input').on('change', function(e) {
-            if ($("#search_input").val().length >= 3) {
-                datatable2.draw();
-            }
-        });
+    ///                 Items thats are already in the order        ///
+    datatable = initDatatable();
 
-
-
-        function initDatatable2() {
-            return $('#new_items').DataTable({
-                "processing": true,
-                "serverSide": true,
-                "pageLength": 25,
-                "ajax": {
-                    "url": "{{ route('data.orders.addDatatable') }}",
-                    "type": "POST",
-                    "data": function(d) {
-                        d['name'] = $("#search_input").val();
-                        d['id'] = $('#new_items').data('id');
-                    },
+    function initDatatable() {
+        return $('#orders_table').DataTable({
+            "processing": true,
+            "serverSide": true,
+            "pageLength": 25,
+            "ajax": {
+                "url": "{{ route('data.orders.editDatatable') }}",
+                "type": "POST",
+                "data": function(d) {
+                    d['id'] = $('#orders_table').data('id');
                 },
-                "columns": [{
-                        "data": "item",
-                    },
-                    {
-                        "data": "availability",
-                    },
-                    {
-                        "data": "action",
-                    }
+            },
+            "columns": [{
+                    "data": "image",
+                },
+                {
+                    "data": "item",
+                },
+                {
+                    "data": "code",
+                },
+                {
+                    "data": "qty",
+                },
+                {
+                    "data": "price",
+                },
+                {
+                    "data": "final_price",
+                },
+                {
+                    "data": "action",
+                    "width": "6%"
+                }
+            ],
 
-                ],
+        });
+    }
 
-            });
+    ///                 Items thats are already in the order        ///
+    datatable2 = initDatatable2();
+    $('#search_input').on('change', function(e) {
+        if ($("#search_input").val().length >= 3) {
+            datatable2.draw();
         }
+    });
 
-        var checkbox = document.getElementById('invoice');
 
-        $('#invoice').on('change', function() {
-            document.getElementById('invoice_form').classList.add("d-none");
-            if (checkbox.checked) {
-                document.getElementById('invoice_form').classList.remove("d-none");
-            }
-        })
+
+    function initDatatable2() {
+        return $('#new_items').DataTable({
+            "processing": true,
+            "serverSide": true,
+            "pageLength": 25,
+            "ajax": {
+                "url": "{{ route('data.orders.addDatatable') }}",
+                "type": "POST",
+                "data": function(d) {
+                    d['name'] = $("#search_input").val();
+                    d['id'] = $('#new_items').data('id');
+                },
+            },
+            "columns": [{
+                    "data": "item",
+                },
+                {
+                    "data": "availability",
+                },
+                {
+                    "data": "action",
+                }
+
+            ],
+
+        });
+    }
+
+    var checkbox = document.getElementById('invoice');
+
+    $('#invoice').on('change', function() {
+        document.getElementById('invoice_form').classList.add("d-none");
+        if (checkbox.checked) {
+            document.getElementById('invoice_form').classList.remove("d-none");
+        }
     });
 
     function addItem(event) {
@@ -241,6 +237,36 @@
             })
 
     }
+
+    function cancellOrder(event) {
+        event.preventDefault();
+
+        var orderRoute = $('#cancellOrderBtn').data('order-route');
+
+        if (confirm('Сигурни ли сте, че искате да откажете промените?')) {
+            $.ajax({
+                url: orderRoute,
+                type: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                success: function(data) {
+                    window.location.href = '{{ route("admin.orders.index") }}';
+
+                },
+                error: function(error) {
+                    console.error('There was an error with the request:', error);
+                }
+            });
+        }
+    };
+
+    function storeOrder(event) {
+        event.preventDefault();
+        saveOrderBtnClicked = true;
+        $('#create_order_form').submit();
+    }
+
 </script>
 
 
@@ -261,12 +287,3 @@
     }
 </script>
 @endpush
-
-
-<style>
-    .hidden {
-        display: none !important;
-    }
-</style>
-
-</style>
