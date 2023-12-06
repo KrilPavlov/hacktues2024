@@ -4,13 +4,15 @@
 @section('header_title', 'Редакция на поръчка')
 
 @section('content')
-<div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+<div class="content d-flex flex-column flex-column-fluid" id="delivery_vue">
+    <h1>@{{product}}</h1>
     <!--begin::Post-->
     <div class="post d-flex flex-column-fluid" id="kt_post">
         <!--begin::Container-->
         <div id="kt_content_container" class="container-xxl">
             <!--begin::Form-->
             <form id="kt_ecommerce_edit_order_form" class="form d-flex flex-column flex-lg-row" data-kt-redirect="../../demo1/dist/apps/ecommerce/sales/listing.html">
+                <input type="hidden" id="old-input" value="{{ json_encode(session()->getOldInput(), JSON_UNESCAPED_UNICODE) }}">
                 <!--begin::Aside column-->
                 <div class="w-100 flex-lg-row-auto w-lg-300px mb-7 me-7 me-lg-10">
                     <!--begin::Order details-->
@@ -167,7 +169,9 @@
 
 @push('scripts')
 <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
-<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+{{-- <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script src="{{ asset('assets/js/weband/delivery.js') }}"></script>
+--}}
 
 <script>
     let datatable, datatable2;
@@ -350,9 +354,9 @@
 
 <script>
     function deliverySelect(selectedValue) {
-            document.getElementById('address').classList.add("d-none");
-            document.getElementById('office').classList.add("d-none");
-            document.getElementById('delivery').classList.add("d-none");
+        document.getElementById('address').classList.add("d-none");
+        document.getElementById('office').classList.add("d-none");
+        document.getElementById('delivery').classList.add("d-none");
 
         if (selectedValue == 6 || selectedValue == 7) {
             document.getElementById('office').classList.remove("d-none");

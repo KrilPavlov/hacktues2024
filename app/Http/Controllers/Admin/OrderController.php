@@ -70,7 +70,7 @@ class OrderController extends Controller
 
     public function getDatatable(Request $request)
     {
-        $orders = Order::latest('id')
+        $orders = Order::olatest('id')
             ->when($request->filled('daterange'), function ($query) use ($request) {
                 $dates = explode(' - ', $request->daterange);
                 if ($dates[0] !== 'Invalid date' && $dates[1] !== 'Invalid date') {
@@ -231,10 +231,7 @@ class OrderController extends Controller
             return response()->json(['success' => true, 'message' => 'Успешно изтри поръчката.']);
 
         }
-        else {
-            // Върнете отговор в случай на грешка
-            return response()->json(['success' => false, 'message' => 'Поръчката не е открита'], 404);
-        }
+        return response()->json(['success' => false, 'message' => 'Поръчката не е открита'], 404);
     }
 
     public function addItemToOrder(Order $order, Item $item)

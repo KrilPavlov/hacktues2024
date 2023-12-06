@@ -57,6 +57,7 @@ use App\Http\Controllers\Admin\HomeController as AdminHomeController;
 use App\Http\Controllers\DropzoneImageController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\DiscountController as AdminDiscountController;
 
 
 /*
@@ -265,6 +266,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('orders', AdminOrderController::class)->except('cancell');
     Route::post('orders/add-item/{order}/{item}', [AdminOrderController::class, 'addItemToOrder'])->name('orders.add');
 
+    Route::resource('discounts', AdminDiscountController::class);
     Route::resource('banners', AdminBannerController::class);
     Route::resource('product-sliders', AdminProductSliderController::class);
     Route::resource('sliders', AdminSliderController::class);
@@ -333,6 +335,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/sliders', [AdminSliderController::class, 'getDatatable'])->name('sliders.datatable');
     Route::post('/product-sliders', [AdminProductSliderController::class, 'getDatatable'])->name('product-sliders.datatable');
     Route::post('/products', [AdminProductController::class, 'getSelectData'])->name('products.select-data');
+    Route::post('/discounts', [AdminDiscountController::class, 'getDatatable'])->name('discounts.datatable');
 
     
     Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
@@ -340,8 +343,8 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/speedy/offices', [SpeedyController::class, 'offices'])->name('speedy.offices');
     Route::post('/speedy/delivery', [SpeedyController::class, 'calculateDelivery'])->name('speedy.delivery');
     
-    Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('econt.cities');
-    Route::post('/speedy/streets', [SpeedyController::class, 'streets'])->name('econt.streets');
-    Route::post('/speedy/offices', [SpeedyController::class, 'offices'])->name('econt.offices');
-    Route::post('/speedy/delivery', [SpeedyController::class, 'calculateDelivery'])->name('econt.delivery');
+    Route::post('/econt/cities', [EcontController::class, 'cities'])->name('econt.cities');
+    Route::post('/econt/streets', [EcontController::class, 'streets'])->name('econt.streets');
+    Route::post('/econt/offices', [EcontController::class, 'offices'])->name('econt.offices');
+    Route::post('/econt/delivery', [EcontController::class, 'calculateDelivery'])->name('econt.delivery');
 });

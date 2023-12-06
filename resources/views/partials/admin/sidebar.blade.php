@@ -78,6 +78,9 @@
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.product-sliders.index'), 'active' => request()->is('admin/product-sliders*')])
                     Продукти слайдър
                 @endcomponent
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.discounts.index'), 'active' => request()->is('admin/discounts*')])
+                    Отстъпки
+                @endcomponent
                 <div class="menu-item">
                     <div class="menu-content">
                         <div class="separator mx-1 my-4"></div>
