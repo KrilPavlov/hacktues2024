@@ -69,7 +69,10 @@ class FastOrderController extends Controller
                 return $order->orderUser->phone;
             })
             ->addColumn('tracking', function ($order) {
-                return $order->tracking;
+                if($order->tracking){
+                    return $order->tracking;
+                }
+                return null;
             })
             ->addColumn('date', function ($order) {
                 $carbonDate = Carbon::createFromTimestamp($order->date);

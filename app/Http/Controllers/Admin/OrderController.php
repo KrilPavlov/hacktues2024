@@ -132,7 +132,10 @@ class OrderController extends Controller
                 return null;
             })
             ->addColumn('tracking', function ($order) {
-                return $order->tracking;
+                if($order->tracking){
+                    return $order->getTrackingLink();
+                }
+                return null;
             })
             ->addColumn('date', function ($order) {
                 $carbonDate = Carbon::createFromTimestamp($order->date);
@@ -144,7 +147,7 @@ class OrderController extends Controller
                 $rowId = 'orders-' . $order->number;
                 return view('components.admin.datatables.actions', compact("showRoute", "rowId", "deleteRoute"));
             })
-            ->rawColumns(['action', 'status'])
+            ->rawColumns(['action', 'status', 'tracking'])
             ->make(true);
     }
 
