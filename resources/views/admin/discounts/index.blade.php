@@ -4,57 +4,26 @@
 @section('header_title', 'Отстъпки')
 
 @section('content')
+@if($errors->any())
+@foreach($errors->all() as $error)
+
+
+<div class="alert alert-danger d-flex flex-column flex-sm-row p-5 mb-10">
+    <div class="d-flex flex-column text-light pe-0 pe-sm-5">
+        <span>{{$error}}</span>
+    </div>
+    <button type="button" class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto" data-bs-dismiss="alert">
+        <span class="svg-icon svg-icon-2x svg-icon-light">X</span>
+    </button>
+</div>
+@endforeach
+@endif
 <div class="card mb-5 mb-xl-8" style="width: 100%;">
     <div class="card-header border-0 pt-5">
         <button id="code_form" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"> Създай отстъпка </button>
     </div>
 
-    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modal-title">Създаване на отстъпка</h5>
-                </div>
-                <form action="{{ route('admin.discounts.store') }}" method="POST" id="create-form">
-                    @csrf
-                    @method('POST')
-                    <div class="modal-body">
-                        <div class="form-group mb-5">
-                            <label for="create-name" class="col-form-label">Код<span class="text-danger"></span>:</label>
-                            <input id="input_code" type="text" name="code" class="form-control" value="{{ old('code') }}" placeholder="В случай, че оставите празно, автоматично ще се генерира код">
-                        </div>
-                        <div class="form-group row">
-                            <div class="form-group">
-                                <label class="col-form-label col-lg-3 col-sm-12">Тип на отстъпката:</label>
-                                <div class="col-lg-4 col-md-9 col-sm-12">
-                                    <select class="form-control selectpicker">
-                                        <option value="1">лв.</option>
-                                        <option value="0">%</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label class="col-form-label col-lg-3 col-sm-12">Стойност:</label>
-                                <div class="col-lg-4 col-md-9 col-sm-12">
-                                    <input type="text" name="code_value" class="form-control" value="{{ old('code_value') }}">
-                                </div>
-                            </div>
-                        </div>
-
-
-                    </div>
-                    <div class="modal-footer">
-                        <button id="modal_close" type="button" class="btn btn-secondary" data-dismiss="modal">Отказ</button>
-                        <button type="submit" class="btn btn-primary">Изпрати</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-
-
+    @include('admin.discounts.form')
     <div class="card-body py-3">
         <div class="collapse" id="mass-action-wrapper">
             <span class="mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> продукта</span>

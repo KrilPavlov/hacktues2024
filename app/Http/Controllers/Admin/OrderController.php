@@ -70,7 +70,7 @@ class OrderController extends Controller
 
     public function getDatatable(Request $request)
     {
-        $orders = Order::olatest('id')
+        $orders = Order::latest('id')
             ->when($request->filled('daterange'), function ($query) use ($request) {
                 $dates = explode(' - ', $request->daterange);
                 if ($dates[0] !== 'Invalid date' && $dates[1] !== 'Invalid date') {
@@ -179,9 +179,6 @@ class OrderController extends Controller
                 })
                 ->addColumn('action', function ($item) {
                     $removeItem = $item;
-                    // // $deleteRoute = route('admin.orders.destroy', $order->number);
-                    // $rowId = 'orders-' . $order->number;
-                    // return view('components.admin.datatables.actions', compact("showRoute", "rowId"));
                     $rowId = 'item-order-' . $item->id;
                     return view('components.admin.datatables.actions', compact("removeItem", "rowId"));
                 })

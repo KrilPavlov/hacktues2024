@@ -19,8 +19,33 @@ class DiscountController extends Controller
         return view('admin.discounts.index');
     }
 
-    public function store()
-    {
+    public function store(Request $request)
+    {;
+        $request->validate(
+            [
+                'code' => 'required|string|min:5|max:10',
+                'type' => 'required',
+                'value' => 'required|numeric|float'
+            ],
+            [
+                'code.required' => 'Полето за кода е празно.',
+                'code.min' => 'Кодът е твърде къс.',
+                'code.max' => 'Кодът е твърде дълъг.',
+                'type.reqiured' => 'Моля посочете типа на отстъпката.',
+                'value.required' => 'Полето за стойност е празно.'
+            ]
+        );
+
+
+        $code = new Discount;
+        $code->code = $request->code;
+        $code->type = $request->type;
+        $code->value = $request->value;
+        $code->save();
+
+        //return redirect('admin.discounts.index')->with('success', "Кодът беше създаден.");
+        return response()->json(['success' => true, 'message' => 'Цената беше редактирана']);
+
     }
 
     public function edit()
