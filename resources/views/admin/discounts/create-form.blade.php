@@ -18,7 +18,7 @@
                         </div>
                         <div class="col-lg-6">
                             <label class="col-form-label col-lg-10 col-sm-12">Имейл:</label>
-                            <input type="text" name="email" class="form-control" value="{{ old('email') }}">
+                            <input type="email" name="email" class="form-control" value="{{ old('email') }}">
                         </div>
                     </div>
                     <div class="form-group row">
@@ -41,14 +41,14 @@
                         </div>
                         <div class="col-lg-6">
                             <label class="col-form-label col-lg-10 col-sm-12">Дата на валидност:</label>
-                            <input type="text" name="fdate" class="form-control mb-2 datepicker" value="{{ $item->fdate ?? null}}" id="kt_daterangepicker_1"/>
+                            <input type="text" name="date" class="form-control mb-2 datepicker" value="{{ $item->fdate ?? null}}" id="kt_daterangepicker_1"/>
                         </div>
                     </div>
 
                 </div>
                 <div class="modal-footer">
-                    <button id="modal_close" type="button" class="btn btn-secondary" data-dismiss="modal">Отказ</button>
-                    <button type="submit" class="btn btn-primary">Изпрати</button>
+                    <button id="modal_close" type="button" class="btn btn-secondary modal_close" data-dismiss="modal">Отказ</button>
+                    <button type="submit" class="btn btn-primary">Създай</button>
                 </div>
             </form>
         </div>

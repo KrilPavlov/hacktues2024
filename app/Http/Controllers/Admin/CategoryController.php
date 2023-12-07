@@ -21,42 +21,45 @@ class CategoryController extends Controller
         $this->middleware('admin');
     }
 
-    public function index(){
+    public function index()
+    {
 
         return view('admin.categories.index');
     }
 
-    public function store() {
-
+    public function store()
+    {
     }
 
-    public function edit(Category $category) {
+    public function edit(Category $category)
+    {
         $types = Type::all();
         $categories = Category::all();
         $curr_category = $category;
         return view('admin.categories.edit', compact('types', 'categories', 'curr_category'));
-
     }
 
-    public function update() {
-
+    public function update()
+    {
     }
 
     public function getDatatable(Request $request)
     {
-       $categories = Category::query();
+        $categories = Category::when($request->filled('name'), function ($query) use ($request) {
+            $query->where('name', 'like', '%' . $request->input('name') . '%');
+        })->orderBy('id', 'desc');
 
-       return DataTables::of($categories)
+        return DataTables::of($categories)
             ->addIndexColumn()
-            ->addColumn('name', function ($categories) {
-                return $categories->name;
+            ->addColumn('select', function ($categories) {
+                return null;
             })
             ->addColumn('name', function ($categories) {
                 return $categories->name;
             })
             ->addColumn('parent', function ($categories) {
                 $text =  Type::findOrFail($categories->type)->name;
-                if(!blank($categories->getTreeName())){
+                if (!blank($categories->getTreeName())) {
                     $text .= ' > ' . $categories->getTreeName();
                 }
                 return $text;
@@ -71,8 +74,8 @@ class CategoryController extends Controller
             ->make(true);
     }
 
-    public function destroy(){
-
+    public function destroy()
+    {
     }
 
     public function getUrl(Request $request)
@@ -82,8 +85,9 @@ class CategoryController extends Controller
         }
     }
 
-    public function generateSeoDescription(Request $request){
-        if(isset($request->description)){
+    public function generateSeoDescription(Request $request)
+    {
+        if (isset($request->description)) {
             return response()->json(['seod' => substr(strip_tags($request->description), 0, 150) . '...']);
         }
     }

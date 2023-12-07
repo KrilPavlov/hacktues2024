@@ -7,9 +7,19 @@
 
 <div class="card mb-5 mb-xl-8">
     <div class="card-header border-0 pt-5">
-        <h3 class="card-title align-items-start flex-column">
-            <span class="card-label fw-bolder fs-3 mb-1">Категории</span>
-        </h3>
+        <div class="d-flex align-items-end justify-content-end position-relative my-1 me-5">
+            <div class="me-5">
+                <input type="text" class="form-control form-control-solid w-250px" id="search_input" placeholder="Търсете по код">
+            </div>
+            <a href="#" class="btn btn-icon btn-primary" id="search_button">
+                <span class="svg-icon svg-icon-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <rect opacity="0.5" x="17.0365" y="15.1223" width="8.15546" height="2" rx="1" transform="rotate(45 17.0365 15.1223)" fill="black"></rect>
+                        <path d="M11 19C6.55556 19 3 15.4444 3 11C3 6.55556 6.55556 3 11 3C15.4444 3 19 6.55556 19 11C19 15.4444 15.4444 19 11 19ZM11 5C7.53333 5 5 7.53333 5 11C5 14.4667 7.53333 17 11 17C14.4667 17 17 14.4667 17 11C17 7.53333 14.4667 5 11 5Z" fill="black"></path>
+                    </svg>
+                </span>
+            </a>
+        </div>
         <div class="card-toolbar">
             <a href="{{ route('admin.categories.create') }}" class="btn btn-sm btn-light btn-active-primary">
                 <span class="svg-icon svg-icon-3">
@@ -23,22 +33,6 @@
         </div>
     </div>
     <div class="card-body py-3">
-        <form class="form" method="POST" id="search-form">
-            @csrf
-            <div class="row mb-5">
-                <div class="col-md-3">
-                    <label for="name-input">Търсене по име: </label>
-                    <input type="text" name="name" id="name-input" class="form-control">
-                </div>
-                <div class="col-md-3 d-flex pt-5">
-                    <div class="">
-                        <button type="submit" class="btn btn-primary font-weight-bolder mr-4" form="search-form" id="search-form-btn">Търси</button>
-                        <button class="btn btn-light font-weight-bolder">Изчисти</button>
-                    </div>
-                </div>
-            </div>
-        </form>
-
         <div class="collapse" id="mass-action-wrapper">
             <span class="mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> продукта</span>
 
@@ -137,7 +131,7 @@
 
         let datatable = initDatatable();
 
-        $('#search-form-btn').on('click', function(e) {
+        $('#search_button').on('click', function(e) {
             e.preventDefault();
             datatable.draw();
         });
@@ -151,7 +145,7 @@
                     "url": "{{ route('data.categories.datatable') }}",
                     "type": "POST",
                     "data": function(d) {
-                        d['name'] = $("#name-input").val();
+                        d['name'] = $("#search_input").val();
                     },
                 },
                 "select": {

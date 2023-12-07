@@ -4,26 +4,28 @@
 @section('header_title', 'Отстъпки')
 
 @section('content')
-@if($errors->any())
-@foreach($errors->all() as $error)
 
-
-<div class="alert alert-danger d-flex flex-column flex-sm-row p-5 mb-10">
-    <div class="d-flex flex-column text-light pe-0 pe-sm-5">
-        <span>{{$error}}</span>
-    </div>
-    <button type="button" class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto" data-bs-dismiss="alert">
-        <span class="svg-icon svg-icon-2x svg-icon-light">X</span>
-    </button>
-</div>
-@endforeach
-@endif
 <div class="card mb-5 mb-xl-8" style="width: 100%;">
+
     <div class="card-header border-0 pt-5">
-        <button id="code_form" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"> Създай отстъпка </button>
+        <div class="d-flex align-items-end justify-content-end position-relative my-1 me-5">
+            <div class="me-5">
+                <input type="text" class="form-control form-control-solid w-250px" id="search_input" placeholder="Търсете по код">
+            </div>
+            <a href="#" class="btn btn-icon btn-primary" id="search_button">
+                <span class="svg-icon svg-icon-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <rect opacity="0.5" x="17.0365" y="15.1223" width="8.15546" height="2" rx="1" transform="rotate(45 17.0365 15.1223)" fill="black"></rect>
+                        <path d="M11 19C6.55556 19 3 15.4444 3 11C3 6.55556 6.55556 3 11 3C15.4444 3 19 6.55556 19 11C19 15.4444 15.4444 19 11 19ZM11 5C7.53333 5 5 7.53333 5 11C5 14.4667 7.53333 17 11 17C14.4667 17 17 14.4667 17 11C17 7.53333 14.4667 5 11 5Z" fill="black"></path>
+                    </svg>
+                </span>
+            </a>
+        </div>
+        <button id="code_form" type="button" class="btn btn-light-primary btn-sm" style="max-height: 40px;"> Създай отстъпка </button>
     </div>
 
-    @include('admin.discounts.form')
+    @include('admin.discounts.create-form')
+    @include('admin.discounts.edit-form')
     <div class="card-body py-3">
         <div class="collapse" id="mass-action-wrapper">
             <span class="mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> продукта</span>
@@ -115,6 +117,7 @@
 @push('scripts')
 <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
 <script>
+    var post = null;
     $(document).ready(function() {
         $('#code_form').on('click', function(event) {
             event.preventDefault();
@@ -123,9 +126,40 @@
             $('#input_code').val(generateRandomString(10))
         })
 
-        $('#modal_close').on('click', function() {
+        $('.modal_close').on('click', function() {
             $('#exampleModal').modal('hide')
         })
+
+        $(document).on('click', '.edit_modal_form_btn', function() {
+            var route = $(this).data('route');
+            var post = $(this).data('post');
+            $.ajax({
+                url: route,
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#edit_code').val(data.code.code);
+                    $('#edit_email').val(data.code.mail);
+                    $('#edit_type').val(data.code.type);
+                    $('#edit_value').val(data.code.value);
+                    $('#edit_quantity').val(data.code.max);
+                    $('#kt_daterangepicker_2').val(data.date);
+                    $('#code_id').val(data.code.date);
+                    document.getElementById('edit-form').action = post;
+
+                },
+                error: function(xhr, status, error) {
+                    console.error(xhr.responseText);
+                }
+            });
+            $('#edit_modal_form').modal('show');
+        });
+
+        $('.modal_close').on('click', function() {
+            $('#edit_modal_form').modal('hide')
+        })
+
+
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -251,6 +285,37 @@
                         })
                 }
             });
+        });
+
+        //// First date
+        $("#kt_daterangepicker_1").daterangepicker({
+            singleDatePicker: true,
+            autoUpdateInput: false,
+            locale: {
+                format: 'DD.MM.YYYY'
+            }
+        });
+        $("#kt_daterangepicker_1").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD.MM.YYYY'));
+        });
+        $("#kt_daterangepicker_1").on('cancel.daterangepicker', function(ev, picker) {
+            $(this).val('');
+        });
+
+
+        //// Second date
+        $("#kt_daterangepicker_2").daterangepicker({
+            singleDatePicker: true,
+            autoUpdateInput: false,
+            locale: {
+                format: 'DD.MM.YYYY'
+            }
+        });
+        $("#kt_daterangepicker_2").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD.MM.YYYY'));
+        });
+        $("#kt_daterangepicker_2").on('cancel.daterangepicker', function(ev, picker) {
+            $(this).val('');
         });
     });
 </script>

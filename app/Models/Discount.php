@@ -9,6 +9,8 @@ class Discount extends Model
 {
     use HasFactory;
     protected $table = 'codes';
+    public $timestamps = false;
+
 
     public function getTypeSymb()
     {

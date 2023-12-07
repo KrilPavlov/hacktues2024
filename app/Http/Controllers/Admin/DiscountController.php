@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Discount;
+use DateTime;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -20,19 +21,20 @@ class DiscountController extends Controller
     }
 
     public function store(Request $request)
-    {;
+    {
         $request->validate(
             [
-                'code' => 'required|string|min:5|max:10',
+                'code' => 'required|string|min:5|max:10|unique:codes',
                 'type' => 'required',
-                'value' => 'required|numeric|float'
+                'code_value' => 'required'
             ],
             [
                 'code.required' => 'Полето за кода е празно.',
+                'code.unique' => 'Вече има такъв код.',
                 'code.min' => 'Кодът е твърде къс.',
                 'code.max' => 'Кодът е твърде дълъг.',
                 'type.reqiured' => 'Моля посочете типа на отстъпката.',
-                'value.required' => 'Полето за стойност е празно.'
+                'code_value.required' => 'Полето за стойност е празно.'
             ]
         );
 
@@ -40,29 +42,64 @@ class DiscountController extends Controller
         $code = new Discount;
         $code->code = $request->code;
         $code->type = $request->type;
-        $code->value = $request->value;
+        $code->value = $request->code_value;
+        $code->mail = $request->email;
+        $code->date = DateTime::createFromFormat('d.m.Y', $request->date)->getTimestamp();
+        $code->max = $request->available_qty;
+
+
         $code->save();
 
-        //return redirect('admin.discounts.index')->with('success', "Кодът беше създаден.");
-        return response()->json(['success' => true, 'message' => 'Цената беше редактирана']);
+        return redirect()->route('admin.discounts.index')->with('success', "Кодът беше създаден.");
+        //return response()->json(['success' => true, 'message' => 'Цената беше редактирана']);
 
     }
 
-    public function edit()
+    public function edit($id)
     {
+        $code = Discount::findOrFail($id);
+        if ($code) {
+            return response()->json(['code' => $code, 'date' => $code->date ? date('d.m.Y', $code->date) : null]);
+        }
+        return redirect()->back()->with('error', "Има грешка.");
     }
 
-    public function update()
+    public function update(Request $request, Discount $discount)
     {
+        $request->validate(
+            [
+                'code' => 'required|string|min:5|max:10|unique:codes,code,' . $discount->id,
+                'type' => 'required',
+                'code_value' => 'required'
+            ],
+            [
+                'code.required' => 'Полето за кода е празно.',
+                'code.unique' => 'Вече има такъв код.',
+                'code.min' => 'Кодът е твърде къс.',
+                'code.max' => 'Кодът е твърде дълъг.',
+                'type.required' => 'Моля посочете типа на отстъпката.',
+                'code_value.required' => 'Полето за стойност е празно.'
+            ]
+        );
+
+        $discount->code = $request->code;
+        $discount->mail = $request->email;
+        $discount->type = $request->type;
+        $discount->value = $request->code_value;
+        $discount->max = $request->available_qty;
+        $discount->date = DateTime::createFromFormat('d.m.Y', $request->date)->getTimestamp();
+        $discount->save();
+
+        return redirect()->route('admin.discounts.index')->with('success', "Кодът беше редактиран.");
     }
 
-    public function destroy(Discount $discount){
-        if($discount){
+    public function destroy(Discount $discount)
+    {
+        if ($discount) {
             $discount->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтри отстъпката.']);
         }
         return response()->json(['success' => false, 'message' => 'Отстъпката не е открита'], 404);
-
     }
 
     public function getDatatable(Request $request)
@@ -82,7 +119,7 @@ class DiscountController extends Controller
                 return $discount->value . ' ' . $discount->getTypeSymb();
             })
             ->addColumn('times', function ($discount) {
-                if($discount->max){
+                if ($discount->max) {
                     return $discount->use . ' / ' . $discount->max;
                 }
                 return $discount->use;
@@ -90,8 +127,10 @@ class DiscountController extends Controller
             ->addColumn('action', function ($discount) {
                 //$showRoute = route('admin.discounts.show', $order->number);
                 $deleteRoute = route('admin.discounts.destroy', $discount);
+                $editModal = route('admin.discounts.edit', $discount->id);
+                $editPost = route('admin.discounts.update', $discount);
                 $rowId = 'discount-' . $discount->id;
-                return view('components.admin.datatables.actions', compact("rowId", "deleteRoute"));
+                return  view('components.admin.datatables.actions', compact("rowId", "deleteRoute", "editModal", "editPost"));
             })
             ->rawColumns(['action'])
             ->make(true);
