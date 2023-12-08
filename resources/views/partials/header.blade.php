@@ -302,8 +302,8 @@
         </div>
 
         @endforeach
-            @if(!$blackFridayBtn)
-            <div class="discounts @if($blackFridayBtn) black @endif">
+            @if(!$blackFridayBtn || isB2b())
+            <div class="discounts @if($blackFridayBtn && !isB2b()) black @endif">
                 @if(isB2b())
                     <a class="primary-btn" href="{{ route('products.new-b2b') }}">Ново</a>
                     @if($specialB2b)
@@ -314,7 +314,7 @@
                 @endif
             </div>
             @endif
-            @if($blackFridayBtn)
+            @if($blackFridayBtn && !isB2b())
                 <div class="black-friday">
                     <a class="primary-btn" href="{{ route('black-friday') }}"><span>Black </span> <span class="black">FRIDAY
                         <svg xmlns="http://www.w3.org/2000/svg" width="18.234" height="13.977" viewBox="0 0 18.234 13.977">
