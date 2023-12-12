@@ -9,13 +9,23 @@
     <!--begin::Card body-->
     <div class="card-body pt-0">
         <!--begin::Billing address-->
+        <div class="fv-row">
+            <!--begin::Label-->
+            <label class="required form-label">Методи за плащане</label>
+            <!--end::Label-->
+            <!--begin::Select2-->
+            <select class="form-select mb-2" data-control="select2" data-hide-search="true" data-placeholder="Изберете метод за плащане" name="payment_method" id="kt_ecommerce_edit_order_payment">
+                <option></option>
+                @foreach($order->getPaymentMethodList() as $key=>$method)
+                <option value="{{$key}}" @if( old('payment_method')==$key || $order->payment == $key) selected @endif>{{$method}}</option>
+                @endforeach
+            </select>
+        </div>
         <div class="d-flex flex-column gap-5 gap-md-7">
-            <select class="form-select" data-control="select2" data-placeholder="Изберете начин на доставка" name="delivery" onchange="deliverySelect(this.value)">
+            <select class="form-select" data-control="select2" data-placeholder="Изберете начин на доставка" name="delivery" v-model="delivery_method">
                 <optgroup label="С куриер">
-                    <option value="6">Доставка до офис на Спиди</option>
-                    <option value="7">Доставка до офис на Еконт</option>
-                    <option value="8">Доставка до адрес със Спиди</option>
-                    <option value="9">Доставка до адрес с Еконт</option>
+                    <option value="office">Доставка до офис на куриер</option>
+                    <option value="address">Доставка до адрес с куриер</option>
                 </optgroup>
                 <optgroup label="B2B">
                     <option value="1">С транспорт на фирма ПАОЛО</option>
@@ -29,7 +39,19 @@
             <!--end::Title-->
 
             <!--begin::Input group-->
-            <div id="delivery" class="d-flex d-none flex-column flex-md-row gap-5">
+            <div id="delivery_office" v-if="delivery_method=='office'" class="d-flex d-none flex-column flex-md-row gap-5">
+                <div class="fv-row flex-row-fluid">
+                    <!--begin::Label-->
+                    <label class="required form-label">Офис</label>
+                    <select class="form-select" data-control="select2" data-placeholder="Изберете област" name="delivery">
+                        <option></option>
+                        @foreach($states as $state)
+                        <option value="{{$state->id}}">{{$state->name}}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div id="delivery_address" class="d-flex d-none flex-column flex-md-row gap-5">
                 <div class="fv-row flex-row-fluid">
                     <!--begin::Label-->
                     <label class="required form-label">Област</label>

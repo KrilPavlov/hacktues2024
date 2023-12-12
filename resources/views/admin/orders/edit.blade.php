@@ -12,53 +12,6 @@
         <div id="kt_content_container" class="container-xxl">
             <!--begin::Form-->
             <form id="kt_ecommerce_edit_order_form" class="form d-flex flex-column flex-lg-row" data-kt-redirect="../../demo1/dist/apps/ecommerce/sales/listing.html">
-                <input type="hidden" id="old-input" value="{{ json_encode(session()->getOldInput(), JSON_UNESCAPED_UNICODE) }}">
-                <!--begin::Aside column-->
-                <div class="w-100 flex-lg-row-auto w-lg-300px mb-7 me-7 me-lg-10">
-                    <!--begin::Order details-->
-                    <div class="card card-flush py-4">
-                        <!--begin::Card header-->
-                        <div class="card-header">
-                            <div class="card-title">
-                                <h2>Детайли</h2>
-                            </div>
-                        </div>
-                        <!--end::Card header-->
-                        <!--begin::Card body-->
-                        <div class="card-body pt-0">
-                            <div class="d-flex flex-column gap-10">
-                                <!--begin::Input group-->
-                                <div class="fv-row">
-                                    <!--begin::Label-->
-                                    <label class="form-label">Поръчка номер:</label>
-                                    <!--end::Label-->
-                                    <!--begin::Auto-generated ID-->
-                                    <div class="fw-bolder fs-3">{{$order->number}}</div>
-                                    <!--end::Input-->
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Input group-->
-                                <div class="fv-row">
-                                    <!--begin::Label-->
-                                    <label class="required form-label">Методи за плащане</label>
-                                    <!--end::Label-->
-                                    <!--begin::Select2-->
-                                    <select class="form-select mb-2" data-control="select2" data-hide-search="true" data-placeholder="Изберете метод за плащане" name="payment_method" id="kt_ecommerce_edit_order_payment">
-                                        <option></option>
-                                        @foreach($order->getPaymentMethodList() as $key=>$method)
-                                        <option value="{{$key}}" @if( old('payment_method')==$key || $order->payment == $key) selected @endif>{{$method}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Input group-->
-                            </div>
-                        </div>
-                        <!--end::Card header-->
-                    </div>
-                    <!--end::Order details-->
-                </div>
-                <!--end::Aside column-->
                 <!--begin::Main column-->
                 <div class="d-flex flex-column flex-lg-row-fluid gap-7 gap-lg-10">
                     <!--begin::Order details-->
@@ -66,7 +19,7 @@
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
-                                <h2>Продукти в поръчката</h2>
+                                <h2>Продукти в поръчка {{$order->number}}</h2>
                             </div>
                         </div>
                         <!--end::Card header-->
@@ -169,9 +122,9 @@
 
 @push('scripts')
 <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
-{{-- <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
 <script src="{{ asset('assets/js/weband/delivery.js') }}"></script>
---}}
+
 
 <script>
     let datatable, datatable2;
@@ -352,7 +305,7 @@
 </script>
 
 
-<script>
+<!-- <script>
     function deliverySelect(selectedValue) {
         document.getElementById('address').classList.add("d-none");
         document.getElementById('office').classList.add("d-none");
@@ -367,7 +320,7 @@
 
         }
     }
-</script>
+</script> -->
 @endpush
 
 

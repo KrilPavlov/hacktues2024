@@ -105,7 +105,8 @@ class ProductController extends Controller
         return view('admin.items.index', compact("categories", "manufacturers"));
     }
 
-    public function create() {
+    public function create()
+    {
         $categories = Category::withoutGlobalScopes()->get();
         $manufacturers = Brand::all();
         $items = Item::all();
@@ -125,8 +126,8 @@ class ProductController extends Controller
     }
 
     public function edit($item)
-    {   
-        $seo = Seo::where('type' , 8)->where('value', 4)->first();
+    {
+        $seo = Seo::where('type', 8)->where('value', 4)->first();
         $items = Item::all();
         $item = Item::withoutGlobalScopes()->find($item);
         $statuses = [
@@ -145,7 +146,8 @@ class ProductController extends Controller
         return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "label", "warehouses", "item_warehouses", "items", "seo"));
     }
 
-    public function store(Request $request){//ProductStore $request){
+    public function store(Request $request)
+    { //ProductStore $request){
         $this->storeProductImages(Item::findOrFail(4));
         dd($request->all());
         $item = new Item;
@@ -200,13 +202,15 @@ class ProductController extends Controller
         }
     }
 
-    public function generateSeoDescription(Request $request){
-        if(isset($request->description)){
+    public function generateSeoDescription(Request $request)
+    {
+        if (isset($request->description)) {
             return response()->json(['seod' => substr(strip_tags($request->description), 0, 150) . '...']);
         }
     }
 
-    public function storeColor(Request $request){
+    public function storeColor(Request $request)
+    {
         //dd($request->all());
         $validator = Validator::make($request->all(), [
             'color_name' => 'required|string|unique:item_variation_types,name',
@@ -221,7 +225,7 @@ class ProductController extends Controller
 
         if ($validator->fails()) {
             $errors = $validator->errors();
-        
+
             if ($errors->has('color_name')) {
                 $errorMsg = $errors->first('color_name');
             } elseif ($errors->has('color_color')) {
@@ -229,7 +233,7 @@ class ProductController extends Controller
             } else {
                 $errorMsg = 'Грешка при валидацията на формата.';
             }
-        
+
             return response()->json(['error' => $errorMsg], 422);
         }
         $color = new ItemVariationType;
@@ -239,7 +243,17 @@ class ProductController extends Controller
         $color->save();
 
         return response()->json(['success' => true]);
+    }
 
-
+    public function getProducts(Request $request)
+    {
+        $searchTerm = $request->input('q');
+        $products = Item::when($searchTerm, function ($query, $searchTerm) {
+            return $query->where('name', 'like', "%$searchTerm%");
+        })
+            ->orderByDesc('id')
+            ->limit(10)
+            ->get();
+        return response()->json($products);
     }
 }

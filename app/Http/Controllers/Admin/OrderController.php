@@ -10,8 +10,10 @@ use Carbon\Carbon;
 use App\Models\Status;
 use Illuminate\Http\JsonResponse;
 use App\Models\Item;
+use App\Models\OrderFast;
 use App\Models\OrderHistory;
 use App\Models\OrderItem;
+use App\Models\OrderUser;
 use Illuminate\Support\Facades\Auth;
 use App\Models\State;
 
@@ -44,23 +46,64 @@ class OrderController extends Controller
         return view('admin.orders.create', compact('order', 'states'));
     }
 
-    public function submit()
+    public function store(Request $request, Order $order)
     {
     }
 
     public function show(Order $order)
     {
-
         $statuses = Status::all();
         return view('admin.orders.show', compact('order', 'statuses'));
     }
 
     public function edit(Order $order)
     {
-        // $statuses = Status::all();
-        // return view('admin.orders.edit', compact('order', 'statuses'));
         $states = State::all();
         return view('admin.orders.edit', compact('order', 'states'));
+    }
+
+    public function createFromFastOrder(OrderFast $fast_order)
+    {
+        $item = Item::withoutGlobalScopes()->findOrFail($fast_order->item);
+        if ($fast_order->count() > 0) {
+            $states = State::all();
+            $order = new Order;
+            $order->user = Auth::user()->id;
+            $order->number = $this->generateOrderNumber();
+            $order->date = time();
+            $order->amount = $item->getFinalPrice() * $fast_order->quantity;
+            $order->payment = 1;
+            $order->delivery_price = 0.00;
+            $order->quantity = $fast_order->quantity;
+            $order->message = $fast_order->address;
+            $order->save();
+
+            $order_item = new OrderItem;
+            $order_item->order = $order->id;
+            $order_item->item = $fast_order->item;
+            $order_item->quantity = $fast_order->quantity;
+            $order_item->price = $item->getFinalPrice();
+            $order_item->save();
+
+            $customer_names = explode(' ', $fast_order->name);
+            $order_user = new OrderUser;
+            $order_user->name = $customer_names[0] ?? ' ';
+            $order_user->surname = $customer_names[1] ?? ' ';
+            $order_user->phone = $fast_order->phone;
+            $order_user->email = $fast_order->email;
+            $order_user->order =  $order->id;
+            $order_user->save();
+
+            $states = State::all();
+
+            $order_history = new OrderHistory;
+            $order_history->orders = $order->id;
+            $order_history->operation = "Получаване на данни от бърза поръчка с ID: $fast_order->id.";
+            $order_history->user = Auth::user()->id;
+            $order_history->date = now()->gettimestamp();
+            $order_history->save();
+            return view('admin.orders.create', compact('order', 'states'));
+        }
     }
 
     public function update(Order $order)
@@ -132,7 +175,7 @@ class OrderController extends Controller
                 return null;
             })
             ->addColumn('tracking', function ($order) {
-                if($order->tracking){
+                if ($order->tracking) {
                     return $order->getTrackingLink();
                 }
                 return null;
@@ -223,10 +266,9 @@ class OrderController extends Controller
 
     public function destroy(Order $order)
     {
-        if($order){
-            $order->delete();        
+        if ($order) {
+            $order->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтри поръчката.']);
-
         }
         return response()->json(['success' => false, 'message' => 'Поръчката не е открита'], 404);
     }

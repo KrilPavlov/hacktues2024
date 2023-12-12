@@ -5,79 +5,8 @@
 
 @section('content')
 
-<div class=" mb-5"></div>
 <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
-    <!--begin::Toolbar-->
-    <div class="toolbar" id="kt_toolbar">
-        <!--begin::Container-->
-        <div id="kt_toolbar_container" class="container-fluid d-flex flex-stack">
-            <!--begin::Page title-->
-            <div data-kt-swapper="true" data-kt-swapper-mode="prepend" data-kt-swapper-parent="{default: '#kt_content_container', 'lg': '#kt_toolbar_container'}" class="page-title d-flex align-items-center flex-wrap me-3 mb-5 mb-lg-0" style="padding-top: 50px;">
-                <!--begin::Title-->
-                <h1 class="d-flex text-dark fw-bolder fs-3 align-items-center my-1">Детайли</h1>
-            </div>
-            <!--end::Page title-->
-            <!--begin::Actions-->
-            <div class="d-flex align-items-center gap-2 gap-lg-3">
-                <!--begin::Filter menu-->
-                <div class="m-0">
-                    <!--begin::Menu toggle-->
-                    <a href="#" class="btn btn-sm btn-flex btn-light btn-active-primary fw-bolder" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                        <!--begin::Svg Icon | path: icons/duotune/general/gen031.svg-->
-                        <span class="svg-icon svg-icon-5 svg-icon-gray-500 me-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <path d="M19.0759 3H4.72777C3.95892 3 3.47768 3.83148 3.86067 4.49814L8.56967 12.6949C9.17923 13.7559 9.5 14.9582 9.5 16.1819V19.5072C9.5 20.2189 10.2223 20.7028 10.8805 20.432L13.8805 19.1977C14.2553 19.0435 14.5 18.6783 14.5 18.273V13.8372C14.5 12.8089 14.8171 11.8056 15.408 10.964L19.8943 4.57465C20.3596 3.912 19.8856 3 19.0759 3Z" fill="black" />
-                            </svg>
-                        </span>
-                        <!--end::Svg Icon-->Filter</a>
-                    <!--end::Menu toggle-->
-                    <!--begin::Menu 1-->
-                    <div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true" id="kt_menu_6220ed7c5f1e3">
-                        <!--begin::Header-->
-                        <div class="px-7 py-5">
-                            <div class="fs-5 text-dark fw-bolder">Filter Options</div>
-                        </div>
-                        <!--end::Header-->
-                        <!--begin::Menu separator-->
-                        <div class="separator border-gray-200"></div>
-                        <!--end::Menu separator-->
-                        <!--begin::Form-->
-                        <div class="px-7 py-5">
-                            <!--begin::Input group-->
-                            <div class="mb-10">
-                                <!--begin::Label-->
-                                <label class="form-label fw-bold">Status:</label>
-                                <!--end::Label-->
-                                <!--begin::Input-->
-                                <div>
-                                    <select class="form-select form-select-solid" data-kt-select2="true" data-placeholder="Select option" data-dropdown-parent="#kt_menu_6220ed7c5f1e3" data-allow-clear="true" name="status">
-                                        <option></option>
-                                        @foreach($statuses as $status)
-                                        <option value="{{$status->id}}" @if( old('status')==$status->id ) selected @elseif($order->statusRelation && $order->statusRelation->id == $status->id) selected @endif>{{$status->name}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <!--end::Input-->
-                            </div>
-                            
-                            <div class="d-flex justify-content-end">
-                                <button type="reset" class="btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true">Откажи</button>
-                                <button type="submit" class="btn btn-sm btn-primary" data-kt-menu-dismiss="true">Запази</button>
-                            </div>
-                            <!--end::Actions-->
-                        </div>
-                        <!--end::Form-->
-                    </div>
-                    <!--end::Menu 1-->
-                </div>
-                <a href="../../demo1/dist/.html" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_create_app">Редактирай</a>
-                <!--end::Primary button-->
-            </div>
-            <!--end::Actions-->
-        </div>
-        <!--end::Container-->
-    </div>
-    <!--end::Toolbar-->
+
     <!--begin::Post-->
     <div class="post d-flex flex-column-fluid" id="kt_post">
         <!--begin::Container-->
@@ -390,90 +319,6 @@
                         <!--begin::Orders-->
                         <div class="d-flex flex-column gap-7 gap-lg-10">
                             <div class="d-flex flex-column flex-xl-row gap-7 gap-lg-10">
-
-                                {{-- <div class="card card-flush py-4 flex-row-fluid">
-                                    <!--begin::Card header-->
-                                    <div class="card-header">
-                                        <div class="card-title">
-                                            <h2>Данни за фактура</h2>
-                                        </div>
-                                    </div>
-                                    <!--end::Card header-->
-                                    <!--begin::Card body-->
-                                    <div class="card-body pt-0">
-                                        <div class="table-responsive">
-                                            <!--begin::Table-->
-                                            <table class="table align-middle table-row-bordered mb-0 fs-6 gy-5 min-w-300px">
-                                                <!--begin::Table body-->
-                                                <tbody class="fw-bold text-gray-600">
-                                                    <!--begin::Invoice-->
-                                                    <tr>
-                                                        <td class="text-muted">
-                                                            <div class="d-flex align-items-center">
-                                                                <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm008.svg-->
-                                                                <span class="svg-icon svg-icon-2 me-2">
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                                                        <path opacity="0.3" d="M18 21.6C16.3 21.6 15 20.3 15 18.6V2.50001C15 2.20001 14.6 1.99996 14.3 2.19996L13 3.59999L11.7 2.3C11.3 1.9 10.7 1.9 10.3 2.3L9 3.59999L7.70001 2.3C7.30001 1.9 6.69999 1.9 6.29999 2.3L5 3.59999L3.70001 2.3C3.50001 2.1 3 2.20001 3 3.50001V18.6C3 20.3 4.3 21.6 6 21.6H18Z" fill="black" />
-                                                                        <path d="M12 12.6H11C10.4 12.6 10 12.2 10 11.6C10 11 10.4 10.6 11 10.6H12C12.6 10.6 13 11 13 11.6C13 12.2 12.6 12.6 12 12.6ZM9 11.6C9 11 8.6 10.6 8 10.6H6C5.4 10.6 5 11 5 11.6C5 12.2 5.4 12.6 6 12.6H8C8.6 12.6 9 12.2 9 11.6ZM9 7.59998C9 6.99998 8.6 6.59998 8 6.59998H6C5.4 6.59998 5 6.99998 5 7.59998C5 8.19998 5.4 8.59998 6 8.59998H8C8.6 8.59998 9 8.19998 9 7.59998ZM13 7.59998C13 6.99998 12.6 6.59998 12 6.59998H11C10.4 6.59998 10 6.99998 10 7.59998C10 8.19998 10.4 8.59998 11 8.59998H12C12.6 8.59998 13 8.19998 13 7.59998ZM13 15.6C13 15 12.6 14.6 12 14.6H10C9.4 14.6 9 15 9 15.6C9 16.2 9.4 16.6 10 16.6H12C12.6 16.6 13 16.2 13 15.6Z" fill="black" />
-                                                                        <path d="M15 18.6C15 20.3 16.3 21.6 18 21.6C19.7 21.6 21 20.3 21 18.6V12.5C21 12.2 20.6 12 20.3 12.2L19 13.6L17.7 12.3C17.3 11.9 16.7 11.9 16.3 12.3L15 13.6V18.6Z" fill="black" />
-                                                                    </svg>
-                                                                </span>
-                                                                <!--end::Svg Icon-->Invoice
-                                                                <i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="" data-bs-original-title="View the invoice generated by this order."></i>
-                                                            </div>
-                                                        </td>
-                                                        <td class="fw-bolder text-end">
-                                                            <a href="../../demo1/dist/apps/invoices/view/invoice-3.html" class="text-gray-600 text-hover-primary">#INV-000414</a>
-                                                        </td>
-                                                    </tr>
-                                                    <!--end::Invoice-->
-                                                    <!--begin::Shipping-->
-                                                    <tr>
-                                                        <td class="text-muted">
-                                                            <div class="d-flex align-items-center">
-                                                                <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm006.svg-->
-                                                                <span class="svg-icon svg-icon-2 me-2">
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                                                        <path d="M20 8H16C15.4 8 15 8.4 15 9V16H10V17C10 17.6 10.4 18 11 18H16C16 16.9 16.9 16 18 16C19.1 16 20 16.9 20 18H21C21.6 18 22 17.6 22 17V13L20 8Z" fill="black" />
-                                                                        <path opacity="0.3" d="M20 18C20 19.1 19.1 20 18 20C16.9 20 16 19.1 16 18C16 16.9 16.9 16 18 16C19.1 16 20 16.9 20 18ZM15 4C15 3.4 14.6 3 14 3H3C2.4 3 2 3.4 2 4V13C2 13.6 2.4 14 3 14H15V4ZM6 16C4.9 16 4 16.9 4 18C4 19.1 4.9 20 6 20C7.1 20 8 19.1 8 18C8 16.9 7.1 16 6 16Z" fill="black" />
-                                                                    </svg>
-                                                                </span>
-                                                                <!--end::Svg Icon-->Shipping
-                                                                <i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="" data-bs-original-title="View the shipping manifest generated by this order."></i>
-                                                            </div>
-                                                        </td>
-                                                        <td class="fw-bolder text-end">
-                                                            <a href="#" class="text-gray-600 text-hover-primary">#SHP-0025410</a>
-                                                        </td>
-                                                    </tr>
-                                                    <!--end::Shipping-->
-                                                    <!--begin::Rewards-->
-                                                    <tr>
-                                                        <td class="text-muted">
-                                                            <div class="d-flex align-items-center">
-                                                                <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm011.svg-->
-                                                                <span class="svg-icon svg-icon-2 me-2">
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                                                        <path opacity="0.3" d="M21.6 11.2L19.3 8.89998V5.59993C19.3 4.99993 18.9 4.59993 18.3 4.59993H14.9L12.6 2.3C12.2 1.9 11.6 1.9 11.2 2.3L8.9 4.59993H5.6C5 4.59993 4.6 4.99993 4.6 5.59993V8.89998L2.3 11.2C1.9 11.6 1.9 12.1999 2.3 12.5999L4.6 14.9V18.2C4.6 18.8 5 19.2 5.6 19.2H8.9L11.2 21.5C11.6 21.9 12.2 21.9 12.6 21.5L14.9 19.2H18.2C18.8 19.2 19.2 18.8 19.2 18.2V14.9L21.5 12.5999C22 12.1999 22 11.6 21.6 11.2Z" fill="black" />
-                                                                        <path d="M11.3 9.40002C11.3 10.2 11.1 10.9 10.7 11.3C10.3 11.7 9.8 11.9 9.2 11.9C8.8 11.9 8.40001 11.8 8.10001 11.6C7.80001 11.4 7.50001 11.2 7.40001 10.8C7.20001 10.4 7.10001 10 7.10001 9.40002C7.10001 8.80002 7.20001 8.4 7.30001 8C7.40001 7.6 7.7 7.29998 8 7.09998C8.3 6.89998 8.7 6.80005 9.2 6.80005C9.5 6.80005 9.80001 6.9 10.1 7C10.4 7.1 10.6 7.3 10.8 7.5C11 7.7 11.1 8.00005 11.2 8.30005C11.3 8.60005 11.3 9.00002 11.3 9.40002ZM10.1 9.40002C10.1 8.80002 10 8.39998 9.90001 8.09998C9.80001 7.79998 9.6 7.70007 9.2 7.70007C9 7.70007 8.8 7.80002 8.7 7.90002C8.6 8.00002 8.50001 8.2 8.40001 8.5C8.40001 8.7 8.30001 9.10002 8.30001 9.40002C8.30001 9.80002 8.30001 10.1 8.40001 10.4C8.40001 10.6 8.5 10.8 8.7 11C8.8 11.1 9 11.2001 9.2 11.2001C9.5 11.2001 9.70001 11.1 9.90001 10.8C10 10.4 10.1 10 10.1 9.40002ZM14.9 7.80005L9.40001 16.7001C9.30001 16.9001 9.10001 17.1 8.90001 17.1C8.80001 17.1 8.70001 17.1 8.60001 17C8.50001 16.9 8.40001 16.8001 8.40001 16.7001C8.40001 16.6001 8.4 16.5 8.5 16.4L14 7.5C14.1 7.3 14.2 7.19998 14.3 7.09998C14.4 6.99998 14.5 7 14.6 7C14.7 7 14.8 6.99998 14.9 7.09998C15 7.19998 15 7.30002 15 7.40002C15.2 7.30002 15.1 7.50005 14.9 7.80005ZM16.6 14.2001C16.6 15.0001 16.4 15.7 16 16.1C15.6 16.5 15.1 16.7001 14.5 16.7001C14.1 16.7001 13.7 16.6 13.4 16.4C13.1 16.2 12.8 16 12.7 15.6C12.5 15.2 12.4 14.8001 12.4 14.2001C12.4 13.3001 12.6 12.7 12.9 12.3C13.2 11.9 13.7 11.7001 14.5 11.7001C14.8 11.7001 15.1 11.8 15.4 11.9C15.7 12 15.9 12.2 16.1 12.4C16.3 12.6 16.4 12.9001 16.5 13.2001C16.6 13.4001 16.6 13.8001 16.6 14.2001ZM15.4 14.1C15.4 13.5 15.3 13.1 15.2 12.9C15.1 12.6 14.9 12.5 14.5 12.5C14.3 12.5 14.1 12.6001 14 12.7001C13.9 12.8001 13.8 13.0001 13.7 13.2001C13.6 13.4001 13.6 13.8 13.6 14.1C13.6 14.7 13.7 15.1 13.8 15.4C13.9 15.7 14.1 15.8 14.5 15.8C14.8 15.8 15 15.7 15.2 15.4C15.3 15.2 15.4 14.7 15.4 14.1Z" fill="black" />
-                                                                    </svg>
-                                                                </span>
-                                                                <!--end::Svg Icon-->Reward Points
-                                                                <i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="" data-bs-original-title="Reward value earned by customer when purchasing this order."></i>
-                                                            </div>
-                                                        </td>
-                                                        <td class="fw-bolder text-end">600</td>
-                                                    </tr>
-                                                    <!--end::Rewards-->
-                                                </tbody>
-                                                <!--end::Table body-->
-                                            </table>
-                                            <!--end::Table-->
-                                        </div>
-                                    </div>
-                                    <!--end::Card body-->
-                                </div>
-                                --}}
                                 <!--begin::Payment address-->
                                 <div class="card card-flush py-4 flex-row-fluid overflow-hidden" style="max-width: 50%;">
                                     <!--begin::Background-->
@@ -514,13 +359,27 @@
                                     <!--begin::Card header-->
                                     <div class="card-header">
                                         <div class="card-title">
-                                            <h2>Бележки</h2>
+                                            <h2>Бележки на клиент</h2>
                                         </div>
                                     </div>
                                     <!--end::Card header-->
                                     <!--begin::Card body-->
                                     <div class="card-body pt-0">{{$order->message}} </div>
                                     <!--end::Card body-->
+                                </div>
+                                <div class="card card-flush py-4 flex-row-fluid overflow-hidden" style="max-width: 50%;">
+                                    <div class="card-header">
+                                        <div class="card-title">
+                                            <h2>Бележки на админ</h2>
+                                        </div>
+                                    </div>
+                                    <!--end::Card header-->
+                                    <!--begin::Card body-->
+                                    <div class="card-body pt-0" id="admin_note_preview">{{$order->admin_note}}
+                                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_1">
+                                            Добави/Редактирай
+                                        </button>
+                                    </div>
                                 </div>
                                 <!--end::Shipping address-->
                             </div>
@@ -607,7 +466,6 @@
                                                     <td colspan="4" class="text-end">Промокод
                                                         <div class="fs-7 text-muted">Промокод: {{$order->getPromocodeName()}}</div>
                                                     </td>
-
                                                     <td class="text-end">{{$order->getPromocodeValue()}} лв.</td>
                                                 </tr>
                                                 @endif
@@ -669,273 +527,57 @@
                             </div>
                             <!--end::Product List-->
                         </div>
+                        <div class="modal fade" tabindex="-1" id="kt_modal_1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Добави бележки</h5>
+
+                                        <!--begin::Close-->
+                                        <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                                            <span class="svg-icon svg-icon-2x"></span>
+                                        </div>
+                                        <!--end::Close-->
+                                    </div>
+
+                                    <div class="modal-body">
+                                    <textarea class="form-control" data-kt-autosize="true">{{$order->admin_note}}</textarea>
+
+                                    </div>
+
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Затвори</button>
+                                        <button type="button" class="btn btn-primary" id="admin_note_submit">Запази</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <!--end::Orders-->
                     </div>
                     <!--end::Tab pane-->
                     <!--begin::Tab pane-->
-                    {{-- <div class="tab-pane fade" id="kt_ecommerce_sales_order_history" role="tab-panel">
-                        <!--begin::Orders-->
-                        <div class="d-flex flex-column gap-7 gap-lg-10">
-                            <!--begin::Order history-->
-                            <div class="card card-flush py-4 flex-row-fluid">
-                                <!--begin::Card header-->
-                                <div class="card-header">
-                                    <div class="card-title">
-                                        <h2>Всички поръчки на клиента</h2>
-                                    </div>
-                                </div>
-                                <!--end::Card header-->
-                                <!--begin::Card body-->
-                                <div class="card-body pt-0">
-                                    <div class="table-responsive">
-                                        <!--begin::Table-->
-                                        <table class="table align-middle table-row-dashed fs-6 gy-5 mb-0">
-                                            <!--begin::Table head-->
-                                            <thead>
-                                                <tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
-                                                    <th class="min-w-100px">Създадена на </th>
-                                                    <th class="min-w-175px">Статус</th>
-                                                    <th class="min-w-70px">Крайна сума</th>
-                                                </tr>
-                                            </thead>
-                                            <!--end::Table head-->
-                                            <!--begin::Table body-->
-                                            <tbody class="fw-bold text-gray-600">
-                                                @foreach($order->orderUser->getAllOrders() as $single_order)
-                                                <tr>
-                                                    <!--begin::Date-->
-                                                    <td>{{Carbon\Carbon::createFromTimestamp($single_order->order()->date)->format('d/m/Y H:i')}}</td>
-                    <!--end::Date-->
-                    <!--begin::Comment-->
-                    <td>Order completed</td>
-                    <!--end::Comment-->
-                    <!--begin::Status-->
-                    <td>
-                        <!--begin::Badges-->
-                        <div class="badge badge-light-success">Completed</div>
-                        <!--end::Badges-->
-                    </td>
-                    <!--end::Status-->
-                    <!--begin::Customer Notified-->
-                    <td>No</td>
-                    <!--end::Customer Notified-->
-                    </tr>
-                    @endforeach
-                    <tr>
-                        <!--begin::Date-->
-                        <td>02/03/2022</td>
-                        <!--end::Date-->
-                        <!--begin::Comment-->
-                        <td>Order received by customer</td>
-                        <!--end::Comment-->
-                        <!--begin::Status-->
-                        <td>
-                            <!--begin::Badges-->
-                            <div class="badge badge-light-success">Delivered</div>
-                            <!--end::Badges-->
-                        </td>
-                        <!--end::Status-->
-                        <!--begin::Customer Notified-->
-                        <td>Yes</td>
-                        <!--end::Customer Notified-->
-                    </tr>
-                    <tr>
-                        <!--begin::Date-->
-                        <td>01/03/2022</td>
-                        <!--end::Date-->
-                        <!--begin::Comment-->
-                        <td>Order shipped from warehouse</td>
-                        <!--end::Comment-->
-                        <!--begin::Status-->
-                        <td>
-                            <!--begin::Badges-->
-                            <div class="badge badge-light-primary">Delivering</div>
-                            <!--end::Badges-->
-                        </td>
-                        <!--end::Status-->
-                        <!--begin::Customer Notified-->
-                        <td>Yes</td>
-                        <!--end::Customer Notified-->
-                    </tr>
-                    <tr>
-                        <!--begin::Date-->
-                        <td>28/02/2022</td>
-                        <!--end::Date-->
-                        <!--begin::Comment-->
-                        <td>Payment received</td>
-                        <!--end::Comment-->
-                        <!--begin::Status-->
-                        <td>
-                            <!--begin::Badges-->
-                            <div class="badge badge-light-primary">Processing</div>
-                            <!--end::Badges-->
-                        </td>
-                        <!--end::Status-->
-                        <!--begin::Customer Notified-->
-                        <td>No</td>
-                        <!--end::Customer Notified-->
-                    </tr>
-                    <tr>
-                        <!--begin::Date-->
-                        <td>27/02/2022</td>
-                        <!--end::Date-->
-                        <!--begin::Comment-->
-                        <td>Pending payment</td>
-                        <!--end::Comment-->
-                        <!--begin::Status-->
-                        <td>
-                            <!--begin::Badges-->
-                            <div class="badge badge-light-warning">Pending</div>
-                            <!--end::Badges-->
-                        </td>
-                        <!--end::Status-->
-                        <!--begin::Customer Notified-->
-                        <td>No</td>
-                        <!--end::Customer Notified-->
-                    </tr>
-                    <tr>
-                        <!--begin::Date-->
-                        <td>26/02/2022</td>
-                        <!--end::Date-->
-                        <!--begin::Comment-->
-                        <td>Payment method updated</td>
-                        <!--end::Comment-->
-                        <!--begin::Status-->
-                        <td>
-                            <!--begin::Badges-->
-                            <div class="badge badge-light-warning">Pending</div>
-                            <!--end::Badges-->
-                        </td>
-                        <!--end::Status-->
-                        <!--begin::Customer Notified-->
-                        <td>No</td>
-                        <!--end::Customer Notified-->
-                    </tr>
-                    <tr>
-                        <!--begin::Date-->
-                        <td>25/02/2022</td>
-                        <!--end::Date-->
-                        <!--begin::Comment-->
-                        <td>Payment method expired</td>
-                        <!--end::Comment-->
-                        <!--begin::Status-->
-                        <td>
-                            <!--begin::Badges-->
-                            <div class="badge badge-light-danger">Failed</div>
-                            <!--end::Badges-->
-                        </td>
-                        <!--end::Status-->
-                        <!--begin::Customer Notified-->
-                        <td>Yes</td>
-                        <!--end::Customer Notified-->
-                    </tr>
-                    <tr>
-                        <!--begin::Date-->
-                        <td>24/02/2022</td>
-                        <!--end::Date-->
-                        <!--begin::Comment-->
-                        <td>Pending payment</td>
-                        <!--end::Comment-->
-                        <!--begin::Status-->
-                        <td>
-                            <!--begin::Badges-->
-                            <div class="badge badge-light-warning">Pending</div>
-                            <!--end::Badges-->
-                        </td>
-                        <!--end::Status-->
-                        <!--begin::Customer Notified-->
-                        <td>No</td>
-                        <!--end::Customer Notified-->
-                    </tr>
-                    <tr>
-                        <!--begin::Date-->
-                        <td>23/02/2022</td>
-                        <!--end::Date-->
-                        <!--begin::Comment-->
-                        <td>Order received</td>
-                        <!--end::Comment-->
-                        <!--begin::Status-->
-                        <td>
-                            <!--begin::Badges-->
-                            <div class="badge badge-light-warning">Pending</div>
-                            <!--end::Badges-->
-                        </td>
-                        <!--end::Status-->
-                        <!--begin::Customer Notified-->
-                        <td>Yes</td>
-                        <!--end::Customer Notified-->
-                    </tr>
-                    </tbody>
-                    <!--end::Table head-->
-                    </table>
-                    <!--end::Table-->
+                    <!--end::Tab pane-->
                 </div>
+                <!--end::Tab content-->
             </div>
-            <!--end::Card body-->
+            <!--end::Order details page-->
         </div>
-        <!--end::Order history-->
-        <!--begin::Order data-->
-        <div class="card card-flush py-4 flex-row-fluid">
-            <!--begin::Card header-->
-            <div class="card-header">
-                <div class="card-title">
-                    <h2>Order Data</h2>
-                </div>
-            </div>
-            <!--end::Card header-->
-            <!--begin::Card body-->
-            <div class="card-body pt-0">
-                <div class="table-responsive">
-                    <!--begin::Table-->
-                    <table class="table align-middle table-row-bordered mb-0 fs-6 gy-5">
-                        <!--begin::Table body-->
-                        <tbody class="fw-bold text-gray-600">
-                            <!--begin::IP address-->
-                            <tr>
-                                <td class="text-muted">IP Address</td>
-                                <td class="fw-bolder text-end">172.68.221.26</td>
-                            </tr>
-                            <!--end::IP address-->
-                            <!--begin::Forwarded IP-->
-                            <tr>
-                                <td class="text-muted">Forwarded IP</td>
-                                <td class="fw-bolder text-end">89.201.163.49</td>
-                            </tr>
-                            <!--end::Forwarded IP-->
-                            <!--begin::User agent-->
-                            <tr>
-                                <td class="text-muted">User Agent</td>
-                                <td class="fw-bolder text-end">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36</td>
-                            </tr>
-                            <!--end::User agent-->
-                            <!--begin::Accept language-->
-                            <tr>
-                                <td class="text-muted">Accept Language</td>
-                                <td class="fw-bolder text-end">en-GB,en-US;q=0.9,en;q=0.8</td>
-                            </tr>
-                            <!--end::Accept language-->
-                        </tbody>
-                        <!--end::Table body-->
-                    </table>
-                    <!--end::Table-->
-                </div>
-            </div>
-            <!--end::Card body-->
-        </div>
-        <!--end::Order data-->
+        <!--end::Container-->
     </div>
-    <!--end::Orders-->
-</div>
---}}
-<!--end::Tab pane-->
-</div>
-<!--end::Tab content-->
-</div>
-<!--end::Order details page-->
-</div>
-<!--end::Container-->
-</div>
-<!--end::Post-->
+    <!--end::Post-->
 </div>
 <!--end::Content-->
 @endsection
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        // Скриване на контейнера
+        $("#admin_note_submit").on('click', function(){
+            console.log('OK');
+            $('#kt_modal_1').modal('hide')
+        });
+
+    });
+</script>
+@endpush

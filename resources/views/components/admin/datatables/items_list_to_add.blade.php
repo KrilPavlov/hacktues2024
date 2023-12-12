@@ -20,3 +20,18 @@
     </div>
 </div>
 @endif
+
+@if(isset($customer))
+<p class="text-gray-800 text-hover-primary fs-5 fw-bolder">{{$customer->name}}</p>
+<div class="fw-bold fs-7">Email:
+    <span data-kt-ecommerce-edit-order-filter="email">{{$customer->email}}</span>
+</div>
+<div class="fw-bold fs-7">Телефон:
+    <span data-kt-ecommerce-edit-order-filter="email">{{$customer->phone}}</span>
+</div>
+<div class="text-muted fs-7">Адрес: {{$customer->address}}</div>
+@endif
+
+@if(isset($adminNote))
+<textarea id="fast_order_admin_note" data-route="{{route('admin.fast_orders.admin_note', $adminNote)}}" class="form-control fast_order_admin_note" data-kt-autosize="true" oninput="addNote(this)">{{$adminNote->text}}</textarea>
+@endif

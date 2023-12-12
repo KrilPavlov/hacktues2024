@@ -1,5 +1,10 @@
+@if(isset($createOrder))
+<a href="{{ $createOrder }}" class="btn btn-icon btn-primary btn-sm" data-toggle="tooltip" title="Създай поръчка">
+    <i class="fas fa-plus icon-sm"></i>
+</a>
+@endif
 @if(isset($showRoute))
-<a href="{{ $showRoute }}" class="btn btn-icon btn-info btn-sm" data-toggle="tooltip" title="Покажи">
+<a href="{{ $showRoute }}" class="btn btn-icon btn-primary btn-sm" data-toggle="tooltip" title="Покажи">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/art/art005.svg-->
     <span class="svg-icon svg-icon-5">
         <i class="fas fa-eye"></i>
@@ -8,7 +13,7 @@
 </a>
 @endif
 @if(isset($editRoute))
-<a href="{{ $editRoute }}" class="btn btn-icon btn-info btn-sm" data-toggle="tooltip" title="Редактирай">
+<a href="{{ $editRoute }}" class="btn btn-icon btn-primary btn-sm" data-toggle="tooltip" title="Редактирай">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/art/art005.svg-->
     <span class="svg-icon svg-icon-5">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -22,7 +27,7 @@
 
 
 @if(isset($editRouteModal))
-<a href="javascript:;" class="btn btn-icon btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#editModal" data-toggle="tooltip" title="Редактирай">
+<a href="javascript:;" class="btn btn-icon btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editModal" data-toggle="tooltip" title="Редактирай">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/art/art005.svg-->
     <span class="svg-icon svg-icon-5">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -36,7 +41,7 @@
 
 
 @if(isset($editModal))
-<a href="javascript:;" class="btn btn-icon btn-info btn-sm edit-form-modal edit_modal_form_btn" data-route="{{$editModal}}" data-post="{{$editPost}}" data-toggle="tooltip" title="Редактирай" >
+<a href="javascript:;" class="btn btn-icon btn-primary btn-sm edit-form-modal edit_modal_form_btn" data-route="{{$editModal}}" data-post="{{$editPost}}" data-toggle="tooltip" title="Редактирай">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/art/art005.svg-->
     <span class="svg-icon svg-icon-5">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -49,7 +54,7 @@
 @endif
 
 @if(isset($showModal))
-<a href="javascript:;" class="btn btn-icon btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#{{ $showModal }}" data-toggle="tooltip" title="Покажи">
+<a href="javascript:;" class="btn btn-icon btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#{{ $showModal }}" data-toggle="tooltip" title="Покажи">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/communication/com003.svg-->
     <span class="svg-icon svg-icon-5">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">

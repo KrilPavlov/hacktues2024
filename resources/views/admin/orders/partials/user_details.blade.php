@@ -18,21 +18,21 @@
                 <div class="d-flex flex-column flex-md-row gap-5 mb-5">
                     <div class="flex-row-fluid">
                         <label class="required form-label">Име</label>
-                        <input class="form-control" name="name" />
+                        <input class="form-control" name="name" @if(isset($order->orderUser)) value="{{$order->orderUser->name}}" @endif/>
                     </div>
                     <div class="flex-row-fluid">
                         <label class="required form-label">Фамилия</label>
-                        <input class="form-control" name="surname" />
+                        <input class="form-control" name="surname" @if(isset($order->orderUser)) value="{{$order->orderUser->surname}}" @endif/>
                     </div>
                 </div>
                 <div class="d-flex flex-column flex-md-row gap-5">
                     <div class="flex-row-fluid">
                         <label class="required form-label">Тел. номер</label>
-                        <input class="form-control" name="phone" />
+                        <input class="form-control" name="number" @if(isset($order->orderUser)) value="{{$order->orderUser->phone}}" @endif />
                     </div>
                     <div class="flex-row-fluid">
                         <label class="required form-label">Имейл</label>
-                        <input class="form-control" name="email" />
+                        <input class="form-control" name="email" @if(isset($order->orderUser)) value="{{$order->orderUser->email}}" @endif/>
                     </div>
                 </div>
             </div>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Item;
 use App\Models\OrderFast;
 use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
@@ -16,11 +17,18 @@ class FastOrderController extends Controller
         $this->middleware('admin');
     }
 
-    public function index(){
-        return view('admin.fast_orders.index');
+    public function index()
+    {
+        $statuses =
+            [
+                '0' => 'Нови',
+                '1' => 'Приключени'
+            ];
+        return view('admin.fast_orders.index', compact('statuses'));
     }
 
-    public function getDatatable(Request $request){
+    public function getDatatable(Request $request)
+    {
         $orders = OrderFast::latest('id')
             ->when($request->filled('daterange'), function ($query) use ($request) {
                 $dates = explode(' - ', $request->daterange);
@@ -32,59 +40,61 @@ class FastOrderController extends Controller
             })
             ->when($request->filled('name') && mb_strlen($request->input('name')) > 2, function ($query) use ($request) {
                 $query->where(function ($query) use ($request) {
-                    $query->whereHas('orderUser', function ($query) use ($request) {
-                        $query->where('name', 'like', '%' . $request->input('name') . '%')
-                            ->orWhere('surname', 'like', '%' . $request->input('name') . '%')
-                            ->orWhere('phone', 'like', '%' . $request->input('name') . '%');
-                    })
-                        ->orWhere('number', 'like', '%' . $request->input('name') . '%');
+                    $query->where('name', 'like', '%' . $request->input('name') . '%')
+                        ->orWhere('phone', 'like', '%' . $request->input('name') . '%')
+                        ->orWhere('email', 'like', '%' . $request->input('email') . '%');
                 });
             })
             ->when($request->filled('status') && $request->status != "all", function ($query) use ($request) {
-                $query->whereHas('statusRelation', function ($query) use ($request) {
-                    $query->where('id', $request->input('status'));
-                });
-            });
+                $query->where('finish', $request->input('status'));
+            })->get();
 
-            return DataTables::of($orders)
+        return DataTables::of($orders)
             ->addColumn('check', function ($order) {
                 return '';
             })
-            ->addColumn('status', function ($order) {
-                return $order->getHTMLStatus();
+            ->addColumn('item', function ($order) {
+
+                $addItem = Item::findOrFail($order->item);
+                return view('components.admin.datatables.items_list_to_add', compact('addItem'));
             })
-            ->addColumn('id', function ($order) {
-                return $order->id;
-            })
-            ->addColumn('quantity', function ($order) {
-                return $order->quantity;
-            })
-            ->addColumn('names', function ($order) {
-                return $order->orderUser->name . ' ' . $order->orderUser->surname;
-            })
-            ->addColumn('email', function ($order) {
-                return $order->orderUser->email;
-            })
-            ->addColumn('phone', function ($order) {
-                return $order->orderUser->phone;
-            })
-            ->addColumn('tracking', function ($order) {
-                if($order->tracking){
-                    return $order->tracking;
-                }
-                return null;
+            ->addColumn('customer', function ($order) {
+                $customer = $order;
+                return view('components.admin.datatables.items_list_to_add', compact('customer'));
             })
             ->addColumn('date', function ($order) {
                 $carbonDate = Carbon::createFromTimestamp($order->date);
                 return $carbonDate->format('d/m/Y H:i');
             })
-            ->addColumn('action', function ($order) {
-                $showRoute = route('admin.orders.show', $order->number);
-                // $deleteRoute = route('admin.orders.destroy', $order->number);
-                $rowId = 'orders-' . $order->number;
-                return view('components.admin.datatables.actions', compact("showRoute", "rowId"));
+            ->addColumn('note', function ($order) {
+                $adminNote = $order;
+                return view('components.admin.datatables.items_list_to_add', compact('adminNote'));
             })
-            ->rawColumns(['action', 'status'])
-            ->make(true); 
+            ->addColumn('action', function ($order) {
+                $createOrder = route('admin.fast_orders.create', $order);
+                $deleteRoute = route('admin.fast_orders.destroy', $order);
+                $rowId = 'orders-' . $order->id;
+                $addNote = null;
+                // if($order->text){
+                //     $addNote['route'] = route('adminfast_orders.add_note', $order);
+                //     $addNote['tooltip'] = $order->text;
+                // }
+                return view('components.admin.datatables.actions', compact("rowId", "deleteRoute", "createOrder", "addNote"));
+            })
+            ->rawColumns(['action', 'item', 'note'])
+            ->make(true);
+    }
+
+    public function destroy(OrderFast $fast_order){
+        if($fast_order){
+            $fast_order->delete();
+            return response()->json(['success' => true, 'message' => 'Успешно изтри поръчката.']);
+        }
+        return response()->json(['success' => false, 'message' => 'Поръчката не е открита'], 404);
+    }
+
+    public function storeNote(Request $request, OrderFast $order){
+        $order->text = $request->text;
+        $order->save();
     }
 }

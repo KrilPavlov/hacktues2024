@@ -3,7 +3,7 @@
     <!--begin::Card header-->
     <div class="card-header">
         <div class="card-title">
-            <h2>Продукти в поръчката</h2>
+            <h2>Продукти в поръчка {{$order->number}}</h2>
         </div>
     </div>
     <!--end::Card header-->

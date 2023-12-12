@@ -58,7 +58,7 @@ use App\Http\Controllers\DropzoneImageController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\DiscountController as AdminDiscountController;
-
+use App\Http\Controllers\Admin\FastOrderController as AdminFastOrderController;
 
 /*
 |--------------------------------------------------------------------------
@@ -259,11 +259,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
     Route::post('/products/create/color', [AdminProductController::class, 'storeColor'])->name('store.color');
     Route::post('/products/media', [DropzoneImageController::class, 'store'])->name('store.dropzone');
+    Route::get('/products/getProducts/json', [AdminProductController::class, 'getProducts'])->name("getProducts.json");
 
     Route::resource('categories', AdminCategoryController::class);
     Route::delete('orders/cancell/{order}', [AdminOrderController::class, 'cancellOrder'])->name('orders.cancell');
     Route::delete('orders/remove-item/{item}', [AdminOrderController::class, 'removeItemFromOrder'])->name('orders.remove');
     Route::resource('orders', AdminOrderController::class)->except('cancell');
+    Route::get('fast_orders/create_fast_order/{fast_order}', [AdminOrderController::class, 'createFromFastOrder'])->name('fast_orders.create');
+    Route::post('fast_orders/admin_note/{order}', [AdminFastOrderController::class, 'storeNote'])->name('fast_orders.admin_note');
+    Route::resource('fast_orders', AdminFastOrderController::class)->except('create');
     Route::post('orders/add-item/{order}/{item}', [AdminOrderController::class, 'addItemToOrder'])->name('orders.add');
 
     Route::resource('discounts', AdminDiscountController::class);
@@ -329,6 +333,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/orders/datatable', [AdminOrderController::class, 'getDatatable'])->name('orders.datatable');
     Route::post('/orders/edit/datatable', [AdminOrderController::class, 'getEditDatatable'])->name('orders.editDatatable');
     Route::post('/orders/add/datatable', [AdminOrderController::class, 'getAddItemsDatatable'])->name('orders.addDatatable');
+    Route::post('/fast_orders/datatable', [AdminFastOrderController::class, 'getDatatable'])->name('fast_orders.datatable');
     Route::post('/products/datatable', [AdminProductController::class, 'getDatatable'])->name('products.datatable');
     Route::post('/categories/datatable', [AdminCategoryController::class, 'getDatatable'])->name('categories.datatable');
     Route::post('/banners', [AdminBannerController::class, 'getDatatable'])->name('banners.datatable');

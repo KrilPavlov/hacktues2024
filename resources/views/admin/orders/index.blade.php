@@ -7,9 +7,22 @@
 <div class="card mb-5 mb-xl-8" style="width: 100%;">
     <div class="card-header border-0 pt-5">
         @include('partials.admin.datatables.orders-search')
-        <a href="{{route('admin.orders.create')}}" class="btn btn-light-primary btn-sm" style="max-height: 40px;">Добави нова поръчка</a>
-
+        <div class="card-toolbar">
+            <a href="{{route('admin.orders.create')}}" class="btn btn-sm btn-light btn-active-primary">
+                <span class="svg-icon svg-icon-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <rect opacity="0.5" x="11.364" y="20.364" width="16" height="2" rx="1" transform="rotate(-90 11.364 20.364)" fill="black"></rect>
+                        <rect x="4.36396" y="11.364" width="16" height="2" rx="1" fill="black"></rect>
+                    </svg>
+                </span>
+                Създай поръчка
+            </a>
+        </div>
     </div>
+
+
+
+
     <div class="card-body py-3">
         <div class="collapse" id="mass-action-wrapper">
             <span class="mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> продукта</span>
@@ -194,7 +207,8 @@
                     },
                     {
                         "data": "action",
-                        "width": "10px."
+                        "width": "10px.",
+                        "className": "text-right"
                     },
                 ],
 

@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Редакция на поръчка')
-@section('header_title', 'Редакция на поръчка')
+@section('title', 'Създаване на поръчка')
+@section('header_title', 'Създаване на поръчка')
 
 @section('content')
 <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
@@ -13,53 +13,6 @@
             <form id="create_order_form" class="form d-flex flex-column flex-lg-row" action="{{route('admin.orders.update', $order)}}">
                 @csrf
                 @method('PUT')
-                <!--begin::Aside column-->
-                <div class="w-100 flex-lg-row-auto w-lg-300px mb-7 me-7 me-lg-10">
-                    <!--begin::Order details-->
-                    <div class="card card-flush py-4">
-                        <!--begin::Card header-->
-                        <div class="card-header">
-                            <div class="card-title">
-                                <h2>Детайли</h2>
-                            </div>
-                        </div>
-                        <!--end::Card header-->
-                        <!--begin::Card body-->
-                        <div class="card-body pt-0">
-                            <div class="d-flex flex-column gap-10">
-                                <!--begin::Input group-->
-                                <div class="fv-row">
-                                    <!--begin::Label-->
-                                    <label class="form-label">Поръчка номер:</label>
-                                    <!--end::Label-->
-                                    <!--begin::Auto-generated ID-->
-                                    <div class="fw-bolder fs-3">{{$order->number}}</div>
-                                    <!--end::Input-->
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Input group-->
-                                <div class="fv-row">
-                                    <!--begin::Label-->
-                                    <label class="required form-label">Методи за плащане</label>
-                                    <!--end::Label-->
-                                    <!--begin::Select2-->
-                                    <select class="form-select mb-2" data-control="select2" data-hide-search="true" data-placeholder="Изберете метод за плащане" name="payment_method" id="kt_ecommerce_edit_order_payment">
-                                        <option></option>
-                                        @foreach($order->getPaymentMethodList() as $key=>$method)
-                                        <option value="{{$key}}" @if( old('payment_method')==$key || $order->payment == $key) selected @endif>{{$method}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Input group-->
-                            </div>
-                        </div>
-                        <!--end::Card header-->
-                    </div>
-                    <!--end::Order details-->
-                </div>
-                <!--end::Aside column-->
-                <!--begin::Main column-->
                 <div class="d-flex flex-column flex-lg-row-fluid gap-7 gap-lg-10">
                     @include('admin.orders.partials.order_items')
                     <!--begin::Order details-->
@@ -266,7 +219,6 @@
         saveOrderBtnClicked = true;
         $('#create_order_form').submit();
     }
-
 </script>
 
 

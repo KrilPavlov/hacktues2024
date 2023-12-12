@@ -191,9 +191,8 @@
                     },
                     {
                         "data": "action",
-                        "className": "text-center mb-5",
-                        "margin-bottom": "5px",
-                        "width": "20%",
+                        "width": "10px.",
+                        "className": "text-right"
                     },
                 ],
             });

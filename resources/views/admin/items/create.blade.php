@@ -4,6 +4,7 @@
 <link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
 <link href="{{ asset('admin/plugins/spectrum/spectrum.css') }}" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" />
 
 @endpush
 
@@ -91,13 +92,14 @@
                 <div class="card-title mb-5">
                     <h2>Свързани продукти</h2>
                 </div>
-                <label class="form-label">Продукти</label>
-                <select class="form-select mb-2" name="connected_items[]" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
+                <select class="form-select mb-2 js-data-example-ajax" multiple="multiple" name="connected_items[]"></select>
+
+                {{-- <select class="form-select mb-2" name="connected_items[]" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
                     <option></option>
                     @foreach($items as $item)
                     <option value="{{ $item->id }}"> {{ $item->name }}</option>
-                    @endforeach
-                </select>
+                @endforeach
+                </select> --}}
             </div>
         </div>
 
@@ -202,13 +204,7 @@
                                             Цвят на фона
                                         </div>
                                         <div id="cp5a" class="input-group" title="Using format option">
-                                            {{-- <input type="text" name="background" class="form-control input-lg" value="{{old('background')}}"/>
-                                            <span class="input-group-append">
-                                                <span class="input-group-text colorpicker-input-addon"><i></i></span>
-                                            </span> --}}
-
-                                            <input type="text" class="form-control colorpicker" name="color" value="{{old('color')}}" id="color">
-                                            <input type="text" class="form-control color_value" value="{{ isset($tag) ? $tag['color'] : '' }}" disabled>
+                                            <input type="color" id="head" name="background" value="{{old('background')}}" />
                                         </div>
                                     </div>
                                     <div class="fv-row w-100 flex-md-root">
@@ -216,10 +212,8 @@
                                             Цвят на текста
                                         </div>
                                         <div id="cp5a" class="input-group" title="Using format option">
-                                            <input type="text" name="color" class="form-control input-lg" value="{{old('color')}}" />
-                                            <span class="input-group-append">
-                                                <span class="input-group-text colorpicker-input-addon"><i></i></span>
-                                            </span>
+                                            <input type="color" id="head" name="color" value="{{old('color')}}" />
+
                                         </div>
                                     </div>
                                     <div class="fv-row w-100 flex-md-root">
@@ -487,7 +481,7 @@
                         <!--begin::Input-->
                         @foreach($warehouses as $warehouse)
                         <div class="d-flex gap-3">
-                            <p class="form-control mb-2"> {{$warehouse->name}}</p>
+                            <input type="text" class="form-control mb-2" disabled value="{{$warehouse->name}}">
                             <input type="number" name="warehouse[{{$warehouse->name}}]" class="form-control mb-2" placeholder="Количество" value="{{old('warehouse.' . $warehouse->name )}}" />
                         </div>
                         @endforeach
@@ -599,19 +593,19 @@
                         <!--begin::Input group-->
 
                         <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
-                            <input name="olx" class="form-check-input" type="checkbox" @if($item->olx) checked @endif value="{{$item->olx}}" />
+                            <input name="olx" class="form-check-input" type="checkbox" value="{{old('olx')}}" />
                             <label class="form-check-label">Публикувай в OLX</label>
                         </div>
                         <!--end::Input group-->
                         <!--begin::Input group-->
                         <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
-                            <input name="emag" class="form-check-input" type="checkbox" @if($item->emag) checked @endif value="{{$item->emag}}" />
+                            <input name="emag" class="form-check-input" type="checkbox" value="{{old('emag')}}" />
                             <label class="form-check-label">Публикувай в eMag</label>
                         </div>
                         <!--end::Input group-->
                         <!--begin::Input group-->
                         <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
-                            <input name="bazar" class="form-check-input" type="checkbox" @if($item->bazar) checked @endif value="{{$item->bazar}}" />
+                            <input name="bazar" class="form-check-input" type="checkbox" value="{{old('bazar')}}" />
                             <label class="form-check-label">Публикувай в Pazaruvaj.com</label>
                         </div>
                         <!--end::Input group-->
@@ -814,9 +808,7 @@
 <script>
     function colorFormSubmit() {
         const form = document.getElementById('color_form');
-        console.log(form);
         var formData = new FormData(form);
-        console.log(formData);
         $.ajax({
             url: form.getAttribute('action'),
             method: 'POST',
@@ -832,14 +824,12 @@
             },
             error: function(xhr) {
                 if (xhr.status === 422) {
-                    // Грешка при валидацията, покажи съобщението
                     Swal.fire({
                         icon: 'error',
                         title: 'Грешка!',
                         text: xhr.responseJSON.error
                     });
                 } else {
-                    // Други грешки, по ваш избор
                     console.error(xhr);
                 }
             }
@@ -848,7 +838,6 @@
     $(document).ready(function() {
         $('#date-published').flatpickr()
         tinymce.init({
-            // Warning: the selector must match with the id attribute
             selector: 'textarea.wysiwyg',
             height: 300,
             plugins: [
@@ -903,10 +892,10 @@
 </script>
 
 <script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
 <script>
-
-
-Dropzone.autoDiscover = false; // Disable auto-initialization
+    Dropzone.autoDiscover = false; // Disable auto-initialization
 
     // Initialize Dropzone
     let productMediaDropzone = new Dropzone("#product_media", {
@@ -923,6 +912,36 @@ Dropzone.autoDiscover = false; // Disable auto-initialization
     });
 
     $(document).ready(function() {
+        var productsUrl = "{{ route('admin.getProducts.json') }}";
+        $('.js-data-example-ajax').select2({
+            ajax: {
+                url: productsUrl,
+                dataType: 'json',
+                delay: 100,
+                data: function(params) {
+                    return {
+                        q: params.term,
+                        page: params.page
+                    };
+                },
+                processResults: function(data, params) {
+                    var results = $.map(data, function(obj) {
+                        return {
+                            id: obj.id,
+                            text: obj.name
+                        };
+                    });
+
+                    return {
+                        results: results,
+                    };
+                },
+                cache: true
+            },
+            placeholder: 'Изберете продукти',
+            minimumInputLength: 3 // Минимален брой символи преди изпращане на заявка
+        });
+
 
         ////  First date 
         $("#kt_daterangepicker_1").daterangepicker({

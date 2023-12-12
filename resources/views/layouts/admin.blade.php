@@ -386,3 +386,28 @@ License: For each use you must have a valid license purchased only from above li
 </body>
 
 </html>
+<style>
+    .text-right {
+        text-align: right;
+    }
+
+    .badge-processing {
+        background-color: #0056B3;
+        color: #ffffff;
+    }
+
+    .badge-courier {
+        background-color: #17A2B8;
+        color: #ffffff;
+    }
+
+    .badge-waiting {
+        background-color: #FD7E14;
+        color: #ffffff;
+    }
+
+    .badge-priority {
+        background-color: #DC3545;
+        color: #ffffff;
+    }
+</style>

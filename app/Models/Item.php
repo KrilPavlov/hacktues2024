@@ -182,8 +182,8 @@ class Item extends Model
 
     public function types()
     {
-        //return $this->hasMany(ItemType::class, 'item');
-        return $this->hasMany(Type::class, 'item');
+        return $this->hasMany(ItemType::class, 'item');
+        // return $this->hasMany(Type::class, 'item');
     }
 
     public function reviews()

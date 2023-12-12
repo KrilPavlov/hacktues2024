@@ -14,76 +14,80 @@ class AddBadge extends Seeder
      */
     public function run()
     {
-        $statuses = Status::where('color', '#ff0000')->get();
-        foreach($statuses as $status) {
-            $status->badge = 'dark';
-            $status->save();
-        }
-        $statuses = Status::where('color', '#3bf71e')->get();
-        foreach($statuses as $status) {
-            $status->badge = 'success';
-            $status->save();
 
-        }
-        $statuses = Status::where('color', '#68b2e3')->get();
-        foreach($statuses as $status) {
-            $status->badge = 'primary';
-            $status->save();
 
-        }
-        $statuses = Status::where('color', '#ff00ff')->get();
-        foreach($statuses as $status) {
-            $status->badge = 'danger';
-            $status->save();
+        $status = Status::findOrFail(1);
+        $status->badge = 'dark';
+        $status->name = 'Анулирана';
+        $status->save();
 
-        }
-        $statuses = Status::where('color', '#f29d09')->get();
-        foreach($statuses as $status) {
-            $status->badge = 'warning';
-            $status->save();
+        $status = Status::findOrFail(6);
+        $status->badge = 'secondary';
+        $status->name = 'Нова';
+        $status->save();
 
-        }
-        $statuses = Status::where('color', '#0040ff')->get();
-        foreach($statuses as $status) {
-            $status->badge = 'info';
-            $status->save();
+        $status = Status::findOrFail(4);
+        $status->badge = 'primary';
+        $status->name = 'Обработка';
+        $status->save();
 
-        }
-        $statuses = Status::where('color', '#000000')->get();
-        foreach($statuses as $status) {
-            $status->badge = 'light';
-            $status->save();
+        $status = Status::findOrFail(9);
+        $status->badge = 'success';
+        $status->name = 'Потвърдена';
+        $status->save();
 
-        }
-        $statuses = Status::where('color', '#54de04')->get();
-        foreach($statuses as $status) {
-            $status->badge = 'success';
-            $status->save();
+        $status = Status::findOrFail(5);
+        $status->badge = 'processing';
+        $status->name = 'Изпълнение';
+        $status->save();
 
-        }
-        $statuses = Status::where('color', '#05abe8')->get();
-        foreach($statuses as $status) {
-            $status->badge = 'primary';
-            $status->save();
+        $status = Status::findOrFail(10);
+        $status->badge = 'courier';
+        $status->name = 'Предадена на куриер';
+        $status->save();
+       
+        $status = Status::findOrFail(12);
+        $status->badge = 'courier';
+        $status->name = 'В изчакване на доставка';
+        $status->save();
+       
+        $status = Status::findOrFail(2);
+        $status->badge = 'courier';
+        $status->name = 'Доставена';
+        $status->save();
+       
+        $status = Status::findOrFail(11);
+        $status->badge = 'danger';
+        $status->name = 'Върната от клиент';
+        $status->save();
+       
+        $status = Status::findOrFail(3);
+        $status->badge = 'warning';
+        $status->name = 'Плащане';
+        $status->save();
+    
+        $status = Status::findOrFail(7);
+        $status->badge = 'waiting';
+        $status->name = 'Изчакване';
+        $status->save();
+        $status = Status::findOrFail(16);
+        $status->badge = 'waiting';
+        $status->name = 'Не потърсена';
+        $status->save();
+  
+        $status = Status::findOrFail(13);
+        $status->badge = 'waiting';
+        $status->name = 'Не вдига';
+        $status->save();
+  
+        $status = Status::findOrFail(14);
+        $status->badge = 'waiting';
+        $status->name = 'Изчерпана наличност';
+        $status->save();
 
-        }
-        $statuses = Status::where('color', '#f72828')->get();
-        foreach($statuses as $status) {
-            $status->badge = 'danger';
-            $status->save();
-
-        }
-        $statuses = Status::where('color', '#332c33')->get();
-        foreach($statuses as $status) {
-            $status->badge = 'light';
-            $status->save();
-
-        }
-        $statuses = Status::where('color', '#6cc9d9')->get();
-        foreach($statuses as $status) {
-            $status->badge = 'primary';
-            $status->save();
-
-        }
+        $status = Status::findOrFail(15);
+        $status->badge = 'priority';
+        $status->name = 'Приоритетна';
+        $status->save();
     }
 }
