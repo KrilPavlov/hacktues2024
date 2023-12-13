@@ -160,16 +160,12 @@
                                         <label for="city">Населено място *</label>-->
                                     </div>
                                 </div>
-{{--                                <div class="form-con">--}}
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: addr }" v-model="addr" type="text" id="address" name="address" value="{{ old('address') }}" required>
+                               <div class="form-con">
+                                    <div class="form-group w-100" :class="{ 'has-content': addr }">
+                                        <input :class="{ 'has-content': addr }" v-model="addr" type="text" id="address" name="address" value="{{ old('address') }}" required>
                                         <label for="address">Адрес *</label>
                                     </div>
-<!--                                    <div class="form-group">
-                                        <input :class="{ hasContent: postCode }" type="text" v-model=postCode id="postcode" name="post_code" value="{{ old('post_code') }}" required>
-                                        <label for="postcode">Пощенски код *</label>
-                                    </div>-->
-{{--                                </div>--}}
+                               </div>
                             </template>
                             <template v-if="is_delivery_speedy_to_office">
                             <h3>Данни за доставка</h3>
@@ -216,11 +212,11 @@
                             <template v-if="invoice == 1">
                                 <div class="form-con">
                                     <div class="form-group">
-                                        <input :class="{ hasContent: comp }" v-model="comp"  type="text" id="invoice-company" name="invoice_company" value="" required>
+                                        <input :class="{ 'has-content': comp }" v-model="comp"  type="text" id="invoice-company" name="invoice_company" value="" required>
                                         <label for="invoice-company">Фирма *</label>
                                     </div>
                                     <div class="form-group">
-                                        <input :class="{ hasContent: eik }" v-model="eik" type="text" id="invoice-uic" name="invoice_uic" value="" required>
+                                        <input :class="{ 'has-content': eik }" v-model="eik" type="text" id="invoice-uic" name="invoice_uic" value="" required>
                                         <label for="invoice-uic">ЕИК *</label>
                                     </div>
                                 </div>
@@ -236,17 +232,17 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <input :class="{ hasContent: place2 }" v-model="place2" type="text" id="invoice-city" name="invoice_city" value="" required>
+                                        <input :class="{ 'has-content': place2 }" v-model="place2" type="text" id="invoice-city" name="invoice_city" value="" required>
                                         <label for="invoice-city">Населено място *</label>
                                     </div>
                                 </div>
                                 <div class="form-con">
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: addr2 }" v-model="addr2" type="text" id="invoice-address" name="invoice_address" value="" required>
+                                    <div class="form-group w-100" :class="{ 'has-content': addr2 }">
+                                        <input :class="{ 'has-content': addr2 }" v-model="addr2" type="text" id="invoice-address" name="invoice_address" value="" required>
                                         <label for="invoice-address">Адрес *</label>
                                     </div>
-                                    <div class="form-group">
-                                        <input :class="{ hasContent: postCode2 }" v-model="postCode2" type="text" id="invoice-postcode" name="invoice_post_code" value="" required>
+                                    <div class="form-group" :class="{ 'has-content': postCode2 }">
+                                        <input :class="{ 'has-content': postCode2 }" v-model="postCode2" type="text" id="invoice-postcode" name="invoice_post_code" value="" required>
                                         <label for="invoice-postcode">Пощенски код *</label>
                                     </div>
                                 </div>

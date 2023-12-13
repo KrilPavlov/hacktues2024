@@ -151,3 +151,36 @@
         }
     }
 }
+.christmas {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    overflow: hidden;
+    padding-left: 10px;
+    background-color: #055F08;
+    transition: background .4s ease;
+    &:hover{
+        background-color: #033A05;
+        .primary-btn{
+            background-color: #033A05;
+        }
+    }
+    @media screen and ( min-width: 1024px){
+        width: unset;
+        span{
+            max-width: 100px;
+        }
+    }
+    .primary-btn{
+        display: flex;
+        background-color: #055F08;
+        gap: 10px;
+        padding-inline: 0; 
+        transition: background .4s ease;
+        svg{
+            transform: rotate(90deg);
+        }
+    }
+}
+
+//style="background-color: green; display: flex; flex-direction: row; gap: 10px;"
