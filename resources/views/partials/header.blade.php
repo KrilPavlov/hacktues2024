@@ -229,98 +229,86 @@
             <div id="{{ $type->icon_class }}" class="cat-cont">
                 <i class="{{ $type->icon_class }}"></i>
                 @if($type->url)
-                <a href="{{ route('types.show', ['type' => $type->url]) }}">{{ $type->name }}</a>
+                    <a href="{{ route('types.show', ['type' => $type->url]) }}">{{ $type->name }}</a>
                 @else
-                <a href="javascript:;">{{ $type->name }}</a>
+                    <a href="javascript:;">{{ $type->name }}</a>
                 @endif
                 <i class="arrow down"></i>
-            <div class="hover-con-cat">
-                <div class="close-category d-flex d-lg-none">
-                    <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
-                </div>
-                <div class="cat-scroll">
-                    @foreach($type->parentCategories->where('id', '!=', 317) as $category)
-                        @if($category->id == 293 || $category->id == 312) <!-- remove black friday and b2b special -->
-                        @continue
-                        @endif
-                        <div class="category">
-                            <div class="cat-btn">
-                                @if($category->header_icon)
-                                <div class="icon-cont">
-                                    <img src="{{ asset('Images/Categories/Icons/Small/'.$category->header_icon) }}" alt="{{ $category->name }} image">
-                                </div>
-                                @endif
-
-                                @if($category->url == 'tubi' && $type->name == 'Камиони')
-                                <a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $category->name }}</a>
-                                @else
-                                <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}</a>
-                                @endif
-
-                                @if($category->children->count())
-                                <i class="arrow right"></i>
-                                @endif
-                            </div>
-                            @if($category->children->count())
-                            <i class="arrow right"></i>
-                            @endif
-                        </div>
-                        @if($category->children->count())
-                        <div class="category-listing">
-                            <ul>
-                                @foreach($category->children->where('id', '!=', 317) as $child)
-                                    @if(($child->url == 'tubi' || $child->url == 'tubi-za-gorivo-183') && $type->name == 'Камиони')
-                                    <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
-                                    @else
-                                    <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
+                <div class="hover-con-cat">
+                    <div class="close-category d-flex d-lg-none">
+                        <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
+                    </div>
+                    <div class="cat-scroll">
+                        @foreach($type->parentCategories->where('id', '!=', 317) as $category)
+                            @if($category->id == 293 || $category->id == 312) <!-- remove black friday and b2b special -->
+                                @continue
+                           @endif
+                            <div class="category">
+                                <div class="cat-btn">
+                                    @if($category->header_icon)
+                                        <div class="icon-cont">
+                                            <img src="{{ asset('Images/Categories/Icons/Small/'.$category->header_icon) }}" alt="{{ $category->name }} image">
+                                        </div>
                                     @endif
 
-                                    @endforeach
-                                </ul>
+                                    @if($category->url == 'tubi' && $type->name == 'Камиони')
+                                        <a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $category->name }}</a>
+                                    @else
+                                        <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}</a>
+                                    @endif
+
+                                    @if($category->children->count())
+                                        <i class="arrow right"></i>
+                                    @endif
+                                </div>
                             </div>
-                            @else
-                            <div class="category-listing hide">
-                                <ul>
-                                    @foreach($category->children as $child)
-                                    <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
-                                    @endforeach
-                                </ul>
-                            </div>
+
+                            @if($category->children->count())
+                                <i class="arrow right"></i>
                             @endif
-                        </div>
+                            @if($category->children->count())
+                                <div class="category-listing">
+                                    <ul>
+                                        @foreach($category->children->where('id', '!=', 317) as $child)
+                                            @if(($child->url == 'tubi' || $child->url == 'tubi-za-gorivo-183') && $type->name == 'Камиони')
+                                                <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
+                                            @else
+                                                <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
+                                            @endif
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @else
+                                <div class="category-listing hide">
+                                    <ul>
+                                        @foreach($category->children as $child)
+                                            <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
                         @endforeach
                     </div>
-                    <!-- <div class="images">
-                    <div class="image-container">
-                        <a href="javasript:;">
-                            <img src="{{ asset('Images/add.jpg') }}" alt="Add">
-                        </a>
-                    </div>
-                    <div class="image-container">
-                        <a href="javasript:;">
-                            <img src="{{ asset('Images/add2.jpg') }}" alt="Add">
-                        </a>
-                    </div>
-                </div> -->
                 </div>
             </div>
-
-        @endforeach
+            @endforeach
             @if(!$blackFridayBtn || isB2b())
-            <div class="discounts @if($blackFridayBtn && !isB2b()) black @endif">
-                @if(isB2b())
-                <a class="primary-btn" href="{{ route('products.new-b2b') }}">Ново</a>
-                @if($specialB2b)
-                <a class="primary-btn" href="{{ route('products.special-b2b') }}">{{ $specialB2b->name }}</a>
-                @endif
-                @else
-                <a class="primary-btn" href="{{ route('products.new') }}">Нови предложения</a>
-                @endif
-            </div>
+                <div class="discounts @if($blackFridayBtn && !isB2b()) black @endif">
+                    @if(isB2b())
+                        <a class="primary-btn" href="{{ route('products.new-b2b') }}">Ново</a>
+                    @if($specialB2b)
+                        <a class="primary-btn" href="{{ route('products.special-b2b') }}">{{ $specialB2b->name }}</a>
+                    @endif
+                    @else
+                        <a class="primary-btn" href="{{ route('products.new') }}">Нови предложения</a>
+                    @endif
+                </div>
             @endif
             @if($blackFridayBtn && !isB2b())
-                <div class="black-friday">
-                    <a class="primary-btn" href="{{ route('black-friday') }}"><span>Black </span> <span class="black">FRIDAY
+            <div class="black-friday">
+                <a class="primary-btn" href="{{ route('black-friday') }}">
+                    <span>Black </span>
+                    <span class="black">FRIDAY
                         <svg xmlns="http://www.w3.org/2000/svg" width="18.234" height="13.977" viewBox="0 0 18.234 13.977">
                             <g id="Group_262" data-name="Group 262" transform="translate(-1086.424 -148.674)">
                                 <path id="Path_1" data-name="Path 1" d="M3.085,9.237H16.1V0H3.085L0,3.142V6.189ZM1.2,4.139a.479.479,0,1,1-.479.479A.479.479,0,0,1,1.2,4.139Z" transform="matrix(0.946, 0.326, -0.326, 0.946, 1089.432, 148.674)" fill="#f6e002" />
@@ -328,10 +316,11 @@
                                     <tspan x="-2.667" y="0">%</tspan>
                                 </text>
                             </g>
-                          </svg>
-                    </span></a>
+                        </svg>
+                    </span>
+                </a>
             </div>
-            @endif
+        @endif
             @if($christmas)
             <div class="christmas">
                 <a class="primary-btn" href="{{ route('categories.show', 'koledno-namalenie') }}">
@@ -343,7 +332,7 @@
                     <span>Коледно намаление</span>
                 </a>
             </div>
-            @endif
+        @endif
 
 
             <div class="contacts-mobile d-flex d-lg-none">
@@ -442,7 +431,7 @@
                                 </g>
                             </g>
                         </svg></a>
-                    <a href="{{ $social['twitter'] }}" rel="noreferrer target=" _blank"><svg id="twitter" xmlns="http://www.w3.org/2000/svg" width="29.764" height="24.183" viewBox="0 0 29.764 24.183">
+                    <a href="{{ $social['twitter'] }}" rel="noreferrer" target="_blank"><svg id="twitter" xmlns="http://www.w3.org/2000/svg" width="29.764" height="24.183" viewBox="0 0 29.764 24.183">
                             <g id="Group_165" data-name="Group 165" transform="translate(0)">
                                 <path id="Path_121" data-name="Path 121" d="M29.764,50.863a12.722,12.722,0,0,1-3.516.964,6.068,6.068,0,0,0,2.684-3.373,12.2,12.2,0,0,1-3.869,1.477A6.1,6.1,0,0,0,14.508,54.1,6.283,6.283,0,0,0,14.65,55.5,17.272,17.272,0,0,1,2.072,49.112a6.1,6.1,0,0,0,1.875,8.155,6.026,6.026,0,0,1-2.757-.752v.067a6.13,6.13,0,0,0,4.889,6,6.09,6.09,0,0,1-1.6.2,5.4,5.4,0,0,1-1.155-.1,6.16,6.16,0,0,0,5.7,4.251,12.261,12.261,0,0,1-7.566,2.6A11.427,11.427,0,0,1,0,69.445a17.178,17.178,0,0,0,9.361,2.738c11.229,0,17.367-9.3,17.367-17.364,0-.27-.009-.53-.022-.789A12.173,12.173,0,0,0,29.764,50.863Z" transform="translate(0 -48)" fill="#fff" />
                             </g>
@@ -503,7 +492,6 @@
                     </div>
                 </div>
                 @endauth
-
             </div>
         </div>
     </nav>
