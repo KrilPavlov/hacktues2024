@@ -54,6 +54,7 @@ class ViewServiceProvider extends ServiceProvider
         });
 
         $blackFridayBtn = Category::where('id', 293)->where('published', 1)->first();
+        $christmas = Category::where('id', 318)->where('published', 1)->first();
 
         View::composer('partials.header', function ($view) use ($blackFridayBtn) {
             $types = Type::published()->orderBy('sort')->with('parentCategories.children')->get();
@@ -77,9 +78,36 @@ class ViewServiceProvider extends ServiceProvider
             $view->with('social', $social);
             $view->with('search', $search);
         });
+        View::composer('partials.header', function ($view) use ($christmas) {
+            $types = Type::published()->orderBy('sort')->with('parentCategories.children')->get();
+            $phones = Setting::where('name', 'phone')->first();
+            $phones = unserialize($phones->value);
+            $social = Setting::where('name', 'social')->first();
+            $social = unserialize($social->value);
+
+            if (Route::is('items.search')) {
+                $search = request()->route('query');
+            } else {
+                $search = null;
+            }
+
+            $specialB2b = Category::where('id', 312)->where('published', 1)->first();
+
+            $view->with('types', $types);
+            $view->with('christmas', $christmas);
+            $view->with('specialB2b', $specialB2b);
+            $view->with('phones', $phones);
+            $view->with('social', $social);
+            $view->with('search', $search);
+        });
+
+
 
         View::composer('partials.footer', function ($view) use ($blackFridayBtn) {
             $view->with('blackFridayBtn', $blackFridayBtn);
+        });
+        View::composer('partials.footer', function ($view) use ($christmas) {
+            $view->with('christmas', $christmas);
         });
 
         View::composer('partials.home.special-offers', function ($view) {
