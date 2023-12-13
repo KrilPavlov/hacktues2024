@@ -241,7 +241,7 @@
                 <div class="cat-scroll">
                     @foreach($type->parentCategories->where('id', '!=', 317) as $category)
                         @if($category->id == 293 || $category->id == 312) <!-- remove black friday and b2b special -->
-                        @continue
+                            @continue
                         @endif
                         <div class="category">
                             <div class="cat-btn">
@@ -262,34 +262,30 @@
                                 @endif
                             </div>
                             @if($category->children->count())
-                            <i class="arrow right"></i>
-                            @endif
-                        </div>
-                        @if($category->children->count())
-                        <div class="category-listing">
-                            <ul>
-                                @foreach($category->children->where('id', '!=', 317) as $child)
-                                    @if(($child->url == 'tubi' || $child->url == 'tubi-za-gorivo-183') && $type->name == 'Камиони')
-                                    <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
-                                    @else
-                                    <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
-                                    @endif
+                                <div class="category-listing">
+                                        <ul>
+                                            @foreach($category->children->where('id', '!=', 317) as $child)
+                                                @if(($child->url == 'tubi' || $child->url == 'tubi-za-gorivo-183') && $type->name == 'Камиони')
+                                                <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
+                                                @else
+                                                <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
+                                                @endif
 
-                                    @endforeach
-                                </ul>
-                            </div>
+                                                @endforeach
+                                        </ul>
+                                </div>
                             @else
-                            <div class="category-listing hide">
-                                <ul>
-                                    @foreach($category->children as $child)
-                                    <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
-                                    @endforeach
-                                </ul>
-                            </div>
+                                <div class="category-listing hide">
+                                    <ul>
+                                        @foreach($category->children as $child)
+                                        <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
                             @endif
                         </div>
-                        @endforeach
-                    </div>
+                    @endforeach
+                </div>
                     <!-- <div class="images">
                     <div class="image-container">
                         <a href="javasript:;">
