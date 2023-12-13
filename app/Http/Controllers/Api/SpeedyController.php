@@ -16,7 +16,7 @@ class SpeedyController extends Controller
      * @var SpeedyRest
      */
     private $speedy;
-    /**
+    /** 
      * @var SpeedyCalculationService
      */
     private $speedyCalculationService;

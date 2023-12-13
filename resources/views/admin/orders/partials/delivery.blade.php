@@ -22,7 +22,7 @@
             </select>
         </div>
         <div class="d-flex flex-column gap-5 gap-md-7">
-            <select class="form-select" data-control="select2" data-placeholder="Изберете начин на доставка" name="delivery" v-model="delivery_method">
+            <select class="form-select" name="delivery" v-model="delivery_method">
                 <optgroup label="С куриер">
                     <option value="office">Доставка до офис на куриер</option>
                     <option value="address">Доставка до адрес с куриер</option>
@@ -39,29 +39,17 @@
             <!--end::Title-->
 
             <!--begin::Input group-->
-            <div id="delivery_office" v-if="delivery_method=='office'" class="d-flex d-none flex-column flex-md-row gap-5">
+            <div v-if="delivery_method =='office'" class="d-flex flex-column flex-md-row gap-5">
                 <div class="fv-row flex-row-fluid">
                     <!--begin::Label-->
-                    <label class="required form-label">Офис</label>
-                    <select class="form-select" data-control="select2" data-placeholder="Изберете област" name="delivery">
+                    <label class="required form-label">Град</label>
+                    <select class="form-select select2" name="city" id="city" data-ajax-url="{{ route('speedy.cities') }}">>
                         <option></option>
-                        @foreach($states as $state)
-                        <option value="{{$state->id}}">{{$state->name}}</option>
-                        @endforeach
+                        <option value="{{$states->first()->id}}">{{$states->first()->name}}</option>
                     </select>
                 </div>
             </div>
-            <div id="delivery_address" class="d-flex d-none flex-column flex-md-row gap-5">
-                <div class="fv-row flex-row-fluid">
-                    <!--begin::Label-->
-                    <label class="required form-label">Област</label>
-                    <select class="form-select" data-control="select2" data-placeholder="Изберете област" name="delivery">
-                        <option></option>
-                        @foreach($states as $state)
-                        <option value="{{$state->id}}">{{$state->name}}</option>
-                        @endforeach
-                    </select>
-                </div>
+            <div v-if="delivery_method =='address'" class="d-flex flex-column flex-md-row gap-5">
                 <div class="flex-row-fluid">
                     <!--begin::Label-->
                     <label class="required form-label">Населено място</label>
@@ -91,160 +79,43 @@
                     <!--end::Input-->
                 </div>
             </div>
-
-
-            <!-- Choose delivery type -->
-            <div id="office" class="d-none flex-column flex-md-row gap-5">
-                <div class="fv-row flex-row-fluid">
-                    <!--begin::Label-->
-                    <label class="required form-label">Изберете куриер</label>
-                    <select :class="{selected : courier}" name="courier" id="courier" v-model="courier" data-control="select2">
-                        <option :value="null" hidden>Изберете куриер</option>
-                        <option value="econt">Еконт</option>
-                        <option value="speedy">Speedy</option>
-                    </select>
-                    @error('courier') <span class="form-text text-danger">{{ $message }}</span> @enderror
-
-                </div>
-            </div>
-
-            <!-- Choose delivery city -->
-            <div class="select-container city">
-                <label for="city">Град &ast;</label>
-                <input type="hidden" name="city_text" id="city-hidden-text" :value="city">
-                <div class="inputs-container">
-                    <div v-if="courier" class="select-style">
-                        <div v-if="courier == 'econt'">
-                            <select name="city" id="city" data-url="{{ route('data.econt.cities') }}">
-                                <option v-if="city_id" :value="city_id" selected="selected">@{{ city }}</option>
-                            </select>
-                        </div>
-                        <div v-else>
-                            <select name="city" id="city" data-url="{{ route('data.speedy.cities') }}">
-                                <option v-if="city_id" :value="city_id" selected="selected">@{{ city }}</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div v-else class="select-style">
-                        <div class="select-style">
-                            <select disabled>
-                                <option value="">Не е избран куриер</option>
-                            </select>
-                        </div>
-                    </div>
-                    @error('city') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                </div>
-            </div>
-
-            <!-- Choose delivery method -->
-            <div class="select-container">
-                <label for="delivery-method">Тип доставка &ast;</label>
-                <div v-if="courier" class="select-style">
-                    <select :class="{selected : delivery_method} " name="delivery_method" id="delivery-method" v-model="delivery_method">
-                        <option :value="null" hidden>Изберете начин</option>
-                        <option value="office">До офис</option>
-                        <option value="address">До врата</option>
-                    </select>
-                </div>
-                <div v-else class="select-style">
-                    <div class="select-style">
-                        <select disabled>
-                            <option value="">Не е избран куриер</option>
-                        </select>
-                    </div>
-                </div>
-                @error('delivery_method') <span class="form-text text-danger">{{ $message }}</span> @enderror
-            </div>
         </div>
-
-        <div class="hidden-content">
-            <div v-if="courier && delivery_method && city_id">
-                <div v-if="delivery_method == 'address'" class="delivery-address-container">
-                    <h3 class="h4">Адрес за доставка</h3>
-                    <div class="form-group">
-                        <div class="inputs-container">
-                            <label for="first-name">Име &ast;</label>
-                            <input type="text" id="first_name" name="first_name" placeholder="Вашето име" v-model="first_name" value="{{ old('first_name') }}">
-                            @error('first_name') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="inputs-container">
-                            <label for="last-name">Фамилия &ast;</label>
-                            <input type="text" id="last_name" name="last_name" placeholder="Вашата фамилия" v-model="last_name" value="{{ old('last_name') }}">
-                            @error('last_name') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="inputs-container">
-                            <label for="phone">Телефон &ast;</label>
-                            <input type="tel" id="phone" name="phone" placeholder="п.р 083 822 11 03" v-model="phone" value="{{ old('phone') }}">
-                            @error('phone') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="inputs-container">
-                            <label for="email">Имейл &ast;</label>
-                            <input type="email" id="email" name="email" placeholder="п.р teodorov@abv.bg" v-model="email" value="{{ old('email') }}">
-                            @error('email') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="inputs-container">
-                            <label for="post-code">Пощенски код &ast;</label>
-                            <input type="text" id="post-code" name="post_code" v-model="post_code" placeholder="п.р 1000" value="{{ old('post_code') }}">
-                            @error('post_code') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="inputs-container">
-                            <label for="street">Улица &ast;</label>
-                            <input type="hidden" name="street_text" id="street-hidden-text" :value="street">
-                            <select v-if="courier == 'econt'" name="street" id="street" data-url="{{ route('data.econt.streets') }}">
-                                <option v-if="street_id" :value="street_id" selected="selected">@{{ street }}</option>
-                            </select>
-                            <select v-else name="street" id="street" data-url="{{ route('data.speedy.streets') }}">
-                                <option v-if="street_id" :value="street_id" selected="selected">@{{ street }}</option>
-                            </select>
-                        </div>
-                        <div class="inputs-container">
-                            <label for="address">Блок &ast;</label>
-                            <input type="text" id="address" name="address" v-model="address" placeholder="п.р 51" value="{{ old('address') }}">
-                        </div>
-                    </div>
-                </div>
-                <div v-if="delivery_method == 'office' && city_id" class="delivary-office-container">
-                    <h3 class="h4">Данни за доставка &ast;</h3>
-                    <div class="form-group">
-                        <div class="inputs-container map">
-                            <label>Офис на куриер &ast;</label>
-                            <input type="hidden" name="office_address" id="office-hidden-text" :value="office">
-                            <select v-if="courier == 'econt' && delivery_method == 'office'" name="office" id="office" data-url="{{ route('data.econt.offices') }}">
-                                <option v-if="office_id" :value="office_id" selected="selected">@{{ office }}</option>
-                            </select>
-                            <select v-if="courier == 'speedy' && delivery_method == 'office'" name="office" id="office" data-url="{{ route('data.speedy.offices') }}">
-                                <option v-if="office_id" :value="office_id" selected="selected">@{{ office }}</option>
-                            </select>
-                            @error('office') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="inputs-container">
-                            <label for="first-name">Име &ast;</label>
-                            <input type="text" id="first-name" name="first_name" placeholder="Вашето име" v-model="first_name" value="{{ old('first_name') }}">
-                            @error('first_name') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="inputs-container">
-                            <label for="last-name">Фамилия &ast;</label>
-                            <input type="text" id="last-name" name="last_name" placeholder="Вашата фамилия" v-model="last_name" value="{{ old('last_name') }}">
-                            @error('last_name') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="inputs-container">
-                            <label for="phone">Телефон &ast;</label>
-                            <input type="tel" id="phone" name="phone" placeholder="п.р 083 822 11 03" v-model="phone" value="{{ old('phone') }}">
-                            @error('phone') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="inputs-container">
-                            <label for="email">Имeйл &ast;</label>
-                            <input type="email" id="email" name="email" placeholder="п.р teodorov@abv.bg" v-model="email" value="{{ old('email') }}">
-                            @error('email') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!--end::Input group-->
-        </div>
-        <!--end::Billing address-->
+        <!--end::Card body-->
     </div>
-    <!--end::Card body-->
-</div>
-<!--end::Order details-->
+    <!--end::Order details-->
+
+    @push('scripts')
+
+    <script>
+        $(document).ready(function() {
+            var speedy_city_url = "{{ route('speedy.cities') }}";
+            console.log($('select#city')); // Проверка за наличие на елемента
+
+            $('#city').select2({
+                placeholder: "Изберете град",
+                ajax: {
+                    url: speedy_city_url,
+                    type: "POST",
+                    delay: 250,
+                    processResults: function(response) {
+                        return {
+                            results: response.data
+                        };
+                    }
+                }
+            });
+
+            $('select#city').on('select2:select', function(e) {
+
+                console.log('OK');
+                selected_city = e.params.data.id
+            });
+
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        })
+    </script>
+    @endpush

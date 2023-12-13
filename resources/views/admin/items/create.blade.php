@@ -893,7 +893,7 @@
 
 <script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
-
+ 
 <script>
     Dropzone.autoDiscover = false; // Disable auto-initialization
 

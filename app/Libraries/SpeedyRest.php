@@ -11,7 +11,7 @@ class SpeedyRest
     private $base_url;
     private $user;
     private $pass;
-    private $countryId;
+    private $countryId; 
 
     public function __construct()
     {

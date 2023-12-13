@@ -3,6 +3,10 @@
 @section('title', 'Редакция на поръчка')
 @section('header_title', 'Редакция на поръчка')
 
+@push('styles')
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+@endpush
+
 @section('content')
 <div class="content d-flex flex-column flex-column-fluid" id="delivery_vue">
     <h1>@{{product}}</h1>
@@ -121,20 +125,18 @@
 @endsection
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
 <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
 <script src="{{ asset('assets/js/weband/delivery.js') }}"></script>
 
 
+
 <script>
     let datatable, datatable2;
+    let selected_city = null;
     $(document).ready(function() {
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-
+       
         ///                 Items thats are already in the order        ///
         datatable = initDatatable();
 
