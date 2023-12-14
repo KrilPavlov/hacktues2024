@@ -197,7 +197,6 @@ class Item extends Model
         if ($this->media->count()) {
             return $this->media->sortBy('sort')->first()->image;
         }
-
         return 'no-image.png';
     }
 

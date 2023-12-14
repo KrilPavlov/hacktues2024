@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Item;
 use App\Http\Resources\Select\Item as ItemResource;
 use App\Models\ItemMedia;
+use App\Models\ItemMediaB2b;
 use App\Models\ItemRelated;
 use App\Models\ItemVariationType;
 use App\Models\Status;
@@ -63,7 +64,7 @@ class ProductController extends Controller
             }
 
             return $query;
-        });
+        })->orderBy('id','desc');
 
         return DataTables::of($items)
             ->setRowId(function ($item) {
@@ -93,8 +94,8 @@ class ProductController extends Controller
 
                 return view('components.admin.datatables.input', compact("value", "route", "class"));
             })->addColumn('actions', function (Item $item) {
-                $deleteRoute = route('admin.products.destroy', $item->url);
-                $editRoute = route('admin.products.edit', $item->url);
+                $deleteRoute = route('admin.products.destroy', $item);
+                $editRoute = route('admin.products.edit', $item);
                 $rowId = 'item-' . $item->id;
                 return view('components.admin.datatables.actions', compact("editRoute", "deleteRoute", "rowId"));
             })->rawColumns(['actions'])->toJson();
@@ -102,8 +103,8 @@ class ProductController extends Controller
 
     public function index()
     {
-        $categories = Category::withoutGlobalScopes()->get();
-        $manufacturers = Brand::all();
+        $categories = Category::withoutGlobalScopes()->orderBy('id','desc')->get();
+        $manufacturers = Brand::orderBy('id','desc')->get();
         return view('admin.items.index', compact("categories", "manufacturers"));
     }
 
@@ -128,11 +129,11 @@ class ProductController extends Controller
         return view('admin.items.create', compact('categories', 'manufacturers', 'items', 'statuses', 'types', 'categories', 'warehouses', 'brands', 'colors_options', 'sizes_options'));
     }
 
-    public function edit($item)
+    public function edit(Item $product)
     {
         $this->deleteStorageImages("dropzone_images");
-        $item = Item::where('url', $item)->first();
-        $seo = Seo::where('type', 8)->where('value', 4)->first();
+        $item = $product;
+        $seo = Seo::where('type', 8)->where('value', $item->id)->first();
         $items = Item::all();
         $statuses = [
             1 => 'В наличност',
@@ -156,16 +157,20 @@ class ProductController extends Controller
 
     public function store(Request $request)
     { //ProductStore $request){
-        $this->storeProductImages(Item::findOrFail(4));
-        dd($request->all());
         $item = new Item;
         $this->itemService->store($request->all(), $item);
+        $this->storeProductImages($item);
+        $this->storeProductB2bImages($item);
+        return redirect()->route('admin.products.index')->with('success',  'Продуктът беше успешно създаден.');
+
     }
 
     public function update(Request $request, $item)
     {
         $item = Item::withoutGlobalScopes()->where('url', $item)->first();
         $this->storeProductImages($item);
+        $this->storeProductB2bImages($item);
+        
         $this->itemService->update($request->all(), $item);
         return redirect()->route('admin.products.index')->with('success',  'Промените бяха запазени.');
     }
@@ -269,9 +274,16 @@ class ProductController extends Controller
 
     public function deleteMedia(ItemMedia $image)
     {
-        //dd($image);
-        if (!$image->count() != 0) {
-            //$image->deleteImage();
+        if ($image->count() != 0) {
+            $image->deleteImage();
+            $image->delete();
+            return response()->json(['success' => true]);
+        }
+    }
+    public function deleteMediaB2b(ItemMediaB2b $image)
+    {
+        if ($image->count() != 0) {
+            $image->deleteImage();
             $image->delete();
             return response()->json(['success' => true]);
         }

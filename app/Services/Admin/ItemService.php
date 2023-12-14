@@ -7,6 +7,7 @@ namespace App\Services\Admin;
 use App\Models\Item;
 use App\Models\ItemRelated;
 use App\Models\Seo;
+use DateTime;
 
 class ItemService
 {
@@ -16,7 +17,10 @@ class ItemService
         $item->url = $data['url'];
         $item->status = $data['status'];
         $item->manufacturer = $data['manufacturer'];
-        $item->published = $data['published'];
+        $item->manufacturer = $data['manufacturer'];
+        $item->published = isset($data['published']) ? 1 : 0;
+        $item->hide_price_when_out_of_stock = isset($data['stock_hide']) ? 1 : 0;
+        $item->status_delivery_on_request = isset($data['delivery_on_request']) ? 1 : 0;
         $item->name = $data['product_name'];
         $item->url = $data['url'];
         $item->code = $data['code'];
@@ -34,14 +38,14 @@ class ItemService
         $item->promo = $data['promo'];
         $item->fdate = $this->getFormatedDate($data['fdate']);
         $item->tdate = $this->getFormatedDate($data['tdate']);
+        $item->sdate = $this->getFormatedDate($data['sdate']);
+        $item->edate = $this->getFormatedDate($data['edate']);
+        $item->new = now()->getTimestamp();
         $item->save();
-
         $this->setMarketplace($data, $item);
         $this->setSeo($data, $item);
         $this->setCategories($data, $item);
         $this->setItemRelated($data, $item);
-        
-
         return $item;
     }
     public function update(array $data, Item $item)
@@ -66,77 +70,83 @@ class ItemService
         $item->promo = $data['promo'];
         $item->delivery = $data['weight'];
         $item->warehouse = serialize($data['warehouse']);
-
         $item->promo = $data['promo'];
-        $item->fdate = $this->getFormatedDate($data['fdate']);
-        $item->tdate = $this->getFormatedDate($data['tdate']);
+        $item->fdate = strtotime($this->getFormatedDate($data['fdate']));
+        $item->tdate = strtotime($this->getFormatedDate($data['tdate']));
+        $item->sdate = strtotime($this->getFormatedDate($data['sdate']));
+        $item->edate = strtotime($this->getFormatedDate($data['edate']));
         $item->up = now()->getTimestamp();
+        $item->warehouse = serialize($data['warehouse']);
         $item->save();
         $this->setMarketplace($data, $item);
-
         $this->setSeo($data, $item);
         $this->setCategories($data, $item);
         $this->setItemRelated($data, $item);
-        
-
         return $item;
     }
 
-    private function setSeo($data, $item){
-        $seo = Seo::where('type' , 8)->where('value', $item->id)->first();
-        if(!$seo->exists()){
+    private function setSeo($data, $item)
+    {
+        $seo = Seo::where('type', 8)->where('value', $item->id)->first();
+        if (!$seo) {
             $seo = new Seo;
+            $seo->value = $item->id;
+            $seo->type = 8;
         }
         $seo_keys = json_decode($data['seo_keys'], true);
-        $seo->seok = implode(', ',array_column($seo_keys,'value'));
+        if ($seo_keys) {
+            $valuesArray = array_column($seo_keys, 'value');
+            $seo->seok = implode(', ', $valuesArray);
+        }
         $seo->seot = $data['seo_title'];
         $seo->seod = $data['seo_description'];
         $seo->save();
     }
 
-    private function setCategories($data, $item) {
+    private function setCategories($data, $item)
+    {
         if ($item->categories()->exists()) {
             $item->categories()->detach();
         }
         $item->categories()->attach($data['category']);
     }
 
-    private function setItemRelated($data, $item){
+    private function setItemRelated($data, $item)
+    {
         // Should we look for reverse searching?
         ItemRelated::where('item', $item->id)->delete();
-        foreach($data['connected_items'] as $product){
-            $related_item = new ItemRelated;
-            $related_item->item = $item->id;
-            $related_item->product = $product;
-            $related_item->save();
+        if(isset($data['connected_items'])){
+            foreach ($data['connected_items'] as $product) {
+                $related_item = new ItemRelated;
+                $related_item->item = $item->id;
+                $related_item->product = $product;
+                $related_item->save();
+            }
         }
     }
 
-    private function getLabel($data, $item){
+    private function getLabel($data, $item)
+    {
         $arr = [];
         $arr['background'] =  $data['background'];
         $arr['color']  = $data['color'];
-        $arr['text' ] = $data['label'];
+        $arr['text'] = $data['label'];
         return serialize($arr);
     }
 
-    private function getFormatedDate($date) {
-        if(!blank($date)){
-            return date("Y-m-d", strtotime($date));
+    private function getFormatedDate($date)
+    {
+        if ($date) {
+            return DateTime::createFromFormat('d.m.Y', $date)->getTimestamp();
         }
         return null;
     }
 
-    private function setMarketplace($data, $item){
-        if(isset($data['emag'])){
-            $item->emag = $data['emag'];
-        }
-        if(isset($data['olx'])){
-            $item->olx = $data['olx'];
-        }
-        if(isset($data['bazar'])){
-            $item->bazar = $data['bazar'];
-        }
+    private function setMarketplace($data, $item)
+    {
+        $item->emag = isset($data['emag']) ? 1 : 0;
+        $item->olx = isset($data['olx']) ? 1 : 0;
+        $item->bazar = isset($data['bazar']) ? 1 : 0;
         $item->save();
     }
 }

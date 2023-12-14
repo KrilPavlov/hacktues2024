@@ -7,6 +7,7 @@ namespace App\Traits;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Item;
 use App\Models\ItemMedia;
+use App\Models\ItemMediaB2b;
 use Illuminate\Support\Str;
 
 trait Image
@@ -32,28 +33,55 @@ trait Image
             $fileExtension = pathinfo($filePath, PATHINFO_EXTENSION);
             $image = $fileName . '.' . $fileExtension;
             $new_image = $this->hashDropzoneImage($fileExtension, $item);
-            $destinationFilePath = "items_images/$item->id/$new_image";
+            $destinationFilePath = "Images/Items/$new_image";
             if (Storage::disk('dropzone_images')->exists($filePath)) {
                 Storage::disk('public')->move("void/{$filePath}", $destinationFilePath);
 
                 $item_media = new ItemMedia;
                 $item_media->item = $item->id;
                 $item_media->image = $new_image;
+                $item_media->sort = 1;
+                $item_media->save();
+            }
+        }
+    }
+    private function storeProductB2bImages(Item $item)
+    {
+        $files = Storage::disk('dropzone_images')->files('b2b');
+        foreach ($files as $filePath) {
+            $fileName = pathinfo($filePath, PATHINFO_FILENAME);
+            $fileExtension = pathinfo($filePath, PATHINFO_EXTENSION);
+            $image = $fileName . '.' . $fileExtension;
+            $new_image = $this->hashDropzoneImage($fileExtension, $item, true);
+            $destinationFilePath = "Images/Items/$new_image";
+            if (Storage::disk('dropzone_images')->exists( $filePath)) {
+                Storage::disk('public')->move("void/{$filePath}", $destinationFilePath);
+
+                $item_media = new ItemMediaB2b;
+                $item_media->item = $item->id;
+                $item_media->image = $new_image;
+                $item_media->sort = 1;
                 $item_media->save();
             }
         }
     }
 
-    private function hashDropzoneImage($fileExtension, Item $item)
+    private function hashDropzoneImage($fileExtension, Item $item, $is_b2b = false)
     {
         $number = ItemMedia::where('item', $item->id)->count();
         $name = substr(Str::slug($item->name), 0, 25);
 
         do {
             ++$number;
-            $is_exists = ItemMedia::where('item', $name . '-' . $number . '.' . $fileExtension)->exists();
+            if($is_b2b){
+                $is_exists = ItemMedia::where('item', $name . '-b2b-' . $number . '.' . $fileExtension)->exists();
+
+            }else{
+                $is_exists = ItemMedia::where('item', $name . '-' . $number . '.' . $fileExtension)->exists();
+            }
             if (!$is_exists) {
-                $name .= '-' . $number . '.' . $fileExtension;
+                $name .= $is_b2b ? '-b2b-' : '-';
+                $name .= $number . '.' . $fileExtension;
             }
         } while ($is_exists);
         return $name;

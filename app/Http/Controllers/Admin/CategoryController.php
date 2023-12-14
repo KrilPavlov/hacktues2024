@@ -27,8 +27,23 @@ class CategoryController extends Controller
         return view('admin.categories.index');
     }
 
-    public function store()
+    public function create() {
+        $types = Type::all();
+        $categories = Category::all();
+        return view('admin.categories.create', compact('types', 'categories',));
+    }
+
+    public function store(Request $request)
     {
+        dd($request->all());
+        $category = new Category;
+        $category->type = $request->type;
+        $category->sub = $request->category;
+        $category->url = $request->url;
+        $category->name = $request->name;
+        $category->text = $request->description;
+        $category->save();
+        $category->storeImage();
     }
 
     public function edit(Category $category)
@@ -39,8 +54,9 @@ class CategoryController extends Controller
         return view('admin.categories.edit', compact('types', 'categories', 'curr_category'));
     }
 
-    public function update()
+    public function update(Request $request, $category)
     {
+        dd($category);
     }
 
     public function getDatatable(Request $request)

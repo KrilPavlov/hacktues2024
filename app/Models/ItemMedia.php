@@ -10,6 +10,7 @@ class ItemMedia extends Model
     use HasFactory;
 
     protected $table = 'items_media';
+    public $timestamps = false;
 
     // Relations
     public function item()

@@ -33,6 +33,21 @@ class DropzoneImageController extends Controller
             return $e->getMessage();
         }
     }
+    public function storeB2b(Request $request)
+    {
+        try {
+            if ($request->hasFile('file') && $request->file->isValid()) {
+                $file = $request->file;
+                $file_name = $this->hashFileName($file);
+                Storage::disk('dropzone_images')->putFileAs('', $file, 'b2b/' . $file_name);
+                return $file_name;
+            }
+
+            throw new \Exception('Invalid file');
+        } catch (\Exception $e) {
+            return $e->getMessage();
+        }
+    }
 
     public function destroy($filename){
         $file = Storage::disk('dropzone_images')->get($filename);

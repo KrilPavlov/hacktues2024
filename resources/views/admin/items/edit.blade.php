@@ -70,7 +70,7 @@
                 <!--begin::Card body-->
                 <div class="card-body pt-0">
                     <label class="required form-label">Категории</label>
-                    <select class="form-select mb-2" name="category[]" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple" required>
+                    <select class="form-select mb-2" name="category[]" data-control="select2" data-placeholder="Изберете категории" data-allow-clear="true" multiple="multiple" required>
                         <option></option>
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}"  {{ in_array($category->id, $item_categories_id) ? 'selected' : '' }}>{{$category->typeRelation->name}} -> {{ $category->name }}</option>
@@ -95,7 +95,6 @@
                         <h2>Свързани продукти</h2>
                     </div>
                     <label class="form-label">Продукти</label>
-                    <input type="hidden" id="productRelated" value="{{$item_related}}">
                     <select class="form-select mb-2 js-data-example-ajax" multiple="multiple" name="connected_items[]">
                         @foreach($item_related as $related)
                             <option value ="{{$related->id}}" selected>{{$related->name}}</option>
@@ -267,88 +266,7 @@
                         </div>
                         <!--end::General options-->
                         <!--begin::Media-->
-                        <div class="card card-flush py-4">
-                            <!--begin::Card header-->
-                            <div class="card-header">
-                                <div class="card-title">
-                                    <h2>Снимки</h2>
-                                </div>
-                            </div>
-                            <!--end::Card header-->
-                            <!--begin::Card body-->
-                            <div class="card-body pt-0">
-                                <!--begin::Input group-->
-                                <div class="fv-row mb-2">
-                                    <!--begin::Dropzone-->
-                                    <div class="dropzone" id="product_media" data-route="{{ route('admin.store.dropzone') }}">
-                                        <!--begin::Message-->
-                                        <div class="dz-message needsclick">
-                                            <!--begin::Icon-->
-                                            <i class="bi bi-file-earmark-arrow-up text-primary fs-3x"></i>
-                                            <!--end::Icon-->
-                                            <!--begin::Info-->
-                                            <div class="ms-4">
-                                                <h3 class="fs-5 fw-bolder text-gray-900 mb-1">Пуснете снимките тук.</h3>
-                                                <span class="fs-7 fw-bold text-gray-400">Можете да качите до 10 снимки.</span>
-                                            </div>
-                                            <!--end::Info-->
-                                        </div>
-                                    </div>
-                                    <!--end::Dropzone-->
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Description-->
-                                <div class="text-muted fs-7">Качете снимки на продукта.</div>
-                                <!--end::Description-->
-                            </div>
-                            <!--end::Card header-->
-                        </div>
-                        <!--end::Media-->
-
-                        @if (isset($item) && $item->media->count())
-        <div class="table-responsive">
-            <table class="table table-striped gy-7 gs-7">
-                <thead>
-                    <tr class="fw-bold fs-6 text-gray-800 border-bottom border-gray-200">
-                        <th>Снимка</th>
-                        <th>Действия</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($item->media as $image)
-                        <tr id="image-{{ $image->id }}">
-                            <td>
-                                <img src="{{ $image->getImagePath() }}" width="100">
-                            </td>
-                            <td>
-                                <button type="button" id="kt_docs_sweetalert_basic_{{ $image->id }}"
-                                    class="btn btn-icon btn-sm btn-danger image-delete-btn"
-                                    data-route="{{ route('admin.delete.media', $image) }}"
-                                    data-div-id="image-{{ $image->id }}">
-                                    <!--begin::Svg Icon | path: assets/media/icons/duotune/general/gen027.svg-->
-                                    <span class="svg-icon svg-icon-5">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                            viewBox="0 0 24 24" fill="none">
-                                            <path
-                                                d="M5 9C5 8.44772 5.44772 8 6 8H18C18.5523 8 19 8.44772 19 9V18C19 19.6569 17.6569 21 16 21H8C6.34315 21 5 19.6569 5 18V9Z"
-                                                fill="black" />
-                                            <path opacity="0.5"
-                                                d="M5 5C5 4.44772 5.44772 4 6 4H18C18.5523 4 19 4.44772 19 5V5C19 5.55228 18.5523 6 18 6H6C5.44772 6 5 5.55228 5 5V5Z"
-                                                fill="black" />
-                                            <path opacity="0.5"
-                                                d="M9 4C9 3.44772 9.44772 3 10 3H14C14.5523 3 15 3.44772 15 4V4H9V4Z"
-                                                fill="black" />
-                                        </svg>
-                                    </span>
-                                    <!--end::Svg Icon-->
-                                </button>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
-    @endif
+                        @include('admin.items.partials.media')
                         <!--begin::Pricing-->
                         <div class="card card-flush py-4">
                             <!--begin::Card header-->
@@ -368,7 +286,7 @@
                                         <label class="required form-label">Цена</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="price" class="form-control mb-2" placeholder="Product price" value="{{ $item->price }}" />
+                                        <input type="text" name="price" class="form-control mb-2" placeholder="Цена на продукта" value="{{ $item->price }}" />
                                         <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
@@ -388,7 +306,7 @@
                                         <label class="form-label">От</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="fdate" class="form-control mb-2 datepicker" value="{{ $item->fdate ?? null}}" id="kt_daterangepicker_1"/>
+                                        <input type="text" name="fdate" class="form-control mb-2 datepicker" @if($item->fdate) value="{{ $item->fdate->format('d.m.Y')}}" @endif id="kt_daterangepicker_1"/>
                                         <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
@@ -398,7 +316,7 @@
                                         <label class="form-label">До</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="tdate" class="form-control mb-2 datepicker" value="{{ $item->tdate ?? null }}" id="kt_daterangepicker_2"/>
+                                        <input type="text" name="tdate" class="form-control mb-2 datepicker"  @if($item->tdate) value="{{ $item->tdate->format('d.m.Y')}}" @endif id="kt_daterangepicker_2"/>
                                         <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
@@ -524,7 +442,7 @@
                                     @foreach($warehouses as $warehouse)
                                     <div class="d-flex gap-3">
                                         <input type="text" class="form-control mb-2" disabled  value="{{$warehouse->name}}">
-                                        <input type="number" name="warehouse[{{$warehouse->name}}]" class="form-control mb-2" placeholder="Количество" value="{{$item_warehouses[$warehouse->name]}}" />
+                                        <input type="number" name="warehouse[{{$warehouse->name}}]" class="form-control mb-2" placeholder="Количество" value="{{$item_warehouses[$warehouse->name] ?? 0}}" />
                                     </div>
                                     @endforeach
                                 </div>
@@ -540,7 +458,7 @@
                                         <label class="required form-label">Цена</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="b2b_price" class="form-control mb-2" placeholder="Product price" value="{{ $item->price }}" />
+                                        <input type="text" name="b2b_price" class="form-control mb-2" placeholder="Цена на продукта" value="{{ $item->price }}" />
                                         <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
@@ -560,7 +478,7 @@
                                         <label class="form-label">От</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="sdate" class="form-control mb-2 datepicker" value="{{ $item->fdate ?? null}}" id="kt_daterangepicker_3"/>
+                                        <input type="text" name="sdate" class="form-control mb-2 datepicker"  @if($item->sdate) value="{{ $item->sdate->format('d.m.Y')}}" @endif id="kt_daterangepicker_3"/>
                                         <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
@@ -570,7 +488,7 @@
                                         <label class="form-label">До</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="edate" class="form-control mb-2 datepicker" value="{{ $item->tdate ?? null }}" id="kt_daterangepicker_4"/>
+                                        <input type="text" name="edate" class="form-control mb-2 datepicker"  @if($item->edate) value="{{ $item->edate->format('d.m.Y')}}" @endif id="kt_daterangepicker_4"/>
                                         <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
@@ -655,42 +573,7 @@
         --}}
                         <!--end::Variations-->
                         <!--begin::Media-->
-                        <div class="card card-flush py-4">
-                            <!--begin::Card header-->
-                            <div class="card-header">
-                                <div class="card-title">
-                                    <h2>Снимки</h2>
-                                </div>
-                            </div>
-                            <!--end::Card header-->
-                            <!--begin::Card body-->
-                            <div class="card-body pt-0">
-                                <!--begin::Input group-->
-                                <div class="fv-row mb-2">
-                                    <!--begin::Dropzone-->
-                                    <div class="dropzone" id="kt_ecommerce_add_product_media">
-                                        <!--begin::Message-->
-                                        <div class="dz-message needsclick">
-                                            <!--begin::Icon-->
-                                            <i class="bi bi-file-earmark-arrow-up text-primary fs-3x"></i>
-                                            <!--end::Icon-->
-                                            <!--begin::Info-->
-                                            <div class="ms-4">
-                                                <h3 class="fs-5 fw-bolder text-gray-900 mb-1">Пуснете снимките тук.</h3>
-                                                <span class="fs-7 fw-bold text-gray-400">Можете да качите до 10 снимки.</span>
-                                            </div>
-                                            <!--end::Info-->
-                                        </div>
-                                    </div>
-                                    <!--end::Dropzone-->
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Description-->
-                                <div class="text-muted fs-7">Качете снимки на продукта.</div>
-                                <!--end::Description-->
-                            </div>
-                            <!--end::Card header-->
-                        </div>
+                        @include('admin.items.partials.media-b2b')
                         <!--end::Media-->
                        
                     <div class="card card-flush py-4">
@@ -730,7 +613,7 @@
                     </div>
                 </div>
 
-                <div class="tab-pane fade show active mb-5" id="kt_ecommerce_add_product_variations" role="tab-panel">
+                <div class="tab-pane fade" id="kt_ecommerce_add_product_variations" role="tab-panel">
         <div class="d-flex flex-column gap-7 gap-lg-10">
             <div class="card card-flush py-4 mb-5">
                 <!--begin::Card header-->
@@ -1021,18 +904,7 @@ function colorFormSubmit() {
 Dropzone.autoDiscover = false; // Disable auto-initialization
 
 // Initialize Dropzone
-let productMediaDropzone = new Dropzone("#product_media", {
-    url: document.getElementById("product_media").getAttribute("data-route"),
-    maxFiles: 10, // Max number of files
-    maxFilesize: 5, // Max file size in MB
-    acceptedFiles: "image/*", // Accept only image files
-    dictDefaultMessage: "Пуснете снимките тук или кликнете за да изберете",
-    dictMaxFilesExceeded: "Можете да качите максимум 10 снимки.",
-    addRemoveLinks: true,
-    headers: {
-        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-    }
-});
+
 
 const imageDeleteButtons = document.querySelectorAll(".image-delete-btn");
     imageDeleteButtons.forEach(function(button) {
@@ -1165,7 +1037,7 @@ const imageDeleteButtons = document.querySelectorAll(".image-delete-btn");
         
     </script>
 
-!-- Dinamicaly add new inputs -->
+<!-- Dinamicaly add new inputs -->
 <script>
     $(document).ready(function() {
         const deleteBtn = '<button type="button" data-repeater-delete="" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">			<rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />			<rect x="8.46447" y="7.05029" width="12" height="2" rx="1" transform="rotate(45 8.46447 7.05029)" fill="black" />		</svg>	</span>    <!--end::Svg Icon--></button>';

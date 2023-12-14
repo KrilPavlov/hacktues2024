@@ -259,7 +259,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
     Route::post('/products/create/color', [AdminProductController::class, 'storeColor'])->name('store.color');
     Route::post('/products/media', [DropzoneImageController::class, 'store'])->name('store.dropzone');
+    Route::post('/products/b2b/media', [DropzoneImageController::class, 'storeB2b'])->name('store.dropzone_b2b');
     Route::delete('/products/media/delete/{image}', [AdminProductController::class, 'deleteMedia'])->name('delete.media');
+    Route::delete('/products/media/b2b/delete/{image}', [AdminProductController::class, 'deleteMediaB2b'])->name('delete.mediaB2b');
     Route::get('/products/getProducts/json', [AdminProductController::class, 'getProducts'])->name("getProducts.json");
 
     Route::resource('categories', AdminCategoryController::class);

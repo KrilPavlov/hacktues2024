@@ -9,6 +9,8 @@ class Seo extends Model
 {
     use HasFactory;
     protected $table = 'seo';
+    public $timestamps = false;
+
 
     public function item() {
         return $this->belongsTo(Item::class, 'seo', 'value');
