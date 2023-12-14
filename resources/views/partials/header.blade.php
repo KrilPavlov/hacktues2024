@@ -317,7 +317,7 @@
                 </a>
             </div>
            @endif
-        @if($christmas)
+        @if($christmas && !isB2b())
             <div class="christmas">
                 <a class="primary-btn" href="{{ route('categories.show', 'koledno-namalenie') }}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 203.599 203.194">
