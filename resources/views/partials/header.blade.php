@@ -1,6 +1,6 @@
 <header id="header">
     @if(!isB2b())
-    @include('partials.messages')
+        @include('partials.messages')
     @endif
     <div class="top-line d-none d-lg-flex">
         <div class="container">
@@ -261,32 +261,28 @@
                                         <i class="arrow right"></i>
                                     @endif
                                 </div>
-                            </div>
-
-                            @if($category->children->count())
-                                <i class="arrow right"></i>
-                            @endif
-                            @if($category->children->count())
-                                <div class="category-listing">
-                                    <ul>
-                                        @foreach($category->children->where('id', '!=', 317) as $child)
-                                            @if(($child->url == 'tubi' || $child->url == 'tubi-za-gorivo-183') && $type->name == 'Камиони')
-                                                <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
-                                            @else
+                                @if($category->children->count())
+                                    <div class="category-listing">
+                                        <ul>
+                                            @foreach($category->children->where('id', '!=', 317) as $child)
+                                                @if(($child->url == 'tubi' || $child->url == 'tubi-za-gorivo-183') && $type->name == 'Камиони')
+                                                    <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
+                                                @else
+                                                    <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
+                                                @endif
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @else
+                                    <div class="category-listing hide">
+                                        <ul>
+                                            @foreach($category->children as $child)
                                                 <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
-                                            @endif
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @else
-                                <div class="category-listing hide">
-                                    <ul>
-                                        @foreach($category->children as $child)
-                                            <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endif
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+                            </div>
                         @endforeach
                     </div>
                 </div>
@@ -320,8 +316,8 @@
                     </span>
                 </a>
             </div>
-        @endif
-            @if($christmas)
+           @endif
+        @if($christmas)
             <div class="christmas">
                 <a class="primary-btn" href="{{ route('categories.show', 'koledno-namalenie') }}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 203.599 203.194">
@@ -333,8 +329,6 @@
                 </a>
             </div>
         @endif
-
-
             <div class="contacts-mobile d-flex d-lg-none">
                 <div class="contacts">
                     <p>Свържете се с нас:</p>
