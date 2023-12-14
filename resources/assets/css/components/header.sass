@@ -439,22 +439,28 @@ header
         height: 5rem
         display: flex
         align-items: center
+        justify-content: center
         .container
+            width: fit-content
+            height: 100%
             display: flex
             align-items: center
-            justify-content: center
-            height: 100%
+            gap: 30px
             position: relative
+            margin: unset
+            .discounts-wrapper
+                height: 100%
+                display: flex
+                overflow: hidden
             .cat-cont
                 display: flex
                 align-items: center
-                padding: 0 1.5rem
-                cursor: pointer
                 height: 100%
+                cursor: pointer
                 // position: relative
                 @include media-md
                     position: initial
-                >a
+                > a
                     padding: 0 1rem
                 .arrow
                     transition: all 0.3s
@@ -463,16 +469,11 @@ header
                         color: var(--primary) !important
                     >.arrow
                         transform: rotate(-45deg)
-                        -webkit-transform: rotate(-45deg)
                         border-color: var(--primary)
                         margin-top: 0.3rem
                         @include media-md 
                             transform: rotate(135deg) !important
             .discounts
-                height: 100%
-                display: flex
-                overflow: hidden
-                margin-left: 1.5rem
                 &.black
                     a
                         background-color: transparent !important
@@ -630,7 +631,7 @@ header
             padding: 0
             display: none
             z-index: 9
-            width: 85rem
+            width: 100%
             .cat-scroll
                 width: 35rem
                 height: auto
