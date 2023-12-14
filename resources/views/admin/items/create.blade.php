@@ -93,13 +93,6 @@
                     <h2>Свързани продукти</h2>
                 </div>
                 <select class="form-select mb-2 js-data-example-ajax" multiple="multiple" name="connected_items[]"></select>
-
-                {{-- <select class="form-select mb-2" name="connected_items[]" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
-                    <option></option>
-                    @foreach($items as $item)
-                    <option value="{{ $item->id }}"> {{ $item->name }}</option>
-                @endforeach
-                </select> --}}
             </div>
         </div>
 
@@ -442,319 +435,320 @@
                 <!--end::Card header-->
             </div>
             <!--end::General options-->
-        </div>
-    </div>
-    <!--end::Tab pane-->
-    <!--begin::Tab pane-->
-    <div class="tab-pane fade" id="kt_ecommerce_add_product_advanced" role="tab-panel">
-        <div class="d-flex flex-column gap-7 gap-lg-10">
-            <!--begin::Inventory-->
-            <div class="card card-flush py-4">
-                <!--begin::Card header-->
-                <div class="card-header">
-                    <div class="card-title">
-                        <h2>Складова наличност</h2>
-                    </div>
-                </div>
-                <!--end::Card header-->
-                <!--begin::Card body-->
-                <div class="card-body pt-0">
-                    <!--begin::Input group-->
-                    <!-- <div class="mb-10 fv-row">                              
+            <div class="tab-pane fade" id="kt_ecommerce_add_product_advanced" role="tab-panel">
+                <div class="d-flex flex-column gap-7 gap-lg-10">
+                    <!--begin::Inventory-->
+                    <div class="card card-flush py-4">
+                        <!--begin::Card header-->
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h2>Складова наличност</h2>
+                            </div>
+                        </div>
+                        <!--end::Card header-->
+                        <!--begin::Card body-->
+                        <div class="card-body pt-0">
+                            <!--begin::Input group-->
+                            <!-- <div class="mb-10 fv-row">                              
                                     <label class="required form-label">SKU</label>            
                                     <input type="text" name="sku" class="form-control mb-2" placeholder="SKU Number" value="011985001" />                                 
                                     <div class="text-muted fs-7">Enter the product SKU.</div>
                                 </div> -->
-                    <!--end::Input group-->
-                    <!--begin::Input group-->
-                    <!-- <div class="mb-10 fv-row">
+                            <!--end::Input group-->
+                            <!--begin::Input group-->
+                            <!-- <div class="mb-10 fv-row">
                                     <label class="required form-label">Barcode</label>
                                     <input type="text" name="sku" class="form-control mb-2" placeholder="Barcode Number" value="45874521458" />
                                     <div class="text-muted fs-7">Enter the product barcode number.</div>
                                 </div> -->
-                    <!--end::Input group-->
-                    <!--begin::Input group-->
-                    <div class="mb-5 fv-row">
-                        <!--begin::Label-->
-                        <label class=" form-label mb-5">Складoве</label>
-                        <!--end::Label-->
-                        <!--begin::Input-->
-                        @foreach($warehouses as $warehouse)
-                        <div class="d-flex gap-3">
-                            <input type="text" class="form-control mb-2" disabled value="{{$warehouse->name}}">
-                            <input type="number" name="warehouse[{{$warehouse->name}}]" class="form-control mb-2" placeholder="Количество" value="{{old('warehouse.' . $warehouse->name )}}" />
-                        </div>
-                        @endforeach
-                    </div>
-                </div>
-
-                <!--begin::Card body-->
-                <div class="card-body pt-0">
-                    <!--begin::Tax-->
-                    <div class="d-flex flex-wrap gap-5">
-                        <!--begin::Input group-->
-                        <div class="fv-row flex-md-root">
-                            <!--begin::Label-->
-                            <label class="required form-label">Цена</label>
-                            <!--end::Label-->
-                            <!--begin::Input-->
-                            <input type="text" name="b2b_price" class="form-control mb-2" placeholder="Product price" value="{{ old('b2b_price') }}" />
-                            <!--end::Input-->
-                        </div>
-                        <!--end::Input group-->
-                        <!--begin::Input group-->
-                        <div class="fv-row flex-md-root">
-                            <!--begin::Label-->
-                            <label class="form-label">Промоция</label>
-                            <!--end::Label-->
-                            <!--begin::Input-->
-                            <input type="text" name="b2b_promo" class="form-control mb-2" value="{{ old('b2b_promo') }}" />
-                            <!--end::Input-->
-                        </div>
-                        <!--end::Input group-->
-                        <!--begin::Input group-->
-                        <div class="fv-row flex-md-root">
-                            <!--begin::Label-->
-                            <label class="form-label">От</label>
-                            <!--end::Label-->
-                            <!--begin::Input-->
-                            <input type="text" name="sdate" class="form-control mb-2 datepicker" value="{{old('sdate')}}" id="kt_daterangepicker_3" />
-                            <!--end::Input-->
-                        </div>
-                        <!--end::Input group-->
-                        <!--begin::Input group-->
-                        <div class="fv-row flex-md-root">
-                            <!--begin::Label-->
-                            <label class="form-label">До</label>
-                            <!--end::Label-->
-                            <!--begin::Input-->
-                            <input type="text" name="edate" class="form-control mb-2 datepicker" value="{{ old('edate')}}" id="kt_daterangepicker_4" />
-                            <!--end::Input-->
-                        </div>
-                        <!--end::Input group-->
-                    </div>
-                    <!--end:Tax-->
-                </div>
-                <!--end::Card header-->
-            </div>
-            <!--end::Inventory-->
-            <!--begin::Variations-->
-
-            <!--end::Variations-->
-            <!--begin::Media-->
-            <div class="card card-flush py-4">
-                <!--begin::Card header-->
-                <div class="card-header">
-                    <div class="card-title">
-                        <h2>Снимки</h2>
-                    </div>
-                </div>
-                <!--end::Card header-->
-                <!--begin::Card body-->
-                <div class="card-body pt-0">
-                    <!--begin::Input group-->
-                    <div class="fv-row mb-2">
-                        <!--begin::Dropzone-->
-                        <div class="dropzone" id="kt_ecommerce_add_product_media">
-                            <!--begin::Message-->
-                            <div class="dz-message needsclick">
-                                <!--begin::Icon-->
-                                <i class="bi bi-file-earmark-arrow-up text-primary fs-3x"></i>
-                                <!--end::Icon-->
-                                <!--begin::Info-->
-                                <div class="ms-4">
-                                    <h3 class="fs-5 fw-bolder text-gray-900 mb-1">Пуснете снимките тук.</h3>
-                                    <span class="fs-7 fw-bold text-gray-400">Можете да качите до 10 снимки.</span>
+                            <!--end::Input group-->
+                            <!--begin::Input group-->
+                            <div class="mb-5 fv-row">
+                                <!--begin::Label-->
+                                <label class=" form-label mb-5">Складoве</label>
+                                <!--end::Label-->
+                                <!--begin::Input-->
+                                @foreach($warehouses as $warehouse)
+                                <div class="d-flex gap-3">
+                                    <input type="text" class="form-control mb-2" disabled value="{{$warehouse->name}}">
+                                    <input type="number" name="warehouse[{{$warehouse->name}}]" class="form-control mb-2" placeholder="Количество" value="{{old('warehouse.' . $warehouse->name )}}" />
                                 </div>
-                                <!--end::Info-->
+                                @endforeach
                             </div>
                         </div>
-                        <!--end::Dropzone-->
-                    </div>
-                    <!--end::Input group-->
-                    <!--begin::Description-->
-                    <div class="text-muted fs-7">Качете снимки на продукта.</div>
-                    <!--end::Description-->
-                </div>
-                <!--end::Card header-->
-            </div>
-            <!--end::Media-->
 
-            <div class="card card-flush py-4">
-                <div class="card-header">
-                    <div class="card-title">
-                        <h2>Marketplace мрежа</h2>
-                    </div>
-                </div>
-
-                <div class="card-body pt-0">
-                    <!--begin::Tax-->
-                    <div class="d-flex flex-wrap gap-5">
-                        <!--begin::Input group-->
-
-                        <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
-                            <input name="olx" class="form-check-input" type="checkbox" value="{{old('olx')}}" />
-                            <label class="form-check-label">Публикувай в OLX</label>
+                        <!--begin::Card body-->
+                        <div class="card-body pt-0">
+                            <!--begin::Tax-->
+                            <div class="d-flex flex-wrap gap-5">
+                                <!--begin::Input group-->
+                                <div class="fv-row flex-md-root">
+                                    <!--begin::Label-->
+                                    <label class="required form-label">Цена</label>
+                                    <!--end::Label-->
+                                    <!--begin::Input-->
+                                    <input type="text" name="b2b_price" class="form-control mb-2" placeholder="Product price" value="{{ old('b2b_price') }}" />
+                                    <!--end::Input-->
+                                </div>
+                                <!--end::Input group-->
+                                <!--begin::Input group-->
+                                <div class="fv-row flex-md-root">
+                                    <!--begin::Label-->
+                                    <label class="form-label">Промоция</label>
+                                    <!--end::Label-->
+                                    <!--begin::Input-->
+                                    <input type="text" name="b2b_promo" class="form-control mb-2" value="{{ old('b2b_promo') }}" />
+                                    <!--end::Input-->
+                                </div>
+                                <!--end::Input group-->
+                                <!--begin::Input group-->
+                                <div class="fv-row flex-md-root">
+                                    <!--begin::Label-->
+                                    <label class="form-label">От</label>
+                                    <!--end::Label-->
+                                    <!--begin::Input-->
+                                    <input type="text" name="sdate" class="form-control mb-2 datepicker" value="{{old('sdate')}}" id="kt_daterangepicker_3" />
+                                    <!--end::Input-->
+                                </div>
+                                <!--end::Input group-->
+                                <!--begin::Input group-->
+                                <div class="fv-row flex-md-root">
+                                    <!--begin::Label-->
+                                    <label class="form-label">До</label>
+                                    <!--end::Label-->
+                                    <!--begin::Input-->
+                                    <input type="text" name="edate" class="form-control mb-2 datepicker" value="{{ old('edate')}}" id="kt_daterangepicker_4" />
+                                    <!--end::Input-->
+                                </div>
+                                <!--end::Input group-->
+                            </div>
+                            <!--end:Tax-->
                         </div>
-                        <!--end::Input group-->
-                        <!--begin::Input group-->
-                        <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
-                            <input name="emag" class="form-check-input" type="checkbox" value="{{old('emag')}}" />
-                            <label class="form-check-label">Публикувай в eMag</label>
-                        </div>
-                        <!--end::Input group-->
-                        <!--begin::Input group-->
-                        <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
-                            <input name="bazar" class="form-check-input" type="checkbox" value="{{old('bazar')}}" />
-                            <label class="form-check-label">Публикувай в Pazaruvaj.com</label>
-                        </div>
-                        <!--end::Input group-->
+                        <!--end::Card header-->
                     </div>
-                    <!--end:Tax-->
-                </div>
-            </div>
+                    <!--end::Inventory-->
+                    <!--begin::Variations-->
 
-        </div>
-    </div>
-
-    <div class="tab-pane fade show active" id="kt_ecommerce_add_product_variations" role="tab-panel">
-        <div class="d-flex flex-column gap-7 gap-lg-10">
-            <div class="card card-flush py-4 mb-5">
-                <!--begin::Card header-->
-                <div class="card-header">
-                    <div class="card-title">
-                        <h2>Цвят</h2>
-                    </div>
-                </div>
-
-                <div class="card-body pt-0">
-                    <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
-                        <div id="kt_ecommerce_add_product_color">
-                            <div class="form-group">
-                                <div data-repeater-list="kt_ecommerce_add_product_color" class="d-flex flex-column gap-3">
-                                    <div data-repeater-item="color" class="form-group d-flex flex-wrap gap-5">
-                                        <!--begin::Select2-->
-                                        <div class="w-80 w-md-120px" style="width: 200px;">
-                                            <select class="form-select" name="color_id[]" data-control="select2" data-placeholder="Изберете цвят" data-kt-ecommerce-catalog-add-product="product_option">
-                                                <option></option>
-                                                @foreach(App\Models\ItemVariationType::where('type', 'color')->get() as $color)
-                                                <option value="{{$color->id}}">{{$color->name}}</option>
-                                                @endforeach
-                                            </select>
+                    <!--end::Variations-->
+                    <!--begin::Media-->
+                    <div class="card card-flush py-4">
+                        <!--begin::Card header-->
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h2>Снимки</h2>
+                            </div>
+                        </div>
+                        <!--end::Card header-->
+                        <!--begin::Card body-->
+                        <div class="card-body pt-0">
+                            <!--begin::Input group-->
+                            <div class="fv-row mb-2">
+                                <!--begin::Dropzone-->
+                                <div class="dropzone" id="kt_ecommerce_add_product_media">
+                                    <!--begin::Message-->
+                                    <div class="dz-message needsclick">
+                                        <!--begin::Icon-->
+                                        <i class="bi bi-file-earmark-arrow-up text-primary fs-3x"></i>
+                                        <!--end::Icon-->
+                                        <!--begin::Info-->
+                                        <div class="ms-4">
+                                            <h3 class="fs-5 fw-bolder text-gray-900 mb-1">Пуснете снимките тук.</h3>
+                                            <span class="fs-7 fw-bold text-gray-400">Можете да качите до 10 снимки.</span>
                                         </div>
-                                        <input type="number" step='1' class="form-control mw-100 w-150px" name="color_quantity[]" placeholder="Количество" />
-                                        <input type="number" step='0.01' class="form-control mw-100 w-150px" name="color_price[]" placeholder="Оскъпяване (лв.)" />
+                                        <!--end::Info-->
+                                    </div>
+                                </div>
+                                <!--end::Dropzone-->
+                            </div>
+                            <!--end::Input group-->
+                            <!--begin::Description-->
+                            <div class="text-muted fs-7">Качете снимки на продукта.</div>
+                            <!--end::Description-->
+                        </div>
+                        <!--end::Card header-->
+                    </div>
+                    <!--end::Media-->
+
+                    <div class="card card-flush py-4">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h2>Marketplace мрежа</h2>
+                            </div>
+                        </div>
+
+                        <div class="card-body pt-0">
+                            <!--begin::Tax-->
+                            <div class="d-flex flex-wrap gap-5">
+                                <!--begin::Input group-->
+
+                                <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
+                                    <input name="olx" class="form-check-input" type="checkbox" value="{{old('olx')}}" />
+                                    <label class="form-check-label">Публикувай в OLX</label>
+                                </div>
+                                <!--end::Input group-->
+                                <!--begin::Input group-->
+                                <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
+                                    <input name="emag" class="form-check-input" type="checkbox" value="{{old('emag')}}" />
+                                    <label class="form-check-label">Публикувай в eMag</label>
+                                </div>
+                                <!--end::Input group-->
+                                <!--begin::Input group-->
+                                <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
+                                    <input name="bazar" class="form-check-input" type="checkbox" value="{{old('bazar')}}" />
+                                    <label class="form-check-label">Публикувай в Pazaruvaj.com</label>
+                                </div>
+                                <!--end::Input group-->
+                            </div>
+                            <!--end:Tax-->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="tab-pane fade show active mb-5" id="kt_ecommerce_add_product_variations" role="tab-panel">
+                <div class="d-flex flex-column gap-7 gap-lg-10">
+                    <div class="card card-flush py-4 mb-5">
+                        <!--begin::Card header-->
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h2>Цвят</h2>
+                            </div>
+                        </div>
+
+                        <div class="card-body pt-0">
+                            <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
+                                <div id="kt_ecommerce_add_product_color">
+                                    <div class="form-group">
+                                        <div data-repeater-list="kt_ecommerce_add_product_color" class="d-flex flex-column gap-3">
+                                            <div data-repeater-item="color" class="form-group d-flex flex-wrap gap-5">
+                                                <!--begin::Select2-->
+                                                <div class="w-80 w-md-120px" style="width: 200px;">
+                                                    <select class="form-select" name="color_id[]" data-control="select2" data-placeholder="Изберете цвят" data-kt-ecommerce-catalog-add-product="product_option">
+                                                        <option></option>
+                                                        @foreach(App\Models\ItemVariationType::where('type', 'color')->get() as $color)
+                                                        <option value="{{$color->id}}">{{$color->name}}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <input type="number" step='1' class="form-control mw-100 w-150px" name="color_quantity[]" placeholder="Количество" />
+                                                <input type="number" step='0.01' class="form-control mw-100 w-150px" name="color_price[]" placeholder="Оскъпяване (лв.)" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group mt-5">
+                                        <button type="button" class="btn btn-primary" id="dynamic-add-color" data-repeater-create="" class="btn btn-sm btn-light-primary">
+                                            <span class="svg-icon svg-icon-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                                    <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                                </svg>
+                                            </span>
+                                            Добави цвят
+                                        </button>
+                                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_1"> <!--begin::Svg Icon | path: icons/duotune/arrows/arr087.svg-->
+                                            <span class="svg-icon svg-icon-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                                    <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                                </svg>
+                                            </span>
+                                            Създай нов цвят
+                                        </button>
+
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group mt-5">
-                                <button type="button" class="btn btn-primary" id="dynamic-add-color" data-repeater-create="" class="btn btn-sm btn-light-primary">
-                                    <span class="svg-icon svg-icon-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                            <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
-                                            <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
-                                        </svg>
-                                    </span>
-                                    Добави цвят
-                                </button>
-                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_1"> <!--begin::Svg Icon | path: icons/duotune/arrows/arr087.svg-->
-                                    <span class="svg-icon svg-icon-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                            <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
-                                            <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
-                                        </svg>
-                                    </span>
-                                    Създай нов цвят
-                                </button>
-
-                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="card card-flush py-4 mb-5">
-        <div class="card-header">
-            <div class="card-title">
-                <h2>Размери</h2>
-            </div>
-        </div>
-        <div class="card-body pt-0 mb-5">
-            <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
-                <div id="kt_ecommerce_add_product_size">
-                    <div class="form-group">
-                        <div data-repeater-list="kt_ecommerce_add_product_size" class="d-flex flex-column gap-3">
-                            <div data-repeater-item="size" class="form-group d-flex flex-wrap gap-5">
-                                <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" />
-                                <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" />
-                                <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" />
-                                <div class="form-check form-check-custom form-check-solid">
-                                    <input class="form-check-input" type="checkbox" name="size_filter[]" value=0 />
-                                    <label class="form-check-label" for="flexCheckDefault">
-                                        Само филтър
-                                    </label>
+
+                <div class="card card-flush py-4 mb-5">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Размери</h2>
+                        </div>
+                    </div>
+                    <div class="card-body pt-0 mb-5">
+                        <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
+                            <div id="kt_ecommerce_add_product_size">
+                                <div class="form-group">
+                                    <div data-repeater-list="kt_ecommerce_add_product_size" class="d-flex flex-column gap-3">
+                                        <div data-repeater-item="size" class="form-group d-flex flex-wrap gap-5">
+                                            <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" />
+                                            <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" />
+                                            <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" />
+                                            <div class="form-check form-check-custom form-check-solid">
+                                                <input class="form-check-input" type="checkbox" name="size_filter[]" value=0 />
+                                                <label class="form-check-label" for="flexCheckDefault">
+                                                    Само филтър
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group mt-5">
+                                    <button type="button" class="btn btn-primary" id="dynamic-add-size" data-repeater-create="size" class="btn btn-sm btn-light-primary">
+                                        <span class="svg-icon svg-icon-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                                <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                            </svg>
+                                        </span>
+                                        Добави размер
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="form-group mt-5">
-                        <button type="button" class="btn btn-primary" id="dynamic-add-size" data-repeater-create="size" class="btn btn-sm btn-light-primary">
-                            <span class="svg-icon svg-icon-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
-                                    <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
-                                </svg>
-                            </span>
-                            Добави размер
-                        </button>
-                    </div>
                 </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="card card-flush py-4">
-        <div class="card-header">
-            <div class="card-title">
-                <h2>Разновидности</h2>
-            </div>
-        </div>
-        <div class="card-body pt-0">
-            <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
-                <div id="kt_ecommerce_add_product_custom">
-                    <div class="form-group">
-                        <div data-repeater-list="kt_ecommerce_add_product_custom" class="d-flex flex-column gap-3">
-                            <div data-repeater-item="custom" class="form-group d-flex flex-wrap gap-5">
-                                <input type="text" class="form-control mw-100 w-150px" name="custom_name[]" placeholder="Наименование" />
-                                <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" />
-                                <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)" />
-                                <div class="form-check form-check-custom form-check-solid">
-                                    <input class="form-check-input" type="checkbox" name="custom_filter[]" value=0 />
-                                    <label class="form-check-label" for="flexCheckDefault">
-                                        Само филтър
-                                    </label>
+                <div class="card card-flush py-4">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Разновидности</h2>
+                        </div>
+                    </div>
+                    <div class="card-body pt-0">
+                        <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
+                            <div id="kt_ecommerce_add_product_custom">
+                                <div class="form-group">
+                                    <div data-repeater-list="kt_ecommerce_add_product_custom" class="d-flex flex-column gap-3">
+                                        <div data-repeater-item="custom" class="form-group d-flex flex-wrap gap-5">
+                                            <input type="text" class="form-control mw-100 w-150px" name="custom_name[]" placeholder="Наименование" />
+                                            <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" />
+                                            <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)" />
+                                            <div class="form-check form-check-custom form-check-solid">
+                                                <input class="form-check-input" type="checkbox" name="custom_filter[]" value=0 />
+                                                <label class="form-check-label" for="flexCheckDefault">
+                                                    Само филтър
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group mt-5">
+                                    <button type="button" class="btn btn-primary" id="dynamic-add-custom" data-repeater-create="custom" class="btn btn-sm btn-light-primary">
+                                        <span class="svg-icon svg-icon-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                                <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                            </svg>
+                                        </span>
+                                        Добави разновидност
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="form-group mt-5">
-                        <button type="button" class="btn btn-primary" id="dynamic-add-custom" data-repeater-create="custom" class="btn btn-sm btn-light-primary">
-                            <span class="svg-icon svg-icon-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
-                                    <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
-                                </svg>
-                            </span>
-                            Добави разновидност
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>
     </div>
-    </div>
+    <!--end::Tab pane-->
+    <!--begin::Tab pane-->
+
     <div class="d-flex justify-content-end">
         <a href="{{ url()->previous() }}" id="kt_ecommerce_add_product_cancel" class="btn btn-light me-5">Назад</a>
         <button type="submit" id="kt_ecommerce_add_product_submit" class="btn btn-primary">
@@ -804,6 +798,8 @@
 @push('scripts')
 <script src="https://cdn.tiny.cloud/1/u692bc9bnhbjp96x7k5ix4vsf1fw6nvy9zawe31ommj61dxy/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
 <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
 
 <script>
     function colorFormSubmit() {
@@ -892,8 +888,7 @@
 </script>
 
 <script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
- 
+
 <script>
     Dropzone.autoDiscover = false; // Disable auto-initialization
 

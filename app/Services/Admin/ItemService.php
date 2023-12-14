@@ -46,9 +46,12 @@ class ItemService
     }
     public function update(array $data, Item $item)
     {
+        $item->visibility = $data['visibility'];
         $item->status = $data['status'];
         $item->manufacturer = $data['manufacturer'];
-        $item->published = $data['published'];
+        $item->published = $data['published'] ?? 0;
+        $item->hide_price_when_out_of_stock = $data['stock_hide'] ?? 0;
+        $item->status_delivery_on_request = $data['delivery_on_request'] ?? 0;
         $item->name = $data['product_name'];
         $item->url = $data['url'];
         $item->code = $data['code'];
@@ -67,7 +70,7 @@ class ItemService
         $item->promo = $data['promo'];
         $item->fdate = $this->getFormatedDate($data['fdate']);
         $item->tdate = $this->getFormatedDate($data['tdate']);
-
+        $item->up = now()->getTimestamp();
         $item->save();
         $this->setMarketplace($data, $item);
 
@@ -111,9 +114,9 @@ class ItemService
 
     private function getLabel($data, $item){
         $arr = [];
-        array_push($arr, $data['background']);
-        array_push($arr, $data['color']);
-        array_push($arr, $data['label']);
+        $arr['background'] =  $data['background'];
+        $arr['color']  = $data['color'];
+        $arr['text' ] = $data['label'];
         return serialize($arr);
     }
 

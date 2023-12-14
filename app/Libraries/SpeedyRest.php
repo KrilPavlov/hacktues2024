@@ -21,6 +21,17 @@ class SpeedyRest
         $this->countryId = 100;
     }
 
+    public function streets($name, $siteId)
+    {
+        $response = Http::post($this->base_url.'/location/street', [
+            'userName' => $this->user,
+            'password' => $this->pass,
+            'siteId' => intval($siteId),
+            'name' => $name,
+        ]);
+
+        return $response->json()['sites'];
+    }
     public function cities($query, $region = null)
     {
         $response = Http::post($this->base_url.'/location/site', [
@@ -34,16 +45,16 @@ class SpeedyRest
         return $response->json()['sites'];
     }
 
-    public function getOffices($search = '')
+    public function getOffices($search = '', $city)
     {
         $url = $this->base_url.'/location/office';
 
         $response = Http::post($url, [
             'userName' => $this->user,
             'password' => $this->pass,
-            'name' => $search
+            'name' => $search,
+            'siteName ' => $city 
         ]);
-
         return $response->json()['offices'];
     }
 

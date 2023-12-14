@@ -9,7 +9,6 @@
 
 @section('content')
 <div class="content d-flex flex-column flex-column-fluid" id="delivery_vue">
-    <h1>@{{product}}</h1>
     <!--begin::Post-->
     <div class="post d-flex flex-column-fluid" id="kt_post">
         <!--begin::Container-->
@@ -134,9 +133,13 @@
 
 <script>
     let datatable, datatable2;
-    let selected_city = null;
     $(document).ready(function() {
-       
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
         ///                 Items thats are already in the order        ///
         datatable = initDatatable();
 
@@ -306,23 +309,6 @@
     }
 </script>
 
-
-<!-- <script>
-    function deliverySelect(selectedValue) {
-        document.getElementById('address').classList.add("d-none");
-        document.getElementById('office').classList.add("d-none");
-        document.getElementById('delivery').classList.add("d-none");
-
-        if (selectedValue == 6 || selectedValue == 7) {
-            document.getElementById('office').classList.remove("d-none");
-        }
-        if (selectedValue == 8 || selectedValue == 9) {
-            document.getElementById('delivery').classList.remove("d-none");
-            document.getElementById('address').classList.remove("d-none");
-
-        }
-    }
-</script> -->
 @endpush
 
 

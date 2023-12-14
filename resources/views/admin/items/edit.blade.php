@@ -2,6 +2,8 @@
 
 @push('styles')
     <link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" />
+
 @endpush
 
 @section('title', 'Продукти')
@@ -9,33 +11,46 @@
 
 @section('content')
     <!--begin::Form-->
-    <form method="POST" action="{{ route('admin.products.update', $item->id) }}" id="kt_ecommerce_add_product_form" class="form d-flex flex-column flex-lg-row">
+    <form method="POST" action="{{ route('admin.products.update', $item) }}" id="kt_ecommerce_add_product_form" class="form d-flex flex-column flex-lg-row">
         @csrf
         @method('PUT')
         <!--begin::Aside column-->
         <div class="d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10">
             <!--begin::Status-->
-            <div class="card card-flush py-4">
+            <div class="card card-flush py-4" >
                 <!--begin::Card header-->
                 <div class="card-header">
                     <!--begin::Card title-->
                     <div class="card-title">
                         <h2>Статус</h2>
                     </div>
-                    <!--end::Card title-->
-                    <!--begin::Card toolbar-->
-                    <div class="card-toolbar">
-                        <div class="rounded-circle bg-success w-15px h-15px" id="kt_ecommerce_add_product_status"></div>
+                </div>
+                <!--end::Card header-->
+                <!--begin::Card body-->
+                <div class="card-body pt-0" >
+                    <select class="form-select mb-2"  name="status">
+                        @foreach($statuses as $key => $value)
+                            <option value="{{ $key }}" {{ $item->status == $key ? 'selected' : '' }}>{{ $value }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <!--end::Card body-->
+            </div>
+            <div class="card card-flush py-4">
+                <!--begin::Card header-->
+                <div class="card-header">
+                    <!--begin::Card title-->
+                    <div class="card-title">
+                        <h2>Видимост</h2>
                     </div>
-                    <!--begin::Card toolbar-->
                 </div>
                 <!--end::Card header-->
                 <!--begin::Card body-->
                 <div class="card-body pt-0">
-                    <select class="form-select mb-2" name="status">
-                        @foreach($statuses as $key => $value)
-                            <option value="{{ $key }}" {{ $item->status == $key ? 'selected' : '' }}>{{ $value }}</option>
-                        @endforeach
+                    <select class="form-select mb-2" name="visibility">
+                        <option value="0" {{$item->visibility == 0 ? 'selected' : ''}}>Всички</option>
+                        <option value="1" {{$item->visibility == 1 ? 'selected' : ''}}>MaxAuto24</option>
+                        <option value="2" {{$item->visibility == 2 ? 'selected' : ''}}>B2B</option>
                     </select>
                 </div>
                 <!--end::Card body-->
@@ -54,26 +69,18 @@
                 <!--end::Card header-->
                 <!--begin::Card body-->
                 <div class="card-body pt-0">
-   {{--             <label class="form-label">Съвместимост</label>
-                <select class="form-select mb-2" name="type[]" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
-                    <option></option>
-                    @foreach($types as $type)
-                        <option value="{{ $type->id }}">{{ $type->name }}</option>
-                    @endforeach
-                </select>   
-    --}}
                     <label class="required form-label">Категории</label>
-                    <select class="form-select mb-2" name="category[]" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
+                    <select class="form-select mb-2" name="category[]" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple" required>
                         <option></option>
                         @foreach($categories as $category)
-                            <option value="{{ $category->id }}">{{$category->typeRelation->name}} -> {{ $category->name }}</option>
+                            <option value="{{ $category->id }}"  {{ in_array($category->id, $item_categories_id) ? 'selected' : '' }}>{{$category->typeRelation->name}} -> {{ $category->name }}</option>
                         @endforeach
                     </select>
-                    <label class="required form-label">Производител</label>
+                    <label class="form-label">Производител</label>
                     <select class="form-select mb-2" name="manufacturer" data-control="select2" data-placeholder="Select an option" data-allow-clear="true">
                         <option></option>
                         @foreach($brands as $brand)
-                        <option value="{{ $brand->id }}">{{ $brand->name }}</option>
+                        <option value="{{ $brand->id }}" {{$brand->id == $item->manufacturer ? 'selected' : ''}}>{{ $brand->name }}</option>
                         @endforeach
                     </select>
 
@@ -88,10 +95,10 @@
                         <h2>Свързани продукти</h2>
                     </div>
                     <label class="form-label">Продукти</label>
-                    <select class="form-select mb-2" name="connected_items[]" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
-                        <option></option>
-                        @foreach($items as $item)
-                            <option value="{{ $item->id }}"> {{ $item->name }}</option>
+                    <input type="hidden" id="productRelated" value="{{$item_related}}">
+                    <select class="form-select mb-2 js-data-example-ajax" multiple="multiple" name="connected_items[]">
+                        @foreach($item_related as $related)
+                            <option value ="{{$related->id}}" selected>{{$related->name}}</option>
                         @endforeach
                     </select>
                 </div>
@@ -131,6 +138,10 @@
                 <li class="nav-item">
                     <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_add_product_advanced">B2B</a>
                 </li>
+
+                <li class="nav-item">
+                <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_add_product_variations">Разновидности</a>
+            </li>
                 <!--end:::Tab item-->
                 <!--begin:::Tab item-->
             </ul>
@@ -269,7 +280,7 @@
                                 <!--begin::Input group-->
                                 <div class="fv-row mb-2">
                                     <!--begin::Dropzone-->
-                                    <div class="dropzone" id="kt_ecommerce_add_product_media">
+                                    <div class="dropzone" id="product_media" data-route="{{ route('admin.store.dropzone') }}">
                                         <!--begin::Message-->
                                         <div class="dz-message needsclick">
                                             <!--begin::Icon-->
@@ -293,6 +304,51 @@
                             <!--end::Card header-->
                         </div>
                         <!--end::Media-->
+
+                        @if (isset($item) && $item->media->count())
+        <div class="table-responsive">
+            <table class="table table-striped gy-7 gs-7">
+                <thead>
+                    <tr class="fw-bold fs-6 text-gray-800 border-bottom border-gray-200">
+                        <th>Снимка</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($item->media as $image)
+                        <tr id="image-{{ $image->id }}">
+                            <td>
+                                <img src="{{ $image->getImagePath() }}" width="100">
+                            </td>
+                            <td>
+                                <button type="button" id="kt_docs_sweetalert_basic_{{ $image->id }}"
+                                    class="btn btn-icon btn-sm btn-danger image-delete-btn"
+                                    data-route="{{ route('admin.delete.media', $image) }}"
+                                    data-div-id="image-{{ $image->id }}">
+                                    <!--begin::Svg Icon | path: assets/media/icons/duotune/general/gen027.svg-->
+                                    <span class="svg-icon svg-icon-5">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none">
+                                            <path
+                                                d="M5 9C5 8.44772 5.44772 8 6 8H18C18.5523 8 19 8.44772 19 9V18C19 19.6569 17.6569 21 16 21H8C6.34315 21 5 19.6569 5 18V9Z"
+                                                fill="black" />
+                                            <path opacity="0.5"
+                                                d="M5 5C5 4.44772 5.44772 4 6 4H18C18.5523 4 19 4.44772 19 5V5C19 5.55228 18.5523 6 18 6H6C5.44772 6 5 5.55228 5 5V5Z"
+                                                fill="black" />
+                                            <path opacity="0.5"
+                                                d="M9 4C9 3.44772 9.44772 3 10 3H14C14.5523 3 15 3.44772 15 4V4H9V4Z"
+                                                fill="black" />
+                                        </svg>
+                                    </span>
+                                    <!--end::Svg Icon-->
+                                </button>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
                         <!--begin::Pricing-->
                         <div class="card card-flush py-4">
                             <!--begin::Card header-->
@@ -378,7 +434,7 @@
                                     <div class="text-muted fs-7 mb-10">Въведете теглото на продукта в кг.</div>
                                     <!--end::Input group-->
                                     <!--begin::Input group-->
-                                    <div class="fv-row">
+                                    {{-- <div class="fv-row">
                                         <!--begin::Label-->
                                         <label class="form-label">Размери</label>
                                         <!--end::Label-->
@@ -392,7 +448,7 @@
                                         <!--begin::Description-->
                                         <div class="text-muted fs-7">Въведете размерите на продукта в см.</div>
                                         <!--end::Description-->
-                                    </div>
+                                    </div> --}}
                                     <!--end::Input group-->
                                 </div>
                                 <!--end::Shipping form-->
@@ -525,7 +581,7 @@
                         </div>
                         <!--end::Inventory-->
                         <!--begin::Variations-->
-                        <div class="card card-flush py-4">
+ {{--                       <div class="card card-flush py-4">
                             <!--begin::Card header-->
                             <div class="card-header">
                                 <div class="card-title">
@@ -563,7 +619,7 @@
                                                 </div>
                                             </div>
                                             <div class="additional-fields-color" style="display: none;">
-                                            <input type="color" id="favcolor" name="product_option_color[]" value="{{old('color') ?? $label['color']}}"><br><br>
+                                            <input type="color" id="favcolor" name="product_option_color[]" value="{{old('color') ?? $label['color'] ?? null}}"><br><br>
                                                     </div>
 
                                                     <div class="additional-fields-type" style="display: none;">
@@ -596,6 +652,7 @@
                             </div>
                             <!--end::Card header-->
                         </div>
+        --}}
                         <!--end::Variations-->
                         <!--begin::Media-->
                         <div class="card card-flush py-4">
@@ -672,8 +729,152 @@
                       
                     </div>
                 </div>
+
+                <div class="tab-pane fade show active mb-5" id="kt_ecommerce_add_product_variations" role="tab-panel">
+        <div class="d-flex flex-column gap-7 gap-lg-10">
+            <div class="card card-flush py-4 mb-5">
+                <!--begin::Card header-->
+                <div class="card-header">
+                    <div class="card-title">
+                        <h2>Цвят</h2>
+                    </div>
+                </div>
+
+                <div class="card-body pt-0">
+                    <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
+                        <div id="kt_ecommerce_add_product_color">
+                            <div class="form-group">
+                                <div data-repeater-list="kt_ecommerce_add_product_color" class="d-flex flex-column gap-3">
+                                    <div data-repeater-item="color" class="form-group d-flex flex-wrap gap-5">
+                                        <!--begin::Select2-->
+                                        <div class="w-80 w-md-120px" style="width: 200px;">
+                                            <select class="form-select" name="color_id[]" data-control="select2" data-placeholder="Изберете цвят" data-kt-ecommerce-catalog-add-product="product_option">
+                                                <option></option>
+                                                @foreach(App\Models\ItemVariationType::where('type', 'color')->get() as $color)
+                                                <option value="{{$color->id}}">{{$color->name}}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <input type="number" step='1' class="form-control mw-100 w-150px" name="color_quantity[]" placeholder="Количество" />
+                                        <input type="number" step='0.01' class="form-control mw-100 w-150px" name="color_price[]" placeholder="Оскъпяване (лв.)" />
+                                        <input type="color" id="favcolor" name="color_code[]"><br><br>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mt-5">
+                                <button type="button" class="btn btn-primary" id="dynamic-add-color" data-repeater-create="" class="btn btn-sm btn-light-primary">
+                                    <span class="svg-icon svg-icon-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                            <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                        </svg>
+                                    </span>
+                                    Добави цвят
+                                </button>
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_1"> <!--begin::Svg Icon | path: icons/duotune/arrows/arr087.svg-->
+                                    <span class="svg-icon svg-icon-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                            <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                        </svg>
+                                    </span>
+                                    Създай нов цвят
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card card-flush py-4 mb-5">
+            <div class="card-header">
+                <div class="card-title">
+                    <h2>Размери</h2>
+                </div>
+            </div>
+            <div class="card-body pt-0 mb-5">
+                <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
+                    <div id="kt_ecommerce_add_product_size">
+                        <div class="form-group">
+                            <div data-repeater-list="kt_ecommerce_add_product_size" class="d-flex flex-column gap-3">
+                                <div data-repeater-item="size" class="form-group d-flex flex-wrap gap-5">
+                                    <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" />
+                                    <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" />
+                                    <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" />
+                                    <div class="form-check form-check-custom form-check-solid">
+                                        <input class="form-check-input" type="checkbox" name="size_filter[]" value=0 />
+                                        <label class="form-check-label" for="flexCheckDefault">
+                                            Само филтър
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mt-5">
+                            <button type="button" class="btn btn-primary" id="dynamic-add-size" data-repeater-create="size" class="btn btn-sm btn-light-primary">
+                                <span class="svg-icon svg-icon-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                        <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                    </svg>
+                                </span>
+                                Добави размер
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-flush py-4">
+            <div class="card-header">
+                <div class="card-title">
+                    <h2>Разновидности</h2>
+                </div>
+            </div>
+            <div class="card-body pt-0">
+                <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
+                    <div id="kt_ecommerce_add_product_custom">
+                        <div class="form-group">
+                            <div data-repeater-list="kt_ecommerce_add_product_custom" class="d-flex flex-column gap-3">
+                                <div data-repeater-item="custom" class="form-group d-flex flex-wrap gap-5">
+                                    <input type="text" class="form-control mw-100 w-150px" name="custom_name[]" placeholder="Наименование" />
+                                    <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" />
+                                    <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)" />
+                                    <div class="form-check form-check-custom form-check-solid">
+                                        <input class="form-check-input" type="checkbox" name="custom_filter[]" value=0 />
+                                        <label class="form-check-label" for="flexCheckDefault">
+                                            Само филтър
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mt-5">
+                            <button type="button" class="btn btn-primary" id="dynamic-add-custom" data-repeater-create="custom" class="btn btn-sm btn-light-primary">
+                                <span class="svg-icon svg-icon-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                        <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                    </svg>
+                                </span>
+                                Добави разновидност
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+                
+                
                 <!--end::Tab pane-->
             </div>
+            
             <!--end::Tab content-->
             <div class="d-flex justify-content-end">
                 <!--begin::Button-->
@@ -690,12 +891,108 @@
         <!--end::Main column-->
     </form>
     <!--end::Form-->
+
+    <div class="modal fade" tabindex="-1" id="kt_modal_1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Създай нов цвят
+                    <!--begin::Close-->
+                    <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="svg-icon svg-icon-2x"></span>
+                    </div>
+                    <!--end::Close-->
+            </div>
+            <form name="color_form" id="color_form" method="POST" action="{{route('admin.store.color')}}">
+                @csrf
+                <div class="modal-body">
+                    <div class="form-group mb-5">
+                        <label for="exampleInputEmail1">Наименование на цвета</label>
+                        <input type="text" id="color_name" name="color_name" class="form-control" required="">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">Цвят</label>
+                        <input type="text" id="color_color" name="color_color" class="form-control" required="">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
+                    <button type="button" id="color_form_submit" onclick="colorFormSubmit()" class="btn btn-primary">Запази</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('scripts')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
     <script src="https://cdn.tiny.cloud/1/u692bc9bnhbjp96x7k5ix4vsf1fw6nvy9zawe31ommj61dxy/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+
     <script>
+
+function colorFormSubmit() {
+        const form = document.getElementById('color_form');
+        var formData = new FormData(form);
+        $.ajax({
+            url: form.getAttribute('action'),
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(data) {
+                document.querySelector('[data-bs-dismiss="modal"]').click();
+                Swal.fire("Успешно създадена.");
+            },
+            error: function(xhr) {
+                if (xhr.status === 422) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Грешка!',
+                        text: xhr.responseJSON.error
+                    });
+                } else {
+                    console.error(xhr);
+                }
+            }
+        });
+    }
+
+
         $(document).ready(function () {
+            var productsUrl = "{{ route('admin.getProducts.json') }}";
+        $('.js-data-example-ajax').select2({
+            ajax: {
+                url: productsUrl,
+                dataType: 'json',
+                delay: 100,
+                data: function(params) {
+                    return {
+                        q: params.term,
+                        page: params.page
+                    };
+                },
+                processResults: function(data, params) {
+                    var results = $.map(data, function(obj) {
+                        return {
+                            id: obj.id,
+                            text: obj.name
+                        };
+                    });
+
+                    return {
+                        results: results,
+                    };
+                },
+                cache: true
+            },
+            placeholder: 'Изберете продукти',
+            minimumInputLength: 3 // Минимален брой символи преди изпращане на заявка
+        });
+
             $('#date-published').flatpickr()
 
             tinymce.init({
@@ -720,6 +1017,87 @@
 
     <script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
     <script>
+
+Dropzone.autoDiscover = false; // Disable auto-initialization
+
+// Initialize Dropzone
+let productMediaDropzone = new Dropzone("#product_media", {
+    url: document.getElementById("product_media").getAttribute("data-route"),
+    maxFiles: 10, // Max number of files
+    maxFilesize: 5, // Max file size in MB
+    acceptedFiles: "image/*", // Accept only image files
+    dictDefaultMessage: "Пуснете снимките тук или кликнете за да изберете",
+    dictMaxFilesExceeded: "Можете да качите максимум 10 снимки.",
+    addRemoveLinks: true,
+    headers: {
+        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+    }
+});
+
+const imageDeleteButtons = document.querySelectorAll(".image-delete-btn");
+    imageDeleteButtons.forEach(function(button) {
+        button.addEventListener("click", function(e) {
+            e.preventDefault();
+
+            const route = button.getAttribute('data-route');
+            const divId = button.getAttribute('data-div-id');
+
+            Swal.fire({
+                text: "Сигурни ли сте, че искате да изтриете тази снимка?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Да",
+                cancelButtonText: "Не",
+                buttonsStyling: false,
+                customClass: {
+                    confirmButton: "btn btn-danger",
+                    cancelButton: "btn btn-secondary",
+                },
+            }).then(result => {
+                if (result.isConfirmed) {
+                    fetch(route, {
+                            method: 'DELETE',
+                            headers: {
+                                'X-CSRF-TOKEN': document.querySelector(
+                                    'meta[name="csrf-token"]').getAttribute('content')
+                            }
+                        })
+                        .then(response => {
+                            if (response.ok) {
+                                Swal.fire({
+                                    text: "Снимката е успешно изтрита.",
+                                    icon: "success",
+                                    buttonsStyling: false,
+                                    confirmButtonText: "Добре",
+                                    customClass: {
+                                        confirmButton: "btn btn-primary",
+                                    },
+                                });
+
+                                const row = document.getElementById(divId);
+                                console.log(row);
+                                if (row) {
+                                    row.remove();
+                                }
+                            } else {
+                                throw new Error('Грешка при изтриване на снимката.');
+                            }
+                        })
+                        .catch(error => {
+                            Swal.fire({
+                                text: "Възникна грешка при изтриването на снимката.",
+                                icon: "error",
+                                buttonsStyling: false,
+                                confirmButtonText: "Добре",
+                                customClass: {
+                                    confirmButton: "btn btn-primary",
+                                },
+                            });
+                        });
+                }
+            });
+        });
+    });
         $(document).ready(function() {
 
             ////  First date 
@@ -787,21 +1165,34 @@
         
     </script>
 
-<!-- Dinamicaly add new inputs -->
-    <script>
-        $(document).ready(function() {
-        var i = 0;
-        $('#dynamic-add').on('click', function(){
-            ++i;
-            var newItem = $('[data-repeater-item=""]:first').clone(true);
-            newItem.find('input[type="text"]').val(''); 
-            newItem.find('select').val('').trigger('change'); 
+!-- Dinamicaly add new inputs -->
+<script>
+    $(document).ready(function() {
+        const deleteBtn = '<button type="button" data-repeater-delete="" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">			<rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />			<rect x="8.46447" y="7.05029" width="12" height="2" rx="1" transform="rotate(45 8.46447 7.05029)" fill="black" />		</svg>	</span>    <!--end::Svg Icon--></button>';
+        $('#dynamic-add-color').on('click', function() {
+            var newItem = $('[data-repeater-item="color"]:first').clone(true);
+            newItem.find('input[type="text"]').val('');
+            newItem.find('input[type="number"]').val('');
+            newItem.find('select').select2();
             newItem.css('display', 'block');
-            if($('[data-repeater-list="kt_ecommerce_add_product_options"]').find('[data-repeater-item=""]').length > 0){
-                const deleteBtn = '<button type="button" data-repeater-delete="" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">			<rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />			<rect x="8.46447" y="7.05029" width="12" height="2" rx="1" transform="rotate(45 8.46447 7.05029)" fill="black" />		</svg>	</span>    <!--end::Svg Icon--></button>';
-                newItem.append(deleteBtn);
-            }
-            $('[data-repeater-list="kt_ecommerce_add_product_options"]').append(newItem);
+            newItem.append(deleteBtn);
+            $('[data-repeater-list="kt_ecommerce_add_product_color"]').append(newItem);
+        })
+        $('#dynamic-add-size').on('click', function() {
+            var newItem = $('[data-repeater-item="size"]:first').clone(true);
+            newItem.find('input[type="text"]').val('');
+            newItem.find('input[type="number"]').val('');
+            newItem.css('display', 'block');
+            newItem.append(deleteBtn);
+            $('[data-repeater-list="kt_ecommerce_add_product_size"]').append(newItem);
+        })
+        $('#dynamic-add-custom').on('click', function() {
+            var newItem = $('[data-repeater-item="custom"]:first').clone(true);
+            newItem.find('input[type="text"]').val('');
+            newItem.find('input[type="number"]').val('');
+            newItem.css('display', 'block');
+            newItem.append(deleteBtn);
+            $('[data-repeater-list="kt_ecommerce_add_product_custom"]').append(newItem);
         })
 
         $(document).on('click', '[data-repeater-delete=""]', function() {
@@ -810,45 +1201,76 @@
             }
         });
 
-        $('[name="product_option_type[]"]').on('change', function() {
-            var parentForm = $(this).closest('.form-group');
-            clearAdditionalFields(parentForm);
+        $('input[name="new_size_name[]"]').on('input', function() {
+            const inputText = $(this).val();
+            const select2Input = $(this).siblings('select');
 
-            if ($(this).val() === 'color') {
-                const colorItem = $('.additional-fields-color').first().clone(true).show();
-                parentForm.append(colorItem);
-                appendDeleteBtn(parentForm);
-             } 
-            else if($(this).val() === 'new_type') {
-                const colorItem = $('.additional-fields-type').first().clone(true).show();
-                parentForm.append(colorItem);
-                appendDeleteBtn(parentForm);
-            } 
+            if (inputText.trim() !== '') {
+                // Задаване на въведения текст като стойност в Select2
+                select2Input.val(inputText).trigger('change');
+                console.log(select2Input.val());
+            }
         });
 
 
-        function clearAdditionalFields(parentForm){
+        $('#product_name').change(function(e) {
+            let title = $('#product_name').val();
+            $('#seo_title').val(title);
+            $.ajax({
+                url: "{{ route('admin.getSlug') }}",
+                method: "GET",
+                data: {
+                    title: title
+                },
+                success: function(data) {
+                    $('#url').val(data.slug);
+                }
+            });
+        });
+
+        tinyMCE.triggerSave();
+
+        $('#description').change(function(e) {
+            let description = $('#description').val();
+            console.log('description');
+            $.ajax({
+                url: "{{ route('admin.generateSeoDescription') }}",
+                method: "GET",
+                data: {
+                    description: description
+                },
+                success: function(data) {
+                    $('#seo_description').val(data.seod);
+                }
+            });
+        });
+
+
+
+
+        function clearAdditionalFields(parentForm) {
             var additionalFieldsType = parentForm.find('.additional-fields-type');
             var additionalFieldsColor = parentForm.find('.additional-fields-color');
 
-            if(additionalFieldsType.length > 0){
+            if (additionalFieldsType.length > 0) {
                 parentForm.find('.additional-fields-type').remove();
-            }
-            else if(additionalFieldsColor.length > 0){
+            } else if (additionalFieldsColor.length > 0) {
                 parentForm.find('.additional-fields-color').remove();
             }
         }
 
-        function appendDeleteBtn(parentForm){
-            const existingDeleteBtn = parentForm.find('[data-repeater-delete=""]');
-            if(existingDeleteBtn.length > 0){
+        function appendDeleteBtn(parentForm) {
+            const existingDeleteBtn = parentForm.find('[data-repeater-deletе]');
+            if (existingDeleteBtn.length > 0) {
                 parentForm.find('[data-repeater-delete=""]').remove();
             }
-            if($('[data-repeater-list="kt_ecommerce_add_product_options"]').find('[data-repeater-item=""]').length > 1){
+            if ($('[data-repeater-list="kt_ecommerce_add_product_color"]').find('[data-repeater-item=""]').length > 1) {
                 const deleteBtn = '<button type="button" data-repeater-delete="" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">			<rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />			<rect x="8.46447" y="7.05029" width="12" height="2" rx="1" transform="rotate(45 8.46447 7.05029)" fill="black" />		</svg>	</span>    <!--end::Svg Icon--></button>';
                 parentForm.append(deleteBtn);
             }
         }
     });
-    </script>
+</script>
+    
+    
 @endpush

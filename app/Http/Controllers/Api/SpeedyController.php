@@ -32,9 +32,13 @@ class SpeedyController extends Controller
         return SpeedySiteResource::collection($this->speedy->cities($request->q, $request->region));
     }
 
+    public function streets(Request $request) {
+        return $this->speedy->streets($request->siteId, $request->name);
+    }
+
     public function offices(Request $request)
     {
-        $offices = collect($this->speedy->getOffices($request->q));
+        $offices = collect($this->speedy->getOffices($request->q, $request->city ?? null));
 
         $offices = $offices->filter(function ($office) {
             return $office['type'] === "OFFICE";

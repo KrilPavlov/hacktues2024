@@ -58,4 +58,11 @@ trait Image
         } while ($is_exists);
         return $name;
     }
+
+    private function deleteStorageImages($storage) {
+        $files = Storage::disk($storage)->files();
+        foreach ($files as $file) {
+            Storage::disk($storage)->delete($file);
+        }
+    }
 }

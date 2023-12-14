@@ -20,6 +20,18 @@ class ItemMedia extends Model
     // Helper functions
     public function getBig()
     {
-        return asset('Images/Items/Big/'.$this->image);
+        return asset('Images/Items/Big/' . $this->image);
+    }
+
+    public function getImagePath()
+    {
+        return asset("Images/Items/$this->image");
+    }
+    public function deleteImage()
+    {
+        if (file_exists($this->getImagePath())) {
+            unlink($this->getImagePath());
+        }
+        return true;
     }
 }

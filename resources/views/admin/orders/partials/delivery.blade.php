@@ -22,7 +22,7 @@
             </select>
         </div>
         <div class="d-flex flex-column gap-5 gap-md-7">
-            <select class="form-select" name="delivery" v-model="delivery_method">
+            <select class="form-select" name="delivery" v-model="delivery_method" data-placeholder="Начин на доставка">
                 <optgroup label="С куриер">
                     <option value="office">Доставка до офис на куриер</option>
                     <option value="address">Доставка до адрес с куриер</option>
@@ -34,48 +34,46 @@
                     <option value="5">До склад Пловдив</option>
                 </optgroup>
             </select>
-            <!--begin::Title-->
 
-            <!--end::Title-->
+            <div class="fv-row" v-if="delivery_by_courier">
+                <!--begin::Label-->
+                <label class="required form-label">Куриер</label>
+                <!--end::Label-->
+                <!--begin::Select2-->
+                <select class="form-select mb-2" data-placeholder="Изберете куриер" name="courier" v-model="courier" id="courier">
+                    <option value="speedy">Спиди</option>
+                    <option value="econt">Еконт</option>
+                </select>
+            </div>
 
             <!--begin::Input group-->
-            <div v-if="delivery_method =='office'" class="d-flex flex-column flex-md-row gap-5">
+            <div class="d-flex flex-column flex-md-row gap-5" v-if="courier">
                 <div class="fv-row flex-row-fluid">
                     <!--begin::Label-->
-                    <label class="required form-label">Град</label>
-                    <select class="form-select select2" name="city" id="city" data-ajax-url="{{ route('speedy.cities') }}">>
+                    <label class="required form-label">Населено място</label>
+                    <select class="form-select" v-model="selected_city"name="city" id="city" data-placeholder="Изберете населено място">
                         <option></option>
-                        <option value="{{$states->first()->id}}">{{$states->first()->name}}</option>
                     </select>
                 </div>
             </div>
-            <div v-if="delivery_method =='address'" class="d-flex flex-column flex-md-row gap-5">
-                <div class="flex-row-fluid">
-                    <!--begin::Label-->
-                    <label class="required form-label">Населено място</label>
-                    <!--end::Label-->
-                    <!--begin::Input-->
-                    <input class="form-control" name="city" placeholder="" value="" />
-                    <!--end::Input-->
-                </div>
-                <div class="fv-row flex-row-fluid">
-                    <!--begin::Label-->
-                    <label class="required form-label">Пощенски код</label>
-                    <!--end::Label-->
-                    <!--begin::Input-->
-                    <input class="form-control" name="postcode" placeholder="" value="" />
-                    <!--end::Input-->
-                </div>
+
+            <div class="fv-row" v-if="selected_city && delivery_method == 'office'">
+                <!--begin::Label-->
+                <label class="required form-label">Офис</label>
+                <!--end::Label-->
+                <!--begin::Select2-->
+                <select class="form-select mb-2" data-placeholder="Изберете офис на куриер" name="courier_office" v-model="office" id="office">
+                </select>
             </div>
-            <!--end::Input group-->
-            <!--begin::Input group-->
-            <div id="address" class="d-none flex-column flex-md-row gap-5">
+
+
+            <div v-if="courier && delivery_method =='address'" class="d-flex flex-column flex-md-row gap-5">
                 <div class="fv-row flex-row-fluid">
                     <!--begin::Label-->
                     <label class="required form-label">Адрес</label>
                     <!--end::Label-->
                     <!--begin::Input-->
-                    <input class="form-control" name="address" placeholder="Въведете адрес на доставката" value="" />
+                    <input type="text" class="form-control" placeholder="Въведете ул. и номер" name="street">
                     <!--end::Input-->
                 </div>
             </div>
@@ -83,39 +81,3 @@
         <!--end::Card body-->
     </div>
     <!--end::Order details-->
-
-    @push('scripts')
-
-    <script>
-        $(document).ready(function() {
-            var speedy_city_url = "{{ route('speedy.cities') }}";
-            console.log($('select#city')); // Проверка за наличие на елемента
-
-            $('#city').select2({
-                placeholder: "Изберете град",
-                ajax: {
-                    url: speedy_city_url,
-                    type: "POST",
-                    delay: 250,
-                    processResults: function(response) {
-                        return {
-                            results: response.data
-                        };
-                    }
-                }
-            });
-
-            $('select#city').on('select2:select', function(e) {
-
-                console.log('OK');
-                selected_city = e.params.data.id
-            });
-
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                }
-            });
-        })
-    </script>
-    @endpush

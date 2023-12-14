@@ -143,7 +143,7 @@
                                         </select>
                                         <!-- <label for="state">Област *</label> -->
                                     </div>
-                                    <div v-if="is_delivery_speedy_to_address" class="form-group">
+                                    <div v-if="is_delivery_speedy_to_address" class="form-group"> 
                                         <input type="hidden" name="city" id="city-text" v-model="place">
                                         <input type="hidden" name="post_code" id="post-code" v-model="postCode">
                                         <select id="speedy-city" class="select2" v-model="city">

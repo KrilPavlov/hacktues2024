@@ -8,6 +8,8 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Item;
 use App\Http\Resources\Select\Item as ItemResource;
+use App\Models\ItemMedia;
+use App\Models\ItemRelated;
 use App\Models\ItemVariationType;
 use App\Models\Status;
 use App\Models\Type;
@@ -90,12 +92,12 @@ class ProductController extends Controller
                 $class = 'quantity-input';
 
                 return view('components.admin.datatables.input', compact("value", "route", "class"));
-            })/*->addColumn('actions', function(Item $item) {
+            })->addColumn('actions', function (Item $item) {
                 $deleteRoute = route('admin.products.destroy', $item->url);
                 $editRoute = route('admin.products.edit', $item->url);
-                $rowId = 'item-'.$item->id;
+                $rowId = 'item-' . $item->id;
                 return view('components.admin.datatables.actions', compact("editRoute", "deleteRoute", "rowId"));
-            })*/->toJson();
+            })->rawColumns(['actions'])->toJson();
     }
 
     public function index()
@@ -107,6 +109,7 @@ class ProductController extends Controller
 
     public function create()
     {
+        $this->deleteStorageImages("dropzone_images");
         $categories = Category::withoutGlobalScopes()->get();
         $manufacturers = Brand::all();
         $items = Item::all();
@@ -127,9 +130,10 @@ class ProductController extends Controller
 
     public function edit($item)
     {
+        $this->deleteStorageImages("dropzone_images");
+        $item = Item::where('url', $item)->first();
         $seo = Seo::where('type', 8)->where('value', 4)->first();
         $items = Item::all();
-        $item = Item::withoutGlobalScopes()->find($item);
         $statuses = [
             1 => 'В наличност',
             2 => 'На изчерпване',
@@ -139,11 +143,15 @@ class ProductController extends Controller
         $brands = Brand::all();
         $types = Type::all();
         $categories = Category::published()->get();
+        $item_categories_id = $item->categories->pluck('id')->toArray();
+        $item_related_is = ItemRelated::where('item', $item->id)->pluck('id')->toArray();
+        $item_related = Item::withoutGlobalScopes()->whereIn('id', $item_related_is)->get();
+
         $label = unserialize($item->label);
         $warehouses = Warehouse::all();
         $item_warehouses = unserialize($item->warehouse);
 
-        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "label", "warehouses", "item_warehouses", "items", "seo"));
+        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo"));
     }
 
     public function store(Request $request)
@@ -156,8 +164,10 @@ class ProductController extends Controller
 
     public function update(Request $request, $item)
     {
-        $item = Item::withoutGlobalScopes()->find($item);
+        $item = Item::withoutGlobalScopes()->where('url', $item)->first();
+        $this->storeProductImages($item);
         $this->itemService->update($request->all(), $item);
+        return redirect()->route('admin.products.index')->with('success',  'Промените бяха запазени.');
     }
 
     public function updatePrice(Request $request, $item)
@@ -248,12 +258,22 @@ class ProductController extends Controller
     public function getProducts(Request $request)
     {
         $searchTerm = $request->input('q');
-        $products = Item::when($searchTerm, function ($query, $searchTerm) {
+        $products = Item::withoutGlobalScopes()->when($searchTerm, function ($query, $searchTerm) {
             return $query->where('name', 'like', "%$searchTerm%");
         })
             ->orderByDesc('id')
             ->limit(10)
             ->get();
         return response()->json($products);
+    }
+
+    public function deleteMedia(ItemMedia $image)
+    {
+        //dd($image);
+        if (!$image->count() != 0) {
+            //$image->deleteImage();
+            $image->delete();
+            return response()->json(['success' => true]);
+        }
     }
 }

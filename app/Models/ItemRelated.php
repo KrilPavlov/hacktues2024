@@ -9,4 +9,6 @@ class ItemRelated extends Model
 {
     use HasFactory;
     protected $table = 'items_related';
+    public $timestamps = false;
+
 }
