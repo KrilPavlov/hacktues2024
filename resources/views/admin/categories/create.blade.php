@@ -36,7 +36,7 @@
                             <i class="bi bi-pencil-fill fs-7"></i>
                             <!--end::Icon-->
                             <!--begin::Inputs-->
-                            <input type="file" name="thumbnail" accept=".png, .jpg, .jpeg, .webp, " />                            <!--end::Inputs-->
+                            <input type="file" name="thumbnail" accept=".png, .jpg, .jpeg, .webp, " /> <!--end::Inputs-->
                         </label>
                         <!--end::Label-->
                         <!--begin::Cancel-->
@@ -257,17 +257,46 @@
                         <h2>Marketplace</h2>
                     </div>
                 </div>
-
-                <div class="card-body pt-0">
-                    <div class="mb-10">
-                        <label class="form-label">eMAG ID</label>
-                        <input type="text" class="form-control mb-2" name="emag_id" />
+                <div class="container">
+                    <div class="row">
+                        <!-- <div class="card-body pt-0"> -->
+                            <div class="col">
+                                <label class="form-label">eMAG ID</label>
+                                <input type="text" class="form-control mb-2" name="emag_id" />
+                            </div>
+                            <div class="col">
+                                <label class="form-label">eMAG атрибут</label>
+                                <input type="text" class="form-control mb-2" name="emag_attribute" />
+                            </div>
+                            <!--end::Input group-->
+                        <!-- </div> -->
                     </div>
-                    <div class="mb-10">
-                        <label class="form-label">Google ID</label>
-                        <input type="text" class="form-control mb-2" name="google_id" />
+                    <div class="row">
+                        <!-- <div class="card-body pt-0"> -->
+                            <div class="col">
+                                <label class="form-label">OLX ID</label>
+                                <input type="text" class="form-control mb-2" name="olx_id" />
+                            </div>
+                            <div class="col">
+                                <label class="form-label">OLX атрибут</label>
+                                <input type="text" class="form-control mb-2" name="olx_attribute" />
+                            </div>
+                            <div class="col">
+                                <label class="form-label">OLX код</label>
+                                <input type="text" class="form-control mb-2" name="olx_code" />
+                            </div>
+                            <!--end::Input group-->
+                        <!-- </div> -->
                     </div>
-                    <!--end::Input group-->
+                    <div class="row">
+                        <!-- <div class="card-body pt-0"> -->
+                            <div class="col">
+                                <label class="form-label">Google ID</label>
+                                <input type="text" class="form-control mb-2" name="emag_id" />
+                            </div>
+                            <!--end::Input group-->
+                        <!-- </div> -->
+                    </div>
                 </div>
                 <!--end::Card header-->
             </div>

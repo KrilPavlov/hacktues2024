@@ -59,7 +59,8 @@ class OrderController extends Controller
     public function edit(Order $order)
     {
         $states = State::all();
-        return view('admin.orders.edit', compact('order', 'states'));
+        $quantity = $order->itemsRelation()->count();
+        return view('admin.orders.edit', compact('order', 'states', 'quantity'));
     }
 
     public function createFromFastOrder(OrderFast $fast_order)
@@ -197,7 +198,7 @@ class OrderController extends Controller
     public function getEditDatatable(Request $request)
     {
         if ($request->filled('id')) {
-            $items = OrderItem::where('order', $request->id)->get();
+            $items = OrderItem::withoutGlobalScopes()->where('order', $request->id)->get();
 
             return DataTables::of($items)
                 ->addIndexColumn()
@@ -293,6 +294,7 @@ class OrderController extends Controller
 
     public function removeItemFromOrder(OrderItem $item)
     {
+
         if ($item) {
             $order = Order::where('id', $item->order)->first();
             $item->delete();
@@ -330,5 +332,19 @@ class OrderController extends Controller
     {
         $order->delete();
         return response()->json(['success' => true]);
+    }
+
+    public function getJsonOrderItems($order_number){
+        $order = Order::withoutGlobalScopes()->where('number', $order_number)->first();
+        if($order){
+            $items = $order->itemsRelation->map(function ($item) {
+                return [
+                    'item' => $item->item,
+                    'quantity' => $item->quantity,
+                    'price' => $item->price,
+                ];
+            });
+        }
+        return response()->json( $items);
     }
 }

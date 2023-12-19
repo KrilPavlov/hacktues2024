@@ -23,6 +23,8 @@
                         <div class="card-header">
                             <div class="card-title">
                                 <h2>Продукти в поръчка {{$order->number}}</h2>
+                                <input type="hidden" value="{{$order->number}}" id="order_number" data-getRoute="{{route('admin.orders.jsonItems', $order->number)}}">
+                                <input type="hidden" id="items_quantity"  v-model="items_quantity">
                             </div>
                         </div>
                         <!--end::Card header-->
@@ -36,7 +38,7 @@
                                     <!--end::Label-->
                                     <!--begin::Selected products-->
                                     <div class="table-responsive">
-                                        <table id="orders_table" class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4" data-id="{{$order->id}}">
+                                        <table id="orders_table" class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4" data-id="{{$order->id}}" data-route="{{route('data.orders.editDatatable')}}"> 
                                             <thead>
                                                 <tr class="fw-bolder text-muted">
                                                     <th>#</th>
@@ -57,7 +59,7 @@
                                         <span id="kt_ecommerce_edit_order_total_price">@if($order->free_delivery) Безплатна доставка @elseif($order->b2b_delivery_method) {{$order->getB2bDeliveryName}} @else {{$order->delivery_price}} лв. @endif</span>
                                     </div>
                                     <div class="fw-bolder fs-4">Крайна сума:
-                                        <span id="kt_ecommerce_edit_order_total_price">{{number_format($order->amount, 2, '.', '')}} лв.</span>
+                                        <span id="kt_ecommerce_edit_order_total_price">@{{total_price}} лв.</span>
                                     </div>
                                     <!--end::Total price-->
                                 </div>
@@ -75,11 +77,11 @@
                                         </svg>
                                     </span>
                                     <!--end::Svg Icon-->
-                                    <input type="text" data-kt-ecommerce-edit-order-filter="search" class="form-control form-control-solid w-100 w-lg-50 ps-14" placeholder="Въведете поне 3 символа" id="search_input" />
+                                    <input type="text" data-kt-ecommerce-edit-order-filter="search" class="form-control form-control-solid w-100 w-lg-50 ps-14" placeholder="Въведете поне 3 символа" id="search_input" @change="searchInput"/>
                                 </div>
                                 <!--end::Search products-->
                                 <!--begin::Table-->
-                                <table id="new_items" class="table align-middle table-row-dashed fs-6 gy-5" id="kt_ecommerce_edit_order_product_table" data-id="{{$order->id}}">
+                                <table id="new_items" class="table align-middle table-row-dashed fs-6 gy-5" id="kt_ecommerce_edit_order_product_table" data-id="{{$order->id}}" data-route="{{ route('data.orders.addDatatable') }}">
                                     <!--begin::Table head-->
                                     <thead>
                                         <tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
@@ -127,186 +129,17 @@
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
 <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script src="{{ asset('assets/js/weband/delivery.js') }}"></script>
 
-
-
 <script>
-    let datatable, datatable2;
     $(document).ready(function() {
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-
-        ///                 Items thats are already in the order        ///
-        datatable = initDatatable();
-
-        function initDatatable() {
-            return $('#orders_table').DataTable({
-                "processing": true,
-                "serverSide": true,
-                "pageLength": 25,
-                "ajax": {
-                    "url": "{{ route('data.orders.editDatatable') }}",
-                    "type": "POST",
-                    "data": function(d) {
-                        d['id'] = $('#orders_table').data('id');
-                    },
-                },
-                "columns": [{
-                        "data": "image",
-                    },
-                    {
-                        "data": "item",
-                    },
-                    {
-                        "data": "code",
-                    },
-                    {
-                        "data": "qty",
-                    },
-                    {
-                        "data": "price",
-                    },
-                    {
-                        "data": "final_price",
-                    },
-                    {
-                        "data": "action",
-                        "width": "6%"
-                    }
-                ],
-
-            });
-        }
-
-        // datatable.on('click', '.delete-resource', function(event) {
-        //     event.preventDefault();
-
-        //     let delete_route = $(this).data('delete-route');
-
-        //     Swal.fire({
-        //         title: "Сигурен ли си ?",
-        //         type: "warning",
-        //         showCancelButton: true,
-        //         confirmButtonText: 'Изтрий',
-        //         cancelButtonText: 'Назад',
-        //         customClass: {
-        //             confirmButton: 'btn',
-        //             cancelButton: 'btn btn-light'
-        //         },
-        //         confirmButtonColor: '#e3342f',
-        //         reverseButtons: true
-        //     }).then((result) => {
-        //         if (result.value) {
-        //             $.ajax({
-        //                     url: delete_route,
-        //                     type: 'DELETE',
-        //                 })
-        //                 .done(function(data) {
-        //                     if (data.success) {
-        //                         datatable.draw(false);
-        //                         Swal.fire(data.msgTitle, data.message, "success");
-        //                     } else {
-        //                         Swal.fire("Опа", data.message, "error");
-        //                     }
-        //                 })
-        //                 .fail(function(err) {
-        //                     Swal.fire("Опа", "Възникна проблем", "error");
-        //                 })
-        //                 .always(function() {
-        //                     // console.log("complete");
-        //                 })
-        //         }
-        //     });
-        // });
-
-        ///                 Items thats are already in the order        ///
-        datatable2 = initDatatable2();
-        $('#search_input').on('change', function(e) {
-            if ($("#search_input").val().length >= 3) {
-                datatable2.draw();
-            }
-        });
-
-
-
-        function initDatatable2() {
-            return $('#new_items').DataTable({
-                "processing": true,
-                "serverSide": true,
-                "pageLength": 25,
-                "ajax": {
-                    "url": "{{ route('data.orders.addDatatable') }}",
-                    "type": "POST",
-                    "data": function(d) {
-                        d['name'] = $("#search_input").val();
-                        d['id'] = $('#new_items').data('id');
-                    },
-                },
-                "columns": [{
-                        "data": "item",
-                    },
-                    {
-                        "data": "availability",
-                    },
-                    {
-                        "data": "action",
-                    }
-
-                ],
-
-            });
-        }
     });
-
-    function addItem(event) {
-        const route = event.currentTarget.getAttribute('data-delete-route');
-        $.ajax({
-                url: route,
-                type: 'POST',
-            })
-            .done(function(data) {
-                if (data.success) {
-                    datatable2.draw()
-                    datatable.draw()
-                } else {
-                    Swal.fire("Опа", data.message, "error");
-                }
-            })
-            .fail(function(err) {
-                Swal.fire("Опа", "Възникна проблем", "error");
-            })
-            .always(function() {
-                // console.log("complete");
-            })
-
-    }
-
-    function removeItem(event) {
-        const route = event.currentTarget.getAttribute('data-delete-route');
-        $.ajax({
-                url: route,
-                type: 'DELETE',
-            })
-            .done(function(data) {
-                if (data.success) {
-                    datatable2.draw()
-                    datatable.draw()
-                } else {
-                    Swal.fire("Опа", data.message, "error");
-                }
-            })
-            .fail(function(err) {
-                Swal.fire("Опа", "Възникна проблем", "error");
-            })
-            .always(function() {
-                // console.log("complete");
-            })
-
-    }
 </script>
 
 @endpush

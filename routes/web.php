@@ -272,6 +272,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('fast_orders/admin_note/{order}', [AdminFastOrderController::class, 'storeNote'])->name('fast_orders.admin_note');
     Route::resource('fast_orders', AdminFastOrderController::class)->except('create');
     Route::post('orders/add-item/{order}/{item}', [AdminOrderController::class, 'addItemToOrder'])->name('orders.add');
+    Route::get('orders/items/{order_number}', [AdminOrderController::class, 'getJsonOrderItems'])->name('orders.jsonItems');
 
     Route::resource('discounts', AdminDiscountController::class);
     Route::resource('banners', AdminBannerController::class);

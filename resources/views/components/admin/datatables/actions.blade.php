@@ -106,7 +106,7 @@
 @endif
 
 @if(isset($addItem))
-<a href="javascript:;" class="btn btn-success btn-sm add-item-order" data-delete-route="{{route('admin.orders.add', [$order, $addItem])}}" data-row-id="{{ $rowId }}" onclick="addItem(event)" data-toggle="tooltip" title="Добави">
+<a href="javascript:;" class="btn btn-success btn-sm add_item" data-add-route="{{route('admin.orders.add', [$order, $addItem])}}" data-row-id="{{ $rowId }}"  data-toggle="tooltip" title="Добави">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/arrows/arr013.svg-->
     <span class="svg-icon svg-icon-muted svg-icon-2x"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path opacity="0.3" d="M11 13H7C6.4 13 6 12.6 6 12C6 11.4 6.4 11 7 11H11V13ZM17 11H13V13H17C17.6 13 18 12.6 18 12C18 11.4 17.6 11 17 11Z" fill="black" />
@@ -116,7 +116,7 @@
 </a>
 @endif
 @if(isset($removeItem))
-<a href="javascript:;" class="btn btn-danger  remove-item-order btn-sm" data-delete-route="{{route('admin.orders.remove', $removeItem)}}" data-row-id="{{ $rowId }}" onclick="removeItem(event)" data-toggle="tooltip" title="Премахни">
+<a href="javascript:;" class="btn btn-danger btn-sm remove_item" data-delete-route="{{route('admin.orders.remove', $removeItem)}}" data-row-id="{{ $rowId }}" data-toggle="tooltip" title="Премахни">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/arrows/arr014.svg-->
     <span class="svg-icon svg-icon-muted svg-icon-2x"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path d="M22 12C22 17.5 17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2C17.5 2 22 6.5 22 12ZM18 12C18 11.4 17.6 11 17 11H7C6.4 11 6 11.4 6 12C6 12.6 6.4 13 7 13H17C17.6 13 18 12.6 18 12Z" fill="black" />
