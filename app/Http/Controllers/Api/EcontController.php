@@ -25,7 +25,6 @@ class EcontController extends Controller
     public function cities(Request $request)
     {
         $cities = $this->econt->getCities();
-
         if ($request->has('q') && $request->q) {
             $cities = Arr::where($cities, function ($value, $key) use ($request) {
                 return Str::contains(Str::lower($value['name']), Str::lower($request->q)) || Str::contains(Str::lower($value['nameEn']), Str::lower($request->q));
@@ -56,9 +55,7 @@ class EcontController extends Controller
                 $offices = Arr::where($offices, function($value, $key) use ($request) {
                     return $value['id'] == $request->office;
                 });
-
                 $office = $offices[array_keys($offices)[0]];
-
                 $label = $this->econt->claculateDeliveryOffice($office['code'], $request->weight);
             } else {
                 $city = $request->city;

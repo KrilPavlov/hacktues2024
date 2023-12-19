@@ -41,11 +41,10 @@ class SpeedyRest
             'name' => $query,
             'region' => $region
         ]);
-
         return $response->json()['sites'];
     }
 
-    public function getOffices($search = '', $city)
+    public function getOffices($search = '', $city, $city_id)
     {
         $url = $this->base_url.'/location/office';
 
@@ -53,12 +52,13 @@ class SpeedyRest
             'userName' => $this->user,
             'password' => $this->pass,
             'name' => $search,
-            'siteName ' => $city 
+            'siteName ' => $city ,
+            'siteId' => $city_id
         ]);
         return $response->json()['offices'];
     }
 
-    public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight)
+    public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight, $total_price)
     {
         if ($deliveryMethod == 'office') {
             $recipient = [
@@ -87,7 +87,7 @@ class SpeedyRest
                         'amount' => $amount
                     ],
                     'declaredValue' => [
-                        'amount' => $amount,
+                        'amount' => $total_price ?? $amount,
                         'fragile' => true
                     ]
                 ]

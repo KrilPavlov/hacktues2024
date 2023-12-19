@@ -12,6 +12,7 @@ class OrderUser extends Model
     protected $table = 'orders_users';
     public $timestamps = false;
 
+
     // Helper functions
     public function getFullName()
     {

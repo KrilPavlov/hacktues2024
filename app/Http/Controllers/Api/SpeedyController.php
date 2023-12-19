@@ -38,7 +38,11 @@ class SpeedyController extends Controller
 
     public function offices(Request $request)
     {
-        $offices = collect($this->speedy->getOffices($request->q, $request->city ?? null));
+        $city_id = null;
+        if(isset($request->city_id)){
+            $city_id = intval($request->city_id); 
+        }
+        $offices = collect($this->speedy->getOffices($request->q, $request->city ?? null, $city_id));
 
         $offices = $offices->filter(function ($office) {
             return $office['type'] === "OFFICE";
@@ -50,7 +54,7 @@ class SpeedyController extends Controller
     public function calculateDelivery(Request $request)
     {
         try {
-            $calculations = $this->speedy->calculateDelivery($request->delivery_method, $request->office, $request->site_id, $request->post_code, $request->amount, $request->weight);
+            $calculations = $this->speedy->calculateDelivery($request->delivery_method, $request->office, $request->site_id, $request->post_code, $request->amount, $request->weight, $request->total_price ?? null);
 
             if (array_key_exists('error', $calculations)) {
                 return response()->json(['success' => false, 'message' => $calculations['error']['message'], 'calculations' => $calculations]);
@@ -67,6 +71,6 @@ class SpeedyController extends Controller
             return response()->json(['success' => true, 'price' => priceFormat($finalPrice), 'calculations' => $calculations]);
         } catch (\Exception $exception) {
             return response()->json(['success' => false, 'message' => $exception->getMessage()]);
-        }
+        } 
     }
 }

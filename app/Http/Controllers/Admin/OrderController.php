@@ -198,7 +198,7 @@ class OrderController extends Controller
     public function getEditDatatable(Request $request)
     {
         if ($request->filled('id')) {
-            $items = OrderItem::withoutGlobalScopes()->where('order', $request->id)->get();
+            $items = OrderItem::withoutGlobalScopes()->where('order', $request->id)->orderBy('id', 'desc')->get();
 
             return DataTables::of($items)
                 ->addIndexColumn()
@@ -213,7 +213,8 @@ class OrderController extends Controller
                     return $item->itemAdminRelation()->code;
                 })
                 ->addColumn('qty', function ($item) {
-                    return $item->quantity;
+                    return '<input type=number class="form-control input_quantity" name="qty" value="' . $item->quantity . '" data-route=' . route('admin.orders.item-quantity-update') . '  data-item-id="' . $item->id . '">';
+                    //return $item->quantity;
                 })
                 ->addColumn('price', function ($item) {
                     return $item->getPrice() . ' лв.';
@@ -222,11 +223,11 @@ class OrderController extends Controller
                     return $item->getTotalPrice() . ' лв.';
                 })
                 ->addColumn('action', function ($item) {
-                    $removeItem = $item;
+                    $removeItem = $item->id;
                     $rowId = 'item-order-' . $item->id;
                     return view('components.admin.datatables.actions', compact("removeItem", "rowId"));
                 })
-                ->rawColumns(['action', 'image'])
+                ->rawColumns(['action', 'image', 'qty'])
                 ->make(true);
         }
     }
@@ -288,16 +289,24 @@ class OrderController extends Controller
         $order_item->quantity = 1;
         $order_item->price = $item->getFinalPrice();
         $order_item->save();
+
+        $item = $order_item->itemRelation;
+        $item->quantity -= 1;
         $order->createEventByAdmin('Добавяне на продукт');
         return response()->json(['success' => 'Успешно добавихте продукт', 'message' => 'Продуктът вече е добавен към поръчката.']);
     }
 
-    public function removeItemFromOrder(OrderItem $item)
+    public function removeItemFromOrder($item)
     {
-
+        $item = OrderItem::findOrFail($item);
         if ($item) {
+            $quantity = $item->quantity;
             $order = Order::where('id', $item->order)->first();
+            $item_related = Item::findOrFail($item->item);
+            //dd($item_related);
             $item->delete();
+            $item_related->quantity += $quantity;
+            $item_related->save();
             $order->createEventByAdmin('Премахване на продукт');
             return response()->json(['success' => true,]);
         }
@@ -334,17 +343,55 @@ class OrderController extends Controller
         return response()->json(['success' => true]);
     }
 
-    public function getJsonOrderItems($order_number){
+    public function getJsonOrderItems($order_number)
+    {
         $order = Order::withoutGlobalScopes()->where('number', $order_number)->first();
-        if($order){
+        if ($order) {
             $items = $order->itemsRelation->map(function ($item) {
                 return [
                     'item' => $item->item,
                     'quantity' => $item->quantity,
                     'price' => $item->price,
+                    'weight' => $item->itemRelation->delivery,
                 ];
             });
         }
-        return response()->json( $items);
+        return response()->json($items);
+    }
+
+    public function quantityUpdate(Request $request)
+    {
+        $order = OrderItem::findOrFail($request->item_id);
+        if ($order) {
+            $item = $order->itemRelation;
+            if ($item->quantity >= $request->qty) {
+                $order->quantity = $request->qty;
+                $order->save();
+                $item->quantity -= $request->qty;
+                $item->save();
+                return response()->json(['success' => true]);
+            } else {
+                return response()->json(['success' => false, 'message' => 'Няма достатъчно наличност']);
+            }
+        }
+    }
+
+    public function userEditStore(Request $request)
+    {
+        if (isset($request->order_number)) {
+            $order = Order::where('number', $request->order_number)->first();
+            $name = explode(' ', $request->names);
+            $order->orderUser->delete();
+
+            $new_user_details = new OrderUser;
+            $new_user_details->order = $order->id;
+            $new_user_details->name = $name[0] ?? null;
+            $new_user_details->surname = $name[1] ?? null;
+            $new_user_details->email = $request->email;
+            $new_user_details->phone = $request->phone;
+            $new_user_details->save();
+            return response()->json(['success' => true]);
+        }
+        return response()->json(['success' => false, 'message' => 'Поръчката не е намерена.']);
     }
 }

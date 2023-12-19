@@ -35,7 +35,6 @@ class Econt
         ];
 
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url.'Nomenclatures/NomenclaturesService.getCities.json', $data);
-
         return $response->json()['cities'];
     }
 
