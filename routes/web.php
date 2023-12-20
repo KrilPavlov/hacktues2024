@@ -59,6 +59,7 @@ use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\DiscountController as AdminDiscountController;
 use App\Http\Controllers\Admin\FastOrderController as AdminFastOrderController;
+use App\Http\Controllers\Admin\OrderWaybillController;
 use App\Http\Middleware\AdminMiddleware;
 
 /*
@@ -277,7 +278,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('orders/items/{order_number}', [AdminOrderController::class, 'getJsonOrderItems'])->name('orders.jsonItems');
     Route::post('orders/item-quantity-update', [AdminOrderController::class, 'quantityUpdate'])->name('orders.item-quantity-update');
     Route::post('orders/user-edit/', [AdminOrderController::class, 'userEditStore'])->name('orders.user_edit');
-    Route::post('orders/waybill-store/', [AdminOrderController::class, 'waybillStore'])->name('orders.waybill-store');
+    //Route::post('orders/waybill-store/', [AdminOrderController::class, 'waybillStore'])->name('orders.waybill-store');
 
     Route::resource('discounts', AdminDiscountController::class);
     Route::resource('banners', AdminBannerController::class);

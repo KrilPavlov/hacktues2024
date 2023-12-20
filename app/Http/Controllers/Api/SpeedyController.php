@@ -32,8 +32,11 @@ class SpeedyController extends Controller
         return SpeedySiteResource::collection($this->speedy->cities($request->q, $request->region));
     }
 
+    // public function streets(Request $request) {
+    //     return $this->speedy->streets($request->siteId, $request->name);
+    // }
     public function streets(Request $request) {
-        return $this->speedy->streets($request->siteId, $request->name);
+        return $this->speedy->streets($request->name, $request->siteId);
     }
 
     public function offices(Request $request)
@@ -53,6 +56,7 @@ class SpeedyController extends Controller
 
     public function calculateDelivery(Request $request)
     {
+        //dd($request->all());
         try {
             $calculations = $this->speedy->calculateDelivery($request->delivery_method, $request->office, $request->site_id, $request->post_code, $request->amount, $request->weight, $request->total_price ?? null);
 

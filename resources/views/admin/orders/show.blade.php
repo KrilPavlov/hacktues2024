@@ -93,6 +93,7 @@
                                             </td>
                                             <td class="fw-bolder text-end">{{$order->getDeliveryMethod()}}</td>
                                         </tr>
+                                        @if(!$order->b2b_delivery_method)
                                         <tr>
                                             <td class="text-muted">
                                                 <div class="d-flex align-items-center">
@@ -108,6 +109,7 @@
                                             </td>
                                             <td class="fw-bolder text-end">{!! $order->getTrackingLink() !!}</td>
                                         </tr>
+                                        @endif
                                         <!--end::Date-->
                                     </tbody>
                                     <!--end::Table body-->
@@ -560,13 +562,13 @@
     <!--end::Post-->
 </div>
 <!--end::Content-->
+@if(!$order->b2b_delivery_method)
 @include('admin.orders.partials.waybill-modal')
+@endif
+
 @endsection
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
-<script src="{{ asset('assets/js/weband/waybill.js') }}"></script>
 
 <script>
     $(document).ready(function() {

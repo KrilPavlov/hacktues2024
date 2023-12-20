@@ -109,7 +109,8 @@ class Order extends Model
         return priceFormat($total);
     }
 
-    public function getPaymentMethodList(){
+    public function getPaymentMethodList()
+    {
         return [
             1 => 'Плащане при доставка',
             2 => 'Банков превод',
@@ -170,7 +171,6 @@ class Order extends Model
         if (array_key_exists($this->b2b_delivery_method, $deliveryMap)) {
             return $deliveryMap[$this->b2b_delivery_method];
         }
-
         return null;
     }
 
@@ -221,8 +221,16 @@ class Order extends Model
         if ($this->delivery_price > 0) {
             return 'RECIPIENT';
         }
-
         return 'SENDER';
+    }
+
+    public function getCourierName()
+    {
+        if ($this->shipping->courier) {
+            return $this->shipping->courier;
+        } elseif ($this->deliveryRelation && $this->deliveryRelation != '0') {
+            return ($this->deliveryRelation->courier == 1) ? 'econt' : 'speedy';
+        }
     }
 
     public function getDeliveryMethod()
@@ -242,7 +250,18 @@ class Order extends Model
         return $this->getB2bDeliveryName();
     }
 
-    public function getSubtotal(){
+    public function getDeliveryType()
+    {
+        if ($this->shipping) {
+            if ($this->shipping->office) {
+                return 'office';
+            }
+            return 'address';
+        }
+    }
+
+    public function getSubtotal()
+    {
         return $this->amount - $this->delivery_price;
     }
 
@@ -255,47 +274,71 @@ class Order extends Model
         return null;
     }
 
-    public function getTrackingLink(){
+    public function getWeight(){
+        $total_weight = 0;
+        if($this->itemsRelation){
+            foreach($this->itemsRelation as $item){
+                $total_weight += $item->itemRelation->delivery;
+            }
+            return $total_weight;
+        }
+        return 0;
+    }
+
+    public function getPackages(){
+        $total_packages = 0;
+        if($this->itemsRelation){
+            return $this->itemsRelation()->count();
+        }
+        return 1;
+    }
+
+    public function getTrackingLink()
+    {
         $econt_link = 'https://www.econt.com/services/track-shipment/';
         $speedy_link = 'https://www.speedy.bg/bg/track-shipment?shipmentNumber=';
         $link = null;
-        if($this->tracking){
-           if($this->deliveryRelation->courier == 1){
-            $link = $econt_link . $this->tracking;
-           }
-           if($this->deliveryRelation->courier == 2){
-            $link = $speedy_link . $this->tracking;
-           }
+        if ($this->tracking) {
+            if ($this->deliveryRelation->courier == 1) {
+                $link = $econt_link . $this->tracking;
+            }
+            if ($this->deliveryRelation->courier == 2) {
+                $link = $speedy_link . $this->tracking;
+            }
 
-           return "<a href='" . $link . "' target='_blank'>" . $this->tracking . "</a>";
+            return "<a href='" . $link . "' target='_blank'>" . $this->tracking . "</a>";
         }
-           return  '<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#waybill_modal">Създай</button>';
+        return  '<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#waybill_modal">Създай</button>';
     }
 
-    public function getStateName() {
+    public function getStateName()
+    {
         $state_name = $this->shipping->stateRelation;
-        if($state_name){
+        if ($state_name) {
             return $state_name->name;
         }
         return $this->shipping->state;
     }
 
-    public function getHTMLStatus(){
-        if($this->status){
+    public function getHTMLStatus()
+    {
+        if ($this->status) {
             return '<span class="badge badge-' . $this->statusRelation->badge . '">' . $this->statusRelation->name . '</span>';
         }
         return '<span class="badge badge-dark">Чернова</span>';
     }
 
-    public function getPromocodeName(){
+    public function getPromocodeName()
+    {
         $data = DB::table('codes')->where('id', $this->code)->first();
         return $data ? $data->code : null;
     }
 
-    public function getPromocodeValue(){
+    public function getPromocodeValue()
+    {
         $data = DB::table('codes')->where('id', $this->code)->first();
-        if($data){
-            if($data->type == 2){
+        if ($data) {
+            if ($data->type == 2) {
                 return $data->value;
             }
             return ($this->amount / 100) * 20;
@@ -303,7 +346,8 @@ class Order extends Model
         return null;
     }
 
-    public function createEventByAdmin($event){
+    public function createEventByAdmin($event)
+    {
         $order_history = new OrderHistory;
         $order_history->orders = $this->id;
         $order_history->user = Auth::user()->id;

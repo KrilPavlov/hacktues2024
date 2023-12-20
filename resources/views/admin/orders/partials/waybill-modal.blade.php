@@ -1,7 +1,7 @@
 <div class="modal fade" tabindex="-1" id="waybill_modal">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form action="{{ route('admin.orders.waybill-store', $order->id) }}" method="POST">
+            <form action="{{ route('admin.order-waybills.store', $order) }}" method="POST">
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title">Издаване на товарителница</h5>
@@ -47,11 +47,11 @@
 
                     <div class="mb-10">
                         <!--begin::Radio group-->
-                        <div class="btn-group w-100 w-lg-50" data-kt-buttons="true" data-kt-buttons-target="[data-kt-button]">
+                        <div class="btn-group w-100 w-lg-50 mb-5" data-kt-buttons="true" data-kt-buttons-target="[data-kt-button]">
                             <!--begin::Radio-->
-                            <label class="btn btn-outline-secondary text-muted text-hover-white text-active-white btn-outline btn-active-primary @if($order->delivery_method == 'office') active @endif" data-kt-button="true">
+                            <label class="btn btn-outline-secondary text-muted text-hover-white text-active-white btn-outline btn-active-primary @if($order->getDeliveryType() == 'office') active @endif" data-kt-button="true">
                                 <!--begin::Input-->
-                                <input class="btn-check" type="radio" name="delivery_method" @if($order->delivery_method == 'office') checked="checked"
+                                <input class="btn-check" type="radio" name="delivery_method" @if($order->getDeliveryType() == 'office') checked="checked"
                                 @endif value="office"/>
                                 <!--end::Input-->
                                 До офис
@@ -59,9 +59,9 @@
                             <!--end::Radio-->
 
                             <!--begin::Radio-->
-                            <label class="btn btn-outline-secondary text-muted text-hover-white text-active-white btn-outline btn-active-primary @if($order->delivery_method == 'address') active @endif" data-kt-button="true">
+                            <label class="btn btn-outline-secondary text-muted text-hover-white text-active-white btn-outline btn-active-primary @if($order->getDeliveryType() == 'address') active @endif" data-kt-button="true">
                                 <!--begin::Input-->
-                                <input class="btn-check" type="radio" name="delivery_method" @if($order->delivery_method == 'address') checked="checked"
+                                <input class="btn-check" type="radio" name="delivery_method" @if($order->getDeliveryType() == 'address') checked="checked"
                                 @endif value="address"/>
                                 <!--end::Input-->
                                 До адрес
@@ -69,9 +69,31 @@
                             <!--end::Radio-->
                         </div>
                         <!--end::Radio group-->
+                        <div class="btn-group w-100 w-lg-50" data-kt-buttons="true" data-kt-buttons-target="[data-kt-button]">
+                            <!--begin::Radio-->
+                            <label class="btn btn-outline-secondary text-muted text-hover-white text-active-white btn-outline btn-active-primary @if($order->getCourierName() == 'speedy') active @endif" data-kt-button="true">
+                                <!--begin::Input-->
+                                <input class="btn-check" type="radio" name="courier" @if($order->getCourierName() == 'speedy') checked="checked"
+                                @endif value="speedy"/>
+                                <!--end::Input-->
+                                Спиди
+                            </label>
+                            <!--end::Radio-->
+
+                            <!--begin::Radio-->
+                            <label class="btn btn-outline-secondary text-muted text-hover-white text-active-white btn-outline btn-active-primary @if($order->getCourierName() == 'econt') active @endif" data-kt-button="true">
+                                <!--begin::Input-->
+                                <input class="btn-check" type="radio" name="courier" @if($order->getCourierName() == 'econt') checked="checked"
+                                @endif value="econt"/>
+                                <!--end::Input-->
+                                Еконт
+                            </label>
+                            <!--end::Radio-->
+                        </div>
+
                     </div>
                     <div class="mb-10">
-                        <select class="form-select form-select-solid" id="waybill-city" name="city" data-placeholder="Избери град..." data-ajax--url="{{ route('speedy.cities') }}">
+                        <select class="form-select form-select-solid search_city" id="waybill-city" name="city" data-placeholder="Избери град..." data-ajax--url="{{ route('speedy.cities') }}">
                             <option value="curr" selected="selected">{{ $city_name}}</option>
                         </select>
                     </div>
@@ -86,7 +108,7 @@
                         </div>
                     </div>
                     <div id="waybill-address" @if($order->delivery_method != 'address') style="display: none;" @endif>
-                        <div class="mb-10">
+                        <div class="mb-5">
                             <select class="form-select form-select-solid" id="waybill-street" name="street" data-placeholder="Избери улица..." data-ajax--url="{{ route('speedy.streets') }}">
                                 @if(!$order->shipping->office)
                                 <option value="{{ $order->shipping->address }}" selected="selected">{{ $order->shipping->address }}</option>
@@ -94,30 +116,53 @@
                             </select>
                         </div>
 
-                        <div class="mb-10">
+                        <div class="mb-5">
                             <label for="address-note" class="form-label">Коментар &ast;</label>
                             <textarea name="address_note" id="address_note" rows="4" class="form-control"></textarea>
                         </div>
                     </div>
                     <hr>
-                    <div class="mb-10">
-                        <label for="courier-payer" class="form-label">Доставка &ast;</label>
-                        <select class="form-select form-select-solid" id="courier-payer" name="courier_payer">
-                            <option value="SENDER" @if($order->getCourierPayer() == 'SENDER') selected @endif>
-                                За
-                                сметка на изпращач
-                            </option>
-                            <option value="RECIPIENT" @if($order->getCourierPayer() == 'RECIPIENT') selected @endif>За сметка на
-                                клиента
-                            </option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <div class="mb-10">
-                            <label for="amount" class="form-label">Наложен платеж &ast;</label>
-                            <input type="number" step="0.01" id="amount" class="form-control form-control-solid" name="amount" value="{{ $order->getSubtotal() }}">
+                    <div class="row mb-5">
+                        <div class="form-group col">
+                            <label for="courier-payer" class="form-label">Доставка &ast;</label>
+                            <select class="form-select" id="courier-payer" name="courier_payer">
+                                <option value="SENDER" @if($order->getCourierPayer() == 'SENDER') selected @endif>
+                                    За
+                                    сметка на изпращач
+                                </option>
+                                <option value="RECIPIENT" @if($order->getCourierPayer() == 'RECIPIENT') selected @endif>За сметка на
+                                    клиента
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col">
+                            <div class="mb-2">
+                                <label for="amount" class="form-label">Наложен платеж &ast;</label>
+                                <input type="number" step="0.01" id="amount" class="form-control" name="amount" value="{{ $order->getSubtotal() }}">
+                            </div>
                         </div>
                     </div>
+                    <div class="row mb-10">
+                        <div class="form-group col">
+                            <label for="amount" class="form-label">Тегло &ast;</label>
+                            <input type="number" step="0.01" class="form-control" name="weight" id="weight" value="{{ $weight }}">
+                        </div>
+
+                        <div class="form-group col">
+                            <div class="mb-10">
+                                <label for="amount" class="form-label">Пакет &ast;</label>
+                                <input type="number" step="1" id="packages" class="form-control" name="packages" value="{{ $packages }}">
+                            </div>
+                        </div>
+                        <div class="form-group col">
+                            <div class="mb-10">
+                                <label for="amount" class="form-label">Съдържание &ast;</label>
+                                <input type="text" id="content" class="form-control" name="content" value="Автоаксесоари">
+                            </div>
+                        </div>
+                    </div>
+                    <h3 id="delivery_price"></h3>
                 </div>
 
                 <div class="modal-footer">
@@ -128,9 +173,10 @@
         </div>
     </div>
 </div>
-{{--</div>--}}
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
 <script src="{{ asset('assets/js/weband/waybill.js') }}"></script>
 
 <script>

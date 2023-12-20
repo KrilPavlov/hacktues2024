@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Libraries\Econt;
 use App\Libraries\Speedy;
+use App\Libraries\SpeedyRest;
 use App\Notifications\SentOrderNotification;
 use App\Models\Order;
 use Illuminate\Support\Facades\Storage;
@@ -22,7 +23,8 @@ class OrderWaybillController extends Controller
 
     public function store(Request $request, Order $order)
     {
-        if ($order->courier == 'speedy') {
+        dd($request->all());
+        if ($request->courier == 'speedy') {
             $shipmentResponse = $this->generateSpeedyWaybill($request, $order);
 
             if (array_key_exists('error', $shipmentResponse)) {
@@ -60,6 +62,73 @@ class OrderWaybillController extends Controller
         }
 
         return redirect()->back()->with('success', 'Товарителницата беше създадена успешно');
+    }
+
+    private function generateSpeedyWaybill($request, $order)
+    {
+        if ($request->has('legal_person') && $request->legal_person == 1) {
+            $privatePerson = false;
+        } else {
+            $privatePerson = true;
+        }
+
+        $speedy = new SpeedyRest;
+
+        $recipient = [
+            'clientName' => $request->client_name,
+            'phone1' => [
+                'number' => $request->phone
+            ],
+            'privatePerson' => $privatePerson
+        ];
+
+        if (!$request->private_person) {
+            $recipient['contactName'] = $request->contact_name;
+        }
+
+        if ($request->delivery_method == 'office') {
+            $recipient['pickupOfficeId'] = $request->office;
+        } else {
+            $recipientAddress = [
+                'siteId' => $request->city,
+                'streetId' => $request->street,
+                'streetNo' => $request->street_number,
+                'addressNote' => $request->address_note
+            ];
+
+            $recipient['address'] = $recipientAddress;
+        }
+
+        $service = [
+            'autoAdjustPickupDate' => true,
+            // TODO change dynamically ?
+            'serviceId' => 505,
+            'additionalServices' => [
+                'cod' => [
+                    'amount' => doubleval($request->amount)
+                ],
+                'obpd' => [
+                    'option' => 'OPEN',
+                    // TODO change dynamically ?
+                    'returnShipmentServiceId' => 505,
+                    "returnShipmentPayer" => 'SENDER'
+                ]
+            ]
+        ];
+
+        $content = [
+            'parcelsCount' => 1,
+            'totalWeight' => $order->getWeight(),
+            'contents' => 'Автоаксесоари',
+            'package' => 'BAG'
+        ];
+
+        $payment = [
+            'courierServicePayer' => $request->courier_payer
+        ];
+
+        $shipmentResponse = $speedy->createShipment($recipient, $service, $content, $payment, $request->address_note);
+        return $shipmentResponse;
     }
 
     public function show(Order $order)

@@ -30,7 +30,7 @@ class SpeedyRest
             'name' => $name,
         ]);
 
-        return $response->json()['sites'];
+        return $response->json()['streets'];
     }
     public function cities($query, $region = null)
     {

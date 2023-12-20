@@ -52,9 +52,11 @@ class OrderController extends Controller
 
     public function show(Order $order)
     {
+        $weight = $order->getWeight();
+        $packages = $order->getPackages();
         $statuses = Status::all();
         $city_name = $order->shipping->city ?? explode(' ', $order->shipping->address)[0];
-        return view('admin.orders.show', compact('order', 'statuses', 'city_name'));
+        return view('admin.orders.show', compact('order', 'statuses', 'city_name', 'weight', 'packages'));
     }
 
     public function edit(Order $order)
