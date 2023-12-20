@@ -86,28 +86,28 @@
                     <div id="waybill-office-wrapper" @if($order->delivery_method != 'office') style="display: none;" @endif>
                         <div class="mb-10">
                             <select class="form-select form-select-solid" id="waybill-office" name="office" data-placeholder="Избери офис..." data-ajax--url="{{ route('data.econt.offices') }}">
-                                @if(array_key_exists('office', $order->delivery_address))
-                                    <option value="{{ $order->delivery_address['office']['id'] }}" selected="selected">{{ $order->delivery_address['office']['name'] }}</option>
+                                @if($order->shipping->office)
+                                    <option value="{{ $order->shipping->getOffice()['id'] }}" selected="selected">{{ $order->shipping->getOffice()['name'] }}</option>
                                 @endif
                             </select>
                         </div>
                     </div>
                     <div id="waybill-address" @if($order->delivery_method != 'address') style="display: none;" @endif>
                         <div class="mb-10">
-                            @if(array_key_exists('street', $order->delivery_address))
-                                <input type="hidden" name="street_text" id="waybill-street-text" value="{{ $order->delivery_address['street']['name'] }}">
+                            {{--@if($order->shipping->address)
+                                <input type="hidden" name="street_text" id="waybill-street-text" value="{{ $order->shipping->address }}">
                             @else
                                 <input type="hidden" name="street_text" id="waybill-street-text">
-                            @endif
+                            @endif--}}
                             <select class="form-select form-select-solid" id="waybill-street" name="street" data-placeholder="Избери улица..." data-ajax--url="{{ route('data.econt.streets') }}">
-                                @if(array_key_exists('street', $order->delivery_address))
+                                {{--@if(array_key_exists('street', $order->delivery_address))
                                     <option value="{{ $order->delivery_address['street']['id'] }}" selected="selected">{{ $order->delivery_address['street']['name'] }}</option>
-                                @endif
+                                @endif--}}
                             </select>
                         </div>
                         <div class="mb-10">
                             <label for="street-number" class="form-label">Номер &ast;</label>
-                            <input type="text" id="street-number" class="form-control form-control-solid" name="street_number" @if(array_key_exists('street', $order->delivery_address)) value="{{ $order->delivery_address['address'] }}" @endif>
+                            <input type="text" id="street-number" class="form-control form-control-solid" name="street_number" {{--@if(array_key_exists('street', $order->delivery_address)) value="{{ $order->delivery_address['address'] }}" @endif--}}>
                         </div>
                     </div>
                     <hr>
@@ -117,7 +117,7 @@
                     </div>
                     <div class="mb-10">
                         <label for="amount" class="form-label">Наложен платеж &ast;</label>
-                        <input type="number" step="0.01" id="amount" class="form-control form-control-solid" name="amount" value="{{ $order->getSubtotal() }}">
+                        <input type="number" step="0.01" id="amount" class="form-control form-control-solid" name="amount" value="{{ $order->getAmountConverted() }}">
                     </div>
                     <div class="mb-10">
                         <label for="amount" class="form-label">Описание &ast;</label>

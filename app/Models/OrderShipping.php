@@ -28,6 +28,7 @@ class OrderShipping extends Model
 
         return null;
     }
+
     public function getOffice()
     {
         if ($this->office) {
