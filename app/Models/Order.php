@@ -216,6 +216,15 @@ class Order extends Model
         return $address;
     }
 
+    public function getCourierPayer()
+    {
+        if ($this->delivery_price > 0) {
+            return 'RECIPIENT';
+        }
+
+        return 'SENDER';
+    }
+
     public function getDeliveryMethod()
     {
         if ($this->deliveryRelation) {
@@ -231,6 +240,10 @@ class Order extends Model
             return 'До адрес със Спиди';
         }
         return $this->getB2bDeliveryName();
+    }
+
+    public function getSubtotal(){
+        return $this->amount - $this->delivery_price;
     }
 
     public function getInvData()

@@ -16,7 +16,7 @@ use App\Models\OrderItem;
 use App\Models\OrderUser;
 use Illuminate\Support\Facades\Auth;
 use App\Models\State;
-
+use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Exp;
 
 class OrderController extends Controller
 {
@@ -53,7 +53,8 @@ class OrderController extends Controller
     public function show(Order $order)
     {
         $statuses = Status::all();
-        return view('admin.orders.show', compact('order', 'statuses'));
+        $city_name = $order->shipping->city ?? explode(' ', $order->shipping->address)[0];
+        return view('admin.orders.show', compact('order', 'statuses', 'city_name'));
     }
 
     public function edit(Order $order)

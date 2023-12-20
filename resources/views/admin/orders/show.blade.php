@@ -4,8 +4,10 @@
 @section('header_title', 'Поръчка')
 
 @section('content')
-
-<div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+@push('styles')
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+@endpush
+<div class="content d-flex flex-column flex-column-fluid" id="delivery_vue">
 
     <!--begin::Post-->
     <div class="post d-flex flex-column-fluid" id="kt_post">
@@ -115,15 +117,6 @@
                         </div>
                         <!--end::Card body-->
                     </div>
-                    {{--
-                    @if($order->deliveryRelation)
-                        @if($order->deliveryRelation->courier == 1)
-                            @include('partials.admin.order.waybill-econt-modal')
-                        @else
-                        @include('partials.admin.order.waybill-speedy-modal')
-                        @endif
-                    @endif
---}}
                     <!--end::Order details-->
                     <!--begin::Customer details-->
                     <div class="card card-flush py-4 flex-row-fluid">
@@ -541,7 +534,7 @@
                                     </div>
 
                                     <div class="modal-body">
-                                    <textarea class="form-control" data-kt-autosize="true">{{$order->admin_note}}</textarea>
+                                        <textarea class="form-control" data-kt-autosize="true">{{$order->admin_note}}</textarea>
 
                                     </div>
 
@@ -567,13 +560,18 @@
     <!--end::Post-->
 </div>
 <!--end::Content-->
+@include('admin.orders.partials.waybill-modal')
 @endsection
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script src="{{ asset('assets/js/weband/waybill.js') }}"></script>
+
 <script>
     $(document).ready(function() {
         // Скриване на контейнера
-        $("#admin_note_submit").on('click', function(){
+        $("#admin_note_submit").on('click', function() {
             console.log('OK');
             $('#kt_modal_1').modal('hide')
         });

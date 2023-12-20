@@ -78,8 +78,11 @@
         <div class="text-muted fs-7">Доставка:
             <span id="kt_ecommerce_edit_order_total_price">@if($order->free_delivery) Безплатна доставка @elseif($order->b2b_delivery_method) {{$order->getB2bDeliveryName}} @else @{{delivery_price}} лв. @endif</span>
         </div>
+        <div class="text-muted fs-7"> Тегло:
+            <span id="kt_ecommerce_edit_order_total_weight">@{{total_weight}} кг.</span>
+        </div>
         <div class="fw-bolder fs-4">Крайна сума:
-            <span id="kt_ecommerce_edit_order_total_price">@{{final_price}} лв.</span>
+            <span id="kt_ecommerce_edit_order_final_price">@{{final_price}} лв.</span>
         </div>
     </div>
 </div>
