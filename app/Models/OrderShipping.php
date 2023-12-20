@@ -28,4 +28,18 @@ class OrderShipping extends Model
 
         return null;
     }
+
+    public function getOffice()
+    {
+        if ($this->office) {
+            return unserialize($this->office);
+        }
+
+        return null;
+    }
+
+    public function getAddress()
+    {
+
+    }
 }
