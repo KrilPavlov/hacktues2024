@@ -23,22 +23,22 @@ class OrderWaybillController extends Controller
 
     public function store(Request $request, Order $order)
     {
-        dd($request->all());
         if ($request->courier == 'speedy') {
             $shipmentResponse = $this->generateSpeedyWaybill($request, $order);
+            //dd($shipmentResponse);
 
             if (array_key_exists('error', $shipmentResponse)) {
                 return redirect()->back()->with('error', 'Message: '.$shipmentResponse['error']['message'] . ' Context: ' . $shipmentResponse['error']['context']);
             }
 
             $parcelId = $shipmentResponse['parcels'][0]['id'];
-
-            $order->waybill = $parcelId;
-            $order->waybill_info = $shipmentResponse;
+            $order->tracking = $parcelId;
+            //$order->waybill_info = $shipmentResponse;
             $order->save();
+            $order->shipping->courier = 'speedy';
+            $order->shipping->save();
         } else if ($order->courier == 'econt') {
             $labelResponse = $this->generateEcontWaybill($request, $order);
-
             if (array_key_exists('label', $labelResponse)) {
                 $order->waybill = $labelResponse['label']['shipmentNumber'];
                 $order->waybill_info = $labelResponse;
@@ -61,7 +61,8 @@ class OrderWaybillController extends Controller
             }
         }
 
-        return redirect()->back()->with('success', 'Товарителницата беше създадена успешно');
+        //return redirect()->back()->with('success', 'Товарителницата беше създадена успешно');
+        return redirect()->route('admin.order-waybills.show', $order);
     }
 
     private function generateSpeedyWaybill($request, $order)
@@ -107,6 +108,10 @@ class OrderWaybillController extends Controller
                 'cod' => [
                     'amount' => doubleval($request->amount)
                 ],
+                'declaredValue' => [
+                    'amount' => doubleval($request->declared_value),
+                    'fragile' => true
+                ],
                 'obpd' => [
                     'option' => 'OPEN',
                     // TODO change dynamically ?
@@ -118,13 +123,14 @@ class OrderWaybillController extends Controller
 
         $content = [
             'parcelsCount' => 1,
-            'totalWeight' => $order->getWeight(),
-            'contents' => 'Автоаксесоари',
+            'totalWeight' => $request->weight ?? 1,
+            'contents' => $request->content ?? 'Автоаксесоари',
             'package' => 'BAG'
         ];
 
         $payment = [
-            'courierServicePayer' => $request->courier_payer
+            'courierServicePayer' => $request->courier_payer,
+            // 'senderBankAccount' => env('BANK_IBAN', null)
         ];
 
         $shipmentResponse = $speedy->createShipment($recipient, $service, $content, $payment, $request->address_note);
@@ -133,10 +139,11 @@ class OrderWaybillController extends Controller
 
     public function show(Order $order)
     {
-        if ($order->courier == 'speedy') {
-            $speedy = new Speedy;
-            $pdf = $speedy->printRequest($order->waybill);
-            $name = $order->waybill.'.pdf';
+        //dd($order->getCourierName());
+        if ($order->getCourierName() == 'speedy') {
+            $speedy = new SpeedyRest;
+            $pdf = $speedy->printRequest($order->tracking);
+            $name = $order->tracking.'.pdf';
             Storage::disk('void')->put('waybills/'.$name, $pdf);
 
             return response()->file(storage_path('app/void/waybills/'.$name));

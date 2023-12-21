@@ -353,7 +353,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/discounts', [AdminDiscountController::class, 'getDatatable'])->name('discounts.datatable');
 
     
-    //Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
+    // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
     // Route::post('/speedy/streets', [SpeedyController::class, 'streets'])->name('speedy.streets');
     // Route::post('/speedy/offices', [SpeedyController::class, 'offices'])->name('speedy.offices');
     // Route::post('/speedy/delivery', [SpeedyController::class, 'calculateDelivery'])->name('speedy.delivery');

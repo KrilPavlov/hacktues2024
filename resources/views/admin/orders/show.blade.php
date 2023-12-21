@@ -120,13 +120,14 @@
                         <!--end::Card body-->
                     </div>
 
-                    @if($order->deliveryRelation)
+                    {{-- @if($order->deliveryRelation)
                         @if($order->deliveryRelation->courier == 1)
                             @include('partials.admin.order.waybill-econt-modal')
                         @else
                             @include('partials.admin.order.waybill-speedy-modal')
                         @endif
                     @endif
+                    --}}
 
                     <!--end::Order details-->
                     <!--begin::Customer details-->

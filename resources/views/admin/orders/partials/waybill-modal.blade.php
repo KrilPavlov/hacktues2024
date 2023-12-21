@@ -142,6 +142,12 @@
                                 <input type="number" step="0.01" id="amount" class="form-control" name="amount" value="{{ $order->getSubtotal() }}">
                             </div>
                         </div>
+                        <div class="form-group col">
+                            <div class="mb-2">
+                                <label for="amount" class="form-label">Декларирана стойност &ast;</label>
+                                <input type="number" step="0.01" id="declared_value" class="form-control" name="declared_value" value="{{ $order->getSubtotal() }}">
+                            </div>
+                        </div>
                     </div>
                     <div class="row mb-10">
                         <div class="form-group col">
@@ -162,7 +168,7 @@
                             </div>
                         </div>
                     </div>
-                    <h3 id="delivery_price"></h3>
+                    <h3 id="delivery_price">Доставка: {{$order->delivery_price}} лв.</h3>
                 </div>
 
                 <div class="modal-footer">

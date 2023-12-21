@@ -38,7 +38,8 @@ $(document).ready(function () {
                 weight: $('input#weight').val(),
                 office: office,
                 amount: $('input#amount').val(),
-                delivery_method: delivery_method
+                delivery_method: delivery_method,
+                declared_value: $('input#declared_value').val(),
             }),
         })
             .then(response => response.json())
@@ -58,6 +59,9 @@ $(document).ready(function () {
         getSpeedyDelivery();
     })
     $('input#weight').on('change', function(){
+        getSpeedyDelivery();
+    })
+    $('input#declared_value').on('change', function(){
         getSpeedyDelivery();
     })
 

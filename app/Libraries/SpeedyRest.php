@@ -44,6 +44,21 @@ class SpeedyRest
         return $response->json()['sites'];
     }
 
+    public function createShipment(array $recipient, array $service, array $content, array $payment, $comment)
+    {
+        $response = Http::post($this->base_url.'/shipment', [
+            'userName' => $this->user,
+            'password' => $this->pass,
+            'recipient' => $recipient,
+            'service' => $service,
+            'content' => $content,
+            'payment' => $payment,
+            'shipmentNote' => $comment
+        ]);
+
+        return $response->json();
+    }
+
     public function getOffices($search = '', $city, $city_id)
     {
         $url = $this->base_url.'/location/office';
@@ -58,7 +73,7 @@ class SpeedyRest
         return $response->json()['offices'];
     }
 
-    public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight, $total_price)
+    public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight, $declared_value)
     {
         if ($deliveryMethod == 'office') {
             $recipient = [
@@ -87,7 +102,7 @@ class SpeedyRest
                         'amount' => $amount
                     ],
                     'declaredValue' => [
-                        'amount' => $total_price ?? $amount,
+                        'amount' => $declared_value,
                         'fragile' => true
                     ]
                 ]
@@ -104,5 +119,23 @@ class SpeedyRest
         $response = Http::post($this->base_url.'/calculate', $data);
 
         return $response->json();
+    }
+
+    public function printRequest($parcelId)
+    {
+        $printRequest = [
+            'userName' => $this->user,
+            'password' => $this->pass,
+            'paperSize' => 'A6',
+            'parcels' => [
+                [
+                    'parcel' => [
+                        'id' => $parcelId
+                    ]
+                ]
+            ]
+        ];
+        $response = Http::post($this->base_url.'/print', $printRequest);
+        return $response->body();
     }
 }

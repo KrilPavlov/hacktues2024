@@ -58,7 +58,7 @@ class SpeedyController extends Controller
     {
         //dd($request->all());
         try {
-            $calculations = $this->speedy->calculateDelivery($request->delivery_method, $request->office, $request->site_id, $request->post_code, $request->amount, $request->weight, $request->total_price ?? null);
+            $calculations = $this->speedy->calculateDelivery($request->delivery_method, $request->office, $request->site_id, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null);
 
             if (array_key_exists('error', $calculations)) {
                 return response()->json(['success' => false, 'message' => $calculations['error']['message'], 'calculations' => $calculations]);
