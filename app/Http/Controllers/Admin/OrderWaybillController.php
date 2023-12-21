@@ -28,7 +28,7 @@ class OrderWaybillController extends Controller
             //dd($shipmentResponse);
 
             if (array_key_exists('error', $shipmentResponse)) {
-                return redirect()->back()->with('error', 'Message: '.$shipmentResponse['error']['message'] . ' Context: ' . $shipmentResponse['error']['context']);
+                return redirect()->back()->with('error', 'Message: ' . $shipmentResponse['error']['message'] . ' Context: ' . $shipmentResponse['error']['context']);
             }
 
             $parcelId = $shipmentResponse['parcels'][0]['id'];
@@ -57,12 +57,39 @@ class OrderWaybillController extends Controller
                     }
                 }
 
-                return redirect()->back()->with('error', 'Възникнаха грешки при издаване на товарителница с Еконт - '.$errorMsg);
+                return redirect()->back()->with('error', 'Възникнаха грешки при издаване на товарителница с Еконт - ' . $errorMsg);
             }
         }
 
         //return redirect()->back()->with('success', 'Товарителницата беше създадена успешно');
         return redirect()->route('admin.order-waybills.show', $order);
+    }
+
+    private function generateEcontWaybill($request, $order)
+    {
+        $econt = new Econt;
+
+        if ($request->delivery_method == 'office') {
+            $office = EcontOfficе::find($request->office);
+
+            $juridicalEntity = true;
+            $labelResponse = $econt->createLabelToOffice($request->sender_name, $request->sender_phone, $request->sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office->code, $order->getWeight(), $request->amount, $request->send_date, $order->hasFreeDelivery(), $request->description);
+        } else {
+            $cities = $econt->getCities();
+            $cities = Arr::where($cities, function ($value, $key) use ($request) {
+                return $value['id'] == $request->city;
+            });
+            $cityArray = $cities[array_keys($cities)[0]];
+            $city = $cityArray['name'];
+            $postCode = $cityArray['postCode'];
+            $street = $request->street_text;
+            $num = $request->street_number;
+
+            $juridicalEntity = true;
+            $labelResponse = $econt->createLabel($request->sender_name, $request->sender_phone, $request->sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $num, $order->getWeight(), $request->amount, $request->send_date, $order->hasFreeDelivery(), $request->description);
+        }
+
+        return $labelResponse;
     }
 
     private function generateSpeedyWaybill($request, $order)
@@ -143,10 +170,10 @@ class OrderWaybillController extends Controller
         if ($order->getCourierName() == 'speedy') {
             $speedy = new SpeedyRest;
             $pdf = $speedy->printRequest($order->tracking);
-            $name = $order->tracking.'.pdf';
-            Storage::disk('void')->put('waybills/'.$name, $pdf);
+            $name = $order->tracking . '.pdf';
+            Storage::disk('void')->put('waybills/' . $name, $pdf);
 
-            return response()->file(storage_path('app/void/waybills/'.$name));
+            return response()->file(storage_path('app/void/waybills/' . $name));
         } else if ($order->courier == 'econt') {
             return redirect($order->waybill_info['label']['pdfURL']);
         }
@@ -160,5 +187,4 @@ class OrderWaybillController extends Controller
 
         return redirect()->back()->with('success', 'Имейлът е изпратен');
     }
-
 }

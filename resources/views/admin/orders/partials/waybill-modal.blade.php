@@ -108,12 +108,20 @@
                         </div>
                     </div>
                     <div id="waybill-address" @if($order->delivery_method != 'address') style="display: none;" @endif>
-                        <div class="mb-5">
-                            <select class="form-select form-select-solid" id="waybill-street" name="street" data-placeholder="Избери улица..." data-ajax--url="{{ route('speedy.streets') }}">
-                                @if(!$order->shipping->office)
-                                <option value="{{ $order->shipping->address }}" selected="selected">{{ $order->shipping->address }}</option>
-                                @endif
-                            </select>
+                        <div class="row">
+                            <div class="col mb-5">
+                            <label for="street" class="form-label">Улица &ast;</label>
+                                <select class="form-select form-select-solid" id="waybill-street" name="street" data-placeholder="Избери улица..." data-ajax--url="{{ route('speedy.streets') }}">
+                                    @if(!$order->shipping->office)
+                                    <option value="{{ $order->shipping->address }}" selected="selected">{{ $order->shipping->address }}</option>
+                                    @endif
+                                </select>
+                            </div>
+
+                            <div class="col">
+                                <label for="street_number" class="form-label">Номер &ast;</label>
+                                <input class="form-control" style="width: 30%;" type="number" name="street_number" value>
+                            </div>
                         </div>
 
                         <div class="mb-5">

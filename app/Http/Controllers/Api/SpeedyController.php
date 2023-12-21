@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Couriers\SpeedyOfficeResource;
 use App\Http\Resources\Couriers\SpeedySiteResource;
+use App\Http\Resources\Couriers\SpeedyStreetResource;
 use App\Http\Resources\SpeedyOffice;
 use App\Libraries\SpeedyRest;
 use App\Services\SpeedyCalculationService;
@@ -36,7 +37,7 @@ class SpeedyController extends Controller
     //     return $this->speedy->streets($request->siteId, $request->name);
     // }
     public function streets(Request $request) {
-        return $this->speedy->streets($request->name, $request->siteId);
+        return SpeedyStreetResource::collection($this->speedy->streets($request->name, $request->siteId));
     }
 
     public function offices(Request $request)

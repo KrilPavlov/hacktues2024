@@ -22,8 +22,6 @@ $(document).ready(function () {
         }
     })
 
-
-
     selectedCity = $('select#waybill-city').val();
 
     function getSpeedyDelivery() {
