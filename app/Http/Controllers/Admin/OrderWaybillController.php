@@ -177,7 +177,6 @@ class OrderWaybillController extends Controller
         } else if ($order->courier == 'econt') {
             return redirect($order->waybill_info['label']['pdfURL']);
         }
-
         return null;
     }
 

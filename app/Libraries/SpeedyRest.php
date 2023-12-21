@@ -75,6 +75,7 @@ class SpeedyRest
 
     public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight, $declared_value)
     {
+        dd(intval($siteId));
         if ($deliveryMethod == 'office') {
             $recipient = [
                 'privatePerson' => true,
@@ -84,8 +85,8 @@ class SpeedyRest
             $recipient = [
                 'privatePerson' => true,
                 'addressLocation' => [
-                    'siteId' => $siteId,
-                    'postCode' => $postCode
+                    'siteId' => intval($siteId),
+                    'postCode' => intval($postCode),
                 ],
             ];
         }

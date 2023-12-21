@@ -93,14 +93,14 @@
 
                     </div>
                     <div class="mb-10">
-                        <select class="form-select form-select-solid search_city" id="waybill-city" name="city" data-placeholder="Избери град..." data-ajax--url="{{ route('speedy.cities') }}">
-                            <option value="curr" selected="selected">{{ $city_name}}</option>
+                        <select class="form-select form-select-solid search_city" id="waybill-city" name="city" data-placeholder="Избери град..." data-ajax-speedy="{{ route('speedy.cities') }}" data-ajax-econt="{{ route('econt.cities') }}">
+                            <option  selected="selected">{{ $city_name}}</option>
                         </select>
                     </div>
                     <div id="waybill-office-wrapper" @if($order->delivery_method != 'office') style="display: none;" @endif>
 
                         <div class="mb-10">
-                            <select class="form-select form-select-solid" id="waybill-office" name="office" data-placeholder="Избери офис..." data-ajax--url="{{ route('speedy.offices') }}">
+                            <select class="form-select form-select-solid" id="waybill-office" name="office" data-placeholder="Избери офис..." data-ajax-speedy="{{ route('speedy.offices') }}" data-ajax-econt="{{ route('econt.offices') }}">
                                 @if($order->shipping->office)
                                 <option value="{{ $order->shipping->office }}" selected="selected">{{ $order->shipping->address }}</option>
                                 @endif
@@ -176,7 +176,7 @@
                             </div>
                         </div>
                     </div>
-                    <h3 id="delivery_price">Доставка: {{$order->delivery_price}} лв.</h3>
+                    {{-- <h3 id="delivery_price">Доставка: {{$order->delivery_price}} лв.</h3> --}}
                 </div>
 
                 <div class="modal-footer">
@@ -190,7 +190,6 @@
 
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
 <script src="{{ asset('assets/js/weband/waybill.js') }}"></script>
 
 <script>

@@ -4,8 +4,11 @@ $(document).ready(function () {
     let total_weight = null;
     let amount = null;
     let office = null;
+    let office_code = null;
     let selectedCity = null;
     let delivery_price = 0;
+    let courier = null;
+    let post_code = null;
 
 
     $('input[type=radio][name=delivery_method]').change(function () {
@@ -19,6 +22,15 @@ $(document).ready(function () {
             $('#waybill-address').show()
             delivery_method = 'address';
             office = null;
+        }
+    })
+    $('input[type=radio][name=courier]').change(function () {
+        if ($(this).val() == 'speedy') {
+            courier = 'speedy'
+            initCities();
+        } else {
+            courier = 'econt'
+            initCities();
         }
     })
 
@@ -38,6 +50,44 @@ $(document).ready(function () {
                 amount: $('input#amount').val(),
                 delivery_method: delivery_method,
                 declared_value: $('input#declared_value').val(),
+                site_id: $('select#waybill-city').val(),
+                post_code: post_code
+            }),
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('delivery_price').textContent = 'Доставка: ' + parseFloat(data.price) + ' лв.';
+                    
+                } else {
+                    Swal.fire({
+                        title: "Грешка",
+                        text: data.message,
+                        icon: "error",
+                        showCancelButton: true,
+                        confirmButtonText: "OK",
+                    });
+                }
+            })
+            .catch(error => {
+                //console.error(error);
+            });
+    }
+
+    function getEcontDelivery(){
+        fetch('/econt/delivery', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken,
+            },
+            body: JSON.stringify({
+                weight: $('input#weight').val(),
+                office: office,
+                office_code: office_code,
+                amount: $('input#amount').val(),
+                delivery_method: delivery_method,
+                //declared_value: $('input#declared_value').val(),
             }),
         })
             .then(response => response.json())
@@ -53,6 +103,14 @@ $(document).ready(function () {
                 console.error(error);
             });
     }
+
+    function getDeliveryPrice(){
+        if(courier == "speedy"){
+            getSpeedyDelivery();
+        }
+        getEcontDelivery();
+    }
+
     $('input#amount').on('change', function(){
         getSpeedyDelivery();
     })
@@ -63,46 +121,73 @@ $(document).ready(function () {
         getSpeedyDelivery();
     })
 
-    $("#example").select2();
-    $('select#waybill-city').select2({
-        ajax: {
-            type: "POST",
-            delay: 250,
-            dropdownParent: $('#waybill_modal'),
-            processResults: function (response) {
-                return {
-                    results: response.data
-                };
-            }
+    function getCityURL(){
+        if(courier == 'speedy'){
+            return $('select#waybill-city').data('ajax-speedy')
         }
-    })
+        return $('select#waybill-city').data('ajax-econt')
+    }
+
+    function initCities(){
+        $('select#waybill-city').select2({
+            ajax: {
+                url: getCityURL(),
+                type: "POST",
+                delay: 250,
+                dropdownParent: $('#waybill_modal'),
+                processResults: function (response) {
+                    return {
+                        results: response.data
+                    };
+                }
+            }
+        })
+    }
 
     $('select#waybill-city').on('select2:select', function (e) {
+        console.log(e.params.data);
         selectedCity = e.params.data.id
+        post_code = e.params.data.post_code
+        initOffices();
+
     });
 
-    $('select#waybill-office').select2({
-        ajax: {
-            type: "POST",
-            delay: 250,
-            dropdownParent: $('#waybill_modal'),
-            data: function (params) {
-                return {
-                    q: params.term,
-                    city_id: selectedCity
-                }
-            },
-            processResults: function (response) {
-                return {
-                    results: response.data
-                };
-            }
+    function getOfficeURL(){
+        if(courier == 'speedy'){
+            console.log($('select#waybill-office').data('ajax-speedy'))
+            return $('select#waybill-office').data('ajax-speedy')
         }
-    })
+        console.log($('select#waybill-office').data('ajax-econt'))
+        return $('select#waybill-office').data('ajax-econt')
+    }
+
+    function initOffices() {
+        $('select#waybill-office').select2({
+            ajax: {
+                url: getOfficeURL(),
+                type: "POST",
+                delay: 250,
+                dropdownParent: $('#waybill_modal'),
+                data: function (params) {
+                    return {
+                        q: params.term,
+                        city_id: selectedCity
+                    }
+                },
+                processResults: function (response) {
+                    return {
+                        results: response.data
+                    };
+                }
+            }
+        })
+    }
+
+    
     $('select#waybill-office').on('select2:select', function (e) {
         office = e.params.data.id;
         address = null;
-        getSpeedyDelivery();
+        //getDeliveryPrice();
     });
     /* $('select#waybill-office').on('select2:select', function (e) {
          app.office = e.params.data.text
@@ -160,4 +245,8 @@ $(document).ready(function () {
             }
         }
     })
+    $('select#waybill-street').on('select2:select', function (e) {
+        console.log(e.params.data);
+        //getDeliveryPrice();
+    });
 })

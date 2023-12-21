@@ -57,7 +57,7 @@ class SpeedyController extends Controller
 
     public function calculateDelivery(Request $request)
     {
-        //dd($request->all());
+        // dd($request->all());
         try {
             $calculations = $this->speedy->calculateDelivery($request->delivery_method, $request->office, $request->site_id, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null);
 
