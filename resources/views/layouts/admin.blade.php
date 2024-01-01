@@ -61,7 +61,7 @@ License: For each use you must have a valid license purchased only from above li
                             @elseif(Session::has('error'))
                             <div class="alert alert-danger">
                                 <div class="d-flex flex-column">
-                                    <h4 class="mb-1 text-dark">{{ Session::get('success') }}</h4>
+                                    <h4 class="mb-1 text-dark">{{ Session::get('error') }}</h4>
                                 </div>
                             </div>
                             @endif

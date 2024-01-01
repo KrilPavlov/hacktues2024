@@ -54,9 +54,8 @@ class FastOrderController extends Controller
                 return '';
             })
             ->addColumn('item', function ($order) {
-
                 $addItem = Item::findOrFail($order->item);
-                return view('components.admin.datatables.items_list_to_add', compact('addItem'));
+                return view('components.admin.datatables.items_list_to_add', compact('addItem')); 
             })
             ->addColumn('customer', function ($order) {
                 $customer = $order;

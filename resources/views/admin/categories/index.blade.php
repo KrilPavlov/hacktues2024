@@ -198,46 +198,46 @@
             });
         }
 
-        // datatable.on('click', '.delete-resource', function(event) {
-        //     event.preventDefault();
+        datatable.on('click', '.delete-resource', function(event) {
+            event.preventDefault();
 
-        //     let delete_route = $(this).data('delete-route');
+            let delete_route = $(this).data('delete-route');
 
-        //     Swal.fire({
-        //         title: "Сигурен ли си ?",
-        //         type: "warning",
-        //         showCancelButton: true,
-        //         confirmButtonText: 'Изтрий',
-        //         cancelButtonText: 'Назад',
-        //         customClass: {
-        //             confirmButton: 'btn',
-        //             cancelButton: 'btn btn-light'
-        //         },
-        //         confirmButtonColor: '#e3342f',
-        //         reverseButtons: true
-        //     }).then((result) => {
-        //         if (result.value) {
-        //             $.ajax({
-        //                     url: delete_route,
-        //                     type: 'DELETE',
-        //                 })
-        //                 .done(function(data) {
-        //                     if (data.success) {
-        //                         datatable.draw(false);
-        //                         Swal.fire(data.msgTitle, data.message, "success");
-        //                     } else {
-        //                         Swal.fire("Опа", data.message, "error");
-        //                     }
-        //                 })
-        //                 .fail(function(err) {
-        //                     Swal.fire("Опа", "Възникна проблем", "error");
-        //                 })
-        //                 .always(function() {
-        //                     // console.log("complete");
-        //                 })
-        //         }
-        //     });
-        // });
+            Swal.fire({
+                title: "Сигурен ли си ?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonText: 'Изтрий',
+                cancelButtonText: 'Назад',
+                customClass: {
+                    confirmButton: 'btn',
+                    cancelButton: 'btn btn-light'
+                },
+                confirmButtonColor: '#e3342f',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                            url: delete_route,
+                            type: 'DELETE',
+                        })
+                        .done(function(data) {
+                            if (data.success) {
+                                datatable.draw(false);
+                                Swal.fire(data.msgTitle, data.message, "success");
+                            } else {
+                                Swal.fire("Опа", data.message, "error");
+                            }
+                        })
+                        .fail(function(err) {
+                            Swal.fire("Опа", "Възникна проблем", "error");
+                        })
+                        .always(function() {
+                            // console.log("complete");
+                        })
+                }
+            });
+        });
 
         datatable
             .on('select', function(e, dt, type, indexes) {

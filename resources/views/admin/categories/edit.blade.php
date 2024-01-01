@@ -8,57 +8,13 @@
 @section('header_title', 'Категории')
 
 @section('content')
-<form id="kt_ecommerce_add_category_form" action="{{route('admin.categories.update', $curr_category)}}" method="POST">
+<form id="kt_ecommerce_add_category_form" action="{{route('admin.categories.update', $curr_category)}}" method="POST" enctype="multipart/form-data">
     @csrf
     @method('PUT')
     <div class="form d-flex flex-column flex-lg-row mb-5">
         <div class="d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10">
-            <div class="card card-flush py-4">
-                <!--begin::Card header-->
-                <div class="card-header">
-                    <!--begin::Card title-->
-                    <div class="card-title">
-                        <h2>Thumbnail</h2>
-                    </div>
-                    <!--end::Card title-->
-                </div>
-                <!--end::Card header-->
-                <!--begin::Card body-->
-                <div class="card-body text-center pt-0">
-                    <!--begin::Image input-->
-                    <div class="image-input image-input-empty image-input-outline mb-3" data-kt-image-input="true" style="background-image: {{ isset($curr_category) && $curr_category->getImagePath() ? 'url(' . $curr_category->getImagePath() . ')' : 'none' }}">
-                        <!--begin::Preview existing avatar-->
-                        <div class="image-input-wrapper w-150px h-150px" style="background-image: {{ isset($curr_category) && $curr_category->getImagePath() ? 'url(' . $curr_category->getImagePath() . ')' : 'none' }}"></div>
-                        <!--end::Preview existing avatar-->
-                        <!--begin::Label-->
-                        <label class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="change" data-bs-toggle="tooltip" title="Поставете снимка на категорията">
-                            <!--begin::Icon-->
-                            <i class="bi bi-pencil-fill fs-7"></i>
-                            <!--end::Icon-->
-                            <!--begin::Inputs-->
-                            <input type="file" name="avatar" accept=".png, .jpg, .jpeg, .webp, " />
-                            <input type="hidden" name="avatar_remove" />
-                            <!--end::Inputs-->
-                        </label>
-                        <!--end::Label-->
-                        <!--begin::Cancel-->
-                        <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="cancel" data-bs-toggle="tooltip" title="Cancel avatar">
-                            <i class="bi bi-x fs-2"></i>
-                        </span>
-                        <!--end::Cancel-->
-                        <!--begin::Remove-->
-                        <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="remove" data-bs-toggle="tooltip" title="Remove avatar">
-                            <i class="bi bi-x fs-2"></i>
-                        </span>
-                        <!--end::Remove-->
-                    </div>
-                    <!--end::Image input-->
-                    <!--begin::Description-->
-                    <div class="text-muted fs-7">Позволени са снимки с разширения *.png, *.jpg, *.jpeg и *.webp </div>
-                    <!--end::Description-->
-                </div>
-                <!--end::Card body-->
-            </div>
+            @include('admin.categories.partials.images')
+
             <div class="card card-flush py-4">
                 <div class="card-header">
                     <div class="card-title">
@@ -95,15 +51,15 @@
                 </div>
                 <div class="card-body pt-0">
                     <!--begin::Select2-->
-                    <select class="form-select" data-placeholder="Изберете дали да се публикува" name="pulished">
-                        <option value=1>ДА</option>
-                        <option value=0>НЕ</option>
+                    <select class="form-select" data-placeholder="Изберете дали да се публикува" name="published">
+                        <option value=1 @if($curr_category->visibility == 1) selected @endif>MaxAuto24</option>
+                        <option value=2 @if($curr_category->visibility == 2) selected @endif>B2B</option>
+                        <option value=0 @if($curr_category->visibility == 0) selected @endif>Скрий</option>
                     </select>
                 </div>
             </div>
         </div>
 
-        <!--end::Aside column-->
         <!--begin::Main column-->
         <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
             <!--begin::General options-->
@@ -120,15 +76,15 @@
                     <!--begin::Input group-->
                     <div class="mb-10 fv-row">
                         <label class="required form-label">Име на категорията</label>
-                        <input type="text" id="name" name="name" class="form-control mb-2" placeholder="Име на категорията" value="{{old('name') ?? $curr_category->name ?? null}}" />
+                        <input type="text" id="name" name="name" class="form-control mb-2" placeholder="Име на категорията" value="{{old('name') ?? $curr_category->name}}" />
                     </div>
                     <div class="mb-10 fv-row">
                         <label class="required form-label">URL на категорията</label>
-                        <input type="text" id="url" name="url" class="form-control mb-2" placeholder="URL на продукта" value="{{old('url') ?? $curr_category->url ?? null}}" />
+                        <input type="text" id="url" name="url" class="form-control mb-2" placeholder="URL на продукта" value="{{old('url') ?? $curr_category->url}}" />
                     </div>
                     <div>
-                        <label class="form-label">Description</label>
-                        <textarea name="description" class="form-control wysiwyg">{{$curr_category->text ?? null}} </textarea>
+                        <label class="form-label">Описание</label>
+                        <textarea name="description" class="form-control wysiwyg">{{ old('description') ?? $curr_category->text}} </textarea>
                         <div class="text-muted fs-7">Тук опишете категорията.</div>
                     </div>
                     <!--end::Input group-->
@@ -148,11 +104,11 @@
                 <div class="card-body pt-0">
                     <div class="mb-10">
                         <label class="form-label">SEO заглавие</label>
-                        <input type="text" class="form-control mb-2" name="seo_title" id="seo_title" />
+                        <input type="text" class="form-control mb-2" name="seo_title" id="seo_title" value="{{ old('seo_title') }}" />
                     </div>
                     <div class="mb-10">
                         <label class="form-label">SEO описание</label>
-                        <textarea class="form-control" data-kt-autosize="true" name="seo_description"></textarea>
+                        <textarea class="form-control" data-kt-autosize="true" name="seo_description" value="{{ old('seo_description') }}"></textarea>
                     </div>
                     <div>
                         <label class="form-label">SEO ключови думи</label>
@@ -170,16 +126,46 @@
                     </div>
                 </div>
 
-                <div class="card-body pt-0">
-                    <div class="mb-10">
-                        <label class="form-label">eMAG ID</label>
-                        <input type="text" class="form-control mb-2" name="emag_id" />
+                <div class="container">
+                    <div class="row">
+                        <!-- <div class="card-body pt-0"> -->
+                        <div class="col">
+                            <label class="form-label">eMAG ID</label>
+                            <input type="text" class="form-control mb-2" name="emag_id" value="{{old('emag_id') ?? $emag['id'] ?? null}}" />
+                        </div>
+                        <div class="col">
+                            <label class="form-label">eMAG атрибут</label>
+                            <input type="text" class="form-control mb-2" name="emag_attribute" value="{{old('emag_attribute') ?? $emag['value'] ?? null}}" />
+                        </div>
+                        <!--end::Input group-->
+                        <!-- </div> -->
                     </div>
-                    <div class="mb-10">
-                        <label class="form-label">Google ID</label>
-                        <input type="text" class="form-control mb-2" name="google_id" />
+                    <div class="row">
+                        <!-- <div class="card-body pt-0"> -->
+                        <div class="col">
+                            <label class="form-label">OLX ID</label>
+                            <input type="text" class="form-control mb-2" name="olx_id" value="{{old('olx_id') ?? $olx['id'] ?? null}}" />
+                        </div>
+                        <div class="col">
+                            <label class="form-label">OLX атрибут</label>
+                            <input type="text" class="form-control mb-2" name="olx_attribute" value="{{ old('olx_attribute') ?? $olx['name'] ?? null}}" />
+                        </div>
+                        <div class="col">
+                            <label class="form-label">OLX код</label>
+                            <input type="text" class="form-control mb-2" name="olx_code" value="{{old('olx_code') ?? $olx['value'] ?? null}}" />
+                        </div>
+                        <!--end::Input group-->
+                        <!-- </div> -->
                     </div>
-                    <!--end::Input group-->
+                    <div class="row">
+                        <!-- <div class="card-body pt-0"> -->
+                        <div class="col">
+                            <label class="form-label">Google ID</label>
+                            <input type="text" class="form-control mb-2" name="google_id" value="{{old('google_id') ?? $curr_category->google}}" />
+                        </div>
+                        <!--end::Input group-->
+                        <!-- </div> -->
+                    </div>
                 </div>
                 <!--end::Card header-->
             </div>

@@ -210,6 +210,7 @@ Route::get('/deliveries/speedy-offices', [DeliveryController::class, 'getSpeedyO
 Route::get('/deliveries/ekont-offices', [DeliveryController::class, 'getEkontOffices'])->name('deliveries.ekont-offices');
 Route::post('/econt/cities', [EcontController::class, 'cities'])->name('econt.cities');
 Route::post('/econt/offices', [EcontController::class, 'offices'])->name('econt.offices');
+Route::post('/econt/streets', [EcontController::class, 'streets'])->name('econt.streets');
 Route::post('/econt/delivery', [EcontController::class, 'calculateDelivery'])->name('econt.delivery');
 Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
 Route::post('/speedy/offices', [SpeedyController::class, 'offices'])->name('speedy.offices');
@@ -270,7 +271,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('categories', AdminCategoryController::class);
     Route::delete('orders/cancell/{order}', [AdminOrderController::class, 'cancellOrder'])->name('orders.cancell');
     Route::delete('orders/remove-item/{item}', [AdminOrderController::class, 'removeItemFromOrder'])->name('orders.remove');
-    Route::resource('orders', AdminOrderController::class)->except('cancell');
+    
     Route::get('fast_orders/create_fast_order/{fast_order}', [AdminOrderController::class, 'createFromFastOrder'])->name('fast_orders.create');
     Route::post('fast_orders/admin_note/{order}', [AdminFastOrderController::class, 'storeNote'])->name('fast_orders.admin_note');
     Route::resource('fast_orders', AdminFastOrderController::class)->except('create');
@@ -278,6 +279,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('orders/items/{order_number}', [AdminOrderController::class, 'getJsonOrderItems'])->name('orders.jsonItems');
     Route::post('orders/item-quantity-update', [AdminOrderController::class, 'quantityUpdate'])->name('orders.item-quantity-update');
     Route::post('orders/user-edit/', [AdminOrderController::class, 'userEditStore'])->name('orders.user_edit');
+    Route::put('orders/status-change/{order}', [AdminOrderController::class, 'changeStatus'])->name('changeStatus');
+    Route::put('orders/note/{order}', [AdminOrderController::class, 'setNote'])->name('submit_note');
     //Route::post('orders/waybill-store/', [AdminOrderController::class, 'waybillStore'])->name('orders.waybill-store');
 
     Route::resource('discounts', AdminDiscountController::class);
@@ -290,6 +293,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/orders/{order}/waybill', [OrderWaybillController::class, 'show'])->name('order-waybills.show');
     Route::post('/orders/{order}/waybill', [OrderWaybillController::class, 'store'])->name('order-waybills.store');
     Route::post('/orders/{order}/waybill-mail', [OrderWaybillController::class, 'sendMail'])->name('order-waybills.send-mail');
+    Route::post('/orders/{order}/waybill-delete', [OrderWaybillController::class, 'destroy'])->name('label_delete');
+    Route::resource('orders', AdminOrderController::class)->except('cancell');
 
 });
 

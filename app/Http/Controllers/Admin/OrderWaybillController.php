@@ -9,6 +9,7 @@ use App\Libraries\Speedy;
 use App\Libraries\SpeedyRest;
 use App\Notifications\SentOrderNotification;
 use App\Models\Order;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 
 
@@ -23,9 +24,12 @@ class OrderWaybillController extends Controller
 
     public function store(Request $request, Order $order)
     {
+        if($order->tracking){
+            return redirect()->back()->with('error', 'Вече има създадена товарителница за тази поръчка.');
+        }
         if ($request->courier == 'speedy') {
             $shipmentResponse = $this->generateSpeedyWaybill($request, $order);
-            //dd($shipmentResponse);
+            dd($shipmentResponse);
 
             if (array_key_exists('error', $shipmentResponse)) {
                 return redirect()->back()->with('error', 'Message: ' . $shipmentResponse['error']['message'] . ' Context: ' . $shipmentResponse['error']['context']);
@@ -33,16 +37,25 @@ class OrderWaybillController extends Controller
 
             $parcelId = $shipmentResponse['parcels'][0]['id'];
             $order->tracking = $parcelId;
+            $order->delivery_price = $shipmentResponse['price']['total'];
             //$order->waybill_info = $shipmentResponse;
             $order->save();
             $order->shipping->courier = 'speedy';
             $order->shipping->save();
-        } else if ($order->courier == 'econt') {
+            $order->createEventByAdmin('Създаване на товарителница: <strong style="color:#ff00ff; text-decoration:none;">' . $parcelId . '</strong>');
+
+        } else if ($request->courier == 'econt') {
             $labelResponse = $this->generateEcontWaybill($request, $order);
+            // dd($labelResponse);
             if (array_key_exists('label', $labelResponse)) {
-                $order->waybill = $labelResponse['label']['shipmentNumber'];
-                $order->waybill_info = $labelResponse;
+                $order->tracking = $labelResponse['label']['shipmentNumber'];
+                $order->shipping->waybill = $labelResponse;
+                $order->shipping->courier = 'econt';
+                $order->shipping->save();
+                $order->delivery_price = $labelResponse['label']['totalPrice'];
                 $order->save();
+                $order->createEventByAdmin('Създаване на товарителница: <strong style="color:#ff00ff; text-decoration:none;">' . $labelResponse['label']['shipmentNumber'] . '</strong>');
+
             } else {
                 // return error
                 $errorMsg = '';
@@ -65,15 +78,45 @@ class OrderWaybillController extends Controller
         return redirect()->route('admin.order-waybills.show', $order);
     }
 
+    public function destroy(Order $order){
+        //dd($order);
+        if($order->tracking){
+            $label = null;
+            if($order->getCourierName() == 'speedy'){
+                $label = new SpeedyRest;
+            }
+            else{
+                $label = new Econt;
+            }
+            $response = $label->destroy($order->tracking);
+            if(isset($response['error'])){
+                return response()->json(['success' => false, 'message' => $response['error']['message']]);
+            }
+            if($order->getCourierName() == 'speedy'){
+                $label = new SpeedyRest;
+                $text = "Изтриване на товарителница: " . $order->tracking;
+                $order->createEventByAdmin($text);
+                $order->tracking = null;
+                $order->save();
+                return response()->json(['success' => true, 'message' => 'Товарителницата е отказана.']);
+            }
+
+            return response()->json(['success' => false, 'message' => 'Неуспешно изтриване']);
+        }
+        return response()->json(['success' => false, 'message' => 'Товарителницата не е открита.']);
+    }
+
     private function generateEcontWaybill($request, $order)
     {
+        //dd($request->all());
         $econt = new Econt;
-
+        $sender_name = env('SENDER_NAME', 'ПАОЛО ЕООД');
+        $sender_phone = env('SENDER_PHONE', '0888888888');
+        $sender_office = env('ECONT_SENDER_OFFICE_CODE', '1056');
+        $sender_agent = 'Служител';
         if ($request->delivery_method == 'office') {
-            $office = EcontOfficе::find($request->office);
-
             $juridicalEntity = true;
-            $labelResponse = $econt->createLabelToOffice($request->sender_name, $request->sender_phone, $request->sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office->code, $order->getWeight(), $request->amount, $request->send_date, $order->hasFreeDelivery(), $request->description);
+            $labelResponse = $econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $request->office_code, $request->weight, $request->amount, $request->content, $request->declared_value, $request->courier_payer, $sender_office);
         } else {
             $cities = $econt->getCities();
             $cities = Arr::where($cities, function ($value, $key) use ($request) {
@@ -82,13 +125,11 @@ class OrderWaybillController extends Controller
             $cityArray = $cities[array_keys($cities)[0]];
             $city = $cityArray['name'];
             $postCode = $cityArray['postCode'];
-            $street = $request->street_text;
+            $street = $request->street;
             $num = $request->street_number;
-
             $juridicalEntity = true;
-            $labelResponse = $econt->createLabel($request->sender_name, $request->sender_phone, $request->sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $num, $order->getWeight(), $request->amount, $request->send_date, $order->hasFreeDelivery(), $request->description);
+            $labelResponse = $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $num, $request->weight, $request->amount, $request->content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer);
         }
-
         return $labelResponse;
     }
 
@@ -172,10 +213,10 @@ class OrderWaybillController extends Controller
             $pdf = $speedy->printRequest($order->tracking);
             $name = $order->tracking . '.pdf';
             Storage::disk('void')->put('waybills/' . $name, $pdf);
-
             return response()->file(storage_path('app/void/waybills/' . $name));
-        } else if ($order->courier == 'econt') {
-            return redirect($order->waybill_info['label']['pdfURL']);
+        } else if ($order->shipping->courier == 'econt') {
+            // dd($order->shipping->waybill);
+            return redirect(json_decode($order->shipping->waybill, true)['label']['pdfURL']);
         }
         return null;
     }

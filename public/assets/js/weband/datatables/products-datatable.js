@@ -63,10 +63,6 @@
           name: "name",
           width: 120
         }, {
-          data: "code",
-          name: "code",
-          width: 50
-        }, {
           data: "promo",
           name: "promo",
           width: 50
@@ -90,6 +86,7 @@
         {
           data: "actions",
           name: "actions",
+          className: "text-right",
           width: 120
         }
         ]

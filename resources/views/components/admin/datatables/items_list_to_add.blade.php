@@ -17,7 +17,7 @@
         <!--begin::SKU-->
         <div class="text-muted fs-7">Артикул номер: {{$addItem->code}}</div>
         <!--end::SKU-->
-    </div>
+    </div> 
 </div>
 @endif
 

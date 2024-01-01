@@ -5,7 +5,7 @@
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title">Издаване на товарителница</h5>
-
+ 
                     <!--begin::Close-->
                     <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
                         <span class="svg-icon svg-icon-2x"></span>
@@ -105,13 +105,14 @@
                                 <option value="{{ $order->shipping->office }}" selected="selected">{{ $order->shipping->address }}</option>
                                 @endif
                             </select>
+                            <input type="hidden" name="office_code" id="office_code" >
                         </div>
                     </div>
                     <div id="waybill-address" @if($order->delivery_method != 'address') style="display: none;" @endif>
                         <div class="row">
                             <div class="col mb-5">
                             <label for="street" class="form-label">Улица &ast;</label>
-                                <select class="form-select form-select-solid" id="waybill-street" name="street" data-placeholder="Избери улица..." data-ajax--url="{{ route('speedy.streets') }}">
+                                <select class="form-select form-select-solid" id="waybill-street" name="street" data-placeholder="Избери улица..." data-ajax-speedy="{{ route('speedy.streets') }}" data-ajax-econt="{{ route('econt.streets') }}">
                                     @if(!$order->shipping->office)
                                     <option value="{{ $order->shipping->address }}" selected="selected">{{ $order->shipping->address }}</option>
                                     @endif
@@ -152,26 +153,26 @@
                         </div>
                         <div class="form-group col">
                             <div class="mb-2">
-                                <label for="amount" class="form-label">Декларирана стойност &ast;</label>
+                                <label for="declared_value" class="form-label">Декларирана стойност &ast;</label>
                                 <input type="number" step="0.01" id="declared_value" class="form-control" name="declared_value" value="{{ $order->getSubtotal() }}">
                             </div>
                         </div>
                     </div>
                     <div class="row mb-10">
                         <div class="form-group col">
-                            <label for="amount" class="form-label">Тегло &ast;</label>
+                            <label for="weight" class="form-label">Тегло &ast;</label>
                             <input type="number" step="0.01" class="form-control" name="weight" id="weight" value="{{ $weight }}">
                         </div>
 
-                        <div class="form-group col">
+                        {{-- <div class="form-group col">
                             <div class="mb-10">
-                                <label for="amount" class="form-label">Пакет &ast;</label>
+                                <label for="packages" class="form-label">Пакет &ast;</label>
                                 <input type="number" step="1" id="packages" class="form-control" name="packages" value="{{ $packages }}">
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="form-group col">
                             <div class="mb-10">
-                                <label for="amount" class="form-label">Съдържание &ast;</label>
+                                <label for="content" class="form-label">Съдържание &ast;</label>
                                 <input type="text" id="content" class="form-control" name="content" value="Автоаксесоари">
                             </div>
                         </div>

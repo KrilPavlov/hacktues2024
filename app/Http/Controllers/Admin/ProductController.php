@@ -70,7 +70,9 @@ class ProductController extends Controller
             ->setRowId(function ($item) {
                 return 'item-' . $item->id;
             })->editColumn('name', function (Item $item) {
-                return $item->name;
+                $addItem = $item;
+                return view('components.admin.datatables.items_list_to_add', compact('addItem')); 
+
             })->editColumn('promo', function (Item $item) {
                 return $item->promo ? $item->getPromoPercent() . '%' : '0 %';
             })->editColumn('manufacturer', function (Item $item) {

@@ -42,7 +42,6 @@ class OrderController extends Controller
         $order->payment = 1;
         $order->delivery_price = 0.00;
         $order->save();
-
         return view('admin.orders.create', compact('order', 'states'));
     }
 
@@ -55,8 +54,8 @@ class OrderController extends Controller
         $weight = $order->getWeight();
         $packages = $order->getPackages();
         $statuses = Status::all();
-        $city_name = $order->shipping->city ?? explode(' ', $order->shipping->address)[0];
-        return view('admin.orders.show', compact('order', 'statuses', 'city_name', 'weight', 'packages'));
+        $city_name = $order->getDeliveryCityName();
+        return view('admin.orders.show', compact('order', 'statuses', 'weight', 'packages', 'city_name'));
     }
 
     public function edit(Order $order)
@@ -100,12 +99,8 @@ class OrderController extends Controller
 
             $states = State::all();
 
-            $order_history = new OrderHistory;
-            $order_history->orders = $order->id;
-            $order_history->operation = "Получаване на данни от бърза поръчка с ID: $fast_order->id.";
-            $order_history->user = Auth::user()->id;
-            $order_history->date = now()->gettimestamp();
-            $order_history->save();
+            $order_history = "Получаване на данни от бърза поръчка с ID: $fast_order->id.";
+            $order->createEventByAdmin($order_history);
             return view('admin.orders.create', compact('order', 'states'));
         }
     }
@@ -396,5 +391,28 @@ class OrderController extends Controller
             return response()->json(['success' => true]);
         }
         return response()->json(['success' => false, 'message' => 'Поръчката не е намерена.']);
+    }
+
+    public function changeStatus(Request $request, Order $order){
+        if($order->count()){
+            $order->status = intval($request->status);
+            $order->save();
+            $order_history = 'Промяна на статуса на поръчката: ' . $order->getHTMLStatus();
+            $order->createEventByAdmin($order_history);
+            return response()->json(['success' => true, 'message' => 'Статусът е променен на ' . $order->getHTMLStatus()]);
+        }
+        return response()->json(['success' => false, 'message' => 'Поръчката не е намерена.']);
+    }
+
+    public function setNote(Request $request, Order $order) {
+        if($order->count()){
+            $order->admin_note = $request->admin_note;
+            $order->save();
+            $order_history = 'Добавяне на бележка: ' . $request->admin_note;
+            $order->createEventByAdmin($order_history);
+            return redirect()->back()->with('success', 'Бележката беше вписана.');
+        }
+        return redirect()->back()->with('error', 'Неуспешно вписване на бележка.');
+
     }
 }

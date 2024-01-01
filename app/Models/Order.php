@@ -216,6 +216,21 @@ class Order extends Model
         return $address;
     }
 
+    public function getOrderDeliveryDetails()
+    {
+        $result = $this->getDeliveryMethod();
+        if ($this->b2b_delivery_method && ($this->b2b_delivery_method == 1 || $this->b2b_delivery_method == 4)) {
+            $result .= ' - '  . $this->shipping->city . ', ' . $this->shipping->zip . ', ' . $this->shipping->address;
+        } else if ($this->deliveryRelation) {
+            if ($this->shipping->office) {
+                $result .= ' - ' . $this->shipping->address;
+            } else {
+                $result .= ' - гр. ' . $this->shipping->city . ' ' . $this->shipping->zip . ', ' . $this->shipping->address;
+            }
+        }
+        return $result;
+    }
+
     public function getCourierPayer()
     {
         if ($this->delivery_price > 0) {
@@ -235,19 +250,30 @@ class Order extends Model
 
     public function getDeliveryMethod()
     {
-        if ($this->deliveryRelation) {
-            if ($this->deliveryRelation->courier == 1) {
-                if ($this->shipping->office) {
-                    return 'До офис на Еконт';
-                }
-                return 'До адрес с Еконт';
-            }
-            if ($this->shipping->office) {
-                return 'До офис на Спиди';
-            }
-            return 'До адрес със Спиди';
+        if ($this->b2b_delivery_method) {
+            return $this->getB2bDeliveryName();
         }
-        return $this->getB2bDeliveryName();
+
+        $courier = $this->getCourierName();
+        if ($this->shipping->courier == 'econt') {
+            if ($this->shipping->office) {
+                return 'До офис на Еконт';
+            }
+            return 'До адрес с Еконт';
+        }
+        if ($this->shipping->office) {
+            return 'До офис на Спиди';
+        }
+        return 'До адрес със Спиди';
+    }
+
+    public function getDeliveryCityName()
+    {
+        if ($this->b2b_delivery_method) {
+            return $this->getB2bDeliveryName();
+        } else {
+            $this->shipping->city ?? explode(' ', $this->shipping->address)[0];
+        }
     }
 
     public function getDeliveryType()
@@ -274,20 +300,24 @@ class Order extends Model
         return null;
     }
 
-    public function getWeight(){
+    public function getWeight()
+    {
         $total_weight = 0;
-        if($this->itemsRelation){
-            foreach($this->itemsRelation as $item){
-                $total_weight += $item->itemRelation->delivery;
+        if ($this->itemsRelation) {
+            foreach ($this->itemsRelation as $item) {
+                if ($item->itemRelation) {
+                    $total_weight += $item->itemRelation->delivery;
+                }
             }
             return $total_weight;
         }
         return 0;
     }
 
-    public function getPackages(){
+    public function getPackages()
+    {
         $total_packages = 0;
-        if($this->itemsRelation){
+        if ($this->itemsRelation) {
             return $this->itemsRelation()->count();
         }
         return 1;
@@ -299,10 +329,9 @@ class Order extends Model
         $speedy_link = 'https://www.speedy.bg/bg/track-shipment?shipmentNumber=';
         $link = null;
         if ($this->tracking) {
-            if ($this->deliveryRelation->courier == 1) {
+            if ($this->shipping->courier == 'econt' || ($this->shipping->courier == null && $this->deliveryRelation->courier == 1)) {
                 $link = $econt_link . $this->tracking;
-            }
-            if ($this->deliveryRelation->courier == 2) {
+            } else if ($this->shipping->courier == 'speedy' ||  ($this->shipping->courier == null && $this->deliveryRelation->courier == 2)) {
                 $link = $speedy_link . $this->tracking;
             }
 

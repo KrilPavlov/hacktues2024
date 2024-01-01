@@ -69,6 +69,14 @@ class Category extends Model
     {
         return asset('Images/Categories/Images/'.$this->image);
     }
+    public function getHeaderIcon()
+    {
+        return asset('Images/Categories/Icons/Small/'.$this->header_icon);
+    }
+    public function getIcon()
+    {
+        return asset('Images/Categories/Icons/Big/'.$this->icon);
+    }
 
     public function getParents()
     {

@@ -11,7 +11,7 @@ class SpeedyRest
     private $base_url;
     private $user;
     private $pass;
-    private $countryId; 
+    private $countryId;
 
     public function __construct()
     {
@@ -23,7 +23,7 @@ class SpeedyRest
 
     public function streets($name, $siteId)
     {
-        $response = Http::post($this->base_url.'/location/street', [
+        $response = Http::post($this->base_url . '/location/street', [
             'userName' => $this->user,
             'password' => $this->pass,
             'siteId' => intval($siteId),
@@ -34,7 +34,7 @@ class SpeedyRest
     }
     public function cities($query, $region = null)
     {
-        $response = Http::post($this->base_url.'/location/site', [
+        $response = Http::post($this->base_url . '/location/site', [
             'userName' => $this->user,
             'password' => $this->pass,
             'countryId' => $this->countryId,
@@ -46,7 +46,7 @@ class SpeedyRest
 
     public function createShipment(array $recipient, array $service, array $content, array $payment, $comment)
     {
-        $response = Http::post($this->base_url.'/shipment', [
+        $response = Http::post($this->base_url . '/shipment', [
             'userName' => $this->user,
             'password' => $this->pass,
             'recipient' => $recipient,
@@ -61,13 +61,13 @@ class SpeedyRest
 
     public function getOffices($search = '', $city, $city_id)
     {
-        $url = $this->base_url.'/location/office';
+        $url = $this->base_url . '/location/office';
 
         $response = Http::post($url, [
             'userName' => $this->user,
             'password' => $this->pass,
             'name' => $search,
-            'siteName ' => $city ,
+            'siteName ' => $city,
             'siteId' => $city_id
         ]);
         return $response->json()['offices'];
@@ -75,7 +75,7 @@ class SpeedyRest
 
     public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight, $declared_value)
     {
-        dd(intval($siteId));
+        // dd(intval($siteId));
         if ($deliveryMethod == 'office') {
             $recipient = [
                 'privatePerson' => true,
@@ -117,7 +117,7 @@ class SpeedyRest
             ]
         ];
 
-        $response = Http::post($this->base_url.'/calculate', $data);
+        $response = Http::post($this->base_url . '/calculate', $data);
 
         return $response->json();
     }
@@ -136,7 +136,19 @@ class SpeedyRest
                 ]
             ]
         ];
-        $response = Http::post($this->base_url.'/print', $printRequest);
+        $response = Http::post($this->base_url . '/print', $printRequest);
         return $response->body();
+    }
+
+    public function destroy($parcelId)
+    {
+        $destroyRequest = [
+            'userName' => $this->user,
+            'password' => $this->pass,
+            "shipmentId" => $parcelId,
+            "comment" => "Изтриване на поръчка."
+        ];
+        $response = Http::post($this->base_url . '/shipment/cancel', $destroyRequest);
+        return $response->json();
     }
 }

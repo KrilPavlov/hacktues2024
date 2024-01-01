@@ -113,8 +113,7 @@
                 <!--begin::Table row-->
                 <tr class="text-start fw-bolder fs-7 text-uppercase gs-0">
                     <th>ID</th>
-                    <th>Име</th>
-                    <th>Код</th>
+                    <th>Продукт</th>
                     <th>Отстъпка</th>
                     <th>Цена</th>
                     <th>Промо цена</th>

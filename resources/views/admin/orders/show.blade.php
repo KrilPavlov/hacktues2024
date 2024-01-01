@@ -17,7 +17,7 @@
             <div class="d-flex flex-column gap-7 gap-lg-10">
                 <div class="d-flex flex-wrap flex-stack gap-5 gap-lg-10">
                     <!--begin::Button-->
-                    <a href="{{route('admin.orders.edit', $order->number)}}" class="btn btn-light-primary btn-sm ">Редактирай поръчката</a>
+                    <a href="{{route('admin.orders.edit', $order->number)}}" class="btn btn-light-primary btn-sm">Редактирай поръчката</a>
                     <!--end::Button-->
                     <!--begin::Button-->
                     <!--end::Button-->
@@ -88,10 +88,16 @@
                                                             <path opacity="0.3" d="M20 18C20 19.1 19.1 20 18 20C16.9 20 16 19.1 16 18C16 16.9 16.9 16 18 16C19.1 16 20 16.9 20 18ZM15 4C15 3.4 14.6 3 14 3H3C2.4 3 2 3.4 2 4V13C2 13.6 2.4 14 3 14H15V4ZM6 16C4.9 16 4 16.9 4 18C4 19.1 4.9 20 6 20C7.1 20 8 19.1 8 18C8 16.9 7.1 16 6 16Z" fill="black" />
                                                         </svg>
                                                     </span>
-                                                    <!--end::Svg Icon-->Доставка
+                                                    <!--end::Svg Icon-->Статус
                                                 </div>
                                             </td>
-                                            <td class="fw-bolder text-end">{{$order->getDeliveryMethod()}}</td>
+                                            <td class="fw-bolder text-end">
+                                                <select name="status" id="status_select" class="form-select" data-control="select2" data-placeholder="Изберете статус" data-url="{{route('admin.changeStatus', $order)}}">
+                                                    @foreach($statuses as $status)
+                                                    <option @if($order->status == $status->id) selected @endif value="{{$status->id}}">{{$status->name}}</option>
+                                                    @endforeach
+                                                </select>
+                                            </td>
                                         </tr>
                                         @if(!$order->b2b_delivery_method)
                                         <tr>
@@ -107,7 +113,16 @@
                                                     <!--end::Svg Icon-->Товарителница
                                                 </div>
                                             </td>
-                                            <td class="fw-bolder text-end">{!! $order->getTrackingLink() !!}</td>
+                                            <td>
+                                                <div class="fw-bolder text-end">
+                                                    {!! $order->getTrackingLink() !!}
+                                                </div>
+                                                @if($order->tracking)
+                                                <div class="fw-bolder text-end">
+                                                    <button class="btn btn-light-danger btn-sm" id="delete-label" data-route="{{route('admin.label_delete', $order)}}">Изтрий</button>
+                                                </div>
+                                                @endif
+                                            </td>
                                         </tr>
                                         @endif
                                         <!--end::Date-->
@@ -339,18 +354,8 @@
                                     </div>
                                     <!--end::Card header-->
                                     <!--begin::Card body-->
-                                    @if($order->deliveryRelation)
-                                    <div class="card-body pt-0">{{$order->getAddress()}},
-
+                                    <div class="card-body pt-0">{{$order->getOrderDeliveryDetails()}}
                                     </div>
-                                    @elseif($order->shipping)
-                                    <div class="card-body pt-0">{{$order->getDeliveryMethod()}},
-                                        <br />@if(isset($order->deliveryRelation) && $order->deliveryRelation->name){{$order->deliveryRelation->name}}
-                                        @else {{$order->getStateName()}}, {{$order->shipping->city}} {{$order->shipping->zip}} @endif,
-                                        <br />@if(isset($order->deliveryRelation)){{$order->shipping->getOfficeName()}}@else {{$order->shipping->address}} @endif.
-
-                                    </div>
-                                    @endif
                                     <!--end::Card body-->
                                 </div>
                                 <!--end::Payment address-->
@@ -381,7 +386,9 @@
                                     <!--end::Card header-->
                                     <!--begin::Card body-->
                                     <div class="card-body pt-0" id="admin_note_preview">{{$order->admin_note}}
-                                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_1">
+                                    </div>
+                                    <div class="card-footer pt-0">
+                                        <button type="button" class="btn btn-light-primary btn-sm" data-bs-toggle="modal" data-bs-target="#kt_modal_1">
                                             Добави/Редактирай
                                         </button>
                                     </div>
@@ -533,29 +540,33 @@
                             <!--end::Product List-->
                         </div>
                         <div class="modal fade" tabindex="-1" id="kt_modal_1">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title">Добави бележки</h5>
+                            <form action="{{route('admin.submit_note', $order)}}" method="POST">
+                                @csrf
+                                @method('PUT')
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Добави бележки</h5>
 
-                                        <!--begin::Close-->
-                                        <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
-                                            <span class="svg-icon svg-icon-2x"></span>
+                                            <!--begin::Close-->
+                                            <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                                                <span class="svg-icon svg-icon-2x"></span>
+                                            </div>
+                                            <!--end::Close-->
                                         </div>
-                                        <!--end::Close-->
-                                    </div>
 
-                                    <div class="modal-body">
-                                        <textarea class="form-control" data-kt-autosize="true">{{$order->admin_note}}</textarea>
+                                        <div class="modal-body">
+                                            <textarea name="admin_note" class="form-control" data-kt-autosize="true">{{$order->admin_note}}</textarea>
 
-                                    </div>
+                                        </div>
 
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Затвори</button>
-                                        <button type="button" class="btn btn-primary" id="admin_note_submit">Запази</button>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Затвори</button>
+                                            <button type="submit" class="btn btn-primary" id="admin_note_submit">Запази</button>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            </form>
                         </div>
                         <!--end::Orders-->
                     </div>
@@ -588,6 +599,68 @@
             $('#kt_modal_1').modal('hide')
         });
 
+        $('#status_select').on('change', function(e) {
+            let status = $('#status_select').val();
+            let url = $('#status_select').data('url');
+            console.log(url);
+            $.ajax({
+                    url: url,
+                    method: "PUT",
+                    data: {
+                        status: status
+                    },
+                })
+                .done(function(data) {
+                    if (data.success) {
+                        Swal.fire('', data.message, "success");
+                    } else {
+                        Swal.fire('', data.message, "error");
+                    }
+                })
+                .fail(function(err) {
+                    Swal.fire("Опа", "Възникна проблем", "error");
+                })
+                .always(function() {
+                    // console.log("complete");
+                })
+        })
+
+        $('#delete-label').on('click', function() {
+            Swal.fire({
+                title: "Сигурен ли си, че искаш да я изтриеш?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Да, изтрий",
+                cancelButtonText: "Откажи"
+            }).then(function(result) {
+                if (result.value) {
+                    let url = $('#delete-label').data('route');
+                    console.log(url);
+                    $.ajax({
+                            url: url,
+                            method: "POST",
+                        })
+                        .done(function(data) {
+                            if (data.success) {
+                                Swal.fire('', data.message, "success").then((result) => {
+                                    location.reload();
+                                });
+                            } else {
+                                Swal.fire('', data.message, "error");
+                            }
+                        })
+                        .fail(function(err) {
+                            Swal.fire("Опа", "Възникна проблем", "error");
+                        })
+                        .always(function() {
+                            // console.log("complete");
+                        })
+                }
+            });
+
+
+
+        })
     });
 </script>
 @endpush

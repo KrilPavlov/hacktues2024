@@ -19,10 +19,6 @@
             </a>
         </div>
     </div>
-
-
-
-
     <div class="card-body py-3">
         <div class="collapse" id="mass-action-wrapper">
             <span class="mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> продукта</span>

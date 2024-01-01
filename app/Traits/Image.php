@@ -20,6 +20,14 @@ trait Image
         return $imageName;
     }
 
+    private function deleteImage($disk, $path, $image_name)
+    {
+        if (Storage::disk($disk)->exists($path .'/'. $image_name)) {
+            Storage::disk($disk)->delete($path.'/'.$image_name);
+        }
+        return true;
+    }
+
     private function hashImageName($image)
     {
         return md5($image->getClientOriginalName() . uniqid('weband')) . '.' . $image->getClientOriginalExtension();
