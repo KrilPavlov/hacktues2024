@@ -22,7 +22,7 @@ $(document).ready(function () {
             $('#waybill-address').show()
             delivery_method = 'address';
             office = null;
-        } 
+        }
     })
     $('input[type=radio][name=courier]').change(function () {
         if ($(this).val() == 'speedy') {
@@ -131,11 +131,11 @@ $(document).ready(function () {
     function initCities() {
         $('select#waybill-city').select2({
             dropdownParent: $('#waybill_modal'),
+            dropdownParent: $('#waybill_modal'),
             ajax: {
                 url: getCityURL(),
                 type: "POST",
                 delay: 250,
-                
                 processResults: function (response) {
                     return {
                         results: response.data

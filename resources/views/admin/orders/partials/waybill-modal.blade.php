@@ -5,7 +5,7 @@
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title">Издаване на товарителница</h5>
- 
+
                     <!--begin::Close-->
                     <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
                         <span class="svg-icon svg-icon-2x"></span>
@@ -94,7 +94,7 @@
                     </div>
                     <div class="mb-10">
                         <select class="form-select form-select-solid search_city" id="waybill-city" name="city" data-placeholder="Избери град..." data-ajax-speedy="{{ route('speedy.cities') }}" data-ajax-econt="{{ route('econt.cities') }}">
-                            <option  selected="selected">{{ $city_name}}</option>
+                            <option selected="selected">{{ $city_name}}</option>
                         </select>
                     </div>
                     <div id="waybill-office-wrapper" @if($order->getDeliveryType() != 'office') style="display: none;" @endif>
