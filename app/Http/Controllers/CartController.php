@@ -94,7 +94,8 @@ class CartController extends Controller
             'weight' => $delivery,
             'types' => $itemTypes,
             'color' => $itemColor,
-            'original_price' => $item->value
+            'original_price' => $item->value,
+            'code' => $item->code
         ]);
 
         return $this->cartResponse($item->name, $item->id, $price, $item->getCategoryForExport());

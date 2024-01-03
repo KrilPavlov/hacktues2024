@@ -2,6 +2,9 @@
     <div class="single-item">
         <div class="image-container">
             <img :src="product.options.image" :alt="product.name">
+            <p>
+                <strong>{{ product.options.code }}</strong>
+            </p>
         </div>
         <div class="details">
             <p>{{ product.name }}</p>
