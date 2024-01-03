@@ -202,9 +202,7 @@ class Order extends Model
         ];
 
         $address = '';
-
         $courier = $this->deliveryRelation->courier;
-
         if ($this->shipping) {
             if ($this->shipping->office) {
                 $address = 'офис на ' . $courierMap[$courier] . ' ' . $this->shipping->address;
@@ -221,7 +219,11 @@ class Order extends Model
         $result = $this->getDeliveryMethod();
         if ($this->b2b_delivery_method && ($this->b2b_delivery_method == 1 || $this->b2b_delivery_method == 4)) {
             $result .= ' - '  . $this->shipping->city . ', ' . $this->shipping->zip . ', ' . $this->shipping->address;
-        } else if ($this->deliveryRelation) {
+        } 
+        else if($this->shipping->office){
+            $result .= ' - '. $this->shipping->address;
+        }
+        else if ($this->deliveryRelation) {
             if ($this->shipping->office) {
                 $result .= ' - ' . $this->shipping->address;
             } else {
@@ -241,7 +243,7 @@ class Order extends Model
 
     public function getCourierName()
     {
-        if ($this->shipping->courier) {
+        if ($this->shipping && $this->shipping->courier) {
             return $this->shipping->courier;
         } elseif ($this->deliveryRelation && $this->deliveryRelation != '0') {
             return ($this->deliveryRelation->courier == 1) ? 'econt' : 'speedy';
@@ -255,23 +257,26 @@ class Order extends Model
         }
 
         $courier = $this->getCourierName();
-        if ($this->shipping->courier == 'econt') {
-            if ($this->shipping->office) {
-                return 'До офис на Еконт';
+        if ($courier) {
+            if ($courier == 'econt') {
+                if ($this->shipping->office) {
+                    return 'До офис на Еконт';
+                }
+                return 'До адрес с Еконт';
             }
-            return 'До адрес с Еконт';
+            if ($this->shipping->office) {
+                return 'До офис на Спиди';
+            }
+            return 'До адрес със Спиди';
         }
-        if ($this->shipping->office) {
-            return 'До офис на Спиди';
-        }
-        return 'До адрес със Спиди';
+        return null;
     }
 
     public function getDeliveryCityName()
     {
         if ($this->b2b_delivery_method) {
             return $this->getB2bDeliveryName();
-        } else {
+        } else if ($this->shipping) {
             $this->shipping->city ?? explode(' ', $this->shipping->address)[0];
         }
     }
@@ -288,7 +293,7 @@ class Order extends Model
 
     public function getSubtotal()
     {
-        return $this->amount - $this->delivery_price;
+        return $this->free_delivery ? $this->amount : $this->amount - $this->delivery_price;
     }
 
     public function getInvData()
@@ -325,19 +330,21 @@ class Order extends Model
 
     public function getTrackingLink()
     {
-        $econt_link = 'https://www.econt.com/services/track-shipment/';
-        $speedy_link = 'https://www.speedy.bg/bg/track-shipment?shipmentNumber=';
-        $link = null;
-        if ($this->tracking) {
-            if ($this->shipping->courier == 'econt' || ($this->shipping->courier == null && $this->deliveryRelation->courier == 1)) {
-                $link = $econt_link . $this->tracking;
-            } else if ($this->shipping->courier == 'speedy' ||  ($this->shipping->courier == null && $this->deliveryRelation->courier == 2)) {
-                $link = $speedy_link . $this->tracking;
-            }
+        if ($this->shipping) {
+            $econt_link = 'https://www.econt.com/services/track-shipment/';
+            $speedy_link = 'https://www.speedy.bg/bg/track-shipment?shipmentNumber=';
+            $link = null;
+            if ($this->tracking) {
+                if ($this->shipping->courier == 'econt' || ($this->shipping->courier == null && $this->deliveryRelation->courier == 1)) {
+                    $link = $econt_link . $this->tracking;
+                } else if ($this->shipping->courier == 'speedy' ||  ($this->shipping->courier == null && $this->deliveryRelation->courier == 2)) {
+                    $link = $speedy_link . $this->tracking;
+                }
 
-            return "<a href='" . $link . "' target='_blank'>" . $this->tracking . "</a>";
+                return "<a href='" . $link . "' target='_blank'>" . $this->tracking . "</a>";
+            }
+            return  '<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#waybill_modal">Създай</button>';
         }
-        return  '<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#waybill_modal">Създай</button>';
     }
 
     public function getStateName()

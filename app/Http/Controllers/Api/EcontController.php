@@ -17,11 +17,12 @@ class EcontController extends Controller
     /**
      * @var Econt
      */
-    private $econt;
+    private $econt, $sender_office;
 
     public function __construct()
     {
         $this->econt = new Econt;
+        $this->sender_office = env('ECONT_SENDER_OFFICE_CODE', '1056');
     }
 
     public function cities(Request $request)
@@ -67,7 +68,7 @@ class EcontController extends Controller
                     return $value['id'] == $request->office;
                 });
                 $office = $offices[array_keys($offices)[0]];
-                $label = $this->econt->claculateDeliveryOffice($office['code'], $request->weight);
+                $label = $this->econt->claculateDeliveryOffice($office['code'], $request->weight, $request->amount, $this->sender_office, $request->free_delivery);
             } else {
                 $city = $request->city;
                 $postCode = $request->post_code;
@@ -76,7 +77,7 @@ class EcontController extends Controller
                 $quarter = $request->quarter;
                 $other = $request->other;
 
-                $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $request->weight);
+                $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $request->weight, $request->amount, $this->sender_office, $request->free_delivery);
             }
 
             if (!array_key_exists('label', $label)) {
@@ -96,9 +97,9 @@ class EcontController extends Controller
                 return response()->json(['success' => false, 'message' => trim($errorMsg)]);
             }
 
-            if (count($label['label']['services'])) {
-                $price = $label['label']['services'][0]['price'];
-                return response()->json(['success' => true, 'price' => priceFormat($price / 1.4)]);
+            if (count($label['label'])) {
+                $price = $label['label']['totalPrice'] ?? 0;
+                return response()->json(['success' => true, 'price' => priceFormat($price)]);
             }
 
             return response()->json(['success' => false, 'message' => 'Невалиден label', 'label_info' => $label]);

@@ -10,9 +10,11 @@ use Carbon\Carbon;
 use App\Models\Status;
 use Illuminate\Http\JsonResponse;
 use App\Models\Item;
+use App\Models\OrderBilling;
 use App\Models\OrderFast;
 use App\Models\OrderHistory;
 use App\Models\OrderItem;
+use App\Models\OrderShipping;
 use App\Models\OrderUser;
 use Illuminate\Support\Facades\Auth;
 use App\Models\State;
@@ -42,11 +44,83 @@ class OrderController extends Controller
         $order->payment = 1;
         $order->delivery_price = 0.00;
         $order->save();
+
+        $orderBilling = new OrderBilling;
+        $orderBilling->order = $order->id;
+        $orderBilling->company = null;
+        $orderBilling->vat = null;
+        $orderBilling->state = null;
+        $orderBilling->city = null;
+        $orderBilling->zip = null;
+        $orderBilling->address = null;
+        $orderBilling->save();
         return view('admin.orders.create', compact('order', 'states'));
     }
 
     public function store(Request $request, Order $order)
     {
+        // dd($request->all());
+        $validatedData = $request->validate(
+            [
+                'names' => 'required|string|max:255',
+                'phone' => 'required',
+                'delivery' => 'required',
+                'email' => 'required',
+                'payment_method' => 'required',
+            ],
+            [
+                'names.required' => 'Полето за име е празно.',
+                'names.min' => 'Името е твърде дълго.',
+                'phone.required' => 'Полето за тел. номер е празно.',
+                'delivery.required' => 'Не сте избрали начин на доставка',
+                'email.required' => 'Полето за имейл е празно.',
+                'payment_method.required' => 'Не сте избрали начин на плащане'
+            ]
+        );
+        $order->amount = $order->getProductsTotal();
+        if ($request->free_delivery) {
+            $order->amount += floatval($request->deliver_price);
+        }
+        $order->delivery_price = $request->delivery_price;
+        $orderShipping = new OrderShipping;
+        $orderShipping->order = $order->id;;
+        $orderShipping->city = $request->city_name;
+        $orderShipping->zip = $request->post_code;
+        $orderShipping->city_id = $request->city;
+        $orderShipping->courier = $request->courier;
+        if ($request->delivery == 'office') {
+            $orderShipping->address = $request->office_name;
+            $orderShipping->office = serialize(['id' => $request->courier_office, 'name' => $request->office_name]);
+        } else {
+            $orderShipping->office = null;
+            $orderShipping->address = $request->street . ' ' . $request->street_number;
+        }
+        $orderShipping->save();
+
+        $customer_names = explode(' ', $request->names);
+        $order_user = new OrderUser;
+        $order_user->name = $customer_names[0] ?? ' ';
+        $order_user->surname = $customer_names[1] ?? ' ';
+        $order_user->phone = $request->phone;
+        $order_user->email = $request->email;
+        $order_user->order =  $order->id;
+        $order_user->save();
+
+        $order->free_delivery = $request->free_delivery ? 1 : 0;
+        $order->status = 6;
+        $order->save();
+
+        if ($request->fast_order_id) {
+            $fast_order = OrderFast::find($request->fast_order_id);
+            $fast_order->finish = 1;
+            $fast_order->save();
+            $order_history = "Получаване на данни от бърза поръчка с ID: $fast_order->id.";
+            $order->createEventByAdmin($order_history);
+        } else {
+            $order_history = "Регистриране на нова поръчка.";
+            $order->createEventByAdmin($order_history);
+        }
+        return redirect()->route('admin.orders.index')->with('success', 'Успешно създадена поръчка');
     }
 
     public function show(Order $order)
@@ -74,7 +148,7 @@ class OrderController extends Controller
             $order->user = Auth::user()->id;
             $order->number = $this->generateOrderNumber();
             $order->date = time();
-            $order->amount = $item->getFinalPrice() * $fast_order->quantity;
+            $order->amount = 0.00;
             $order->payment = 1;
             $order->delivery_price = 0.00;
             $order->quantity = $fast_order->quantity;
@@ -87,25 +161,14 @@ class OrderController extends Controller
             $order_item->quantity = $fast_order->quantity;
             $order_item->price = $item->getFinalPrice();
             $order_item->save();
-
-            $customer_names = explode(' ', $fast_order->name);
-            $order_user = new OrderUser;
-            $order_user->name = $customer_names[0] ?? ' ';
-            $order_user->surname = $customer_names[1] ?? ' ';
-            $order_user->phone = $fast_order->phone;
-            $order_user->email = $fast_order->email;
-            $order_user->order =  $order->id;
-            $order_user->save();
-
-            $states = State::all();
-
-            $order_history = "Получаване на данни от бърза поръчка с ID: $fast_order->id.";
-            $order->createEventByAdmin($order_history);
-            return view('admin.orders.create', compact('order', 'states'));
+            //$states = State::all();
+            $address = $fast_order->address;
+            $names = $fast_order->name;
+            return view('admin.orders.create', compact('order', 'fast_order', 'address', 'names'));
         }
     }
 
-    public function update(Order $order)
+    public function update(Request $request, Order $order)
     {
         return redirect()->route('admin.orders.index');
     }
@@ -267,6 +330,22 @@ class OrderController extends Controller
     public function destroy(Order $order)
     {
         if ($order) {
+            $orders_items = $order->itemsRelation;
+            foreach ($orders_items as $item) {
+                $item->itemRelation->quantity += $item->quantity;
+                $item->itemRelation->save();
+            }
+            if ($order->orderUser) {
+                $order->orderUser->delete();
+            }
+            if ($order->history) {
+                foreach ($order->history as $history) {
+                    $history->delete();
+                }
+            }
+            if ($order->shipping) {
+                $order->shipping->delete();
+            }
             $order->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтри поръчката.']);
         }
@@ -393,8 +472,9 @@ class OrderController extends Controller
         return response()->json(['success' => false, 'message' => 'Поръчката не е намерена.']);
     }
 
-    public function changeStatus(Request $request, Order $order){
-        if($order->count()){
+    public function changeStatus(Request $request, Order $order)
+    {
+        if ($order->count()) {
             $order->status = intval($request->status);
             $order->save();
             $order_history = 'Промяна на статуса на поръчката: ' . $order->getHTMLStatus();
@@ -404,8 +484,9 @@ class OrderController extends Controller
         return response()->json(['success' => false, 'message' => 'Поръчката не е намерена.']);
     }
 
-    public function setNote(Request $request, Order $order) {
-        if($order->count()){
+    public function setNote(Request $request, Order $order)
+    {
+        if ($order->count()) {
             $order->admin_note = $request->admin_note;
             $order->save();
             $order_history = 'Добавяне на бележка: ' . $request->admin_note;
@@ -413,6 +494,27 @@ class OrderController extends Controller
             return redirect()->back()->with('success', 'Бележката беше вписана.');
         }
         return redirect()->back()->with('error', 'Неуспешно вписване на бележка.');
+    }
 
+    public function addInvoice(Request $request, Order $order)
+    {
+        $validated = $request->validate(
+            [
+                'icompany' => 'required',
+                'ivat' => 'required',
+                'icity' => 'required',
+                'ipost_code' => 'required',
+                'iaddress' => 'required',
+            ],
+        );
+
+        $order->billing->company = $request->icompany;
+        $order->billing->vat = $request->ivat;
+        $order->billing->city = $request->icity;
+        $order->billing->zip = $request->izip;
+        $order->billing->address = $request->iaddress;
+        $order->billing->save();
+
+        return redirect()->back()->with('success','Фактурата беше запазена');
     }
 }

@@ -99,7 +99,7 @@
                                                 </select>
                                             </td>
                                         </tr>
-                                        @if(!$order->b2b_delivery_method)
+                                        @if(!$order->b2b_delivery_method && $order->shipping)
                                         <tr>
                                             <td class="text-muted">
                                                 <div class="d-flex align-items-center">
@@ -473,6 +473,12 @@
                                                     <td colspan="4" class="text-end">Доставка</td>
                                                     <td class="text-end">{{$order->getDeliveryPrice()}} лв.</td>
                                                 </tr>
+                                                @if($order->free_delivery)
+                                                <tr>
+                                                    <td colspan="4" class="text-end">Безплатна доставка</td>
+                                                    <td class="text-end">-{{$order->getDeliveryPrice()}} лв.</td>
+                                                </tr>
+                                                @endif
                                                 @if($order->getPromocodeName())
                                                 <tr>
                                                     <td colspan="4" class="text-end">Промокод

@@ -25,7 +25,7 @@ class Econt
     {
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getCountries.json');
 
-        dd($response->body());
+        //dd($response->body());
     }
 
     public function getCities()
@@ -61,7 +61,7 @@ class Econt
         return $response->json()['streets'];
     }
 
-    public function claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $weight)
+    public function claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $weight, $amount, $sender_office, $free_delivery = false)
     {
         $data = [
             'label' => [
@@ -69,17 +69,7 @@ class Econt
                     'name' => 'ПАОЛО',
                     'phones' => ['0888888888']
                 ],
-                'senderAddress' => [
-                    'city' => [
-                        'country' => [
-                            'code3' => 'BGR'
-                        ],
-                        'name' => 'София',
-                        'postCode' => '1000'
-                    ],
-                    'street' => 'ул. Проф. Георги Брадистилов',
-                    'num' => '6'
-                ],
+                'senderOfficeCode' => $sender_office,
                 'receiverClient' => [
                     'name' => 'Иван Иванов',
                     'phones' => ['0888888888']
@@ -100,11 +90,22 @@ class Econt
                 'packCount' => 1,
                 'shipmentType' => 'PACK',
                 'weight' => (float) $weight,
-                'shipmentDescription' => 'Автомобилни аксесоари'
+                'shipmentDescription' => 'Автомобилни аксесоари',
+                'services' => [
+                    'cdAmount' => $amount,
+                    'smsNotification' => true,
+                    //'declaredValueAmount' => $amount,
+                    'declaredValueCurrency' => 'BGN',
+                ],
             ],
             'mode' => 'calculate'
         ];
-
+        if($free_delivery){
+            $data['label']['paymentSenderMethod'] = 'cash';
+        }else{
+            $data['label']['paymentReceiverMethod'] = 'cash';
+        }
+        
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
 
         return $response->json();
@@ -118,7 +119,7 @@ class Econt
         return $response->json();
     }
 
-    public function claculateDeliveryOffice($officeCode, $weight)
+    public function claculateDeliveryOffice($officeCode, $weight, $amount, $sender_office, $free_delivery = false)
     {
         $data = [
             'label' => [
@@ -126,17 +127,7 @@ class Econt
                     'name' => 'ПАОЛО',
                     'phones' => ['0888888888']
                 ],
-                'senderAddress' => [
-                    'city' => [
-                        'country' => [
-                            'code3' => 'BGR'
-                        ],
-                        'name' => 'София',
-                        'postCode' => '1000'
-                    ],
-                    'street' => 'ул. Проф. Георги Брадистилов',
-                    'num' => '6'
-                ],
+                'senderOfficeCode' => $sender_office,
                 'receiverClient' => [
                     'name' => 'Иван Иванов',
                     'phones' => ['0888888888']
@@ -145,10 +136,22 @@ class Econt
                 'packCount' => 1,
                 'shipmentType' => 'PACK',
                 'weight' => (float) $weight,
-                'shipmentDescription' => 'Автомобилни аксесоари'
+                'shipmentDescription' => 'Автомобилни аксесоари',
+                'services' => [
+                    'cdAmount' => $amount,
+                    'smsNotification' => true,
+                    //'declaredValueAmount' => $amount,
+                    'declaredValueCurrency' => 'BGN',
+                ],
             ],
             'mode' => 'calculate'
         ];
+
+        if($free_delivery){
+            $data['label']['paymentSenderMethod'] = 'cash';
+        }else{
+            $data['label']['paymentReceiverMethod'] = 'cash';
+        }
 
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
 

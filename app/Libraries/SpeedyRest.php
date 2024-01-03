@@ -73,9 +73,8 @@ class SpeedyRest
         return $response->json()['offices'];
     }
 
-    public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight, $declared_value)
+    public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight, $declared_value, $free_delivery)
     {
-        // dd(intval($siteId));
         if ($deliveryMethod == 'office') {
             $recipient = [
                 'privatePerson' => true,
@@ -103,7 +102,7 @@ class SpeedyRest
                         'amount' => $amount
                     ],
                     'declaredValue' => [
-                        'amount' => $declared_value,
+                        'amount' => $declared_value ?? $amount,
                         'fragile' => true
                     ]
                 ]
@@ -111,11 +110,14 @@ class SpeedyRest
             'content' => [
                 'parcelsCount' => 1,
                 'totalWeight' => $weight
-            ],
-            'payment' => [
-                'courierServicePayer' => 'RECIPIENT'
             ]
-        ];
+            ];
+
+            if($free_delivery){
+                $data['payment']['courierServicePayer'] = 'SENDER';
+            }else{
+                $data['payment']['courierServicePayer'] = 'RECIPIENT';
+            }
 
         $response = Http::post($this->base_url . '/calculate', $data);
 

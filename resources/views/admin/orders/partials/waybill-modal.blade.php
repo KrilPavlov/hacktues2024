@@ -18,13 +18,13 @@
                         <div class="col-md-6">
                             <div class="mb-10">
                                 <label for="client-name" class="form-label">Име на клиента &ast;</label>
-                                <input type="text" id="client-name" class="form-control form-control-solid" name="client_name" value="{{ $order->orderUser->getFullName() }}">
+                                <input type="text" id="client-name" class="form-control form-control-solid" name="client_name" @if($order->orderUser) value="{{ $order->orderUser->getFullName() }}" @endif>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="mb-10">
                                 <label for="phone" class="form-label">Телефон на клиента &ast;</label>
-                                <input type="tel" id="phone" class="form-control form-control-solid" name="phone" value="{{ $order->orderUser->phone }}">
+                                <input type="tel" id="phone" class="form-control form-control-solid" name="phone" @if($order->orderUser) value="{{ $order->orderUser->phone }}" @endif>
                             </div>
                         </div>
                     </div>
@@ -97,23 +97,23 @@
                             <option  selected="selected">{{ $city_name}}</option>
                         </select>
                     </div>
-                    <div id="waybill-office-wrapper" @if($order->delivery_method != 'office') style="display: none;" @endif>
+                    <div id="waybill-office-wrapper" @if($order->getDeliveryType() != 'office') style="display: none;" @endif>
 
                         <div class="mb-10">
                             <select class="form-select form-select-solid" id="waybill-office" name="office" data-placeholder="Избери офис..." data-ajax-speedy="{{ route('speedy.offices') }}" data-ajax-econt="{{ route('econt.offices') }}">
-                                @if($order->shipping->office)
+                                @if($order->shipping && $order->shipping->office)
                                 <option value="{{ $order->shipping->office }}" selected="selected">{{ $order->shipping->address }}</option>
                                 @endif
                             </select>
                             <input type="hidden" name="office_code" id="office_code" >
                         </div>
                     </div>
-                    <div id="waybill-address" @if($order->delivery_method != 'address') style="display: none;" @endif>
+                    <div id="waybill-address" @if($order->getDeliveryType() != 'address') style="display: none;" @endif>
                         <div class="row">
                             <div class="col mb-5">
                             <label for="street" class="form-label">Улица &ast;</label>
                                 <select class="form-select form-select-solid" id="waybill-street" name="street" data-placeholder="Избери улица..." data-ajax-speedy="{{ route('speedy.streets') }}" data-ajax-econt="{{ route('econt.streets') }}">
-                                    @if(!$order->shipping->office)
+                                    @if($order->shipping && !$order->shipping->office)
                                     <option value="{{ $order->shipping->address }}" selected="selected">{{ $order->shipping->address }}</option>
                                     @endif
                                 </select>

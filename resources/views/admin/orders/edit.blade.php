@@ -105,19 +105,18 @@
                         <!--end::Card header-->
                     </div>
                     <div class="d-flex flex-column flex-xl-row gap-7 gap-lg-10">
-                        @include('admin.orders.partials.delivery')
-
                         @include('admin.orders.partials.user_edit')
                     </div>
+                    @include('admin.orders.partials.delivery')
 
                     <div class="d-flex justify-content-end">
                         <!--begin::Button-->
-                        <a href="../../demo1/dist/apps/ecommerce/catalog/products.html" id="kt_ecommerce_edit_order_cancel" class="btn btn-light me-5">Cancel</a>
+                        <a href="../../demo1/dist/apps/ecommerce/catalog/products.html" id="kt_ecommerce_edit_order_cancel" class="btn btn-light me-5">Откажи</a>
                         <!--end::Button-->
                         <!--begin::Button-->
                         <button type="submit" id="kt_ecommerce_edit_order_submit" class="btn btn-primary">
-                            <span class="indicator-label">Save Changes</span>
-                            <span class="indicator-progress">Please wait...
+                            <span class="indicator-label">Запази промените</span>
+                            <span class="indicator-progress">Моля изчакайте...
                                 <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
                         </button>
                         <!--end::Button-->
@@ -132,6 +131,58 @@
     <!--end::Post-->
 </div>
 <!--end::Content-->
+
+
+
+<div class="modal fade" tabindex="-1" id="invoice_form">
+    <div class="modal-dialog">
+        <form action="{{route('admin.addInvoice', $order)}}" method="POST">
+            @method('PUT')
+            @csrf
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Създаване/Редактиране на фактура</h5>
+
+                    <!--begin::Close-->
+                    <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="svg-icon svg-icon-2x"></span>
+                    </div>
+                    <!--end::Close-->
+                </div>
+
+                <div class="modal-body">
+                    <div class="row mb-5">
+                        <div class="col">
+                            <label class="required form-label">Наименование на фирма</label>
+                            <input class="form-control" name="icompany" value="{{old('icompany') ?? $order->billing->company}}"/>
+                        </div>
+                        <div class="col">
+                            <label class="required form-label">ЕИК/ЗДДС</label>
+                            <input class="form-control" name="ivat" value="{{old('ivat') ?? $order->billing->vat}}"/>
+                        </div>
+                    </div>
+                    <div class="row mb-5">
+                        <div class="col">
+                            <label class="required form-label">Населено място</label>
+                            <input class="form-control" name="icity" value="{{old('icity') ?? $order->billing->city}}"/>
+                        </div>
+                        <div class="col">
+                            <label class="required form-label">Пощенски код</label>
+                            <input type='text' class="form-control" name="ipost_code" value="{{old('ipost_code') ?? $order->billing->zip}}"/>
+                        </div>
+                    </div>
+                    <label class="required form-label">Адрес</label>
+                    <input type='text' class="form-control" name="iaddress" value="{{old('icompany_address') ?? $order->billing->address}}"/>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Затвори</button>
+                    <button type="submit" class="btn btn-primary">Запази</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
 
 @endsection
 

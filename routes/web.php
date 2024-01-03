@@ -281,6 +281,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('orders/user-edit/', [AdminOrderController::class, 'userEditStore'])->name('orders.user_edit');
     Route::put('orders/status-change/{order}', [AdminOrderController::class, 'changeStatus'])->name('changeStatus');
     Route::put('orders/note/{order}', [AdminOrderController::class, 'setNote'])->name('submit_note');
+    Route::put('orders/invoice/{order}', [AdminOrderController::class,'addInvoice'])->name('addInvoice');
     //Route::post('orders/waybill-store/', [AdminOrderController::class, 'waybillStore'])->name('orders.waybill-store');
 
     Route::resource('discounts', AdminDiscountController::class);
@@ -294,7 +295,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/orders/{order}/waybill', [OrderWaybillController::class, 'store'])->name('order-waybills.store');
     Route::post('/orders/{order}/waybill-mail', [OrderWaybillController::class, 'sendMail'])->name('order-waybills.send-mail');
     Route::post('/orders/{order}/waybill-delete', [OrderWaybillController::class, 'destroy'])->name('label_delete');
-    Route::resource('orders', AdminOrderController::class)->except('cancell');
+    Route::post('/orders/store/{order}', [AdminOrderController::class, 'store'])->name('orders.store');
+    Route::resource('orders', AdminOrderController::class)->except('cancell', 'store');
 
 });
 

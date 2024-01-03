@@ -10,10 +10,6 @@
     <div class="card-body pt-0">
         <!--begin::Billing address-->
         <div class="d-flex flex-column gap-5 gap-md-7">
-
-            <!--end::Title-->
-
-            <!--begin::Input group-->
             <div id="user_details">
                 <div class="d-flex flex-column flex-md-row gap-5 mb-5">
                     <div class="flex-row-fluid">
@@ -38,11 +34,12 @@
             </div>
 
             <div class="form-check form-check-custom form-check-solid mb-5">
-                <input class="form-check-input" type="checkbox" value="invoice" id="invoice" />
+                <input class="form-check-input" type="checkbox" value="invoice" id="invoice" name="invoice" />
                 <label class="form-check-label" for="flexCheckDefault">
                     Издаване на фактура
                 </label>
             </div>
+            
             <div id="invoice_form" class="d-none">
                 <div class="d-flex flex-column flex-md-row gap-5 mb-5">
                     <div class="flex-row-fluid">

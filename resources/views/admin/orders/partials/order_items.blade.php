@@ -17,7 +17,7 @@
                 <!--end::Label-->
                 <!--begin::Selected products-->
                 <div class="table-responsive">
-                    <table id="orders_table" class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4" data-id="{{$order->id}}">
+                    <table id="orders_table" class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4" data-id="{{$order->id}}" data-route="{{route('data.orders.editDatatable')}}">
                         <thead>
                             <tr class="fw-bolder text-muted">
                                 <th>#</th>
@@ -34,45 +34,48 @@
                 </div>
                 <!--begin::Selected products-->
                 <!--begin::Total price-->
-                <div class="text-muted fs-7">Доставка:
-                    <span id="kt_ecommerce_edit_order_total_price">@if($order->free_delivery) Безплатна доставка @elseif($order->b2b_delivery_method) {{$order->getB2bDeliveryName}} @else {{number_format($order->delivery_price, 2, '.' , '')}} лв. @endif</span>
-                </div>
-                <div class="fw-bolder fs-4">Крайна сума:
-                    <span id="kt_ecommerce_edit_order_total_price">{{number_format($order->amount, 2, '.', '')}} лв.</span>
-                </div>
-                <!--end::Total price-->
+                {{-- <div class="text-muted fs-7">Доставка:
+                                        <span id="kt_ecommerce_edit_order_total_price">@if($order->free_delivery) Безплатна доставка @elseif($order->b2b_delivery_method) {{$order->getB2bDeliveryName}} @else @{{delivery_price}} лв. @endif</span>
+            </div> --}}
+            <div class="text-muted fs-7"> Тегло:
+                <span id="kt_ecommerce_edit_order_total_weight">@{{total_weight}} кг.</span>
             </div>
-            <!--end::Input group-->
-            <!--begin::Separator-->
-            <div class="separator"></div>
-            <!--end::Separator-->
-            <!--begin::Search products-->
-            <div class="d-flex align-items-center position-relative mb-n7">
-                <!--begin::Svg Icon | path: icons/duotune/general/gen021.svg-->
-                <span class="svg-icon svg-icon-1 position-absolute ms-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <rect opacity="0.5" x="17.0365" y="15.1223" width="8.15546" height="2" rx="1" transform="rotate(45 17.0365 15.1223)" fill="black" />
-                        <path d="M11 19C6.55556 19 3 15.4444 3 11C3 6.55556 6.55556 3 11 3C15.4444 3 19 6.55556 19 11C19 15.4444 15.4444 19 11 19ZM11 5C7.53333 5 5 7.53333 5 11C5 14.4667 7.53333 17 11 17C14.4667 17 17 14.4667 17 11C17 7.53333 14.4667 5 11 5Z" fill="black" />
-                    </svg>
-                </span>
-                <!--end::Svg Icon-->
-                <input type="text" data-kt-ecommerce-edit-order-filter="search" class="form-control form-control-solid w-100 w-lg-50 ps-14" placeholder="Въведете поне 3 символа" id="search_input" />
+            <div class="fw-bolder fs-4">Крайна сума:
+                <span id="kt_ecommerce_edit_order_total_price">@{{final_price}} лв.</span>
             </div>
-            <!--end::Search products-->
-            <!--begin::Table-->
-            <table id="new_items" class="table align-middle table-row-dashed fs-6 gy-5" id="kt_ecommerce_edit_order_product_table" data-id="{{$order->id}}">
-                <!--begin::Table head-->
-                <thead>
-                    <tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
-                        <th class="min-w-200px">Продукт</th>
-                        <th class="min-w-100px pe-5">Налично кол.</th>
-                        <th class="min-w-100px pe-5">Действия</th>
-                    </tr>
-                </thead>
-            </table>
-            <!--end::Table-->
+            <!--end::Total price-->
         </div>
+        <!--end::Input group-->
+        <!--begin::Separator-->
+        <div class="separator"></div>
+        <!--end::Separator-->
+        <!--begin::Search products-->
+        <div class="d-flex align-items-center position-relative mb-n7">
+            <!--begin::Svg Icon | path: icons/duotune/general/gen021.svg-->
+            <span class="svg-icon svg-icon-1 position-absolute ms-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect opacity="0.5" x="17.0365" y="15.1223" width="8.15546" height="2" rx="1" transform="rotate(45 17.0365 15.1223)" fill="black" />
+                    <path d="M11 19C6.55556 19 3 15.4444 3 11C3 6.55556 6.55556 3 11 3C15.4444 3 19 6.55556 19 11C19 15.4444 15.4444 19 11 19ZM11 5C7.53333 5 5 7.53333 5 11C5 14.4667 7.53333 17 11 17C14.4667 17 17 14.4667 17 11C17 7.53333 14.4667 5 11 5Z" fill="black" />
+                </svg>
+            </span>
+            <!--end::Svg Icon-->
+            <input type="text" data-kt-ecommerce-edit-order-filter="search" class="form-control form-control-solid w-100 w-lg-50 ps-14" placeholder="Въведете поне 3 символа" id="search_input" />
+        </div>
+        <!--end::Search products-->
+        <!--begin::Table-->
+        <table id="new_items" class="table align-middle table-row-dashed fs-6 gy-5" id="kt_ecommerce_edit_order_product_table" data-id="{{$order->id}}" data-route="{{ route('data.orders.addDatatable') }}">
+            <!--begin::Table head-->
+            <thead>
+                <tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
+                    <th class="min-w-200px">Продукт</th>
+                    <th class="min-w-100px pe-5">Налично кол.</th>
+                    <th class="min-w-100px pe-5">Действия</th>
+                </tr>
+            </thead>
+        </table>
+        <!--end::Table-->
     </div>
-    <!--end::Card header-->
+</div>
+<!--end::Card header-->
 </div>
 <!--end::Order details-->

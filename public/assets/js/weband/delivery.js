@@ -6,6 +6,7 @@ new Vue({
     courier: null,
     selected_city: null,
     city_name: null,
+    post_code: null,
     selected_office: null,
     office: null,
     datatable: null,
@@ -21,6 +22,8 @@ new Vue({
     delivery_price: 0,
     final_price: 0,
     showNewItemsList: false,
+    free_delivery: false,
+    street: null,
   },
   computed: {
     delivery_by_courier: function () {
@@ -28,8 +31,8 @@ new Vue({
     },
   },
   watch: {
-    showNewItemsList: function(newv, oldv) {
-      if(newv){
+    showNewItemsList: function (newv, oldv) {
+      if (newv) {
         this.datatable2 = this.initDatatable2();
       }
     },
@@ -38,10 +41,10 @@ new Vue({
       this.getTotalPrice();
       this.getTotalWeight();
       if (this.courier == "speedy") {
-        this.calculateSpeedyOfficeDelivery();
+        this.calculateSpeedyDelivery();
       }
       else if (this.courier == "econt") {
-        this.calculateEcontOfficeDelivery();
+        this.calculateEcontDelivery();
       }
     },
     delivery_method: function (newv, oldv) {
@@ -63,30 +66,52 @@ new Vue({
     },
     payment: function (newv, oldv) {
       if (this.courier == "speedy") {
-        this.calculateSpeedyOfficeDelivery();
+        this.calculateSpeedyDelivery();
       }
       else if (this.courier == "econt") {
-        this.calculateEcontOfficeDelivery();
+        this.calculateEcontDelivery();
       }
     },
 
     selected_city: function (newv, oldv) {
-      this.getOffice();
+      if(this.delivery_method == 'address'){
+        this.getStreet();
+      }
+      else{
+        this.getOffice();
+      }
     },
     office: function office(newv, oldv) {
       if (newv != null && newv != '') {
         if (this.courier == 'econt') {
-          this.calculateEcontOfficeDelivery();
+          this.calculateEcontDelivery();
         } else if (this.courier == 'speedy') {
-          this.calculateSpeedyOfficeDelivery();
+          this.calculateSpeedyDelivery();
         }
       }
     },
+    street: function street(newv, oldv) {
+      if (newv != null && newv != '') {
+        if (this.courier == 'econt') {
+          this.calculateEcontDelivery();
+        } else if (this.courier == 'speedy') {
+          this.calculateSpeedyDelivery();
+        }
+      }
+    },
+    free_delivery: function free_delivery(newv, oldv){
+      if(this.courier == "speedy"){
+        this.calculateSpeedyDelivery();
+      }
+      else{
+        this.calculateEcontDelivery();
+      }
+    }
   },
   methods: {
-    showItems: function() {
+    showItems: function () {
       this.showNewItemsList = true;
-      
+
     },
     showUserModal: function () {
       $('#user_modal').modal('show');
@@ -154,22 +179,28 @@ new Vue({
         })
     },
 
-    calculateEcontOfficeDelivery: function calculateEcontOfficeDelivery(office) {
-      if (this.office) {
+    calculateEcontDelivery: function (office) {
+      if (this.office || this.street) {
         var app = this;
+        let amount = 0;
+        if (this.payment == 1) {
+          amount = this.total_price;
+        }
         axios.post('/econt/delivery', {
           city_id: app.selected_city,
           weight: app.total_weight,
           office: app.office,
+          amount: amount,
           office_code: app.office_code,
-          delivery_method: 'office'
+          delivery_method: this.delivery_method,
+          free_delivery: app.free_delivery,
+          post_code: app.post_code
         }).then(function (response) {
           if (response.data.success) {
-            console.log(response.data.price);
             app.delivery_price = parseFloat(response.data.price);
           } else {
             console.log(response.data.message);
-            alert("Грешка при пресмятане на доставката.");
+            alert(response.data.message);
           }
         })["catch"](function (err) {
           console.log(err);
@@ -177,23 +208,27 @@ new Vue({
       }
     },
 
-    calculateSpeedyOfficeDelivery: function (office) {
-      if (this.office) {
+    calculateSpeedyDelivery: function (office) {
+      if (this.office || this.street) {
         var app = this;
         let amount = 0;
         if (this.payment == 1) {
           amount = this.total_price;
         }
         axios.post('/speedy/delivery', {
+          city_id: app.selected_city,
           weight: app.total_weight,
           office: app.office,
           amount: amount,
-          delivery_method: 'office'
+          delivery_method: this.delivery_method,
+          free_delivery: app.free_delivery,
+          post_code: app.post_code
+
         }).then(function (response) {
           if (response.data.success) {
             app.delivery_price = parseFloat(response.data.price);
           } else {
-            alert("Грешка при пресмятане на доставката.");
+            alert(response.data.message);
           }
         })["catch"](function (err) {
           console.log(err);
@@ -289,7 +324,8 @@ new Vue({
     },
 
     getOrderItems: function () {
-      axios.get('items/' + this.order_number)
+      const route = $('#order_items_route').val()
+      axios.get(route)
         .then(response => {
           this.items = response.data;
           this.$nextTick(() => {
@@ -304,7 +340,6 @@ new Vue({
     addItem: function (event) {
       let app = this;
       const route = event.currentTarget.getAttribute('data-add-route');
-      console.log(route);
       $.ajax({
         url: route,
         type: 'POST',
@@ -366,38 +401,48 @@ new Vue({
         $('select#city').val(null).trigger('change');
       }
     },
-    getSpeedyStreet: function () {
+    getStreet: function () {
       var app = this;
+      let url = null;
+      if (this.courier == 'speedy') {
+        url = $('select#street').data('ajax-speedy')
+      }else{
+        url = $('select#street').data('ajax-econt')
+      }
 
-      this.$nextTick(() => {
-        $('select#street').select2({
-          allowClear: true,
-          placeholder: 'Изберете град',
-          // language: "bg",
-          minimumInputLength: 2,
-          ajax: {
-            url: '/speedy/cities',
-            type: "POST",
-            delay: 250,
-            processResults: function (response) {
-              return {
-                results: response.data
-              };
+      console.log(url)
+      $('select#street').select2({
+        ajax: {
+          url: url,
+          type: "POST",
+          delay: 250,
+          data: function (params) {
+            return {
+              name: params.term,
+              siteId: app.selected_city
             }
+          },
+          processResults: function (response) {
+            return {
+              results: response.data,
+            };
           }
-        });
-
-        $('select#city').on('select2:select', (e) => {
-          app.selected_city = e.params.data.id;
-          app.city_name = e.params.data.text;
-        });
-
-        $.ajaxSetup({
-          headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-          }
-        });
+        },
+        templateResult: function (data) {
+          // Използваме text свойството като текст в списъка
+          return data.text;
+        },
+        templateSelection: function (data, container) {
+          // Използваме text свойството като избран текст
+          return data.text;
+        },
       })
+      $('select#street').on('select2:select', function (e) {
+        const text = e.params.data.text
+        console.log(text);
+        app.street = text;
+        //getDeliveryPrice();
+    });
     },
     getCourierCities: function () {
       let url = null;
@@ -429,6 +474,7 @@ new Vue({
         $('select#city').on('select2:select', (e) => {
           app.selected_city = e.params.data.id;
           app.city_name = e.params.data.text;
+          app.post_code = e.params.data.post_code;
         });
 
         $.ajaxSetup({
@@ -474,10 +520,9 @@ new Vue({
 
         $('select#office').on('select2:select', function (e) {
           let data = e.params.data
-          console.log(data);
           $('#office-text').val(data.text)
           app.selected_office = data.text
-          app.office = data.id;
+          app.office = data.id
           if (data.code) {
             app.office_code = data.code;
           }

@@ -130,11 +130,12 @@ $(document).ready(function () {
 
     function initCities() {
         $('select#waybill-city').select2({
+            dropdownParent: $('#waybill_modal'),
             ajax: {
                 url: getCityURL(),
                 type: "POST",
                 delay: 250,
-                dropdownParent: $('#waybill_modal'),
+                
                 processResults: function (response) {
                     return {
                         results: response.data
@@ -202,11 +203,12 @@ $(document).ready(function () {
 
     function initOffices() {
         $('select#waybill-office').select2({
+            dropdownParent: $('#waybill_modal'),
             ajax: {
                 url: getOfficeURL(),
                 type: "POST",
                 delay: 250,
-                dropdownParent: $('#waybill_modal'),
+                
                 data: function (params) {
                     return {
                         q: params.term,
