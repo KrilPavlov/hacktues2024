@@ -445,13 +445,15 @@ header
             height: 100%
             display: flex
             align-items: center
-            gap: 30px
+            @media screen and ( min-width:  1024px)
+                gap: 30px
             position: relative
             margin: unset
             .discounts-wrapper
-                height: 100%
-                display: flex
-                overflow: hidden
+                @media screen and ( min-width: 1024px )
+                    height: 100%
+                    display: flex
+                    overflow: hidden
             .cat-cont
                 display: flex
                 align-items: center
