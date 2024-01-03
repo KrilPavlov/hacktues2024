@@ -97,7 +97,7 @@
     <!--end::Card body-->
     <div class="card-footer">
         <div class="row">
-            <button type="button" class="btn btn-light-primary btn-sm" @click="showUserModal">Редактирай потребител</button>
+            <button type="button" class="btn btn-primary btn-sm" @click="showUserModal">Редактирай потребител</button>
             @if(!$order->getInvData())
             <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#invoice_form">
                 Добавяне на данни за фактура

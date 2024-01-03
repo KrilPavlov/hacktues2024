@@ -11,6 +11,7 @@ use App\Http\Resources\Select\Item as ItemResource;
 use App\Models\ItemMedia;
 use App\Models\ItemMediaB2b;
 use App\Models\ItemRelated;
+use App\Models\ItemType;
 use App\Models\ItemVariationType;
 use App\Models\Status;
 use App\Models\Type;
@@ -38,7 +39,6 @@ class ProductController extends Controller
         $this->middleware('admin');
         $this->itemService = $itemService;
     }
-
     public function getDatatable(Request $request)
     {
         $items = Item::withoutGlobalScopes()->when($request->search, function ($query, $search) {
@@ -153,8 +153,12 @@ class ProductController extends Controller
         $label = unserialize($item->label);
         $warehouses = Warehouse::all();
         $item_warehouses = unserialize($item->warehouse);
+        $item_colors = ItemType::where('item', $product->id)->where('class', 1)->get();
+        $item_sizes = ItemType::where('item', $product->id)->where('class', 2)->where('value','Размер')->get();
+        // dd($item_colors);
+        $item_variations = ItemType::where('item', $product->id)->where('class', 2)->where('value','!=', 'Размер')->get();
 
-        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo"));
+        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo", "item_colors", "item_sizes", "item_variations"));
     }
 
     public function store(Request $request)
@@ -169,6 +173,7 @@ class ProductController extends Controller
 
     public function update(Request $request, $item)
     {
+        //dd($request->all());
         $item = Item::withoutGlobalScopes()->where('url', $item)->first();
         $this->storeProductImages($item);
         $this->storeProductB2bImages($item);
@@ -289,5 +294,14 @@ class ProductController extends Controller
             $image->delete();
             return response()->json(['success' => true]);
         }
+    }
+
+    public function deletevariations($variation){
+        $variation = ItemType::findOrFail($variation);
+        if($variation){
+            $variation->delete();
+            return response()->json(['success'=> true]);
+        }
+        return response()->json(['success'=> false]);
     }
 }

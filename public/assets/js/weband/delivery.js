@@ -74,10 +74,10 @@ new Vue({
     },
 
     selected_city: function (newv, oldv) {
-      if(this.delivery_method == 'address'){
+      if (this.delivery_method == 'address') {
         this.getStreet();
       }
-      else{
+      else {
         this.getOffice();
       }
     },
@@ -99,11 +99,11 @@ new Vue({
         }
       }
     },
-    free_delivery: function free_delivery(newv, oldv){
-      if(this.courier == "speedy"){
+    free_delivery: function free_delivery(newv, oldv) {
+      if (this.courier == "speedy") {
         this.calculateSpeedyDelivery();
       }
-      else{
+      else {
         this.calculateEcontDelivery();
       }
     }
@@ -406,7 +406,7 @@ new Vue({
       let url = null;
       if (this.courier == 'speedy') {
         url = $('select#street').data('ajax-speedy')
-      }else{
+      } else {
         url = $('select#street').data('ajax-econt')
       }
 
@@ -442,7 +442,7 @@ new Vue({
         console.log(text);
         app.street = text;
         //getDeliveryPrice();
-    });
+      });
     },
     getCourierCities: function () {
       let url = null;
@@ -538,6 +538,20 @@ new Vue({
         this.addItem(event);
       }
     },
+
+    initData() {
+      this.payment = $('#controller_payment_method').val();
+      this.delivery_method = $('#controller_delivery_method').val();
+      if (this.delivery_method == 'office' || this.delivery_method == 'address') {
+        this.courier = $('#controller_courier').val();
+        this.selected_city = parseInt($('#controller_city_id').val());
+        this.city_name = $('#controller_city_name').val();
+        this.post_code = $('#controller_post_code').val();
+        if (this.delivery_method == 'office') {
+          this.office = parseInt($('#controller_office_id').val());
+        }
+      }
+    }
   },
 
   mounted: function () {
@@ -547,8 +561,7 @@ new Vue({
     $(document).on('click', '.remove_item', this.removeItem);
     $(document).on('click', '.add_item', this.addItem);
     $(document).on('change', '.input_quantity', this.updateItemQuantity);
-
-    //document.addEventListener('click', this.handleDynamicButtonClick);
+    this.initData();
 
   },
 });

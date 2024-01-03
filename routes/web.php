@@ -255,7 +255,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
     Route::get('products/seod', [AdminProductController::class, 'generateSeoDescription'])->name('generateSeoDescription');
     Route::get('categories/seod', [AdminCategoryController::class, 'generateSeoDescription'])->name('generateCategorySeoDescription');
-    Route::resource('products', AdminProductController::class);
     Route::put('products/{item:id}/price', [AdminProductController::class, 'updatePrice'])->name('products.update-price');
     Route::put('products/{item:id}/promo', [AdminProductController::class, 'updatePromo'])->name('products.update-promo');
     Route::put('products/{item:id}/quantity', [AdminProductController::class, 'updateQuantity'])->name('products.update-quantity');
@@ -267,6 +266,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::delete('/products/media/delete/{image}', [AdminProductController::class, 'deleteMedia'])->name('delete.media');
     Route::delete('/products/media/b2b/delete/{image}', [AdminProductController::class, 'deleteMediaB2b'])->name('delete.mediaB2b');
     Route::get('/products/getProducts/json', [AdminProductController::class, 'getProducts'])->name("getProducts.json");
+    Route::delete('product/variation/delete/{variation}', [AdminProductController::class,'deletevariations'])->name('products.variations_delete');
+
+    Route::resource('products', AdminProductController::class);
 
     Route::resource('categories', AdminCategoryController::class);
     Route::delete('orders/cancell/{order}', [AdminOrderController::class, 'cancellOrder'])->name('orders.cancell');

@@ -6,6 +6,8 @@ namespace App\Services\Admin;
 
 use App\Models\Item;
 use App\Models\ItemRelated;
+use App\Models\ItemType;
+use App\Models\ItemVariationType;
 use App\Models\Seo;
 use DateTime;
 
@@ -78,13 +80,77 @@ class ItemService
         $item->up = now()->getTimestamp();
         $item->warehouse = serialize($data['warehouse']);
         $item->save();
+
         $this->setMarketplace($data, $item);
         $this->setSeo($data, $item);
         $this->setCategories($data, $item);
         $this->setItemRelated($data, $item);
+        $this->setVariations($item, $data);
         return $item;
     }
 
+    private function setVariations(Item $item, $data)
+    {
+        $old_variations = ItemType::where('item', $item->id)->get();
+        foreach ($old_variations as $variation) {
+            $variation->delete();
+        }
+
+        $color_quantity = count($data['color_id']);
+        if ($color_quantity) {
+            for ($i = 0; $i < $color_quantity; ++$i) {
+                if ($data['color_id'][$i]) {
+                    $new_color = new ItemType;
+                    $new_color->name = ItemVariationType::findorFail($data['color_id'][$i])->name;
+                    $new_color->item = $item->id;
+                    $new_color->class = 1;
+                    $new_color->price = $data['color_price'][$i];
+                    $new_color->quantity = $data['color_quantity'][$i];
+                    $new_color->value = $data['color_code'][$i];
+                    $new_color->type_id = 0;
+                    $new_color->save();
+                }
+            }
+        }
+
+        $size_quantity = count($data['new_size_name']);
+        if($size_quantity){
+            for ($i = 0; $i < $size_quantity; ++$i) {
+                if ($data['new_size_name'][$i]) {
+                    $new_size = new ItemType;
+                    $new_size->name = $data['new_size_name'][$i];
+                    $new_size->item = $item->id;
+                    $new_size->class = 2;
+                    $new_size->price = $data['size_price'][$i];
+                    $new_size->quantity = $data['size_quantity'][$i];
+                    $new_size->value = 'Размер';
+                    //TO DO
+                    $new_size->is_filter_only = 0;
+                    $new_size->type_id = 0;
+                    $new_size->save();
+                }
+            }
+        }
+
+        $custom_quantity = count($data['custom_name']);
+        if($custom_quantity){
+            for ($i = 0; $i < $custom_quantity; ++$i) {
+                if ($data['custom_name'][$i]) {
+                    $custom = new ItemType;
+                    $custom->name = $data['custom_name'][$i];
+                    $custom->item = $item->id;
+                    $custom->class = 2;
+                    $custom->price = $data['custom_price'][$i];
+                    $custom->quantity = $data['custom_quantity'][$i];
+                    $custom->value = $data['custom_value'][$i];
+                    //TO DO
+                    $custom->is_filter_only = 0;
+                    $custom->type_id = 0;
+                    $custom->save();
+                }
+            }
+        }
+    }
     private function setSeo($data, $item)
     {
         $seo = Seo::where('type', 8)->where('value', $item->id)->first();
@@ -115,7 +181,7 @@ class ItemService
     {
         // Should we look for reverse searching?
         ItemRelated::where('item', $item->id)->delete();
-        if(isset($data['connected_items'])){
+        if (isset($data['connected_items'])) {
             foreach ($data['connected_items'] as $product) {
                 $related_item = new ItemRelated;
                 $related_item->item = $item->id;

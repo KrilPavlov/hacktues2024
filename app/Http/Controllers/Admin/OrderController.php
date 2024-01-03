@@ -91,9 +91,16 @@ class OrderController extends Controller
         if ($request->delivery == 'office') {
             $orderShipping->address = $request->office_name;
             $orderShipping->office = serialize(['id' => $request->courier_office, 'name' => $request->office_name]);
-        } else {
+        } else if($request->delivery == 'address'){
             $orderShipping->office = null;
             $orderShipping->address = $request->street . ' ' . $request->street_number;
+        }
+        else{
+            $orderShipping->office = null;
+            $order->b2b_delivery_method = $request->delivery;
+            if($request->delivery == 4){
+                $orderShipping->address = $request->street . ' ' . $request->street_number;
+            }
         }
         $orderShipping->save();
 
@@ -134,9 +141,11 @@ class OrderController extends Controller
 
     public function edit(Order $order)
     {
+        // dd(unserialize($order->shipping->office)['id']);
         $states = State::all();
         $quantity = $order->itemsRelation()->count();
-        return view('admin.orders.edit', compact('order', 'states', 'quantity'));
+        $delivery_method = $order->getDeliveryMethodKeyAndName()['key'];
+        return view('admin.orders.edit', compact('order', 'states', 'quantity', 'delivery_method'));
     }
 
     public function createFromFastOrder(OrderFast $fast_order)
@@ -170,6 +179,7 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
+        dd($request->all());
         return redirect()->route('admin.orders.index');
     }
 
@@ -442,13 +452,15 @@ class OrderController extends Controller
         if ($order) {
             $item = $order->itemRelation;
             if ($item->quantity >= $request->qty) {
+                $curr_quantity = $item->quantity + $order->quantity;
                 $order->quantity = $request->qty;
                 $order->save();
-                $item->quantity -= $request->qty;
+                $item->quantity = $curr_quantity - $request->qty;
                 $item->save();
                 return response()->json(['success' => true]);
             } else {
-                return response()->json(['success' => false, 'message' => 'Няма достатъчно наличност']);
+
+                return response()->json(['success' => false, 'message' => 'Няма достатъчно наличност. Промените не са запазени.']);
             }
         }
     }

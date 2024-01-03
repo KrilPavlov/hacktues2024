@@ -122,18 +122,10 @@ class Order extends Model
 
     public function getPaymentMethodName()
     {
-        $paymentMethods = [
-            1 => 'Плащане при доставка',
-            2 => 'Банков превод',
-            3 => 'Чрез системата на PayPal',
-            4 => 'Кредитна или дебитна карта',
-            5 => 'През офис на EasyPay'
-        ];
-
+        $paymentMethods = $this->getPaymentMethodList();
         if (array_key_exists($this->payment, $paymentMethods)) {
             return $paymentMethods[$this->payment];
         }
-
         return null;
     }
 
@@ -390,5 +382,32 @@ class Order extends Model
         $order_history->operation = $event;
         $order_history->date = Carbon::now()->timestamp;
         $order_history->save();
+    }
+
+    public function getDeliveryMethodKeyAndName(){
+        $delivery = null;
+        if($this->b2b_delivery_method){
+            if($this->b2b_delivery_method == 1 || $this->b2b_delivery_method == 4){
+                $delivery['key'] = $this->b2b_delivery_method;
+                $delivery['name'] = $this->getB2bDeliveryName();
+            }
+        }
+        elseif($this->shipping){
+            if($this->shipping->office){
+                $delivery['key'] = 'office';
+                $delivery['name'] = 'Доставка до офис на куриер';
+            }
+            else{
+                $delivery['key'] = 'address';
+                $delivery['name'] = 'Доставка до адрес с куриер';
+            }
+        }
+        return $delivery;
+    }
+
+    public function getCourierOfficeId(){
+        if($this->shipping && $this->shipping->office){
+            return unserialize($this->shipping->office)['id'];
+        }
     }
 }
