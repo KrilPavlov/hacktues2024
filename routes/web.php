@@ -267,6 +267,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::delete('/products/media/b2b/delete/{image}', [AdminProductController::class, 'deleteMediaB2b'])->name('delete.mediaB2b');
     Route::get('/products/getProducts/json', [AdminProductController::class, 'getProducts'])->name("getProducts.json");
     Route::delete('product/variation/delete/{variation}', [AdminProductController::class,'deletevariations'])->name('products.variations_delete');
+    Route::post('products/media-sort/{image}', [AdminProductController::class,'setMediaSort'])->name('setMediaSort');
+    Route::post('products/b2b-media-sort/{image}', [AdminProductController::class,'setB2bMediaSort'])->name('setB2bMediaSort');
 
     Route::resource('products', AdminProductController::class);
 

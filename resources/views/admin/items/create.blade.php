@@ -385,7 +385,7 @@
                     <!--begin::Input group-->
                     <div class="mb-10 fv-row">
                         <label class="form-label">SEO заглавие (от 10 до 70 символа)</label>
-                        <input type="text" name="seo_title"  id="seo_title" class="form-control mb-2" value="{{ old('seo_title')}}" />
+                        <input type="text" name="seo_title" id="seo_title" class="form-control mb-2" value="{{ old('seo_title')}}" />
 
                         <label class="form-label">SEO описание (между 70 и 160 символа)</label>
                         <textarea name="seo_description" id="seo_description" class="form-control mb-2">{{ old('seo_description') }}</textarea>
@@ -609,11 +609,12 @@
                                         <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" />
                                         <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" />
                                         <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" />
-                                        <div class="form-check form-check-custom form-check-solid">
-                                            <input class="form-check-input" type="checkbox" name="size_filter[]" value=0 />
-                                            <label class="form-check-label" for="flexCheckDefault">
-                                                Само филтър
-                                            </label>
+                                        <div class="col">
+                                            <label for="size_filter[]" class="form-label">Само филтър</label>
+                                            <select class="form-select-sm" aria-label="Select example" name="size_filter[]">
+                                                <option value="">НЕ</option>
+                                                <option value="1">ДА</option>
+                                            </select>
                                         </div>
                                     </div>
                                 </div>
@@ -649,11 +650,14 @@
                                         <input type="text" class="form-control mw-100 w-150px" name="custom_name[]" placeholder="Наименование" />
                                         <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" />
                                         <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)" />
-                                        <div class="form-check form-check-custom form-check-solid">
-                                            <input class="form-check-input" type="checkbox" name="custom_filter[]" value=0 />
-                                            <label class="form-check-label" for="flexCheckDefault">
-                                                Само филтър
-                                            </label>
+                                        <input type="text" class="form-control mw-100 w-150px" name="custom_value[]" placeholder="Разновидност" />
+
+                                        <div class="col">
+                                            <label for="custom_filter[]" class="form-label">Само филтър</label>
+                                            <select class="form-select-sm" aria-label="Select example" name="custom_filter[]">
+                                                <option value="">НЕ</option>
+                                                <option value="1">ДА</option>
+                                            </select>
                                         </div>
                                     </div>
                                 </div>
@@ -821,7 +825,6 @@
 
 <script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
 <script>
-
     const imageDeleteButtons = document.querySelectorAll(".image-delete-btn");
     imageDeleteButtons.forEach(function(button) {
         button.addEventListener("click", function(e) {

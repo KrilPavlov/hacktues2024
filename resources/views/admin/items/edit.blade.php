@@ -553,7 +553,7 @@
                             <div class="form-group">
                                 @foreach($item_colors as $color)
                                 <div class="form-group d-flex flex-wrap gap-5 mb-5" data-size="">
-                                    <input type="text" class="form-control mw-100 w-150px" name="color_quantity[]" value="{{$color->name}}" />
+                                    <input type="text" class="form-control mw-100 w-150px" name="color_id[]" value="{{$color->name}}" />
                                     <input type="number" step='1' class="form-control mw-100 w-150px" name="color_quantity[]" placeholder="Количество" value="{{$color->qunatity}}" />
                                     <input type="number" step='0.01' class="form-control mw-100 w-150px" name="color_price[]" placeholder="Оскъпяване (лв.)" value="{{$color->price}}" />
                                     <input type="color" id="favcolor" name="color_code[]" value="{{$color->value}}"><br><br>
@@ -625,13 +625,12 @@
                                 <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" value="{{$size->name}}" />
                                 <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" value="{{$size->quantity}}" />
                                 <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" value="{{$size->price}}" />
-                                <div class="form-check form-check-custom form-check-solid">
-                                    <input type="hidden" name="size_filter[]" value="{{null}}">
-
-                                    <input class="form-check-input" type="checkbox" name="size_filter[]" value='default_value' @if($size->is_filter_only) checked="checked" @endif/>
-                                    <label class="form-check-label" for="flexCheckDefault">
-                                        Само филтър
-                                    </label>
+                                <div class="col">
+                                    <label for="size_filter[]" class="form-label">Само филтър</label>
+                                    <select class="form-select-sm" aria-label="Select example" name="size_filter[]">
+                                        <option value="">НЕ</option>
+                                        <option value="1" @if($size->is_filter_only) selected @endif>ДА</option>
+                                    </select>
                                 </div>
                                 <button type="button" data-delete="{{route('admin.products.variations_delete', $size)}}" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                             <rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />
@@ -645,11 +644,12 @@
                                     <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" />
                                     <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" />
                                     <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" />
-                                    <div class="form-check form-check-custom form-check-solid">
-                                        <input class="form-check-input" type="checkbox" name="size_filter[]" value=0 />
-                                        <label class="form-check-label" for="flexCheckDefault">
-                                            Само филтър
-                                        </label>
+                                    <div class="col">
+                                        <label for="size_filter[]" class="form-label">Само филтър</label>
+                                        <select class="form-select-sm" aria-label="Select example" name="size_filter[]">
+                                            <option value="">НЕ</option>
+                                            <option value="1">ДА</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
@@ -686,11 +686,13 @@
                                 <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" value="{{$variation->quantity}}" />
                                 <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)" value="{{$variation->price}}" />
                                 <input type="text" class="form-control mw-100 w-150px" name="custom_value[]" placeholder="Разновидност" value="{{$variation->value}}" />
-                                <div class="form-check form-check-custom form-check-solid">
-                                    <input class="form-check-input" type="checkbox" name="custom_filter[]" value=0 @if($variation->is_filter_only) checked="checked" @endif/>
-                                    <label class="form-check-label" for="flexCheckDefault">
-                                        Само филтър
-                                    </label>
+                                <label for="custom_filter[]" class="form-label">Само филтър</label>
+
+                                <div class="col">
+                                    <select class="form-select-sm" aria-label="Select example" name="custom_filter[]">
+                                        <option value="">НЕ</option>
+                                        <option value="1" @if($variation->is_filter_only) selected @endif>ДА</option>
+                                    </select>
                                 </div>
                                 <button type="button" data-delete="{{route('admin.products.variations_delete', $variation)}}" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                             <rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />
@@ -705,12 +707,12 @@
                                     <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" />
                                     <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)" />
                                     <input type="text" class="form-control mw-100 w-150px" name="custom_value[]" placeholder="Разновидност" />
-
-                                    <div class="form-check form-check-custom form-check-solid">
-                                        <input class="form-check-input" type="checkbox" name="custom_filter[]" value=0 />
-                                        <label class="form-check-label" for="flexCheckDefault">
-                                            Само филтър
-                                        </label>
+                                    <div class="col">
+                                        <label for="custom_filter[]" class="form-label">Само филтър</label>
+                                        <select class="form-select-sm" aria-label="Select example" name="custom_filter[]">
+                                            <option value="">НЕ</option>
+                                            <option value="1">ДА</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
@@ -1064,6 +1066,25 @@
 
             }
         });
+        $(document).on('input', '[data-sort-url]', function() {
+            var self = this;
+                var route = $(this).data('sort-url');
+                $.ajax({
+                    url: route,
+                    method: "POST",
+                    data: {
+                        sort: $(this).val()
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(data) {
+                        console.log("Промените бяха запазени.");
+                    }
+                });
+        });
+
+
 
         $('input[name="new_size_name[]"]').on('input', function() {
             const inputText = $(this).val();

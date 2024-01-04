@@ -40,6 +40,7 @@
             <thead>
                 <tr class="fw-bold fs-6 text-gray-800 border-bottom border-gray-200">
                     <th>Снимка</th>
+                    <th>Сортиране</th>
                     <th>Действия</th>
                 </tr>
             </thead>
@@ -47,7 +48,10 @@
                 @foreach ($item->mediaB2b as $image)
                 <tr id="image-b2b-{{ $image->id }}">
                     <td>
-                        <img src="{{ $image->getImagePath() }}" width="100">
+                        <img src="{{ $image->getImagePath('Small') }}" width="100">
+                    </td>
+                    <td>
+                        <input type="number" step="1" class="form-control form-control-sm" value="{{$image->sort}}" data-sort-url="{{route('admin.setB2bMediaSort', $image)}}" />
                     </td>
                     <td>
                         <button type="button" id="kt_docs_sweetalert_b2b_{{ $image->id }}" class="btn btn-icon btn-sm btn-danger image-delete-btn" data-route="{{ route('admin.delete.mediaB2b', $image) }}" data-div-id="image-b2b-{{ $image->id }}">

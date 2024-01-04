@@ -162,7 +162,8 @@ class ProductController extends Controller
     }
 
     public function store(Request $request)
-    { //ProductStore $request){
+    { 
+        dd($request->all());    
         $item = new Item;
         $this->itemService->store($request->all(), $item);
         $this->storeProductImages($item);
@@ -173,7 +174,7 @@ class ProductController extends Controller
 
     public function update(Request $request, $item)
     {
-        //dd($request->all());
+        dd($request->all());
         $item = Item::withoutGlobalScopes()->where('url', $item)->first();
         $this->storeProductImages($item);
         $this->storeProductB2bImages($item);
@@ -304,4 +305,18 @@ class ProductController extends Controller
         }
         return response()->json(['success'=> false]);
     }
+    public function setMediaSort(Request $request, $image){
+        $image = ItemMedia::findOrFail(intval($image));
+        $image->sort = $request->sort;
+        $image->save();
+        return response()->json(['success'=> true]);
+    }
+
+    public function setB2bMediaSort(Request $request, $image){
+        $image = ItemMediaB2b::findOrFail(intval($image));
+        $image->sort = $request->sort;
+        $image->save();
+        return response()->json(['success'=> true]);
+    }
+
 }

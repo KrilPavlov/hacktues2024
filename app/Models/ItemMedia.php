@@ -24,14 +24,20 @@ class ItemMedia extends Model
         return asset('Images/Items/Big/' . $this->image);
     }
 
-    public function getImagePath()
+    public function getImagePath($size = 'Medium')
     {
-        return asset("Images/Items/$this->image");
+        return asset('Images/Items/'.$size.'/'. $this->image);
     }
     public function deleteImage()
     {
         if (file_exists($this->getImagePath())) {
             unlink($this->getImagePath());
+        }
+        if (file_exists($this->getImagePath('Small'))) {
+            unlink($this->getImagePath('Small'));
+        }
+        if (file_exists($this->getImagePath('Big'))) {
+            unlink($this->getImagePath('Big'));
         }
         return true;
     }

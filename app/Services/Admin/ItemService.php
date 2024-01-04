@@ -100,12 +100,14 @@ class ItemService
         if ($color_quantity) {
             for ($i = 0; $i < $color_quantity; ++$i) {
                 if ($data['color_id'][$i]) {
+                    $color = ItemVariationType::findorFail($data['color_id'][$i]);
+
                     $new_color = new ItemType;
-                    $new_color->name = ItemVariationType::findorFail($data['color_id'][$i])->name;
+                    $new_color->name = $color ? $color->name : $data['color_id'][$i];
                     $new_color->item = $item->id;
                     $new_color->class = 1;
-                    $new_color->price = $data['color_price'][$i];
-                    $new_color->quantity = $data['color_quantity'][$i];
+                    $new_color->price = $data['color_price'][$i] ?? 0;
+                    $new_color->quantity = $data['color_quantity'][$i] ?? 0;
                     $new_color->value = $data['color_code'][$i];
                     $new_color->type_id = 0;
                     $new_color->save();
@@ -121,11 +123,11 @@ class ItemService
                     $new_size->name = $data['new_size_name'][$i];
                     $new_size->item = $item->id;
                     $new_size->class = 2;
-                    $new_size->price = $data['size_price'][$i];
-                    $new_size->quantity = $data['size_quantity'][$i];
+                    $new_size->price = $data['size_price'][$i] ?? 0;
+                    $new_size->quantity = $data['size_quantity'][$i] ?? 0;
                     $new_size->value = 'Размер';
                     //TO DO
-                    $new_size->is_filter_only = 0;
+                    $new_size->is_filter_only = $data['size_filter'][$i] ?? 0;
                     $new_size->type_id = 0;
                     $new_size->save();
                 }
@@ -140,11 +142,11 @@ class ItemService
                     $custom->name = $data['custom_name'][$i];
                     $custom->item = $item->id;
                     $custom->class = 2;
-                    $custom->price = $data['custom_price'][$i];
-                    $custom->quantity = $data['custom_quantity'][$i];
+                    $custom->price = $data['custom_price'][$i] ?? 0;
+                    $custom->quantity = $data['custom_quantity'][$i] ?? 0;
                     $custom->value = $data['custom_value'][$i];
                     //TO DO
-                    $custom->is_filter_only = 0;
+                    $custom->is_filter_only = $data['custom_filter'][$i] ?? 0;
                     $custom->type_id = 0;
                     $custom->save();
                 }

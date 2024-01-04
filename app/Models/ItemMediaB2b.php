@@ -33,6 +33,9 @@ class ItemMediaB2b extends Model
         if (file_exists($this->getImagePath())) {
             unlink($this->getImagePath());
         }
+        if (file_exists($this->getBig())) {
+            unlink($this->getBig());
+        }
         return true;
     }
 }

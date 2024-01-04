@@ -81,7 +81,7 @@ return [
         ],
         'dropzone_images' => [
             'driver' => 'local',
-            'root' => storage_path('app/public/void'),
+            'root' => public_path('Images/void'),
             'visibility' => 'public'
 
         ],
@@ -92,7 +92,12 @@ return [
         'void' => [
             'driver' => 'local',
             'root' => storage_path('app/void'),
-        ]
+        ],
+        
+        'my_public' => [
+            'driver' => 'local',
+            'root' => public_path(),
+        ],
     ],
 
     /*
