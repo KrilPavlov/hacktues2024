@@ -233,6 +233,18 @@ class Order extends Model
         return 'SENDER';
     }
 
+    public function getMyCourierPayer()
+    {
+        if ($this->delivery_price > 0 && $this->payment != 1) {
+            return 'SENDER';
+        }else if ($this->delivery_price > 0){
+            return 'RECIPIENT';
+        }
+        else{
+            return 'SENDER';
+        }
+    }
+
     public function getCourierName()
     {
         if ($this->shipping && $this->shipping->courier) {

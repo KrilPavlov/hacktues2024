@@ -1,14 +1,27 @@
 $(document).ready(function () {
     var csrfToken = document.querySelector('meta[name="csrf-token"]').content;
-    let delivery_method = null;
+    let delivery_method = $('input[type=radio][name=delivery_method]').val();
     let total_weight = null;
     let amount = null;
-    let office = null;
+    let office = $('#controller_office_id').val();
     let office_code = null;
-    let selectedCity = null;
+    let selectedCity = $('#controller_city_id').val();
     let delivery_price = 0;
-    let courier = null;
-    let post_code = null;
+    let courier = $('input[type=radio][name=courier]').val();
+    let post_code = $('#controller_post_code').val();
+
+    initData();
+
+    function initData(){
+        if(delivery_method && courier){
+            initCities();
+            if(delivery_method == "office"){
+                initOffices();
+            }else{
+                initStreets();
+            }
+        }
+    }
 
 
     $('input[type=radio][name=delivery_method]').change(function () {

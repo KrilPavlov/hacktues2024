@@ -135,8 +135,9 @@ class OrderController extends Controller
         $weight = $order->getWeight();
         $packages = $order->getPackages();
         $statuses = Status::all();
+        $delivery_method = $order->getDeliveryMethodKeyAndName()['key'];
         $city_name = $order->getDeliveryCityName();
-        return view('admin.orders.show', compact('order', 'statuses', 'weight', 'packages', 'city_name'));
+        return view('admin.orders.show', compact('order', 'statuses', 'weight', 'packages', 'city_name', 'delivery_method'));
     }
 
     public function edit(Order $order)
