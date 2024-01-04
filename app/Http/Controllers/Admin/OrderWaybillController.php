@@ -24,13 +24,15 @@ class OrderWaybillController extends Controller
 
     public function store(Request $request, Order $order)
     {
-        // dd($request->all());
+        //dd($request->all());
         if($order->tracking){
             return redirect()->back()->with('error', 'Вече има създадена товарителница за тази поръчка.');
         }
         if ($request->courier == 'speedy') {
             $shipmentResponse = $this->generateSpeedyWaybill($request, $order);
-
+            if(!$shipmentResponse){
+                return redirect()->back()->with('error', 'Неуспешно създаване на товарителница.');
+            }
             if (array_key_exists('error', $shipmentResponse)) {
                 return redirect()->back()->with('error', 'Message: ' . $shipmentResponse['error']['message'] . ' Context: ' . $shipmentResponse['error']['context']);
             }

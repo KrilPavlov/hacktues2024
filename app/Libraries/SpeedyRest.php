@@ -56,6 +56,7 @@ class SpeedyRest
             'shipmentNote' => $comment
         ]);
 
+        //dd($response);
         return $response->json();
     }
 
