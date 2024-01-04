@@ -177,6 +177,11 @@
         gap: 10px;
         padding-inline: 0; 
         transition: background .4s ease;
+        @include media-md{
+            overflow: visible;
+            justify-content: flex-start;
+            align-items: flex-start;
+        }
         svg{
             transform: rotate(90deg);
         }
