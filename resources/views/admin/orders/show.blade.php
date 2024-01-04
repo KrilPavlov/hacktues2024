@@ -421,7 +421,7 @@
                                             </thead>
                                             <!--end::Table head-->
                                             <!--begin::Table body-->
-                                            <tbody class="fw-bold text-gray-600">
+                                            <tbody class="fw-bold text-gray-600"> 
                                                 <!--begin::Products-->
                                                 @foreach($order->itemsRelation as $item)
                                                 <tr>
@@ -430,7 +430,7 @@
                                                         <div class="d-flex align-items-center">
                                                             <!--begin::Thumbnail-->
                                                             <a href="{{route('items.show', $item->itemAdminRelation()->url)}}" class="symbol symbol-50px">
-                                                                <span class="symbol-label" style="background-image:url({{$item->getImagePath()}});"></span>
+                                                                <span class="symbol-label" style="background-image:url({{$item->getImagePath('Small')}});"></span>
                                                             </a>
                                                             <!--end::Thumbnail-->
                                                             <!--begin::Title-->

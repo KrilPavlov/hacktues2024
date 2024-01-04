@@ -445,6 +445,9 @@ new Vue({
       });
     },
     getCourierCities: function () {
+      if($('#controller_city_id').val()){
+        this.selected_city = parseInt($('#controller_city_id').val());
+      }
       let url = null;
       if (this.courier == 'speedy') {
         url = '/speedy/cities';

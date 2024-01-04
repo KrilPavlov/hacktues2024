@@ -71,7 +71,7 @@ class ProductController extends Controller
                 return 'item-' . $item->id;
             })->editColumn('name', function (Item $item) {
                 $addItem = $item;
-                return view('components.admin.datatables.items_list_to_add', compact('addItem')); 
+                return view('components.admin.datatables.items_list_to_add', compact('addItem'));  
 
             })->editColumn('promo', function (Item $item) {
                 return $item->promo ? $item->getPromoPercent() . '%' : '0 %';
@@ -163,7 +163,7 @@ class ProductController extends Controller
 
     public function store(Request $request)
     { 
-        dd($request->all());    
+        // dd($request->all());    
         $item = new Item;
         $this->itemService->store($request->all(), $item);
         $this->storeProductImages($item);
@@ -174,7 +174,7 @@ class ProductController extends Controller
 
     public function update(Request $request, $item)
     {
-        dd($request->all());
+        // dd($request->all());
         $item = Item::withoutGlobalScopes()->where('url', $item)->first();
         $this->storeProductImages($item);
         $this->storeProductB2bImages($item);
