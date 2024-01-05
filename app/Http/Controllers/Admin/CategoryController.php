@@ -98,8 +98,10 @@ class CategoryController extends Controller
         }
     }
 
-    public function edit(Category $category)
+    public function edit($category)
     {
+        $category = Category::withoutGlobalScopes()->where('url', $category)->firstOrFail();
+
         $olx = null;
         $emag = null;
         if ($category->olx) {
@@ -114,8 +116,10 @@ class CategoryController extends Controller
         return view('admin.categories.edit', compact('types', 'categories', 'curr_category', 'olx', 'emag'));
     }
 
-    public function update(Request $request, Category $category)
+    public function update(Request $request, $category)
     {
+        $category = Category::withoutGlobalScopes()->where('url', $category)->firstOrFail();
+
         $validatedData = $request->validate(
             [
                 'name' => 'required|string|max:255',
