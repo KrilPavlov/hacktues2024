@@ -26,30 +26,30 @@
         <!--begin::Aside Menu-->
         <div class="hover-scroll-overlay-y my-5 my-lg-5" id="kt_aside_menu_wrapper" data-kt-scroll="true" data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-height="auto" data-kt-scroll-dependencies="#kt_aside_logo, #kt_aside_footer" data-kt-scroll-wrappers="#kt_aside_menu" data-kt-scroll-offset="0">
             <!--begin::Menu-->
-            <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
+            <div class="menu menu-column menu-title-white-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
                 <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
-                        <span class="menu-section text-uppercase fs-8 ls-1" style="color: white;"><h2>Магазин</h2></span>
+                            <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold text-white">Магазин</span>
                     </div>
                 </div>
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.products.index'), 'active' => request()->is('admin/products*')])
-                    Продукти
+                Продукти
                 @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.categories.index'), 'active' => request()->is('admin/categories*')])
-                    Категории
+                Категории
                 @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.orders.index'), 'active' => request()->is('admin/orders*')])
-                    Поръчки
+                Поръчки
                 @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.fast_orders.index'), 'active' => request()->is('admin/fast_orders*')])
-                    Бързи поръчки
+                Бързи поръчки
                 @endcomponent
                 <div class="menu-item">
                     <div class="menu-content">
                         <div class="separator mx-1 my-4"></div>
                     </div>
                 </div>
-<!--                <div class="menu-item">
+                <!--                <div class="menu-item">
                     <a class="menu-link" href="javascrpit:;">
                         <span class="menu-icon">
                             &lt;!&ndash;begin::Svg Icon | path: icons/duotune/coding/cod003.svg&ndash;&gt;
@@ -69,20 +69,22 @@
             <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
                 <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
-                        <span class="menu-section text-uppercase fs-8 ls-1" style="color: white;"><h2>маркетинг</h2></span>
+                        <span class="menu-section text-uppercase fs-8 ls-1" style="color: white;">
+                            <h2>маркетинг</h2>
+                        </span>
                     </div>
                 </div>
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.banners.index'), 'active' => request()->is('admin/banners*')])
-                    Банери
+                Банери
                 @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.sliders.index'), 'active' => request()->is('admin/slider*')])
-                    Слайдър
+                Слайдър
                 @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.product-sliders.index'), 'active' => request()->is('admin/product-sliders*')])
-                    Продукти слайдър
+                Продукти слайдър
                 @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.discounts.index'), 'active' => request()->is('admin/discounts*')])
-                    Отстъпки
+                Отстъпки
                 @endcomponent
                 <div class="menu-item">
                     <div class="menu-content">
@@ -94,6 +96,6 @@
 
         </div>
     </div>
-    
+
 </div>
 <!--end::Aside-->

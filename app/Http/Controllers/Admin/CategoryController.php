@@ -134,6 +134,8 @@ class CategoryController extends Controller
             ]
         );
         $category->type = $request->type;
+        $category->visibility = $request->visibility;
+        $category->published = $request->published;
         ($request->category == 'main') ? $category->sub = null : $category->sub = $request->category;
         $category->url = $request->url;
         $category->name = $request->name;
