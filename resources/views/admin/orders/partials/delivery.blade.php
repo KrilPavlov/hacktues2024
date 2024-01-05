@@ -50,10 +50,10 @@
                 </select>
             </div>
 
-            <div class="col" v-if="courier">
+            <div class="col" v-if="courier && delivery_method == 'address'">
                 <label class="required form-label">Населено място</label>
                 <select class="form-select" v-model="selected_city" name="city" id="city" data-placeholder="Изберете населено място">
-                    <option></option>
+                    <option value="{{ $order->shipping->city_id }}" selected="selected">{{ $order->shipping->city }}</option>
                 </select>
                 <input type="hidden" name="city_name" v-model="city_name">
                 <input type="hidden" name="post_code" v-model="post_code">
@@ -63,6 +63,7 @@
         <div class="col" v-if="delivery_method == 'office'">
             <label class="required form-label">Офис</label>
             <select class="form-select mb-2" data-placeholder="Изберете офис на куриер" name="courier_office" v-model="office" id="office">
+                <option value="{{ $order->getCourierOfficeId() }}" selected="selected">{{ $order->shipping->address }}</option>
             </select>
             <input type="hidden" name="office_name" v-model="selected_office">
         </div>

@@ -4,6 +4,7 @@
 namespace App\Libraries;
 
 use Carbon\Carbon;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Http;
 
 class Econt
@@ -105,7 +106,7 @@ class Econt
         }else{
             $data['label']['paymentReceiverMethod'] = 'cash';
         }
-        
+
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
 
         return $response->json();

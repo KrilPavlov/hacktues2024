@@ -190,6 +190,7 @@ class CheckoutController extends Controller
         $orderShipping->order = $order->id;;
         $orderShipping->state = $request->state;
         $orderShipping->city = $request->city;
+        $orderShipping->city_id = $request->city_id;
         $orderShipping->zip = $request->post_code;
         $orderShipping->address = $request->address;
         if($request->office) {
