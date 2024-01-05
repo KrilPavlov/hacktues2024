@@ -52,9 +52,22 @@
                 <div class="card-body pt-0">
                     <!--begin::Select2-->
                     <select class="form-select" data-placeholder="Изберете дали да се публикува" name="pulished">
+                        <option value=0>Всички</option>
                         <option value=1>MaxAuto24</option>
                         <option value=2>B2B</option>
-                        <option value=0>Скрий</option>
+                    </select>
+                </div>
+
+                <div class="card-header">
+                    <div class="card-title">
+                        <h2>Активност*</h2>
+                    </div>
+                </div>
+                <div class="card-body pt-0">
+                    <!--begin::Select2-->
+                    <select class="form-select" data-placeholder="Изберете дали да е активна категорията" name="published">
+                        <option value=1 @if(old('published') == 1) selected @endif>Активен</option>
+                        <option value=0 @if(old('published') == 0) selected @endif>Спрян</option>
                     </select>
                 </div>
             </div>

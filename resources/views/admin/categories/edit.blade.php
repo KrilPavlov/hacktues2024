@@ -51,15 +51,27 @@
                 </div>
                 <div class="card-body pt-0">
                     <!--begin::Select2-->
-                    <select class="form-select" data-placeholder="Изберете дали да се публикува" name="published">
+                    <select class="form-select" data-placeholder="Изберете дали да се публикува" name="visibility">
                         <option value=1 @if($curr_category->visibility == 1) selected @endif>MaxAuto24</option>
                         <option value=2 @if($curr_category->visibility == 2) selected @endif>B2B</option>
-                        <option value=0 @if($curr_category->visibility == 0) selected @endif>Скрий</option>
+                        <option value=0 @if($curr_category->visibility == 0) selected @endif>Всички</option>
+                    </select>
+                </div>
+
+                <div class="card-header">
+                    <div class="card-title">
+                        <h2>Активност*</h2>
+                    </div>
+                </div>
+                <div class="card-body pt-0">
+                    <!--begin::Select2-->
+                    <select class="form-select" data-placeholder="Изберете дали да е активна категорията" name="published">
+                        <option value=1 @if($curr_category->published == 1) selected @endif>Активно</option>
+                        <option value=0 @if($curr_category->published == 0) selected @endif>Спрян</option>
                     </select>
                 </div>
             </div>
         </div>
-
         <!--begin::Main column-->
         <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
             <!--begin::General options-->
