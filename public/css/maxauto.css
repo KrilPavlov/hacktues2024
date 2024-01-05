@@ -2,7 +2,7 @@
 @font-face {
     font-family: 'BebasNeue';
     src: url(/fonts/BebasNeue.eot?433e991a7e60f5921bc14f01dfeb244f);
-    src: url(/fonts/BebasNeue.eot?433e991a7e60f5921bc14f01dfeb244f?#iefix) format("embedded-opentype"), url(/fonts/BebasNeue.woff2?9dfdf6978554e9e01e9e479f02fe0d1b) format("woff2"), url(/fonts/BebasNeue.woff?f591d38b9f4211f6d9f055ecd6f206c4) format("woff"), url(/fonts/BebasNeue.ttf?a58c8b53017a1bfd7102fd1a0d6fd3ce) format("truetype"), url(/images/BebasNeue.svg?4a10ddf2d9f3142b3092a659a2050b62#bebas_neueregular) format("svg");
+    src: url(/fonts/BebasNeue.eot?433e991a7e60f5921bc14f01dfeb244f?#iefix) format("embedded-opentype"), url(/fonts/BebasNeue.woff2?9dfdf6978554e9e01e9e479f02fe0d1b) format("woff2"), url(/fonts/BebasNeue.woff?f591d38b9f4211f6d9f055ecd6f206c4) format("woff"), url(/fonts/BebasNeue.ttf?a58c8b53017a1bfd7102fd1a0d6fd3ce) format("truetype"), url(/images/BebasNeue.svg?61032571f78f2e42754ac0406e49738b#bebas_neueregular) format("svg");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -11,7 +11,7 @@
 @font-face {
     font-family: 'BebasNeueBold';
     src: url(/fonts/BebasNeueBold.eot?30829c5f7bddad69059fc028a8a7e9b8);
-    src: url(/fonts/BebasNeueBold.eot?30829c5f7bddad69059fc028a8a7e9b8?#iefix) format("embedded-opentype"), url(/fonts/BebasNeueBold.woff2?104411508efbf348bc7baffe7d5a37f6) format("woff2"), url(/fonts/BebasNeueBold.woff?030e9fa90b0ae443be6a49062763acf7) format("woff"), url(/fonts/BebasNeueBold.ttf?e816f1842b908cb9f666c814340e1f60) format("truetype"), url(/images/BebasNeueBold.svg?35ccded123e7b5a74c4ee3624aa72b62#bebas_neuebold) format("svg");
+    src: url(/fonts/BebasNeueBold.eot?30829c5f7bddad69059fc028a8a7e9b8?#iefix) format("embedded-opentype"), url(/fonts/BebasNeueBold.woff2?104411508efbf348bc7baffe7d5a37f6) format("woff2"), url(/fonts/BebasNeueBold.woff?030e9fa90b0ae443be6a49062763acf7) format("woff"), url(/fonts/BebasNeueBold.ttf?e816f1842b908cb9f666c814340e1f60) format("truetype"), url(/images/BebasNeueBold.svg?2328f979660ebe6df76645c1dd21640c#bebas_neuebold) format("svg");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -20,7 +20,7 @@
 @font-face {
     font-family: 'BebasNeueLight';
     src: url(/fonts/BebasNeueLight.eot?868e73ebeb12ebd3454a90c2e5689e12);
-    src: url(/fonts/BebasNeueLight.eot?868e73ebeb12ebd3454a90c2e5689e12?#iefix) format("embedded-opentype"), url(/fonts/BebasNeueLight.woff2?aff8b51ba6925e4833893254924e6290) format("woff2"), url(/fonts/BebasNeueLight.woff?c22d08411d4401ba4d1bf21f570a4cb2) format("woff"), url(/fonts/BebasNeueLight.ttf?09b88fa76b48a06193e5a8ca120183b0) format("truetype"), url(/images/BebasNeueLight.svg?23506df0fdc4e542b371d76d8add1b63#bebas_neuelight) format("svg");
+    src: url(/fonts/BebasNeueLight.eot?868e73ebeb12ebd3454a90c2e5689e12?#iefix) format("embedded-opentype"), url(/fonts/BebasNeueLight.woff2?aff8b51ba6925e4833893254924e6290) format("woff2"), url(/fonts/BebasNeueLight.woff?c22d08411d4401ba4d1bf21f570a4cb2) format("woff"), url(/fonts/BebasNeueLight.ttf?09b88fa76b48a06193e5a8ca120183b0) format("truetype"), url(/images/BebasNeueLight.svg?5b9548753f86c3ce45b44d72ddb45b3d#bebas_neuelight) format("svg");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -29,7 +29,7 @@
 @font-face {
     font-family: 'OpenSans';
     src: url(/fonts/OpenSans.eot?666c5cd62607b030761195876ec5a632);
-    src: url(/fonts/OpenSans.eot?666c5cd62607b030761195876ec5a632?#iefix) format("embedded-opentype"), url(/fonts/OpenSans.woff2?3e6b17cf1fa77c339c2e40647bbcd1b9) format("woff2"), url(/fonts/OpenSans.woff?8a4230a35b7a2348e5868b236ef17774) format("woff"), url(/fonts/OpenSans.ttf?66a1a710f9a14c3e21f9c797f8ba0a1b) format("truetype"), url(/images/OpenSans.svg?b6a3ac43ba974540f1febb08f5e7ff23#open_sansregular) format("svg");
+    src: url(/fonts/OpenSans.eot?666c5cd62607b030761195876ec5a632?#iefix) format("embedded-opentype"), url(/fonts/OpenSans.woff2?3e6b17cf1fa77c339c2e40647bbcd1b9) format("woff2"), url(/fonts/OpenSans.woff?8a4230a35b7a2348e5868b236ef17774) format("woff"), url(/fonts/OpenSans.ttf?66a1a710f9a14c3e21f9c797f8ba0a1b) format("truetype"), url(/images/OpenSans.svg?65e6d9a36e5519f59f220dbe53bf6196#open_sansregular) format("svg");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -38,7 +38,7 @@
 @font-face {
     font-family: 'OpenSansBold';
     src: url(/fonts/OpenSansBold.eot?a6b1b90b04305a37dc4532178a0c1441);
-    src: url(/fonts/OpenSansBold.eot?a6b1b90b04305a37dc4532178a0c1441?#iefix) format("embedded-opentype"), url(/fonts/OpenSansBold.woff2?e1e3ac5d6857e79df05942f1add82038) format("woff2"), url(/fonts/OpenSansBold.woff?c2108f4ed71954d0a27d14cab308182b) format("woff"), url(/fonts/OpenSansBold.ttf?74bb54a36a520f9b306dafa7533148a9) format("truetype"), url(/images/OpenSansBold.svg?a7bda323370000951f1477aff708369a#open_sansbold) format("svg");
+    src: url(/fonts/OpenSansBold.eot?a6b1b90b04305a37dc4532178a0c1441?#iefix) format("embedded-opentype"), url(/fonts/OpenSansBold.woff2?e1e3ac5d6857e79df05942f1add82038) format("woff2"), url(/fonts/OpenSansBold.woff?c2108f4ed71954d0a27d14cab308182b) format("woff"), url(/fonts/OpenSansBold.ttf?74bb54a36a520f9b306dafa7533148a9) format("truetype"), url(/images/OpenSansBold.svg?e7067ce88ef045cce975d77bbb5b43b1#open_sansbold) format("svg");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -47,7 +47,7 @@
 @font-face {
     font-family: 'OpenSansLight';
     src: url(/fonts/OpenSansLight.eot?54cdf6ce6fbac848166ba0f5e59e22f3);
-    src: url(/fonts/OpenSansLight.eot?54cdf6ce6fbac848166ba0f5e59e22f3?#iefix) format("embedded-opentype"), url(/fonts/OpenSansLight.woff2?6f6c89c1ed0340c4dbe1444ee8ec19fb) format("woff2"), url(/fonts/OpenSansLight.woff?1f9f3c83494adb2c0f837468c26bd698) format("woff"), url(/fonts/OpenSansLight.ttf?7ab44d01fe5938458458ed2499968ad3) format("truetype"), url(/images/OpenSansLight.svg?7ded17086fe71b06839fb6eaa72b0a42#open_sanslight) format("svg");
+    src: url(/fonts/OpenSansLight.eot?54cdf6ce6fbac848166ba0f5e59e22f3?#iefix) format("embedded-opentype"), url(/fonts/OpenSansLight.woff2?6f6c89c1ed0340c4dbe1444ee8ec19fb) format("woff2"), url(/fonts/OpenSansLight.woff?1f9f3c83494adb2c0f837468c26bd698) format("woff"), url(/fonts/OpenSansLight.ttf?7ab44d01fe5938458458ed2499968ad3) format("truetype"), url(/images/OpenSansLight.svg?0b4042760bfbd13fc64c132e499a438a#open_sanslight) format("svg");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -56,7 +56,7 @@
 @font-face {
     font-family: 'OpenSansSemiBold';
     src: url(/fonts/OpenSansSemiBold.eot?21170c7f9e9ea8ab96e57d7d5c8c7410);
-    src: url(/fonts/OpenSansSemiBold.eot?21170c7f9e9ea8ab96e57d7d5c8c7410?#iefix) format("embedded-opentype"), url(/fonts/OpenSansSemiBold.woff2?1549a7c268d698d8a793bee811741e75) format("woff2"), url(/fonts/OpenSansSemiBold.woff?9faba23bd2c132b380056ea673e1b1fe) format("woff"), url(/fonts/OpenSansSemiBold.ttf?8a9d6503b8045d018c490668a23ffe99) format("truetype"), url(/images/OpenSansSemiBold.svg?21fe56e0abaeaa517d09b2fbc5c11f50#open_sanssemibold) format("svg");
+    src: url(/fonts/OpenSansSemiBold.eot?21170c7f9e9ea8ab96e57d7d5c8c7410?#iefix) format("embedded-opentype"), url(/fonts/OpenSansSemiBold.woff2?1549a7c268d698d8a793bee811741e75) format("woff2"), url(/fonts/OpenSansSemiBold.woff?9faba23bd2c132b380056ea673e1b1fe) format("woff"), url(/fonts/OpenSansSemiBold.ttf?8a9d6503b8045d018c490668a23ffe99) format("truetype"), url(/images/OpenSansSemiBold.svg?248dec39cf8032529c2caccd65bf2978#open_sanssemibold) format("svg");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -308,7 +308,6 @@ abbr[title] {
   border-bottom: none;
   text-decoration: underline;
   -webkit-text-decoration: underline dotted;
-  -moz-text-decoration: underline dotted;
   text-decoration: underline dotted;
 }
 
@@ -4074,6 +4073,7 @@ select[multiple].input-lg {
   border-radius: 4px;
   -webkit-user-select: none;
   -moz-user-select: none;
+  -ms-user-select: none;
   user-select: none;
 }
 
@@ -6469,6 +6469,15 @@ a.thumbnail.active {
 .alert-danger .alert-link {
   color: #843534;
 }
+
+@-webkit-keyframes progress-bar-stripes {
+  from {
+    background-position: 40px 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
 @keyframes progress-bar-stripes {
   from {
     background-position: 40px 0;
@@ -6507,6 +6516,7 @@ a.thumbnail.active {
 
 .progress.active .progress-bar,
 .progress-bar.active {
+  -webkit-animation: progress-bar-stripes 2s linear infinite;
   animation: progress-bar-stripes 2s linear infinite;
 }
 
@@ -7776,6 +7786,7 @@ button.close {
 @media all and (transform-3d), (-webkit-transform-3d) {
   .carousel-inner > .item {
     transition: transform 0.6s ease-in-out;
+    -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     perspective: 1000px;
   }
@@ -8089,6 +8100,10 @@ button.close {
 
 .affix {
   position: fixed;
+}
+
+@-ms-viewport {
+  width: device-width;
 }
 .visible-xs,
 .visible-sm,
@@ -8680,7 +8695,8 @@ td.visible-print {
   background-color: #2E2E2E;
   font-weight: bold;
   border-radius: 15px;
-  animation: toastAnimation 7s forwards;
+  -webkit-animation: toastAnimation 7s forwards;
+          animation: toastAnimation 7s forwards;
 }
 @media (max-width: 576px) {
   .js-toast-msg {
@@ -8698,6 +8714,25 @@ td.visible-print {
 }
 .js-toast-msg.warning {
   background-color: #ffcc00;
+}
+
+@-webkit-keyframes toastAnimation {
+  0% {
+    opacity: 0.5;
+    transform: translateY(-100%);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(5%);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
 }
 
 @keyframes toastAnimation {

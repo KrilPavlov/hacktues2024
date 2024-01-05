@@ -10,6 +10,7 @@
     <input type="hidden" id="controller_city_id" value="{{$order->shipping->city_id}}">
     <input type="hidden" id="controller_city_name" value="{{$order->shipping->city}}">
     <input type="hidden" id="controller_post_code" value="{{$order->shipping->zip}}">
+    <input type="hidden" id="controller_address" value="{{$order->shipping->address}}">
     <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId()}}">
     @endif
 
@@ -72,17 +73,13 @@
         <div v-if="delivery_method =='address'" class="row gap-5 mb-10">
             <div class="col mb-5">
                 <label for="street" class="form-label">Улица &ast;</label>
-                <select class="form-select form-select-solid" id="street" v-model="street" name="street" data-placeholder="Избери улица..." data-ajax-speedy="{{ route('speedy.streets') }}" data-ajax-econt="{{ route('econt.streets') }}">
-                    @if($order->shipping && !$order->shipping->office)
-                    <option value="{{ $order->shipping->address }}" selected="selected">{{ $order->shipping->address }}</option>
-                    @endif
-                </select>
+                <input class="form-select form-select-solid" type="text" name="address" v-model="street">
             </div>
 
-            <div class="col">
+<!--            <div class="col">
                 <label for="street_number" class="form-label">Номер &ast;</label>
                 <input class="form-control" style="width: 30%;" type="number" name="street_number">
-            </div>
+            </div>-->
 
 
         </div>

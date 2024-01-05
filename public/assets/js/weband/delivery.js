@@ -126,7 +126,6 @@ new Vue({
       const email = $('#email').val();
       const phone = $('#phone').val();
       $.ajax({
-        _token: '{{ csrf_token() }}',
         url: url,
         type: 'POST',
         data: {
@@ -550,6 +549,7 @@ new Vue({
         this.selected_city = parseInt($('#controller_city_id').val());
         this.city_name = $('#controller_city_name').val();
         this.post_code = $('#controller_post_code').val();
+        this.street = $('#controller_address').val();
         if (this.delivery_method == 'office') {
           this.office = parseInt($('#controller_office_id').val());
         }
