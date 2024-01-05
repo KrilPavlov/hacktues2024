@@ -275,7 +275,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('categories', AdminCategoryController::class);
     Route::delete('orders/cancell/{order}', [AdminOrderController::class, 'cancellOrder'])->name('orders.cancell');
     Route::delete('orders/remove-item/{item}', [AdminOrderController::class, 'removeItemFromOrder'])->name('orders.remove');
-    
+
     Route::get('fast_orders/create_fast_order/{fast_order}', [AdminOrderController::class, 'createFromFastOrder'])->name('fast_orders.create');
     Route::post('fast_orders/admin_note/{order}', [AdminFastOrderController::class, 'storeNote'])->name('fast_orders.admin_note');
     Route::resource('fast_orders', AdminFastOrderController::class)->except('create');
@@ -363,12 +363,12 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/products', [AdminProductController::class, 'getSelectData'])->name('products.select-data');
     Route::post('/discounts', [AdminDiscountController::class, 'getDatatable'])->name('discounts.datatable');
 
-    
+
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
     // Route::post('/speedy/streets', [SpeedyController::class, 'streets'])->name('speedy.streets');
     // Route::post('/speedy/offices', [SpeedyController::class, 'offices'])->name('speedy.offices');
     // Route::post('/speedy/delivery', [SpeedyController::class, 'calculateDelivery'])->name('speedy.delivery');
-    // 
+    //
     // Route::post('/econt/cities', [EcontController::class, 'cities'])->name('econt.cities');
     // Route::post('/econt/streets', [EcontController::class, 'streets'])->name('econt.streets');
     // Route::post('/econt/offices', [EcontController::class, 'offices'])->name('econt.offices');

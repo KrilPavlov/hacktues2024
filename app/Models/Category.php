@@ -28,6 +28,22 @@ class Category extends Model
     }
 
     /**
+     * Retrieve the model for a bound value.
+     *
+     * @param  mixed  $value
+     * @param  string|null  $field
+     * @return \Illuminate\Database\Eloquent\Model|null
+     */
+    public function resolveRouteBinding($value, $field = null)
+    {
+        if (route()->is('admin/*')) {
+            return $this->withoutGlobalScopes()->where('url', $value)->firstOrFail();
+        }
+
+        return parent::resolveRouteBinding($value, $field);
+    }
+
+    /**
      * Scope a query to only include published categories.
      *
      * @param  \Illuminate\Database\Eloquent\Builder  $query
