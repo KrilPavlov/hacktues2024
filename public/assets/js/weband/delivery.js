@@ -121,7 +121,7 @@ new Vue({
     },
     submitUserModal: function () {
       let app = this;
-      const url = $('#user_edit_route').val();
+      const url = $('#user_submit_route').val();
       const names = $('#names').val();
       const email = $('#email').val();
       const phone = $('#phone').val();

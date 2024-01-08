@@ -97,7 +97,7 @@
     <!--end::Card body-->
     <div class="card-footer">
         <div class="row">
-            <button type="button" class="btn btn-primary btn-sm" @click="showUserModal">Редактирай потребител</button>
+            <button type="button" class="btn btn-primary btn-sm mb-5" @click="showUserModal">Редактирай потребител</button>
             @if(!$order->getInvData())
             <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#invoice_form">
                 Добавяне на данни за фактура
@@ -207,19 +207,19 @@
                 <div class="form-group row">
                     <div class="col-lg-6">
                         <label class="col-form-label col-lg-10 col-sm-12">Име и фамилия*:</label>
-                        <input type="text" id="names" name="names" class="form-control" value="{{$order->orderUser->getFullName()}}" placeholder="Пр. Иван Иванов" required>
+                        <input type="text" id="names" name="names" class="form-control" @if($order->orderUser) value="{{$order->orderUser->getFullName()}}" @endif placeholder="Пр. Иван Иванов" required>
                         <span class="form-text text-muted">Въведете име и фамилия</span>
                     </div>
                     <div class="col-lg-6">
                         <label class="col-form-label col-lg-10 col-sm-12">Имейл:</label>
-                        <input type="email" id="email" name="email" class="form-control" value="{{$order->orderUser->email}}" required>
+                        <input type="email" id="email" name="email" class="form-control" @if($order->orderUser) value="{{$order->orderUser->email}}" @endif required>
                     </div>
                 </div>
                 <div class="form-group row">
                     <div class="col-lg-6">
                         <label class="col-form-label col-lg-10 col-sm-12">Тел. номер*:</label>
-                        <input type="text" id="phone" name="phone" class="form-control" value="{{$order->orderUser->phone}}" required>
-                        <input type="hidden" id="user_edit_route" value="{{route('admin.orders.user_edit')}}">
+                        <input type="text" id="phone" name="phone" class="form-control" @if($order->orderUser) value="{{$order->orderUser->phone}}" @endif required>
+                        <input type="hidden" id="user_submit_route" value="{{route('admin.orders.user_edit')}}">
                     </div>
                 </div>
             </div>

@@ -77,11 +77,6 @@ class OrderController extends Controller
                 'payment_method.required' => 'Не сте избрали начин на плащане'
             ]
         );
-        $order->amount = $order->getProductsTotal();
-        if ($request->free_delivery) {
-            $order->amount += floatval($request->deliver_price);
-        }
-        $order->delivery_price = $request->delivery_price;
         $orderShipping = new OrderShipping;
         $orderShipping->order = $order->id;;
         $orderShipping->city = $request->city_name;
@@ -91,14 +86,13 @@ class OrderController extends Controller
         if ($request->delivery == 'office') {
             $orderShipping->address = $request->office_name;
             $orderShipping->office = serialize(['id' => $request->courier_office, 'name' => $request->office_name]);
-        } else if($request->delivery == 'address'){
+        } else if ($request->delivery == 'address') {
             $orderShipping->office = null;
             $orderShipping->address = $request->street . ' ' . $request->street_number;
-        }
-        else{
+        } else {
             $orderShipping->office = null;
             $order->b2b_delivery_method = $request->delivery;
-            if($request->delivery == 4){
+            if ($request->delivery == 4) {
                 $orderShipping->address = $request->street . ' ' . $request->street_number;
             }
         }
@@ -114,8 +108,13 @@ class OrderController extends Controller
         $order_user->save();
 
         $order->free_delivery = $request->free_delivery ? 1 : 0;
+        if (!$order->free_delivery) {
+            $order->delivery_price = $request->delivery_price;
+        }
+        $order->delivery_price = 0;
         $order->status = 6;
         $order->save();
+        $order->updateAmount();
 
         if ($request->fast_order_id) {
             $fast_order = OrderFast::find($request->fast_order_id);
@@ -126,6 +125,12 @@ class OrderController extends Controller
         } else {
             $order_history = "Регистриране на нова поръчка.";
             $order->createEventByAdmin($order_history);
+        }
+
+        if ($request->fast_order) {
+            $fast_order = OrderFast::findOrFail($request->fast_order);
+            $fast_order->finish = 1;
+            $fast_order->save();
         }
         return redirect()->route('admin.orders.index')->with('success', 'Успешно създадена поръчка');
     }
@@ -180,8 +185,8 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
-        dd($request->all());
-        return redirect()->route('admin.orders.index')->with('success','Промените бяха запазени.');
+        //dd($request->all());
+        return redirect()->route('admin.orders.index')->with('success', 'Промените бяха запазени.');
     }
 
     public function getDatatable(Request $request)
@@ -199,7 +204,7 @@ class OrderController extends Controller
                 $query->where(function ($query) use ($request) {
                     $query->whereHas('orderUser', function ($query) use ($request) {
                         $query->where('name', 'like', '%' . $request->input('name') . '%')
-                            ->orWhere('surname', 'like', '%' . $request->input('name') . '%')
+                            //->orWhere('surname', 'like', '%' . $request->input('name') . '%')
                             ->orWhere('phone', 'like', '%' . $request->input('name') . '%');
                     })
                         ->orWhere('number', 'like', '%' . $request->input('name') . '%');
@@ -378,6 +383,8 @@ class OrderController extends Controller
         $order_item->price = $item->getFinalPrice();
         $order_item->save();
 
+        $order->updateAmount();
+
         $item = $order_item->itemRelation;
         $item->quantity -= 1;
         $order->createEventByAdmin('Добавяне на продукт');
@@ -395,21 +402,22 @@ class OrderController extends Controller
             $item->delete();
             $item_related->quantity += $quantity;
             $item_related->save();
+            $order->updateAmount();
             $order->createEventByAdmin('Премахване на продукт');
             return response()->json(['success' => true,]);
         }
         return response()->json(['success' => false,]);
     }
 
-    public function getFinalPrice(Order $order)
-    {
-        $final_price = 0;
-        $order_items = OrderItem::where('order', $order->id)->get();
-        foreach ($order_items as $item) {
-            $final_price += number_format($item->quantity * $item->price);
-        }
-        return $final_price;
-    }
+    // public function getFinalPrice(Order $order)
+    // {
+    //     $final_price = 0;
+    //     $order_items = OrderItem::where('order', $order->id)->get();
+    //     foreach ($order_items as $item) {
+    //         $final_price += number_format($item->quantity * $item->price);
+    //     }
+    //     return $final_price;
+    // }
 
     private function generateOrderNumber()
     {
@@ -528,6 +536,6 @@ class OrderController extends Controller
         $order->billing->address = $request->iaddress;
         $order->billing->save();
 
-        return redirect()->back()->with('success','Фактурата беше запазена');
+        return redirect()->back()->with('success', 'Фактурата беше запазена');
     }
 }

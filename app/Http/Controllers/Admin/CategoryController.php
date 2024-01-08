@@ -63,6 +63,8 @@ class CategoryController extends Controller
         $category->name = $request->name;
         $category->text = $request->description;
         $category->google = $request->google_id;
+        $category->image_alt = $request->image_alt;
+        $category->image_title = $request->image_title;
         $category->save();
         $this->setMarketplace($request, $category);
         if ($request->thumbnail && $request->thumbnail != null) {
@@ -141,6 +143,8 @@ class CategoryController extends Controller
         $category->name = $request->name;
         $category->text = $request->description;
         $category->google = intval($request->google_id);
+        $category->image_alt = $request->image_alt;
+        $category->image_title = $request->image_title;
         $category->save();
         $this->setMarketplace($request, $category);
         if ($request->thumbnail && $request->thumbnail != null) {

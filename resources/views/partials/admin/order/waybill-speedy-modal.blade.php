@@ -109,7 +109,7 @@
                 <div class="form-group">
                     <div class="mb-10">
                         <label for="amount" class="form-label">Наложен платеж &ast;</label>
-                        <input type="number" step="0.01" id="amount" class="form-control form-control-solid" name="amount" value="{{ $order->getSubtotal() }}">
+                        <input type="number" step="0.01" id="amount" class="form-control form-control-solid" name="amount" value="{{ $order->amount }}">
                     </div>
                 </div>
             </div>

@@ -65,6 +65,9 @@ class FastOrderController extends Controller
                 $carbonDate = Carbon::createFromTimestamp($order->date);
                 return $carbonDate->format('d/m/Y H:i');
             })
+            ->addColumn('status', function ($order) {
+                return $order->finish ? "Завършена" : "Нова";        
+            })
             ->addColumn('note', function ($order) {
                 $adminNote = $order;
                 return view('components.admin.datatables.items_list_to_add', compact('adminNote'));

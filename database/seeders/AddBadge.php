@@ -70,6 +70,7 @@ class AddBadge extends Seeder
         $status->badge = 'waiting';
         $status->name = 'Изчакване';
         $status->save();
+        
         $status = Status::findOrFail(16);
         $status->badge = 'waiting';
         $status->name = 'Не потърсена';

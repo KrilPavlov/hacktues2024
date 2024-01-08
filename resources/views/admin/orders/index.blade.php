@@ -125,6 +125,12 @@
 
         let datatable = initDatatable();
 
+        $('#search_input').on('keydown', function(e){
+            if($(this).val().length >= 3){
+                console.log($(this).val());
+                datatable.draw();
+            }
+        })
         $('#search_button').on('click', function(e) {
             e.preventDefault();
             datatable.draw();

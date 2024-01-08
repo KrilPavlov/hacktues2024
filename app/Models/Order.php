@@ -102,6 +102,11 @@ class Order extends Model
         return number_format($total, 2, '.', '');
     }
 
+    public function updateAmount(){
+        $this->amount = $this->getProductsTotal() + $this->delivery_price;
+        $this->save();
+    }
+
     public function getProductsTotalConverted()
     {
         $total = $this->getProductsTotal() / $this->rate;
@@ -148,6 +153,10 @@ class Order extends Model
         }
 
         return $this->deliveryRelation ? $this->deliveryRelation->price : 0;
+    }
+
+    public function getDeliveryPriceIfHas(){
+        return $this->amount - $this->getProductsTotal();
     }
 
     public function getB2bDeliveryName()

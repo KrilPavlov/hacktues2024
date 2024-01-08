@@ -247,7 +247,7 @@
                         <div class="cat-btn">
                             @if($category->header_icon)
                                 <div class="icon-cont">
-                                    <img src="{{ asset('Images/Categories/Icons/Small/'.$category->header_icon) }}" alt="{{ $category->name }} image">
+                                    <img src="{{ asset('Images/Categories/Icons/Small/'.$category->header_icon) }}" alt="{{ $category->image_alt }}" title="{{ $category->image_title }}">
                                 </div>
                             @endif
 

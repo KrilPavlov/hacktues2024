@@ -56,6 +56,7 @@ use App\Http\Controllers\Admin\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\HomeController as AdminHomeController;
 use App\Http\Controllers\DropzoneImageController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\CategoryTypeController as AdminCategoryTypeController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\DiscountController as AdminDiscountController;
 use App\Http\Controllers\Admin\FastOrderController as AdminFastOrderController;
@@ -273,6 +274,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('products', AdminProductController::class);
 
     Route::resource('categories', AdminCategoryController::class);
+    Route::resource('category_types', AdminCategoryTypeController::class);
     Route::delete('orders/cancell/{order}', [AdminOrderController::class, 'cancellOrder'])->name('orders.cancell');
     Route::delete('orders/remove-item/{item}', [AdminOrderController::class, 'removeItemFromOrder'])->name('orders.remove');
 
@@ -357,6 +359,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/fast_orders/datatable', [AdminFastOrderController::class, 'getDatatable'])->name('fast_orders.datatable');
     Route::post('/products/datatable', [AdminProductController::class, 'getDatatable'])->name('products.datatable');
     Route::post('/categories/datatable', [AdminCategoryController::class, 'getDatatable'])->name('categories.datatable');
+    Route::post('/category_types/datatable', [AdminCategoryTypeController::class, 'getDatatable'])->name('category_types.datatable');
     Route::post('/banners', [AdminBannerController::class, 'getDatatable'])->name('banners.datatable');
     Route::post('/sliders', [AdminSliderController::class, 'getDatatable'])->name('sliders.datatable');
     Route::post('/product-sliders', [AdminProductSliderController::class, 'getDatatable'])->name('product-sliders.datatable');

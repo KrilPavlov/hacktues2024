@@ -186,7 +186,7 @@
     <!--end::Main column-->
     <div class="d-flex justify-content-end">
         <a href="javascript:history.back()" class="btn btn-light me-5">Откажи</a>
-        <button type="submit" class="btn btn-primary">Запази</button>
+        <button type="submit" class="btn btn-primary">Редактирай</button>
     </div>
 </form>
 
