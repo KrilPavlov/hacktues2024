@@ -34,9 +34,9 @@ $(document).ready(function () {
       }]
     });
   }
-  var datatable = fill_datatable();
 
-  // Search at the press of a button
+  var datatable = fill_datatable(); // Search at the press of a button
+
   $('#search_button').on('click', function (e) {
     e.preventDefault();
     $('#banners_datatable').DataTable().destroy();
@@ -61,9 +61,8 @@ $(document).ready(function () {
       selected: true
     }).count();
     console.log(count);
-  });
+  }); // Resource delete
 
-  // Resource delete
   datatable.on('click', '.delete-resource', function (event) {
     event.preventDefault();
     var delete_route = $(this).data('delete-route');

@@ -2844,6 +2844,7 @@ table tr td a:hover em {
 }
 
 #addresend {
+  width: -webkit-fit-content;
   width: -moz-fit-content;
   width: fit-content;
 }

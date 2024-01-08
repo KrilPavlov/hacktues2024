@@ -11,9 +11,8 @@ $.ajaxSetup({
   headers: {
     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
   }
-});
+}); // Countdown Timer
 
-// Countdown Timer
 $(document).ready(function () {
   if ($('#count-down-timer')) {
     var countdownTo = $('#count-down-timer').data('date');
@@ -24,34 +23,39 @@ $(document).ready(function () {
   var header = $('header');
   var headerHight = header.css('height');
   $("main").css("padding-top", headerHight);
+
   if ($(window).width() < 567) {
     var mb = '12rem';
     $(".price-details.dynamic").css("margin-bottom", mb);
     $(".primary-btn.dynamic").css("bottom", headerHight);
   }
+
   if ($('.form-group input').val() != "") {
     $('.form-group input').addClass("has-content");
   } else {
     $('.form-group input').removeClass("has-content");
   }
+
   $('#brand').on('change', function () {
     if ($('#brand').val() != "") {
       $('.select-container').removeClass("disabled");
     }
   });
+
   if ($('textarea').val() != "") {
     $('textarea').addClass("has-content");
   } else {
     $('textarea').removeClass("has-content");
   }
+
   if ($("#borica-form").length) {
     $("#borica-form").submit();
   }
+
   $(function () {
     $('.lazy').Lazy();
-  });
+  }); // Form
 
-  // Form
   $(".search-input input").keyup(function () {
     if ($(this).val() != "") {
       $('.autocomplete').addClass('show');
@@ -60,18 +64,16 @@ $(document).ready(function () {
       $('.autocomplete').removeClass('show');
       $('.search-input .search').removeClass('active');
     }
-  });
+  }); // Input labels
 
-  // Input labels
   $(".form-group input, textarea").focusout(function () {
     if ($(this).val() != "") {
       $(this).addClass("has-content");
     } else {
       $(this).removeClass("has-content");
     }
-  });
+  }); // Toggle classes
 
-  // Toggle classes
   $(".basket-btn").on("click", function () {
     $(".basket").toggleClass('show');
   });
@@ -112,9 +114,8 @@ $(document).ready(function () {
   });
   $("#scount").on("click", function () {
     $("#content.content").toggleClass('active');
-  });
+  }); // Aside filters listing page
 
-  // Aside filters listing page
   $("#morecatdesc").on("click", function () {
     $(".categorydescription").toggleClass('cut');
     $('.hide-mes').toggleClass('hide');
@@ -144,17 +145,15 @@ $(document).ready(function () {
     $('ul.height.filter').toggleClass('sh');
     $('.hide-f-f').toggleClass('hide');
     $('.show-f-f').toggleClass('show');
-  });
+  }); // Dynamic filters
 
-  // Dynamic filters
   $(".height.filter").each(function () {
     if ($(this).height() > 250) {
       $(this).addClass('cut');
     } else {
       $(this).next().toggleClass('hide');
     }
-  });
-  // Dynamic filters
+  }); // Dynamic filters
 
   if ($('#manu-cat').children().length < 10) {
     $('#manu-cat').addClass('fixed-height');
@@ -162,28 +161,31 @@ $(document).ready(function () {
   } else {
     $('#manu-cat').removeClass('fixed-height');
   }
+
   if ($('#cat-h').children().length < 10) {
     $('#cat-h').addClass('fixed-height');
     $('#morecategories.cat').addClass('hide-btn');
   } else {
     $('#cat-h').removeClass('fixed-height');
   }
+
   if ($('#brand-cat').children().length < 10) {
     $('#brand-cat').addClass('fixed-height');
     $('#morebrands.cat').addClass('hide-btn');
   } else {
     $('#brand-cat').removeClass('fixed-height');
-  }
+  } // Filter on mobile
 
-  // Filter on mobile
+
   $("a.filters").on("click", function () {
     $('aside#filters').toggleClass('show');
   });
+
   function sendAddres() {
     document.getElementById('add-address-form').submit();
-  }
+  } // Profile address edit
 
-  // Profile address edit
+
   $("input[name=type]").change(function () {
     1 == $("input[name=type]:checked").val() ? $("#company, #vat").show() : $("#company, #vat").hide();
   });
@@ -192,10 +194,11 @@ $(document).ready(function () {
       height: "toggle"
     }) : sendAddres();
   });
+
   if ($("a.remove").length > 0) {
     $(document).on("click", "a.remove", function () {
       var a = $(this).attr("rev"),
-        b = $(this).attr("rel");
+          b = $(this).attr("rel");
       swal({
         title: "\u0421\u0438\u0433\u0443\u0440\u043D\u0438 \u043B\u0438 \u0441\u0442\u0435?",
         text: "\u041D\u044F\u043C\u0430 \u0434\u0430 \u043C\u043E\u0436\u0435 \u0434\u0430 \u0433\u043E \u0432\u044A\u0437\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 \u0441\u043B\u0435\u0434 \u0438\u0437\u0442\u0440\u0438\u0432\u0430\u043D\u0435\u0442\u043E!",
@@ -239,15 +242,16 @@ $(document).ready(function () {
       });
     });
   }
+
   function sendSms() {
     var a = false,
-      b = $("#call").attr("dir"),
-      c = $("#person").val(),
-      d = $("#sms").val(),
-      e = Array(),
-      f = $('#fast_email').val(),
-      g = $('#fast_address').val(),
-      quantity = $('#fast_quantity').val();
+        b = $("#call").attr("dir"),
+        c = $("#person").val(),
+        d = $("#sms").val(),
+        e = Array(),
+        f = $('#fast_email').val(),
+        g = $('#fast_address').val(),
+        quantity = $('#fast_quantity').val();
     $("#color").length > 0 && e.push($("#color").val()), $("input.types").length > 0 && $("input.types").each(function () {
       e.push($(this).val());
     }), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#person").addClass("error")) : $("#person").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#sms").addClass("error")) : $("#sms").removeClass("error"), "" === f || null === f || void 0 === f || "undefined" === f ? (a = !0, $("#fast_email").addClass("error")) : $("#fast_email").removeClass("error"), "" === g || null === g || void 0 === g || "undefined" === g ? (a = !0, $("#fast_address").addClass("error")) : $("#fast_address").removeClass("error"), a ? $("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#smsresult").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), quantity == null || quantity == '' || quantity < 1 ? $("#fast_quantity").addClass("error") : $("#fast_quantity").removeClass("error"), $.ajax({
@@ -274,9 +278,9 @@ $(document).ready(function () {
         } else {
           $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error");
           toastMsg('error', errorIcon, 'Възникна грешка, моля опитайте отново');
-        }
+        } // Close popup 
 
-        // Close popup 
+
         $.fancybox.close();
         setTimeout(function () {
           return detachToast();
@@ -292,28 +296,32 @@ $(document).ready(function () {
         }, 10000);
       }
     }));
-  }
-
-  // Toast notification for successful, error or warning msg
+  } // Toast notification for successful, error or warning msg
   // classState options are -> success, error, warning
+
+
   function toastMsg(classState, icon, msg) {
     var $toast = $("<div class=\"js-toast-msg ".concat(classState, "\">").concat(icon, " ").concat(msg, "</div>"));
     var $header = $('header');
     $header.append($toast);
   }
+
   function detachToast() {
     $('.js-toast-msg').detach();
   }
+
   if ($("#call").length > 0) {
     $(document).on("click", "#call", function () {
       var a = !1;
+
       if ($("#color").length > 0) {
         var b = $("#color").val();
         "" == b || null == b || void 0 == b || "undefined" == b || 0 == b || "0" == b ? (a = !0, $("#cresult").css("color", "#c30027")) : $("#cresult").css("color", "#000000");
       }
+
       $("input.types").length > 0 && $("input.types").each(function () {
         var b = "#name" + $(this).attr("data-id").replace("#", ""),
-          c = $(this).val();
+            c = $(this).val();
         "" == c || null == c || void 0 == c || "undefined" == c || 0 == c || "0" == c ? (a = !0, $(b).css("color", "#c30027")) : $(b).css("color", "#000000");
       }), a ? $("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043E\u0442\u0441\u0442\u0440\u0430\u043D\u0435\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.fancybox.open({
         src: "<div class=\"sms\"><div class=\"title\">\u0411\u044A\u0440\u0437\u0430 \u043F\u043E\u0440\u044A\u0447\u043A\u0430</div>\u0412\u044A\u0432\u0435\u0434\u0435\u0442\u0435 \u0432\u0430\u0448\u0438\u0442\u0435 \u0434\u0430\u043D\u043D\u0438 \u0438 \u0444\u0438\u043D\u0430\u043B\u0438\u0437\u0438\u0440\u0430\u0439\u0442\u0435 \u0441 \u0431\u0443\u0442\u043E\u043D\u0430 \u041F\u041E\u0420\u042A\u0427\u0410\u0419<br /><input type=\"text\" id=\"person\" placeholder=\"\u0412\u0430\u0448\u0435\u0442\u043E \u0438\u043C\u0435\" /><input type=\"text\" id=\"sms\" placeholder=\"\u0422\u0435\u043B\u0435\u0444\u043E\u043D \u0437\u0430 \u0432\u0440\u044A\u0437\u043A\u0430\" /><input type=\"email\" id=\"fast_email\" placeholder=\"\u0418\u043C\u0435\u0439\u043B\" /><input type=\"text\" id=\"fast_address\" placeholder=\"\u0414\u0430\u043D\u043D\u0438 \u0437\u0430 \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430\" /><input type=\"number\" id=\"fast_quantity\" placeholder=\"\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\" value=\"\" /><span id=\"smsresult\"></span><a id=\"now\" class=\"btn\">\u041F\u043E\u0440\u044A\u0447\u0430\u0439</a></div>",
@@ -328,9 +336,9 @@ $(document).ready(function () {
       });
     });
     $(document).on("click", "#now", sendSms);
-  }
+  } // Login
 
-  // Login
+
   $("a.forgot").length > 0 && $(document).on("click", "a.forgot", function () {
     $("#forgot").is(":hidden") && ($("#forgot").animate({
       height: "toggle"
@@ -358,19 +366,16 @@ $(document).ready(function () {
     });
     $(this).toggleClass('hide');
     $("a.acc-b2b").toggleClass('show');
-  });
+  }); // Social media links
 
-  // Social media links
   $(".social-link").length > 0 && $(".social-link").click(function () {
     return window.open($(this).data("link"), "_blank"), !1;
-  });
+  }); // FAQ
 
-  // FAQ
   $("a.question").length > 0 && $(document).on("click", "a.question", function () {
     $(this).hasClass("active") ? $(this).removeClass("active").next().slideUp("normal") : $(this).addClass("active").next().slideDown("normal");
-  });
+  }); // hamburger menu
 
-  // hamburger menu
   var menuBtn = document.querySelector('.menu-btn');
   var menuOpen = false;
   menuBtn.addEventListener('click', function () {
@@ -381,25 +386,26 @@ $(document).ready(function () {
       menuBtn.classList.remove('open');
       menuOpen = false;
     }
-  });
-  // Dynamic margin
+  }); // Dynamic margin
+
   var container = $('.container');
   var containerMargin = container.css('margin-left');
   $(".slogan-cont").css("left", containerMargin);
   $('.slider').ready(function () {
     $(".hero .slick-dots").css("left", containerMargin);
-  });
+  }); // Close modal
 
-  // Close modal
   $(document).on('click', 'body', function (e) {
     if ($(e.target).closest('.basket, .basket-btn-m, .basket-btn').length === 0) {
       if ($(".basket").hasClass('show')) {
         $(".basket").removeClass('show');
+
         if ($(window).width() < 767) {
           $('body').toggleClass('open-dropdown-m');
         }
       }
     }
+
     if ($(e.target).closest('.autocomplete, .search-input').length === 0) {
       if ($(".autocomplete").hasClass('show')) {
         $(".autocomplete").removeClass('show');
@@ -412,9 +418,8 @@ $(document).ready(function () {
         $(".loggedin").removeClass('show');
       }
     }
-  });
+  }); //   Form
 
-  //   Form
   $("select, input").change(function () {
     if ($(this).val() != "") {
       $(this).parent().addClass('has-content');
@@ -436,9 +441,8 @@ $(document).ready(function () {
     if ($("#theme").length > 0) {
       $(".slct").removeClass("hide");
     }
-  });
+  }); // Contact form - theme select
 
-  // Contact form - theme select
   $("#theme").on("change", function () {
     $("#subject").html('');
     $("#other").addClass("hide");
@@ -485,17 +489,15 @@ $(document).ready(function () {
   });
   $("#subject").length > 0 && $(document).on("change", "#subject", function () {
     "other" === $(this).val() ? $("#other").removeClass("hide") : $("#other").addClass("hide");
-  });
+  }); // Tabs
 
-  // Tabs
   if ($(".tabs").length > 0) {
     var b = $(".content").length > 0 ? $(".content:first").attr("data-id") : "";
     b.length > 0 ? $("#lastab").length > 0 ? actualWidth > 800 && $("#tabtn" + b).addClass("select") : $("#tabtn" + b).addClass("select") : $("#lastab").length > 0 ? actualWidth > 800 && $(".tabs a:first").addClass("select") : $(".tabs a:first").addClass("select"), $("#lastab").length > 0 ? actualWidth > 800 && $(".content:first").show() : $(".content:first").show(), $(".tabs a").click(function () {
       return $(".tabs a").removeClass("select"), $(".content").hide(), $(this).addClass("select"), $($(this).attr("href")).fadeIn(), !1;
     });
-  }
+  } //   Slider
 
-  //   Slider
 
   var slider_arrows = true;
   var pagination = true;
@@ -503,6 +505,7 @@ $(document).ready(function () {
   var pause_on_hover = false;
   var slider_timeout = 2000;
   var slider_slide_speed = 400;
+
   if ($('#hero-slider').length != 0) {
     slider_arrows = $('#hero-slider').data('arrows') ? true : false;
     pagination = $('#hero-slider').data('pagination') ? true : false;
@@ -511,6 +514,7 @@ $(document).ready(function () {
     slider_timeout = $('#hero-slider').data('timeout');
     slider_slide_speed = $('#hero-slider').data('slide-speed');
   }
+
   $('.slider').slick({
     slidesToShow: 1,
     slidesToScroll: 1,
@@ -602,39 +606,49 @@ $(document).ready(function () {
       }
     }]
   });
+
   if ($("#lsend").length > 0) {
     $(document).on("click", "#lsend", sendLogin);
     $("#user, #pass").keypress(function (a) {
       13 == a.which && sendLogin();
     });
   }
+
   if ($("#lsend-b2b").length > 0) {
     $(document).on("click", "#lsend-b2b", sendLoginB2b);
     $("#b2b-user, #b2b-pass").keypress(function (a) {
       13 == a.which && sendLoginB2b();
     });
   }
+
   if ($("#psend").length > 0) {
     $(document).on("click", "#psend", sendPassword);
   }
+
   if ($("#psend-b2b").length > 0) {
     $(document).on("click", "#psend-b2b", sendPasswordb2b);
   }
+
   if ($("div.sigin.b2b a.button").length > 0) {
     $(document).on("click", "div.sigin.b2b a.button.acc-b2b", sendRegistrationb2b);
     $("#name, #mail, #phone, #password, #again").keypress(function (a) {
       13 == a.which && sendRegistrationb2b();
     });
   }
+
   if ($("div.sigin a.button").length > 0) {
     $(document).on("click", "div.sigin a.button.acc", sendRegistration);
     $("#name, #mail, #phone, #password, #again").keypress(function (a) {
       13 == a.which && sendRegistration();
     });
   }
+
   function setStars(a) {
-    for (i = 0; i <= 5; i++) i <= a ? $("#s" + i).removeClass("null").addClass("full") : $("#s" + i).removeClass("full").addClass("null");
+    for (i = 0; i <= 5; i++) {
+      i <= a ? $("#s" + i).removeClass("null").addClass("full") : $("#s" + i).removeClass("full").addClass("null");
+    }
   }
+
   if ($("#reviewsend").length > 0) {
     $("div.add em").hover(function () {
       setStars($(this).attr("dir"));
@@ -643,10 +657,11 @@ $(document).ready(function () {
     });
     $(document).on("click", "div.add em", function () {
       var a = $(this).attr("dir"),
-        b = $(this).attr("title");
+          b = $(this).attr("title");
       setStars(a), $("#reating").val(a), $("#startxt").html(b);
     });
   }
+
   if ($("a.reviews").length > 0) {
     $(document).on("click", "a.reviews", function () {
       $("html, body").animate({
@@ -659,6 +674,7 @@ $(document).ready(function () {
       });
     });
   }
+
   var siteDir = document.location.protocol + "//" + self.location.hostname + (location.port ? ":" + location.port + "/" : "/");
   var loadIcon = '<img src="' + siteDir + "Images/Icons/load.gif\" width=\"16px\" height=\"16px\"  alt=\"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043D\u0435 ...\" />";
   var sendIcon = '<img src="' + siteDir + "Images/Icons/send.gif\" width=\"16px\" height=\"16px\" alt=\"\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043D\u0435 ...\" />";
@@ -668,7 +684,7 @@ $(document).ready(function () {
   var wrongIcon = '<img src="' + siteDir + "Images/Icons/wrong.png\" width=\"32px\" height=\"32px\" alt=\"\u0413\u0440\u0435\u0448\u043A\u0430!\" />";
   $(document).on("click", "a.like", function () {
     var a = $(this).attr("rev"),
-      b = $(this).attr("data-name");
+        b = $(this).attr("data-name");
     $(this).removeClass("yes").removeClass("no").html(loadIcon);
     $.ajax({
       url: siteDir + "items/like",
@@ -704,7 +720,7 @@ $(document).ready(function () {
   });
   $(document).on("click", "a.like-b2b", function () {
     var a = $(this).attr("rev"),
-      b = $(this).attr("data-name");
+        b = $(this).attr("data-name");
     $(this).removeClass("yes").removeClass("no").html(loadIcon);
     $.ajax({
       url: siteDir + "items/like",
@@ -738,10 +754,11 @@ $(document).ready(function () {
       }
     });
   });
+
   function sendLogin() {
     var a = !1,
-      b = $("#user").val(),
-      c = $("#pass").val();
+        b = $("#user").val(),
+        c = $("#pass").val();
     "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#user").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length ? (a = !0, $("#user").addClass("error")) : $("#user").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#pass").addClass("error")) : $("#pass").removeClass("error"), a ? $("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#lresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
       url: siteDir + "login",
       type: "POST",
@@ -762,10 +779,11 @@ $(document).ready(function () {
       }
     }));
   }
+
   function sendLoginB2b() {
     var a = !1,
-      b = $("#b2b-user").val(),
-      c = $("#b2b-pass").val();
+        b = $("#b2b-user").val(),
+        c = $("#b2b-pass").val();
     "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#b2b-user").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length ? (a = !0, $("#b2b-user").addClass("error")) : $("#b2b-user").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#b2b-pass").addClass("error")) : $("#b2b-pass").removeClass("error"), a ? $("#lresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#lresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
       url: siteDir + "b2b/login",
       type: "POST",
@@ -786,6 +804,7 @@ $(document).ready(function () {
       }
     }));
   }
+
   function sendPassword() {
     "use strict";
 
@@ -804,6 +823,7 @@ $(document).ready(function () {
       }
     }));
   }
+
   function sendPasswordb2b() {
     "use strict";
 
@@ -823,16 +843,17 @@ $(document).ready(function () {
       }
     }));
   }
+
   function sendRegistration() {
     if ($("#registration").is(":hidden")) $("#registration").animate({
       height: "toggle"
     }), $(this).html("\u0421\u044A\u0437\u0434\u0430\u0439 \u0430\u043A\u0430\u0443\u043D\u0442");else {
       var a = !1,
-        b = $("#name").val(),
-        c = $("#mail").val(),
-        d = $("#phone").val(),
-        e = $("#password").val(),
-        f = $("#again").val();
+          b = $("#name").val(),
+          c = $("#mail").val(),
+          d = $("#phone").val(),
+          e = $("#password").val(),
+          f = $("#again").val();
       "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#name").addClass("error")) : $("#name").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#mail").addClass("error")) : c.indexOf("@") < 1 || c.lastIndexOf(".") < c.indexOf("@") + 2 || c.lastIndexOf(".") + 2 >= c.length ? (a = !0, $("#mail").addClass("error")) : $("#mail").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#phone").addClass("error")) : $("#phone").removeClass("error"), "" === e || null === e || void 0 === e || "undefined" === e ? (a = !0, $("#password").addClass("error")) : $("#password").removeClass("error"), "" === f || null === f || void 0 === f || "undefined" === f ? (a = !0, $("#again").addClass("error")) : $("#again").removeClass("error"), e.length > 0 && f.length > 0 && (e !== f ? (a = !0, $("#password").addClass("error"), $("#again").addClass("error")) : ($("#password").removeClass("error"), $("#again").removeClass("error"))), a ? $("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
         url: siteDir + "register",
         type: "POST",
@@ -856,6 +877,7 @@ $(document).ready(function () {
         }
       }));
     }
+
     if ($("#edit").length > 0) {
       $(document).on("click", "#edit", sendEdit);
       $("#name, #surname, #mail, #phone").keypress(function (a) {
@@ -863,16 +885,17 @@ $(document).ready(function () {
       });
     }
   }
+
   function sendRegistrationb2b() {
     if ($("#registration-b2b").is(":hidden")) $("#registration-b2b").animate({
       height: "toggle"
     }), $(this).html("\u0421\u044A\u0437\u0434\u0430\u0439 \u0430\u043A\u0430\u0443\u043D\u0442");else {
       var a = !1,
-        b = $("#name-b2b").val(),
-        c = $("#mail-b2b").val(),
-        d = $("#phone-b2b").val(),
-        e = $("#password-b2b").val(),
-        f = $("#again-b2b").val();
+          b = $("#name-b2b").val(),
+          c = $("#mail-b2b").val(),
+          d = $("#phone-b2b").val(),
+          e = $("#password-b2b").val(),
+          f = $("#again-b2b").val();
       "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#name-b2b").addClass("error")) : $("#name-b2b").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#mail-b2b").addClass("error")) : c.indexOf("@") < 1 || c.lastIndexOf(".") < c.indexOf("@") + 2 || c.lastIndexOf(".") + 2 >= c.length ? (a = !0, $("#mail-b2b").addClass("error")) : $("#mail-b2b").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#phone-b2b").addClass("error")) : $("#phone-b2b").removeClass("error"), "" === e || null === e || void 0 === e || "undefined" === e ? (a = !0, $("#password-b2b").addClass("error")) : $("#password-b2b").removeClass("error"), "" === f || null === f || void 0 === f || "undefined" === f ? (a = !0, $("#again-b2b").addClass("error")) : $("#again-b2b").removeClass("error"), e.length > 0 && f.length > 0 && (e !== f ? (a = !0, $("#password-b2b").addClass("error"), $("#again-b2b").addClass("error")) : ($("#password-b2b").removeClass("error"), $("#again-b2b").removeClass("error"))), a ? $("#sresult-b2b").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#sresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
         url: siteDir + "register",
         type: "POST",
@@ -896,6 +919,7 @@ $(document).ready(function () {
         }
       }));
     }
+
     if ($("#edit").length > 0) {
       $(document).on("click", "#edit", sendEdit);
       $("#name, #surname, #mail, #phone").keypress(function (a) {
@@ -903,14 +927,15 @@ $(document).ready(function () {
       });
     }
   }
+
   function sendEdit() {
     "use strict";
 
     var a = !1,
-      b = $("#name").val(),
-      c = $("#surname").val(),
-      d = $("#mail").val(),
-      e = $("#phone").val();
+        b = $("#name").val(),
+        c = $("#surname").val(),
+        d = $("#mail").val(),
+        e = $("#phone").val();
     "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#name").addClass("error")) : $("#name").removeClass("error"), "" === d || null === d || void 0 === d || "undefined" === d ? (a = !0, $("#mail").addClass("error")) : d.indexOf("@") < 1 || d.lastIndexOf(".") < d.indexOf("@") + 2 || d.lastIndexOf(".") + 2 >= d.length ? (a = !0, $("#mail").addClass("error")) : $("#mail").removeClass("error"), "" === e || null === e || void 0 === e || "undefined" === e ? (a = !0, $("#phone").addClass("error")) : $("#phone").removeClass("error"), a ? $("#cresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#cresult").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
       url: siteDir + "Functions/Requests/edit.php",
       type: "POST",
@@ -928,15 +953,17 @@ $(document).ready(function () {
       }
     }));
   }
+
   $("#newsletter").keypress(function (a) {
     13 === a.which && sendNewsletter();
   });
   $(document).on("click", "#nsend", sendNewsletter);
+
   function sendNewsletter() {
     "use strict";
 
     var a = !1,
-      b = $("#newsletter").val();
+        b = $("#newsletter").val();
     "" === b && null === b && void 0 === b && "undefined" === b ? (a = !0, $("#newsletter").addClass("error")) : b.indexOf("@") < 1 || b.lastIndexOf(".") < b.indexOf("@") + 2 || b.lastIndexOf(".") + 2 >= b.length ? (a = !0, $("#newsletter").addClass("error")) : $("#newsletter").removeClass("error"), a ? $("#nresults").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0435\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#nresults").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(sendIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
       url: siteDir + "newsletter",
       type: "POST",
@@ -951,34 +978,37 @@ $(document).ready(function () {
       }
     }));
   }
+
   $(document).on("click", "#csend", sendContactSend), $("#theme, #subject, #other, #name, #company, #phone, #email, #state, #city, #zip, #address").keypress(function (a) {
     13 == a.which && sendContactSend();
   });
   $("#gsend").length > 0 && ($(document).on("click", "#gsend", sendWarranty), $("#name, #company, #phone, #mail, #date, #number, #item, #codenumber, #text").keypress(function (a) {
     13 == a.which && sendWarranty();
   }));
+
   function sendContactSend() {
     var a = !1,
-      b = $("#theme").val(),
-      c = $("#subject").val(),
-      d = $("#other").val(),
-      e = $("#name").val(),
-      h = ($("#company").val(), $("#phone").val(), $("#email").val()),
-      m = ($("#state").val(), $("#city").val(), $("#zip").val(), $("#address").val(), $("#text").val());
+        b = $("#theme").val(),
+        c = $("#subject").val(),
+        d = $("#other").val(),
+        e = $("#name").val(),
+        h = ($("#company").val(), $("#phone").val(), $("#email").val()),
+        m = ($("#state").val(), $("#city").val(), $("#zip").val(), $("#address").val(), $("#text").val());
     "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#theme").parent(".slct").addClass("error")) : $("#theme").parent(".slct").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c || 0 === c || "0" === c ? (a = !0, $("#subject").parent(".slct").addClass("error")) : $("#subject").parent(".slct").removeClass("error"), "other" === c && ("" === d || null === d || void 0 === d || "undefined" === d || 0 === d || "0" === d ? (a = !0, $("#other").addClass("error")) : $("#other").removeClass("error")), "" === e || null === e || void 0 === e || "undefined" === e ? (a = !0, $("#name").addClass("error")) : $("#name").removeClass("error"), "" === h || null === h || void 0 === h || "undefined" === h ? (a = !0, $("#email").addClass("error")) : h.indexOf("@") < 1 || h.lastIndexOf(".") < h.indexOf("@") + 2 || h.lastIndexOf(".") + 2 >= h.length ? (a = !0, $("#email").addClass("error")) : $("#email").removeClass("error"), "" === m || null === m || void 0 === m || "undefined" === m ? (a = !0, $("#text").addClass("error")) : $("#text").removeClass("error"), $("#accept").is(":checked") ? $("#accept").parent(".checkbox").removeClass("error") : (a = !0, $("#accept").parent(".checkbox").addClass("error")), "" == grecaptcha.getResponse() ? (a = !0, $("#scode").css("color", "#c30027")) : $("#scode").css("color", "#222222"), a ? $("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(sendIcon + "\u041C\u043E\u043B\u044F \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $("#contactform").submit());
   }
+
   function sendWarranty() {
     var a = !1,
-      b = $("input[name=reason]:checked").val(),
-      c = $("#name").val(),
-      d = $("#company").val(),
-      e = $("#phone").val(),
-      f = $("#mail").val(),
-      g = $("#date").val(),
-      h = $("#number").val(),
-      i = $("#item").val(),
-      j = $("#codenumber").val(),
-      k = $("#text").val();
+        b = $("input[name=reason]:checked").val(),
+        c = $("#name").val(),
+        d = $("#company").val(),
+        e = $("#phone").val(),
+        f = $("#mail").val(),
+        g = $("#date").val(),
+        h = $("#number").val(),
+        i = $("#item").val(),
+        j = $("#codenumber").val(),
+        k = $("#text").val();
     "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#reason").css("color", "#c30027")) : $("#reason").css("color", "#111111"), "" === c || null === c || void 0 === c || "undefined" === c ? (a = !0, $("#name").addClass("error")) : $("#name").removeClass("error"), "" === e || null === e || void 0 === e || "undefined" === e ? (a = !0, $("#phone").addClass("error")) : $("#phone").removeClass("error"), "" === f || null === f || void 0 === f || "undefined" === f ? (a = !0, $("#mail").addClass("error")) : f.indexOf("@") < 1 || f.lastIndexOf(".") < f.indexOf("@") + 2 || f.lastIndexOf(".") + 2 >= f.length ? (a = !0, $("#mail").addClass("error")) : $("#mail").removeClass("error"), "" === g || null === g || void 0 === g || "undefined" === g ? (a = !0, $("#date").addClass("error")) : $("#date").removeClass("error"), "" === h || null === h || void 0 === h || "undefined" === h ? (a = !0, $("#number").addClass("error")) : $("#number").removeClass("error"), "" === i || null === i || void 0 === i || "undefined" === i ? (a = !0, $("#item").addClass("error")) : $("#item").removeClass("error"), "" === j || null === j || void 0 === j || "undefined" === j ? (a = !0, $("#codenumber").addClass("error")) : $("#codenumber").removeClass("error"), "" === k || null === k || void 0 === k || "undefined" === k ? (a = !0, $("#text").addClass("error")) : $("#text").removeClass("error"), $("#accept").is(":checked") ? $("#accept").parent(".checkbox").removeClass("error") : (a = !0, $("#accept").parent(".checkbox").addClass("error")), "" == grecaptcha.getResponse() ? (a = !0, $("#captcha").css("color", "#c30027")) : $("#captcha").css("color", "#222222"), a ? $("#result").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u041C\u043E\u043B\u044F, \u043A\u043E\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044A\u0437\u043D\u0438\u043A\u043D\u0430\u043B\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043A\u0438!") : ($("#result").removeClass("error").removeClass("success").removeClass("loading").addClass("loading").html(loadIcon + "\u041C\u043E\u043B\u044F, \u0438\u0437\u0447\u0430\u043A\u0430\u0439\u0442\u0435 ..."), $.ajax({
       url: siteDir + "Functions/Requests/guaranty.php",
       type: "POST",
@@ -1006,7 +1036,6 @@ $(document).ready(function () {
 $("#color").length > 0 && $(document).on("click", "div.color a", function () {
   $("#color").val($(this).attr("dir")).attr("rel", $(this).attr("rev") > 0 ? $(this).attr("rev") : 0), $("#setcolor").html($(this).attr("rel")), $("div.color a").removeClass("active"), $(this).addClass("active");
 })
-
 /*window.dataLayer = window.dataLayer || []
 gtag("js", new Date)
 gtag("config", "UA-23386526-23")
@@ -1014,24 +1043,26 @@ gtag("config", "UA-23386526-23")
   a.fbq || (e = a.fbq = function () {
     e.callMethod ? e.callMethod.apply(e, arguments) : e.queue.push(arguments)
   }, a._fbq || (a._fbq = e), e.push = e, e.loaded = !0, e.version = "2.0", e.queue = [], f = b.createElement(c), f.async = !0, f.src = d, g = b.getElementsByTagName(c)[0], g.parentNode.insertBefore(f, g))
-}*/(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+}*/
+(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
 fbq("init", "872783643158228");
 fbq("track", "PageView");
 $(document).ready(function () {
   $(".clever-link").click(function () {
     return window.open($(this).data("link"), "_blank");
-  });
+  }); // Cookies
 
-  // Cookies
   if (!$('#cookieAlert')) {
     $('main').removeClass('cookie');
   }
+
   $('#close-cookie').click(function () {
     $('#cookieAlert').removeClass('show');
     setTimeout(function () {
       var header = $('header');
       var headerHight = header.css('height');
       $("main").css("padding-top", headerHight);
+
       if ($(window).width() < 567) {
         var marginBottom = '2rem';
         $(".price-details.dynamic").css("margin-bottom", marginBottom);
@@ -1040,40 +1071,39 @@ $(document).ready(function () {
       }
     }, 300);
   });
-
   /*$('#close-cookie').click(function() {
     $('#cookieAlert').removeClass('show');
     $('main').removeClass('cookie');
   })
-    var cookieAlert = document.querySelector(".cookiealert");
+   var cookieAlert = document.querySelector(".cookiealert");
   var mainClass = document.querySelector("main.cookie");
-    var acceptMessage = document.querySelector(".acceptcookies");
-    if (!cookieAlert) {
+   var acceptMessage = document.querySelector(".acceptcookies");
+   if (!cookieAlert) {
      return;
   }
-    cookieAlert.offsetHeight; // Force browser to trigger reflow (https://stackoverflow.com/a/39451131)
-    // Show the alert if we cant find the "acceptCookies" cookie
+   cookieAlert.offsetHeight; // Force browser to trigger reflow (https://stackoverflow.com/a/39451131)
+   // Show the alert if we cant find the "acceptCookies" cookie
   if (!getMsgCookie("acceptMessage")) {
       cookieAlert.classList.add("show");
       mainClass.classList.add("cookie");
   }
-    // When clicking on the agree button, create a 1 year
+   // When clicking on the agree button, create a 1 year
   // cookie to remember user's choice and close the banner
   acceptMessage.addEventListener("click", function () {
       setMsgCookie("acceptMessage", true, 365);
       cookieAlert.classList.remove("show");
       mainClass.classList.remove("cookie");
-        // dispatch the accept event
+       // dispatch the accept event
       window.dispatchEvent(new Event("cookieAlertAccept"))
   });
-    // Cookie functions from w3schools
+   // Cookie functions from w3schools
   function setMsgCookie(cname, cvalue, exdays) {
       var d = new Date();
       d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
       var expires = "expires=" + d.toUTCString();
       document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
   }
-    function getMsgCookie(cname) {
+   function getMsgCookie(cname) {
       var name = cname + "=";
       var decodedCookie = decodeURIComponent(document.cookie);
       var ca = decodedCookie.split(';');
@@ -1089,7 +1119,6 @@ $(document).ready(function () {
       return "";
   }*/
 });
-
 $(window).scroll(function () {
   if ($(this).scrollTop() > 40) {
     $('.cookiealert').removeClass("scroll");
@@ -1097,41 +1126,35 @@ $(window).scroll(function () {
     $('.cookiealert').addClass("scroll");
   }
 });
+
 function countDownTimer(date) {
   //$( "p" ).add( "div" ).addClass( "widget" );
   var futureTime = new Date(date).getTime();
   setInterval(function () {
     // Time left between future and current time in Seconds
-    var timeLeft = Math.floor((futureTime - new Date().getTime()) / 1000);
+    var timeLeft = Math.floor((futureTime - new Date().getTime()) / 1000); // Days left = time left / Seconds per Day
 
-    // Days left = time left / Seconds per Day
-    var days = Math.floor(timeLeft / 86400);
+    var days = Math.floor(timeLeft / 86400); // 86400 seconds per Day
 
-    // 86400 seconds per Day
-    timeLeft -= days * 86400;
+    timeLeft -= days * 86400; // Hours left = time left / Seconds per Hour
 
-    // Hours left = time left / Seconds per Hour
-    var hours = Math.floor(timeLeft / 3600) % 24;
+    var hours = Math.floor(timeLeft / 3600) % 24; // 3600 seconds per Hour
 
-    // 3600 seconds per Hour
-    timeLeft -= hours * 3600;
+    timeLeft -= hours * 3600; // Minutes left = time left / Minutes per Hour
 
-    // Minutes left = time left / Minutes per Hour
-    var min = Math.floor(timeLeft / 60) % 60;
+    var min = Math.floor(timeLeft / 60) % 60; // 60 seconds per minute
 
-    // 60 seconds per minute
-    timeLeft -= min * 60;
+    timeLeft -= min * 60; // Seconds Left
 
-    // Seconds Left
     var sec = timeLeft % 60;
     $('#countdown-days').text(days);
     $('#countdown-hours').text(hours);
     $('#countdown-minutes').text(min);
     $('#countdown-seconds').text(sec);
   }, 0);
-}
+} // Countdown Timer
 
-// Countdown Timer
+
 $(document).ready(function () {
   if ($('#count-down-timer')) {
     var countdownTo = $('#count-down-timer').data('date');
@@ -1416,8 +1439,7 @@ __webpack_require__.r(__webpack_exports__);
 /******/ 				}
 /******/ 				if(fulfilled) {
 /******/ 					deferred.splice(i--, 1)
-/******/ 					var r = fn();
-/******/ 					if (r !== undefined) result = r;
+/******/ 					result = fn();
 /******/ 				}
 /******/ 			}
 /******/ 			return result;
@@ -1486,21 +1508,19 @@ __webpack_require__.r(__webpack_exports__);
 /******/ 			// add "moreModules" to the modules object,
 /******/ 			// then flag all "chunkIds" as loaded and fire callback
 /******/ 			var moduleId, chunkId, i = 0;
-/******/ 			if(chunkIds.some((id) => (installedChunks[id] !== 0))) {
-/******/ 				for(moduleId in moreModules) {
-/******/ 					if(__webpack_require__.o(moreModules, moduleId)) {
-/******/ 						__webpack_require__.m[moduleId] = moreModules[moduleId];
-/******/ 					}
+/******/ 			for(moduleId in moreModules) {
+/******/ 				if(__webpack_require__.o(moreModules, moduleId)) {
+/******/ 					__webpack_require__.m[moduleId] = moreModules[moduleId];
 /******/ 				}
-/******/ 				if(runtime) var result = runtime(__webpack_require__);
 /******/ 			}
+/******/ 			if(runtime) var result = runtime(__webpack_require__);
 /******/ 			if(parentChunkLoadingFunction) parentChunkLoadingFunction(data);
 /******/ 			for(;i < chunkIds.length; i++) {
 /******/ 				chunkId = chunkIds[i];
 /******/ 				if(__webpack_require__.o(installedChunks, chunkId) && installedChunks[chunkId]) {
 /******/ 					installedChunks[chunkId][0]();
 /******/ 				}
-/******/ 				installedChunks[chunkId] = 0;
+/******/ 				installedChunks[chunkIds[i]] = 0;
 /******/ 			}
 /******/ 			return __webpack_require__.O(result);
 /******/ 		}
