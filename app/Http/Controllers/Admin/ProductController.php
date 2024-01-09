@@ -45,7 +45,7 @@ class ProductController extends Controller
             return $query->where('name', 'like', '%' . $search . '%')->orWhere('code', 'like', '%' . $search . '%');
         })->when($request->category, function ($query, $category) {
             if ($category != 'all') {
-                $categoryModel = Category::find($category);
+                $categoryModel = Category::withoutGlobalScopes()->findOrFail($category);
                 $categoryIds = $categoryModel->children->pluck('id')->toArray();
                 $categoryIds[] = $categoryModel->id;
 
@@ -155,15 +155,13 @@ class ProductController extends Controller
         $item_warehouses = unserialize($item->warehouse);
         $item_colors = ItemType::where('item', $product->id)->where('class', 1)->get();
         $item_sizes = ItemType::where('item', $product->id)->where('class', 2)->where('value','Размер')->get();
-        // dd($item_colors);
         $item_variations = ItemType::where('item', $product->id)->where('class', 2)->where('value','!=', 'Размер')->get();
 
         return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo", "item_colors", "item_sizes", "item_variations"));
     }
 
     public function store(Request $request)
-    { 
-        // dd($request->all());    
+    {    
         $item = new Item;
         $this->itemService->store($request->all(), $item);
         $this->storeProductImages($item);
@@ -174,11 +172,9 @@ class ProductController extends Controller
 
     public function update(Request $request, $item)
     {
-        // dd($request->all());
         $item = Item::withoutGlobalScopes()->where('url', $item)->first();
         $this->storeProductImages($item);
         $this->storeProductB2bImages($item);
-        
         $this->itemService->update($request->all(), $item);
         return redirect()->route('admin.products.index')->with('success',  'Промените бяха запазени.');
     }
@@ -188,7 +184,6 @@ class ProductController extends Controller
         $item = Item::withoutGLobalScopes()->find($item);
         $item->price = $request->price;
         $item->save();
-
         return response()->json(['success' => true, 'message' => 'Цената беше редактирана']);
     }
 

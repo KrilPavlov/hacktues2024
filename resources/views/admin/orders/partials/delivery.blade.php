@@ -7,12 +7,12 @@
     <input type="hidden" id="controller_payment_method" value="{{$order->payment}}">
     <input type="hidden" id="controller_delivery_method" value="{{$delivery_method}}">
     <input type="hidden" id="controller_courier" value="{{$order->getCourierName()}}">
-    <input type="hidden" id="controller_city_id" value="{{$order->shipping->city_id}}">
-    <input type="hidden" id="controller_city_name" value="{{$order->shipping->city}}">
-    <input type="hidden" id="controller_post_code" value="{{$order->shipping->zip}}">
-    <input type="hidden" id="controller_address" value="{{$order->shipping->address}}">
-    <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId()}}">
-    <input type="hidden" id="controller_free_delivery" value="{{$order->free_delivery}}">
+    <input type="hidden" id="controller_city_id" value="{{$order->shipping->city_id ?? null}}">
+    <input type="hidden" id="controller_city_name" value="{{$order->shipping->city ?? null}}">
+    <input type="hidden" id="controller_post_code" value="{{$order->shipping->zip ?? null}}">
+    <input type="hidden" id="controller_address" value="{{$order->shipping->address ?? null}}">
+    <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId() ?? null}}">
+    <input type="hidden" id="controller_free_delivery" value="{{$order->free_delivery ?? nul}}">
     @endif
 
     <div class="card-body pt-0">
@@ -34,12 +34,12 @@
                         <option value="office">Доставка до офис на куриер</option>
                         <option value="address">Доставка до адрес с куриер</option>
                     </optgroup>
-                    <optgroup label="B2B">
-                        <option value="1">С транспорт на фирма ПАОЛО</option>
-                        <option value="2">До склад Димитровград</option>
-                        <option value="3">До склад София</option>
-                        <option value="5">До склад Пловдив</option>
-                    </optgroup>
+                    <!-- <optgroup label="B2B"> -->
+                        <!-- <option value="1">С транспорт на фирма ПАОЛО</option> -->
+                        <!-- <option value="2">До склад Димитровград</option> -->
+                        <!-- <option value="3">До склад София</option> -->
+                        <!-- <option value="5">До склад Пловдив</option> -->
+                    <!-- </optgroup> -->
                 </select>
             </div>
         </div>

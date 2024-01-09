@@ -1,4 +1,4 @@
-@if(isset($addItem, $types))
+@if(isset($addItem))
 <div class="d-flex align-items-center" data-kt-ecommerce-edit-order-filter="product" data-kt-ecommerce-edit-order-id="product_1">
     <!--begin::Thumbnail-->
     <a href="{{route('items.show', $addItem)}}" class="symbol symbol-50px">

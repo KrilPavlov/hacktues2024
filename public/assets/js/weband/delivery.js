@@ -213,7 +213,7 @@ new Vue({
             app.delivery_price = parseFloat(response.data.price);
           } else {
             console.log(response.data.message);
-            alert(response.data.message);
+            //alert(response.data.message);
           }
         })["catch"](function (err) {
           console.log(err);

@@ -119,16 +119,12 @@
                         <div class="row">
                             <div class="col mb-5">
                                 <label for="street" class="form-label">Улица &ast;</label>
-                                <select class="form-select form-select-solid" id="waybill-street" name="street" data-placeholder="Избери улица..." data-ajax-speedy="{{ route('speedy.streets') }}" data-ajax-econt="{{ route('econt.streets') }}">
+                                <input class="form-control" name="street" id="waybill-street" value="{{$order->shipping->address}}">
+                                {{-- <select class="form-select form-select-solid" id="waybill-street" name="street" data-placeholder="Избери улица..." data-ajax-speedy="{{ route('speedy.streets') }}" data-ajax-econt="{{ route('econt.streets') }}">
                                     @if($order->shipping && !$order->shipping->office)
                                     <option value="{{ $order->shipping->address }}" selected="selected">{{ $order->shipping->address }}</option>
                                     @endif
-                                </select>
-                            </div>
-
-                            <div class="col">
-                                <label for="street_number" class="form-label">Номер &ast;</label>
-                                <input class="form-control" style="width: 30%;" type="number" name="street_number" value>
+                                </select>--}}
                             </div>
                         </div>
 

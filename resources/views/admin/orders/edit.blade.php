@@ -56,7 +56,7 @@
                                     <!--begin::Selected products-->
                                     <!--begin::Total price-->
                                     <div class="text-muted fs-7">Доставка:
-                                        <span id="kt_ecommerce_edit_order_total_price">@if($order->free_delivery) Безплатна доставка @elseif($order->b2b_delivery_method) {{$order->getB2bDeliveryName}} @else @{{delivery_price}} лв. @endif</span>
+                                        <span id="kt_ecommerce_edit_order_total_price">@if($order->free_delivery) Безплатна доставка @elseif($order->b2b_delivery_method) {{$order->getB2bDeliveryName()}} @else @{{delivery_price}} лв. @endif</span>
                                     </div>
                                     <div class="text-muted fs-7"> Тегло:
                                         <span id="kt_ecommerce_edit_order_total_weight">@{{total_weight}} кг.</span>
@@ -152,25 +152,25 @@
                         <div class="row mb-5">
                             <div class="col">
                                 <label class="required form-label">Наименование на фирма</label>
-                                <input class="form-control" name="icompany" value="{{old('icompany') ?? $order->billing->company}}" />
+                                <input class="form-control" name="icompany" value="{{old('icompany') ?? ($order->billing ? $order->billing->company : '')}}" />
                             </div>
                             <div class="col">
                                 <label class="required form-label">ЕИК/ЗДДС</label>
-                                <input class="form-control" name="ivat" value="{{old('ivat') ?? $order->billing->vat}}" />
+                                <input class="form-control" name="ivat" value="{{old('ivat') ?? ($order->billing ? $order->billing->vat : '')}}" />
                             </div>
                         </div>
                         <div class="row mb-5">
                             <div class="col">
                                 <label class="required form-label">Населено място</label>
-                                <input class="form-control" name="icity" value="{{old('icity') ?? $order->billing->city}}" />
+                                <input class="form-control" name="icity" value="{{old('icity') ?? ($order->billing ? $order->billing->city : '')}}" />
                             </div>
                             <div class="col">
                                 <label class="required form-label">Пощенски код</label>
-                                <input type='text' class="form-control" name="ipost_code" value="{{old('ipost_code') ?? $order->billing->zip}}" />
+                                <input type='text' class="form-control" name="ipost_code" value="{{old('ipost_code') ?? ($order->billing ? $order->billing->zip : '')}}" />
                             </div>
                         </div>
                         <label class="required form-label">Адрес</label>
-                        <input type='text' class="form-control" name="iaddress" value="{{old('icompany_address') ?? $order->billing->address}}" />
+                        <input type='text' class="form-control" name="iaddress" value="{{old('icompany_address') ?? ($order->billing ? $order->billing->address : '')}}" />
                     </div>
 
                     <div class="modal-footer">

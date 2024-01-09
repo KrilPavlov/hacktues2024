@@ -200,7 +200,7 @@ class OrderController extends Controller
             ]
         );
 
-        $orderShipping = OrderShipping::where('order', $order->id);
+        $orderShipping = OrderShipping::where('order', $order->id)->first();
         $orderShipping->city = $request->city_name;
         $orderShipping->zip = $request->post_code;
         $orderShipping->city_id = $request->city;
@@ -219,6 +219,11 @@ class OrderController extends Controller
             }
         }
         $orderShipping->save();
+        if ($request->free_delivery) {
+            $order->free_delivery = true;
+            $order->delivery_price = 0;
+            $order->save();
+        }
         return redirect()->route('admin.orders.index')->with('success', 'Промените бяха запазени.');
     }
 
@@ -573,6 +578,9 @@ class OrderController extends Controller
     }
     public function getPdf(Order $order)
     {
-        return Storage::disk('pdfs')->download('pdfs/'.$order->file);;
+        if (Storage::disk('pdfs')->exists('pdfs/' . $order->file)) {
+            return Storage::disk('pdfs')->download('pdfs/' . $order->file);;
+        }
+        return redirect()->back()->with('error', 'Не съществува такъв файл!');
     }
 }

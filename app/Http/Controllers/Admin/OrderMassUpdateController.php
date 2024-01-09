@@ -21,6 +21,8 @@ class OrderMassUpdateController extends Controller
             if ($order) {
                 $order->status = $request->status;
                 $order->save();
+                $order_history = 'Промяна на статуса на поръчката: ' . $order->getHTMLStatus();
+                $order->createEventByAdmin($order_history);
             }
             else{
                 $all_ok = false;

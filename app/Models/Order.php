@@ -227,7 +227,7 @@ class Order extends Model
         $result = $this->getDeliveryMethod();
         if ($this->b2b_delivery_method && ($this->b2b_delivery_method == 1 || $this->b2b_delivery_method == 4)) {
             $result .= ' - '  . $this->shipping->city . ', ' . $this->shipping->zip . ', ' . $this->shipping->address;
-        } else if ($this->shipping->office) {
+        } else if ($this->shipping && $this->shipping->office) {
             $result .= ' - ' . $this->shipping->address;
         } else if ($this->deliveryRelation) {
             if ($this->shipping->office) {
@@ -413,10 +413,10 @@ class Order extends Model
     {
         $delivery = null;
         if ($this->b2b_delivery_method) {
-            if ($this->b2b_delivery_method == 1 || $this->b2b_delivery_method == 4) {
+            // if ($this->b2b_delivery_method == 1 || $this->b2b_delivery_method == 4) {
                 $delivery['key'] = $this->b2b_delivery_method;
                 $delivery['name'] = $this->getB2bDeliveryName();
-            }
+            // }
         } elseif ($this->shipping) {
             if ($this->shipping->office) {
                 $delivery['key'] = 'office';

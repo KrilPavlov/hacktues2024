@@ -38,14 +38,14 @@
                                     @endforeach
                                 </select>
                             </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-primary" type="button" id="update-items-btn">Запази</button>
+                            </div>
                             <div class="col-md-3">
                                 <button class="btn btn-danger" type="button" id="remove-mass-btn">Изтрий продукт</button>
                             </div>
                             <div class="product-list col-md-3">
 
-                            </div>
-                            <div class="col-md-2">
-                                <button class="btn btn-primary" type="button" id="update-items-btn">Запази</button>
                             </div>
                         </div>
                     </form>
