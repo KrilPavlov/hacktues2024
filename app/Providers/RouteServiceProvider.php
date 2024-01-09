@@ -51,10 +51,6 @@ class RouteServiceProvider extends ServiceProvider
                 ->namespace($this->namespace)
                 ->group(base_path('routes/web.php'));
         });
-
-        Route::bind('category', function ($value) {
-            return Category::where('url', $value)->where('published', 1)->firstOrFail();
-        });
     }
 
     /**

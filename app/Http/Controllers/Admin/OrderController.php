@@ -186,6 +186,7 @@ class OrderController extends Controller
     public function update(Request $request, Order $order)
     {
         //dd($request->all());
+
         return redirect()->route('admin.orders.index')->with('success', 'Промените бяха запазени.');
     }
 

@@ -36,7 +36,7 @@ class Category extends Model
      */
     public function resolveRouteBinding($value, $field = null)
     {
-        if (route()->is('admin/*')) {
+        if (request()->is('admin/*')) {
             return $this->withoutGlobalScopes()->where('url', $value)->firstOrFail();
         }
 
