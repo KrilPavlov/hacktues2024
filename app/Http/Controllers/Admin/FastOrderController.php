@@ -66,7 +66,7 @@ class FastOrderController extends Controller
                 return $carbonDate->format('d/m/Y H:i');
             })
             ->addColumn('status', function ($order) {
-                return $order->finish ? "Завършена" : "Нова";        
+                return $order->finish ? '<span class="badge badge-success">Приключена</span>' : '<span class="badge badge-secondary">Нова</span>';        
             })
             ->addColumn('note', function ($order) {
                 $adminNote = $order;
@@ -83,7 +83,7 @@ class FastOrderController extends Controller
                 // }
                 return view('components.admin.datatables.actions', compact("rowId", "deleteRoute", "createOrder", "addNote"));
             })
-            ->rawColumns(['action', 'item', 'note'])
+            ->rawColumns(['action', 'item', 'note', 'status'])
             ->make(true);
     }
 

@@ -84,14 +84,19 @@ class Order extends Model
 
         $file = $this->id . '.pdf';
 
-        if (Storage::disk('pdfs')->exists($file)) {
-            Storage::disk('pdfs')->delete($file);
+        if (Storage::disk('pdfs')->exists('pdfs/' . $file)) {
+            Storage::disk('pdfs')->delete('pdfs/' .$file);
         }
 
         PDF::loadView('orders.pdf', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $deliveryPrice])->save(storage_path('app/pdfs/' . $file));
 
         $this->file = $file;
         $this->save();
+    }
+
+    public function getPdf()
+    {
+        return Storage::disk('pdfs')->download('pdfs/'.$order->file);;
     }
 
     public function getProductsTotal()
@@ -102,7 +107,8 @@ class Order extends Model
         return number_format($total, 2, '.', '');
     }
 
-    public function updateAmount(){
+    public function updateAmount()
+    {
         $this->amount = $this->getProductsTotal() + $this->delivery_price;
         $this->save();
     }
@@ -155,7 +161,8 @@ class Order extends Model
         return $this->deliveryRelation ? $this->deliveryRelation->price : 0;
     }
 
-    public function getDeliveryPriceIfHas(){
+    public function getDeliveryPriceIfHas()
+    {
         return $this->amount - $this->getProductsTotal();
     }
 
@@ -220,11 +227,9 @@ class Order extends Model
         $result = $this->getDeliveryMethod();
         if ($this->b2b_delivery_method && ($this->b2b_delivery_method == 1 || $this->b2b_delivery_method == 4)) {
             $result .= ' - '  . $this->shipping->city . ', ' . $this->shipping->zip . ', ' . $this->shipping->address;
-        } 
-        else if($this->shipping->office){
-            $result .= ' - '. $this->shipping->address;
-        }
-        else if ($this->deliveryRelation) {
+        } else if ($this->shipping->office) {
+            $result .= ' - ' . $this->shipping->address;
+        } else if ($this->deliveryRelation) {
             if ($this->shipping->office) {
                 $result .= ' - ' . $this->shipping->address;
             } else {
@@ -246,10 +251,9 @@ class Order extends Model
     {
         if ($this->delivery_price > 0 && $this->payment != 1) {
             return 'SENDER';
-        }else if ($this->delivery_price > 0){
+        } else if ($this->delivery_price > 0) {
             return 'RECIPIENT';
-        }
-        else{
+        } else {
             return 'SENDER';
         }
     }
@@ -405,20 +409,19 @@ class Order extends Model
         $order_history->save();
     }
 
-    public function getDeliveryMethodKeyAndName(){
+    public function getDeliveryMethodKeyAndName()
+    {
         $delivery = null;
-        if($this->b2b_delivery_method){
-            if($this->b2b_delivery_method == 1 || $this->b2b_delivery_method == 4){
+        if ($this->b2b_delivery_method) {
+            if ($this->b2b_delivery_method == 1 || $this->b2b_delivery_method == 4) {
                 $delivery['key'] = $this->b2b_delivery_method;
                 $delivery['name'] = $this->getB2bDeliveryName();
             }
-        }
-        elseif($this->shipping){
-            if($this->shipping->office){
+        } elseif ($this->shipping) {
+            if ($this->shipping->office) {
                 $delivery['key'] = 'office';
                 $delivery['name'] = 'Доставка до офис на куриер';
-            }
-            else{
+            } else {
                 $delivery['key'] = 'address';
                 $delivery['name'] = 'Доставка до адрес с куриер';
             }
@@ -426,8 +429,9 @@ class Order extends Model
         return $delivery;
     }
 
-    public function getCourierOfficeId(){
-        if($this->shipping && $this->shipping->office){
+    public function getCourierOfficeId()
+    {
+        if ($this->shipping && $this->shipping->office) {
             return unserialize($this->shipping->office)['id'];
         }
     }

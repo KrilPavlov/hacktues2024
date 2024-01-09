@@ -18,6 +18,7 @@ use App\Models\OrderShipping;
 use App\Models\OrderUser;
 use Illuminate\Support\Facades\Auth;
 use App\Models\State;
+use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Exp;
 
 class OrderController extends Controller
@@ -88,7 +89,7 @@ class OrderController extends Controller
             $orderShipping->office = serialize(['id' => $request->courier_office, 'name' => $request->office_name]);
         } else if ($request->delivery == 'address') {
             $orderShipping->office = null;
-            $orderShipping->address = $request->street . ' ' . $request->street_number;
+            $orderShipping->address = $request->address;
         } else {
             $orderShipping->office = null;
             $order->b2b_delivery_method = $request->delivery;
@@ -108,10 +109,10 @@ class OrderController extends Controller
         $order_user->save();
 
         $order->free_delivery = $request->free_delivery ? 1 : 0;
+        $order->delivery_price = 0;
         if (!$order->free_delivery) {
             $order->delivery_price = $request->delivery_price;
         }
-        $order->delivery_price = 0;
         $order->status = 6;
         $order->save();
         $order->updateAmount();
@@ -132,6 +133,7 @@ class OrderController extends Controller
             $fast_order->finish = 1;
             $fast_order->save();
         }
+        $order->generatePdf($order->delivery);
         return redirect()->route('admin.orders.index')->with('success', 'Успешно създадена поръчка');
     }
 
@@ -186,6 +188,37 @@ class OrderController extends Controller
     public function update(Request $request, Order $order)
     {
         //dd($request->all());
+
+        $validatedData = $request->validate(
+            [
+                'delivery' => 'required',
+                'payment_method' => 'required',
+            ],
+            [
+                'delivery.required' => 'Не сте избрали начин на доставка',
+                'payment_method.required' => 'Не сте избрали начин на плащане'
+            ]
+        );
+
+        $orderShipping = OrderShipping::where('order', $order->id);
+        $orderShipping->city = $request->city_name;
+        $orderShipping->zip = $request->post_code;
+        $orderShipping->city_id = $request->city;
+        $orderShipping->courier = $request->courier;
+        if ($request->delivery == 'office') {
+            $orderShipping->address = $request->office_name;
+            $orderShipping->office = serialize(['id' => $request->courier_office, 'name' => $request->office_name]);
+        } else if ($request->delivery == 'address') {
+            $orderShipping->office = null;
+            $orderShipping->address = $request->address;
+        } else {
+            $orderShipping->office = null;
+            $order->b2b_delivery_method = $request->delivery;
+            if ($request->delivery == 4) {
+                $orderShipping->address = $request->address;
+            }
+        }
+        $orderShipping->save();
         return redirect()->route('admin.orders.index')->with('success', 'Промените бяха запазени.');
     }
 
@@ -537,5 +570,9 @@ class OrderController extends Controller
         $order->billing->save();
 
         return redirect()->back()->with('success', 'Фактурата беше запазена');
+    }
+    public function getPdf(Order $order)
+    {
+        return Storage::disk('pdfs')->download('pdfs/'.$order->file);;
     }
 }

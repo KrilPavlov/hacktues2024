@@ -117,9 +117,7 @@ class CheckoutController extends Controller
 
         // Default status
         $status = Status::where('type', 1)->first();
-
         DB::beginTransaction();
-
         $order = new Order;
         $order->number = $number;
         $order->date = $date;

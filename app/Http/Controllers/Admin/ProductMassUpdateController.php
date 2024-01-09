@@ -56,7 +56,7 @@ class ProductMassUpdateController extends Controller
         foreach ($products as $product) {
             $product->promo = null;
             $product->fdate = null;
-            $product->tdate = null;
+            $product->tdate = null; 
             $product->save();
         }
 

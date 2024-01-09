@@ -42,7 +42,7 @@ $(document).ready(function () {
       },
       // Make the title of the first column a checkbox
       headerCallback: function headerCallback(thead, data, start, end, display) {
-        thead.getElementsByTagName('th')[0].innerHTML = "\n                <label class=\"kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand\">\n                    <input type=\"checkbox\" value=\"\" class=\"kt-group-checkable\">\n                    <span></span>\n                </label>";
+        thead.getElementsByTagName('th')[0].innerHTML = "\n                <label class=\"kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand\">\n                    <input type=\"checkbox\" value=\"\" class=\"form-check-input kt-group-checkable\">\n                    <span></span>\n                </label>";
       },
       dom: "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>" + "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>",
       columnDefs: [// Make the first column a checkbox
@@ -51,7 +51,7 @@ $(document).ready(function () {
         orderable: false,
         width: 20,
         render: function render(data, type, full, meta) {
-          return "\n                            <label class=\"kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand\">\n                                <input type=\"checkbox\" value=\"" + data + "\" class=\"kt-checkable\">\n                                <span></span>\n                            </label>";
+          return "\n                            <label class=\"kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand\">\n                                <input type=\"checkbox\" value=\"" + data + "\" class=\"form-check-input kt-checkable\">\n                                <span></span>\n                            </label>";
         }
       }],
       columns: [{

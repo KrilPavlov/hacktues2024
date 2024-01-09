@@ -61,6 +61,8 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\DiscountController as AdminDiscountController;
 use App\Http\Controllers\Admin\FastOrderController as AdminFastOrderController;
 use App\Http\Controllers\Admin\OrderWaybillController;
+use App\Http\Controllers\Admin\OrderMassUpdateController as AdminOrderMassUpdateController;
+use App\Http\Controllers\Admin\CategoryMassUpdateController as AdminCategoryMassUpdateController;
 use App\Http\Middleware\AdminMiddleware;
 
 /*
@@ -239,6 +241,7 @@ Route::get('/tarsene/{query}', [ItemController::class, 'search'])->name('items.s
 Route::get('/tarsene/{query}/stranitsa/{page}', [ItemController::class, 'search'])->name('items.search.page');
 
 Route::post('/orders/fast', [OrderController::class, 'fast'])->name('orders.fast');
+Route::get('/orders/fast/success/{item_id}', [OrderController::class,'success'])->name('orders.fast_success');
 Route::post('/items/question/{item}', [ItemController::class, 'sendQuestion'])->name('items.send-question');
 
 Route::get('/items-xml', [ItemXmlController::class, 'index']);
@@ -288,7 +291,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('orders/status-change/{order}', [AdminOrderController::class, 'changeStatus'])->name('changeStatus');
     Route::put('orders/note/{order}', [AdminOrderController::class, 'setNote'])->name('submit_note');
     Route::put('orders/invoice/{order}', [AdminOrderController::class,'addInvoice'])->name('addInvoice');
+    Route::put('/orders-mass/remove-order', [AdminOrderMassUpdateController::class, 'removeOrder'])->name('orders-mass.remove');
+    Route::put('/orders-mass/update', [AdminOrderMassUpdateController::class, 'update'])->name('orders-mass.update');
     //Route::post('orders/waybill-store/', [AdminOrderController::class, 'waybillStore'])->name('orders.waybill-store');
+    Route::put('/categories-mass/remove', [AdminCategoryMassUpdateController::class, 'remove'])->name('categories-mass.remove');
+    Route::put('/categories-mass/update', [AdminCategoryMassUpdateController::class, 'update'])->name('categories-mass.update');
+    Route::put('/categories-mass/remove-promo', [AdminCategoryMassUpdateController::class, 'promoRemove'])->name('categories-mass.promo-remove');
 
     Route::resource('discounts', AdminDiscountController::class);
     Route::resource('banners', AdminBannerController::class);
@@ -303,6 +311,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/orders/{order}/waybill-delete', [OrderWaybillController::class, 'destroy'])->name('label_delete');
     Route::post('/orders/store/{order}', [AdminOrderController::class, 'store'])->name('orders.store');
     Route::resource('orders', AdminOrderController::class)->except('cancell', 'store');
+
+    Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('orders.pdf');
 
 });
 

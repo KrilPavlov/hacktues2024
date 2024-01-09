@@ -31,7 +31,7 @@ class ProfileOrderController extends Controller
         return view('auth.purchase', compact("order"));
     }
 
-    public function downloadPdf(Order $order)
+    public function downloadPdf(Order $order) 
     {
         if (Auth::check() && $order->user != Auth::id()) {
             abort(403);

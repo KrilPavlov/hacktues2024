@@ -48,21 +48,32 @@ new Vue({
       }
     },
     delivery_method: function (newv, oldv) {
-      this.destroyCitySelect()
-      this.destroyCourier()
+      this.destroyCitySelect();
     },
     delivery_price: function (newv, oldv) {
-      this.final_price = parseFloat(this.total_price) + parseFloat(this.delivery_price);
+      this.final_price = parseFloat(this.total_price);
+      if (!this.free_delivery) {
+        this.final_price += parseFloat(this.delivery_price);
+      }
     },
     total_price: function (newv, oldv) {
-      this.final_price = parseFloat(this.total_price + this.delivery_price).toFixed(2);
+      this.final_price = parseFloat(this.total_price).toFixed(2);
+      if (!this.free_delivery) {
+        this.final_price += parseFloat(this.delivery_price);
+      }
     },
     final_price: function (newv, oldv) {
       this.final_price = parseFloat(this.final_price).toFixed(2);
     },
+
     courier: function (newv, oldv) {
-      this.destroyCitySelect();
-      this.getCourierCities();
+      // this.destroyCitySelect();
+      // this.getCourierCities();
+      if(this.delivery_method == 'office'){
+        this.getOffice();
+      } else if(this.delivery_method == 'address'){
+        this.getCourierCities();
+      }
     },
     payment: function (newv, oldv) {
       if (this.courier == "speedy") {
@@ -74,10 +85,9 @@ new Vue({
     },
 
     selected_city: function (newv, oldv) {
-      if (this.delivery_method == 'address') {
-        this.getStreet();
-      }
-      else {
+      this.destroyOffice();
+      //this.destroyStreet
+      if (this.delivery_method == 'office') {
         this.getOffice();
       }
     },
@@ -100,6 +110,11 @@ new Vue({
       }
     },
     free_delivery: function free_delivery(newv, oldv) {
+      if (this.free_delivery) {
+        this.final_price = parseFloat(this.total_price).toFixed(2);
+      } else {
+        this.final_price = parseFloat(this.final_price) + parseFloat(this.delivery_price);
+      }
       if (this.courier == "speedy") {
         this.calculateSpeedyDelivery();
       }
@@ -155,7 +170,6 @@ new Vue({
       const route = event.currentTarget.getAttribute('data-route');
       const qty = event.currentTarget.value;
       const itemId = event.currentTarget.dataset.itemId;
-      console.log(qty);
       $.ajax({
         url: route,
         type: 'POST',
@@ -384,12 +398,29 @@ new Vue({
         })
 
     },
-
-
+    // destroyStreet: function () {
+    //   if ($('select#street').hasClass("form-select")) {
+    //     this.street = null;
+    //     $('select#street').select2('destroy');
+    //     $('select#street').val(null).trigger('change');
+    //   }
+    // },
+    destroyOffice: function () {
+      if ($('select#office').hasClass("form-select")) {
+        this.office = null;
+        this.selected_office = null;
+        this.office_code = null;
+        $('select#office').select2('destroy');
+        $('select#office').val(null).trigger('change');
+      }
+    },
     destroyCourier: function () {
       if ($('select#courier').hasClass("form-select")) {
         this.courier = null;
+        $('select#courier').select2('destroy');
         $('select#courier').val(null).trigger('change');
+        this.destroyCitySelect();
+        // this.destroyStreet();
       }
     },
     destroyCitySelect: function () {
@@ -398,53 +429,55 @@ new Vue({
         this.city_name = null
         $('select#city').select2('destroy');
         $('select#city').val(null).trigger('change');
+        this.destroyOffice();
+        // this.destroyStreet();
       }
     },
-    getStreet: function () {
-      var app = this;
-      let url = null;
-      if (this.courier == 'speedy') {
-        url = $('select#street').data('ajax-speedy')
-      } else {
-        url = $('select#street').data('ajax-econt')
-      }
+    // getStreet: function () {
+    //   var app = this;
+    //   let url = null;
+    //   if (this.courier == 'speedy') {
+    //     url = $('select#street').data('ajax-speedy')
+    //   } else {
+    //     url = $('select#street').data('ajax-econt')
+    //   }
 
-      console.log(url)
-      $('select#street').select2({
-        ajax: {
-          url: url,
-          type: "POST",
-          delay: 250,
-          data: function (params) {
-            return {
-              name: params.term,
-              siteId: app.selected_city
-            }
-          },
-          processResults: function (response) {
-            return {
-              results: response.data,
-            };
-          }
-        },
-        templateResult: function (data) {
-          // Използваме text свойството като текст в списъка
-          return data.text;
-        },
-        templateSelection: function (data, container) {
-          // Използваме text свойството като избран текст
-          return data.text;
-        },
-      })
-      $('select#street').on('select2:select', function (e) {
-        const text = e.params.data.text
-        console.log(text);
-        app.street = text;
-        //getDeliveryPrice();
-      });
-    },
+    //   console.log(url)
+    //   $('select#street').select2({
+    //     ajax: {
+    //       url: url,
+    //       type: "POST",
+    //       delay: 250,
+    //       data: function (params) {
+    //         return {
+    //           name: params.term,
+    //           siteId: app.selected_city
+    //         }
+    //       },
+    //       processResults: function (response) {
+    //         return {
+    //           results: response.data,
+    //         };
+    //       }
+    //     },
+    //     templateResult: function (data) {
+    //       // Използваме text свойството като текст в списъка
+    //       return data.text;
+    //     },
+    //     templateSelection: function (data, container) {
+    //       // Използваме text свойството като избран текст
+    //       return data.text;
+    //     },
+    //   })
+    //   $('select#street').on('select2:select', function (e) {
+    //     const text = e.params.data.text
+    //     console.log(text);
+    //     app.street = text;
+    //     //getDeliveryPrice();
+    //   });
+    // },
     getCourierCities: function () {
-      if($('#controller_city_id').val()){
+      if ($('#controller_city_id').val()) {
         this.selected_city = parseInt($('#controller_city_id').val());
       }
       let url = null;
@@ -544,6 +577,7 @@ new Vue({
     initData() {
       this.payment = $('#controller_payment_method').val();
       this.delivery_method = $('#controller_delivery_method').val();
+      this.free_delivery = $('#controller_free_delivery').val();
       if (this.delivery_method == 'office' || this.delivery_method == 'address') {
         this.courier = $('#controller_courier').val();
         this.selected_city = parseInt($('#controller_city_id').val());

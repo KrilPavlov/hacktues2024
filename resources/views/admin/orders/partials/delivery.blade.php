@@ -12,6 +12,7 @@
     <input type="hidden" id="controller_post_code" value="{{$order->shipping->zip}}">
     <input type="hidden" id="controller_address" value="{{$order->shipping->address}}">
     <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId()}}">
+    <input type="hidden" id="controller_free_delivery" value="{{$order->free_delivery}}">
     @endif
 
     <div class="card-body pt-0">
@@ -54,7 +55,7 @@
             <div class="col" v-if="courier && delivery_method == 'address'">
                 <label class="required form-label">Населено място</label>
                 <select class="form-select" v-model="selected_city" name="city" id="city" data-placeholder="Изберете населено място">
-                    <option value="{{ $order->shipping->city_id }}" selected="selected">{{ $order->shipping->city }}</option>
+                    @if($order->shipping)<option value="{{ $order->shipping->city_id }}" selected="selected">{{ $order->shipping->city }}</option> @endif
                 </select>
                 <input type="hidden" name="city_name" v-model="city_name">
                 <input type="hidden" name="post_code" v-model="post_code">
@@ -64,7 +65,7 @@
         <div class="col" v-if="delivery_method == 'office'">
             <label class="required form-label">Офис</label>
             <select class="form-select mb-2" data-placeholder="Изберете офис на куриер" name="courier_office" v-model="office" id="office">
-                <option value="{{ $order->getCourierOfficeId() }}" selected="selected">{{ $order->shipping->address }}</option>
+                @if($order->shipping) <option value="{{ $order->getCourierOfficeId() }}" selected="selected">{{ $order->shipping->address }}</option> @endif
             </select>
             <input type="hidden" name="office_name" v-model="selected_office">
         </div>
@@ -97,7 +98,7 @@
     <!--end::Order details-->
     <div class="card-footer">
         <div class="text-muted fs-7">Доставка:
-            <span id="kt_ecommerce_edit_order_total_price">@if($order->free_delivery) Безплатна доставка @elseif($order->b2b_delivery_method) {{$order->getB2bDeliveryName}} @else @{{delivery_price}} лв. @endif</span>
+            <span id="kt_ecommerce_edit_order_total_price"> @{{delivery_price}} лв.</span>
             <input type="hidden" name="delivery_price" v-model="delivery_price">
         </div>
         <div class="text-muted fs-7"> Тегло:

@@ -148,7 +148,7 @@
                         <!--end::Close-->
                     </div>
 
-                    <div class="modal-body">
+                    <div class="modal-body mb-5">
                         <div class="row mb-5">
                             <div class="col">
                                 <label class="required form-label">Наименование на фирма</label>
