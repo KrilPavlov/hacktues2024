@@ -14,7 +14,7 @@
             <table id="fast_orders_table" class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
                 <thead>
                     <tr class="fw-bolder text-muted">
-                        <th>Маркирай</th>
+                        <!-- <th>Маркирай</th> -->
                         <th>Продукт</th>
                         <th>Кол.</th>
                         <th>Данни за клинета</th>
