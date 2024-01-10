@@ -13,7 +13,7 @@ class AddColumnTypeIdToItemsType extends Migration
      */
     public function up()
     {
-        Schema::table('items_type', function (Blueprint $table) {
+        Schema::table('items_types', function (Blueprint $table) {
             $table->integer('type_id');
         });
     }
