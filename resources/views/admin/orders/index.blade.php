@@ -42,7 +42,7 @@
                                 <button class="btn btn-primary" type="button" id="update-items-btn">Запази</button>
                             </div>
                             <div class="col-md-3">
-                                <button class="btn btn-danger" type="button" id="remove-mass-btn">Изтрий продукт</button>
+                                <button class="btn btn-danger" type="button" id="remove-mass-btn">Изтрий поръчка</button>
                             </div>
                             <div class="product-list col-md-3">
 
@@ -61,6 +61,14 @@
             </div>
         </div>
         <div class="table-responsive">
+
+            <!-- <div class="d-flex justify-content-center align-items-center vh-100" style="display: none;" id="loading_spinner">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </div> -->
+            <div id="loading_spinner" style="display: none;">Зареждане...</div>
+
             <table id="orders_table" class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
                 <thead>
                     <tr class="fw-bolder text-muted">
@@ -95,15 +103,8 @@
 
         let datatable = initDatatable();
 
-        $('#search_input').on('keydown', function(e) {
-            if ($(this).val().length >= 3) {
-                $('#orders_table').DataTable().destroy();
-                datatable.draw();
-            }
-        })
         $('#search_button').on('click', function(e) {
             e.preventDefault();
-            $('#orders_table').DataTable().destroy();
             datatable.draw();
         });
 
@@ -112,6 +113,7 @@
                 "processing": true,
                 "serverSide": true,
                 "pageLength": 25,
+                "ordering": false,
                 "ajax": {
                     "url": "{{ route('data.orders.datatable') }}",
                     "type": "POST",
@@ -120,6 +122,12 @@
                         d['daterange'] = $("#kt_daterangepicker_4").val();
                         d['status'] = $('#status').val();
                     },
+                    "beforeSend": function() {
+                        $('#loading_spinner').show(); // Показване на индикатора за зареждане преди изпращане на заявката
+                    },
+                    "complete": function() {
+                        $('#loading_spinner').hide(); // Скриване на индикатора за зареждане след приключване на заявката
+                    }
                 },
                 // Selecting rows with checkboxes
                 select: {
@@ -220,8 +228,8 @@
         });
 
         //Date range picker
-        var start = "";
-        var end = "";
+        var start = moment().subtract(29, 'days');
+        var end = moment();
 
         function cb(start, end) {
             if (start != "") {
@@ -236,14 +244,13 @@
             endDate: end,
             //autoUpdateInput: false,
             ranges: {
-                "Всички": ["", ""],
+                "Всички": [moment('2020-01-01'), moment()],
                 "Днес": [moment(), moment()],
                 "Вчера": [moment().subtract(1, "days"), moment().subtract(1, "days")],
                 "Последни 7 дни": [moment().subtract(6, "days"), moment()],
                 "Последни 30 дни": [moment().subtract(29, "days"), moment()],
                 "Този месец": [moment().startOf("month"), moment().endOf("month")],
                 "Миналия месец": [moment().subtract(1, "month").startOf("month"), moment().subtract(1, "month").endOf("month")],
-
             },
             locale: {
                 format: "DD/MM/YYYY"

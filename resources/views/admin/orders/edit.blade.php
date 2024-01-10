@@ -67,7 +67,7 @@
 
                                     <!--end::Total price-->
                                 </div>
-                                <button type="button" @click="showItems" class="btn btn-light-primary btn-sm">Зареди продукти</button>
+                                <button type="button" @click="showItems" class="btn btn-light-primary btn-sm smaller-btn">Зареди продукти</button>
                                 <!--end::Input group-->
                                 <!--begin::Separator-->
                                 <div class="separator"></div>

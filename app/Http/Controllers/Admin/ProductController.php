@@ -172,6 +172,14 @@ class ProductController extends Controller
 
     }
 
+    public function destroy(Item $product){
+        if($product){
+            $product->delete();
+            return response()->json(['success' => true, 'message' => 'Успешно изтри продукта.']);
+        }
+        return response()->json(['success' => false, 'message' => 'Неуспешна операция.']);
+    }
+
     public function update(Request $request, $item)
     {
         $item = Item::withoutGlobalScopes()->where('url', $item)->first();

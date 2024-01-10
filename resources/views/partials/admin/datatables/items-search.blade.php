@@ -12,8 +12,8 @@
             </select>
         </div>
         <div class="me-5">
-            <select class="form-select form-select-solid w-250px" id="published">
-                <option value="all">Всички статуси</option>
+            <select class="form-select form-select-solid w-250px" id="published" data-control="select2" data-placeholder="Статус...">
+                <option value="all" >Всички статуси</option>
                 <option value="0">Непубликуван</option>
                 <option value="1">Публикуван</option>
             </select>

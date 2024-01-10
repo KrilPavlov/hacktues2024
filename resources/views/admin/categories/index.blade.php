@@ -145,6 +145,7 @@
                     {
                         targets: 0,
                         orderable: false,
+                        ordering: false,
                         width: 20,
                         render: function render(data, type, full, meta) {
                             return "\n                            <label class=\"kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand\">\n                                <input type=\"checkbox\" value=\"" + data + "\" class=\"form-check-input kt-checkable\">\n                                <span></span>\n                            </label>";

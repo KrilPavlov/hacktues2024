@@ -1,17 +1,16 @@
 $(document).ready(function () {
     var csrfToken = document.querySelector('meta[name="csrf-token"]').content;
-    let delivery_method = $('input[type=radio][name=delivery_method]').val();
+    let delivery_method = $('#controller_delivery_method').val();
     let total_weight = null;
     let amount = null;
     let office = $('#controller_office_id').val();
     let office_code = null;
     let selectedCity = $('#controller_city_id').val();
     let delivery_price = 0;
-    let courier = $('input[type=radio][name=courier]').val();
-    let post_code = $('#controller_post_code').val();
+    let courier = $('#controller_courier').val();
+    //let post_code = $('#controller_post_code').val();
 
     initData();
-
     function initData() {
         if (delivery_method && courier) {
 
@@ -26,24 +25,46 @@ $(document).ready(function () {
 
 
     $('input[type=radio][name=delivery_method]').change(function () {
+        delivery_method = $(this).val();
+        console.log("куриер: " + courier)
+        console.log("доставка: " + delivery_method)
         destroyCities();
+        $('#waybill-street').val(null);
         destroyOffices();
-        $('#waybill-city').hide()
-        $('#waybill-address').hide()
-        $('#waybill-office-wrapper').hide()
+        // $('#waybill-city').hide()
+        // $('#waybill-address').hide()
+        // $('#waybill-office-wrapper').hide()
 
         if (courier && delivery_method == "office") {
-            initOffices();
             $('#waybill-office-wrapper').show()
-            delivery_method = 'office';
-            address = null;
+            initOffices();
         }
         else if (courier && delivery_method == "address") {
-            initCities();
             $('#waybill-address').show()
-            $('#waybill-city').show()
-            delivery_method = 'address';
-            office = null;
+            initCities();
+        }
+    })
+
+    $('input[type=radio][name=courier]').change(function () {
+        courier = $(this).val();
+        console.log("куриер: " + courier)
+        console.log("доставка: " + delivery_method)
+        destroyCities();
+        destroyOffices();
+        if (courier == 'speedy' && delivery_method == "office") {
+            $('#waybill-office-wrapper').show()
+            initOffices();
+        } else if (courier == 'speedy' && delivery_method == "address") {
+            $('#waybill-address').show()
+            initCities();
+        }
+        else if (courier == 'econt' && delivery_method == "office") {
+            $('#waybill-office-wrapper').show()
+            initOffices();
+        }
+        else if (courier == 'econt' && delivery_method == "address") {
+            $('#waybill-address').show()
+            initCities();
         }
     })
 
@@ -52,6 +73,7 @@ $(document).ready(function () {
             $('select#waybill-office').select2('destroy');
         }
         $('select#waybill-office').val(null);
+        $('#waybill-office-wrapper').hide();
     }
 
     function destroyCities() {
@@ -59,34 +81,11 @@ $(document).ready(function () {
             $('select#waybill-city').select2('destroy');
         }
         $('select#waybill-city').val(null);
+        $('#waybill-address').hide();
+        // selectedCity = null; 
     }
 
-    $('input[type=radio][name=courier]').change(function () {
-        destroyCities();
-        destroyOffices();
-        console.log("courier: " + $(this).val())
-        console.log("method: " + delivery_method)
-        if ($(this).val() == 'speedy' && delivery_method == "office") {
-            courier = 'speedy'
-            initOffices();
-        } else if ($(this).val() == 'speedy' && delivery_method == "address") {
-            courier = 'speedy'
-            initCities();
-            $('#waybill-city').show()
-            $('#waybill-address').show()
-        }
-        else if ($(this).val() == 'econt' && delivery_method == "office") {
-            courier = 'econt'
-            
-            initOffices();
-        }
-        else if ($(this).val() == 'econt' && delivery_method == "address") {
-            courier = 'econt'
-            initCities();
-            $('#waybill-city').show()
-            $('#waybill-address').show()
-        }
-    })
+    
 
     function getSpeedyDelivery() {
 
@@ -103,7 +102,7 @@ $(document).ready(function () {
                 delivery_method: delivery_method,
                 declared_value: $('input#declared_value').val(),
                 site_id: $('select#waybill-city').val(),
-                post_code: post_code
+                // post_code: post_code
             }),
         })
             .then(response => response.json())
@@ -199,11 +198,11 @@ $(document).ready(function () {
 
     $('select#waybill-city').on('select2:select', function (e) {
         selectedCity = e.params.data.id
-        post_code = e.params.data.post_code
+        // post_code = e.params.data.post_code
         if (delivery_method == "office") {
             initOffices();
         } else {
-            initStreets();
+            //initStreets();
         }
 
     });

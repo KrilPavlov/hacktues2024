@@ -5,6 +5,7 @@ $(document).ready(function() {
         return $('#product_sliders_datatable').DataTable({
             processing: true,
             serverSide: true,
+            ordering: false,
             ajax: {
                 url: route,
                 type: 'POST',

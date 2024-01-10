@@ -14,14 +14,14 @@
     <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId() ?? null}}">
     <input type="hidden" id="controller_free_delivery" value="{{$order->free_delivery ?? nul}}">
     @endif
-
+ 
     <div class="card-body pt-0">
         <div class="row">
             <div class="col">
                 <label class="required form-label">Начин на плащане</label>
                 <select class="form-select mb-2"  name="payment_method"  v-model="payment">
                     @foreach($order->getPaymentMethodList() as $key=>$method)
-                    <option value="{{$key}}">{{$method}}</option>
+                    @if($key < 3)<option value="{{$key}}">{{$method}}</option> @endif
                     @endforeach
                 </select>
             </div>
@@ -86,8 +86,8 @@
         </div>
         <div class="fv-row flex-row-fluid ">
             <div class="form-check form-check-custom form-check-solid">
-                <input class="form-check-input" type="checkbox" name="free_delivery" v-model="free_delivery" />
-                <label class="form-check-label" for="flexCheckDefault">
+                <input id="free_delivery_checkbox" class="form-check-input" type="checkbox" name="free_delivery" v-model="free_delivery" />
+                <label for="free_delivery_checkbox" class="form-check-label" for="flexCheckDefault">
                     Безплатна доставка
                 </label>
             </div>

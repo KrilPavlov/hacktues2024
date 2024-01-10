@@ -72,13 +72,18 @@ new Vue({
     },
 
     courier: function (newv, oldv) {
-      // this.destroyCitySelect();
-      // this.getCourierCities();
-      if (this.delivery_method == 'office') {
-        this.getOffice();
-      } else if (this.delivery_method == 'address') {
-        this.getCourierCities();
-      }
+      var app = this;
+      this.destroyCitySelect();
+      this.destroyOffice();
+      this.$nextTick(() => {
+        // this.getCourierCities();
+        if (app.delivery_method == 'office') {
+          app.getOffice();
+        } else if (app.delivery_method == 'address') {
+          console.log('Get Officess');
+          app.getCourierCities();
+        }
+      })
     },
     payment: function (newv, oldv) {
       if (this.courier == "speedy") {
@@ -343,11 +348,12 @@ new Vue({
 
     getOrderItems: function () {
       const route = $('#order_items_route').val()
+      let app = this;
       axios.get(route)
         .then(response => {
-          this.items = response.data;
-          this.$nextTick(() => {
-            this.getTotalPrice();
+          app.items = response.data;
+          app.$nextTick(() => {
+            app.getTotalPrice();
           });
         })
         .catch(error => {
@@ -386,7 +392,7 @@ new Vue({
       $.ajax({
         url: route,
         type: 'DELETE',
-      })
+      }) 
         .done(function (data) {
           if (data.success) {
             app.datatable.draw()
@@ -411,16 +417,17 @@ new Vue({
     //   }
     // },
     destroyOffice: function () {
-      if ($('select#office').hasClass("form-select")) {
+      if ($('select#office').data('select2')) {
         this.office = null;
         this.selected_office = null;
         this.office_code = null;
+        this.post_code = null;
         $('select#office').select2('destroy');
         $('select#office').val(null).trigger('change');
       }
     },
     destroyCourier: function () {
-      if ($('select#courier').hasClass("form-select")) {
+      if ($('select#courier').data('select2')) {
         this.courier = null;
         $('select#courier').select2('destroy');
         $('select#courier').val(null).trigger('change');
@@ -429,14 +436,17 @@ new Vue({
       }
     },
     destroyCitySelect: function () {
-      if ($('select#city').hasClass("form-select")) {
-        this.selected_city = null
-        this.city_name = null
-        $('select#city').select2('destroy');
-        $('select#city').val(null).trigger('change');
-        this.destroyOffice();
-        // this.destroyStreet();
-      }
+      var curr = this;
+      this.$nextTick(() => {
+        if ($('select#city').data('select2')) {
+          curr.selected_city = null
+          curr.city_name = null
+          $('#controller_city_id').val(null);
+          $('select#city').select2('destroy');
+          // this.destroyOffice();
+          curr.street = null;
+        }
+      })
     },
     // getStreet: function () {
     //   var app = this;
@@ -583,17 +593,18 @@ new Vue({
       this.payment = $('#controller_payment_method').val();
       this.delivery_method = $('#controller_delivery_method').val();
       this.free_delivery = $('#controller_free_delivery').val();
+      let app = this
       this.$nextTick(() => {
-        if (this.delivery_method == 'office' || this.delivery_method == 'address') {
-          this.courier = $('#controller_courier').val();
-          this.selected_city = parseInt($('#controller_city_id').val());
-          this.city_name = $('#controller_city_name').val();
-          this.post_code = $('#controller_post_code').val();
-          this.street = $('#controller_address').val();
-          if (this.delivery_method == 'office') {
-            this.office = parseInt($('#controller_office_id').val());
+        if (app.delivery_method == 'office' || app.delivery_method == 'address') {
+          app.courier = $('#controller_courier').val();
+          app.selected_city = parseInt($('#controller_city_id').val());
+          app.city_name = $('#controller_city_name').val();
+          //this.post_code = $('#controller_post_code').val();
+          app.street = $('#controller_address').val();
+          if (app.delivery_method == 'office') {
+            app.office = parseInt($('#controller_office_id').val());
           } else {
-            console.log(this.street);
+            console.log(app.street);
           }
         }
       })

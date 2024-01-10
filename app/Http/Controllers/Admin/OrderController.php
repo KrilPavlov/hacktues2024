@@ -208,8 +208,11 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
-        dd($request->all());
+        if($order->tracking){
+            return redirect()->back()->with('error', 'Не можете да редактиране доставка, тъй като вече има създадена товарителница за нея.');
 
+        }
+ 
         $validatedData = $request->validate(
             [
                 'delivery' => 'required',
@@ -250,8 +253,7 @@ class OrderController extends Controller
 
     public function getDatatable(Request $request)
     {
-        $orders = Order::latest('id')
-            ->when($request->filled('daterange'), function ($query) use ($request) {
+        $orders = Order::when($request->filled('daterange'), function ($query) use ($request) {
                 $dates = explode(' - ', $request->daterange);
                 if ($dates[0] !== 'Invalid date' && $dates[1] !== 'Invalid date') {
                     $startDate = Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay()->timestamp;
@@ -259,21 +261,22 @@ class OrderController extends Controller
                     $query->whereBetween('date', [$startDate, $endDate]);
                 }
             })
+            ->when($request->filled('status') && $request->status != "all", function ($query) use ($request) {
+                $query->whereHas('statusRelation', function ($query) use ($request) {
+                    $query->where('id', $request->input('status'));
+                });
+            })
             ->when($request->filled('name') && mb_strlen($request->input('name')) > 2, function ($query) use ($request) {
                 $query->where(function ($query) use ($request) {
                     $query->whereHas('orderUser', function ($query) use ($request) {
                         $query->where('name', 'like', '%' . $request->input('name') . '%')
-                            //->orWhere('surname', 'like', '%' . $request->input('name') . '%')
+                            ->orWhere('surname', 'like', '%' . $request->input('name') . '%')
                             ->orWhere('phone', 'like', '%' . $request->input('name') . '%');
                     })
                         ->orWhere('number', 'like', '%' . $request->input('name') . '%');
                 });
             })
-            ->when($request->filled('status') && $request->status != "all", function ($query) use ($request) {
-                $query->whereHas('statusRelation', function ($query) use ($request) {
-                    $query->where('id', $request->input('status'));
-                });
-            });
+            ->orderByDesc('id');
 
         return DataTables::of($orders)
             ->addColumn('check', function ($order) {

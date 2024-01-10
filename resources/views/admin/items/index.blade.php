@@ -37,34 +37,32 @@
                         @csrf
                         @method('PUT')
 
-                        <div class="row mb-4">
-                            <div class="col-md-3">
+                        <div class="row mb-4 mt-5">
+                            <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="price">Фиксирана цена</label>
-                                    <input class="form-control" id="price" type="number" step="0.01" name="price">
+                                    <input class="form-control" id="price" type="number" step="0.01" name="price" placeholder="Фиксирана цена">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <input class="form-control" id="quantity" type="number" name="quantity" placeholder="Наличност">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <input class="form-control" id="promo" type="number" name="promo_percent" placeholder="Отстъпка %">
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="quantity">Наличност</label>
-                                    <input class="form-control" id="quantity" type="number" name="quantity">
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="promo">Отстъпка %</label>
-                                    <input class="form-control" id="promo" type="number" name="promo_percent">
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <label>Промоции</label>
                                 <button class="btn btn-danger" type="button" id="remove-promo-btn">Премахни промоция</button>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-danger" type="button" id="remove-mass-btn">Изтрий продукти</button>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-1">
                                 <div class="form-group">
-                                    <label for="price-change-mode"></label>
                                     <select name="price_change_mode" id="price-change-mode" class="form-control">
                                         <option value="+">+</option>
                                         <option value="-">-</option>
@@ -73,8 +71,7 @@
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="price-change-method">Метод</label>
-                                    <select name="price_change_method" id="price-change-method" class="form-control">
+                                    <select name="price_change_method" id="price-change-method" class="form-control" aria-placeholder="Метод">
                                         <option value="percent">Процент</option>
                                         <option value="amount">Цена</option>
                                     </select>
@@ -82,10 +79,13 @@
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="price-change-amount">Число</label>
-                                    <input class="form-control" id="price-change-amount" type="number" step="0.01" name="price_change_amount">
+                                    <input class="form-control" id="price-change-amount" type="number" step="0.01" name="price_change_amount" placeholder="Число">
                                 </div>
                             </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-primary" type="button" id="update-products-btn">Запази</button>
+                            </div>
+
                         </div>
 
                         <div class="product-list">
@@ -93,12 +93,17 @@
                         </div>
                     </form>
                 </div>
-                <div class="col-md-2">
-                    <button class="btn btn-primary" type="button" id="update-products-btn">Запази</button>
-                </div>
             </div>
         </div>
         <form action="{{ route('admin.products-mass.remove-promo') }}" method="POST" id="product-promo-form">
+            @csrf
+            @method('PUT')
+
+            <div class="product-list">
+
+            </div>
+        </form>
+        <form action="{{ route('admin.products-mass.remove') }}" method="POST" id="product-remove-form">
             @csrf
             @method('PUT')
 

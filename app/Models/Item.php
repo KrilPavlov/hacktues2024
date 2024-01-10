@@ -730,6 +730,6 @@ class Item extends Model
     }
 
     public function getPromodates($timestamp){
-        return date('d.m.Y', $timestamp)
+        return date('d.m.Y', $timestamp);
     }
 }

@@ -237,7 +237,7 @@ class Order extends Model
                 $result .= ' - гр. ' . $this->shipping->city . ' ' . $this->shipping->zip . ', ' . $this->shipping->address;
             }
         }
-        else{
+        else if($this->shipping){
             $result .= ' - '. $this->shipping->address;
         }
         return $result;

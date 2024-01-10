@@ -254,7 +254,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/change-password', [ChangePasswordController::class, 'editPassword'])->name('edit_password');
     Route::put('/update-password', [ChangePasswordController::class, 'changePassword'])->name('change_password');
-
+ 
     Route::get('products/url', [AdminProductController::class, 'getUrl'])->name('getSlug');
     Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
     Route::get('products/seod', [AdminProductController::class, 'generateSeoDescription'])->name('generateSeoDescription');
@@ -264,6 +264,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('products/{item:id}/quantity', [AdminProductController::class, 'updateQuantity'])->name('products.update-quantity');
     Route::put('/products-mass/update', [AdminProductMassUpdateController::class, 'update'])->name('products-mass.update');
     Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
+    Route::put('/products-mass/remove', [AdminProductMassUpdateController::class, 'remove'])->name('products-mass.remove');
     Route::post('/products/create/color', [AdminProductController::class, 'storeColor'])->name('store.color');
     Route::post('/products/media', [DropzoneImageController::class, 'store'])->name('store.dropzone');
     Route::post('/products/b2b/media', [DropzoneImageController::class, 'storeB2b'])->name('store.dropzone_b2b');

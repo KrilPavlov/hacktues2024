@@ -187,6 +187,7 @@
                 "processing": true,
                 "serverSide": true,
                 "pageLength": 25,
+                'ordering': false,
                 "ajax": {
                     "url": "{{ route('data.discounts.datatable') }}",
                     "type": "POST",
