@@ -728,4 +728,8 @@ class Item extends Model
     {
         return $this->categories->first();
     }
+
+    public function getPromodates($timestamp){
+        return date('d.m.Y', $timestamp)
+    }
 }

@@ -306,7 +306,7 @@
                                     <label class="form-label">От</label>
                                     <!--end::Label-->
                                     <!--begin::Input-->
-                                    <input type="text" name="fdate" class="form-control mb-2 datepicker" @if($item->fdate) value="{{ $item->fdate->format('d.m.Y')}}" @endif id="kt_daterangepicker_1"/>
+                                    <input type="text" name="fdate" class="form-control mb-2 datepicker" @if($item->fdate) value="{{ $item->getPromodates($item->fdate)}}" @endif id="kt_daterangepicker_1"/>
                                     <!--end::Input-->
                                 </div>
                                 <!--end::Input group-->
@@ -316,7 +316,7 @@
                                     <label class="form-label">До</label>
                                     <!--end::Label-->
                                     <!--begin::Input-->
-                                    <input type="text" name="tdate" class="form-control mb-2 datepicker" @if($item->tdate) value="{{ $item->tdate->format('d.m.Y')}}" @endif id="kt_daterangepicker_2"/>
+                                    <input type="text" name="tdate" class="form-control mb-2 datepicker" @if($item->tdate) value="{{ $item->getPromodates($item->tdate)}}" @endif id="kt_daterangepicker_2"/>
                                     <!--end::Input-->
                                 </div>
                                 <!--end::Input group-->
@@ -478,7 +478,7 @@
                             <label class="form-label">От</label>
                             <!--end::Label-->
                             <!--begin::Input-->
-                            <input type="text" name="sdate" class="form-control mb-2 datepicker" @if($item->sdate) value="{{ $item->sdate->format('d.m.Y')}}" @endif id="kt_daterangepicker_3"/>
+                            <input type="text" name="sdate" class="form-control mb-2 datepicker" @if($item->sdate) value="{{ $item->getPromodates($item->sdate)}}" @endif id="kt_daterangepicker_3"/>
                             <!--end::Input-->
                         </div>
                         <!--end::Input group-->
@@ -488,7 +488,7 @@
                             <label class="form-label">До</label>
                             <!--end::Label-->
                             <!--begin::Input-->
-                            <input type="text" name="edate" class="form-control mb-2 datepicker" @if($item->edate) value="{{ $item->edate->format('d.m.Y')}}" @endif id="kt_daterangepicker_4"/>
+                            <input type="text" name="edate" class="form-control mb-2 datepicker" @if($item->edate) value="{{ $item->getPromodates($item->edate)}}" @endif id="kt_daterangepicker_4"/>
                             <!--end::Input-->
                         </div>
                         <!--end::Input group-->

@@ -133,6 +133,7 @@ class ProductController extends Controller
 
     public function edit(Item $product)
     {
+        if($product)
         $this->deleteStorageImages("dropzone_images");
         $item = $product;
         $seo = Seo::where('type', 8)->where('value', $item->id)->first();
