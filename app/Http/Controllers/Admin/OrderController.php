@@ -78,6 +78,22 @@ class OrderController extends Controller
                 'payment_method.required' => 'Не сте избрали начин на плащане'
             ]
         );
+        if($request->icompany){
+            $validatedData = $request->validate(
+                [
+                    'ivat' => 'required|string|max:15',
+                    'icity' => 'required',
+                    'ipost_code' => 'required',
+                    'iaddress' => 'required',
+                ],
+                [
+                    'ivat.required' => 'Полето за ЕИК/ЗДДС е празно.',
+                    'icity.required' => 'Полето за град е празно (фактура).',
+                    'ipost_code.required' => 'Полето за пощенски код е празно (фактура).',
+                    'iaddress.required' => 'Полето за адрес е празно (фактура).',
+                ]
+            );
+        }
         $orderShipping = new OrderShipping;
         $orderShipping->order = $order->id;;
         $orderShipping->city = $request->city_name;
@@ -127,12 +143,6 @@ class OrderController extends Controller
             $order_history = "Регистриране на нова поръчка.";
             $order->createEventByAdmin($order_history);
         }
-
-        if ($request->fast_order) {
-            $fast_order = OrderFast::findOrFail($request->fast_order);
-            $fast_order->finish = 1;
-            $fast_order->save();
-        }
         $order->generatePdf($order->delivery);
         return redirect()->route('admin.orders.index')->with('success', 'Успешно създадена поръчка');
     }
@@ -181,6 +191,17 @@ class OrderController extends Controller
             //$states = State::all();
             $address = $fast_order->address;
             $names = $fast_order->name;
+
+            $orderBilling = new OrderBilling;
+            $orderBilling->order = $order->id;
+            $orderBilling->company = null;
+            $orderBilling->vat = null;
+            $orderBilling->state = null;
+            $orderBilling->city = null;
+            $orderBilling->zip = null;
+            $orderBilling->address = null;
+            $orderBilling->save();
+
             return view('admin.orders.create', compact('order', 'fast_order', 'address', 'names'));
         }
     }

@@ -11,8 +11,7 @@ use App\Notifications\SentOrderNotification;
 use App\Models\Order;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
-
-
+use Throwable;
 
 class OrderWaybillController extends Controller
 {
@@ -24,7 +23,7 @@ class OrderWaybillController extends Controller
 
     public function store(Request $request, Order $order)
     {
-        //dd($request->all());
+        // dd($request->all());
         if($order->tracking){
             return redirect()->back()->with('error', 'Вече има създадена товарителница за тази поръчка.');
         }
@@ -137,6 +136,17 @@ class OrderWaybillController extends Controller
 
     private function generateSpeedyWaybill($request, $order)
     {
+        // dd($request->all());
+        $office_id = null;
+        try {
+            $unserializedData = unserialize($request->office);
+            $office_id = $unserializedData['id'];
+        } catch (Throwable $e) {
+            // Обработка на грешката при десериализация
+            $office_id = $request->office;
+        }
+
+
         if ($request->has('legal_person') && $request->legal_person == 1) {
             $privatePerson = false;
         } else {
@@ -158,13 +168,12 @@ class OrderWaybillController extends Controller
         }
 
         if ($request->delivery_method == 'office') {
-            $recipient['pickupOfficeId'] = $request->office;
+            $recipient['pickupOfficeId'] = $office_id;
         } else {
             $recipientAddress = [
                 'siteId' => $request->city,
-                'streetId' => $request->street,
-                'streetNo' => $request->street_number,
-                'addressNote' => $request->address_note
+                //'streetName' => $request->street,
+                'addressNote' => $request->street
             ];
 
             $recipient['address'] = $recipientAddress;

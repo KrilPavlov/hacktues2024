@@ -47,7 +47,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($item->media as $image)
+            @foreach ($media as $image)
             <tr id="image-{{ $image->id }}">
                 <td>
                     <img src="{{ $image->getImagePath('Small') }}" width="100">

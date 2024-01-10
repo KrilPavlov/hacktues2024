@@ -156,8 +156,9 @@ class ProductController extends Controller
         $item_colors = ItemType::where('item', $product->id)->where('class', 1)->get();
         $item_sizes = ItemType::where('item', $product->id)->where('class', 2)->where('value','Размер')->get();
         $item_variations = ItemType::where('item', $product->id)->where('class', 2)->where('value','!=', 'Размер')->get();
+        $media = $product->media->sortBy('sort');
 
-        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo", "item_colors", "item_sizes", "item_variations"));
+        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo", "item_colors", "item_sizes", "item_variations", "media"));
     }
 
     public function store(Request $request)

@@ -61,27 +61,22 @@ $(document).ready(function () {
       }, {
         data: "name",
         name: "name",
-        width: 150
+
       }, {
         data: "promo",
         name: "promo",
-        width: 50
       }, {
         data: "price",
         name: "price",
-        width: 50
       }, {
         data: "promo_price",
         name: "promo_price",
-        width: 50
       }, {
         data: "quantity",
         name: "quantity",
-        width: 50
       }, {
         data: "manufacturer",
         name: "manufacturer",
-        width: 30
       }, {
         data: "actions",
         name: "actions",

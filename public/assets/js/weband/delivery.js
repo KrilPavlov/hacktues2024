@@ -49,6 +49,11 @@ new Vue({
     },
     delivery_method: function (newv, oldv) {
       this.destroyCitySelect();
+      if(this.courier){
+        this.getCourierCities();
+      }
+      this.street = null;
+      this.destroyOffice();
     },
     delivery_price: function (newv, oldv) {
       this.final_price = parseFloat(this.total_price);
@@ -241,7 +246,7 @@ new Vue({
           if (response.data.success) {
             app.delivery_price = parseFloat(response.data.price);
           } else {
-            alert(response.data.message);
+            //alert(response.data.message);
           }
         })["catch"](function (err) {
           console.log(err);
