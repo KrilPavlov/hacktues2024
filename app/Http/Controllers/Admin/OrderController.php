@@ -208,7 +208,7 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
-        //dd($request->all());
+        dd($request->all());
 
         $validatedData = $request->validate(
             [

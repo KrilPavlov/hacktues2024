@@ -229,12 +229,16 @@ class Order extends Model
             $result .= ' - '  . $this->shipping->city . ', ' . $this->shipping->zip . ', ' . $this->shipping->address;
         } else if ($this->shipping && $this->shipping->office) {
             $result .= ' - ' . $this->shipping->address;
-        } else if ($this->deliveryRelation) {
+        } 
+        else if ($this->deliveryRelation) {
             if ($this->shipping->office) {
                 $result .= ' - ' . $this->shipping->address;
             } else {
                 $result .= ' - гр. ' . $this->shipping->city . ' ' . $this->shipping->zip . ', ' . $this->shipping->address;
             }
+        }
+        else{
+            $result .= ' - '. $this->shipping->address;
         }
         return $result;
     }

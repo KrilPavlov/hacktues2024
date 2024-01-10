@@ -49,7 +49,7 @@ new Vue({
     },
     delivery_method: function (newv, oldv) {
       this.destroyCitySelect();
-      if(this.courier){
+      if (this.courier) {
         this.getCourierCities();
       }
       this.street = null;
@@ -74,9 +74,9 @@ new Vue({
     courier: function (newv, oldv) {
       // this.destroyCitySelect();
       // this.getCourierCities();
-      if(this.delivery_method == 'office'){
+      if (this.delivery_method == 'office') {
         this.getOffice();
-      } else if(this.delivery_method == 'address'){
+      } else if (this.delivery_method == 'address') {
         this.getCourierCities();
       }
     },
@@ -583,16 +583,20 @@ new Vue({
       this.payment = $('#controller_payment_method').val();
       this.delivery_method = $('#controller_delivery_method').val();
       this.free_delivery = $('#controller_free_delivery').val();
-      if (this.delivery_method == 'office' || this.delivery_method == 'address') {
-        this.courier = $('#controller_courier').val();
-        this.selected_city = parseInt($('#controller_city_id').val());
-        this.city_name = $('#controller_city_name').val();
-        this.post_code = $('#controller_post_code').val();
-        this.street = $('#controller_address').val();
-        if (this.delivery_method == 'office') {
-          this.office = parseInt($('#controller_office_id').val());
+      this.$nextTick(() => {
+        if (this.delivery_method == 'office' || this.delivery_method == 'address') {
+          this.courier = $('#controller_courier').val();
+          this.selected_city = parseInt($('#controller_city_id').val());
+          this.city_name = $('#controller_city_name').val();
+          this.post_code = $('#controller_post_code').val();
+          this.street = $('#controller_address').val();
+          if (this.delivery_method == 'office') {
+            this.office = parseInt($('#controller_office_id').val());
+          } else {
+            console.log(this.street);
+          }
         }
-      }
+      })
     }
   },
 

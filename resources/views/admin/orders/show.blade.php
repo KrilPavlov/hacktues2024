@@ -494,12 +494,6 @@
                                                 </tr>
                                                 <!--end::VAT-->
                                                 <!--begin::Shipping-->
-                                                @if($order->free_delivery)
-                                                <tr>
-                                                    <td colspan="4" class="text-end">Безплатна доставка</td>
-                                                    <td class="text-end">-{{$order->getDeliveryPrice()}} лв.</td>
-                                                </tr>
-                                                @endif
                                                 @if($order->getPromocodeName())
                                                 <tr>
                                                     <td colspan="4" class="text-end">Промокод
