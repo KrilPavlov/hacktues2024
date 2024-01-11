@@ -1,7 +1,7 @@
 <div class="card-title">
     <div class="d-flex align-items-center position-relative my-1 me-5">
         <div class="me-5">
-            <input type="text" class="form-control form-control-solid w-250px" id="search_input" placeholder="Въведете поне 3 символа">
+            <input type="text" class="form-control form-control-solid w-250px" id="search_input" placeholder="Име/телефон/поръчка">
         </div>
         <div class="me-5">
             <select class="form-select form-select-solid w-250px" id="status" data-control="select2" data-placeholder="Изберете статус" name="status">

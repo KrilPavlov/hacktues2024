@@ -9,6 +9,7 @@ $(document).ready(function () {
     return $('#banners_datatable').DataTable({
       processing: true,
       serverSide: true,
+      ordering: false,
       ajax: {
         url: route,
         type: 'POST',

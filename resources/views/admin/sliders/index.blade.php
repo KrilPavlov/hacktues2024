@@ -17,7 +17,7 @@
 
             <div class="card-body">
                 <div class="row mb-4">
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <input type="hidden" name="show_pagination" value="0">
                         <div class="form-check form-switch form-check-custom form-check-solid">
                             <input class="form-check-input" name="show_pagination" type="checkbox" value="1" id="show-pagination" {{ $sliderSettings['show_pagination'] ? 'checked' : '' }} />
@@ -26,7 +26,7 @@
                             </label>
                         </div>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <input type="hidden" name="show_navigation" value="0">
                         <div class="form-check form-switch form-check-custom form-check-solid">
                             <input class="form-check-input" name="show_navigation" type="checkbox" value="1" id="show-navigation" {{ $sliderSettings['show_navigation'] ? 'checked' : '' }} />
@@ -35,7 +35,7 @@
                             </label>
                         </div>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <input type="hidden" name="show_autoplay" value="0">
                         <div class="form-check form-switch form-check-custom form-check-solid">
                             <input class="form-check-input" name="show_autoplay" type="checkbox" value="1" id="show-auto-play" {{ $sliderSettings['show_autoplay'] ? 'checked' : '' }} />
@@ -44,12 +44,21 @@
                             </label>
                         </div>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <input type="hidden" name="pause_on_hover" value="0">
                         <div class="form-check form-switch form-check-custom form-check-solid">
                             <input class="form-check-input" name="pause_on_hover" type="checkbox" value="1" id="pause-on-hover" {{ $sliderSettings['pause_on_hover'] ? 'checked' : '' }}  />
                             <label class="form-check-label" for="pause-on-hover">
                                 Pause on Hover
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="hidden" name="new_tab" value="0">
+                        <div class="form-check form-switch form-check-custom form-check-solid">
+                            <input class="form-check-input" name="new_tab" type="checkbox" value="1" id="new-tab" @if(isset($sliderSettings['new_tab'])) {{ $sliderSettings['new_tab'] ? 'checked' : '' }} @endif />
+                            <label class="form-check-label" for="new-tab">
+                                New tab
                             </label>
                         </div>
                     </div>

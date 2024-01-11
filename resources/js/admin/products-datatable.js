@@ -6,6 +6,7 @@ $(document).ready(function () {
     $('#published').val(localStorage.getItem('admin_products_published'));
     $('#manufacturer').val(localStorage.getItem('admin_products_manufacturer'));
     $('#manufacturer').trigger('change');
+
     function fill_datatable() {
         var route = $('#products_datatable').data('load-route');
         var search = $('#search').val();
@@ -19,6 +20,7 @@ $(document).ready(function () {
         return $('#products_datatable').DataTable({
             processing: true,
             serverSide: true,
+            ordering: false,
             lengthMenu: [[20, 50, 100, -1], [20, 50, 100, "All"]],
             ajax: {
                 url: route,
@@ -37,17 +39,16 @@ $(document).ready(function () {
             },
             // Make the title of the first column a checkbox
             headerCallback: function headerCallback(thead, data, start, end, display) {
-                thead.getElementsByTagName('th')[0].innerHTML = "\n                <label class=\"kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand\">\n                    <input type=\"checkbox\" value=\"\" class=\"kt-group-checkable\">\n                    <span></span>\n                </label>";
+                thead.getElementsByTagName('th')[0].innerHTML = "\n                <label class=\"kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand\">\n                    <input type=\"checkbox\" value=\"\" class=\"form-check-input kt-group-checkable\">\n                    <span></span>\n                </label>";
             },
             dom: "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>" + "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>",
-            columnDefs: [
-                // Make the first column a checkbox
+            columnDefs: [// Make the first column a checkbox
                 {
                     targets: 0,
                     orderable: false,
                     width: 20,
                     render: function render(data, type, full, meta) {
-                        return "\n                            <label class=\"kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand\">\n                                <input type=\"checkbox\" value=\"" + data + "\" class=\"kt-checkable\">\n                                <span></span>\n                            </label>";
+                        return "\n                            <label class=\"kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand\">\n                                <input type=\"checkbox\" value=\"" + data + "\" class=\"form-check-input kt-checkable\">\n                                <span></span>\n                            </label>";
                     }
                 }],
             columns: [{
@@ -57,41 +58,38 @@ $(document).ready(function () {
             }, {
                 data: "name",
                 name: "name",
-                width: 130
+                width: 400
             }, {
                 data: "promo",
                 name: "promo",
-                width: 50
+                width: 100
             }, {
                 data: "price",
                 name: "price",
-                width: 50
+                width: 100
             }, {
                 data: "promo_price",
                 name: "promo_price",
-                width: 50
+                width: 100
             }, {
                 data: "quantity",
                 name: "quantity",
-                width: 50
+                width: 100
             }, {
                 data: "manufacturer",
                 name: "manufacturer",
-                width: 30
-            },
-            {
-                width: 20,
+                width: 150
+            }, {
                 data: "actions",
                 name: "actions",
                 className: "text-right",
-            }
-            ]
+                width: 100
+            }]
         });
     }
 
-    var datatable = fill_datatable();
+    var datatable = fill_datatable(); // Search at the press of a button
 
-    // Search at the press of a button
     $('#search_button').on('click', function (e) {
         e.preventDefault();
         $('#products_datatable').DataTable().destroy();
@@ -103,6 +101,7 @@ $(document).ready(function () {
             selected: true
         }).count();
         $('#products-selected-count').html(count);
+
         if (count > 0) {
             $('#mass-action-wrapper').collapse('show');
         } else {
@@ -114,14 +113,14 @@ $(document).ready(function () {
             selected: true
         }).count();
         $('#products-selected-count').html(count);
+
         if (count > 0) {
             $('#mass-action-wrapper').collapse('show');
         } else {
             $('#mass-action-wrapper').collapse('hide');
         }
-    });
+    }); // Check/uncheck all functionality
 
-    // Check/uncheck all functionality
     datatable.on('change', '.kt-group-checkable', function () {
         var set = $(this).closest('table').find('td:first-child .kt-checkable');
         var checked = $(this).is(':checked');
@@ -135,6 +134,7 @@ $(document).ready(function () {
             }
         });
     });
+
     function fill_ids(list_id) {
         // Get the row data of the selected documents
         var rows = datatable.rows({
@@ -146,6 +146,7 @@ $(document).ready(function () {
         });
         return $(list_id).html(ids_html);
     }
+
     $('#update-products-btn').click(function (e) {
         fill_ids('.product-list').promise().done(function () {
             $('#product-form').submit();
@@ -155,9 +156,31 @@ $(document).ready(function () {
         fill_ids('.product-list').promise().done(function () {
             $('#product-promo-form').submit();
         });
-    });
+    }); // Fast edit
 
-    // Fast edit
+    $('#remove-mass-btn').click(function (e) {
+        Swal.fire({
+            title: "Сигурен ли си че искаш да изтриеш продуктите?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonText: 'Изтрий',
+            cancelButtonText: 'Назад',
+            customClass: {
+                confirmButton: 'btn',
+                cancelButton: 'btn btn-light'
+            },
+            confirmButtonColor: '#e3342f',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.value) {
+                fill_ids('.product-list').promise().done(function () {
+                    $('#product-remove-form').submit();
+                });
+            }
+        });
+
+    })
+
     datatable.on('keyup', '.price-input', function () {
         var route = $(this).data('route');
         var price = $(this).val();
@@ -211,13 +234,45 @@ $(document).ready(function () {
                 });
             }
         }).fail(function () { });
-    });
+    }); // Resource delete
 
-    // Resource delete
-    /*datatable.on('click', '.delete-resource', function(event) {
+    datatable.on('click', '.delete-resource', function (event) {
         event.preventDefault()
-          let delete_route = $(this).data('delete-route')
-        let row_id = $(this).data('row-id')
-          deleteResource(delete_route, row_id)
-    })*/
+        let delete_route = $(this).data('delete-route');
+
+        Swal.fire({
+            title: "Сигурен ли си ?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonText: 'Изтрий',
+            cancelButtonText: 'Назад',
+            customClass: {
+                confirmButton: 'btn',
+                cancelButton: 'btn btn-light'
+            },
+            confirmButtonColor: '#e3342f',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.value) {
+                $.ajax({
+                    url: delete_route,
+                    type: 'DELETE',
+                })
+                    .done(function (data) {
+                        if (data.success) {
+                            datatable.draw(false);
+                            Swal.fire(data.msgTitle, data.message, "success");
+                        } else {
+                            Swal.fire("Опа", data.message, "error");
+                        }
+                    })
+                    .fail(function (err) {
+                        Swal.fire("Опа", "Възникна проблем", "error");
+                    })
+                    .always(function () {
+                        // console.log("complete");
+                    })
+            }
+        });
+    })
 });

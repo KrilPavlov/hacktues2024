@@ -57,7 +57,8 @@
                  data-autoplay="{{ $sliderSettings['show_autoplay'] }}"
                  data-pause-on-hover="{{ $sliderSettings['pause_on_hover'] }}"
                  data-timeout="{{ $sliderSettings['autoplay_timeout'] }}"
-                 data-slide-speed="{{ $sliderSettings['slide_speed'] }}">
+                 data-slide-speed="{{ $sliderSettings['slide_speed'] }}"
+                 @if(isset($sliderSettings['new_tab'])) data-new-tab="{{ $sliderSettings['new_tab'] }}" @endif>
                 @foreach($sliders as $slider)
                     <div>
                         <div class="image-container">
@@ -70,7 +71,7 @@
                                     <h2>{{ $slider->text }}</h2>
                                 </div>
                             @endif
-                            <a class="primary-btn white" href="{{ $slider->url }}">{{ $slider->button_text }}</a>
+                            <a class="primary-btn white" @if(isset($SliderSettings['new_tab']) && $SliderSettings['new_tab'] == 1) target="_blank" @endif href="{{ $slider->url }}">{{ $slider->button_text }}</a>
                         </div>
                     </div>
                 @endforeach

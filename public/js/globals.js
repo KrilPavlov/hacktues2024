@@ -268,6 +268,7 @@ $(document).ready(function () {
       },
       success: function success(a) {
         if ("success" === a) {
+          window.location.href = $('#call').attr("data-route");
           $("#person,#sms,#fast_email,#fast_address,#fast_quantity").val(""), fbq("track", "Purchase", {
             content_ids: [b],
             content_type: "product",

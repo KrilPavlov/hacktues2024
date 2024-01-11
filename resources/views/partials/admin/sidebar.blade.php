@@ -29,22 +29,22 @@
             <div class="menu menu-column menu-title-white-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
                 <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
-                            <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" >Магазин</span>
+                        <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold">Магазин</span>
                     </div>
                 </div>
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.products.index'), 'active' => request()->is('admin/products*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm002.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.products.index'), 'active' => request()->is('admin/products*')])
                 Продукти
                 @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.category_types.index'), 'active' => request()->is('admin/category_types*')])
-                Тип категории
-                @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.categories.index'), 'active' => request()->is('admin/categories*')])
+                <!-- @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/type-category.svg', 'svg-icon svg-icon-gray-600 svg-icon-2'), 'route' => route('admin.category_types.index'), 'active' => request()->is('admin/category_types*')]) -->
+                <!-- Тип категории -->
+                <!-- @endcomponent -->
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.categories.index'), 'active' => request()->is('admin/categories*')])
                 Категории
                 @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.orders.index'), 'active' => request()->is('admin/orders*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm001.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.orders.index'), 'active' => request()->is('admin/orders*')])
                 Поръчки
                 @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.fast_orders.index'), 'active' => request()->is('admin/fast_orders*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm001.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.fast_orders.index'), 'active' => request()->is('admin/fast_orders*')])
                 Бързи поръчки
                 @endcomponent
                 <div class="menu-item">
@@ -70,21 +70,21 @@
             </div>
 
             <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
-            <div class="menu-item">
+                <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
-                            <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold">Маркетинг</span>
+                        <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold">Маркетинг</span>
                     </div>
                 </div>
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.banners.index'), 'active' => request()->is('admin/banners*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2 svg-icon-secondary'), 'route' => route('admin.banners.index'), 'active' => request()->is('admin/banners*')])
                 Банери
                 @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.sliders.index'), 'active' => request()->is('admin/slider*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/slider.svg', 'svg-icon svg-icon-2 svg-icon-muted'), 'route' => route('admin.sliders.index'), 'active' => request()->is('admin/slider*')])
                 Слайдър
                 @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.product-sliders.index'), 'active' => request()->is('admin/product-sliders*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/product-slider.svg', 'svg-icon svg-icon-2 svg-icon-muted'), 'route' => route('admin.product-sliders.index'), 'active' => request()->is('admin/product-sliders*')])
                 Продукти слайдър
                 @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.discounts.index'), 'active' => request()->is('admin/discounts*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm011.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.discounts.index'), 'active' => request()->is('admin/discounts*')])
                 Отстъпки
                 @endcomponent
                 <div class="menu-item">

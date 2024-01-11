@@ -14,7 +14,7 @@
             <table id="fast_orders_table" class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
                 <thead>
                     <tr class="fw-bolder text-muted">
-                        <th>Маркирай</th>
+                        <!-- <th>Маркирай</th> -->
                         <th>Продукт</th>
                         <th>Кол.</th>
                         <th>Данни за клинета</th>
@@ -78,38 +78,7 @@
                         d['status'] = $('#status').val();
                     },
                 },
-                "select": {
-                    "style": 'multi',
-                    "selector": 'td:first-child .kt-checkable',
-                },
-                headerCallback: function(thead, data, start, end, display) {
-                    thead.getElementsByTagName('th')[0].innerHTML = `
-                <label class="kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand">
-                    <input type="checkbox" value="" class="kt-group-checkable">
-                    <span></span>
-                </label>`;
-                },
-                dom: "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>" +
-                    "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>",
-                columnDefs: [
-                    // Make the first column a checkbox
-                    {
-                        targets: 0,
-                        orderable: true,
-                        visible: true,
-                        width: 20,
-                        render: function(data, type, full, meta) {
-                            return `
-                            <label class="kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand">
-                                <input type="checkbox" value="` + data + `" class="kt-checkable">
-                                <span></span>
-                            </label>`;
-                        },
-                    },
-                ],
-                "columns": [{
-                        "data": "check",
-                    },
+                "columns": [
                     {
                         "data": "item",
                         "width": "30%"

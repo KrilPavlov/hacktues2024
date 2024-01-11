@@ -75,12 +75,12 @@
     <span id="result" :class="{error: errorTypes}">
         <template v-if="errorTypes">
             <img src="{{ asset('images/error.png') }}" width="18px" height="16px" alt="Грешка: ">
-            Моля, отстранете възникналите грешки!
+            Моля, отстранете възникналите грешки! 
         </template>
     </span>
     <div class="action">
         @if($item->quantity > 0)
-            <a id="call" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn">Бърза поръчка</a>
+            <a id="call" dir="{{ $item->id }}" data-route="{{route('orders.fast_success', $item->id)}}" data-name="{{ $item->name }}" class="btn">Бърза поръчка</a>
             <div class="input-cont">
                 <a class="btn btn-minus" @click="quantity--">
                     <span>&#8722;</span>

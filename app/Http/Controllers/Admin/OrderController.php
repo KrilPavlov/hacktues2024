@@ -18,6 +18,7 @@ use App\Models\OrderShipping;
 use App\Models\OrderUser;
 use Illuminate\Support\Facades\Auth;
 use App\Models\State;
+use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Exp;
 
 class OrderController extends Controller
@@ -77,6 +78,22 @@ class OrderController extends Controller
                 'payment_method.required' => 'Не сте избрали начин на плащане'
             ]
         );
+        if($request->icompany){
+            $validatedData = $request->validate(
+                [
+                    'ivat' => 'required|string|max:15',
+                    'icity' => 'required',
+                    'ipost_code' => 'required',
+                    'iaddress' => 'required',
+                ],
+                [
+                    'ivat.required' => 'Полето за ЕИК/ЗДДС е празно.',
+                    'icity.required' => 'Полето за град е празно (фактура).',
+                    'ipost_code.required' => 'Полето за пощенски код е празно (фактура).',
+                    'iaddress.required' => 'Полето за адрес е празно (фактура).',
+                ]
+            );
+        }
         $orderShipping = new OrderShipping;
         $orderShipping->order = $order->id;;
         $orderShipping->city = $request->city_name;
@@ -88,7 +105,7 @@ class OrderController extends Controller
             $orderShipping->office = serialize(['id' => $request->courier_office, 'name' => $request->office_name]);
         } else if ($request->delivery == 'address') {
             $orderShipping->office = null;
-            $orderShipping->address = $request->street . ' ' . $request->street_number;
+            $orderShipping->address = $request->address;
         } else {
             $orderShipping->office = null;
             $order->b2b_delivery_method = $request->delivery;
@@ -108,10 +125,10 @@ class OrderController extends Controller
         $order_user->save();
 
         $order->free_delivery = $request->free_delivery ? 1 : 0;
+        $order->delivery_price = 0;
         if (!$order->free_delivery) {
             $order->delivery_price = $request->delivery_price;
         }
-        $order->delivery_price = 0;
         $order->status = 6;
         $order->save();
         $order->updateAmount();
@@ -126,12 +143,7 @@ class OrderController extends Controller
             $order_history = "Регистриране на нова поръчка.";
             $order->createEventByAdmin($order_history);
         }
-
-        if ($request->fast_order) {
-            $fast_order = OrderFast::findOrFail($request->fast_order);
-            $fast_order->finish = 1;
-            $fast_order->save();
-        }
+        $order->generatePdf($order->delivery);
         return redirect()->route('admin.orders.index')->with('success', 'Успешно създадена поръчка');
     }
 
@@ -179,21 +191,69 @@ class OrderController extends Controller
             //$states = State::all();
             $address = $fast_order->address;
             $names = $fast_order->name;
+
+            $orderBilling = new OrderBilling;
+            $orderBilling->order = $order->id;
+            $orderBilling->company = null;
+            $orderBilling->vat = null;
+            $orderBilling->state = null;
+            $orderBilling->city = null;
+            $orderBilling->zip = null;
+            $orderBilling->address = null;
+            $orderBilling->save();
+
             return view('admin.orders.create', compact('order', 'fast_order', 'address', 'names'));
         }
     }
 
     public function update(Request $request, Order $order)
     {
-        //dd($request->all());
+        if($order->tracking){
+            return redirect()->back()->with('error', 'Не можете да редактиране доставка, тъй като вече има създадена товарителница за нея.');
 
+        }
+ 
+        $validatedData = $request->validate(
+            [
+                'delivery' => 'required',
+                'payment_method' => 'required',
+            ],
+            [
+                'delivery.required' => 'Не сте избрали начин на доставка',
+                'payment_method.required' => 'Не сте избрали начин на плащане'
+            ]
+        );
+
+        $orderShipping = OrderShipping::where('order', $order->id)->first();
+        $orderShipping->city = $request->city_name;
+        $orderShipping->zip = $request->post_code;
+        $orderShipping->city_id = $request->city;
+        $orderShipping->courier = $request->courier;
+        if ($request->delivery == 'office') {
+            $orderShipping->address = $request->office_name;
+            $orderShipping->office = serialize(['id' => $request->courier_office, 'name' => $request->office_name]);
+        } else if ($request->delivery == 'address') {
+            $orderShipping->office = null;
+            $orderShipping->address = $request->address;
+        } else {
+            $orderShipping->office = null;
+            $order->b2b_delivery_method = $request->delivery;
+            if ($request->delivery == 4) {
+                $orderShipping->address = $request->address;
+            }
+        }
+        $orderShipping->save();
+        if ($request->free_delivery) {
+            $order->free_delivery = true;
+            $order->delivery_price = 0;
+            $order->save();
+        }
         return redirect()->route('admin.orders.index')->with('success', 'Промените бяха запазени.');
     }
 
     public function getDatatable(Request $request)
     {
-        $orders = Order::latest('id')
-            ->when($request->filled('daterange'), function ($query) use ($request) {
+        $orders = Order::when($request->filled('daterange'), function ($query) use ($request) {
                 $dates = explode(' - ', $request->daterange);
                 if ($dates[0] !== 'Invalid date' && $dates[1] !== 'Invalid date') {
                     $startDate = Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay()->timestamp;
@@ -201,21 +261,22 @@ class OrderController extends Controller
                     $query->whereBetween('date', [$startDate, $endDate]);
                 }
             })
+            ->when($request->filled('status') && $request->status != "all", function ($query) use ($request) {
+                $query->whereHas('statusRelation', function ($query) use ($request) {
+                    $query->where('id', $request->input('status'));
+                });
+            })
             ->when($request->filled('name') && mb_strlen($request->input('name')) > 2, function ($query) use ($request) {
                 $query->where(function ($query) use ($request) {
                     $query->whereHas('orderUser', function ($query) use ($request) {
                         $query->where('name', 'like', '%' . $request->input('name') . '%')
-                            //->orWhere('surname', 'like', '%' . $request->input('name') . '%')
+                            ->orWhere('surname', 'like', '%' . $request->input('name') . '%')
                             ->orWhere('phone', 'like', '%' . $request->input('name') . '%');
                     })
                         ->orWhere('number', 'like', '%' . $request->input('name') . '%');
                 });
             })
-            ->when($request->filled('status') && $request->status != "all", function ($query) use ($request) {
-                $query->whereHas('statusRelation', function ($query) use ($request) {
-                    $query->where('id', $request->input('status'));
-                });
-            });
+            ->orderByDesc('id');
 
         return DataTables::of($orders)
             ->addColumn('check', function ($order) {
@@ -538,5 +599,12 @@ class OrderController extends Controller
         $order->billing->save();
 
         return redirect()->back()->with('success', 'Фактурата беше запазена');
+    }
+    public function getPdf(Order $order)
+    {
+        if (Storage::disk('pdfs')->exists('pdfs/' . $order->file)) {
+            return Storage::disk('pdfs')->download('pdfs/' . $order->file);;
+        }
+        return redirect()->back()->with('error', 'Не съществува такъв файл!');
     }
 }

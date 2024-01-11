@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Discount;
+use App\Notifications\PromocodeNotification;
 use DateTime;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 use Yajra\DataTables\Facades\DataTables;
 
 class DiscountController extends Controller
@@ -22,11 +24,13 @@ class DiscountController extends Controller
 
     public function store(Request $request)
     {
+        // dd($request->all());
         $request->validate(
             [
                 'code' => 'required|string|min:5|max:10|unique:codes',
                 'type' => 'required',
-                'code_value' => 'required'
+                'code_value' => 'required',
+                'email' => 'email|required',
             ],
             [
                 'code.required' => 'Полето за кода е празно.',
@@ -34,7 +38,9 @@ class DiscountController extends Controller
                 'code.min' => 'Кодът е твърде къс.',
                 'code.max' => 'Кодът е твърде дълъг.',
                 'type.reqiured' => 'Моля посочете типа на отстъпката.',
-                'code_value.required' => 'Полето за стойност е празно.'
+                'code_value.required' => 'Полето за стойност е празно.',
+                'email.required' => 'Полето за имейл е празно.',
+                'email.email' => 'Въведете правилен имейл.',
             ]
         );
 
@@ -44,15 +50,19 @@ class DiscountController extends Controller
         $code->type = $request->type;
         $code->value = $request->code_value;
         $code->mail = $request->email;
-        $code->date = DateTime::createFromFormat('d.m.Y', $request->date)->getTimestamp();
+        if ($request->date) {
+            $code->date = DateTime::createFromFormat('d.m.Y', $request->date)->getTimestamp();
+        }
         $code->max = $request->available_qty;
-
-
         $code->save();
 
-        return redirect()->route('admin.discounts.index')->with('success', "Кодът беше създаден.");
-        //return response()->json(['success' => true, 'message' => 'Цената беше редактирана']);
+        // try {
+        Notification::route('mail', $request->email)->notify(new PromocodeNotification($code));
+        // } catch (\Exception $e) {
 
+        //     return redirect()->back()->with(['error' => 'Грешка при изпращане на имейл известия.']);
+        // }
+        return redirect()->route('admin.discounts.index')->with('success', "Кодът беше създаден.");
     }
 
     public function edit($id)
@@ -70,7 +80,8 @@ class DiscountController extends Controller
             [
                 'code' => 'required|string|min:5|max:10|unique:codes,code,' . $discount->id,
                 'type' => 'required',
-                'code_value' => 'required'
+                'code_value' => 'required',
+                'email' => 'email|required',
             ],
             [
                 'code.required' => 'Полето за кода е празно.',
@@ -78,7 +89,10 @@ class DiscountController extends Controller
                 'code.min' => 'Кодът е твърде къс.',
                 'code.max' => 'Кодът е твърде дълъг.',
                 'type.required' => 'Моля посочете типа на отстъпката.',
-                'code_value.required' => 'Полето за стойност е празно.'
+                'code_value.required' => 'Полето за стойност е празно.',
+                'email.required' => 'Полето за имейл е празно.',
+                'email.email' => 'Въведете правилен имейл.',
+
             ]
         );
 
@@ -87,7 +101,9 @@ class DiscountController extends Controller
         $discount->type = $request->type;
         $discount->value = $request->code_value;
         $discount->max = $request->available_qty;
-        $discount->date = DateTime::createFromFormat('d.m.Y', $request->date)->getTimestamp();
+        if ($request->date) {
+            $discount->date = DateTime::createFromFormat('d.m.Y', $request->date)->getTimestamp();
+        }
         $discount->save();
 
         return redirect()->route('admin.discounts.index')->with('success', "Кодът беше редактиран.");

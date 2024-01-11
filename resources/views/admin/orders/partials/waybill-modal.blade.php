@@ -38,7 +38,7 @@
                     <div class="mb-10">
                         <div class="form-check form-check-custom form-check-solid">
                             <input class="form-check-input" name="legal_person" type="checkbox" @if($order->getInvData()) checked @endif value="1" id="legal-person"/>
-                            <label class="form-check-label" for="legal-person">
+                            <label фор="legal-person" class="form-check-label" for="legal-person">
                                 Юридическо лице
                             </label>
                         </div>
@@ -99,11 +99,7 @@
                         </div>
 
                     </div>
-                    <div class="mb-10">
-                        <select class="form-select form-select-solid search_city" id="waybill-city" name="city" data-placeholder="Избери град..." data-ajax-speedy="{{ route('speedy.cities') }}" data-ajax-econt="{{ route('econt.cities') }}">
-                            <option value="{{$order->shipping->city_id}}" selected="selected">{{ $order->shipping->city}}</option>
-                        </select>
-                    </div>
+
                     <div id="waybill-office-wrapper" @if($order->getDeliveryType() != 'office') style="display: none;" @endif>
 
                         <div class="mb-10">
@@ -116,24 +112,22 @@
                         </div>
                     </div>
                     <div id="waybill-address" @if($order->getDeliveryType() != 'address') style="display: none;" @endif>
+                    <label for="waybill-office-wrapper" class="form-label">Населено място &ast;</label>
+
+                        <div class="mb-10" id="waybill-office-wrapper">
+                            <select class="form-select form-select-solid search_city" id="waybill-city" name="city" data-placeholder="Избери град..." data-ajax-speedy="{{ route('speedy.cities') }}" data-ajax-econt="{{ route('econt.cities') }}">
+                                <option value="{{$order->shipping->city_id}}" selected="selected">{{ $order->shipping->city}}</option>
+                            </select>
+                        </div>
                         <div class="row">
                             <div class="col mb-5">
-                                <label for="street" class="form-label">Улица &ast;</label>
-                                <select class="form-select form-select-solid" id="waybill-street" name="street" data-placeholder="Избери улица..." data-ajax-speedy="{{ route('speedy.streets') }}" data-ajax-econt="{{ route('econt.streets') }}">
-                                    @if($order->shipping && !$order->shipping->office)
-                                    <option value="{{ $order->shipping->address }}" selected="selected">{{ $order->shipping->address }}</option>
-                                    @endif
-                                </select>
-                            </div>
-
-                            <div class="col">
-                                <label for="street_number" class="form-label">Номер &ast;</label>
-                                <input class="form-control" style="width: 30%;" type="number" name="street_number" value>
+                                <label for="waybill-street" class="form-label">Улица &ast;</label>
+                                <input class="form-control" name="street" id="waybill-street" value="{{$order->shipping->address}}">
                             </div>
                         </div>
 
                         <div class="mb-5">
-                            <label for="address-note" class="form-label">Коментар &ast;</label>
+                            <label for="address-note" class="form-label">Коментар</label>
                             <textarea name="address_note" id="address_note" rows="4" class="form-control"></textarea>
                         </div>
                     </div>

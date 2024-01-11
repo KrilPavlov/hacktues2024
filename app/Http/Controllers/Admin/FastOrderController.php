@@ -29,8 +29,7 @@ class FastOrderController extends Controller
 
     public function getDatatable(Request $request)
     {
-        $orders = OrderFast::latest('id')
-            ->when($request->filled('daterange'), function ($query) use ($request) {
+        $orders = OrderFast::when($request->filled('daterange'), function ($query) use ($request) {
                 $dates = explode(' - ', $request->daterange);
                 if ($dates[0] !== 'Invalid date' && $dates[1] !== 'Invalid date') {
                     $startDate = Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay()->timestamp;
@@ -38,16 +37,15 @@ class FastOrderController extends Controller
                     $query->whereBetween('date', [$startDate, $endDate]);
                 }
             })
-            ->when($request->filled('name') && mb_strlen($request->input('name')) > 2, function ($query) use ($request) {
-                $query->where(function ($query) use ($request) {
-                    $query->where('name', 'like', '%' . $request->input('name') . '%')
-                        ->orWhere('phone', 'like', '%' . $request->input('name') . '%')
-                        ->orWhere('email', 'like', '%' . $request->input('email') . '%');
-                });
+            ->when($request->filled('name'), function ($query) use ($request) {
+                $query->where('name', 'like', '%' . $request->input('name') . '%')
+                    ->orWhere('phone', 'like', '%' . $request->input('name') . '%')
+                    ->orWhere('email', 'like', '%' . $request->input('name') . '%');
             })
+
             ->when($request->filled('status') && $request->status != "all", function ($query) use ($request) {
                 $query->where('finish', $request->input('status'));
-            })->get();
+            })->orderByDesc("id");
 
         return DataTables::of($orders)
             ->addColumn('check', function ($order) {
@@ -55,7 +53,7 @@ class FastOrderController extends Controller
             })
             ->addColumn('item', function ($order) {
                 $addItem = Item::findOrFail($order->item);
-                return view('components.admin.datatables.items_list_to_add', compact('addItem')); 
+                return view('components.admin.datatables.items_list_to_add', compact('addItem'));
             })
             ->addColumn('customer', function ($order) {
                 $customer = $order;
@@ -66,7 +64,7 @@ class FastOrderController extends Controller
                 return $carbonDate->format('d/m/Y H:i');
             })
             ->addColumn('status', function ($order) {
-                return $order->finish ? "Завършена" : "Нова";        
+                return $order->finish ? '<span class="badge badge-success">Приключена</span>' : '<span class="badge badge-secondary">Нова</span>';
             })
             ->addColumn('note', function ($order) {
                 $adminNote = $order;
@@ -83,19 +81,21 @@ class FastOrderController extends Controller
                 // }
                 return view('components.admin.datatables.actions', compact("rowId", "deleteRoute", "createOrder", "addNote"));
             })
-            ->rawColumns(['action', 'item', 'note'])
+            ->rawColumns(['action', 'item', 'note', 'status'])
             ->make(true);
     }
 
-    public function destroy(OrderFast $fast_order){
-        if($fast_order){
+    public function destroy(OrderFast $fast_order)
+    {
+        if ($fast_order) {
             $fast_order->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтри поръчката.']);
         }
         return response()->json(['success' => false, 'message' => 'Поръчката не е открита'], 404);
     }
 
-    public function storeNote(Request $request, OrderFast $order){
+    public function storeNote(Request $request, OrderFast $order)
+    {
         $order->text = $request->text;
         $order->save();
     }

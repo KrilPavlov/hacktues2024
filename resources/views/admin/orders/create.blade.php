@@ -190,15 +190,7 @@
                                 <input type="hidden" name="fast_order" @if(isset($fast_order)) value="{{$fast_order->id}}" @endif>
                             </div>
                             <!--end::Card body-->
-                            <div class="card-footer">
-                                <div class="row">
-                                    @if(!$order->getInvData())
-                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#invoice_form">
-                                        Добавяне на данни за фактура
-                                    </button>
-                                    @endif
-                                </div>
-                            </div>
+                            
                         </div>
                     </div>
 

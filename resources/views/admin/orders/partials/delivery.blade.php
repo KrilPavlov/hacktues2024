@@ -7,20 +7,21 @@
     <input type="hidden" id="controller_payment_method" value="{{$order->payment}}">
     <input type="hidden" id="controller_delivery_method" value="{{$delivery_method}}">
     <input type="hidden" id="controller_courier" value="{{$order->getCourierName()}}">
-    <input type="hidden" id="controller_city_id" value="{{$order->shipping->city_id}}">
-    <input type="hidden" id="controller_city_name" value="{{$order->shipping->city}}">
-    <input type="hidden" id="controller_post_code" value="{{$order->shipping->zip}}">
-    <input type="hidden" id="controller_address" value="{{$order->shipping->address}}">
-    <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId()}}">
+    <input type="hidden" id="controller_city_id" value="{{$order->shipping->city_id ?? null}}">
+    <input type="hidden" id="controller_city_name" value="{{$order->shipping->city ?? null}}">
+    <input type="hidden" id="controller_post_code" value="{{$order->shipping->zip ?? null}}">
+    <input type="hidden" id="controller_address" value="{{$order->shipping->address ?? null}}">
+    <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId() ?? null}}">
+    <input type="hidden" id="controller_free_delivery" value="{{$order->free_delivery ?? nul}}">
     @endif
-
+ 
     <div class="card-body pt-0">
         <div class="row">
             <div class="col">
                 <label class="required form-label">Начин на плащане</label>
                 <select class="form-select mb-2"  name="payment_method"  v-model="payment">
                     @foreach($order->getPaymentMethodList() as $key=>$method)
-                    <option value="{{$key}}">{{$method}}</option>
+                    @if($key < 3)<option value="{{$key}}">{{$method}}</option> @endif
                     @endforeach
                 </select>
             </div>
@@ -33,12 +34,12 @@
                         <option value="office">Доставка до офис на куриер</option>
                         <option value="address">Доставка до адрес с куриер</option>
                     </optgroup>
-                    <optgroup label="B2B">
-                        <option value="1">С транспорт на фирма ПАОЛО</option>
-                        <option value="2">До склад Димитровград</option>
-                        <option value="3">До склад София</option>
-                        <option value="5">До склад Пловдив</option>
-                    </optgroup>
+                    <!-- <optgroup label="B2B"> -->
+                        <!-- <option value="1">С транспорт на фирма ПАОЛО</option> -->
+                        <!-- <option value="2">До склад Димитровград</option> -->
+                        <!-- <option value="3">До склад София</option> -->
+                        <!-- <option value="5">До склад Пловдив</option> -->
+                    <!-- </optgroup> -->
                 </select>
             </div>
         </div>
@@ -54,7 +55,7 @@
             <div class="col" v-if="courier && delivery_method == 'address'">
                 <label class="required form-label">Населено място</label>
                 <select class="form-select" v-model="selected_city" name="city" id="city" data-placeholder="Изберете населено място">
-                    <option value="{{ $order->shipping->city_id }}" selected="selected">{{ $order->shipping->city }}</option>
+                    @if($order->shipping)<option value="{{ $order->shipping->city_id }}" selected="selected">{{ $order->shipping->city }}</option> @endif
                 </select>
                 <input type="hidden" name="city_name" v-model="city_name">
                 <input type="hidden" name="post_code" v-model="post_code">
@@ -64,7 +65,7 @@
         <div class="col" v-if="delivery_method == 'office'">
             <label class="required form-label">Офис</label>
             <select class="form-select mb-2" data-placeholder="Изберете офис на куриер" name="courier_office" v-model="office" id="office">
-                <option value="{{ $order->getCourierOfficeId() }}" selected="selected">{{ $order->shipping->address }}</option>
+                @if($order->shipping) <option value="{{ $order->getCourierOfficeId() }}" selected="selected">{{ $order->shipping->address }}</option> @endif
             </select>
             <input type="hidden" name="office_name" v-model="selected_office">
         </div>
@@ -85,8 +86,8 @@
         </div>
         <div class="fv-row flex-row-fluid ">
             <div class="form-check form-check-custom form-check-solid">
-                <input class="form-check-input" type="checkbox" name="free_delivery" v-model="free_delivery" />
-                <label class="form-check-label" for="flexCheckDefault">
+                <input id="free_delivery_checkbox" class="form-check-input" type="checkbox" name="free_delivery" v-model="free_delivery" />
+                <label for="free_delivery_checkbox" class="form-check-label" for="flexCheckDefault">
                     Безплатна доставка
                 </label>
             </div>
@@ -97,7 +98,7 @@
     <!--end::Order details-->
     <div class="card-footer">
         <div class="text-muted fs-7">Доставка:
-            <span id="kt_ecommerce_edit_order_total_price">@if($order->free_delivery) Безплатна доставка @elseif($order->b2b_delivery_method) {{$order->getB2bDeliveryName}} @else @{{delivery_price}} лв. @endif</span>
+            <span id="kt_ecommerce_edit_order_total_price"> @{{delivery_price}} лв.</span>
             <input type="hidden" name="delivery_price" v-model="delivery_price">
         </div>
         <div class="text-muted fs-7"> Тегло:

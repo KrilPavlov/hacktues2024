@@ -70,14 +70,14 @@
             <!--begin::Card body-->
             <div class="card-body pt-0">
                 <label class="required form-label">Категории</label>
-                <select class="form-select mb-2" name="category[]" data-control="select2" data-placeholder="Изберете категория" data-allow-clear="true" multiple="multiple" required>
+                <select class="form-select mb-2" name="category[]" data-control="select2" data-placeholder="Изберете категория" multiple="multiple" required>
                     <option></option>
                     @foreach($categories as $category)
                     <option value="{{ $category->id }}">{{$category->typeRelation->name}} -> {{ $category->name }}</option>
                     @endforeach
                 </select>
                 <label class="form-label">Производител</label>
-                <select class="form-select mb-2" name="manufacturer" data-control="select2" data-placeholder="Изберете производител" data-allow-clear="true">
+                <select class="form-select mb-2" name="manufacturer" data-control="select2" data-placeholder="Изберете производител">
                     <option></option>
                     @foreach($brands as $brand)
                     <option value="{{ $brand->id }}">{{ $brand->name }}</option>
@@ -106,31 +106,31 @@
                     <h2>Други</h2>
                 </div>
                 <div class="form-check form-check-custom form-check-solid mb-2">
-                    <input name="published" class="form-check-input" type="checkbox" />
-                    <label class="form-check-label">Публикуване на продукта</label>
+                    <input name="published" class="form-check-input" type="checkbox"  id="published"/>
+                    <label for="published" class="form-check-label">Публикуване на продукта</label>
                 </div>
                 <div class="form-check form-check-custom form-check-solid mb-2">
-                    <input name="stock_hide" class="form-check-input" type="checkbox" />
-                    <label class="form-check-label">Скрий цената при изчерпана наличност</label>
+                    <input name="stock_hide" class="form-check-input" type="checkbox" id="stock_hide"/>
+                    <label for="stock_hide" class="form-check-label">Скрий цената при изчерпана наличност</label>
                 </div>
                 <div class="form-check form-check-custom form-check-solid mb-2">
-                    <input name="delivery_on_request" class="form-check-input" type="checkbox" />
-                    <label class="form-check-label">Доставка по заявка</label>
+                    <input name="delivery_on_request" class="form-check-input" type="checkbox" id="delivery_on_request"/>
+                    <label for="delivery_on_request" class="form-check-label">Доставка по заявка</label>
                 </div>
             </div>
         </div>
     </div>
-    <!--end::Aside column-->
-    <!--begin::Main column-->
     <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
-        <!--begin:::Tabs-->
         <ul class="nav nav-custom nav-tabs nav-line-tabs nav-line-tabs-2x border-0 fs-4 fw-bold mb-n2">
-            <!--begin:::Tab item-->
             <li class="nav-item">
                 <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#kt_ecommerce_add_product_general">Основни</a>
             </li>
-            <!--end:::Tab item-->
-            <!--begin:::Tab item-->
+            <li class="nav-item">
+                <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_media">Снимки</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_seo">SEO</a>
+            </li>
             <li class="nav-item">
                 <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_add_product_advanced">B2B</a>
             </li>
@@ -138,8 +138,14 @@
             <li class="nav-item">
                 <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_add_product_variations">Разновидности</a>
             </li>
-            <!--end:::Tab item-->
-            <!--begin:::Tab item-->
+
+            <div class="d-flex justify-content-end col">
+                <a href="{{ url()->previous() }}" id="kt_ecommerce_add_product_cancel" class="btn btn-light me-5">Назад</a>
+                <button type="submit" id="kt_ecommerce_add_product_submit" class="btn btn-primary">
+                    <span class="indicator-label">Създай</span>
+                    <span class="indicator-progress">Please wait...<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                </button>
+            </div>
         </ul>
         <!--end:::Tabs-->
         <!--begin::Tab content-->
@@ -262,8 +268,6 @@
                         <!--end::Card header-->
                     </div>
                     <!--end::General options-->
-                    <!--begin::Media-->
-                    @include('admin.items.partials.media')
                     <!--begin::Pricing-->
                     <div class="card card-flush py-4">
                         <!--begin::Card header-->
@@ -284,6 +288,7 @@
                                     <!--end::Label-->
                                     <!--begin::Input-->
                                     <input type="text" name="price" class="form-control mb-2" placeholder="Цена на продукта" />
+                                    <div class="text-muted fs-7 mb-10">Въведете цена в (лв.)</div>
                                     <!--end::Input-->
                                 </div>
                                 <!--end::Input group-->
@@ -294,6 +299,7 @@
                                     <!--end::Label-->
                                     <!--begin::Input-->
                                     <input type="text" name="promo" class="form-control mb-2" />
+                                    <div class="text-muted fs-7 mb-10">Въведете промо цена в (лв.)</div>
                                     <!--end::Input-->
                                 </div>
                                 <!--end::Input group-->
@@ -304,6 +310,7 @@
                                     <!--end::Label-->
                                     <!--begin::Input-->
                                     <input type="text" name="fdate" class="form-control mb-2 datepicker" id="kt_daterangepicker_1" />
+                                    <div class="text-muted fs-7 mb-10">Начало на промоцията.</div>
                                     <!--end::Input-->
                                 </div>
                                 <!--end::Input group-->
@@ -314,6 +321,7 @@
                                     <!--end::Label-->
                                     <!--begin::Input-->
                                     <input type="text" name="tdate" class="form-control mb-2 datepicker" id="kt_daterangepicker_2" />
+                                    <div class="text-muted fs-7 mb-10">Край на промоцията.</div>
                                     <!--end::Input-->
                                 </div>
                                 <!--end::Input group-->
@@ -372,35 +380,42 @@
             </div>
             <!--end::Shipping-->
             <!--begin::General options-->
-            <div class="card card-flush py-4">
-                <!--begin::Card header-->
-                <div class="card-header">
-                    <div class="card-title">
-                        <h2>SEO</h2>
-                    </div>
-                </div>
-                <!--end::Card header-->
-                <!--begin::Card body-->
-                <div class="card-body pt-0">
-                    <!--begin::Input group-->
-                    <div class="mb-10 fv-row">
-                        <label class="form-label">SEO заглавие (от 10 до 70 символа)</label>
-                        <input type="text" name="seo_title" id="seo_title" class="form-control mb-2" value="{{ old('seo_title')}}" />
 
-                        <label class="form-label">SEO описание (между 70 и 160 символа)</label>
-                        <textarea name="seo_description" id="seo_description" class="form-control mb-2">{{ old('seo_description') }}</textarea>
-
-                        <label class="form-label">SEO ключови думи (между 100 и 200 символа)</label>
-                        <input type="text" id="tags-input" name="seo_keys" class="form-control mb-2" value="{{ old('seo_keys')}}" />
-                        <!--end::Input-->
-                    </div>
-                    <!--end::Input group-->
-                </div>
-                <!--end::Card header-->
-            </div>
             <!--end::General options-->
         </div>
     </div>
+    <div class="tab-pane fade" id="kt_ecommerce_media" role="tab-panel">
+        @include('admin.items.partials.media')
+    </div>
+    <div class="tab-pane fade" id="kt_ecommerce_seo" role="tab-panel">
+        <div class="card card-flush py-4">
+            <!--begin::Card header-->
+            <div class="card-header">
+                <div class="card-title">
+                    <h2>SEO</h2>
+                </div>
+            </div>
+            <!--end::Card header-->
+            <!--begin::Card body-->
+            <div class="card-body pt-0">
+                <!--begin::Input group-->
+                <div class="mb-10 fv-row">
+                    <label class="form-label">SEO заглавие (от 10 до 70 символа)</label>
+                    <input type="text" name="seo_title" id="seo_title" class="form-control mb-2" value="{{ old('seo_title')}}" />
+
+                    <label class="form-label">SEO описание (между 70 и 160 символа)</label>
+                    <textarea name="seo_description" id="seo_description" class="form-control mb-2">{{ old('seo_description') }}</textarea>
+
+                    <label class="form-label">SEO ключови думи (между 100 и 200 символа)</label>
+                    <input type="text" id="tags-input" name="seo_keys" class="form-control mb-2" value="{{ old('seo_keys')}}" />
+                    <!--end::Input-->
+                </div>
+                <!--end::Input group-->
+            </div>
+            <!--end::Card header-->
+        </div>
+    </div>
+
     <!--end::Tab pane-->
     <!--begin::Tab pane-->
     <div class="tab-pane fade" id="kt_ecommerce_add_product_advanced" role="tab-panel">
@@ -456,6 +471,7 @@
                             <!--end::Label-->
                             <!--begin::Input-->
                             <input type="text" name="b2b_price" class="form-control mb-2" placeholder="Цена на продукта" value="{{ old('b2b_price') }}" />
+                            <div class="text-muted fs-7 mb-10">Въведете цена в (лв.)</div>
                             <!--end::Input-->
                         </div>
                         <!--end::Input group-->
@@ -466,6 +482,7 @@
                             <!--end::Label-->
                             <!--begin::Input-->
                             <input type="text" name="b2b_promo" class="form-control mb-2" value="{{ old('b2b_promo') }}" />
+                            <div class="text-muted fs-7 mb-10">Въведете промо цена в (лв.)</div>
                             <!--end::Input-->
                         </div>
                         <!--end::Input group-->
@@ -476,6 +493,7 @@
                             <!--end::Label-->
                             <!--begin::Input-->
                             <input type="text" name="sdate" class="form-control mb-2 datepicker" id="kt_daterangepicker_3" />
+                            <div class="text-muted fs-7 mb-10">Начало на промоцията.</div>
                             <!--end::Input-->
                         </div>
                         <!--end::Input group-->
@@ -486,6 +504,7 @@
                             <!--end::Label-->
                             <!--begin::Input-->
                             <input type="text" name="edate" class="form-control mb-2 datepicker" id="kt_daterangepicker_4" />
+                            <div class="text-muted fs-7 mb-10">Край на промоцията.</div>
                             <!--end::Input-->
                         </div>
                         <!--end::Input group-->
@@ -513,20 +532,20 @@
                         <!--begin::Input group-->
 
                         <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
-                            <input name="olx" class="form-check-input" type="checkbox" />
-                            <label class="form-check-label">Публикувай в OLX</label>
+                            <input id="olx" name="olx" class="form-check-input" type="checkbox" />
+                            <label for="olx" class="form-check-label">Публикувай в OLX</label>
                         </div>
                         <!--end::Input group-->
                         <!--begin::Input group-->
                         <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
-                            <input name="emag" class="form-check-input" type="checkbox" />
-                            <label class="form-check-label">Публикувай в eMag</label>
+                            <input id="emag" name="emag" class="form-check-input" type="checkbox" />
+                            <label for="emag" class="form-check-label">Публикувай в eMag</label>
                         </div>
                         <!--end::Input group-->
                         <!--begin::Input group-->
                         <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
-                            <input name="bazar" class="form-check-input" type="checkbox" />
-                            <label class="form-check-label">Публикувай в Pazaruvaj.com</label>
+                            <input id="bazar" name="bazar" class="form-check-input" type="checkbox" />
+                            <label for="bazar" class="form-check-label">Публикувай в Pazaruvaj.com</label>
                         </div>
                         <!--end::Input group-->
                     </div>
@@ -650,7 +669,7 @@
                                         <input type="text" class="form-control mw-100 w-150px" name="custom_name[]" placeholder="Наименование" />
                                         <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" />
                                         <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)" />
-                                        <input type="text" class="form-control mw-100 w-150px" name="custom_value[]" placeholder="Разновидност" />
+                                        <input type="text" class="form-control mw-100 w-150px" name="custom_value[]" placeholder="Тип разновидност" />
 
                                         <div class="col">
                                             <label for="custom_filter[]" class="form-label">Само филтър</label>
@@ -691,7 +710,7 @@
         <!--end::Button-->
         <!--begin::Button-->
         <button type="submit" id="kt_ecommerce_add_product_submit" class="btn btn-primary">
-            <span class="indicator-label">Запази</span>
+            <span class="indicator-label">Създай</span>
             <span class="indicator-progress">Please wait...<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
         </button>
         <!--end::Button-->

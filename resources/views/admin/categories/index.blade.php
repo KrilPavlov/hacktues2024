@@ -34,50 +34,28 @@
     </div>
     <div class="card-body py-3">
         <div class="collapse" id="mass-action-wrapper">
-            <span class="mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> продукта</span>
+            <span class="mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> категории</span>
 
-            <div class="row">
+            <div class="row mt-5">
                 <div class="col-md-10">
-                    <form action="{{ route('admin.products-mass.update') }}" method="POST" id="product-form">
+                    <form action="{{ route('admin.categories-mass.update') }}" method="POST" id="category-mass-form">
                         @csrf
                         @method('PUT')
 
                         <div class="row mb-4">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="promo">Отстъпка %</label>
-                                    <input class="form-control" id="promo" type="number" name="promo_percent">
+                                    <input class="form-control" id="promo" type="number" name="promo_percent" placeholder="Отстъпка %">
                                 </div>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-primary" type="button" id="update-products-btn">Запази</button>
                             </div>
                             <div class="col-md-3">
-                                <label>Промоции</label>
                                 <button class="btn btn-danger" type="button" id="remove-promo-btn">Премахни промоция</button>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-1">
-                                <div class="form-group">
-                                    <label for="price-change-mode"></label>
-                                    <select name="price_change_mode" id="price-change-mode" class="form-control">
-                                        <option value="+">+</option>
-                                        <option value="-">-</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <label for="price-change-method">Метод</label>
-                                    <select name="price_change_method" id="price-change-method" class="form-control">
-                                        <option value="percent">Процент</option>
-                                        <option value="amount">Цена</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <label for="price-change-amount">Число</label>
-                                    <input class="form-control" id="price-change-amount" type="number" step="0.01" name="price_change_amount">
-                                </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-danger" type="button" id="remove-category-btn">Изтрий категории</button>
                             </div>
                         </div>
 
@@ -86,12 +64,17 @@
                         </div>
                     </form>
                 </div>
-                <div class="col-md-2">
-                    <button class="btn btn-primary" type="button" id="update-products-btn">Запази</button>
-                </div>
             </div>
         </div>
-        <form action="{{ route('admin.products-mass.remove-promo') }}" method="POST" id="product-promo-form">
+        <form action="{{ route('admin.categories-mass.promo-remove') }}" method="POST" id="category-promo-remove">
+            @csrf
+            @method('PUT')
+
+            <div class="product-list">
+
+            </div>
+        </form>
+        <form action="{{ route('admin.categories-mass.remove') }}" method="POST" id="categories-remove">
             @csrf
             @method('PUT')
 
@@ -148,33 +131,26 @@
                         d['name'] = $("#search_input").val();
                     },
                 },
-                "select": {
-                    "style": 'multi',
-                    "selector": 'td:first-child .kt-checkable',
+                // Selecting rows with checkboxes
+                select: {
+                    style: 'multi',
+                    selector: 'td:first-child .kt-checkable'
                 },
-                headerCallback: function(thead, data, start, end, display) {
-                    thead.getElementsByTagName('th')[0].innerHTML = `
-                <label class="kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand">
-                    <input type="checkbox" value="" class="kt-group-checkable">
-                    <span></span>
-                </label>`;
+                // Make the title of the first column a checkbox
+                headerCallback: function headerCallback(thead, data, start, end, display) {
+                    thead.getElementsByTagName('th')[0].innerHTML = "\n                <label class=\"kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand\">\n                    <input type=\"checkbox\" value=\"\" class=\"form-check-input kt-group-checkable\">\n                    <span></span>\n                </label>";
                 },
-                dom: "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>" +
-                    "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>",
-                columnDefs: [
-                    // Make the first column a checkbox
+                dom: "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>" + "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>",
+                columnDefs: [ // Make the first column a checkbox
                     {
                         targets: 0,
                         orderable: false,
+                        ordering: false,
                         width: 20,
-                        render: function(data, type, full, meta) {
-                            return `
-                            <label class="kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand">
-                                <input type="checkbox" value="` + data + `" class="kt-checkable">
-                                <span></span>
-                            </label>`;
-                        },
-                    },
+                        render: function render(data, type, full, meta) {
+                            return "\n                            <label class=\"kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand\">\n                                <input type=\"checkbox\" value=\"" + data + "\" class=\"form-check-input kt-checkable\">\n                                <span></span>\n                            </label>";
+                        }
+                    }
                 ],
                 "columns": [{
                         "data": "DT_RowIndex",
@@ -196,6 +172,18 @@
                     },
                 ],
             });
+        }
+
+        function fill_ids(list_id) {
+            // Get the row data of the selected documents
+            var rows = datatable.rows({
+                selected: true
+            }).data();
+            var ids_html = '';
+            rows.each(function(row) {
+                ids_html += '<input name="categories[]" type="hidden" value="' + row.id + '">';
+            });
+            return $(list_id).html(ids_html);
         }
 
         datatable.on('click', '.delete-resource', function(event) {
@@ -281,6 +269,74 @@
                 } else {
                     $(this).prop('checked', false);
                     datatable.rows($(this).closest('tr')).deselect();
+                }
+            });
+        });
+        $('#remove-category-btn').click(function(e) {
+            Swal.fire({
+                title: "Сигурен ли си че искаш да изтриеш категориите?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonText: 'Изтрий',
+                cancelButtonText: 'Назад',
+                customClass: {
+                    confirmButton: 'btn',
+                    cancelButton: 'btn btn-light'
+                },
+                confirmButtonColor: '#e3342f',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    fill_ids('.product-list').promise().done(function() {
+                        $('#categories-remove').submit();
+                    });
+                }
+            });
+
+        });
+
+        $('#remove-promo-btn').click(function(e) {
+            Swal.fire({
+                title: "Сигурен ли си че искаш да премахнеш промоциите на всички продукти от тази категория?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonText: 'Изтрий',
+                cancelButtonText: 'Назад',
+                customClass: {
+                    confirmButton: 'btn',
+                    cancelButton: 'btn btn-light'
+                },
+                confirmButtonColor: '#e3342f',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    fill_ids('.product-list').promise().done(function() {
+                        $('#category-promo-remove').submit();
+                    });
+                }
+            });
+
+        });
+
+        $('#update-products-btn').click(function(e) {
+
+            Swal.fire({
+                title: "Сигурен ли си че искаш да сложиш промоция на всички продукти от избраните категории?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonText: 'Да',
+                cancelButtonText: 'Назад',
+                customClass: {
+                    confirmButton: 'btn',
+                    cancelButton: 'btn btn-light'
+                },
+                confirmButtonColor: '#e3342f',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    fill_ids('.product-list').promise().done(function() {
+                        $('#category-mass-form').submit();
+                    });
                 }
             });
         });
