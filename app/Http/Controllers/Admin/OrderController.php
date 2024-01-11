@@ -208,6 +208,7 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
+        // dd($request->all());
         if($order->tracking){
             return redirect()->back()->with('error', 'Не можете да редактиране доставка, тъй като вече има създадена товарителница за нея.');
 
@@ -243,11 +244,12 @@ class OrderController extends Controller
             }
         }
         $orderShipping->save();
-        if ($request->free_delivery) {
+        if (isset($request->free_delivery)) {
             $order->free_delivery = true;
-            $order->delivery_price = 0;
-            $order->save();
         }
+        $order->delivery_price = $request->delivery_price;
+        $order->updateAmount();
+        $order->save();
         return redirect()->route('admin.orders.index')->with('success', 'Промените бяха запазени.');
     }
 
