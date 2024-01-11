@@ -65,7 +65,7 @@ class ItemService
         $item->s_code = $data['s_code'];
         $item->quantity = $data['quantity'];
         $item->label = $this->getLabel($data, $item);
-        $item->text = $data['short_text'];
+        $item->text = $data['short_text']; 
         $item->description = $data['description'];
         $item->guaranty = $data['guaranty'];
         $item->price = $data['price'];
@@ -95,12 +95,12 @@ class ItemService
         foreach ($old_variations as $variation) {
             $variation->delete();
         }
-
-        $color_quantity = count($data['color_id']);
-        if ($color_quantity) {
-            for ($i = 0; $i < $color_quantity; ++$i) {
-                if ($data['color_id'][$i]) {
-                    $color = ItemVariationType::findorFail($data['color_id'][$i]);
+        
+        if (isset($data['color_id'])) {
+            foreach ($data['color_id'] as $i=>$value) {
+                // dd($data['color_id'][$i]);
+                if ($data['color_id'][$i] && $data['color_code'][$i]) {
+                    $color = ItemVariationType::findorFail(intval($data['color_id'][$i]));
 
                     $new_color = new ItemType;
                     $new_color->name = $color ? $color->name : $data['color_id'][$i];
@@ -126,7 +126,6 @@ class ItemService
                     $new_size->price = $data['size_price'][$i] ?? 0;
                     $new_size->quantity = $data['size_quantity'][$i] ?? 0;
                     $new_size->value = 'Размер';
-                    //TO DO
                     $new_size->is_filter_only = $data['size_filter'][$i] ?? 0;
                     $new_size->type_id = 0;
                     $new_size->save();
@@ -145,7 +144,6 @@ class ItemService
                     $custom->price = $data['custom_price'][$i] ?? 0;
                     $custom->quantity = $data['custom_quantity'][$i] ?? 0;
                     $custom->value = $data['custom_value'][$i];
-                    //TO DO
                     $custom->is_filter_only = $data['custom_filter'][$i] ?? 0;
                     $custom->type_id = 0;
                     $custom->save();

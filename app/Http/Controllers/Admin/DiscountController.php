@@ -103,6 +103,8 @@ class DiscountController extends Controller
         $discount->max = $request->available_qty;
         if ($request->date) {
             $discount->date = DateTime::createFromFormat('d.m.Y', $request->date)->getTimestamp();
+        }else{
+            $discount->date = null;
         }
         $discount->save();
 

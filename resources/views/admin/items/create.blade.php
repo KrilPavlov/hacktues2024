@@ -106,15 +106,15 @@
                     <h2>Други</h2>
                 </div>
                 <div class="form-check form-check-custom form-check-solid mb-2">
-                    <input name="published" class="form-check-input" type="checkbox"  id="published"/>
+                    <input name="published" class="form-check-input" type="checkbox" id="published" />
                     <label for="published" class="form-check-label">Публикуване на продукта</label>
                 </div>
                 <div class="form-check form-check-custom form-check-solid mb-2">
-                    <input name="stock_hide" class="form-check-input" type="checkbox" id="stock_hide"/>
+                    <input name="stock_hide" class="form-check-input" type="checkbox" id="stock_hide" />
                     <label for="stock_hide" class="form-check-label">Скрий цената при изчерпана наличност</label>
                 </div>
                 <div class="form-check form-check-custom form-check-solid mb-2">
-                    <input name="delivery_on_request" class="form-check-input" type="checkbox" id="delivery_on_request"/>
+                    <input name="delivery_on_request" class="form-check-input" type="checkbox" id="delivery_on_request" />
                     <label for="delivery_on_request" class="form-check-label">Доставка по заявка</label>
                 </div>
             </div>
@@ -573,130 +573,131 @@
                                 <div data-repeater-list="kt_ecommerce_add_product_color" class="d-flex flex-column gap-3">
                                     <div data-repeater-item="color" class="form-group d-flex flex-wrap gap-5">
                                         <!--begin::Select2-->
-                                        <div class="w-80 w-md-120px" style="width: 200px;">
+                                        {{-- <div class="w-80 w-md-120px" style="width: 200px;">
                                             <select class="form-select" name="color_id[]" data-control="select2" data-placeholder="Изберете цвят" data-kt-ecommerce-catalog-add-product="product_option">
                                                 <option></option>
                                                 @foreach(App\Models\ItemVariationType::where('type', 'color')->get() as $color)
                                                 <option value="{{$color->id}}">{{$color->name}}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <input type="number" step='1' class="form-control mw-100 w-150px" name="color_quantity[]" placeholder="Количество" />
-                                        <input type="number" step='0.01' class="form-control mw-100 w-150px" name="color_price[]" placeholder="Оскъпяване (лв.)" />
-                                        <input type="color" id="favcolor" name="color_code[]"><br><br>
-
+                                        @endforeach
+                                        </select>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="form-group mt-5">
-                                <button type="button" class="btn btn-primary" id="dynamic-add-color" data-repeater-create="" class="btn btn-sm btn-light-primary">
-                                    <span class="svg-icon svg-icon-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                            <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
-                                            <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
-                                        </svg>
-                                    </span>
-                                    Добави цвят
-                                </button>
-                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_1"> <!--begin::Svg Icon | path: icons/duotune/arrows/arr087.svg-->
-                                    <span class="svg-icon svg-icon-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                            <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
-                                            <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
-                                        </svg>
-                                    </span>
-                                    Създай нов цвят
-                                </button>
+                                    <input type="number" step='1' class="form-control mw-100 w-150px" name="color_quantity[]" placeholder="Количество" />
+                                    <input type="number" step='0.01' class="form-control mw-100 w-150px" name="color_price[]" placeholder="Оскъпяване (лв.)" />
+                                    <input type="color" id="favcolor" name="color_code[]"><br><br>
+                                    --}}
 
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            <div class="card card-flush py-4 mb-5">
-                <div class="card-header">
-                    <div class="card-title">
-                        <h2>Размери</h2>
-                    </div>
-                </div>
-                <div class="card-body pt-0 mb-5">
-                    <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
-                        <div id="kt_ecommerce_add_product_size">
-                            <div class="form-group">
-                                <div data-repeater-list="kt_ecommerce_add_product_size" class="d-flex flex-column gap-3">
-                                    <div data-repeater-item="size" class="form-group d-flex flex-wrap gap-5">
-                                        <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" />
-                                        <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" />
-                                        <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" />
-                                        <div class="col">
-                                            <label for="size_filter[]" class="form-label">Само филтър</label>
-                                            <select class="form-select-sm" aria-label="Select example" name="size_filter[]">
-                                                <option value="">НЕ</option>
-                                                <option value="1">ДА</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group mt-5">
-                                <button type="button" class="btn btn-primary" id="dynamic-add-size" data-repeater-create="size" class="btn btn-sm btn-light-primary">
-                                    <span class="svg-icon svg-icon-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                            <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
-                                            <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
-                                        </svg>
-                                    </span>
-                                    Добави размер
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                        <div class="form-group mt-5">
+                            <button type="button" class="btn btn-primary" id="dynamic-add-color" data-repeater-create="" class="btn btn-sm btn-light-primary">
+                                <span class="svg-icon svg-icon-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                        <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                    </svg>
+                                </span>
+                                Добави цвят
+                            </button>
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_1"> <!--begin::Svg Icon | path: icons/duotune/arrows/arr087.svg-->
+                                <span class="svg-icon svg-icon-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                        <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                    </svg>
+                                </span>
+                                Създай нов цвят
+                            </button>
 
-            <div class="card card-flush py-4">
-                <div class="card-header">
-                    <div class="card-title">
-                        <h2>Разновидности</h2>
-                    </div>
-                </div>
-                <div class="card-body pt-0">
-                    <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
-                        <div id="kt_ecommerce_add_product_custom">
-                            <div class="form-group">
-                                <div data-repeater-list="kt_ecommerce_add_product_custom" class="d-flex flex-column gap-3">
-                                    <div data-repeater-item="custom" class="form-group d-flex flex-wrap gap-5">
-                                        <input type="text" class="form-control mw-100 w-150px" name="custom_name[]" placeholder="Наименование" />
-                                        <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" />
-                                        <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)" />
-                                        <input type="text" class="form-control mw-100 w-150px" name="custom_value[]" placeholder="Тип разновидност" />
-
-                                        <div class="col">
-                                            <label for="custom_filter[]" class="form-label">Само филтър</label>
-                                            <select class="form-select-sm" aria-label="Select example" name="custom_filter[]">
-                                                <option value="">НЕ</option>
-                                                <option value="1">ДА</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group mt-5">
-                                <button type="button" class="btn btn-primary" id="dynamic-add-custom" data-repeater-create="custom" class="btn btn-sm btn-light-primary">
-                                    <span class="svg-icon svg-icon-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                            <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
-                                            <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
-                                        </svg>
-                                    </span>
-                                    Добави разновидност
-                                </button>
-                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+        <div class="card card-flush py-4 mb-5">
+            <div class="card-header">
+                <div class="card-title">
+                    <h2>Размери</h2>
+                </div>
+            </div>
+            <div class="card-body pt-0 mb-5">
+                <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
+                    <div id="kt_ecommerce_add_product_size">
+                        <div class="form-group">
+                            <div data-repeater-list="kt_ecommerce_add_product_size" class="d-flex flex-column gap-3">
+                                <div data-repeater-item="size" class="form-group d-flex flex-wrap gap-5">
+                                    <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" />
+                                    <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" />
+                                    <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" />
+                                    <div class="col">
+                                        <label for="size_filter[]" class="form-label">Само филтър</label>
+                                        <select class="form-select-sm" aria-label="Select example" name="size_filter[]">
+                                            <option value="">НЕ</option>
+                                            <option value="1">ДА</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mt-5">
+                            <button type="button" class="btn btn-primary" id="dynamic-add-size" data-repeater-create="size" class="btn btn-sm btn-light-primary">
+                                <span class="svg-icon svg-icon-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                        <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                    </svg>
+                                </span>
+                                Добави размер
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-flush py-4">
+            <div class="card-header">
+                <div class="card-title">
+                    <h2>Разновидности</h2>
+                </div>
+            </div>
+            <div class="card-body pt-0">
+                <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
+                    <div id="kt_ecommerce_add_product_custom">
+                        <div class="form-group">
+                            <div data-repeater-list="kt_ecommerce_add_product_custom" class="d-flex flex-column gap-3">
+                                <div data-repeater-item="custom" class="form-group d-flex flex-wrap gap-5">
+                                    <input type="text" class="form-control mw-100 w-150px" name="custom_name[]" placeholder="Наименование" />
+                                    <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" />
+                                    <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)" />
+                                    <input type="text" class="form-control mw-100 w-150px" name="custom_value[]" placeholder="Тип разновидност" />
+
+                                    <div class="col">
+                                        <label for="custom_filter[]" class="form-label">Само филтър</label>
+                                        <select class="form-select-sm" aria-label="Select example" name="custom_filter[]">
+                                            <option value="">НЕ</option>
+                                            <option value="1">ДА</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mt-5">
+                            <button type="button" class="btn btn-primary" id="dynamic-add-custom" data-repeater-create="custom" class="btn btn-sm btn-light-primary">
+                                <span class="svg-icon svg-icon-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                        <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                    </svg>
+                                </span>
+                                Добави разновидност
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     </div>
 
 
@@ -735,12 +736,12 @@
                 @csrf
                 <div class="modal-body">
                     <div class="form-group mb-5">
-                        <label for="exampleInputEmail1">Наименование на цвета</label>
+                        <label for="exampleInputEmail1">Наименование на цвета*</label>
                         <input type="text" id="color_name" name="color_name" class="form-control" required="">
                     </div>
                     <div class="form-group">
-                        <label for="exampleInputEmail1">Цвят</label>
-                        <input type="text" id="color_color" name="color_color" class="form-control" required="">
+                        <label for="exampleInputEmail1">Цвят*</label>
+                        <input type="color" id="color_color" name="color_color" class="form-control" required="">
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -1007,14 +1008,81 @@
     $(document).ready(function() {
         const deleteBtn = '<button type="button" data-repeater-delete="" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">			<rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />			<rect x="8.46447" y="7.05029" width="12" height="2" rx="1" transform="rotate(45 8.46447 7.05029)" fill="black" />		</svg>	</span>    <!--end::Svg Icon--></button>';
         $('#dynamic-add-color').on('click', function() {
-            var newItem = $('[data-repeater-item="color"]:first').clone(true);
-            newItem.find('input[type="text"]').val('');
-            newItem.find('input[type="number"]').val('');
-            newItem.find('select').select2();
-            newItem.css('display', 'block');
-            newItem.append(deleteBtn);
-            $('[data-repeater-list="kt_ecommerce_add_product_color"]').append(newItem);
+            var colorContainer = document.createElement('div');
+            colorContainer.setAttribute('data-repeater-item', 'color');
+            colorContainer.className = 'form-group d-flex flex-wrap gap-5';
+
+            // Create Select2 container
+            var selectContainer = document.createElement('div');
+            selectContainer.className = 'w-80 w-md-120px';
+            selectContainer.style.width = '200px';
+
+            var select = document.createElement('select');
+            select.className = 'form-select';
+            select.setAttribute('name', 'color_id[]');
+            select.setAttribute('data-placeholder', 'Изберете цвят');
+            select.setAttribute('data-kt-ecommerce-catalog-add-product', 'product_option');
+            var option = document.createElement('option');
+            select.appendChild(option);
+
+            selectContainer.appendChild(select);
+            colorContainer.appendChild(selectContainer);
+
+            // Init Select2
+            $(select).select2();
+
+            // Create options
+            var colors = <?php echo json_encode(App\Models\ItemVariationType::where('type', 'color')->get()); ?>;
+            colors.forEach(function(color) {
+                var option = document.createElement('option');
+                option.value = color.id;
+                option.text = color.name;
+                console.log(color.value);
+                option.dataset.color = color.value;
+                select.appendChild(option);
+            });
+
+            selectContainer.appendChild(select);
+            colorContainer.appendChild(selectContainer);
+
+            // Create quantity input
+            var quantityInput = document.createElement('input');
+            quantityInput.type = 'number';
+            quantityInput.step = '1';
+            quantityInput.className = 'form-control mw-100 w-150px';
+            quantityInput.setAttribute('name', 'color_quantity[]');
+            quantityInput.setAttribute('placeholder', 'Количество');
+            colorContainer.appendChild(quantityInput);
+
+            // Create price input
+            var priceInput = document.createElement('input');
+            priceInput.type = 'number';
+            priceInput.step = '0.01';
+            priceInput.className = 'form-control mw-100 w-150px';
+            priceInput.setAttribute('name', 'color_price[]');
+            priceInput.setAttribute('placeholder', 'Оскъпяване (лв.)');
+            colorContainer.appendChild(priceInput);
+
+            // Create color input
+            var colorInput = document.createElement('input');
+            colorInput.type = 'color';
+            colorInput.id = 'favcolor';
+            colorInput.setAttribute('name', 'color_code[]');
+            // colorInput.setAttribute('disabled', true);
+            colorContainer.appendChild(colorInput);
+            colorContainer.insertAdjacentHTML('beforeend', deleteBtn);
+
+            $('[data-repeater-list="kt_ecommerce_add_product_color"]').append(colorContainer);
+
         })
+
+        $(document).on('change', '[name="color_id[]"]', function() {
+            var parentElement = this.closest('.form-group');
+            var selectedColor = this.options[this.selectedIndex].dataset.color;
+            var favcolorInput = parentElement.querySelector('[name="color_code[]"]');
+            favcolorInput.value = selectedColor;
+        });
+
         $('#dynamic-add-size').on('click', function() {
             var newItem = $('[data-repeater-item="size"]:first').clone(true);
             newItem.find('input[type="text"]').val('');
@@ -1023,6 +1091,7 @@
             newItem.append(deleteBtn);
             $('[data-repeater-list="kt_ecommerce_add_product_size"]').append(newItem);
         })
+
         $('#dynamic-add-custom').on('click', function() {
             var newItem = $('[data-repeater-item="custom"]:first').clone(true);
             newItem.find('input[type="text"]').val('');

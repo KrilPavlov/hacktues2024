@@ -182,6 +182,7 @@ class ProductController extends Controller
 
     public function update(Request $request, $item)
     {
+        // dd($request->all());
         $item = Item::withoutGlobalScopes()->where('url', $item)->first();
         $this->storeProductImages($item);
         $this->storeProductB2bImages($item);
@@ -226,7 +227,7 @@ class ProductController extends Controller
     public function getUrl(Request $request)
     {
         if ($request->title) {
-            return response()->json(['slug' => Str::slug($request->title)]);
+            return response()->json(['slug' => 'pr-'.Str::slug($request->title)]);
         }
     }
 
