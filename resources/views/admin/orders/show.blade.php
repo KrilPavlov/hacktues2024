@@ -503,7 +503,7 @@
                                                 </tr>
                                                 @endif
                                                 <tr>
-                                                    <td colspan="4" class="fs-3 text-dark text-end">Общо</td>
+                                                    <td colspan="4" class="fs-3 text-dark text-end">Общо (вкл. ДДС)</td>
                                                     <td class="text-dark fs-3 fw-boldest text-end">{{number_format($order->amount, 2, '.', '')}} лв.</td>
                                                 </tr>
                                                 <!--end::Grand total-->
