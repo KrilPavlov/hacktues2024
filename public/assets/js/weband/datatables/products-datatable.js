@@ -61,7 +61,7 @@ $(document).ready(function () {
       }, {
         data: "name",
         name: "name",
-        width: 150
+        width: 130
       }, {
         data: "promo",
         name: "promo",
@@ -83,6 +83,7 @@ $(document).ready(function () {
         name: "manufacturer",
         width: 30
       }, {
+        width: 20,
         data: "actions",
         name: "actions",
         className: "text-right"
