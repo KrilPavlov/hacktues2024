@@ -57,7 +57,7 @@
                         <input type="hidden" name="new_tab" value="0">
                         <div class="form-check form-switch form-check-custom form-check-solid">
                             <input class="form-check-input" name="new_tab" type="checkbox" value="1" id="new-tab" @if(isset($sliderSettings['new_tab'])) {{ $sliderSettings['new_tab'] ? 'checked' : '' }} @endif />
-                            <label class="form-check-label" for="pause-on-hover">
+                            <label class="form-check-label" for="new-tab">
                                 New tab
                             </label>
                         </div>

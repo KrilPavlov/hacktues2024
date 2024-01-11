@@ -57,7 +57,7 @@ class DiscountController extends Controller
         $code->save();
 
         // try {
-            Notification::route('mail', $request->email)->notify(new PromocodeNotification($code));
+        Notification::route('mail', $request->email)->notify(new PromocodeNotification($code));
         // } catch (\Exception $e) {
 
         //     return redirect()->back()->with(['error' => 'Грешка при изпращане на имейл известия.']);
@@ -80,7 +80,8 @@ class DiscountController extends Controller
             [
                 'code' => 'required|string|min:5|max:10|unique:codes,code,' . $discount->id,
                 'type' => 'required',
-                'code_value' => 'required'
+                'code_value' => 'required',
+                'email' => 'email|required',
             ],
             [
                 'code.required' => 'Полето за кода е празно.',
@@ -88,7 +89,10 @@ class DiscountController extends Controller
                 'code.min' => 'Кодът е твърде къс.',
                 'code.max' => 'Кодът е твърде дълъг.',
                 'type.required' => 'Моля посочете типа на отстъпката.',
-                'code_value.required' => 'Полето за стойност е празно.'
+                'code_value.required' => 'Полето за стойност е празно.',
+                'email.required' => 'Полето за имейл е празно.',
+                'email.email' => 'Въведете правилен имейл.',
+
             ]
         );
 
@@ -97,7 +101,9 @@ class DiscountController extends Controller
         $discount->type = $request->type;
         $discount->value = $request->code_value;
         $discount->max = $request->available_qty;
-        $discount->date = DateTime::createFromFormat('d.m.Y', $request->date)->getTimestamp();
+        if ($request->date) {
+            $discount->date = DateTime::createFromFormat('d.m.Y', $request->date)->getTimestamp();
+        }
         $discount->save();
 
         return redirect()->route('admin.discounts.index')->with('success', "Кодът беше редактиран.");
