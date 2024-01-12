@@ -599,7 +599,7 @@ new Vue({
           app.courier = $('#controller_courier').val();
           app.selected_city = parseInt($('#controller_city_id').val());
           app.city_name = $('#controller_city_name').val();
-          //this.post_code = $('#controller_post_code').val();
+          this.post_code = $('#controller_post_code').val();
           app.street = $('#controller_address').val();
           if (app.delivery_method == 'office') {
             app.office = parseInt($('#controller_office_id').val());
