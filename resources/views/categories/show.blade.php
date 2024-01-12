@@ -8,6 +8,12 @@
     @section('description', $seo['description'])
 @endif
 
+@if($category->image)
+@section('og_image', $category->getImagePath())
+@else
+@section('og_image', $category->getCategoryFirstProductImage())
+@endif
+
 @section('content')
 <!-- Header css -->
 <link rel="stylesheet" href="{{ asset('css/category.css') }}">
