@@ -41,7 +41,7 @@ class ProductController extends Controller
     }
     public function getDatatable(Request $request)
     {
-        
+
         $items = Item::withoutGlobalScopes()->when($request->search, function ($query, $search) {
             return $query->where('name', 'like', '%' . $search . '%')->orWhere('code', 'like', '%' . $search . '%');
         })->when($request->category, function ($query, $category) {
@@ -63,11 +63,8 @@ class ProductController extends Controller
                 return $query->where('published', $request->published);
             }
             return $query;
-        })->when($request->visibility, function ($query) use ($request) {
-            if ($request->visibility != 'all') {
-                return $query->where('visibility', $request->visibility);
-            }
-            return $query;
+        })->when($request->visibility != 'all', function ($query) use ($request) {
+            return $query->where('visibility', $request->visibility);
         })
             ->orderBy('id', 'desc');
 

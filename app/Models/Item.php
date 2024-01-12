@@ -737,15 +737,13 @@ class Item extends Model
 
     public function getVisibilityName()
     {
-        if ($this->visibility != null) {
-            switch ($this->visibility) {
-                case 0:
-                    return 'Всички';
-                case 1:
-                    return 'MaxAuto24';
-                case 2:
-                    return 'B2b';
-            }
+        switch ($this->visibility) {
+            case 0:
+                return 'Всички';
+            case 1:
+                return 'MaxAuto24';
+            case 2:
+                return 'B2b';
         }
     }
 }
