@@ -53,19 +53,15 @@ class ProductController extends Controller
                 return $query->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))');
             }
             return $query;
-        })->when($request->manufacturer, function ($query, $manufacturer) {
-            if ($manufacturer != 'all') {
-                return $query->where('manufacturer', $manufacturer);
-            }
-            return $query;
-        })->when(filled($request->published), function ($query) use ($request) {
-            if ($request->published != 'all') {
-                return $query->where('published', $request->published);
-            }
-            return $query;
-        })->when($request->visibility != 'all', function ($query) use ($request) {
-            return $query->where('visibility', $request->visibility);
+        })->when(filled($request->manufacturer) && $request->manufacturer != 'all', function ($query) use ($request) {
+            return $query->where('manufacturer', $request->manufacturer);
         })
+            ->when(filled($request->published) && $request->published != 'all', function ($query) use ($request) {
+                return $query->where('published', $request->published);
+            })
+            ->when(filled($request->visibility) && $request->visibility != 'all', function ($query) use ($request) {
+                return $query->where('visibility', $request->visibility);
+            })
             ->orderBy('id', 'desc');
 
         return DataTables::of($items)
