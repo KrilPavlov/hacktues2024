@@ -207,25 +207,25 @@
                             <div class="card-body pt-0">
                                 <div class="row mb-5">
                                     <div class="col">
-                                        <label class="required form-label">Наименование на фирма</label>
+                                        <label class="form-label">Наименование на фирма</label>
                                         <input class="form-control" name="icompany" value="{{old('icompany')}}" />
                                     </div>
                                     <div class="col">
-                                        <label class="required form-label">ЕИК/ЗДДС</label>
+                                        <label class="form-label">ЕИК/ЗДДС</label>
                                         <input class="form-control" name="ivat" value="{{old('ivat')}}" />
                                     </div>
                                 </div>
                                 <div class="row mb-5">
                                     <div class="col">
-                                        <label class="required form-label">Населено място</label>
+                                        <label class="form-label">Населено място</label>
                                         <input class="form-control" name="icity" value="{{old('icity')}}" />
                                     </div>
                                     <div class="col">
-                                        <label class="required form-label">Пощенски код</label>
+                                        <label class="form-label">Пощенски код</label>
                                         <input type='text' class="form-control" name="ipost_code" value="{{old('ipost_code')}}" />
                                     </div>
                                 </div>
-                                <label class="required form-label">Адрес</label>
+                                <label class="form-label">Адрес</label>
                                 <input type='text' class="form-control" name="iaddress" value="{{old('icompany_address')}}" />
 
                             </div>

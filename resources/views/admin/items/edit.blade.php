@@ -311,7 +311,7 @@
                                 </div>
                                 <!--end::Input group-->
                                 <!--begin::Input group-->
-                                <div class="fv-row flex-md-root">
+                            {{--    <div class="fv-row flex-md-root">
                                     <!--begin::Label-->
                                     <label class="form-label">От</label>
                                     <!--end::Label-->
@@ -333,6 +333,7 @@
 
                                     <!--end::Input-->
                                 </div>
+                                --}}
                                 <!--end::Input group-->
                             </div>
                             <!--end:Tax-->
@@ -496,7 +497,7 @@
                         </div>
                         <!--end::Input group-->
                         <!--begin::Input group-->
-                        <div class="fv-row flex-md-root">
+                    {{--    <div class="fv-row flex-md-root">
                             <!--begin::Label-->
                             <label class="form-label">От</label>
                             <!--end::Label-->
@@ -518,6 +519,7 @@
 
                             <!--end::Input-->
                         </div>
+                        --}}
                         <!--end::Input group-->
                     </div>
                     <!--end:Tax-->
