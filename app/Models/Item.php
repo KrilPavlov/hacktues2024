@@ -32,7 +32,8 @@ class Item extends Model
         return 'url';
     }
 
-    public function checkUrl($url, $item = null){
+    public function checkUrl($url, $item = null)
+    {
         if ($item) {
             return Item::where('url', $url)->where('id', '!=', $item->id)->exists();
         }
@@ -74,22 +75,22 @@ class Item extends Model
     public function scopeSearch($query, $term = null)
     {
         collect(explode('-_-', $term))->filter()->each(function ($term) use ($query) {
-            $term = '%'.$term.'%';
+            $term = '%' . $term . '%';
 
-            $query->where(function($query) use ($term) {
+            $query->where(function ($query) use ($term) {
                 $query->where('name', 'like', $term)
-                ->orWhere('text', 'like', $term)
-                ->orWhere('code', 'like', $term)
-                ->orWhereHas('brand', function($query) use ($term) {
-                    $query->where('name', 'like', $term);
-                });
+                    ->orWhere('text', 'like', $term)
+                    ->orWhere('code', 'like', $term)
+                    ->orWhereHas('brand', function ($query) use ($term) {
+                        $query->where('name', 'like', $term);
+                    });
             });
         });
     }
 
     public function scopeFromType($query, Type $type)
     {
-        $query->whereHas('categories', function($query) use ($type) {
+        $query->whereHas('categories', function ($query) use ($type) {
             $query->where('type', $type->id);
         });
     }
@@ -202,14 +203,14 @@ class Item extends Model
 
     public function getImagePath($size = 'Medium')
     {
-        return asset('Images/Items/'.$size.'/'.$this->getImage());
+        return asset('Images/Items/' . $size . '/' . $this->getImage());
     }
 
     public function getImagesSeo()
     {
         $images = [];
         foreach ($this->media as $media) {
-            $images[] = '"'. asset('Images/Small/'.$media->image) . '"';
+            $images[] = '"' . asset('Images/Small/' . $media->image) . '"';
         }
 
         return implode(',', $images);
@@ -391,13 +392,13 @@ class Item extends Model
         }
 
         // why reverse ?
-//        for ($i = 5; $i > 0; $i--) {
-//            if ($i > $this->reating) {
-//                $rating .= '<em class="null"></em>';
-//            } else {
-//                $rating .= '<em class="full"></em>';
-//            }
-//        }
+        //        for ($i = 5; $i > 0; $i--) {
+        //            if ($i > $this->reating) {
+        //                $rating .= '<em class="null"></em>';
+        //            } else {
+        //                $rating .= '<em class="full"></em>';
+        //            }
+        //        }
 
         for ($i = 1; $i <= 5; $i++) {
             if ($i <= $this->reating) {
@@ -415,12 +416,12 @@ class Item extends Model
     }
 
     // public function seoTextCutted(){
-        // return substr(strip_tags($this->description), 0, 150).'...';
+    // return substr(strip_tags($this->description), 0, 150).'...';
     // }
 
     public function getTextCutted()
     {
-        return substr(strip_tags($this->text), 0, 860).'...';
+        return substr(strip_tags($this->text), 0, 860) . '...';
     }
 
     public function getCategoryNames()
@@ -470,7 +471,7 @@ class Item extends Model
     public function getPriceValidUntil()
     {
         $priceValidUntil = "";
-        if($this->tdate != null){
+        if ($this->tdate != null) {
             $priceValidUntil = date('Y-m-d', $this->tdate);
         }
 
@@ -548,7 +549,7 @@ class Item extends Model
 
     public function getDeliveryTime()
     {
-        if($this->types()->count()) {
+        if ($this->types()->count()) {
             $quantity = $this->types()->sum('quantity');
 
             if ($quantity > 0 && $this->status != 3) {
@@ -558,7 +559,7 @@ class Item extends Model
             return 'NO';
         }
 
-        if ($this->quantity > 0 && $this->status !=3) {
+        if ($this->quantity > 0 && $this->status != 3) {
             return '2 работни дни';
         }
 
@@ -662,7 +663,7 @@ class Item extends Model
 
     public function getAvailabilityForFacebookExport()
     {
-        if (($this->total > 0 || $this->quantity > 0) && $this->status !=3) {
+        if (($this->total > 0 || $this->quantity > 0) && $this->status != 3) {
             return 'in stock';
         }
 
@@ -729,7 +730,22 @@ class Item extends Model
         return $this->categories->first();
     }
 
-    public function getPromodates($timestamp){
+    public function getPromodates($timestamp)
+    {
         return date('d.m.Y', $timestamp);
+    }
+
+    public function getVisibilityName()
+    {
+        if ($this->visibility != null) {
+            switch ($this->visibility) {
+                case 0:
+                    return 'Всички';
+                case 1:
+                    return 'MaxAuto24';
+                case 2:
+                    return 'B2b';
+            }
+        }
     }
 }

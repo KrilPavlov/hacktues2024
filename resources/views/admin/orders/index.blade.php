@@ -67,7 +67,7 @@
                     <span class="sr-only">Loading...</span>
                 </div>
             </div> -->
-            <div id="loading_spinner" style="display: none;">Зареждане...</div>
+            <div id="loading_spinner" style="display: none;">Зареждане...</div> 
 
             <table id="orders_table" class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
                 <thead>

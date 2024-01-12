@@ -31,9 +31,9 @@ $(document).ready(function () {
       }]
     });
   }
+  var datatable = fill_datatable();
 
-  var datatable = fill_datatable(); // Search at the press of a button
-
+  // Search at the press of a button
   $('#search_button').on('click', function (e) {
     e.preventDefault();
     $('#product_sliders_datatable').DataTable().destroy();
@@ -45,8 +45,9 @@ $(document).ready(function () {
       datatable = fill_datatable();
       return false;
     }
-  }); // Resource delete
+  });
 
+  // Resource delete
   datatable.on('click', '.delete-resource', function (event) {
     event.preventDefault();
     var delete_route = $(this).data('delete-route');

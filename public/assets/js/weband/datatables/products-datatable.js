@@ -10,17 +10,19 @@ $(document).ready(function () {
   $('#published').val(localStorage.getItem('admin_products_published'));
   $('#manufacturer').val(localStorage.getItem('admin_products_manufacturer'));
   $('#manufacturer').trigger('change');
-
+  $('#visibility').val(localStorage.getItem('admin_products_visibility'));
   function fill_datatable() {
     var route = $('#products_datatable').data('load-route');
     var search = $('#search').val();
     var category = $('#category').val();
     var published = $('#published').val();
     var manufacturer = $('#manufacturer').val();
+    var visibility = $('#visibility').val();
     localStorage.setItem('admin_products_search', search);
     localStorage.setItem('admin_products_category', category);
     localStorage.setItem('admin_products_published', published);
     localStorage.setItem('admin_products_manufacturer', manufacturer);
+    localStorage.setItem('admin_products_visibility', visibility);
     return $('#products_datatable').DataTable({
       processing: true,
       serverSide: true,
@@ -33,9 +35,18 @@ $(document).ready(function () {
           search: search,
           category: category,
           published: published,
-          manufacturer: manufacturer
+          manufacturer: manufacturer,
+          visibility: visibility
+        },
+        "beforeSend": function beforeSend() {
+          $('#loading_spinner').show(); // Показване на индикатора за зареждане преди изпращане на заявката
+        },
+
+        "complete": function complete() {
+          $('#loading_spinner').hide(); // Скриване на индикатора за зареждане след приключване на заявката
         }
       },
+
       // Selecting rows with checkboxes
       select: {
         style: 'multi',
@@ -46,7 +57,8 @@ $(document).ready(function () {
         thead.getElementsByTagName('th')[0].innerHTML = "\n                <label class=\"kt-checkbox kt-checkbox--single kt-checkbox--solid kt-checkbox--brand\">\n                    <input type=\"checkbox\" value=\"\" class=\"form-check-input kt-group-checkable\">\n                    <span></span>\n                </label>";
       },
       dom: "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>" + "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>",
-      columnDefs: [// Make the first column a checkbox
+      columnDefs: [
+      // Make the first column a checkbox
       {
         targets: 0,
         orderable: false,
@@ -91,7 +103,6 @@ $(document).ready(function () {
       }]
     });
   }
-
   var datatable = fill_datatable(); // Search at the press of a button
 
   $('#search_button').on('click', function (e) {
@@ -105,7 +116,6 @@ $(document).ready(function () {
       selected: true
     }).count();
     $('#products-selected-count').html(count);
-
     if (count > 0) {
       $('#mass-action-wrapper').collapse('show');
     } else {
@@ -117,7 +127,6 @@ $(document).ready(function () {
       selected: true
     }).count();
     $('#products-selected-count').html(count);
-
     if (count > 0) {
       $('#mass-action-wrapper').collapse('show');
     } else {
@@ -138,7 +147,6 @@ $(document).ready(function () {
       }
     });
   });
-
   function fill_ids(list_id) {
     // Get the row data of the selected documents
     var rows = datatable.rows({
@@ -150,7 +158,6 @@ $(document).ready(function () {
     });
     return $(list_id).html(ids_html);
   }
-
   $('#update-products-btn').click(function (e) {
     fill_ids('.product-list').promise().done(function () {
       $('#product-form').submit();
@@ -267,7 +274,8 @@ $(document).ready(function () {
           }
         }).fail(function (err) {
           Swal.fire("Опа", "Възникна проблем", "error");
-        }).always(function () {// console.log("complete");
+        }).always(function () {
+          // console.log("complete");
         });
       }
     });

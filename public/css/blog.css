@@ -142,7 +142,6 @@ section.page a.post img {
 }
 section.page a.post div {
   grid-area: date;
-  width: -webkit-fit-content;
   width: -moz-fit-content;
   width: fit-content;
 }
@@ -527,7 +526,6 @@ section.blog-page div.date {
   font-family: OpenSansBold;
   font-size: 15px;
   color: white;
-  width: -webkit-fit-content;
   width: -moz-fit-content;
   width: fit-content;
   padding-right: 20px;

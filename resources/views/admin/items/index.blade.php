@@ -112,6 +112,8 @@
             </div>
         </form>
         <!--begin::Table-->
+        <div id="loading_spinner" style="display: none;">Зареждане...</div> 
+
         <table class="table align-middle table-row-dashed fs-6 gy-5 mb-0" id="products_datatable" data-load-route="{{ route('data.products.datatable') }}">
             <!--begin::Table head-->
             <thead>

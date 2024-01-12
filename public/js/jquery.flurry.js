@@ -3,8 +3,7 @@ var __webpack_exports__ = {};
 /*!**********************************************!*\
   !*** ./resources/assets/js/jquery.flurry.js ***!
   \**********************************************/
-function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") { _typeof = function _typeof(obj) { return typeof obj; }; } else { _typeof = function _typeof(obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }; } return _typeof(obj); }
-
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 /**
  * Flurry jQuery Plugin
  *
@@ -21,7 +20,6 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
  * @license   https://github.com/joshmcrty/Flurry/blob/master/LICENSE GPLv2
  */
 ;
-
 (function ($, undefined) {
   /**
    * requestAnimationFrame polyfill by Erik Möller. fixes from Paul Irish and Tino Zijdel
@@ -33,12 +31,10 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
   (function () {
     var lastTime = 0;
     var vendors = ['ms', 'moz', 'webkit', 'o'];
-
     for (var x = 0; x < vendors.length && !window.requestAnimationFrame; ++x) {
       window.requestAnimationFrame = window[vendors[x] + 'RequestAnimationFrame'];
       window.cancelAnimationFrame = window[vendors[x] + 'CancelAnimationFrame'] || window[vendors[x] + 'CancelRequestAnimationFrame'];
     }
-
     if (!window.requestAnimationFrame) {
       window.requestAnimationFrame = function (callback, element) {
         var currTime = new Date().getTime();
@@ -50,16 +46,16 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
         return id;
       };
     }
-
     if (!window.cancelAnimationFrame) {
       window.cancelAnimationFrame = function (id) {
         clearTimeout(id);
       };
     }
-  })(); // Change this to your plugin name.
+  })();
 
-
+  // Change this to your plugin name.
   var pluginName = 'flurry';
+
   /**
    * Behaves the same as setInterval except uses requestAnimationFrame() where possible for better performance
    *
@@ -71,27 +67,23 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
    * @param {function} fn The callback function
    * @param {int} delay The delay in milliseconds
    */
-
   function requestInterval(fn, delay) {
     /* jshint -W010 */
     var start = new Date().getTime(),
-        handle = new Object();
-
+      handle = new Object();
     function loop() {
       var current = new Date().getTime(),
-          delta = current - start;
-
+        delta = current - start;
       if (delta >= delay) {
         fn.call();
         start = new Date().getTime();
       }
-
       handle.value = window.requestAnimationFrame(loop);
     }
-
     handle.value = window.requestAnimationFrame(loop);
     return handle;
   }
+
   /**
    * Behaves the same as clearInterval except uses cancelRequestAnimationFrame() where possible for better performance
    *
@@ -102,27 +94,24 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
    * @link https://gist.github.com/joelambert/1002116
    * @param {int|object} fn The callback function
    */
-
-
   function clearRequestInterval(handle) {
     /* jshint -W030 */
-    window.cancelAnimationFrame ? window.cancelAnimationFrame(handle.value) : window.webkitCancelAnimationFrame ? window.webkitCancelAnimationFrame(handle.value) : window.webkitCancelRequestAnimationFrame ? window.webkitCancelRequestAnimationFrame(handle.value) :
-    /* Support for legacy API */
+    window.cancelAnimationFrame ? window.cancelAnimationFrame(handle.value) : window.webkitCancelAnimationFrame ? window.webkitCancelAnimationFrame(handle.value) : window.webkitCancelRequestAnimationFrame ? window.webkitCancelRequestAnimationFrame(handle.value) : /* Support for legacy API */
     window.mozCancelRequestAnimationFrame ? window.mozCancelRequestAnimationFrame(handle.value) : window.oCancelRequestAnimationFrame ? window.oCancelRequestAnimationFrame(handle.value) : window.msCancelRequestAnimationFrame ? window.msCancelRequestAnimationFrame(handle.value) : clearInterval(handle);
   }
+
   /**
    * Detects whether the browser supports CSS transitions (adapted from https://gist.github.com/jonraasch/373874)
    *
    * @return {boolean} True if CSS transitions are supported
    */
-
-
   function supportsTransitions() {
     var thisBody = document.body || document.documentElement,
-        thisStyle = thisBody.style,
-        support = thisStyle.transition !== undefined || thisStyle.WebkitTransition !== undefined || thisStyle.MozTransition !== undefined || thisStyle.MsTransition !== undefined || thisStyle.OTransition !== undefined;
+      thisStyle = thisBody.style,
+      support = thisStyle.transition !== undefined || thisStyle.WebkitTransition !== undefined || thisStyle.MozTransition !== undefined || thisStyle.MsTransition !== undefined || thisStyle.OTransition !== undefined;
     return support;
   }
+
   /**
    * Generate a random integer within a range provided
    *
@@ -130,42 +119,48 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
    * @param  {number} max The highest number of the range
    * @return {number}     The random integer within the range
    */
-
-
   function randomNumberInRange(min, max) {
     return Math.floor(Math.random() * (max - min + 1) + min);
   }
+
   /**
    * Creates a snowflake with randomized movement based on the options provided
    *
    * @param {object} options    The options set for the plugin
    * @param {object} $container The jQuery element to append each snowflake to.
    */
-
-
   function createFlake(options, $container, containerWidth) {
     // Set the character. If multiple characters are provided, randomly select one.
-    var character = options.character.length === 1 ? options.character : options.character.charAt(Math.round(randomNumberInRange(0, options.character.length - 1))); // Set the flake's starting position to a random number between the container width, including additional space for the wind setting
+    var character = options.character.length === 1 ? options.character : options.character.charAt(Math.round(randomNumberInRange(0, options.character.length - 1)));
 
-    var startX = randomNumberInRange(-Math.abs(options.wind), containerWidth + Math.abs(options.wind)); // Set the flake's ending X translation to a random number based on the wind and windVariance options
+    // Set the flake's starting position to a random number between the container width, including additional space for the wind setting
+    var startX = randomNumberInRange(-Math.abs(options.wind), containerWidth + Math.abs(options.wind));
 
-    var endX = startX + randomNumberInRange(options.wind - options.windVariance, options.wind + options.windVariance); // Set the flake's font size to a random number between the small and large options
+    // Set the flake's ending X translation to a random number based on the wind and windVariance options
+    var endX = startX + randomNumberInRange(options.wind - options.windVariance, options.wind + options.windVariance);
 
-    var fontSize = randomNumberInRange(options.small, options.large); // Set the flake's speed to a random number based on the speed setting and the randomized fontSize
+    // Set the flake's font size to a random number between the small and large options
+    var fontSize = randomNumberInRange(options.small, options.large);
 
-    var speed = options.speed / ((randomNumberInRange(fontSize * 1.2, fontSize * 0.8) - options.small) / (options.large - options.small) + 0.5); // Set the flake's ending Y translation based on the height setting and the randomized fontSize
+    // Set the flake's speed to a random number based on the speed setting and the randomized fontSize
+    var speed = options.speed / ((randomNumberInRange(fontSize * 1.2, fontSize * 0.8) - options.small) / (options.large - options.small) + 0.5);
 
-    var endY = options.height - fontSize; // Set the flake's rotation to a random degree based on the rotation and rotationVariance options
+    // Set the flake's ending Y translation based on the height setting and the randomized fontSize
+    var endY = options.height - fontSize;
 
-    var endRotation = randomNumberInRange(options.rotation - options.rotationVariance, options.rotation + options.rotationVariance); // Set the flake's color based on color options
+    // Set the flake's rotation to a random degree based on the rotation and rotationVariance options
+    var endRotation = randomNumberInRange(options.rotation - options.rotationVariance, options.rotation + options.rotationVariance);
 
-    var color = Array.isArray(options.color) ? options.color[Math.floor(Math.random() * options.color.length)] : options.color; // Create object to store final CSS properties for the flake
+    // Set the flake's color based on color options
+    var color = Array.isArray(options.color) ? options.color[Math.floor(Math.random() * options.color.length)] : options.color;
 
+    // Create object to store final CSS properties for the flake
     var endCSS = {
       "transform": "translateX(" + endX + "px) translateY(" + endY + "px) rotateZ(" + endRotation + "deg)",
       "opacity": 0
-    }; // Create the flake, set the CSS for it, and animate it
+    };
 
+    // Create the flake, set the CSS for it, and animate it
     var $flake = $('<span></span>');
     $flake.html(character).css({
       "color": options.blur && fontSize < (options.large + options.small) / 2 ? "transparent" : color,
@@ -183,13 +178,13 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
       "transition": "transform " + speed / 1000 + "s linear, opacity " + speed / 1000 + "s " + options.opacityEasing,
       "z-index": options.zIndex
     }).appendTo($container);
-
     if (supportsTransitions) {
       // Remove the flake element when it finishes transitioning
       $flake.on('transitionend.flurry', function (event) {
         $(event.target).remove();
-      }); // Set the endCSS to trigger the transition
+      });
 
+      // Set the endCSS to trigger the transition
       window.requestAnimationFrame(function () {
         $flake.css(endCSS);
       });
@@ -200,44 +195,45 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
       });
     }
   }
+
   /**
    * Plugin object constructor.
    * Implements the Revealing Module Pattern.
    */
-
-
   function Plugin(element, options) {
     // References to this plugin instance, DOM and jQuery versions of element.
     var self = this;
     var el = element;
-    var $el = $(element); // Extend default options with those supplied by user.
+    var $el = $(element);
 
+    // Extend default options with those supplied by user.
     options = $.extend({
       height: $el.height() > 200 ? 200 : $el.height(),
       // default to 200px or the height of the element, whichever is smaller
       useRelative: $el.is('body') ? false : true // default to false for the body element and true for all other elements
+    }, $.fn[pluginName].defaults, options);
 
-    }, $.fn[pluginName].defaults, options); // Ensure options that should be numbers are numbers
-
+    // Ensure options that should be numbers are numbers
     $.each(options, function (key, val) {
       if (parseInt(val)) {
         options[key] = parseInt(val);
       }
     });
+
     /**
      * Initialize plugin.
      */
-
     function init() {
       // Add any initialization logic here...
+
       // Set element position to relative if currently static
       if (options.useRelative === true && $el.css('position') === 'static') {
         $el.css({
           'position': 'relative'
         });
-      } // Create container element to hold snowflakes
+      }
 
-
+      // Create container element to hold snowflakes
       var $container = $(document.createElement('div')).addClass('flurry-container').css({
         'margin': 0,
         'padding': 0,
@@ -248,26 +244,28 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
         'height': options.height,
         'overflow': options.overflow,
         'pointer-events': 'none'
-      }).prependTo($el); // On window resize, recalculate the width used to generate flakes within
+      }).prependTo($el);
 
+      // On window resize, recalculate the width used to generate flakes within
       var containerWidth = $container.width();
       $(window).resize(function () {
         containerWidth = $container.width();
-      }); // Generate flakes at the interval set by the frequency setting
+      });
 
+      // Generate flakes at the interval set by the frequency setting
       self.flakeInterval = requestInterval(function () {
         createFlake(options, $container, containerWidth);
-      }, options.frequency); // Call onInit hook
+      }, options.frequency);
 
+      // Call onInit hook
       hook('onInit');
     }
+
     /**
      * Get/set a plugin option.
      * Get usage: $('#el').demoplugin('option', 'key');
      * Set usage: $('#el').demoplugin('option', 'key', value);
      */
-
-
     function option(key, val) {
       if (val) {
         options[key] = parseInt(val) || val;
@@ -275,28 +273,33 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
         return options[key];
       }
     }
+
     /**
      * Destroy plugin.
      * Usage: $('#el').demoplugin('destroy');
      */
-
-
     function destroy() {
       // Iterate over each matching element.
       $el.each(function () {
         var el = this;
-        var $el = $(this); // Add code to restore the element to its original state...
+        var $el = $(this);
+
+        // Add code to restore the element to its original state...
+
         // Cancel snowflake generation
+        clearRequestInterval(self.flakeInterval);
 
-        clearRequestInterval(self.flakeInterval); // Remove container
+        // Remove container
+        $el.find('.flurry-container').remove();
 
-        $el.find('.flurry-container').remove(); // Call onDestroy hook
+        // Call onDestroy hook
+        hook('onDestroy');
 
-        hook('onDestroy'); // Remove Plugin instance from the element.
-
+        // Remove Plugin instance from the element.
         $el.removeData('plugin_' + pluginName);
       });
     }
+
     /**
      * Callback hooks.
      * Usage: In the defaults object specify a callback function:
@@ -304,29 +307,27 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
      * Then somewhere in the plugin trigger the callback:
      * hook('hookName');
      */
-
-
     function hook(hookName) {
       if (options[hookName] !== undefined) {
         // Call the user defined function.
         // Scope is set to the jQuery element we are operating on.
         options[hookName].call(el);
       }
-    } // Initialize the plugin instance.
+    }
 
+    // Initialize the plugin instance.
+    init();
 
-    init(); // Expose methods of Plugin we wish to be public.
-
+    // Expose methods of Plugin we wish to be public.
     return {
       option: option,
       destroy: destroy
     };
   }
+
   /**
    * Plugin definition.
    */
-
-
   $.fn[pluginName] = function (options) {
     // If the first parameter is a string, treat this as a call to a public method.
     if (typeof arguments[0] === 'string') {
@@ -342,15 +343,15 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
           throw new Error('Method ' + methodName + ' does not exist on jQuery.' + pluginName);
         }
       });
-
       if (returnVal !== undefined) {
         // If the method returned a value, return the value.
         return returnVal;
       } else {
         // Otherwise, returning 'this' preserves chainability.
         return this;
-      } // If the first parameter is an object (options), or was omitted, instantiate a new instance of the plugin.
+      }
 
+      // If the first parameter is an object (options), or was omitted, instantiate a new instance of the plugin.
     } else if (_typeof(options) === "object" || !options) {
       return this.each(function () {
         // Only allow the plugin to be instantiated once.
@@ -360,21 +361,19 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
         }
       });
     }
-  }; // Default plugin options.
+  };
+
+  // Default plugin options.
   // Options can be overwritten when initializing plugin, by
   // passing an object literal, or after initialization:
   // $('#el').demoplugin('option', 'key', value);
   // The `height` and `useRelative` defaults are set in
   // the `Plugin()` function as they rely on the selected
   // element(s) to determine a default value
-
-
   $.fn[pluginName].defaults = {
     onInit: function onInit() {},
     onDestroy: function onDestroy() {},
-
     /* height: 200, */
-
     /* useRelative: false, */
     character: "❄",
     color: "white",
@@ -395,7 +394,6 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
     zIndex: 9999
   };
 })(jQuery);
-
 $(document).ready(function () {
   $('html.christmas-snow').flurry({
     character: '❅*❆',

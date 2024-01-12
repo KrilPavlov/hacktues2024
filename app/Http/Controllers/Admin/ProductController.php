@@ -41,6 +41,7 @@ class ProductController extends Controller
     }
     public function getDatatable(Request $request)
     {
+        
         $items = Item::withoutGlobalScopes()->when($request->search, function ($query, $search) {
             return $query->where('name', 'like', '%' . $search . '%')->orWhere('code', 'like', '%' . $search . '%');
         })->when($request->category, function ($query, $category) {
@@ -56,23 +57,27 @@ class ProductController extends Controller
             if ($manufacturer != 'all') {
                 return $query->where('manufacturer', $manufacturer);
             }
-
             return $query;
         })->when(filled($request->published), function ($query) use ($request) {
             if ($request->published != 'all') {
                 return $query->where('published', $request->published);
             }
-
             return $query;
-        })->orderBy('id','desc');
+        })->when($request->visibility, function ($query) use ($request) {
+            if ($request->visibility != 'all') {
+                return $query->where('visibility', $request->visibility);
+            }
+            return $query;
+        })
+            ->orderBy('id', 'desc');
 
         return DataTables::of($items)
             ->setRowId(function ($item) {
                 return 'item-' . $item->id;
             })->editColumn('name', function (Item $item) {
                 $addItem = $item;
-                return view('components.admin.datatables.items_list_to_add', compact('addItem'));  
-
+                $visibility = $item->getVisibilityName();
+                return view('components.admin.datatables.items_list_to_add', compact('addItem', 'visibility'));
             })->editColumn('promo', function (Item $item) {
                 return $item->promo ? $item->getPromoPercent() . '%' : '0 %';
             })->editColumn('manufacturer', function (Item $item) {
@@ -105,8 +110,8 @@ class ProductController extends Controller
 
     public function index()
     {
-        $categories = Category::withoutGlobalScopes()->orderBy('id','desc')->get();
-        $manufacturers = Brand::orderBy('id','desc')->get();
+        $categories = Category::withoutGlobalScopes()->orderBy('id', 'desc')->get();
+        $manufacturers = Brand::orderBy('id', 'desc')->get();
         return view('admin.items.index', compact("categories", "manufacturers"));
     }
 
@@ -133,8 +138,8 @@ class ProductController extends Controller
 
     public function edit(Item $product)
     {
-        if($product)
-        $this->deleteStorageImages("dropzone_images");
+        if ($product)
+            $this->deleteStorageImages("dropzone_images");
         $item = $product;
         $seo = Seo::where('type', 8)->where('value', $item->id)->first();
         $items = Item::all();
@@ -155,25 +160,25 @@ class ProductController extends Controller
         $warehouses = Warehouse::all();
         $item_warehouses = unserialize($item->warehouse);
         $item_colors = ItemType::where('item', $product->id)->where('class', 1)->get();
-        $item_sizes = ItemType::where('item', $product->id)->where('class', 2)->where('value','Размер')->get();
-        $item_variations = ItemType::where('item', $product->id)->where('class', 2)->where('value','!=', 'Размер')->get();
+        $item_sizes = ItemType::where('item', $product->id)->where('class', 2)->where('value', 'Размер')->get();
+        $item_variations = ItemType::where('item', $product->id)->where('class', 2)->where('value', '!=', 'Размер')->get();
         $media = $product->media->sortBy('sort');
 
         return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo", "item_colors", "item_sizes", "item_variations", "media"));
     }
 
     public function store(Request $request)
-    {    
+    {
         $item = new Item;
         $this->itemService->store($request->all(), $item);
         $this->storeProductImages($item);
         $this->storeProductB2bImages($item);
         return redirect()->route('admin.products.index')->with('success',  'Продуктът беше успешно създаден.');
-
     }
 
-    public function destroy(Item $product){
-        if($product){
+    public function destroy(Item $product)
+    {
+        if ($product) {
             $product->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтри продукта.']);
         }
@@ -227,7 +232,7 @@ class ProductController extends Controller
     public function getUrl(Request $request)
     {
         if ($request->title) {
-            return response()->json(['slug' => 'pr-'.Str::slug($request->title)]);
+            return response()->json(['slug' => 'pr-' . Str::slug($request->title)]);
         }
     }
 
@@ -303,26 +308,28 @@ class ProductController extends Controller
         }
     }
 
-    public function deletevariations($variation){
+    public function deletevariations($variation)
+    {
         $variation = ItemType::findOrFail($variation);
-        if($variation){
+        if ($variation) {
             $variation->delete();
-            return response()->json(['success'=> true]);
+            return response()->json(['success' => true]);
         }
-        return response()->json(['success'=> false]);
+        return response()->json(['success' => false]);
     }
-    public function setMediaSort(Request $request, $image){
+    public function setMediaSort(Request $request, $image)
+    {
         $image = ItemMedia::findOrFail(intval($image));
         $image->sort = $request->sort;
         $image->save();
-        return response()->json(['success'=> true]);
+        return response()->json(['success' => true]);
     }
 
-    public function setB2bMediaSort(Request $request, $image){
+    public function setB2bMediaSort(Request $request, $image)
+    {
         $image = ItemMediaB2b::findOrFail(intval($image));
         $image->sort = $request->sort;
         $image->save();
-        return response()->json(['success'=> true]);
+        return response()->json(['success' => true]);
     }
-
 }

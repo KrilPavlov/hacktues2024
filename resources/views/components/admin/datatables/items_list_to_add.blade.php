@@ -16,9 +16,13 @@
         <!--end::Price-->
         <!--begin::SKU-->
         <div class="text-muted fs-7">Артикул номер: {{$addItem->code}}</div>
-        <a href="{{route('items.show', $addItem)}}" target="blank" class="text-muted fs-7">Виж продукта ТУК</div>
-        <!--end::SKU-->
-    </div> 
+        @if(isset($visibility))
+        <div class="text-muted fs-7">Видимост: {{$visibility}}</div>
+        @endif
+        <a href="{{route('items.show', $addItem)}}" target="blank" class="text-muted fs-7">Виж продукта ТУК
+    </div>
+    <!--end::SKU-->
+</div>
 </div>
 @endif
 

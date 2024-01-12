@@ -10,20 +10,17 @@ $(document).ready(function () {
     } else {
       $('#category-wrapper').hide();
     }
-
     if (value == 'custom') {
       $('#custom-wrapper').show();
     } else {
       $('#custom-wrapper').hide();
     }
-
     if (value == 'brand') {
       $('#brand-wrapper').show();
     } else {
       $('#brand-wrapper').hide();
     }
   }
-
   loadField($('#type').val());
   $('#type').change(function (e) {
     loadField(this.value);

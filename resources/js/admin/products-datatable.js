@@ -6,6 +6,7 @@ $(document).ready(function () {
     $('#published').val(localStorage.getItem('admin_products_published'));
     $('#manufacturer').val(localStorage.getItem('admin_products_manufacturer'));
     $('#manufacturer').trigger('change');
+    $('#visibility').val(localStorage.getItem('admin_products_visibility'));
 
     function fill_datatable() {
         var route = $('#products_datatable').data('load-route');
@@ -13,10 +14,12 @@ $(document).ready(function () {
         var category = $('#category').val();
         var published = $('#published').val();
         var manufacturer = $('#manufacturer').val();
+        var visibility = $('#visibility').val();
         localStorage.setItem('admin_products_search', search);
         localStorage.setItem('admin_products_category', category);
         localStorage.setItem('admin_products_published', published);
         localStorage.setItem('admin_products_manufacturer', manufacturer);
+        localStorage.setItem('admin_products_visibility', visibility);
         return $('#products_datatable').DataTable({
             processing: true,
             serverSide: true,
@@ -29,7 +32,14 @@ $(document).ready(function () {
                     search: search,
                     category: category,
                     published: published,
-                    manufacturer: manufacturer
+                    manufacturer: manufacturer,
+                    visibility: visibility,
+                },
+                "beforeSend": function () {
+                    $('#loading_spinner').show(); // Показване на индикатора за зареждане преди изпращане на заявката
+                },
+                "complete": function () {
+                    $('#loading_spinner').hide(); // Скриване на индикатора за зареждане след приключване на заявката
                 }
             },
             // Selecting rows with checkboxes
