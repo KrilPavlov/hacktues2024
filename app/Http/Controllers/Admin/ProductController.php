@@ -44,15 +44,12 @@ class ProductController extends Controller
 
         $items = Item::withoutGlobalScopes()->when($request->search, function ($query, $search) {
             return $query->where('name', 'like', '%' . $search . '%')->orWhere('code', 'like', '%' . $search . '%');
-        })->when($request->category, function ($query, $category) {
-            if ($category != 'all') {
-                $categoryModel = Category::withoutGlobalScopes()->findOrFail($category);
-                $categoryIds = $categoryModel->children->pluck('id')->toArray();
-                $categoryIds[] = $categoryModel->id;
+        })->when(filled($request->category) && $request->category != 'all', function ($query) use ($request) {
+            $categoryModel = Category::withoutGlobalScopes()->findOrFail($request->category);
+            $categoryIds = $categoryModel->children->pluck('id')->toArray();
+            $categoryIds[] = $categoryModel->id;
 
-                return $query->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))');
-            }
-            return $query;
+            return $query->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))');
         })->when(filled($request->manufacturer) && $request->manufacturer != 'all', function ($query) use ($request) {
             return $query->where('manufacturer', $request->manufacturer);
         })
