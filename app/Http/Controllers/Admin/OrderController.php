@@ -142,7 +142,7 @@ class OrderController extends Controller
             $order_history = "Регистриране на нова поръчка.";
             $order->createEventByAdmin($order_history);
         }
-        $order->generatePdf($order->delivery);
+        $order->generatePdf();
         return redirect()->route('admin.orders.index')->with('success', 'Успешно създадена поръчка');
     }
 
