@@ -74,7 +74,7 @@
         <div v-if="delivery_method =='address'" class="row gap-5 mb-10">
             <div class="col mb-5">
                 <label for="street" class="form-label">Улица &ast;</label>
-                <input class="form-select form-select-solid" type="text" name="address" v-model="street">
+                <input class="form-control" type="text" name="address" v-model="street">
             </div>
 
 <!--            <div class="col">

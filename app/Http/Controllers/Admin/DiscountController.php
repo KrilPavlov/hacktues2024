@@ -56,12 +56,12 @@ class DiscountController extends Controller
         $code->max = $request->available_qty;
         $code->save();
 
-        // try {
+        try {
         Notification::route('mail', $request->email)->notify(new PromocodeNotification($code));
-        // } catch (\Exception $e) {
+        } catch (\Exception $e) {
 
-        //     return redirect()->back()->with(['error' => 'Грешка при изпращане на имейл известия.']);
-        // }
+            return redirect()->back()->with(['error' => 'Грешка при изпращане на имейл известия.']);
+        }
         return redirect()->route('admin.discounts.index')->with('success', "Кодът беше създаден.");
     }
 

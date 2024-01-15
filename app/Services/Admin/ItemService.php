@@ -38,10 +38,18 @@ class ItemService
         $item->delivery = $data['weight'];
         $item->warehouse = serialize($data['warehouse']);
         $item->promo = $data['promo'];
-        // $item->fdate = $this->getFormatedDate($data['fdate']);
-        // $item->tdate = $this->getFormatedDate($data['tdate']);
-        // $item->sdate = $this->getFormatedDate($data['sdate']);
-        // $item->edate = $this->getFormatedDate($data['edate']);
+        if (isset($data['fdate']) && $data['promo']) {
+            $item->fdate = DateTime::createFromFormat('d.m.Y', $data['fdate'])->getTimestamp();
+        }
+        if (isset($data['tdate']) && $data['promo']) {
+            $item->tdate = DateTime::createFromFormat('d.m.Y', $data['tdate'])->getTimestamp();
+        }
+        if (isset($data['sdate']) && $data['b2b_promo']) {
+            $item->sdate = DateTime::createFromFormat('d.m.Y', $data['sdate'])->getTimestamp();
+        }
+        if (isset($data['edate']) && $data['b2b_promo']) {
+            $item->edate = DateTime::createFromFormat('d.m.Y', $data['edate'])->getTimestamp();
+        }
         $item->new = now()->getTimestamp();
         $item->save();
         $this->setMarketplace($data, $item);
@@ -52,6 +60,7 @@ class ItemService
     }
     public function update(array $data, Item $item)
     {
+        // dd($data);
         $item->visibility = $data['visibility'];
         $item->status = $data['status'];
         $item->manufacturer = $data['manufacturer'];
@@ -70,13 +79,22 @@ class ItemService
         $item->guaranty = $data['guaranty'];
         $item->price = $data['price'];
         $item->promo = $data['promo'];
+        $item->sale = $data['b2b_promo'];
         $item->delivery = $data['weight'];
         $item->warehouse = serialize($data['warehouse']);
-        $item->promo = $data['promo'];
-        // $item->fdate = strtotime($this->getFormatedDate($data['fdate']));
-        // $item->tdate = strtotime($this->getFormatedDate($data['tdate']));
-        // $item->sdate = strtotime($this->getFormatedDate($data['sdate']));
-        // $item->edate = strtotime($this->getFormatedDate($data['edate']));
+
+        if (isset($data['fdate']) && $data['promo']) {
+            $item->fdate = DateTime::createFromFormat('d.m.Y', $data['fdate'])->getTimestamp();
+        }
+        if (isset($data['tdate']) && $data['promo']) {
+            $item->tdate = DateTime::createFromFormat('d.m.Y', $data['tdate'])->getTimestamp();
+        }
+        if (isset($data['sdate']) && $data['b2b_promo']) {
+            $item->sdate = DateTime::createFromFormat('d.m.Y', $data['sdate'])->getTimestamp();
+        }
+        if (isset($data['edate']) && $data['b2b_promo']) {
+            $item->edate = DateTime::createFromFormat('d.m.Y', $data['edate'])->getTimestamp();
+        }
         $item->up = now()->getTimestamp();
         $item->warehouse = serialize($data['warehouse']);
         $item->save();
