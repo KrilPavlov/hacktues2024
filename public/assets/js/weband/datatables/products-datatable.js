@@ -108,6 +108,7 @@ $(document).ready(function () {
   $('#search_button').on('click', function (e) {
     e.preventDefault();
     $('#products_datatable').DataTable().destroy();
+    toggleRemoveFiltersButton();
     datatable = fill_datatable();
   });
   $('#search').on('change', function (e) {
@@ -118,10 +119,10 @@ $(document).ready(function () {
     $('#products_datatable').DataTable().destroy();
     e.preventDefault();
     $('#search').val(null);
-    $('#category').val(null);
-    $('#published').val(null);
-    $('#manufacturer').val(null);
-    $('#visibility').val(null);
+    $('#category').val('all');
+    $('#published').val('all');
+    $('#manufacturer').val('all');
+    $('#visibility').val('all');
     datatable = fill_datatable();
   });
   datatable.on('select', function (e, dt, type, indexes) {
@@ -160,6 +161,9 @@ $(document).ready(function () {
         datatable.rows($(this).closest('tr')).deselect();
       }
     });
+  });
+  datatable.on('draw', function () {
+    toggleRemoveFiltersButton();
   });
   function fill_ids(list_id) {
     // Get the row data of the selected documents
@@ -294,6 +298,31 @@ $(document).ready(function () {
       }
     });
   });
+  var searchInput = document.getElementById('search');
+  var categorySelect = document.getElementById('category');
+  var manufacturerSelect = document.getElementById('manufacturer');
+  var publishedSelect = document.getElementById('published');
+  var visibilitySelect = document.getElementById('visibility');
+  var removeFiltersButton = document.getElementById('remove_filters');
+  searchInput.addEventListener('input', toggleRemoveFiltersButton);
+  categorySelect.addEventListener('change', toggleRemoveFiltersButton);
+  manufacturerSelect.addEventListener('change', toggleRemoveFiltersButton);
+  publishedSelect.addEventListener('change', toggleRemoveFiltersButton);
+  visibilitySelect.addEventListener('change', toggleRemoveFiltersButton);
+  console.log(searchInput.value);
+  console.log(categorySelect.value);
+  console.log(manufacturerSelect.value);
+  console.log(publishedSelect.value);
+  console.log(visibilitySelect.value);
+  function toggleRemoveFiltersButton() {
+    var anyFilterApplied = searchInput.value.trim() !== '' || categorySelect.value !== 'all' || manufacturerSelect.value !== 'all' || publishedSelect.value !== 'all' || visibilitySelect.value !== 'all';
+
+    // Покажете или скрийте бутона в зависимост от състоянието на филтрите
+    removeFiltersButton.style.display = anyFilterApplied ? 'inline-block' : 'none';
+  }
+
+  // Извикване на функцията и след зареждане на страницата
+  toggleRemoveFiltersButton();
 });
 /******/ })()
 ;
