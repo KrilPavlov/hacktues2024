@@ -116,4 +116,16 @@ class Category extends Model
     public function getTypeName(){
         return Type::findOrFail($this->type)->name;
     }
+
+    public function getVisibilityName()
+    {
+        switch ($this->visibility) {
+            case 0:
+                return 'Всички';
+            case 1:
+                return 'MaxAuto24';
+            case 2:
+                return 'B2b';
+        }
+    }
 }

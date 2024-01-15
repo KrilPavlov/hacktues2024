@@ -11,6 +11,14 @@
             <div class="me-5">
                 <input type="text" class="form-control form-control-solid w-250px" id="search_input" placeholder="Търсете по код">
             </div>
+            <div class="me-5">
+                <select class="form-select form-select-solid w-250px" id="visibility" data-control="select2" data-placeholder="Видимост...">
+                    <option value="all">Без значение на видимост</option>
+                    <option value="0">Всички</option>
+                    <option value="1">MaxAuto24</option>
+                    <option value="2">B2b</option>
+                </select>
+            </div>
             <a href="#" class="btn btn-icon btn-primary" id="search_button">
                 <span class="svg-icon svg-icon-1">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -92,6 +100,7 @@
                         <th>#</th>
                         <th>Име</th>
                         <th>Категория-родител</th>
+                        <th>Видимост</th>
                         <th>Действия</th>
                     </tr>
                 </thead>
@@ -129,6 +138,7 @@
                     "type": "POST",
                     "data": function(d) {
                         d['name'] = $("#search_input").val();
+                        d['visibility'] = $('#visibility').val();
                     },
                 },
                 // Selecting rows with checkboxes
@@ -158,12 +168,17 @@
                     },
                     {
                         "data": "name",
-                        "width": "50%",
+                        "width": "30%",
                         "text-align": "center",
                     },
                     {
                         "data": "parent",
                         "width": "25%"
+                    },
+                    {
+                        "data": "visibility",
+                        "width": "25%",
+                        "text-align": "center",
                     },
                     {
                         "data": "action",

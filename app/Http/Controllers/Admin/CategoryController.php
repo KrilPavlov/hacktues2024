@@ -183,9 +183,13 @@ class CategoryController extends Controller
 
     public function getDatatable(Request $request)
     {
-        $categories = Category::withoutGlobalScopes()->when($request->filled('name'), function ($query) use ($request) {
+        $categories = Category::withoutGlobalScopes()
+        ->when($request->filled('name'), function ($query) use ($request) {
             $query->where('name', 'like', '%' . $request->input('name') . '%');
-        })->orderBy('id', 'desc');
+        })->when($request->filled('visibility') && $request->visibility != 'all', function ($query) use ($request){
+            $query->where('visibility', $request->visibility);
+        })
+        ->orderBy('id', 'desc');
 
         return DataTables::of($categories)
             ->addIndexColumn()
@@ -201,6 +205,9 @@ class CategoryController extends Controller
                     $text .= ' > ' . $categories->getTreeName();
                 }
                 return $text;
+            })
+            ->addColumn('visibility', function ($categories) {
+                return $categories->getVisibilityName();
             })
             ->addColumn('action', function ($categories) {
                 $editRoute = route('admin.categories.edit', $categories->url);
