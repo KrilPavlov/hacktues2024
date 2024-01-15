@@ -216,6 +216,9 @@
 
             });
         }
+        $('#search_input').on('change', function(e) {
+            datatable.draw();
+        });
 
         datatable.on('click', '.delete-resource', function(event) {
             event.preventDefault();

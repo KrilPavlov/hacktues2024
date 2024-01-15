@@ -107,6 +107,9 @@
             e.preventDefault();
             datatable.draw();
         });
+        $('#search_input').on('change', function(e) {
+            datatable.draw();
+        });
 
         function initDatatable() {
             return $('#orders_table').DataTable({

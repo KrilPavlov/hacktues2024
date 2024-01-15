@@ -9,7 +9,7 @@
     <div class="card-header border-0 pt-5">
         <div class="d-flex align-items-end justify-content-end position-relative my-1 me-5">
             <div class="me-5">
-                <input type="text" class="form-control form-control-solid w-250px" id="search_input" placeholder="Търсете по код">
+                <input type="text" class="form-control form-control-solid w-250px" id="search_input" placeholder="Търсете по име на категория">
             </div>
             <div class="me-5">
                 <select class="form-select form-select-solid w-250px" id="visibility" data-control="select2" data-placeholder="Видимост...">
@@ -125,6 +125,10 @@
 
         $('#search_button').on('click', function(e) {
             e.preventDefault();
+            datatable.draw();
+        });
+        
+        $('#search_input').on('change', function(e) {
             datatable.draw();
         });
 

@@ -110,6 +110,10 @@ $(document).ready(function () {
     $('#products_datatable').DataTable().destroy();
     datatable = fill_datatable();
   });
+  $('#search').on('change', function (e) {
+    $('#products_datatable').DataTable().destroy();
+    datatable = fill_datatable();
+  });
   datatable.on('select', function (e, dt, type, indexes) {
     var rowData = datatable.rows(indexes).data().toArray();
     var count = datatable.rows({

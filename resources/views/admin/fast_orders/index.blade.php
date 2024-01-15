@@ -161,6 +161,10 @@
             }
         }
 
+        $('#search_input').on('change', function(e) {
+            datatable.draw();
+        });
+
         $("#kt_daterangepicker_4").daterangepicker({
             startDate: start,
             endDate: end,
