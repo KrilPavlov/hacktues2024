@@ -20,7 +20,7 @@
                 </span>
             </a>
             <a href="#" class="btn btn-danger me-5" id="remove_filters">
-                Изчисти филтриците
+            Изчисти филтрациите
             </a>
         </div>
         <div class="card-toolbar">
