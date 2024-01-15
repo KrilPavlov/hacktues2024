@@ -112,23 +112,21 @@
                         <h2>SEO настройки</h2>
                     </div>
                 </div>
-
-               {{-- <div class="card-body pt-0">
+                <div class="card-body pt-0">
                     <div class="mb-10">
                         <label class="form-label">SEO заглавие</label>
-                        <input type="text" class="form-control mb-2" name="seo_title" id="seo_title" value="{{ old('seo_title') }}" />
+                        <input type="text" class="form-control mb-2" name="seo_title" id="seo_title" value="{{ old('seo_title') ?? $seo->seot ?? null }}" />
                     </div>
                     <div class="mb-10">
                         <label class="form-label">SEO описание</label>
-                        <textarea class="form-control" data-kt-autosize="true" name="seo_description" value="{{ old('seo_description') }}"></textarea>
+                        <textarea class="form-control" data-kt-autosize="true" name="seo_description">{{ old('seo_description') ?? $seo->seod ?? null  }}</textarea>
                     </div>
                     <div>
                         <label class="form-label">SEO ключови думи</label>
-                        <input type="text" id="tags-input" name="seo_keys" class="form-control mb-2" value="{{ old('seo_keys') }}" />
+                        <input type="text" id="tags-input" name="seo_keys" class="form-control mb-2" value="{{ old('seo_keys') ?? $seo->seok ?? null}}" />
                     </div>
                     <!--end::Input group-->
                 </div>
-                --}}
                 <!--end::Card header-->
             </div>
             <div class="card card-flush py-4">

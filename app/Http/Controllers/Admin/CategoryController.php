@@ -9,6 +9,7 @@ use App\Models\Item;
 use App\Models\Category;
 use App\Models\Brand;
 use App\Models\ItemType;
+use App\Models\Seo;
 use App\Models\Type;
 use App\Traits\Image;
 use Illuminate\Support\Str;
@@ -82,6 +83,7 @@ class CategoryController extends Controller
             $category->header_icon = $this->saveImage('categories_images', $img, 'Icons/Small');
             $category->save();
         }
+        $this->setSeo($request, $category);
         return redirect()->route('admin.categories.index')->with('success', 'Категорията беше създадена.');
 
         // $category->storeImage();
@@ -113,7 +115,8 @@ class CategoryController extends Controller
         $types = Type::all();
         $categories = Category::withoutGlobalScopes()->where('id', '!=', $category->id)->get();
         $curr_category = $category;
-        return view('admin.categories.edit', compact('types', 'categories', 'curr_category', 'olx', 'emag'));
+        $seo = Seo::where('type', 7)->where('value', $category->id)->first();
+        return view('admin.categories.edit', compact('types', 'categories', 'curr_category', 'olx', 'emag', 'seo'));
     }
 
     public function update(Request $request, Category $category)
@@ -178,18 +181,19 @@ class CategoryController extends Controller
             $category->header_icon = $this->saveImage('categories_images', $img, 'Icons/Small');
             $category->save();
         }
+        $this->setSeo($request, $category);
         return redirect()->route('admin.categories.index')->with('success', 'Категорията беше редактирана.');
     }
 
     public function getDatatable(Request $request)
     {
         $categories = Category::withoutGlobalScopes()
-        ->when($request->filled('name'), function ($query) use ($request) {
-            $query->where('name', 'like', '%' . $request->input('name') . '%');
-        })->when($request->filled('visibility') && $request->visibility != 'all', function ($query) use ($request){
-            $query->where('visibility', $request->visibility);
-        })
-        ->orderBy('id', 'desc');
+            ->when($request->filled('name'), function ($query) use ($request) {
+                $query->where('name', 'like', '%' . $request->input('name') . '%');
+            })->when($request->filled('visibility') && $request->visibility != 'all', function ($query) use ($request) {
+                $query->where('visibility', $request->visibility);
+            })
+            ->orderBy('id', 'desc');
 
         return DataTables::of($categories)
             ->addIndexColumn()
@@ -221,12 +225,11 @@ class CategoryController extends Controller
 
     public function destroy(Category $category)
     {
-        if($category->count()){
+        if ($category->count()) {
             $category->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтрита.']);
         }
         return response()->json(['success' => false, 'message' => 'Категорията не е открита.']);
-
     }
 
     public function getUrl(Request $request)
@@ -241,5 +244,24 @@ class CategoryController extends Controller
         if (isset($request->description)) {
             return response()->json(['seod' => substr(strip_tags($request->description), 0, 150) . '...']);
         }
+    }
+
+    private function setSeo($data, $category)
+    {
+        // dd($data->all());
+        $seo = Seo::where('type', 7)->where('value', $category->id)->first();
+        if (!$seo) {
+            $seo = new Seo;
+            $seo->value = $category->id;
+            $seo->type = 7;
+        }
+        $seo_keys = json_decode($data->seo_keys, true);
+        if ($seo_keys) {
+            $valuesArray = array_column($seo_keys, 'value');
+            $seo->seok = implode(', ', $valuesArray);
+        }
+        $seo->seot = $data->seo_title;
+        $seo->seod = $data->seo_description;
+        $seo->save();
     }
 }

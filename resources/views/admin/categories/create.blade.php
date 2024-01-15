@@ -115,7 +115,7 @@
                     </div>
                 </div>
 
-                {{-- <div class="card-body pt-0">
+                <div class="card-body pt-0">
                     <div class="mb-10">
                         <label class="form-label">SEO заглавие</label>
                         <input type="text" class="form-control mb-2" name="seo_title" id="seo_title" value="{{old('seo_title')}}" />
@@ -129,7 +129,7 @@
                         <input type="text" id="tags-input" name="seo_keys" class="form-control mb-2" value="{{ old('seo_keys') }}" />
                     </div>
                     <!--end::Input group-->
-                </div> --}}
+                </div>
                 <!--end::Card header-->
             </div>
             <div class="card card-flush py-4">

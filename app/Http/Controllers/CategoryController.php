@@ -7,6 +7,7 @@ use App\Models\BrandModel;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\ItemType;
+use App\Models\Seo;
 use App\Scopes\ItemSortScope;
 use App\Services\ItemService;
 use App\Services\PaginationService;
@@ -929,5 +930,22 @@ class CategoryController extends Controller
     public function destroy(Category $category)
     {
         //
+    }
+    private function setSeo($data, $category)
+    {
+        $seo = Seo::where('type', 7)->where('value', $category->id)->first();
+        if (!$seo) {
+            $seo = new Seo;
+            $seo->value = $category->id;
+            $seo->type = 7;
+        }
+        $seo_keys = json_decode($data['seo_keys'], true);
+        if ($seo_keys) {
+            $valuesArray = array_column($seo_keys, 'value');
+            $seo->seok = implode(', ', $valuesArray);
+        }
+        $seo->seot = $data['seo_title'];
+        $seo->seod = $data['seo_description'];
+        $seo->save();
     }
 }
