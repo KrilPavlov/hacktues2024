@@ -98,7 +98,8 @@
     <!--end::Order details-->
     <div class="card-footer">
         <div class="text-muted fs-7">Доставка:
-            <span id="kt_ecommerce_edit_order_total_price"> @{{delivery_price}} лв.</span>
+            <span id="kt_ecommerce_edit_order_total_price" v-if="calculateErrorMessage"> @{{calculateErrorMessage}}</span>
+            <span id="kt_ecommerce_edit_order_total_price" v-else> @{{delivery_price}} лв.</span>
             <input type="hidden" name="delivery_price" v-model="delivery_price">
         </div>
         <div class="text-muted fs-7"> Тегло:

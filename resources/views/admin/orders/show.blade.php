@@ -639,7 +639,7 @@
                     }
                 })
                 .fail(function(err) {
-                    Swal.fire("Опа", "Възникна проблем", "error");
+                    Swal.fire("Опа", "Възникна грешка!", "error");
                 })
                 .always(function() {
                     // console.log("complete");
@@ -671,7 +671,7 @@
                             }
                         })
                         .fail(function(err) {
-                            Swal.fire("Опа", "Възникна проблем", "error");
+                            Swal.fire("Опа", "Възникна грешка!", "error");
                         })
                         .always(function() {
                             // console.log("complete");

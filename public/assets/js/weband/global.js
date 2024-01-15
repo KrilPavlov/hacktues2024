@@ -43,11 +43,11 @@ function deleteResource(delete_route, row_id) {
                         Swal.fire("Ресурсът беше изтрит", "", "success");
                     }
                     else {
-                        Swal.fire("Възникна проблем", "", "error");
+                        Swal.fire("Възникна грешка!", "", "error");
                     }
                 })
                 .fail(function() {
-                    Swal.fire("Възникна проблем", "", "error");
+                    Swal.fire("Възникна грешка!", "", "error");
                 })
                 .always(function() {
                     // console.log("complete");

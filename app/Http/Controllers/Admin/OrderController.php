@@ -77,7 +77,7 @@ class OrderController extends Controller
                 'payment_method.required' => 'Не сте избрали начин на плащане'
             ]
         );
-        if($request->icompany){
+        if ($request->icompany) {
             $validatedData = $request->validate(
                 [
                     'ivat' => 'required|string|max:15',
@@ -207,11 +207,13 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
-        if($order->tracking){
-            return redirect()->back()->with('error', 'Не можете да редактиране доставка, тъй като вече има създадена товарителница за нея.');
-
+        if($request->delivery_price == 0){
+            return back()->with('error','Има грешка при пресмятане на доставката!');
         }
- 
+        if ($order->tracking) {
+            return redirect()->back()->with('error', 'Не можете да редактиране доставка, тъй като вече има създадена товарителница за нея.');
+        }
+
         $validatedData = $request->validate(
             [
                 'delivery' => 'required',
@@ -224,10 +226,15 @@ class OrderController extends Controller
         );
 
         $orderShipping = OrderShipping::where('order', $order->id)->first();
+        if (!$orderShipping) {
+            $orderShipping = new OrderShipping;
+            $orderShipping->order = $order->id;
+        }
         $orderShipping->city = $request->city_name;
         $orderShipping->zip = $request->post_code;
         $orderShipping->city_id = $request->city;
         $orderShipping->courier = $request->courier;
+        $order->b2b_delivery_method = 0;
         if ($request->delivery == 'office') {
             $orderShipping->address = $request->office_name;
             $orderShipping->office = serialize(['id' => $request->courier_office, 'name' => $request->office_name]);
@@ -255,13 +262,13 @@ class OrderController extends Controller
     public function getDatatable(Request $request)
     {
         $orders = Order::when($request->filled('daterange'), function ($query) use ($request) {
-                $dates = explode(' - ', $request->daterange);
-                if ($dates[0] !== 'Invalid date' && $dates[1] !== 'Invalid date') {
-                    $startDate = Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay()->timestamp;
-                    $endDate = Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay()->timestamp;
-                    $query->whereBetween('date', [$startDate, $endDate]);
-                }
-            })
+            $dates = explode(' - ', $request->daterange);
+            if ($dates[0] !== 'Invalid date' && $dates[1] !== 'Invalid date') {
+                $startDate = Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay()->timestamp;
+                $endDate = Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay()->timestamp;
+                $query->whereBetween('date', [$startDate, $endDate]);
+            }
+        })
             ->when($request->filled('status') && $request->status != "all", function ($query) use ($request) {
                 $query->whereHas('statusRelation', function ($query) use ($request) {
                     $query->where('id', $request->input('status'));
@@ -411,8 +418,10 @@ class OrderController extends Controller
         if ($order) {
             $orders_items = $order->itemsRelation;
             foreach ($orders_items as $item) {
-                $item->itemRelation->quantity += $item->quantity;
-                $item->itemRelation->save();
+                if ($item->itemRelation) {
+                    $item->itemRelation->quantity += $item->quantity;
+                    $item->itemRelation->save();
+                }
             }
             if ($order->orderUser) {
                 $order->orderUser->delete();
@@ -511,10 +520,11 @@ class OrderController extends Controller
                     'item' => $item->item,
                     'quantity' => $item->quantity,
                     'price' => $item->price,
-                    'weight' => $item->itemRelation->delivery,
+                    'weight' => $item->itemRelation ? $item->itemRelation->delivery : 0,
                 ];
             });
         }
+
         return response()->json($items);
     }
 

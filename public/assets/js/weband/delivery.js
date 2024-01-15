@@ -24,6 +24,7 @@ new Vue({
     showNewItemsList: false,
     free_delivery: false,
     street: null,
+    calculateErrorMessage: null,
   },
   computed: {
     delivery_by_courier: function () {
@@ -168,7 +169,7 @@ new Vue({
           }
         })
         .fail(function (err) {
-          Swal.fire("Опа", "Възникна проблем", "error");
+          Swal.fire("Опа", "Възникна грешка!", "error");
         })
         .always(function () {
           // console.log("complete");
@@ -194,7 +195,7 @@ new Vue({
           }
         })
         .fail(function (err) {
-          Swal.fire("Опа", "Възникна проблем", "error");
+          Swal.fire("Опа", "Възникна грешка!", "error");
           event.currentTarget.value = qty;
         })
         .always(function () {
@@ -221,9 +222,10 @@ new Vue({
         }).then(function (response) {
           if (response.data.success) {
             app.delivery_price = parseFloat(response.data.price);
+            app.calculateErrorMessage = null;
           } else {
-            console.log(response.data.message);
-            //alert(response.data.message);
+            app.calculateErrorMessage = response.data.message;
+            app.delivery_price = 0;
           }
         })["catch"](function (err) {
           console.log(err);
@@ -250,8 +252,10 @@ new Vue({
         }).then(function (response) {
           if (response.data.success) {
             app.delivery_price = parseFloat(response.data.price);
+            app.calculateErrorMessage = null;
           } else {
-            //alert(response.data.message);
+            app.calculateErrorMessage = response.data.message;
+            app.delivery_price = 0;
           }
         })["catch"](function (err) {
           console.log(err);
@@ -378,7 +382,7 @@ new Vue({
           }
         })
         .fail(function (err) {
-          Swal.fire("Опа", "Възникна проблем", "error");
+          Swal.fire("Опа", "Възникна грешка!", "error");
         })
         .always(function () {
           // console.log("complete");
@@ -402,7 +406,7 @@ new Vue({
           }
         })
         .fail(function (err) {
-          Swal.fire("Опа", "Възникна проблем", "error");
+          Swal.fire("Опа", "Възникна грешка!", "error");
         })
         .always(function () {
           // console.log("complete");

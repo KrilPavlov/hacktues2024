@@ -113,7 +113,7 @@
                         @include('admin.orders.partials.delivery')
                         <div class="d-flex justify-content-end">
                             <!--begin::Button-->
-                            <a href="../../demo1/dist/apps/ecommerce/catalog/products.html" id="kt_ecommerce_edit_order_cancel" class="btn btn-light me-5">Откажи</a>
+                            <a href="#" id="kt_ecommerce_edit_order_cancel" class="btn btn-light me-5">Откажи</a>
                             <!--end::Button-->
                             <!--begin::Button-->
                             <button type="submit" class="btn btn-primary">Запази промените</button>
@@ -197,6 +197,11 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
+            });
+
+            $('#kt_ecommerce_edit_order_cancel').on('click', function(e) {
+                e.preventDefault();
+                window.history.back();
             });
         });
     </script>
