@@ -111,7 +111,16 @@ $(document).ready(function () {
         datatable = fill_datatable();
     });
 
-
+    $('#remove_filters').on('click', function (e) {
+        $('#products_datatable').DataTable().destroy();
+        e.preventDefault();
+        $('#search').val(null);
+        $('#category').val(null);
+        $('#published').val(null);
+        $('#manufacturer').val(null);
+        $('#visibility').val(null);
+        datatable = fill_datatable();
+    })
     datatable.on('select', function (e, dt, type, indexes) {
         var rowData = datatable.rows(indexes).data().toArray();
         var count = datatable.rows({

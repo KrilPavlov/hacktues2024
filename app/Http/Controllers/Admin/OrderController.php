@@ -274,7 +274,7 @@ class OrderController extends Controller
                     $query->where('id', $request->input('status'));
                 });
             })
-            ->when($request->filled('name') && mb_strlen($request->input('name')) > 2, function ($query) use ($request) {
+            ->when($request->filled('name'), function ($query) use ($request) {
                 $query->where(function ($query) use ($request) {
                     $query->whereHas('orderUser', function ($query) use ($request) {
                         $query->where('name', 'like', '%' . $request->input('name') . '%')

@@ -15,7 +15,7 @@
         <input class="form-control form-control-solid" placeholder="Изберете интервал от време" id="kt_daterangepicker_4"/>
         </div>
     </div>
-    <a href="#" class="btn btn-icon btn-primary" id="search_button">
+    <a href="#" class="btn btn-icon btn-primary me-5" id="search_button">
        <span class="svg-icon svg-icon-1">
            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                <rect opacity="0.5" x="17.0365" y="15.1223" width="8.15546" height="2" rx="1" transform="rotate(45 17.0365 15.1223)" fill="black"></rect>
@@ -23,4 +23,7 @@
            </svg>
        </span>
     </a>
+    <a href="#" class="btn btn-danger me-5" id="remove_filters">
+            Изчисти филтриците
+        </a>
 </div>

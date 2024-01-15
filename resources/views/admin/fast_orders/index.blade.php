@@ -37,17 +37,17 @@
     function addNote(textarea) {
         var enteredText = textarea.value;
         var route = textarea.getAttribute('data-route');
-        
+
         var data = {
             text: enteredText
         };
 
         $.post(route, data, function(response) {
-            console.log('Отговор от сървъра:', response);
-        })
-        .fail(function(error) {
-            console.error('Възникна грешка при изпращане на заявката:', error);
-        });
+                console.log('Отговор от сървъра:', response);
+            })
+            .fail(function(error) {
+                console.error('Възникна грешка при изпращане на заявката:', error);
+            });
     }
     $(document).ready(function() {
 
@@ -78,8 +78,7 @@
                         d['status'] = $('#status').val();
                     },
                 },
-                "columns": [
-                    {
+                "columns": [{
                         "data": "item",
                         "width": "30%"
                     },
@@ -164,6 +163,15 @@
         $('#search_input').on('change', function(e) {
             datatable.draw();
         });
+
+        $('#remove_filters').on('click', function(e) {
+            datatable.destroy();
+            e.preventDefault();
+            $('#search_input').val(null);
+            $('#status').val(null);
+            $('#kt_daterangepicker_4').val(null);
+            datatable = initDatatable();
+        })
 
         $("#kt_daterangepicker_4").daterangepicker({
             startDate: start,

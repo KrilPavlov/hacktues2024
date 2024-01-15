@@ -41,18 +41,19 @@ class ProductController extends Controller
     }
     public function getDatatable(Request $request)
     {
-
-        $items = Item::withoutGlobalScopes()->when($request->search, function ($query, $search) {
-            return $query->where('name', 'like', '%' . $search . '%')->orWhere('code', 'like', '%' . $search . '%');
-        })->when(filled($request->category) && $request->category != 'all', function ($query) use ($request) {
-            $categoryModel = Category::withoutGlobalScopes()->findOrFail($request->category);
-            $categoryIds = $categoryModel->children->pluck('id')->toArray();
-            $categoryIds[] = $categoryModel->id;
-
-            return $query->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))');
-        })->when(filled($request->manufacturer) && $request->manufacturer != 'all', function ($query) use ($request) {
-            return $query->where('manufacturer', $request->manufacturer);
-        })
+        $items = Item::withoutGlobalScopes()
+            ->when($request->search, function ($query, $search) {
+                return $query->where('name', 'like', '%' . $search . '%')->orWhere('code', 'like', '%' . $search . '%');
+            })
+            ->when(filled($request->category) && $request->category != 'all', function ($query) use ($request) {
+                $categoryModel = Category::withoutGlobalScopes()->findOrFail($request->category);
+                $categoryIds = $categoryModel->children->pluck('id')->toArray();
+                $categoryIds[] = $categoryModel->id;
+                return $query->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))');
+            })
+            ->when(filled($request->manufacturer) && $request->manufacturer != 'all', function ($query) use ($request) {
+                return $query->where('manufacturer', $request->manufacturer);
+            })
             ->when(filled($request->published) && $request->published != 'all', function ($query) use ($request) {
                 return $query->where('published', $request->published);
             })

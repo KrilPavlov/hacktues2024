@@ -19,6 +19,9 @@
                     </svg>
                 </span>
             </a>
+            <a href="#" class="btn btn-danger me-5" id="remove_filters">
+                Изчисти филтриците
+            </a>
         </div>
         <div class="card-toolbar">
             <a href="{{ route('admin.categories.create') }}" class="btn btn-sm btn-light btn-active-primary">
@@ -195,7 +198,6 @@
 
         datatable.on('click', '.delete-resource', function(event) {
             event.preventDefault();
-
             let delete_route = $(this).data('delete-route');
 
             Swal.fire({
@@ -233,6 +235,8 @@
                 }
             });
         });
+
+        
 
         datatable
             .on('select', function(e, dt, type, indexes) {

@@ -110,6 +110,14 @@
         $('#search_input').on('change', function(e) {
             datatable.draw();
         });
+        $('#remove_filters').on('click', function(e) {
+            datatable.destroy();
+            e.preventDefault();
+            $('#search_input').val(null);
+            $('#status').val(null);
+            $('#kt_daterangepicker_4').val(null);
+            datatable = initDatatable();
+        })
 
         function initDatatable() {
             return $('#orders_table').DataTable({
