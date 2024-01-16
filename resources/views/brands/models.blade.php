@@ -1,9 +1,13 @@
 @extends('layouts.master')
 
-@section('title', 'Автоаксесоари за '.$brand->name.' | '.config('app.name'))
+@if($page > 1)
+    @section('title', 'Автоаксесоари за '.$brand->name.'  ≫ Страница '. $page .' | '.config('app.name'))
+    $title .= ' ≫ Страница ' . $page;
+@else
+    @section('title', 'Автоаксесоари за '.$brand->name.' | '.config('app.name'))
+@endif
 @section('description', 'Открийте търсените автомобилни аксесоари за '.$brand->name.' в 【MaxAuto24】 Поръчайте на ✆ 0895 536 988 с ✈ доставка до 48 часа.')
 
-@section('canonical')@endsection
 @section('meta_robots')
     <meta name="robots" content="index, follow" />
 @endsection
