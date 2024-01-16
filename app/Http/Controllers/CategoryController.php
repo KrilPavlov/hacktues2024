@@ -85,8 +85,6 @@ class CategoryController extends Controller
      */
     public function show(Request $request, Category $category, $page = 1)
     {
-//        dd(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url));
-
         if ($category->typeRelation) {
             $type = $request->segment(1);
 
