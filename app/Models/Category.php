@@ -67,12 +67,12 @@ class Category extends Model
     // Helper functions
     public function getImagePath()
     {
-        return asset('Images/Categories/Images/'.$this->image); 
+        return asset('Images/Categories/Images/'.$this->image);
     }
 
     public function getCategoryFirstProductImage($size = 'BIG')
     {
-        if($this->items->count > 0){
+        if($this->items->count() > 0){
             return $this->items->first()->getImagePath($size);
         }
     }
