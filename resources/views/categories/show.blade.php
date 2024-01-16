@@ -9,9 +9,9 @@
 @endif
 
 @if($category->image)
-@section('og_image', $category->getImagePath())
+    @section('og_image', $category->getImagePath())
 @else
-@section('og_image', $category->getCategoryFirstProductImage())
+    @section('og_image', $category->getCategoryFirstProductImage())
 @endif
 
 @section('content')

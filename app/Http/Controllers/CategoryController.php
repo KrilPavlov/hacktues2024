@@ -7,6 +7,7 @@ use App\Models\BrandModel;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\ItemType;
+use App\Models\Type;
 use App\Scopes\ItemSortScope;
 use App\Services\ItemService;
 use App\Services\PaginationService;
@@ -84,7 +85,23 @@ class CategoryController extends Controller
      */
     public function show(Request $request, Category $category, $page = 1)
     {
-        if ($category->typeRelation && $category->typeRelation->url && $request->segment(1) != $category->typeRelation->url) {
+//        dd(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url));
+
+        if ($category->typeRelation) {
+            $type = $request->segment(1);
+
+            if ($category->typeRelation->url && $type != $category->typeRelation->url) {
+                return redirect(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url));
+            } else if (is_null($category->typeRelation->url)) {
+                $types = Type::published()->whereNotNull('url')->get()->pluck('url')->toArray();
+
+                if (in_array($type, $types)) {
+                    return redirect(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url));
+                }
+            }
+        }
+
+        if ($category->typeRelation && !$category->typeRelation->url && $request->segment(1) != $category->url) {
             return redirect(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url));
         }
 
