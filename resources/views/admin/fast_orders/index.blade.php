@@ -106,6 +106,9 @@
 
             });
         }
+        datatable.on('draw', function() {
+            toggleRemoveFiltersButton();
+        });
 
         datatable.on('click', '.delete-resource', function(event) {
             event.preventDefault();
@@ -168,17 +171,47 @@
             datatable.destroy();
             e.preventDefault();
             $('#search_input').val(null);
-            $('#status').val(null);
+            $('#status').val('all').trigger('change');
             $('#kt_daterangepicker_4').val(null);
             datatable = initDatatable();
         })
 
+        const searchInput = document.getElementById('search_input');
+        const statusSelect = document.getElementById('status');
+        const datepicker = document.getElementById('kt_daterangepicker_4');
+        const removeFiltersButton = document.getElementById('remove_filters');
+
+        searchInput.addEventListener('input', toggleRemoveFiltersButton);
+        statusSelect.addEventListener('change', toggleRemoveFiltersButton);
+        datepicker.addEventListener('change', toggleRemoveFiltersButton);
+
+        function toggleRemoveFiltersButton() {
+            console.log(searchInput.value);
+            console.log(statusSelect.value);
+            console.log(datepicker.value);
+
+            const anyFilterApplied = searchInput.value.trim() !== '' ||
+                statusSelect.value !== 'all' || datepicker.value.trim() !== '';
+            removeFiltersButton.style.display = anyFilterApplied ? 'inline-block' : 'none';
+        }
+        toggleRemoveFiltersButton();
+
+        var start = moment().subtract(29, 'days');
+        var end = moment();
+
+        function cb(start, end) {
+            if (start != "") {
+                $("#kt_daterangepicker_4").html(start.format("DD/MM/YYYY") + " - " + end.format("MMMM D, YYYY"));
+            } else {
+                $("#kt_daterangepicker_4").val(null);
+            }
+        }
         $("#kt_daterangepicker_4").daterangepicker({
             startDate: start,
             endDate: end,
             //autoUpdateInput: false,
             ranges: {
-                "Всички": ["", ""],
+                "Всички": [moment('2020-01-01'), moment()],
                 "Днес": [moment(), moment()],
                 "Вчера": [moment().subtract(1, "days"), moment().subtract(1, "days")],
                 "Последни 7 дни": [moment().subtract(6, "days"), moment()],

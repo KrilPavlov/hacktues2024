@@ -114,7 +114,7 @@
             datatable.destroy();
             e.preventDefault();
             $('#search_input').val(null);
-            $('#status').val(null);
+            $('#status').val('all').trigger('change');
             $('#kt_daterangepicker_4').val(null);
             datatable = initDatatable();
         })
@@ -198,6 +198,30 @@
 
             });
         }
+
+        datatable.on('draw', function() {
+            toggleRemoveFiltersButton();
+        });
+
+        const searchInput = document.getElementById('search_input');
+        const statusSelect = document.getElementById('status');
+        const datepicker = document.getElementById('kt_daterangepicker_4');
+        const removeFiltersButton = document.getElementById('remove_filters');
+
+        searchInput.addEventListener('input', toggleRemoveFiltersButton);
+        statusSelect.addEventListener('change', toggleRemoveFiltersButton);
+        datepicker.addEventListener('change', toggleRemoveFiltersButton);
+
+        function toggleRemoveFiltersButton() {
+            console.log(searchInput.value);
+            console.log(statusSelect.value);
+            console.log(datepicker.value);
+
+            const anyFilterApplied = searchInput.value.trim() !== '' ||
+                statusSelect.value !== 'all' || datepicker.value.trim() !== '';
+            removeFiltersButton.style.display = anyFilterApplied ? 'inline-block' : 'none';
+        }
+        toggleRemoveFiltersButton();
 
         datatable.on('click', '.delete-resource', function(event) {
             event.preventDefault();

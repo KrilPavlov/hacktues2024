@@ -119,10 +119,10 @@ $(document).ready(function () {
     $('#products_datatable').DataTable().destroy();
     e.preventDefault();
     $('#search').val(null);
-    $('#category').val('all');
-    $('#published').val('all');
-    $('#manufacturer').val('all');
-    $('#visibility').val('all');
+    $('#category').val('all').trigger('change');
+    $('#published').val('all').trigger('change');
+    $('#manufacturer').val('all').trigger('change');
+    $('#visibility').val('all').trigger('change');
     datatable = fill_datatable();
   });
   datatable.on('select', function (e, dt, type, indexes) {
@@ -309,19 +309,10 @@ $(document).ready(function () {
   manufacturerSelect.addEventListener('change', toggleRemoveFiltersButton);
   publishedSelect.addEventListener('change', toggleRemoveFiltersButton);
   visibilitySelect.addEventListener('change', toggleRemoveFiltersButton);
-  console.log(searchInput.value);
-  console.log(categorySelect.value);
-  console.log(manufacturerSelect.value);
-  console.log(publishedSelect.value);
-  console.log(visibilitySelect.value);
   function toggleRemoveFiltersButton() {
     var anyFilterApplied = searchInput.value.trim() !== '' || categorySelect.value !== 'all' || manufacturerSelect.value !== 'all' || publishedSelect.value !== 'all' || visibilitySelect.value !== 'all';
-
-    // Покажете или скрийте бутона в зависимост от състоянието на филтрите
     removeFiltersButton.style.display = anyFilterApplied ? 'inline-block' : 'none';
   }
-
-  // Извикване на функцията и след зареждане на страницата
   toggleRemoveFiltersButton();
 });
 /******/ })()

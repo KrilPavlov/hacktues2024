@@ -128,6 +128,7 @@
 
         $('#search_button').on('click', function(e) {
             e.preventDefault();
+            toggleRemoveFiltersButton()
             datatable.draw();
         });
 
@@ -139,9 +140,23 @@
             datatable.destroy();
             e.preventDefault();
             $('#search_input').val(null);
-            $('#visibility').val(null);
+            $('#visibility').val('all').trigger('change');
             datatable = initDatatable();
         })
+
+        const searchInput = document.getElementById('search_input');
+        const visibilitySelect = document.getElementById('visibility');
+        const removeFiltersButton = document.getElementById('remove_filters');
+
+        searchInput.addEventListener('input', toggleRemoveFiltersButton);
+        visibilitySelect.addEventListener('change', toggleRemoveFiltersButton);
+
+        function toggleRemoveFiltersButton() {
+            const anyFilterApplied = searchInput.value.trim() !== '' ||
+                visibilitySelect.value !== 'all';
+            removeFiltersButton.style.display = anyFilterApplied ? 'inline-block' : 'none';
+        }
+
 
         function initDatatable() {
             return $('#categories_table').DataTable({
@@ -203,6 +218,9 @@
                 ],
             });
         }
+        datatable.on('draw', function() {
+            toggleRemoveFiltersButton();
+        });
 
         function fill_ids(list_id) {
             // Get the row data of the selected documents
@@ -370,6 +388,7 @@
                 }
             });
         });
+
     });
 </script>
 @endpush
