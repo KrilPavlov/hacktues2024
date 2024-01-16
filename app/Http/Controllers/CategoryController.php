@@ -14,6 +14,7 @@ use App\Services\SeoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
+use TypesHelper;
 
 class CategoryController extends Controller
 {
@@ -83,6 +84,10 @@ class CategoryController extends Controller
      */
     public function show(Request $request, Category $category, $page = 1)
     {
+        if ($category->typeRelation && $category->typeRelation->url && $request->segment(1) != $category->typeRelation->url) {
+            return redirect(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url));
+        }
+
         if (session('find') != $category->id) {
             cleanFilters($category->id);
         }
