@@ -10,6 +10,7 @@ class ItemCompatible extends Model
     use HasFactory;
 
     protected $table = 'items_compatibles';
+    public $timestamps = false;
 
     // Relations
     public function brandRelation()

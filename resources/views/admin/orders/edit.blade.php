@@ -64,6 +64,7 @@
                                     <div class="fw-bolder fs-4">Крайна сума:
                                         <span id="kt_ecommerce_edit_order_total_price">@{{final_price}} лв.</span>
                                     </div>
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add_discount_form">Добави отстъпка</button>
 
                                     <!--end::Total price-->
                                 </div>
@@ -179,6 +180,67 @@
                     </div>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="add_item_modal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Изберете разновидност</h5>
+
+                    <!--begin::Close-->
+                    <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="svg-icon svg-icon-2x"></span>
+                    </div>
+                    <!--end::Close-->
+                </div>
+
+                <div class="modal-body">
+                    <p>Modal body text goes here.</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
+                    <button type="button" class="btn btn-primary">Добави</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="add_discount_form">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Добави отстъпка</h5>
+
+                    <!--begin::Close-->
+                    <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="svg-icon svg-icon-2x"></span>
+                    </div>
+                    <!--end::Close-->
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col">
+                            <select class="form-select" aria-label="Тип отстъпка" name="discount_type">
+                                <option>Тип отстъпка</option>
+                                <option value="1">%</option>
+                                <option value="2">лв.</option>
+                            </select>
+                        </div>
+
+                        <div class="col">
+                            <input type="number" class="form-control" step="0.01" name="discount_value" placeholder="Въведете стойност">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
+                    <button type="button" class="btn btn-primary">Добави</button>
+                </div>
+            </div>
         </div>
     </div>
 

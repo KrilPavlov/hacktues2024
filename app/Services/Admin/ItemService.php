@@ -3,8 +3,10 @@
 
 namespace App\Services\Admin;
 
-
+use App\Models\Brand;
+use App\Models\BrandModel;
 use App\Models\Item;
+use App\Models\ItemCompatible;
 use App\Models\ItemRelated;
 use App\Models\ItemType;
 use App\Models\ItemVariationType;
@@ -56,6 +58,7 @@ class ItemService
         $this->setSeo($data, $item);
         $this->setCategories($data, $item);
         $this->setItemRelated($data, $item);
+        $this->setCompatibleModels($item, $data);
         return $item;
     }
     public function update(array $data, Item $item)
@@ -74,7 +77,7 @@ class ItemService
         $item->s_code = $data['s_code'];
         $item->quantity = $data['quantity'];
         $item->label = $this->getLabel($data, $item);
-        $item->text = $data['short_text']; 
+        $item->text = $data['short_text'];
         $item->description = $data['description'];
         $item->guaranty = $data['guaranty'];
         $item->price = $data['price'];
@@ -104,7 +107,31 @@ class ItemService
         $this->setCategories($data, $item);
         $this->setItemRelated($data, $item);
         $this->setVariations($item, $data);
+        $this->setCompatibleModels($item, $data);
         return $item;
+    }
+
+    private function setCompatibleModels($item, $data)
+    {
+        $old_compatible = ItemCompatible::where('item', $item->id)->get();
+        foreach ($old_compatible as $compatibility) {
+            $compatibility->delete();
+        }
+
+        if (isset($data['compatibility_model'])) {
+            foreach ($data['compatibility_model'] as  $key=>$value) {
+                $model = BrandModel::withoutGlobalScopes()->where('id', $value)->first();
+                $compatibility = new ItemCompatible;
+                $compatibility->item = $item->id;
+                if ($model) {
+                    $compatibility->brand = $model->getBrand()->id;
+                }else{
+                    dd($data['compatibility_model']);
+                }
+                $compatibility->model = $value;
+                $compatibility->save();
+            }
+        }
     }
 
     private function setVariations(Item $item, $data)
@@ -113,9 +140,9 @@ class ItemService
         foreach ($old_variations as $variation) {
             $variation->delete();
         }
-        
+
         if (isset($data['color_id'])) {
-            foreach ($data['color_id'] as $i=>$value) {
+            foreach ($data['color_id'] as $i => $value) {
                 // dd($data['color_id'][$i]);
                 if ($data['color_id'][$i] && $data['color_code'][$i]) {
                     $color = ItemVariationType::findorFail(intval($data['color_id'][$i]));
@@ -134,7 +161,7 @@ class ItemService
         }
 
         $size_quantity = count($data['new_size_name']);
-        if($size_quantity){
+        if ($size_quantity) {
             for ($i = 0; $i < $size_quantity; ++$i) {
                 if ($data['new_size_name'][$i]) {
                     $new_size = new ItemType;
@@ -152,7 +179,7 @@ class ItemService
         }
 
         $custom_quantity = count($data['custom_name']);
-        if($custom_quantity){
+        if ($custom_quantity) {
             for ($i = 0; $i < $custom_quantity; ++$i) {
                 if ($data['custom_name'][$i]) {
                     $custom = new ItemType;

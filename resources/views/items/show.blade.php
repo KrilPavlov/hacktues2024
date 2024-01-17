@@ -164,8 +164,8 @@
                                             <li style="float: left; list-style: none; position: relative; width: 597px;"
                                                 aria-hidden="false">
                                                 <img width="700px" height="700px"
-                                                    alt="{{ $item->name }} - {{ $altCount }}"
-                                                    title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com"
+                                                    alt="{{ $image->alt }}"
+                                                    title="{{ $image->alt }} - MaxAuto24.com"
                                                     itemprop="image" class="lazy"
                                                     src="{{ asset('Images/Items/Big/' . $image->image) }}" style="">
                                             </li>
@@ -183,8 +183,8 @@
                                 @foreach ($item->mediaB2b->sortBy('sort') as $image)
                                     <a data-slide-index="{{ $loop->index }}" href="" class="active">
                                         <p></p>
-                                        <img width="120px" height="120px" alt="{{ $item->name }} - {{ $altCount }}"
-                                            title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com"
+                                        <img width="120px" height="120px" alt="{{ $image->alt }}"
+                                            title="{{$image->alt}} - MaxAuto24.com"
                                             class="lazy" src="{{ asset('Images/Items/Small/' . $image->image) }}"
                                             style="">
                                     </a>
@@ -194,8 +194,8 @@
                                 @foreach ($item->media->sortBy('sort') as $image)
                                     <a data-slide-index="{{ $loop->index }}" href="" class="active">
                                         <p></p>
-                                        <img width="120px" height="120px" alt="{{ $item->name }} - {{ $altCount }}"
-                                            title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com"
+                                        <img width="120px" height="120px" alt="{{ $image->alt }}"
+                                            title="{{ $image->alt }} - MaxAuto24.com"
                                             class="lazy" src="{{ asset('Images/Items/Small/' . $image->image) }}"
                                             style="">
                                     </a>

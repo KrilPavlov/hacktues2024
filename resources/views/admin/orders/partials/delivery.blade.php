@@ -12,7 +12,7 @@
     <input type="hidden" id="controller_post_code" value="{{$order->shipping->zip ?? null}}">
     <input type="hidden" id="controller_address" value="{{$order->shipping->address ?? null}}">
     <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId() ?? null}}">
-    <input type="hidden" id="controller_free_delivery" value="{{$order->free_delivery ?? nul}}">
+    <input type="hidden" id="controller_free_delivery" value="{{$order->free_delivery}}">
     @endif
  
     <div class="card-body pt-0">
@@ -67,7 +67,7 @@
             <select class="form-select mb-2" data-placeholder="Изберете офис на куриер" name="courier_office" v-model="office" id="office">
                 @if($order->shipping) <option value="{{ $order->getCourierOfficeId() }}" selected="selected">{{ $order->shipping->address }}</option> @endif
             </select>
-            <input type="hidden" name="office_name" v-model="selected_office">
+            <input type="hidden" id="office_name" name="office_name" v-model="selected_office">
         </div>
 
 

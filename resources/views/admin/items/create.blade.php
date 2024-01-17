@@ -103,6 +103,17 @@
         <div class="card card-flush py-4">
             <div class="card-body pt-2">
                 <div class="card-title mb-5">
+                    <h2>Съвместимост на продукта</h2>
+                </div>
+                <label class="form-label">Марка->модел</label>
+                <select class="form-select mb-2 js-data-models-ajax" multiple="multiple" name="compatibility_model[]">
+                </select>
+            </div>
+        </div>
+
+        <div class="card card-flush py-4">
+            <div class="card-body pt-2">
+                <div class="card-title mb-5">
                     <h2>Други</h2>
                 </div>
                 <div class="form-check form-check-custom form-check-solid mb-2">
@@ -304,7 +315,7 @@
                                 </div>
                                 <!--end::Input group-->
                                 <!--begin::Input group-->
-                                {{-- <div class="fv-row flex-md-root">
+                                <div class="fv-row flex-md-root">
                                     <!--begin::Label-->
                                     <label class="form-label">От</label>
                                     <!--end::Label-->
@@ -324,7 +335,6 @@
                                     <div class="text-muted fs-7 mb-10">Край на промоцията.</div>
                                     <!--end::Input-->
                                 </div>
-                                --}}
                                 <!--end::Input group-->
                             </div>
                             <!--end:Tax-->
@@ -488,7 +498,7 @@
                         </div>
                         <!--end::Input group-->
                         <!--begin::Input group-->
-                       {{-- <div class="fv-row flex-md-root">
+                        <div class="fv-row flex-md-root">
                             <!--begin::Label-->
                             <label class="form-label">От</label>
                             <!--end::Label-->
@@ -508,7 +518,6 @@
                             <div class="text-muted fs-7 mb-10">Край на промоцията.</div>
                             <!--end::Input-->
                         </div>
-                        --}}
                         <!--end::Input group-->
                     </div>
                     <!--end:Tax-->
@@ -794,6 +803,8 @@
 
     $(document).ready(function() {
         var productsUrl = "{{ route('admin.getProducts.json') }}";
+        var modelsUrl = "{{ route('admin.getModels.json') }}";
+
         $('.js-data-example-ajax').select2({
             ajax: {
                 url: productsUrl,
@@ -822,6 +833,35 @@
             placeholder: 'Изберете продукти',
             minimumInputLength: 3 // Минимален брой символи преди изпращане на заявка
         });
+
+        $('.js-data-models-ajax').select2({
+            ajax: {
+                url: modelsUrl,
+                dataType: 'json',
+                delay: 100,
+                data: function(params) {
+                    return {
+                        q: params.term,
+                    };
+                },
+                processResults: function(data, params) {
+                    var results = $.map(data, function(obj) {
+                        return {
+                            id: obj.id,
+                            text: obj.name
+                        };
+                    });
+
+                    return {
+                        results: results,
+                    };
+                },
+                cache: true
+            },
+            placeholder: 'Изберете модел',
+            // minimumInputLength: 2
+        });
+
 
         $('#date-published').flatpickr()
 

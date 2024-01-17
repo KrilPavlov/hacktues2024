@@ -57,6 +57,7 @@ trait Image
                 $item_media = new ItemMedia;
                 $item_media->item = $item->id;
                 $item_media->image = $new_image;
+                $item_media->alt = str_replace('.'.$fileExtension, '', $new_image);
                 $item_media->sort = 1;
                 $item_media->save();
             }
@@ -82,6 +83,7 @@ trait Image
                 $item_media = new ItemMediaB2b;
                 $item_media->item = $item->id;
                 $item_media->image = $new_image;
+                $item_media->alt = str_replace('.'.$fileExtension, '', $new_image);
                 $item_media->sort = 1;
                 $item_media->save();
             }

@@ -8,6 +8,7 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Item;
 use App\Http\Resources\Select\Item as ItemResource;
+use App\Models\BrandModel;
 use App\Models\ItemMedia;
 use App\Models\ItemMediaB2b;
 use App\Models\ItemRelated;
@@ -129,11 +130,12 @@ class ProductController extends Controller
 
     public function edit(Item $product)
     {
+        dd($product->types->count());
         if ($product)
             $this->deleteStorageImages("dropzone_images");
         $item = $product;
         $seo = Seo::where('type', 8)->where('value', $item->id)->first();
-        $items = Item::all();
+        $items = Item::withoutGlobalScopes();
         $statuses = [
             1 => 'В наличност',
             2 => 'На изчерпване',
@@ -144,7 +146,7 @@ class ProductController extends Controller
         $types = Type::all();
         $categories = Category::published()->get();
         $item_categories_id = $item->categories->pluck('id')->toArray();
-        $item_related_is = ItemRelated::where('item', $item->id)->pluck('id')->toArray();
+        $item_related_is = ItemRelated::where('item', $item->id)->pluck('product')->toArray();
         $item_related = Item::withoutGlobalScopes()->whereIn('id', $item_related_is)->get();
 
         $label = unserialize($item->label);
@@ -183,7 +185,10 @@ class ProductController extends Controller
         $this->storeProductImages($item);
         $this->storeProductB2bImages($item);
         $this->itemService->update($request->all(), $item);
+        if(isset($request->save_and_close)){
         return redirect()->route('admin.products.index')->with('success',  'Промените бяха запазени.');
+        }
+        return redirect()->back()->with('success',  'Промените бяха запазени.'); 
     }
 
     public function updatePrice(Request $request, $item)
@@ -282,6 +287,32 @@ class ProductController extends Controller
         return response()->json($products);
     }
 
+    public function getBrands(Request $request){
+        $searchTerm = $request->input('q');
+        $brands = Brand::withoutGlobalScopes()->when($searchTerm, function ($query, $searchTerm) {
+            return $query->where('name', 'like', "%$searchTerm%");
+        });
+        return response()->json($brands);
+    }
+
+    public function getModels(Request $request){
+        $searchTerm = $request->input('q');
+        $models = BrandModel::withoutGlobalScopes()->when($searchTerm, function ($query, $searchTerm) {
+            return $query->where('name', 'like', "%$searchTerm%");
+        })
+        ->orderByDesc('id')
+        ->limit(10)
+        ->get();
+        $processedModels = $models->map(function ($model) {
+           
+            return [
+                'id' => $model->id,
+                'name' => $model->getBrand()->name . ' -> ' . $model->name, 
+            ];
+        });
+        return response()->json($processedModels);
+    }
+
     public function deleteMedia(ItemMedia $image)
     {
         if ($image->count() != 0) {
@@ -320,6 +351,19 @@ class ProductController extends Controller
     {
         $image = ItemMediaB2b::findOrFail(intval($image));
         $image->sort = $request->sort;
+        $image->save();
+        return response()->json(['success' => true]);
+    }
+
+    public function setMediaAlt(Request $request, $image){
+        $image = ItemMedia::findOrFail(intval($image));
+        $image->alt = $request->alt;
+        $image->save();
+        return response()->json(['success' => true]);
+    }
+    public function setB2bMediaAlt(Request $request, $image){
+        $image = ItemMediaB2b::findOrFail(intval($image));
+        $image->alt = $request->alt;
         $image->save();
         return response()->json(['success' => true]);
     }

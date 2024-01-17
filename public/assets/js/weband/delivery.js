@@ -25,6 +25,7 @@ new Vue({
     free_delivery: false,
     street: null,
     calculateErrorMessage: null,
+    hasItemType: false,
   },
   computed: {
     delivery_by_courier: function () {
@@ -39,8 +40,8 @@ new Vue({
     },
     items_quantity: function (newv, oldv) {
       this.getOrderItems();
-      this.getTotalPrice();
       this.getTotalWeight();
+      this.getTotalPrice();
       if (this.courier == "speedy") {
         this.calculateSpeedyDelivery();
       }
@@ -132,6 +133,9 @@ new Vue({
       else {
         this.calculateEcontDelivery();
       }
+    },
+    selected_office: function selected_office(newv, oldv){
+      $('#office_name').val(this.selected_office);
     }
   },
   methods: {
@@ -210,25 +214,27 @@ new Vue({
         if (this.payment == 1) {
           amount = this.total_price;
         }
-        axios.post('/econt/delivery', {
-          city_id: app.selected_city,
-          weight: app.total_weight,
-          office: app.office,
-          amount: amount,
-          office_code: app.office_code,
-          delivery_method: this.delivery_method,
-          free_delivery: app.free_delivery,
-          post_code: app.post_code
-        }).then(function (response) {
-          if (response.data.success) {
-            app.delivery_price = parseFloat(response.data.price);
-            app.calculateErrorMessage = null;
-          } else {
-            app.calculateErrorMessage = response.data.message;
-            app.delivery_price = 0;
-          }
-        })["catch"](function (err) {
-          console.log(err);
+        this.$nextTick(() => {
+          axios.post('/econt/delivery', {
+            city_id: app.selected_city,
+            weight: app.total_weight,
+            office: app.office,
+            amount: amount,
+            office_code: app.office_code,
+            delivery_method: this.delivery_method,
+            free_delivery: app.free_delivery,
+            post_code: app.post_code
+          }).then(function (response) {
+            if (response.data.success) {
+              app.delivery_price = parseFloat(response.data.price);
+              app.calculateErrorMessage = null;
+            } else {
+              app.calculateErrorMessage = response.data.message;
+              app.delivery_price = 0;
+            }
+          })["catch"](function (err) {
+            console.log(err);
+          });
         });
       }
     },
@@ -240,25 +246,27 @@ new Vue({
         if (this.payment == 1) {
           amount = this.total_price;
         }
-        axios.post('/speedy/delivery', {
-          city_id: app.selected_city,
-          weight: app.total_weight,
-          office: app.office,
-          amount: amount,
-          delivery_method: this.delivery_method,
-          free_delivery: app.free_delivery,
-          post_code: app.post_code
+        this.$nextTick(() => {
+          axios.post('/speedy/delivery', {
+            city_id: app.selected_city,
+            weight: app.total_weight,
+            office: app.office,
+            amount: amount,
+            delivery_method: this.delivery_method,
+            free_delivery: app.free_delivery,
+            post_code: app.post_code
 
-        }).then(function (response) {
-          if (response.data.success) {
-            app.delivery_price = parseFloat(response.data.price);
-            app.calculateErrorMessage = null;
-          } else {
-            app.calculateErrorMessage = response.data.message;
-            app.delivery_price = 0;
-          }
-        })["catch"](function (err) {
-          console.log(err);
+          }).then(function (response) {
+            if (response.data.success) {
+              app.delivery_price = parseFloat(response.data.price);
+              app.calculateErrorMessage = null;
+            } else {
+              app.calculateErrorMessage = response.data.message;
+              app.delivery_price = 0;
+            }
+          })["catch"](function (err) {
+            console.log(err);
+          });
         });
       }
     },
@@ -343,11 +351,13 @@ new Vue({
     },
 
     getTotalWeight: function () {
-      let total = 0;
-      for (let i = 0; i < this.items_quantity; i++) {
-        total += this.items[i].weight * this.items[i].quantity;
-      }
-      this.total_weight = parseFloat(total).toFixed(2);
+      this.$nextTick(() => {
+        let total = 0;
+        for (let i = 0; i < this.items_quantity; i++) {
+          total += this.items[i].weight * this.items[i].quantity;
+        }
+        this.total_weight = parseFloat(total).toFixed(2);
+      });
     },
 
     getOrderItems: function () {
@@ -366,28 +376,36 @@ new Vue({
     },
 
     addItem: function (event) {
-      let app = this;
-      const route = event.currentTarget.getAttribute('data-add-route');
-      $.ajax({
-        url: route,
-        type: 'POST',
-      })
-        .done(function (data) {
-          if (data.success) {
-            app.datatable2.draw()
-            app.datatable.draw()
-            ++app.items_quantity;
-          } else {
-            Swal.fire("Опа", data.message, "error");
-          }
-        })
-        .fail(function (err) {
-          Swal.fire("Опа", "Възникна грешка!", "error");
-        })
-        .always(function () {
-          // console.log("complete");
-        })
-
+      this.$nextTick(() => {
+        if (event.target.closest('[data-bs-toggle]')) {
+          console.log("Елементът или неговият родител имат атрибут data-bs-toggle");
+          $('#add_item_modal').modal('show');
+          this.ha
+        } else {
+          let app = this;
+          const route = event.currentTarget.getAttribute('data-add-route');
+          $.ajax({
+            url: route,
+            type: 'POST',
+          })
+            .done(function (data) {
+              if (data.success) {
+                app.datatable2.draw()
+                app.datatable.draw()
+                ++app.items_quantity;
+                app.getTotalWeight();
+              } else {
+                Swal.fire("Опа", data.message, "error");
+              }
+            })
+            .fail(function (err) {
+              Swal.fire("Опа", "Възникна грешка!", "error");
+            })
+            .always(function () {
+              // console.log("complete");
+            })
+        }
+      });
     },
 
     removeItem: function (event) {
@@ -396,7 +414,7 @@ new Vue({
       $.ajax({
         url: route,
         type: 'DELETE',
-      }) 
+      })
         .done(function (data) {
           if (data.success) {
             app.datatable.draw()
@@ -589,6 +607,7 @@ new Vue({
         this.removeItem(event);
       }
       else if (event.target.classList.contains('add_item')) {
+
         this.addItem(event);
       }
     },
@@ -596,7 +615,9 @@ new Vue({
     initData() {
       this.payment = $('#controller_payment_method').val();
       this.delivery_method = $('#controller_delivery_method').val();
-      this.free_delivery = $('#controller_free_delivery').val();
+      if ($('#controller_free_delivery').val() == '0') {
+        this.free_delivery = 0;
+      }
       let app = this
       this.$nextTick(() => {
         if (app.delivery_method == 'office' || app.delivery_method == 'address') {

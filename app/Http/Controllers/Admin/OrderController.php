@@ -113,7 +113,6 @@ class OrderController extends Controller
             }
         }
         $orderShipping->save();
-
         $customer_names = explode(' ', $request->names);
         $order_user = new OrderUser;
         $order_user->name = $customer_names[0] ?? ' ';
@@ -200,13 +199,13 @@ class OrderController extends Controller
             $orderBilling->zip = null;
             $orderBilling->address = null;
             $orderBilling->save();
-
             return view('admin.orders.create', compact('order', 'fast_order', 'address', 'names'));
         }
     }
 
     public function update(Request $request, Order $order)
     {
+        dd($request->all());
         if($request->delivery_price == 0){
             return back()->with('error','Има грешка при пресмятане на доставката!');
         }
@@ -250,6 +249,7 @@ class OrderController extends Controller
         }
         $orderShipping->save();
         $order->delivery_price = $request->delivery_price;
+        $order->free_delivery = false;
         if (isset($request->free_delivery)) {
             $order->free_delivery = true;
             $order->delivery_price = null;

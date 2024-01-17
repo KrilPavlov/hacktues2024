@@ -41,6 +41,7 @@
                 <tr class="fw-bold fs-6 text-gray-800 border-bottom border-gray-200">
                     <th>Снимка</th>
                     <th>Сортиране</th>
+                    <th>Alt текст</th>
                     <th>Действия</th>
                 </tr>
             </thead>
@@ -52,6 +53,9 @@
                     </td>
                     <td>
                         <input type="number" step="1" class="form-control form-control-sm" value="{{$image->sort}}" data-sort-url="{{route('admin.setB2bMediaSort', $image)}}" />
+                    </td>
+                    <td>
+                        <input type="text" step="1" class="form-control form-control-sm" value="{{$image->alt}}" data-alt-url="{{route('admin.setAlt', $image)}}" />
                     </td>
                     <td>
                         <button type="button" id="kt_docs_sweetalert_b2b_{{ $image->id }}" class="btn btn-icon btn-sm btn-danger image-delete-btn" data-route="{{ route('admin.delete.mediaB2b', $image) }}" data-div-id="image-b2b-{{ $image->id }}">

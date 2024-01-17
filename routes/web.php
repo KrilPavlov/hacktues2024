@@ -271,8 +271,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::delete('/products/media/delete/{image}', [AdminProductController::class, 'deleteMedia'])->name('delete.media');
     Route::delete('/products/media/b2b/delete/{image}', [AdminProductController::class, 'deleteMediaB2b'])->name('delete.mediaB2b');
     Route::get('/products/getProducts/json', [AdminProductController::class, 'getProducts'])->name("getProducts.json");
+    Route::get('/products/getBrands/json', [AdminProductController::class, 'getBrands'])->name("getBrands.json");
+    Route::get('/products/getModels/json', [AdminProductController::class, 'getModels'])->name("getModels.json");
     Route::delete('product/variation/delete/{variation}', [AdminProductController::class,'deletevariations'])->name('products.variations_delete');
     Route::post('products/media-sort/{image}', [AdminProductController::class,'setMediaSort'])->name('setMediaSort');
+    Route::post('products/media-alt/{image}', [AdminProductController::class,'setMediaAlt'])->name('setAlt');
+    Route::post('products/media-b2b-alt/{image}', [AdminProductController::class,'setB2bMediaAlt'])->name('setB2bAlt');
     Route::post('products/b2b-media-sort/{image}', [AdminProductController::class,'setB2bMediaSort'])->name('setB2bMediaSort');
 
     Route::resource('products', AdminProductController::class);
