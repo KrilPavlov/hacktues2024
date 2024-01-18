@@ -90,12 +90,10 @@ section.page a.logo:hover {
     width: calc(16.6666% - 12px);
     margin: 0 0 12px 12px;
   }
-
   section.page a.logo:nth-of-type(7n + 1) {
     clear: none;
     margin: 0 0 12px 12px;
   }
-
   section.page a.logo:nth-of-type(6n + 1) {
     clear: left;
     margin: 0 0 12px;
@@ -107,12 +105,10 @@ section.page a.logo:hover {
     width: calc(20% - 10px);
     margin: 0 0 10px 10px;
   }
-
   section.page a.logo:nth-of-type(7n + 1), section.page a.logo:nth-of-type(6n + 1) {
     clear: none;
     margin: 0 0 10px 10px;
   }
-
   section.page a.logo:nth-of-type(5n + 1) {
     clear: left;
     margin: 0 0 10px;
@@ -124,12 +120,10 @@ section.page a.logo:hover {
     width: calc(25% - 8px);
     margin: 0 0 8px 8px;
   }
-
   section.page a.logo:nth-of-type(7n + 1), section.page a.logo:nth-of-type(6n + 1), section.page a.logo:nth-of-type(5n + 1) {
     clear: none;
     margin: 0 0 8px 8px;
   }
-
   section.page a.logo:nth-of-type(4n + 1) {
     clear: left;
     margin: 0 0 8px;
@@ -141,12 +135,10 @@ section.page a.logo:hover {
     width: calc(33.3334% - 6px);
     margin: 0 0 6px 6px;
   }
-
   section.page a.logo:nth-of-type(7n + 1), section.page a.logo:nth-of-type(6n + 1), section.page a.logo:nth-of-type(5n + 1), section.page a.logo:nth-of-type(4n + 1) {
     clear: none;
     margin: 0 0 6px 6px;
   }
-
   section.page a.logo:nth-of-type(3n + 1) {
     clear: left;
     margin: 0 0 6px;
@@ -158,12 +150,10 @@ section.page a.logo:hover {
     width: calc(50% - 5px);
     margin: 0 0 6px 6px;
   }
-
   section.page a.logo:nth-of-type(7n + 1), section.page a.logo:nth-of-type(6n + 1), section.page a.logo:nth-of-type(5n + 1), section.page a.logo:nth-of-type(4n + 1), section.page a.logo:nth-of-type(3n + 1) {
     clear: none;
     margin: 0 0 6px 6px;
   }
-
   section.page a.logo:nth-of-type(2n + 1) {
     clear: left;
     margin: 0 0 6px;
@@ -686,17 +676,14 @@ a.item div.label span.promo {
     width: calc(25% - 9px);
     margin: 0 0 24px 12px;
   }
-
   a.item:nth-of-type(5n + 1) {
     clear: none;
     margin: 0 0 24px 12px;
   }
-
   a.item:nth-of-type(4n + 1) {
     clear: left;
     margin: 0 0 24px;
   }
-
   a.item.list {
     margin: 25px 0 0;
   }
@@ -712,17 +699,14 @@ a.item div.label span.promo {
     width: calc(33.3334% - 10px);
     margin: 0 0 30px 15px;
   }
-
   a.item:nth-of-type(5n + 1), a.item:nth-of-type(4n + 1) {
     clear: none;
     margin: 0 0 30px 15px;
   }
-
   a.item:nth-of-type(3n + 1) {
     clear: left;
     margin: 0 0 30px;
   }
-
   a.item.list {
     margin: 20px 0 0;
   }
@@ -736,12 +720,10 @@ a.item div.label span.promo {
   section.page {
     padding: 15px 0;
   }
-
   div.filters .show, div.filters .type {
     width: -o-calc(50% - 20px);
     width: calc(50% - 20px);
   }
-
   div.filters .order {
     width: -o-calc(100% - 20px);
     width: calc(100% - 20px);
@@ -751,7 +733,6 @@ a.item div.label span.promo {
     display: flex;
     flex-direction: column;
   }
-
   div.filters .order span.slct {
     max-width: none;
     display: block;
@@ -759,23 +740,19 @@ a.item div.label span.promo {
     padding: 0;
     margin: 0;
   }
-
   div.filters a.button {
     display: block;
     color: #ffffff !important;
   }
-
   div.filters strong {
     display: block;
   }
-
   div.filters .content {
     height: 0;
     max-height: 0;
     overflow: hidden;
     transition: all 1s;
   }
-
   div.filters #content.content.active {
     height: auto !important;
     max-height: 100rem;
@@ -788,17 +765,14 @@ a.item div.label span.promo {
     width: calc(50% - 8px);
     margin: 0 0 20px 16px;
   }
-
   a.item:nth-of-type(5n + 1), a.item:nth-of-type(4n + 1), a.item:nth-of-type(3n + 1) {
     clear: none;
     margin: 0 0 20px 16px;
   }
-
   a.item:nth-of-type(2n + 1) {
     clear: left;
     margin: 0 0 20px;
   }
-
   a.item.list div.img {
     width: auto;
     float: none;
@@ -812,7 +786,6 @@ a.item div.label span.promo {
     float: none;
     margin: 0 0 15px;
   }
-
   a.item:nth-of-type(5n + 1), a.item:nth-of-type(4n + 1), a.item:nth-of-type(3n + 1), a.item:nth-of-type(2n + 1) {
     clear: none;
     margin: 0 0 15px;

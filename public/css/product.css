@@ -533,12 +533,10 @@ textarea.error {
     width: calc(25% - 9px);
     margin: 0 0 24px 12px;
   }
-
   a.item:nth-of-type(5n + 1) {
     clear: none;
     margin: 0 0 24px 12px;
   }
-
   a.item:nth-of-type(4n + 1) {
     clear: left;
     margin: 0 0 24px;
@@ -555,13 +553,11 @@ textarea.error {
     width: calc(33.3334% - 10px);
     margin: 0 0 30px 15px;
   }
-
   a.item:nth-of-type(5n + 1),
-a.item:nth-of-type(4n + 1) {
+  a.item:nth-of-type(4n + 1) {
     clear: none;
     margin: 0 0 30px 15px;
   }
-
   a.item:nth-of-type(3n + 1) {
     clear: left;
     margin: 0 0 30px;
@@ -583,14 +579,12 @@ a.item:nth-of-type(4n + 1) {
     width: calc(50% - 8px);
     margin: 0 0 20px 16px;
   }
-
   a.item:nth-of-type(5n + 1),
-a.item:nth-of-type(4n + 1),
-a.item:nth-of-type(3n + 1) {
+  a.item:nth-of-type(4n + 1),
+  a.item:nth-of-type(3n + 1) {
     clear: none;
     margin: 0 0 20px 16px;
   }
-
   a.item:nth-of-type(2n + 1) {
     clear: left;
     margin: 0 0 20px;
@@ -603,11 +597,10 @@ a.item:nth-of-type(3n + 1) {
     float: none;
     margin: 0 0 15px;
   }
-
   a.item:nth-of-type(5n + 1),
-a.item:nth-of-type(4n + 1),
-a.item:nth-of-type(3n + 1),
-a.item:nth-of-type(2n + 1) {
+  a.item:nth-of-type(4n + 1),
+  a.item:nth-of-type(3n + 1),
+  a.item:nth-of-type(2n + 1) {
     clear: none;
     margin: 0 0 15px;
   }
@@ -1193,7 +1186,7 @@ section.page div.action a.button[disabled] {
 
 section.page a.like {
   width: -o-calc(36%);
-  width: calc(36%);
+  width: 36%;
   display: block;
   float: left;
   font-size: 14px;
@@ -1231,7 +1224,7 @@ section.page a.like:hover {
 
 section.page a.like-b2b {
   width: -o-calc(36%);
-  width: calc(36%);
+  width: 36%;
   display: block;
   float: left;
   font-size: 14px;
@@ -1801,10 +1794,9 @@ div.tellpopup label.txt {
   section.page div.tabs a {
     font-size: 13px;
   }
-
   section.page div.help article.one p,
-section.page div.help article.two p,
-section.page div.help article.three p {
+  section.page div.help article.two p,
+  section.page div.help article.three p {
     margin: 0 5px 0 0;
   }
 }
@@ -1812,7 +1804,6 @@ section.page div.help article.three p {
   section.page div.tabs a {
     font-size: 12px;
   }
-
   section.page div.help article {
     width: -o-calc(33.3334% - 11px);
     width: calc(33.3334% - 11px);
@@ -1823,7 +1814,6 @@ section.page div.help article.three p {
   section.page div.tabs a {
     font-size: 11px;
   }
-
   section.page div.help article {
     width: auto;
     float: none;
@@ -1831,15 +1821,12 @@ section.page div.help article.three p {
     border-bottom: 1px solid #adadad;
     padding: 0;
   }
-
   section.page div.help article.one {
     padding: 0 0 10px;
   }
-
   section.page div.help article.two {
     padding: 10px 0;
   }
-
   section.page div.help article.three {
     border-bottom: none;
     padding: 10px 0 0;
@@ -1851,7 +1838,6 @@ section.page div.help article.three p {
     float: none;
     margin: 0 auto 30px;
   }
-
   section.page div.rside {
     width: auto;
     float: none;
@@ -1864,49 +1850,40 @@ section.page div.help article.three p {
     padding: 0;
     margin: 0;
   }
-
   section.page article {
     width: auto;
     float: none;
     margin: 15px 0;
   }
-
   section.page article div.h3 {
     font-size: 16px;
   }
-
   section.page div.lside .box .bx-wrapper .bx-viewport {
     width: 100%;
     height: 100% !important;
   }
-
   .bx-viewport ul li {
     width: 100% !important;
     max-width: 100vw !important;
     margin: 0 !important;
   }
-
   section.page div.lside.full .tabs a.select {
     color: #ffffff !important;
     border-color: #111 !important;
   }
-
   section.page div.rside .price span {
     width: 45%;
   }
-
   section.page div.lside .box .bx-wrapper .bx-viewport ul,
-section.page div.lside .box .bx-wrapper .bx-viewport ul li {
+  section.page div.lside .box .bx-wrapper .bx-viewport ul li {
     margin-left: -0.5rem !important;
   }
-
   section.page div.lside.full .video-responsive {
     overflow: hidden;
     padding-bottom: 56.25%;
     position: relative;
     height: 0;
   }
-
   section.page div.lside.full .video-responsive iframe {
     left: 0;
     top: 0;
@@ -1920,23 +1897,19 @@ section.page div.lside .box .bx-wrapper .bx-viewport ul li {
     width: auto;
     float: none;
   }
-
   section.page div.lside .thumbs {
     width: auto;
     float: none;
     margin: 15px 0 0;
   }
-
   section.page div.lside .thumbs span a {
     display: inline-block;
     vertical-align: middle;
     margin: 0 1px 5px 0;
   }
-
   section.page div.lside .thumbs span a.active p {
     display: none;
   }
-
   div.shere .social-link {
     width: -o-calc(30% - 10px);
     width: calc(30% - 10px);
@@ -1953,13 +1926,11 @@ section.page div.lside .box .bx-wrapper .bx-viewport ul li {
     padding: 0 10px;
     margin: 0 0 1px;
   }
-
   section.page div.tabs a:hover {
     background-color: #2e2e2e;
     border-bottom: none;
     color: #FFF;
   }
-
   section.page div.tabs a.select {
     background-color: var(--primary);
     border-bottom: none;
@@ -1968,17 +1939,16 @@ section.page div.lside .box .bx-wrapper .bx-viewport ul li {
 }
 @media only screen and (max-width: 450px) {
   section.page div.price span,
-section.page div.action a.btn,
-section.page div.action a.button,
-section.page a.like,
-section.page a.like-b2b,
-section.page a.share {
+  section.page div.action a.btn,
+  section.page div.action a.button,
+  section.page a.like,
+  section.page a.like-b2b,
+  section.page a.share {
     width: auto;
     display: block;
     float: none;
     margin: 15px 0 0;
   }
-
   section.page div.price span.discount {
     width: auto;
     float: none;
@@ -1990,22 +1960,19 @@ section.page a.share {
   section.page div.help article {
     font-size: 11px;
   }
-
   section.page div.help article span {
     display: block;
     margin: 5px 0 0;
   }
-
   section.page div.help article.one p,
-section.page div.help article.two p,
-section.page div.help article.three p {
+  section.page div.help article.two p,
+  section.page div.help article.three p {
     display: block;
     margin: 0 auto;
   }
-
   section.page div.help article.one strong,
-section.page div.help article.two strong,
-section.page div.help article.three strong {
+  section.page div.help article.two strong,
+  section.page div.help article.three strong {
     font-size: 13px;
   }
 }
