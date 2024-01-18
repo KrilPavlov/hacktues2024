@@ -205,7 +205,7 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
-        dd($request->all());
+        // dd($request->all());
         if($request->delivery_price == 0){
             return back()->with('error','Има грешка при пресмятане на доставката!');
         }
@@ -253,6 +253,9 @@ class OrderController extends Controller
         if (isset($request->free_delivery)) {
             $order->free_delivery = true;
             $order->delivery_price = null;
+        }
+        if(isset($request->admin_discount)) {
+            $order->admin_discount = $request->admin_discount ? floatval($request->admin_discount) : 0;
         }
         $order->updateAmount();
         $order->save();
@@ -440,13 +443,17 @@ class OrderController extends Controller
         return response()->json(['success' => false, 'message' => 'Поръчката не е открита'], 404);
     }
 
-    public function addItemToOrder(Order $order, Item $item)
+    public function addItemToOrder(Order $order, Item $item, Request $request)
     {
         if (OrderItem::where('order', $order->id)->where('item', $item->id)->exists()) {
             return response()->json(['message' => 'Продуктът вече е добавен към поръчката.']);
         }
         if ($item->quantity < 1) {
             return response()->json(['message' => 'Няма достатъчно наличност.']);
+        }
+
+        if($request->variations){
+            
         }
         $order_item = new OrderItem;
         $order_item->order = $order->id;
@@ -456,7 +463,6 @@ class OrderController extends Controller
         $order_item->save();
 
         $order->updateAmount();
-
         $item = $order_item->itemRelation;
         $item->quantity -= 1;
         $order->createEventByAdmin('Добавяне на продукт');
@@ -618,4 +624,15 @@ class OrderController extends Controller
         }
         return redirect()->back()->with('error', 'Не съществува такъв файл!');
     }
+
+    // public function addDiscount(Order $order, Request $request){
+    //     if($order){
+    //         $admin_discount['type'] = $request->discount_type;
+    //         $admin_discount['value'] = $request->discount_value;
+    //         $order->admin_discount = serialize($admin_discount);
+    //         $order->save();
+    //         return redirect()->back()->with('success', 'Отстъпката беше добавена.');
+    //     }
+    //     return redirect()->back()->with('success', 'Възникна грешка.');
+    // }
 }

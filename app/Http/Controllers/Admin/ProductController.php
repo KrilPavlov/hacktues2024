@@ -130,7 +130,6 @@ class ProductController extends Controller
 
     public function edit(Item $product)
     {
-        dd($product->types->count());
         if ($product)
             $this->deleteStorageImages("dropzone_images");
         $item = $product;
@@ -185,10 +184,10 @@ class ProductController extends Controller
         $this->storeProductImages($item);
         $this->storeProductB2bImages($item);
         $this->itemService->update($request->all(), $item);
-        if(isset($request->save_and_close)){
-        return redirect()->route('admin.products.index')->with('success',  'Промените бяха запазени.');
+        if (isset($request->save_and_close)) {
+            return redirect()->route('admin.products.index')->with('success',  'Промените бяха запазени.');
         }
-        return redirect()->back()->with('success',  'Промените бяха запазени.'); 
+        return redirect()->back()->with('success',  'Промените бяха запазени.');
     }
 
     public function updatePrice(Request $request, $item)
@@ -287,7 +286,8 @@ class ProductController extends Controller
         return response()->json($products);
     }
 
-    public function getBrands(Request $request){
+    public function getBrands(Request $request)
+    {
         $searchTerm = $request->input('q');
         $brands = Brand::withoutGlobalScopes()->when($searchTerm, function ($query, $searchTerm) {
             return $query->where('name', 'like', "%$searchTerm%");
@@ -295,19 +295,20 @@ class ProductController extends Controller
         return response()->json($brands);
     }
 
-    public function getModels(Request $request){
+    public function getModels(Request $request)
+    {
         $searchTerm = $request->input('q');
         $models = BrandModel::withoutGlobalScopes()->when($searchTerm, function ($query, $searchTerm) {
             return $query->where('name', 'like', "%$searchTerm%");
         })
-        ->orderByDesc('id')
-        ->limit(10)
-        ->get();
+            ->orderByDesc('id')
+            ->limit(10)
+            ->get();
         $processedModels = $models->map(function ($model) {
-           
+
             return [
                 'id' => $model->id,
-                'name' => $model->getBrand()->name . ' -> ' . $model->name, 
+                'name' => $model->getBrand()->name . ' -> ' . $model->name,
             ];
         });
         return response()->json($processedModels);
@@ -355,16 +356,72 @@ class ProductController extends Controller
         return response()->json(['success' => true]);
     }
 
-    public function setMediaAlt(Request $request, $image){
+    public function setMediaAlt(Request $request, $image)
+    {
         $image = ItemMedia::findOrFail(intval($image));
         $image->alt = $request->alt;
         $image->save();
         return response()->json(['success' => true]);
     }
-    public function setB2bMediaAlt(Request $request, $image){
+    public function setB2bMediaAlt(Request $request, $image)
+    {
         $image = ItemMediaB2b::findOrFail(intval($image));
         $image->alt = $request->alt;
         $image->save();
         return response()->json(['success' => true]);
+    }
+
+    public function getProductVariations(Item $item)
+    {
+        // dd($item);
+        if ($item) {
+            $colors = ItemType::where('item', $item->id)->where('class', 1)->get();
+            $result = $colors->map(function ($type) {
+                return [
+                    'id' => $type->id,
+                    'text' => $type->name,
+                    'quantity' => $type->quantity,
+                ];
+            });
+            return response()->json($result);
+        }
+    }
+
+    public function getProductSizes(Item $item)
+    {
+        if ($item) {
+            $sizes = ItemType::where('item', $item->id)
+                ->where('class', 2)
+                ->where('value', 'Размер')
+                ->get();
+
+            $result = $sizes->map(function ($size) {
+                return [
+                    'id' => $size->id,
+                    'text' => $size->name,
+                    'quantity' => $size->quantity,
+                ];
+            });
+            return response()->json($result);
+        }
+    }
+    public function getProductCustoms(Item $item)
+    {
+        if ($item) {
+            $variants = ItemType::where('item', $item->id)
+                ->where('class', 2)
+                ->where('value', '!=', 'Размер')
+                ->get();
+
+            $result = $variants->map(function ($variant) {
+                return [
+                    'id' => $variant->id,
+                    'text' => $variant->name,
+                    'quantity' => $variant->quantity,
+                    'value' => $variant->value
+                ];
+            });
+            return response()->json($result);
+        }
     }
 }

@@ -110,6 +110,7 @@ class Order extends Model
     public function updateAmount()
     {
         $this->amount = $this->getProductsTotal() + $this->delivery_price;
+        $this->amount -= $this->getAdminDiscount();
         $this->save();
     }
 
@@ -438,5 +439,13 @@ class Order extends Model
         if ($this->shipping && $this->shipping->office) {
             return unserialize($this->shipping->office)['id'];
         }
+    }
+
+    // Type 1 is %, type 2 is лв.
+    public function getAdminDiscount() {
+        if($this->admin_discount){
+            return $this->admin_discount;
+        }
+        return 0;
     }
 }

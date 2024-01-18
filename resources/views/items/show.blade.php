@@ -348,7 +348,7 @@
                 </div>
                 <article style="width: 100%;">
                     <div class="h3">
-                        <p></p>Най-продавани продукти<span>
+                        <p></p>Най-продавани продукти<span> 
                             <div id="nprev" class="prevs"><a class="bx-prev" href="javascript:;"></a></div> / <div
                                 id="nnext" class="nexts"><a class="bx-next" href="javascript:;"></a></div>
                         </span>

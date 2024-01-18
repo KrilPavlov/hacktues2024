@@ -541,7 +541,7 @@
                                     <div class="form-group">
                                         @foreach($item_colors as $color)
                                         <div class="form-group d-flex flex-wrap gap-5 mb-5" data-size="">
-                                            <input type="text" class="form-control mw-100 w-150px" name="color_id[]" value="{{$color->id}}" />
+                                            <input type="text" class="form-control mw-100 w-150px" name="color_id[]" value="{{$color->name}}" />
                                             <input type="number" step='1' class="form-control mw-100 w-150px" name="color_quantity[]" placeholder="Количество" value="{{$color->quantity}}" />
                                             <input type="number" step='0.01' class="form-control mw-100 w-150px" name="color_price[]" placeholder="Оскъпяване (лв.)" value="{{$color->price}}" />
                                             <input type="color" id="favcolor" name="color_code[]" value="{{$color->value}}"><br><br>
@@ -721,8 +721,6 @@
                 </div>
             </div>
         </div>
-
-
         <!--end::Tab pane-->
     </div>
 

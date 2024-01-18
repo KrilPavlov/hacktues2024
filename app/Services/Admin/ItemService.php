@@ -119,13 +119,13 @@ class ItemService
         }
 
         if (isset($data['compatibility_model'])) {
-            foreach ($data['compatibility_model'] as  $key=>$value) {
+            foreach ($data['compatibility_model'] as  $key => $value) {
                 $model = BrandModel::withoutGlobalScopes()->where('id', $value)->first();
                 $compatibility = new ItemCompatible;
                 $compatibility->item = $item->id;
                 if ($model) {
                     $compatibility->brand = $model->getBrand()->id;
-                }else{
+                } else {
                     dd($data['compatibility_model']);
                 }
                 $compatibility->model = $value;
@@ -143,19 +143,25 @@ class ItemService
 
         if (isset($data['color_id'])) {
             foreach ($data['color_id'] as $i => $value) {
-                // dd($data['color_id'][$i]);
                 if ($data['color_id'][$i] && $data['color_code'][$i]) {
-                    $color = ItemVariationType::findorFail(intval($data['color_id'][$i]));
-
-                    $new_color = new ItemType;
-                    $new_color->name = $color ? $color->name : $data['color_id'][$i];
-                    $new_color->item = $item->id;
-                    $new_color->class = 1;
-                    $new_color->price = $data['color_price'][$i] ?? 0;
-                    $new_color->quantity = $data['color_quantity'][$i] ?? 0;
-                    $new_color->value = $data['color_code'][$i];
-                    $new_color->type_id = 0;
-                    $new_color->save();
+                    // dd($data['color_id'][$i]);
+                    $color = null;
+                    if (is_string($data['color_id'][$i])) {
+                        $color = ItemVariationType::where('name', $data['color_id'][$i])->first();
+                    } else {
+                        $color = ItemVariationType::findorFail(intval($data['color_id'][$i]));
+                    }
+                    if ($color) {
+                        $new_color = new ItemType;
+                        $new_color->name = $color ? $color->name : $data['color_id'][$i];
+                        $new_color->item = $item->id;
+                        $new_color->class = 1;
+                        $new_color->price = $data['color_price'][$i] ?? 0;
+                        $new_color->quantity = $data['color_quantity'][$i] ?? 1;
+                        $new_color->value = $data['color_code'][$i];
+                        $new_color->type_id = $color->id;
+                        $new_color->save();
+                    }
                 }
             }
         }

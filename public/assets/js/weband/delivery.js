@@ -26,6 +26,11 @@ new Vue({
     street: null,
     calculateErrorMessage: null,
     hasItemType: false,
+    admin_discount_type: null,
+    admin_discount_value: null,
+    admin_discount: 0,
+    hasColors: false,
+    hasVariations: false,
   },
   computed: {
     delivery_by_courier: function () {
@@ -33,6 +38,9 @@ new Vue({
     },
   },
   watch: {
+    admin_discount: function (newv, oldv) {
+      this.admin_discount = parseFloat(this.admin_discount).toFixed(2);
+    },
     showNewItemsList: function (newv, oldv) {
       if (newv) {
         this.datatable2 = this.initDatatable2();
@@ -58,15 +66,18 @@ new Vue({
       this.destroyOffice();
     },
     delivery_price: function (newv, oldv) {
+      this.restoreFinalPrice();
       this.final_price = parseFloat(this.total_price);
       if (!this.free_delivery) {
         this.final_price += parseFloat(this.delivery_price);
       }
+      this.final_price -= this.admin_discount;
     },
     total_price: function (newv, oldv) {
-      this.final_price = parseFloat(this.total_price).toFixed(2);
+      this.restoreFinalPrice();
+      this.final_price = parseFloat(this.total_price).toFixed(2) - this.admin_discount;
       if (!this.free_delivery) {
-        this.final_price += parseFloat(this.delivery_price);
+        this.final_price += parseFloat(this.delivery_price) - this.admin_discount;
       }
     },
     final_price: function (newv, oldv) {
@@ -122,26 +133,23 @@ new Vue({
       }
     },
     free_delivery: function free_delivery(newv, oldv) {
-      if (this.free_delivery) {
-        this.final_price = parseFloat(this.total_price).toFixed(2);
-      } else {
-        this.final_price = parseFloat(this.final_price) + parseFloat(this.delivery_price);
-      }
+      this.calculateDeliveryPrice();
+      this.restoreFinalPrice()
+      this.final_price -= parseFloat(this.admin_discount);
+    },
+
+  },
+  methods: {
+    showItems: function () {
+      this.showNewItemsList = true;
+    },
+    calculateDeliveryPrice: function () {
       if (this.courier == "speedy") {
         this.calculateSpeedyDelivery();
       }
       else {
         this.calculateEcontDelivery();
       }
-    },
-    selected_office: function selected_office(newv, oldv){
-      $('#office_name').val(this.selected_office);
-    }
-  },
-  methods: {
-    showItems: function () {
-      this.showNewItemsList = true;
-
     },
     showUserModal: function () {
       $('#user_modal').modal('show');
@@ -378,9 +386,8 @@ new Vue({
     addItem: function (event) {
       this.$nextTick(() => {
         if (event.target.closest('[data-bs-toggle]')) {
-          console.log("Елементът или неговият родител имат атрибут data-bs-toggle");
           $('#add_item_modal').modal('show');
-          this.ha
+          this.initProductVariations(event);
         } else {
           let app = this;
           const route = event.currentTarget.getAttribute('data-add-route');
@@ -430,6 +437,112 @@ new Vue({
           // console.log("complete");
         })
 
+    },
+
+    initProductVariations(event) {
+      this.getColors(event);
+      this.getSizes(event);
+      this.getCustomTypes(event);
+      this.submitItemWithVariations(event);
+    },
+
+    submitItemWithVariations(event){
+      let app = this;
+          const route = event.currentTarget.getAttribute('data-add-route');
+          $.ajax({
+            url: route,
+            type: 'POST',
+            data:{
+              variations: true,
+            }
+          })
+            .done(function (data) {
+              if (data.success) {
+                app.datatable2.draw()
+                app.datatable.draw()
+                ++app.items_quantity;
+                app.getTotalWeight();
+              } else {
+                Swal.fire("Опа", data.message, "error");
+              }
+            })
+            .fail(function (err) {
+              Swal.fire("Опа", "Възникна грешка!", "error");
+            })
+            .always(function () {
+              // console.log("complete");
+            })
+    },
+
+    getColors(event) {
+      $('.js-data-variations-color-ajax').select2({
+        ajax: {
+          url: event.currentTarget.getAttribute('data-colors-route'),
+          dataType: 'json',
+          delay: 100,
+          processResults: function (data, params) {
+            var results = $.map(data, function (obj) {
+              return {
+                id: obj.id,
+                text: obj.text
+              };
+            });
+            return {
+              results: results,
+            };
+          },
+          cache: true
+        },
+        placeholder: 'Изберете цвят ',
+        // minimumInputLength: 2
+      });
+    },
+
+    getSizes(event) {
+      $('.js-data-variations-size-ajax').select2({
+        ajax: {
+          url: event.currentTarget.getAttribute('data-sizes-route'),
+          dataType: 'json',
+          delay: 100,
+          processResults: function (data, params) {
+            var results = $.map(data, function (obj) {
+              return {
+                id: obj.id,
+                text: obj.text
+              };
+            });
+            return {
+              results: results,
+            };
+          },
+          cache: true
+        },
+        placeholder: 'Изберете размер ',
+        // minimumInputLength: 2
+      });
+    },
+    getCustomTypes(event) {
+      $('.js-data-variations-custom-ajax').select2({
+        ajax: {
+          url: event.currentTarget.getAttribute('data-custom-route'),
+          dataType: 'json',
+          delay: 100,
+          processResults: function (data, params) {
+            var results = $.map(data, function (obj) {
+              return {
+                id: obj.id,
+                text: obj.text
+              };
+            });
+            return {
+              results: results,
+            };
+          },
+          cache: true
+        },
+        placeholder: 'Изберете разновидност ',
+        // minimumInputLength: 2
+      });
     },
     // destroyStreet: function () {
     //   if ($('select#street').hasClass("form-select")) {
@@ -615,6 +728,7 @@ new Vue({
     initData() {
       this.payment = $('#controller_payment_method').val();
       this.delivery_method = $('#controller_delivery_method').val();
+      this.admin_discount = $('#controller_admin_discount').val();
       if ($('#controller_free_delivery').val() == '0') {
         this.free_delivery = 0;
       }
@@ -628,11 +742,41 @@ new Vue({
           app.street = $('#controller_address').val();
           if (app.delivery_method == 'office') {
             app.office = parseInt($('#controller_office_id').val());
+            this.selected_office = $('#controller_address').val();
           } else {
             console.log(app.street);
           }
         }
+        $('#office_name').val(this.selected_office);
       })
+    },
+
+    storeDiscount() {
+      this.restoreFinalPrice();
+      this.$nextTick(() => {
+        if (this.admin_discount_type == 1) {
+          this.admin_discount = (this.admin_discount_value * this.final_price) / 100
+        }
+        else if (this.admin_discount_type == 2) {
+          this.admin_discount = this.admin_discount_value
+        }
+        this.final_price -= this.admin_discount;
+        this.calculateDeliveryPrice();
+      })
+
+    },
+    restoreFinalPrice() {
+      this.final_price = this.total_price;
+      if (this.free_delivery == false && this.delivery_price != null) {
+        this.final_price = parseFloat(this.final_price) + this.delivery_price;
+      }
+    },
+    removeAdminDiscount() {
+      console.log('remove discount');
+      this.$nextTick(() => {
+        this.admin_discount = 0;
+        this.restoreFinalPrice();
+      });
     }
   },
 
@@ -644,6 +788,5 @@ new Vue({
     $(document).on('click', '.add_item', this.addItem);
     $(document).on('change', '.input_quantity', this.updateItemQuantity);
     this.initData();
-
   },
 });

@@ -318,6 +318,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('orders', AdminOrderController::class)->except('cancell', 'store');
 
     Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('orders.pdf');
+    Route::post('orders/add-discount/{order}', [AdminOrderController::class, 'addDiscount'])->name('orders.addDiscount');
+    Route::get('products/get-colors/{item}', [AdminProductController::class, 'getProductVariations'])->name('products.colors');
+    Route::get('products/get-sizes/{item}', [AdminProductController::class, 'getProductSizes'])->name('products.sizes');
+    Route::get('products/get-customs/{item}', [AdminProductController::class, 'getProductCustoms'])->name('products.customs');
 
 });
 
