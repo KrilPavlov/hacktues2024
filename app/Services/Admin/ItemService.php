@@ -140,12 +140,12 @@ class ItemService
         if (isset($data['color_id'])) {
             foreach ($data['color_id'] as $i => $value) {
                 if ($data['color_id'][$i] && $data['color_code'][$i]) {
-                    // dd($data['color_id'][$i]);
                     $color = null;
-                    if (is_string($data['color_id'][$i])) {
-                        $color = ItemVariationType::where('name', $data['color_id'][$i])->first();
-                    } else {
+                    if (is_numeric($data['color_id'][$i])) {
                         $color = ItemVariationType::findorFail(intval($data['color_id'][$i]));
+                    } else {
+                        $color = ItemVariationType::where('name', $data['color_id'][$i])->first();
+                        // dd($data['color_id']);
                     }
                     if ($color) {
                         $new_color = new ItemType;
