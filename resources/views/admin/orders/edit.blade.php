@@ -203,23 +203,23 @@
 
                 <div class="modal-body">
                     <label class="form-label">Цвят</label>
-                    <select class="form-select mb-2 js-data-variations-color-ajax" multiple="multiple" name="item_variations_color[]">
+                    <select class="form-select mb-2 js-data-variations-color-ajax" multiple="multiple" id="item_variations_color">
                     </select>
                 </div>
                 <div class="modal-body">
                     <label class="form-label">Размер</label>
-                    <select class="form-select mb-2 js-data-variations-size-ajax" multiple="multiple" name="item_variations_size[]">
+                    <select class="form-select mb-2 js-data-variations-size-ajax" multiple="multiple" id="item_variations_size">
                     </select>
                 </div>
                 <div class="modal-body">
                     <label class="form-label">Друга разновидност</label>
-                    <select class="form-select mb-2 js-data-variations-custom-ajax" multiple="multiple" name="item_variations_custom[]">
+                    <select class="form-select mb-2 js-data-variations-custom-ajax" multiple="multiple" id="item_variations_custom">
                     </select>
                 </div>
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
-                    <button type="button" class="btn btn-primary">Добави</button>
+                    <button type="button" class="btn btn-primary" id="submit_variation">Добави</button>
                 </div>
             </div>
         </div>

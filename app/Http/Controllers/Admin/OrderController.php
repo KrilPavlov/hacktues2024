@@ -10,6 +10,7 @@ use Carbon\Carbon;
 use App\Models\Status;
 use Illuminate\Http\JsonResponse;
 use App\Models\Item;
+use App\Models\ItemType;
 use App\Models\OrderBilling;
 use App\Models\OrderFast;
 use App\Models\OrderHistory;
@@ -206,8 +207,8 @@ class OrderController extends Controller
     public function update(Request $request, Order $order)
     {
         // dd($request->all());
-        if($request->delivery_price == 0){
-            return back()->with('error','Има грешка при пресмятане на доставката!');
+        if ($request->delivery_price == 0) {
+            return back()->with('error', 'Има грешка при пресмятане на доставката!');
         }
         if ($order->tracking) {
             return redirect()->back()->with('error', 'Не можете да редактиране доставка, тъй като вече има създадена товарителница за нея.');
@@ -254,7 +255,7 @@ class OrderController extends Controller
             $order->free_delivery = true;
             $order->delivery_price = null;
         }
-        if(isset($request->admin_discount)) {
+        if (isset($request->admin_discount)) {
             $order->admin_discount = $request->admin_discount ? floatval($request->admin_discount) : 0;
         }
         $order->updateAmount();
@@ -443,8 +444,25 @@ class OrderController extends Controller
         return response()->json(['success' => false, 'message' => 'Поръчката не е открита'], 404);
     }
 
-    public function addItemToOrder(Order $order, Item $item, Request $request)
+    public function addItemToOrder(Request $request, Order $order, Item $item)
     {
+        // dd($request->all());
+        if (isset($request->variations) && $request->variations) {
+            if (isset($request->color) && count($request->color) > 0) {
+                foreach ($request->color as $color) {
+                    $item_type = ItemType::find($color);
+                    --$item_type->quantity;
+                    $item_type->save();
+
+                    $order_item = new OrderItem;
+                    $order_item->order = $order->id;
+                    $order_item->item = $item->id;
+                    $order_item->quantity = 1;
+                    $order_item->price = $item->getFinalPrice() + $item_type->price;
+                    $order_item->save();
+                }
+            }
+        }
         if (OrderItem::where('order', $order->id)->where('item', $item->id)->exists()) {
             return response()->json(['message' => 'Продуктът вече е добавен към поръчката.']);
         }
@@ -452,9 +470,6 @@ class OrderController extends Controller
             return response()->json(['message' => 'Няма достатъчно наличност.']);
         }
 
-        if($request->variations){
-            
-        }
         $order_item = new OrderItem;
         $order_item->order = $order->id;
         $order_item->item = $item->id;

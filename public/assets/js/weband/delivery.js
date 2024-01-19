@@ -31,6 +31,7 @@ new Vue({
     admin_discount: 0,
     hasColors: false,
     hasVariations: false,
+    addItemRoute: null,
   },
   computed: {
     delivery_by_courier: function () {
@@ -383,36 +384,42 @@ new Vue({
         });
     },
 
-    addItem: function (event) {
+    addItemBtn: function (event) {
+      this.addItemRoute = event.currentTarget.getAttribute('data-add-route');
       this.$nextTick(() => {
-        if (event.target.closest('[data-bs-toggle]')) {
+        if (event.currentTarget.getAttribute('data-colors-route')) {
+          console.log('test ' + event.currentTarget.getAttribute('data-colors-route'))
           $('#add_item_modal').modal('show');
-          this.initProductVariations(event);
+          return this.initProductVariations(event);
         } else {
-          let app = this;
-          const route = event.currentTarget.getAttribute('data-add-route');
-          $.ajax({
-            url: route,
-            type: 'POST',
-          })
-            .done(function (data) {
-              if (data.success) {
-                app.datatable2.draw()
-                app.datatable.draw()
-                ++app.items_quantity;
-                app.getTotalWeight();
-              } else {
-                Swal.fire("Опа", data.message, "error");
-              }
-            })
-            .fail(function (err) {
-              Swal.fire("Опа", "Възникна грешка!", "error");
-            })
-            .always(function () {
-              // console.log("complete");
-            })
+          this.addItem(event)
         }
       });
+    },
+
+    addItem: function (event) {
+      let app = this;
+      const route = this.addItemRoute;
+      $.ajax({
+        url: route,
+        type: 'POST',
+      })
+        .done(function (data) {
+          if (data.success) {
+            app.datatable2.draw()
+            app.datatable.draw()
+            ++app.items_quantity;
+            app.getTotalWeight();
+          } else {
+            Swal.fire("Опа", data.message, "error");
+          }
+        })
+        .fail(function (err) {
+          Swal.fire("Опа", "Възникна грешка!", "error");
+        })
+        .always(function () {
+          // console.log("complete");
+        })
     },
 
     removeItem: function (event) {
@@ -443,35 +450,41 @@ new Vue({
       this.getColors(event);
       this.getSizes(event);
       this.getCustomTypes(event);
-      this.submitItemWithVariations(event);
+      //this.submitItemWithVariations(event);
     },
 
-    submitItemWithVariations(event){
+    submitItemWithVariations(event) {
       let app = this;
-          const route = event.currentTarget.getAttribute('data-add-route');
-          $.ajax({
-            url: route,
-            type: 'POST',
-            data:{
-              variations: true,
-            }
-          })
-            .done(function (data) {
-              if (data.success) {
-                app.datatable2.draw()
-                app.datatable.draw()
-                ++app.items_quantity;
-                app.getTotalWeight();
-              } else {
-                Swal.fire("Опа", data.message, "error");
-              }
-            })
-            .fail(function (err) {
-              Swal.fire("Опа", "Възникна грешка!", "error");
-            })
-            .always(function () {
-              // console.log("complete");
-            })
+      const route = this.addItemRoute;
+      console.log(route);
+      let types = [];
+      types.push($('#item_variations_color').val());
+      types.push($('#item_variations_size').val());
+      types.push($('#item_variations_custom').val());
+      $.ajax({
+        url: route,
+        type: 'POST',
+        data: {
+          variations: true,
+          types: types,
+        }
+      })
+        .done(function (data) {
+          if (data.success) {
+            app.datatable2.draw()
+            app.datatable.draw()
+            ++app.items_quantity;
+            app.getTotalWeight();
+          } else {
+            Swal.fire("Опа", data.message, "error");
+          }
+        })
+        .fail(function (err) {
+          Swal.fire("Опа", "Възникна грешка!", "error");
+        })
+        .always(function () {
+          // console.log("complete");
+        })
     },
 
     getColors(event) {
@@ -544,13 +557,13 @@ new Vue({
         // minimumInputLength: 2
       });
     },
-    // destroyStreet: function () {
-    //   if ($('select#street').hasClass("form-select")) {
-    //     this.street = null;
-    //     $('select#street').select2('destroy');
-    //     $('select#street').val(null).trigger('change');
-    //   }
-    // },
+    destroyStreet: function () {
+      if ($('select#street').hasClass("form-select")) {
+        this.street = null;
+        $('select#street').select2('destroy');
+        $('select#street').val(null).trigger('change');
+      }
+    },
     destroyOffice: function () {
       if ($('select#office').data('select2')) {
         this.office = null;
@@ -715,15 +728,15 @@ new Vue({
       })
     },
 
-    handleDynamicButtonClick(event) {
-      if (event.target.classList.contains('remove_item')) {
-        this.removeItem(event);
-      }
-      else if (event.target.classList.contains('add_item')) {
+    // handleDynamicButtonClick(event) {
+    //   if (event.target.classList.contains('remove_item')) {
+    //     this.removeItem(event);
+    //   }
+    //   else if (event.target.classList.contains('add_item')) {
 
-        this.addItem(event);
-      }
-    },
+    //     this.addItemBtn(event);
+    //   }
+    // },
 
     initData() {
       this.payment = $('#controller_payment_method').val();
@@ -785,8 +798,9 @@ new Vue({
     this.order_items = this.getOrderItems();
     this.datatable = this.initDatatable();
     $(document).on('click', '.remove_item', this.removeItem);
-    $(document).on('click', '.add_item', this.addItem);
+    $(document).on('click', '.add_item', this.addItemBtn);
     $(document).on('change', '.input_quantity', this.updateItemQuantity);
+    $(document).on('click', '#submit_variation', this.submitItemWithVariations);
     this.initData();
   },
 });
