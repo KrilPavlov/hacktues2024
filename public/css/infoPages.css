@@ -248,7 +248,6 @@ section.deliveries table strong {
     font-size: 36px;
     line-height: 36px;
   }
-
   section.deliveries div.subtitle {
     font-size: 18px;
     line-height: 18px;
@@ -420,15 +419,12 @@ section.page div.content {
   section.page div.tabs a {
     font-size: 14px;
   }
-
   section.page div.tabs a p.icon1 {
     margin: 4px 5px 5px 0;
   }
-
   section.page div.tabs a p.icon2 {
     margin: 3px 5px 3px 0;
   }
-
   section.page div.tabs a p.icon3 {
     margin: 0 5px 0 0;
   }
@@ -437,7 +433,6 @@ section.page div.content {
   section.page div.tabs a {
     padding: 5px 8px 10px;
   }
-
   section.page div.tabs a p {
     display: none;
   }
@@ -446,7 +441,6 @@ section.page div.content {
   section.page div.tabs {
     border-bottom: none;
   }
-
   section.page div.tabs a {
     width: -o-calc(100% - 32px);
     width: calc(100% - 32px);
@@ -455,25 +449,20 @@ section.page div.content {
     padding: 15px;
     margin: 0;
   }
-
   section.page div.tabs a.select {
     border-bottom: 1px solid #d4d4d4;
   }
-
   section.page div.tabs a p {
     display: block;
   }
-
   section.page div.tabs a p.icon1 {
     width: 58px;
     margin: 4px 15px 5px 0;
   }
-
   section.page div.tabs a p.icon2 {
     width: 56px;
     margin: 3px 16px 3px 1px;
   }
-
   section.page div.tabs a p.icon3 {
     width: 50px;
     margin: 0 19px 0 4px;
@@ -816,7 +805,6 @@ section.page a.question.active span {
     width: -o-calc(50% - 41px);
     width: calc(50% - 41px);
   }
-
   section.page a.box:nth-child(3) {
     border-left: none;
     clear: left;
@@ -850,23 +838,18 @@ section.page a.question.active span {
     padding: 0;
     margin: 0 0 30px;
   }
-
   section.page a.box big {
     float: left;
   }
-
   section.page a.box big.icon1 {
     margin: 0 30px 0 0;
   }
-
   section.page a.box big.icon2 {
     margin: 0 30px 0 1px;
   }
-
   section.page a.box big.icon3 {
     margin: 0 58px 0 27px;
   }
-
   section.page a.box big.icon4 {
     margin: 0 52px 0 21px;
   }
@@ -875,35 +858,27 @@ section.page a.question.active span {
   section.page a.box big.icon1 {
     margin: 0 15px 0 0;
   }
-
   section.page a.box big.icon2 {
     margin: 0 15px 0 1px;
   }
-
   section.page a.box big.icon3 {
     margin: 0 43px 0 27px;
   }
-
   section.page a.box big.icon4 {
     margin: 0 37px 0 21px;
   }
-
   section.page.terms span {
     font-size: 12px !important;
   }
-
   section.page.terms span a {
     font-size: 12px !important;
   }
-
   section.page.cookies span {
     font-size: 12px !important;
   }
-
   section.page.privacy_policy span {
     font-size: 12px !important;
   }
-
   section.page.privacy_policy span a {
     font-size: 12px !important;
   }
@@ -913,16 +888,13 @@ section.page a.question.active span {
     font-size: 36px;
     text-align: center;
   }
-
   section.page div.h6 {
     font-size: 14px;
     text-align: center;
   }
-
   section.page a.box {
     text-align: center;
   }
-
   section.page a.box big {
     display: none;
   }
@@ -1287,7 +1259,6 @@ input.error, textarea.error {
     width: -o-calc(33.3334% - 20px);
     width: calc(33.3334% - 20px);
   }
-
   section.deliveries article:nth-of-type(1) {
     width: -o-calc(100% - 20px);
     width: calc(100% - 20px);
@@ -1300,12 +1271,10 @@ input.error, textarea.error {
     font-size: 36px;
     line-height: 36px;
   }
-
   section.deliveries div.subtitle {
     font-size: 18px;
     line-height: 18px;
   }
-
   section.deliveries article {
     width: auto;
     float: none;
@@ -1572,12 +1541,10 @@ section.sitemap article:nth-of-type(4n + 1) {
   section.page {
     padding: 15px 0;
   }
-
   section.page.sitemap .links {
     display: flex;
     flex-direction: column;
   }
-
   section.sitemap .links article {
     width: calc(100% - 15px) !important;
   }

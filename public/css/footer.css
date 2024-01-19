@@ -172,7 +172,6 @@ section.newsletter a.button:hover {
     font-size: 12px;
     line-height: 18px;
   }
-
   section.newsletter div.title {
     font-size: 36px;
     line-height: 36px;
@@ -184,11 +183,9 @@ section.newsletter a.button:hover {
     display: block;
     margin: 0 0 10px !important;
   }
-
   span.count {
     width: 100% !important;
   }
-
   .bnt-cont {
     flex-direction: column;
   }
@@ -302,11 +299,9 @@ section.bottom div.box p.icon4 {
   section.bottom {
     padding: 20px 0;
   }
-
   section.bottom div.box {
     width: 50%;
   }
-
   section.bottom div.box:nth-of-type(3n), section.bottom div.box:nth-of-type(4n) {
     display: none;
   }
@@ -415,11 +410,9 @@ section.bottom div.box p.icon4 {
   section.bottom {
     padding: 20px 0;
   }
-
   section.bottom div.box {
     width: 50%;
   }
-
   section.bottom div.box:nth-of-type(3n), section.bottom div.box:nth-of-type(4n) {
     display: none;
   }
@@ -555,11 +548,9 @@ section.newsletter #nresults img {
   section.bottom {
     padding: 20px 0;
   }
-
   section.bottom div.box {
     width: 50%;
   }
-
   section.bottom div.box:nth-of-type(3n), section.bottom div.box:nth-of-type(4n) {
     display: none;
   }
@@ -731,7 +722,7 @@ footer div.menu a span {
 }
 
 footer div.menu a:hover {
-  color: #e2e200 !important;
+  color: rgb(226, 226, 0) !important;
   text-decoration: none;
   transition: all 0.3s;
 }
@@ -948,13 +939,11 @@ footer div.socket a.ssl:hover {
     width: calc(25% - 10px);
     padding: 0 5px;
   }
-
   footer div.long {
     width: -o-calc(50% - 10px);
     width: calc(50% - 10px);
     padding: 0 5px;
   }
-
   footer div.small {
     display: none;
   }
@@ -969,34 +958,28 @@ footer div.socket a.ssl:hover {
     width: -o-calc(50% - 10px);
     width: calc(50% - 10px);
   }
-
   footer div.long {
     width: -o-calc(100% - 10px);
     width: calc(100% - 10px);
     float: none;
   }
-
   footer div.socket {
     text-align: center;
   }
-
   footer div.socket .apps {
     float: none;
     margin: 0 0 15px;
   }
-
   footer div.socket .apps p {
     display: block;
     margin: 0 0 5px;
   }
-
   footer div.socket a.ssl {
     display: inline-block;
     float: none;
     vertical-align: middle;
     margin: 15px 0 0 15px;
   }
-
   footer div.socket .copyright {
     display: inline-block;
     float: none;
@@ -1010,16 +993,13 @@ footer div.socket a.ssl:hover {
     float: none;
     padding: 0;
   }
-
   footer div.long {
     display: none;
   }
-
   footer div.socket {
     padding: 15px 0;
     margin: 15px 0 0;
   }
-
   span.count {
     width: 100% !important;
   }
@@ -1029,11 +1009,9 @@ footer div.socket a.ssl:hover {
     display: block;
     margin: 15px auto 0;
   }
-
   footer div.socket .apps {
     display: none;
   }
-
   footer div.socket .copyright {
     text-align: center;
     margin: 0;
