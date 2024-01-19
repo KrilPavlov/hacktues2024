@@ -192,6 +192,11 @@ class Item extends Model
         return $this->hasMany(ItemReview::class, 'item');
     }
 
+    public function getRelatedProducts(){
+        $relatedItems = ItemRelated::where('item', $this->id)->get()->pluck('product')->toArray();
+        return Item::whereIn('id', $relatedItems)->get();
+    }
+
     // Helper functions
     public function getImage()
     {

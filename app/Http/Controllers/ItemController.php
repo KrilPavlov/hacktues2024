@@ -10,6 +10,7 @@ use App\Models\BrandModel;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\ItemCompatible;
+use App\Models\ItemRelated;
 use App\Models\ItemReview;
 use App\Models\ItemType;
 use App\Models\Type;
@@ -645,10 +646,10 @@ class ItemController extends Controller
 
         $item->view++;
         $item->save();
-
+        $relatedItems = $item->getRelatedProducts()->shuffle()->take(6);
         $seo = $this->seoService->getItemSeo($item);
-
-        return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers", "userReview", "tbi", "seo"));
+        
+        return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers", "userReview", "tbi", "seo", "relatedItems"));
     }
 
     public function search(Request $request, $query, $page = 1)

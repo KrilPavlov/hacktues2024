@@ -123,11 +123,7 @@ class ItemService
                 $model = BrandModel::withoutGlobalScopes()->where('id', $value)->first();
                 $compatibility = new ItemCompatible;
                 $compatibility->item = $item->id;
-                if ($model) {
-                    $compatibility->brand = $model->getBrand()->id;
-                } else {
-                    dd($data['compatibility_model']);
-                }
+                $compatibility->brand = $model->getBrand()->id;
                 $compatibility->model = $value;
                 $compatibility->save();
             }

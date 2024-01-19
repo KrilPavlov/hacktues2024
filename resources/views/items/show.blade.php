@@ -371,6 +371,34 @@
                         <div class="bx-controls"></div>
                     </div>
                 </article>
+                @if($relatedItems->count() > 0)
+                <article style="width: 100%;">
+                    <div class="h3">
+                        <p></p>Свързани продукти<span> 
+                            <div id="nprev" class="prevs"><a class="bx-prev" href="javascript:;"></a></div> / <div
+                                id="nnext" class="nexts"><a class="bx-next" href="javascript:;"></a></div>
+                        </span>
+                    </div>
+                    <div class="bx-wrapper">
+                        <div class="bx-viewport" aria-live="polite"
+                            style="width: 100%; overflow: hidden; position: relative; height: auto;">
+                            <ul class="new"
+                                style="width: 6215%; position: relative; transition-duration: 0s; transform: translate3d(-632px, 0px, 0px); display: flex; gap: 20px">
+                                @foreach ($relatedItems as $relatedItem)
+                                
+                                    <li style="width: 300px; max-width: 316px" aria-hidden="true">
+                                        @component('components.item', ['alt' => $item->name . ' - ' . $altCount, 'listType' => 1, 'item' => $relatedItem])
+                                        @endcomponent
+                                    </li>
+                                    @php $altCount++ @endphp
+                                @endforeach
+                            </ul>
+                        </div>
+
+                        <div class="bx-controls"></div>
+                    </div>
+                </article>
+                @endif
                 <div class="cleall"></div>
             </span>
         </section>
