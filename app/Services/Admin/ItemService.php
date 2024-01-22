@@ -59,6 +59,7 @@ class ItemService
         $this->setCategories($data, $item);
         $this->setItemRelated($data, $item);
         $this->setCompatibleModels($item, $data);
+        $this->setVariations($item, $data);
         return $item;
     }
     public function update(array $data, Item $item)
