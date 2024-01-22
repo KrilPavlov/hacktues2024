@@ -134,6 +134,12 @@ class ProductController extends Controller
             $this->deleteStorageImages("dropzone_images");
         $item = $product;
         $seo = Seo::where('type', 8)->where('value', $item->id)->first();
+        if(!$seo){
+            $seo = new Seo;
+            $seo->value = $item->id;
+            $seo->type = 8;
+            $seo->save();
+        }
         $items = Item::withoutGlobalScopes();
         $statuses = [
             1 => 'В наличност',
