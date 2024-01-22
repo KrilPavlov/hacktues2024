@@ -192,7 +192,8 @@ class Item extends Model
         return $this->hasMany(ItemReview::class, 'item');
     }
 
-    public function getRelatedProducts(){
+    public function getRelatedProducts()
+    {
         $relatedItems = ItemRelated::where('item', $this->id)->get()->pluck('product')->toArray();
         return Item::whereIn('id', $relatedItems)->get();
     }
@@ -750,5 +751,22 @@ class Item extends Model
             case 2:
                 return 'B2b';
         }
+    }
+
+    public function setQuantityStatus()
+    {
+        if ($this->quantity <= 0) {
+            if (in_array($this->status, [3, 4])) {
+                $itemStatus = $this->status;
+            } else {
+                $itemStatus = 3;
+            }
+        } else if ($this->quantity > 0 && $this->quantity <= 5) {
+            $itemStatus = 2;
+        } else {
+            $itemStatus = 1;
+        }
+        $this->status = $itemStatus;
+        $this->save();
     }
 }

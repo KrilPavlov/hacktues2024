@@ -194,10 +194,26 @@ new Vue({
       const route = event.currentTarget.getAttribute('data-route');
       const qty = event.currentTarget.value;
       const itemId = event.currentTarget.dataset.itemId;
+      const itemType = event.currentTarget.getAttribute('data-item-type');
+      let data = null;
+      if(itemType){
+        data = {
+          qty: qty, 
+          item_id: itemId,
+          variations: true,
+          type_id: itemType,
+        }
+      }
+      else{
+        data = {
+          qty: qty, 
+          item_id: itemId,
+        }
+      }
       $.ajax({
         url: route,
         type: 'POST',
-        data: { qty: qty, item_id: itemId }
+        data: data
       })
         .done(function (data) {
           if (data.success) {
@@ -425,9 +441,18 @@ new Vue({
     removeItem: function (event) {
       let app = this;
       const route = event.currentTarget.getAttribute('data-delete-route');
+      const type_id = event.currentTarget.getAttribute('data-delete-type');
+      let data = null;
+      if(type_id){
+        data = {
+          variations: true,
+          type_id: type_id,
+        }
+      }
       $.ajax({
         url: route,
         type: 'DELETE',
+        data: data
       })
         .done(function (data) {
           if (data.success) {
@@ -475,6 +500,7 @@ new Vue({
             app.datatable.draw()
             ++app.items_quantity;
             app.getTotalWeight();
+            $('#add_item_modal').modal('hide');
           } else {
             Swal.fire("Опа", data.message, "error");
           }

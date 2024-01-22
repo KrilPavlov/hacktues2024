@@ -375,7 +375,7 @@ class ProductController extends Controller
     {
         // dd($item);
         if ($item) {
-            $colors = ItemType::where('item', $item->id)->where('class', 1)->get();
+            $colors = ItemType::where('item', $item->id)->where('class', 1)->where('quantity', '>', 0)->get();
             $result = $colors->map(function ($type) {
                 return [
                     'id' => $type->id,
@@ -393,6 +393,7 @@ class ProductController extends Controller
             $sizes = ItemType::where('item', $item->id)
                 ->where('class', 2)
                 ->where('value', 'Размер')
+                ->where('quantity', '>', 0)
                 ->get();
 
             $result = $sizes->map(function ($size) {
@@ -411,6 +412,7 @@ class ProductController extends Controller
             $variants = ItemType::where('item', $item->id)
                 ->where('class', 2)
                 ->where('value', '!=', 'Размер')
+                ->where('quantity', '>', 0)
                 ->get();
 
             $result = $variants->map(function ($variant) {
