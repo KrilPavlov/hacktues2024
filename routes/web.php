@@ -303,6 +303,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('/categories-mass/remove', [AdminCategoryMassUpdateController::class, 'remove'])->name('categories-mass.remove');
     Route::put('/categories-mass/update', [AdminCategoryMassUpdateController::class, 'update'])->name('categories-mass.update');
     Route::put('/categories-mass/remove-promo', [AdminCategoryMassUpdateController::class, 'promoRemove'])->name('categories-mass.promo-remove');
+    Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
 
     Route::resource('discounts', AdminDiscountController::class);
     Route::resource('banners', AdminBannerController::class);
