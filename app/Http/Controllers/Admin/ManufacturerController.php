@@ -21,7 +21,8 @@ class ManufacturerController extends Controller
     }
 
     public function create(){
-        return view('admin.manufacturers.create');
+        $types = Type::all();
+        return view('admin.manufacturers.create', compact('types'));
     }
 
     public function store(){

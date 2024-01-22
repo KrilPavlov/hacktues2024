@@ -29,46 +29,7 @@
                         <option value="{{$type->id}}" @if(old('type')==$type->id || (isset($curr_category) && $curr_category->type == $type->id)) selected="selected" @endif>{{$type->name}}</option>
                         @endforeach
                     </select>
-                    <div class="text-muted fs-7">Изберете основния тип категории.</div>
-                </div>
-
-                <div class="card-body pt-0">
-                    <select class="form-select" data-control="select2" data-placeholder="Изберете категория" name="category">
-                        <option value='main'>Главна категория</option>
-                        @foreach($categories as $category)
-                        <option value="{{$category->id}}" @if(old('category')==$category->id || (isset($curr_category) && $curr_category->sub == $category->id)) selected="selected" @endif>{{$category->getTypeName()}} > {{$category->name}}</option>
-                        @endforeach
-                    </select>
-                    <div class="text-muted fs-7">Ако новата категория е подкатегория, моля изберете основната категория от тук.</div>
-                    <!--end::Description-->
-                </div>
-            </div>
-            <div class="card card-flush py-4">
-                <div class="card-header">
-                    <div class="card-title">
-                        <h2>Видимост*</h2>
-                    </div>
-                </div>
-                <div class="card-body pt-0">
-                    <!--begin::Select2-->
-                    <select class="form-select" data-placeholder="Изберете дали да се публикува" name="pulished">
-                        <option value=0>Всички</option>
-                        <option value=1>MaxAuto24</option>
-                        <option value=2>B2B</option>
-                    </select>
-                </div>
-
-                <div class="card-header">
-                    <div class="card-title">
-                        <h2>Активност*</h2>
-                    </div>
-                </div>
-                <div class="card-body pt-0">
-                    <!--begin::Select2-->
-                    <select class="form-select" data-placeholder="Изберете дали да е активна категорията" name="published">
-                        <option value=1 @if(old('published') == 1) selected @endif>Активен</option>
-                        <option value=0 @if(old('published') == 0) selected @endif>Спрян</option>
-                    </select>
+                    <div class="text-muted fs-7">Изберете типа на производителя.</div>
                 </div>
             </div>
         </div>
@@ -89,8 +50,8 @@
                 <div class="card-body pt-0">
                     <!--begin::Input group-->
                     <div class="mb-10 fv-row">
-                        <label class="required form-label">Име на категорията</label>
-                        <input type="text" id="category_name" name="name" class="form-control mb-2" placeholder="Име на категорията" value="{{old('name')}}" />
+                        <label class="required form-label">Наименование</label>
+                        <input type="text" id="category_name" name="name" class="form-control mb-2" placeholder="Наименование на производителя" value="{{old('name')}}" />
                     </div>
                     <div class="mb-10 fv-row">
                         <label class="required form-label">URL на категорията</label>

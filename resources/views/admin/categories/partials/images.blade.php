@@ -43,12 +43,12 @@
 
             <div class="mb-2">
                 <label for="exampleFormControlInput1" class="required form-label">Alt:</label>
-                <input type="text" class="form-control form-control-solid" name="image_alt" @if($curr_category) value="{{$curr_category->image_alt}}" @endif  required/>
+                <input type="text" class="form-control form-control-solid" name="image_alt" @if(isset($curr_category)) value="{{$curr_category->image_alt}}" @endif  required/>
             </div>
 
             <div>
                 <label for="exampleFormControlInput1" class="required form-label">Title:</label>
-                <input type="text" class="form-control form-control-solid" name="image_title" @if($curr_category) value="{{$curr_category->image_title}}" @endif required/>
+                <input type="text" class="form-control form-control-solid" name="image_title" @if(isset($curr_category)) value="{{$curr_category->image_title}}" @endif required/>
             </div>
         <!--end::Description-->
     </div>

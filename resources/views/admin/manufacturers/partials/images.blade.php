@@ -43,12 +43,12 @@
 
             <div class="mb-2">
                 <label for="exampleFormControlInput1" class="required form-label">Alt:</label>
-                <input type="text" class="form-control form-control-solid" name="image_alt" @if($manufactury) value="{{$manufactury->image_alt}}" @endif required />
+                <input type="text" class="form-control form-control-solid" name="image_alt" @if(isset($manufactury)) value="{{$manufactury->image_alt}}" @endif required />
             </div>
 
             <div>
                 <label for="exampleFormControlInput1" class="required form-label">Title:</label>
-                <input type="text" class="form-control form-control-solid" name="image_title" @if($manufactury) value="{{$manufactury->image_title}}" @endif required />
+                <input type="text" class="form-control form-control-solid" name="image_title" @if(isset($manufactury)) value="{{$manufactury->image_title}}" @endif required />
             </div>
             <!--end::Description-->
         </div>
