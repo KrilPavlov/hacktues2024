@@ -30,4 +30,8 @@ class Brand extends Model
     {
         return substr(strip_tags($this->text), 0, 130).'...';
     }
+
+    public function getBrandType(){
+        return Type::find($this->type);
+    }
 }

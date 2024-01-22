@@ -60,6 +60,7 @@ class ItemService
         $this->setItemRelated($data, $item);
         $this->setCompatibleModels($item, $data);
         $this->setVariations($item, $data);
+        $item->setQuantityStatus();
         return $item;
     }
     public function update(array $data, Item $item)
@@ -109,6 +110,7 @@ class ItemService
         $this->setItemRelated($data, $item);
         $this->setVariations($item, $data);
         $this->setCompatibleModels($item, $data);
+        $item->setQuantityStatus();
         return $item;
     }
 

@@ -64,6 +64,7 @@ use App\Http\Controllers\Admin\OrderWaybillController;
 use App\Http\Controllers\Admin\OrderMassUpdateController as AdminOrderMassUpdateController;
 use App\Http\Controllers\Admin\CategoryMassUpdateController as AdminCategoryMassUpdateController;
 use App\Http\Middleware\AdminMiddleware;
+use App\Http\Controllers\Admin\ManufacturerController as AdminManufacturerController;
 
 /*
 |--------------------------------------------------------------------------
@@ -323,6 +324,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('products/get-sizes/{item}', [AdminProductController::class, 'getProductSizes'])->name('products.sizes');
     Route::get('products/get-customs/{item}', [AdminProductController::class, 'getProductCustoms'])->name('products.customs');
 
+    Route::resource('manufacturers', AdminManufacturerController::class);
+    Route::put('/manufacturers-mass/remove', [AdminManufacturerController::class, 'remove'])->name('manufacturers-mass.remove');
+
+
 });
 
 Route::get('/{type}', [ItemController::class, 'showFromType'])->where('type', implode('|', config('website.types')))->name('types.show');
@@ -384,6 +389,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/product-sliders', [AdminProductSliderController::class, 'getDatatable'])->name('product-sliders.datatable');
     Route::post('/products', [AdminProductController::class, 'getSelectData'])->name('products.select-data');
     Route::post('/discounts', [AdminDiscountController::class, 'getDatatable'])->name('discounts.datatable');
+    Route::post('/manufacturers', [AdminManufacturerController::class, 'getDatatable'])->name('manufacturers.datatable');
 
 
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
