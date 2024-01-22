@@ -69,6 +69,7 @@
                 "processing": true,
                 "serverSide": true,
                 "pageLength": 25,
+                "ordering": false,
                 "ajax": {
                     "url": "{{ route('data.fast_orders.datatable') }}",
                     "type": "POST",

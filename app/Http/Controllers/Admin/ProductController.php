@@ -211,6 +211,7 @@ class ProductController extends Controller
         $item = Item::withoutGLobalScopes()->find($item);
         $item->quantity = $request->quantity;
         $item->save();
+        $item->setQuantityStatus();
         return response()->json(['success' => true, 'message' => 'Количеството беше редактирано']);
     }
 

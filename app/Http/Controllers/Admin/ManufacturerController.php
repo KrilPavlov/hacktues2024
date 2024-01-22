@@ -42,8 +42,8 @@ class ManufacturerController extends Controller
         $manufacturers = Brand::withoutGlobalScopes()
             ->when($request->filled('name'), function ($query) use ($request) {
                 $query->where('name', 'like', '%' . $request->input('name') . '%');
-            })->when($request->filled('visibility') && $request->visibility != 'all', function ($query) use ($request) {
-                $query->where('type', $request->visibility);
+            })->when($request->filled('type') && $request->type != 'all', function ($query) use ($request) {
+                $query->where('type', $request->type);
             })
             ->orderBy('id', 'desc');
 

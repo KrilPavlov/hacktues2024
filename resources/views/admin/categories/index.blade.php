@@ -163,6 +163,7 @@
                 "processing": true,
                 "serverSide": true,
                 "pageLength": 10,
+                "ordering": false,
                 "ajax": {
                     "url": "{{ route('data.categories.datatable') }}",
                     "type": "POST",

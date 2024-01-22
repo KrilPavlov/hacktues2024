@@ -45,6 +45,7 @@ class ProductMassUpdateController extends Controller
             }
 
             $product->save();
+            $product->setQuantityStatus();
         }
 
         return redirect()->back()->with('success', $products->count() . ' продукта бяха редактирани');

@@ -27,6 +27,15 @@ class Item extends Model
         static::addGlobalScope(new ItemSortScope());
     }
 
+    public function resolveRouteBinding($value, $field = null)
+    {
+        if (request()->is('admin/*')) {
+            return $this->withoutGlobalScopes()->where('url', $value)->firstOrFail();
+        }
+
+        return parent::resolveRouteBinding($value, $field);
+    }
+
     public function getRouteKeyName()
     {
         return 'url';

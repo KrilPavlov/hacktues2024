@@ -133,6 +133,7 @@
                 "processing": true,
                 "serverSide": true,
                 "pageLength": 10,
+                "ordering": false,
                 "ajax": {
                     "url": "{{ route('data.manufacturers.datatable') }}",
                     "type": "POST",
