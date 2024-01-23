@@ -66,6 +66,7 @@ trait Image
     private function storeProductB2bImages(Item $item)
     {
         $files = Storage::disk('dropzone_images')->files('b2b');
+        // dd($files);
         foreach ($files as $filePath) {
             $fileName = pathinfo($filePath, PATHINFO_FILENAME);
             $fileExtension = pathinfo($filePath, PATHINFO_EXTENSION);

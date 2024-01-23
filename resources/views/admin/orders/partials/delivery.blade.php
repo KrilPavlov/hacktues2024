@@ -13,6 +13,7 @@
     <input type="hidden" id="controller_address" value="{{$order->shipping->address ?? null}}">
     <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId() ?? null}}">
     <input type="hidden" id="controller_free_delivery" value="{{$order->free_delivery}}">
+    <input type="hidden" id="controller_admin_discount" value="{{$order->getAdminDiscount()}}"> 
     @endif
  
     <div class="card-body pt-0">
@@ -101,6 +102,8 @@
             <span id="kt_ecommerce_edit_order_total_price" v-if="calculateErrorMessage"> @{{calculateErrorMessage}}</span>
             <span id="kt_ecommerce_edit_order_total_price" v-else> @{{delivery_price}} лв.</span>
             <input type="hidden" name="delivery_price" v-model="delivery_price">
+            <input type="hidden" name="admin_discount" v-model="admin_discount">
+
         </div>
         <div class="text-muted fs-7"> Тегло:
             <span id="kt_ecommerce_edit_order_total_weight">@{{total_weight}} кг.</span>

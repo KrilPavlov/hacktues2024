@@ -55,17 +55,22 @@
                                     </div>
                                     <!--begin::Selected products-->
                                     <!--begin::Total price-->
-                                    <div class="text-muted fs-7">Доставка:
-                                        <span id="kt_ecommerce_edit_order_total_price">@if($order->free_delivery) Безплатна доставка @elseif($order->b2b_delivery_method) {{$order->getB2bDeliveryName()}} @else @{{delivery_price}} лв. @endif</span>
-                                    </div>
                                     <div class="text-muted fs-7"> Тегло:
                                         <span id="kt_ecommerce_edit_order_total_weight">@{{total_weight}} кг.</span>
                                     </div>
+                                    <div class="text-muted fs-7">Доставка:
+                                        <span id="kt_ecommerce_edit_order_total_price"> @{{delivery_price}} лв. </span>
+                                    </div>
+
+                                    <div class="text-muted fs-7" v-if="admin_discount != 0">Добавена отстъпка:
+                                        <span id="kt_ecommerce_edit_order_total_price">@{{admin_discount}} лв.</span>
+                                    </div>
+
                                     <div class="fw-bolder fs-4">Крайна сума:
                                         <span id="kt_ecommerce_edit_order_total_price">@{{final_price}} лв.</span>
                                     </div>
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add_discount_form">Добави отстъпка</button>
-
+                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" v-if="admin_discount == 0" data-bs-target="#add_discount_form">Добави отстъпка</button>
+                                    <button type="button" class="btn btn-danger btn-sm" @click="removeAdminDiscount" v-if="admin_discount != 0">Премахни отстъпка</button>
                                     <!--end::Total price-->
                                 </div>
                                 <button type="button" @click="showItems" class="btn btn-light-primary btn-sm smaller-btn">Зареди продукти</button>
@@ -197,12 +202,24 @@
                 </div>
 
                 <div class="modal-body">
-                    <p>Modal body text goes here.</p>
+                    <label class="form-label">Цвят</label>
+                    <select class="form-select mb-2 js-data-variations-color-ajax" multiple="multiple" id="item_variations_color">
+                    </select>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label">Размер</label>
+                    <select class="form-select mb-2 js-data-variations-size-ajax" multiple="multiple" id="item_variations_size">
+                    </select>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label">Друга разновидност</label>
+                    <select class="form-select mb-2 js-data-variations-custom-ajax" multiple="multiple" id="item_variations_custom">
+                    </select>
                 </div>
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
-                    <button type="button" class="btn btn-primary">Добави</button>
+                    <button type="button" class="btn btn-primary" id="submit_variation">Добави</button>
                 </div>
             </div>
         </div>
@@ -210,10 +227,12 @@
 
     <div class="modal fade" tabindex="-1" id="add_discount_form">
         <div class="modal-dialog">
+            <!-- <form action="{{route('admin.orders.addDiscount', $order)}}" method="POST">
+                @csrf
+                @method('POST') -->
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Добави отстъпка</h5>
-
                     <!--begin::Close-->
                     <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
                         <span class="svg-icon svg-icon-2x"></span>
@@ -223,24 +242,24 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col">
-                            <select class="form-select" aria-label="Тип отстъпка" name="discount_type">
-                                <option>Тип отстъпка</option>
+                            <select class="form-select" aria-label="Тип отстъпка" name="discount_type" v-model="admin_discount_type">
                                 <option value="1">%</option>
                                 <option value="2">лв.</option>
                             </select>
                         </div>
 
                         <div class="col">
-                            <input type="number" class="form-control" step="0.01" name="discount_value" placeholder="Въведете стойност">
+                            <input type="number" class="form-control" step="0.01" name="discount_value" placeholder="Въведете стойност" v-model="admin_discount_value">
                         </div>
                     </div>
                 </div>
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
-                    <button type="button" class="btn btn-primary">Добави</button>
+                    <button type="button" class="btn btn-primary" @click="storeDiscount" data-bs-dismiss="modal">Добави</button>
                 </div>
             </div>
+            <!-- </form> -->
         </div>
     </div>
 

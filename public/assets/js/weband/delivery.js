@@ -26,6 +26,12 @@ new Vue({
     street: null,
     calculateErrorMessage: null,
     hasItemType: false,
+    admin_discount_type: null,
+    admin_discount_value: null,
+    admin_discount: 0,
+    hasColors: false,
+    hasVariations: false,
+    addItemRoute: null,
   },
   computed: {
     delivery_by_courier: function () {
@@ -33,6 +39,9 @@ new Vue({
     },
   },
   watch: {
+    admin_discount: function (newv, oldv) {
+      this.admin_discount = parseFloat(this.admin_discount).toFixed(2);
+    },
     showNewItemsList: function (newv, oldv) {
       if (newv) {
         this.datatable2 = this.initDatatable2();
@@ -58,15 +67,18 @@ new Vue({
       this.destroyOffice();
     },
     delivery_price: function (newv, oldv) {
+      this.restoreFinalPrice();
       this.final_price = parseFloat(this.total_price);
       if (!this.free_delivery) {
         this.final_price += parseFloat(this.delivery_price);
       }
+      this.final_price -= this.admin_discount;
     },
     total_price: function (newv, oldv) {
-      this.final_price = parseFloat(this.total_price).toFixed(2);
+      this.restoreFinalPrice();
+      this.final_price = parseFloat(this.total_price).toFixed(2) - this.admin_discount;
       if (!this.free_delivery) {
-        this.final_price += parseFloat(this.delivery_price);
+        this.final_price += parseFloat(this.delivery_price) - this.admin_discount;
       }
     },
     final_price: function (newv, oldv) {
@@ -122,26 +134,23 @@ new Vue({
       }
     },
     free_delivery: function free_delivery(newv, oldv) {
-      if (this.free_delivery) {
-        this.final_price = parseFloat(this.total_price).toFixed(2);
-      } else {
-        this.final_price = parseFloat(this.final_price) + parseFloat(this.delivery_price);
-      }
+      this.calculateDeliveryPrice();
+      this.restoreFinalPrice()
+      this.final_price -= parseFloat(this.admin_discount);
+    },
+
+  },
+  methods: {
+    showItems: function () {
+      this.showNewItemsList = true;
+    },
+    calculateDeliveryPrice: function () {
       if (this.courier == "speedy") {
         this.calculateSpeedyDelivery();
       }
       else {
         this.calculateEcontDelivery();
       }
-    },
-    selected_office: function selected_office(newv, oldv){
-      $('#office_name').val(this.selected_office);
-    }
-  },
-  methods: {
-    showItems: function () {
-      this.showNewItemsList = true;
-
     },
     showUserModal: function () {
       $('#user_modal').modal('show');
@@ -185,10 +194,26 @@ new Vue({
       const route = event.currentTarget.getAttribute('data-route');
       const qty = event.currentTarget.value;
       const itemId = event.currentTarget.dataset.itemId;
+      const itemType = event.currentTarget.getAttribute('data-item-type');
+      let data = null;
+      if(itemType){
+        data = {
+          qty: qty, 
+          item_id: itemId,
+          variations: true,
+          type_id: itemType,
+        }
+      }
+      else{
+        data = {
+          qty: qty, 
+          item_id: itemId,
+        }
+      }
       $.ajax({
         url: route,
         type: 'POST',
-        data: { qty: qty, item_id: itemId }
+        data: data
       })
         .done(function (data) {
           if (data.success) {
@@ -375,45 +400,59 @@ new Vue({
         });
     },
 
-    addItem: function (event) {
+    addItemBtn: function (event) {
+      this.addItemRoute = event.currentTarget.getAttribute('data-add-route');
       this.$nextTick(() => {
-        if (event.target.closest('[data-bs-toggle]')) {
-          console.log("Елементът или неговият родител имат атрибут data-bs-toggle");
+        if (event.currentTarget.getAttribute('data-colors-route')) {
+          console.log('test ' + event.currentTarget.getAttribute('data-colors-route'))
           $('#add_item_modal').modal('show');
-          this.ha
+          return this.initProductVariations(event);
         } else {
-          let app = this;
-          const route = event.currentTarget.getAttribute('data-add-route');
-          $.ajax({
-            url: route,
-            type: 'POST',
-          })
-            .done(function (data) {
-              if (data.success) {
-                app.datatable2.draw()
-                app.datatable.draw()
-                ++app.items_quantity;
-                app.getTotalWeight();
-              } else {
-                Swal.fire("Опа", data.message, "error");
-              }
-            })
-            .fail(function (err) {
-              Swal.fire("Опа", "Възникна грешка!", "error");
-            })
-            .always(function () {
-              // console.log("complete");
-            })
+          this.addItem(event)
         }
       });
+    },
+
+    addItem: function (event) {
+      let app = this;
+      const route = this.addItemRoute;
+      $.ajax({
+        url: route,
+        type: 'POST',
+      })
+        .done(function (data) {
+          if (data.success) {
+            app.datatable2.draw()
+            app.datatable.draw()
+            ++app.items_quantity;
+            app.getTotalWeight();
+          } else {
+            Swal.fire("Опа", data.message, "error");
+          }
+        })
+        .fail(function (err) {
+          Swal.fire("Опа", "Възникна грешка!", "error");
+        })
+        .always(function () {
+          // console.log("complete");
+        })
     },
 
     removeItem: function (event) {
       let app = this;
       const route = event.currentTarget.getAttribute('data-delete-route');
+      const type_id = event.currentTarget.getAttribute('data-delete-type');
+      let data = null;
+      if(type_id){
+        data = {
+          variations: true,
+          type_id: type_id,
+        }
+      }
       $.ajax({
         url: route,
         type: 'DELETE',
+        data: data
       })
         .done(function (data) {
           if (data.success) {
@@ -431,13 +470,126 @@ new Vue({
         })
 
     },
-    // destroyStreet: function () {
-    //   if ($('select#street').hasClass("form-select")) {
-    //     this.street = null;
-    //     $('select#street').select2('destroy');
-    //     $('select#street').val(null).trigger('change');
-    //   }
-    // },
+
+    initProductVariations(event) {
+      this.getColors(event);
+      this.getSizes(event);
+      this.getCustomTypes(event);
+      //this.submitItemWithVariations(event);
+    },
+
+    submitItemWithVariations(event) {
+      let app = this;
+      const route = this.addItemRoute;
+      console.log(route);
+      let types = [];
+      types.push($('#item_variations_color').val());
+      types.push($('#item_variations_size').val());
+      types.push($('#item_variations_custom').val());
+      $.ajax({
+        url: route,
+        type: 'POST',
+        data: {
+          variations: true,
+          types: types,
+        }
+      })
+        .done(function (data) {
+          if (data.success) {
+            app.datatable2.draw()
+            app.datatable.draw()
+            ++app.items_quantity;
+            app.getTotalWeight();
+            $('#add_item_modal').modal('hide');
+          } else {
+            Swal.fire("Опа", data.message, "error");
+          }
+        })
+        .fail(function (err) {
+          Swal.fire("Опа", "Възникна грешка!", "error");
+        })
+        .always(function () {
+          // console.log("complete");
+        })
+    },
+
+    getColors(event) {
+      $('.js-data-variations-color-ajax').select2({
+        ajax: {
+          url: event.currentTarget.getAttribute('data-colors-route'),
+          dataType: 'json',
+          delay: 100,
+          processResults: function (data, params) {
+            var results = $.map(data, function (obj) {
+              return {
+                id: obj.id,
+                text: obj.text
+              };
+            });
+            return {
+              results: results,
+            };
+          },
+          cache: true
+        },
+        placeholder: 'Изберете цвят ',
+        // minimumInputLength: 2
+      });
+    },
+
+    getSizes(event) {
+      $('.js-data-variations-size-ajax').select2({
+        ajax: {
+          url: event.currentTarget.getAttribute('data-sizes-route'),
+          dataType: 'json',
+          delay: 100,
+          processResults: function (data, params) {
+            var results = $.map(data, function (obj) {
+              return {
+                id: obj.id,
+                text: obj.text
+              };
+            });
+            return {
+              results: results,
+            };
+          },
+          cache: true
+        },
+        placeholder: 'Изберете размер ',
+        // minimumInputLength: 2
+      });
+    },
+    getCustomTypes(event) {
+      $('.js-data-variations-custom-ajax').select2({
+        ajax: {
+          url: event.currentTarget.getAttribute('data-custom-route'),
+          dataType: 'json',
+          delay: 100,
+          processResults: function (data, params) {
+            var results = $.map(data, function (obj) {
+              return {
+                id: obj.id,
+                text: obj.text
+              };
+            });
+            return {
+              results: results,
+            };
+          },
+          cache: true
+        },
+        placeholder: 'Изберете разновидност ',
+        // minimumInputLength: 2
+      });
+    },
+    destroyStreet: function () {
+      if ($('select#street').hasClass("form-select")) {
+        this.street = null;
+        $('select#street').select2('destroy');
+        $('select#street').val(null).trigger('change');
+      }
+    },
     destroyOffice: function () {
       if ($('select#office').data('select2')) {
         this.office = null;
@@ -602,19 +754,20 @@ new Vue({
       })
     },
 
-    handleDynamicButtonClick(event) {
-      if (event.target.classList.contains('remove_item')) {
-        this.removeItem(event);
-      }
-      else if (event.target.classList.contains('add_item')) {
+    // handleDynamicButtonClick(event) {
+    //   if (event.target.classList.contains('remove_item')) {
+    //     this.removeItem(event);
+    //   }
+    //   else if (event.target.classList.contains('add_item')) {
 
-        this.addItem(event);
-      }
-    },
+    //     this.addItemBtn(event);
+    //   }
+    // },
 
     initData() {
       this.payment = $('#controller_payment_method').val();
       this.delivery_method = $('#controller_delivery_method').val();
+      this.admin_discount = $('#controller_admin_discount').val();
       if ($('#controller_free_delivery').val() == '0') {
         this.free_delivery = 0;
       }
@@ -628,11 +781,41 @@ new Vue({
           app.street = $('#controller_address').val();
           if (app.delivery_method == 'office') {
             app.office = parseInt($('#controller_office_id').val());
+            this.selected_office = $('#controller_address').val();
           } else {
             console.log(app.street);
           }
         }
+        $('#office_name').val(this.selected_office);
       })
+    },
+
+    storeDiscount() {
+      this.restoreFinalPrice();
+      this.$nextTick(() => {
+        if (this.admin_discount_type == 1) {
+          this.admin_discount = (this.admin_discount_value * this.final_price) / 100
+        }
+        else if (this.admin_discount_type == 2) {
+          this.admin_discount = this.admin_discount_value
+        }
+        this.final_price -= this.admin_discount;
+        this.calculateDeliveryPrice();
+      })
+
+    },
+    restoreFinalPrice() {
+      this.final_price = this.total_price;
+      if (this.free_delivery == false && this.delivery_price != null) {
+        this.final_price = parseFloat(this.final_price) + this.delivery_price;
+      }
+    },
+    removeAdminDiscount() {
+      console.log('remove discount');
+      this.$nextTick(() => {
+        this.admin_discount = 0;
+        this.restoreFinalPrice();
+      });
     }
   },
 
@@ -641,9 +824,9 @@ new Vue({
     this.order_items = this.getOrderItems();
     this.datatable = this.initDatatable();
     $(document).on('click', '.remove_item', this.removeItem);
-    $(document).on('click', '.add_item', this.addItem);
+    $(document).on('click', '.add_item', this.addItemBtn);
     $(document).on('change', '.input_quantity', this.updateItemQuantity);
+    $(document).on('click', '#submit_variation', this.submitItemWithVariations);
     this.initData();
-
   },
 });

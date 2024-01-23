@@ -64,6 +64,7 @@ use App\Http\Controllers\Admin\OrderWaybillController;
 use App\Http\Controllers\Admin\OrderMassUpdateController as AdminOrderMassUpdateController;
 use App\Http\Controllers\Admin\CategoryMassUpdateController as AdminCategoryMassUpdateController;
 use App\Http\Middleware\AdminMiddleware;
+use App\Http\Controllers\Admin\ManufacturerController as AdminManufacturerController;
 
 /*
 |--------------------------------------------------------------------------
@@ -302,6 +303,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('/categories-mass/remove', [AdminCategoryMassUpdateController::class, 'remove'])->name('categories-mass.remove');
     Route::put('/categories-mass/update', [AdminCategoryMassUpdateController::class, 'update'])->name('categories-mass.update');
     Route::put('/categories-mass/remove-promo', [AdminCategoryMassUpdateController::class, 'promoRemove'])->name('categories-mass.promo-remove');
+    Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
 
     Route::resource('discounts', AdminDiscountController::class);
     Route::resource('banners', AdminBannerController::class);
@@ -318,6 +320,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('orders', AdminOrderController::class)->except('cancell', 'store');
 
     Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('orders.pdf');
+    Route::post('orders/add-discount/{order}', [AdminOrderController::class, 'addDiscount'])->name('orders.addDiscount');
+    Route::get('products/get-colors/{item}', [AdminProductController::class, 'getProductVariations'])->name('products.colors');
+    Route::get('products/get-sizes/{item}', [AdminProductController::class, 'getProductSizes'])->name('products.sizes');
+    Route::get('products/get-customs/{item}', [AdminProductController::class, 'getProductCustoms'])->name('products.customs');
+
+    Route::resource('manufacturers', AdminManufacturerController::class);
+    Route::put('/manufacturers-mass/remove', [AdminManufacturerController::class, 'remove'])->name('manufacturers-mass.remove');
+
 
 });
 
@@ -380,6 +390,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/product-sliders', [AdminProductSliderController::class, 'getDatatable'])->name('product-sliders.datatable');
     Route::post('/products', [AdminProductController::class, 'getSelectData'])->name('products.select-data');
     Route::post('/discounts', [AdminDiscountController::class, 'getDatatable'])->name('discounts.datatable');
+    Route::post('/manufacturers', [AdminManufacturerController::class, 'getDatatable'])->name('manufacturers.datatable');
 
 
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');

@@ -27,6 +27,15 @@ class Item extends Model
         static::addGlobalScope(new ItemSortScope());
     }
 
+    public function resolveRouteBinding($value, $field = null)
+    {
+        if (request()->is('admin/*')) {
+            return $this->withoutGlobalScopes()->where('url', $value)->firstOrFail();
+        }
+
+        return parent::resolveRouteBinding($value, $field);
+    }
+
     public function getRouteKeyName()
     {
         return 'url';
@@ -190,6 +199,12 @@ class Item extends Model
     public function reviews()
     {
         return $this->hasMany(ItemReview::class, 'item');
+    }
+
+    public function getRelatedProducts()
+    {
+        $relatedItems = ItemRelated::where('item', $this->id)->get()->pluck('product')->toArray();
+        return Item::whereIn('id', $relatedItems)->get();
     }
 
     // Helper functions
@@ -745,5 +760,22 @@ class Item extends Model
             case 2:
                 return 'B2b';
         }
+    }
+
+    public function setQuantityStatus()
+    {
+        if ($this->quantity <= 0) {
+            if (in_array($this->status, [3, 4])) {
+                $itemStatus = $this->status;
+            } else {
+                $itemStatus = 3;
+            }
+        } else if ($this->quantity > 0 && $this->quantity <= 5) {
+            $itemStatus = 2;
+        } else {
+            $itemStatus = 1;
+        }
+        $this->status = $itemStatus;
+        $this->save();
     }
 }

@@ -88,15 +88,18 @@ return [
         'categories_images' => [
             'driver' => 'local',
             'root' => public_path('Images/Categories'),
+            'visibility' => 'public'
         ],
         'void' => [
             'driver' => 'local',
             'root' => storage_path('app/void'),
+            'visibility' => 'public'
         ],
         
         'my_public' => [
             'driver' => 'local',
             'root' => public_path(),
+            'visibility' => 'public'
         ],
     ],
 

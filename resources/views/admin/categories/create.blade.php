@@ -224,7 +224,7 @@
             let title = $('#category_name').val();
             $('#seo_title').val(title);
             $.ajax({
-                url: "{{ route('admin.getSlug') }}",
+                url: "{{ route('admin.getCategoryUrl') }}",
                 method: "GET",
                 data: {
                     title: title

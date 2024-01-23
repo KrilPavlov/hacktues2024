@@ -10,6 +10,7 @@ use Carbon\Carbon;
 use App\Models\Status;
 use Illuminate\Http\JsonResponse;
 use App\Models\Item;
+use App\Models\ItemType;
 use App\Models\OrderBilling;
 use App\Models\OrderFast;
 use App\Models\OrderHistory;
@@ -205,9 +206,9 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
-        dd($request->all());
-        if($request->delivery_price == 0){
-            return back()->with('error','Има грешка при пресмятане на доставката!');
+        // dd($request->all());
+        if ($request->delivery_price == 0) {
+            return back()->with('error', 'Има грешка при пресмятане на доставката!');
         }
         if ($order->tracking) {
             return redirect()->back()->with('error', 'Не можете да редактиране доставка, тъй като вече има създадена товарителница за нея.');
@@ -253,6 +254,9 @@ class OrderController extends Controller
         if (isset($request->free_delivery)) {
             $order->free_delivery = true;
             $order->delivery_price = null;
+        }
+        if (isset($request->admin_discount)) {
+            $order->admin_discount = $request->admin_discount ? floatval($request->admin_discount) : 0;
         }
         $order->updateAmount();
         $order->save();
@@ -354,13 +358,22 @@ class OrderController extends Controller
                     return "<img src='$imagePath' alt='' width='100' height='70'>";
                 })
                 ->addColumn('item', function ($item) {
+                    if ($item->type) {
+
+                        $item_type = ItemType::findOrFail($item->type);
+                        return '<p>' . $item->itemAdminRelation()->name . '</p> 
+                        <div class="text-muted fs-7">' . ($item_type->class == 1 ? 'Цвят' : $item_type->value) . ': ' . $item_type->name . '</div>';
+                    }
                     return $item->itemAdminRelation()->name;
                 })
                 ->addColumn('code', function ($item) {
                     return $item->itemAdminRelation()->code;
                 })
                 ->addColumn('qty', function ($item) {
-                    return '<input type=number class="form-control input_quantity" name="qty" value="' . $item->quantity . '" data-route=' . route('admin.orders.item-quantity-update') . '  data-item-id="' . $item->id . '">';
+                    if ($item->type) {
+                        return '<input type=number class="form-control input_quantity" name="qty" value="' . $item->quantity . '" data-route=' . route('admin.orders.item-quantity-update') . '  data-item-id="' . $item->id . '" data-item-type="' . $item->type . '">';
+                    }
+                    return  '<input type=number class="form-control input_quantity" name="qty" value="' . $item->quantity . '" data-route=' . route('admin.orders.item-quantity-update') . '  data-item-id="' . $item->id . '">';
                     //return $item->quantity;
                 })
                 ->addColumn('price', function ($item) {
@@ -370,11 +383,11 @@ class OrderController extends Controller
                     return $item->getTotalPrice() . ' лв.';
                 })
                 ->addColumn('action', function ($item) {
-                    $removeItem = $item->id;
+                    $removeItem = $item;
                     $rowId = 'item-order-' . $item->id;
                     return view('components.admin.datatables.actions', compact("removeItem", "rowId"));
                 })
-                ->rawColumns(['action', 'image', 'qty'])
+                ->rawColumns(['action', 'image', 'qty', 'item'])
                 ->make(true);
         }
     }
@@ -440,7 +453,7 @@ class OrderController extends Controller
         return response()->json(['success' => false, 'message' => 'Поръчката не е открита'], 404);
     }
 
-    public function addItemToOrder(Order $order, Item $item)
+    public function addItemToOrder(Request $request, Order $order, Item $item)
     {
         if (OrderItem::where('order', $order->id)->where('item', $item->id)->exists()) {
             return response()->json(['message' => 'Продуктът вече е добавен към поръчката.']);
@@ -448,32 +461,66 @@ class OrderController extends Controller
         if ($item->quantity < 1) {
             return response()->json(['message' => 'Няма достатъчно наличност.']);
         }
-        $order_item = new OrderItem;
-        $order_item->order = $order->id;
-        $order_item->item = $item->id;
-        $order_item->quantity = 1;
-        $order_item->price = $item->getFinalPrice();
-        $order_item->save();
+        // dd($request->all());
+        if (isset($request->variations) && $request->variations == 'true') {
+            if (isset($request->types) && count($request->types) > 0) {
+                foreach ($request->types as $type) {
+                    foreach ($type as $color) {
+                        $item_type = ItemType::find($color);
+                        if ($item_type->quantity < 1) {
+                            return response()->json(['message' => 'Няма достатъчно наличност от ' . $item_type->name . '!']);
+                        }
+                        --$item_type->quantity;
+                        $item_type->save();
 
+                        $order_item = new OrderItem;
+                        $order_item->order = $order->id;
+                        $order_item->item = $item->id;
+                        $order_item->quantity = 1;
+                        $order_item->price = $item->getFinalPrice() + $item_type->price;
+                        $order_item->type = $item_type->id;
+                        $order_item->save();
+                    }
+                }
+                $item->quantity = $item->types->sum('quantity');
+            }
+        } else {
+            $order_item = new OrderItem;
+            $order_item->order = $order->id;
+            $order_item->item = $item->id;
+            $order_item->quantity = 1;
+            $order_item->price = $item->getFinalPrice();
+            $order_item->save();
+            $item = $order_item->itemRelation;
+            $item->quantity -= 1;
+            $item->save();
+        }
+        $item->setQuantityStatus();
+        $item->save();
         $order->updateAmount();
-
-        $item = $order_item->itemRelation;
-        $item->quantity -= 1;
         $order->createEventByAdmin('Добавяне на продукт');
         return response()->json(['success' => 'Успешно добавихте продукт', 'message' => 'Продуктът вече е добавен към поръчката.']);
     }
 
-    public function removeItemFromOrder($item)
+    public function removeItemFromOrder(Request $request, $item)
     {
         $item = OrderItem::findOrFail($item);
         if ($item) {
-            $quantity = $item->quantity;
-            $order = Order::where('id', $item->order)->first();
+
             $item_related = Item::findOrFail($item->item);
-            //dd($item_related);
-            $item->delete();
-            $item_related->quantity += $quantity;
+            $quantity = $item->quantity;
+            if ($request->type_id) {
+                $item_type = ItemType::findOrFail($request->type_id);
+                $item_type->quantity += $quantity;
+                $item_type->save();
+                $item_related->quantity = $item_related->types->sum('quantity');
+            } else {
+                $item_related->quantity += $quantity;
+            }
+            $item_related->setQuantityStatus();
             $item_related->save();
+            $item->delete();
+            $order = Order::where('id', $item->order)->first();
             $order->updateAmount();
             $order->createEventByAdmin('Премахване на продукт');
             return response()->json(['success' => true,]);
@@ -497,11 +544,9 @@ class OrderController extends Controller
         for ($count = 1; $count <= 9; $count++) {
             $number .= mt_rand(1, 9);
         }
-
         if (Order::where('number', $number)->exists()) {
             return $this->generateOrderNumber();
         }
-
         return $number;
     }
 
@@ -524,24 +569,39 @@ class OrderController extends Controller
                 ];
             });
         }
-
         return response()->json($items);
     }
 
     public function quantityUpdate(Request $request)
     {
+        // dd($request->all());
         $order = OrderItem::findOrFail($request->item_id);
         if ($order) {
             $item = $order->itemRelation;
-            if ($item->quantity >= $request->qty) {
-                $curr_quantity = $item->quantity + $order->quantity;
+            $curr_quantity = $item->quantity + $order->quantity;
+            if (isset($request->variations)) {
+                $item_type = ItemType::findOrFail($request->type_id);
+                $all_available_quantity = $order->quantity + $item_type->quantity;
+                if ($all_available_quantity >= $request->qty) {
+                    $item_type->quantity = $all_available_quantity - $request->qty;
+                    $item_type->save();
+                    $order->quantity = $request->qty;
+                    $order->save();
+                    $item->quantity = $item->types->sum('quantity');
+                    $item->save();
+                    $item->setQuantityStatus();
+                    return response()->json(['success' => true]);
+                }
+                return response()->json(['success' => false, 'message' => 'Няма достатъчно наличност. Промените не са запазени.']);
+            }
+            else if ($curr_quantity >= $request->qty) {
                 $order->quantity = $request->qty;
                 $order->save();
                 $item->quantity = $curr_quantity - $request->qty;
                 $item->save();
+                $item->setQuantityStatus();
                 return response()->json(['success' => true]);
             } else {
-
                 return response()->json(['success' => false, 'message' => 'Няма достатъчно наличност. Промените не са запазени.']);
             }
         }
@@ -618,4 +678,15 @@ class OrderController extends Controller
         }
         return redirect()->back()->with('error', 'Не съществува такъв файл!');
     }
+
+    // public function addDiscount(Order $order, Request $request){
+    //     if($order){
+    //         $admin_discount['type'] = $request->discount_type;
+    //         $admin_discount['value'] = $request->discount_value;
+    //         $order->admin_discount = serialize($admin_discount);
+    //         $order->save();
+    //         return redirect()->back()->with('success', 'Отстъпката беше добавена.');
+    //     }
+    //     return redirect()->back()->with('success', 'Възникна грешка.');
+    // }
 }
