@@ -137,12 +137,12 @@ class ProductController extends Controller
         $compatible_models = null;
         $compatible_years = null;
 
-        if($compatibles->count() > 0){
+        if ($compatibles->count() > 0) {
             $compatible_brands = $product->brandCompatibles->unique('id');
             $compatible_models = $product->modelCompatibles->unique('id');
             $compatible_years = $product->yearCompatibles->unique('id');
         }
-        
+
 
         if ($product)
             $this->deleteStorageImages("dropzone_images");
@@ -190,6 +190,13 @@ class ProductController extends Controller
     public function destroy(Item $product)
     {
         if ($product) {
+            ItemCompatible::where('item', $product->id)->delete();
+            $seo = Seo::where('type', 8)->where('value', $product->id)->delete();
+            if ($product->categories()->exists()) {
+                $product->categories()->detach();
+            }
+            ItemRelated::where('item', $product->id)->delete();
+
             $product->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтри продукта.']);
         }
