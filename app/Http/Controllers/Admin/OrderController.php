@@ -265,7 +265,7 @@ class OrderController extends Controller
 
     public function getDatatable(Request $request)
     {
-        $orders = Order::when($request->filled('daterange'), function ($query) use ($request) {
+        $orders = Order::where('type', 0)->when($request->filled('daterange'), function ($query) use ($request) {
             $dates = explode(' - ', $request->daterange);
             if ($dates[0] !== 'Invalid date' && $dates[1] !== 'Invalid date') {
                 $startDate = Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay()->timestamp;
