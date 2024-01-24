@@ -90,11 +90,11 @@
                     <!--begin::Input group-->
                     <div class="mb-10 fv-row">
                         <label class="required form-label">Име на категорията</label>
-                        <input type="text" id="category_name" name="name" class="form-control mb-2" placeholder="Име на категорията" value="{{old('name')}}" />
+                        <input type="text" id="category_name" name="name" class="form-control mb-2" value="{{old('name')}}" />
                     </div>
                     <div class="mb-10 fv-row">
                         <label class="required form-label">URL на категорията</label>
-                        <input type="text" id="url" name="url" class="form-control mb-2" placeholder="URL на продукта" value="{{old('url')}}" />
+                        <input type="text" id="url" name="url" class="form-control mb-2" value="{{old('url')}}" />
                     </div>
                     <div>
                         <label class="form-label">Описание</label>

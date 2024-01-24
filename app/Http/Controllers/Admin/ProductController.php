@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ProductStore;
 use App\Models\Brand;
+use App\Models\BrandModelYear;
 use App\Models\Category;
 use App\Models\Item;
 use App\Http\Resources\Select\Item as ItemResource;
 use App\Models\BrandModel;
+use App\Models\ItemCompatible;
 use App\Models\ItemMedia;
 use App\Models\ItemMediaB2b;
 use App\Models\ItemRelated;
@@ -130,11 +132,23 @@ class ProductController extends Controller
 
     public function edit(Item $product)
     {
+        $compatibles = ItemCompatible::where('item', $product->id)->get();
+        $compatible_brands = null;
+        $compatible_models = null;
+        $compatible_years = null;
+
+        if($compatibles->count() > 0){
+            $compatible_brands = $product->brandCompatibles->unique('id');
+            $compatible_models = $product->modelCompatibles->unique('id');
+            $compatible_years = $product->yearCompatibles->unique('id');
+        }
+        
+
         if ($product)
             $this->deleteStorageImages("dropzone_images");
         $item = $product;
         $seo = Seo::where('type', 8)->where('value', $item->id)->first();
-        if(!$seo){
+        if (!$seo) {
             $seo = new Seo;
             $seo->value = $item->id;
             $seo->type = 8;
@@ -153,7 +167,6 @@ class ProductController extends Controller
         $item_categories_id = $item->categories->pluck('id')->toArray();
         $item_related_is = ItemRelated::where('item', $item->id)->pluck('product')->toArray();
         $item_related = Item::withoutGlobalScopes()->whereIn('id', $item_related_is)->get();
-
         $label = unserialize($item->label);
         $warehouses = Warehouse::all();
         $item_warehouses = unserialize($item->warehouse);
@@ -162,7 +175,7 @@ class ProductController extends Controller
         $item_variations = ItemType::where('item', $product->id)->where('class', 2)->where('value', '!=', 'Размер')->get();
         $media = $product->media->sortBy('sort');
 
-        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo", "item_colors", "item_sizes", "item_variations", "media"));
+        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo", "item_colors", "item_sizes", "item_variations", "media", "compatible_brands", "compatible_models", "compatible_years"));
     }
 
     public function store(Request $request)
@@ -298,8 +311,18 @@ class ProductController extends Controller
         $searchTerm = $request->input('q');
         $brands = Brand::withoutGlobalScopes()->when($searchTerm, function ($query, $searchTerm) {
             return $query->where('name', 'like', "%$searchTerm%");
+        })
+            ->orderByDesc('id')
+            ->limit(10)
+            ->get();
+        $processedBrands = $brands->map(function ($brand) {
+
+            return [
+                'id' => $brand->id,
+                'name' => $brand->name,
+            ];
         });
-        return response()->json($brands);
+        return response()->json($processedBrands);
     }
 
     public function getModels(Request $request)
@@ -307,7 +330,7 @@ class ProductController extends Controller
         $searchTerm = $request->input('q');
         $models = BrandModel::withoutGlobalScopes()->when($searchTerm, function ($query, $searchTerm) {
             return $query->where('name', 'like', "%$searchTerm%");
-        })
+        })->whereIn('brand', $request->brands)
             ->orderByDesc('id')
             ->limit(10)
             ->get();
@@ -316,6 +339,24 @@ class ProductController extends Controller
             return [
                 'id' => $model->id,
                 'name' => $model->getBrand()->name . ' -> ' . $model->name,
+            ];
+        });
+        return response()->json($processedModels);
+    }
+    public function getYears(Request $request)
+    {
+        $searchTerm = $request->input('q');
+        $years = BrandModelYear::withoutGlobalScopes()->when($searchTerm, function ($query, $searchTerm) {
+            return $query->where('name', 'like', "%$searchTerm%");
+        })->whereIn('model', $request->models)
+            ->orderByDesc('id')
+            ->limit(10)
+            ->get();
+        $processedModels = $years->map(function ($year) {
+
+            return [
+                'id' => $year->id,
+                'name' => $year->getModel()->name . ' -> ' . $year->year,
             ];
         });
         return response()->json($processedModels);

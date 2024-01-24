@@ -5,6 +5,7 @@ namespace App\Services\Admin;
 
 use App\Models\Brand;
 use App\Models\BrandModel;
+use App\Models\BrandModelYear;
 use App\Models\Item;
 use App\Models\ItemCompatible;
 use App\Models\ItemRelated;
@@ -69,9 +70,9 @@ class ItemService
         $item->visibility = $data['visibility'];
         $item->status = $data['status'];
         $item->manufacturer = $data['manufacturer'];
-        $item->published = $data['published'] ?? 0;
-        $item->hide_price_when_out_of_stock = $data['stock_hide'] ?? 0;
-        $item->status_delivery_on_request = $data['delivery_on_request'] ?? 0;
+        $item->published = isset($data['published']) ? 1 : 0;
+        $item->hide_price_when_out_of_stock = isset($data['stock_hide']) ? 1 : 0;
+        $item->status_delivery_on_request = isset($data['delivery_on_request']) ? 1 : 0;
         $item->name = $data['product_name'];
         $item->url = $data['url'];
         $item->code = $data['code'];
@@ -121,15 +122,55 @@ class ItemService
             $compatibility->delete();
         }
 
-        if (isset($data['compatibility_model'])) {
-            foreach ($data['compatibility_model'] as  $key => $value) {
-                $model = BrandModel::withoutGlobalScopes()->where('id', $value)->first();
+        if (isset($data['compatibility_brand'])) {
+            foreach ($data['compatibility_brand'] as $key => $value) {
+                if (isset($data['compatibility_model']) && count($data['compatibility_model']) > 0) {
+                    $this->setModels($data['compatibility_model'], $item, $data['compatibility_year']);
+                } else {
+                    $compatibility = new ItemCompatible;
+                    $compatibility->item = $item->id;
+                    $compatibility->brand = $value;
+                    $compatibility->model = null;
+                    $compatibility->year = null;
+                    $compatibility->save();
+                }
+            }
+        }
+    }
+
+    private function setModels(&$models_ids, $item, &$years_ids)
+    {
+        foreach ($models_ids as $key => $model) {
+            if ($years_ids && count($years_ids) > 0) {
+                $this->setModelYears($item, $years_ids);
+            } else {
+                $brand_model = BrandModel::find($model);
+                if ($brand_model) {
+                    $compatibility = new ItemCompatible;
+                    $compatibility->item = $item->id;
+                    $compatibility->brand = $brand_model->brandRelation->id;
+                    $compatibility->model = $model;
+                    $compatibility->year = null;
+                    $compatibility->save();
+                }
+            }
+            unset($models_ids[$key]);
+        }
+    }
+
+    private function setModelYears($item, &$years_ids)
+    {
+        foreach ($years_ids as $key => $year) {
+            $model_year = BrandModelYear::find($year);
+            if ($model_year) {
                 $compatibility = new ItemCompatible;
                 $compatibility->item = $item->id;
-                $compatibility->brand = $model->getBrand()->id;
-                $compatibility->model = $value;
+                $compatibility->brand = $model_year->getBrand()->id;
+                $compatibility->model = $model_year->getModel()->id;
+                $compatibility->year = $year;
                 $compatibility->save();
             }
+            unset($years_ids[$key]);
         }
     }
 
@@ -199,6 +240,9 @@ class ItemService
                     $custom->save();
                 }
             }
+        }
+        if(!ItemType::where('item', $item->id)->get()->isEmpty()){
+            $item->quantity = ItemType::where('item', $item->id)->sum('quantity');
         }
     }
     private function setSeo($data, $item)

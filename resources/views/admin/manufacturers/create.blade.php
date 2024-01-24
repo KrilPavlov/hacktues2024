@@ -13,12 +13,12 @@
     @method('POST')
     <div class="form d-flex flex-column flex-lg-row mb-5">
         <div class="d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10">
-        @include('admin.manufacturers.partials.images')
+            @include('admin.manufacturers.partials.images')
 
             <div class="card card-flush py-4">
                 <div class="card-header">
                     <div class="card-title">
-                        <h2>Категории*</h2>
+                        <h2>Тип*</h2>
                     </div>
                 </div>
                 <div class="card-body pt-0">
@@ -51,16 +51,16 @@
                     <!--begin::Input group-->
                     <div class="mb-10 fv-row">
                         <label class="required form-label">Наименование</label>
-                        <input type="text" id="category_name" name="name" class="form-control mb-2" placeholder="Наименование на производителя" value="{{old('name')}}" />
+                        <input type="text" id="category_name" name="name" class="form-control mb-2" value="{{old('name')}}" />
                     </div>
                     <div class="mb-10 fv-row">
-                        <label class="required form-label">URL на категорията</label>
-                        <input type="text" id="url" name="url" class="form-control mb-2" placeholder="URL на продукта" value="{{old('url')}}" />
+                        <label class="required form-label">URL на производителя</label>
+                        <input type="text" id="url" name="url" class="form-control mb-2" value="{{old('url')}}" />
                     </div>
                     <div>
                         <label class="form-label">Описание</label>
                         <textarea name="description" class="form-control wysiwyg">{{old('description')}} </textarea>
-                        <div class="text-muted fs-7">Тук опишете категорията.</div>
+                        <div class="text-muted fs-7">Тук опишете производителя.</div>
                     </div>
                     <!--end::Input group-->
                 </div>
@@ -90,56 +90,6 @@
                         <input type="text" id="tags-input" name="seo_keys" class="form-control mb-2" value="{{ old('seo_keys') }}" />
                     </div>
                     <!--end::Input group-->
-                </div>
-                <!--end::Card header-->
-            </div>
-            <div class="card card-flush py-4">
-                <!--begin::Card header-->
-                <div class="card-header">
-                    <div class="card-title">
-                        <h2>Marketplace</h2>
-                    </div>
-                </div>
-                <div class="container">
-                    <div class="row">
-                        <!-- <div class="card-body pt-0"> -->
-                        <div class="col">
-                            <label class="form-label">eMAG ID</label>
-                            <input type="text" class="form-control mb-2" name="emag_id" value="{{old('emag_id')}}"/>
-                        </div>
-                        <div class="col">
-                            <label class="form-label">eMAG атрибут</label>
-                            <input type="text" class="form-control mb-2" name="emag_attribute" value="{{old('emag_attribute')}}"/>
-                        </div>
-                        <!--end::Input group-->
-                        <!-- </div> -->
-                    </div>
-                    <div class="row">
-                        <!-- <div class="card-body pt-0"> -->
-                        <div class="col">
-                            <label class="form-label">OLX ID</label>
-                            <input type="text" class="form-control mb-2" name="olx_id" value="{{old('olx_id')}}"/>
-                        </div>
-                        <div class="col">
-                            <label class="form-label">OLX атрибут</label>
-                            <input type="text" class="form-control mb-2" name="olx_attribute" value="{{old('olx_attribute')}}"/>
-                        </div>
-                        <div class="col">
-                            <label class="form-label">OLX код</label>
-                            <input type="text" class="form-control mb-2" name="olx_code" value="{{old('olx_code')}}"/>
-                        </div>
-                        <!--end::Input group-->
-                        <!-- </div> -->
-                    </div>
-                    <div class="row">
-                        <!-- <div class="card-body pt-0"> -->
-                        <div class="col">
-                            <label class="form-label">Google ID</label>
-                            <input type="text" class="form-control mb-2" name="google_id" value="{{old('google_id')}}"/>
-                        </div>
-                        <!--end::Input group-->
-                        <!-- </div> -->
-                    </div>
                 </div>
                 <!--end::Card header-->
             </div>

@@ -16,7 +16,7 @@ class WysiwygMediaController extends Controller
             Storage::disk('wysiwyg_media')->putFileAs('', $img, $image_name);
         }
 
-        return response()->json(['location' => asset('storage/media/'.$image_name)]);
+        return response()->json(['location' => asset('images/media/'.$image_name)]);
     }
 
     private function hashImageName($image)

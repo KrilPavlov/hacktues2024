@@ -105,8 +105,16 @@
                 <div class="card-title mb-5">
                     <h2>Съвместимост на продукта</h2>
                 </div>
-                <label class="form-label">Марка->модел</label>
+                <label class="form-label">Марка</label>
+                <select class="form-select mb-2 js-data-brands-ajax" multiple="multiple" name="compatibility_brand[]">
+                </select>
+
+                <label class="form-label">Модел</label>
                 <select class="form-select mb-2 js-data-models-ajax" multiple="multiple" name="compatibility_model[]">
+                </select>
+
+                <label class="form-label">Година</label>
+                <select class="form-select mb-2 js-data-years-ajax" multiple="multiple" name="compatibility_year[]">
                 </select>
             </div>
         </div>
@@ -804,6 +812,8 @@
     $(document).ready(function() {
         var productsUrl = "{{ route('admin.getProducts.json') }}";
         var modelsUrl = "{{ route('admin.getModels.json') }}";
+        var brandsUrl = "{{ route('admin.getBrands.json') }}";
+        var yearsUrl = "{{ route('admin.getYears.json') }}";
 
         $('.js-data-example-ajax').select2({
             ajax: {
@@ -842,6 +852,66 @@
                 data: function(params) {
                     return {
                         q: params.term,
+                        brands: ($('.js-data-brands-ajax').val())
+                    };
+                },
+                processResults: function(data, params) {
+                    var results = $.map(data, function(obj) {
+                        return {
+                            id: obj.id,
+                            text: obj.name,
+                            hasYears: obj.has_years
+                        };
+                    });
+
+                    return {
+                        results: results,
+                    };
+                },
+                cache: true
+            },
+            placeholder: 'Изберете модел',
+            // minimumInputLength: 2
+        });
+        $('.js-data-brands-ajax').select2({
+            ajax: {
+                url: brandsUrl,
+                dataType: 'json',
+                delay: 100,
+                data: function(params) {
+                    return {
+                        q: params.term,
+                    };
+                },
+                processResults: function(data, params) {
+                    var results = $.map(data, function(obj) {
+                        return {
+                            id: obj.id,
+                            text: obj.name,
+                            hasModels: obj.has_models
+                        };
+                    });
+
+                    return {
+                        results: results,
+                    };
+                },
+                cache: true
+            },
+            placeholder: 'Изберете модел',
+            // minimumInputLength: 2
+        });
+
+
+        $('.js-data-years-ajax').select2({
+            ajax: {
+                url: yearsUrl,
+                dataType: 'json',
+                delay: 100,
+                data: function(params) {
+                    return {
+                        q: params.term,
+                        models: ($('.js-data-models-ajax').val())
                     };
                 },
                 processResults: function(data, params) {
@@ -1160,7 +1230,6 @@
             }
         });
 
-
         $('#product_name').change(function(e) {
             let title = $('#product_name').val();
             $('#seo_title').val(title);
@@ -1192,9 +1261,6 @@
                 }
             });
         });
-
-
-
 
         function clearAdditionalFields(parentForm) {
             var additionalFieldsType = parentForm.find('.additional-fields-type');

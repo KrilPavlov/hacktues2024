@@ -121,10 +121,25 @@
                     <div class="card-title mb-5">
                         <h2>Съвместимост на продукта</h2>
                     </div>
-                    <label class="form-label">Марка->модел</label>
+
+                    <label class="form-label">Марка</label>
+                    <select class="form-select mb-2 js-data-brands-ajax" multiple="multiple" name="compatibility_brand[]">
+                        @foreach($compatible_brands as $brand)
+                        <option value="{{$brand->id}}" selected> {{$brand->name}}</option>
+                        @endforeach
+                    </select>
+
+                    <label class="form-label">Модел</label>
                     <select class="form-select mb-2 js-data-models-ajax" multiple="multiple" name="compatibility_model[]">
-                        @foreach($item->modelCompatibles as $model)
-                        <option value="{{$model->id}}" selected>{{$model->getBrand()->name}} -> {{$model->name}}</option>
+                        @foreach($compatible_models as $model)
+                        <option value="{{$model->id}}" selected> {{$model->getBrand()->name}} -> {{$model->name}}</option>
+                        @endforeach
+                    </select>
+
+                    <label class="form-label">Година</label>
+                    <select class="form-select mb-2 js-data-years-ajax" multiple="multiple" name="compatibility_year[]">
+                        @foreach($compatible_years as $year)
+                        <option value="{{$year->id}}" selected> {{$year->getModel()->name}} -> {{$year->year}}</option>
                         @endforeach
                     </select>
                 </div>
@@ -854,6 +869,9 @@
 
         var productsUrl = "{{ route('admin.getProducts.json') }}";
         var modelsUrl = "{{ route('admin.getModels.json') }}";
+        var brandsUrl = "{{ route('admin.getBrands.json') }}";
+        var yearsUrl = "{{ route('admin.getYears.json') }}";
+
         $('.js-data-example-ajax').select2({
             ajax: {
                 url: productsUrl,
@@ -882,6 +900,7 @@
             placeholder: 'Изберете продукти',
             minimumInputLength: 3
         });
+
         $('.js-data-models-ajax').select2({
             ajax: {
                 url: modelsUrl,
@@ -890,6 +909,66 @@
                 data: function(params) {
                     return {
                         q: params.term,
+                        brands: ($('.js-data-brands-ajax').val())
+                    };
+                },
+                processResults: function(data, params) {
+                    var results = $.map(data, function(obj) {
+                        return {
+                            id: obj.id,
+                            text: obj.name,
+                            hasYears: obj.has_years
+                        };
+                    });
+
+                    return {
+                        results: results,
+                    };
+                },
+                cache: true
+            },
+            placeholder: 'Изберете модел',
+            // minimumInputLength: 2
+        });
+        $('.js-data-brands-ajax').select2({
+            ajax: {
+                url: brandsUrl,
+                dataType: 'json',
+                delay: 100,
+                data: function(params) {
+                    return {
+                        q: params.term,
+                    };
+                },
+                processResults: function(data, params) {
+                    var results = $.map(data, function(obj) {
+                        return {
+                            id: obj.id,
+                            text: obj.name,
+                            hasModels: obj.has_models
+                        };
+                    });
+
+                    return {
+                        results: results,
+                    };
+                },
+                cache: true
+            },
+            placeholder: 'Изберете модел',
+            // minimumInputLength: 2
+        });
+
+      
+        $('.js-data-years-ajax').select2({
+            ajax: {
+                url: yearsUrl,
+                dataType: 'json',
+                delay: 100,
+                data: function(params) {
+                    return {
+                        q: params.term,
+                        models: ($('.js-data-models-ajax').val())
                     };
                 },
                 processResults: function(data, params) {

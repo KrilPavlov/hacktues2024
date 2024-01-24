@@ -65,6 +65,8 @@ use App\Http\Controllers\Admin\OrderMassUpdateController as AdminOrderMassUpdate
 use App\Http\Controllers\Admin\CategoryMassUpdateController as AdminCategoryMassUpdateController;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Controllers\Admin\ManufacturerController as AdminManufacturerController;
+use App\Http\Controllers\Admin\BlogController as AdminBlogController;
+use App\Http\Controllers\Admin\PageController as AdminPageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -274,6 +276,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/products/getProducts/json', [AdminProductController::class, 'getProducts'])->name("getProducts.json");
     Route::get('/products/getBrands/json', [AdminProductController::class, 'getBrands'])->name("getBrands.json");
     Route::get('/products/getModels/json', [AdminProductController::class, 'getModels'])->name("getModels.json");
+    Route::get('/products/getYears/json', [AdminProductController::class, 'getYears'])->name("getYears.json");
     Route::delete('product/variation/delete/{variation}', [AdminProductController::class,'deletevariations'])->name('products.variations_delete');
     Route::post('products/media-sort/{image}', [AdminProductController::class,'setMediaSort'])->name('setMediaSort');
     Route::post('products/media-alt/{image}', [AdminProductController::class,'setMediaAlt'])->name('setAlt');
@@ -328,6 +331,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('manufacturers', AdminManufacturerController::class);
     Route::put('/manufacturers-mass/remove', [AdminManufacturerController::class, 'remove'])->name('manufacturers-mass.remove');
 
+    Route::resource('blog-posts', AdminBlogController::class);
+
+    Route::resource('pages', AdminPageController::class);
 
 });
 
@@ -391,6 +397,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/products', [AdminProductController::class, 'getSelectData'])->name('products.select-data');
     Route::post('/discounts', [AdminDiscountController::class, 'getDatatable'])->name('discounts.datatable');
     Route::post('/manufacturers', [AdminManufacturerController::class, 'getDatatable'])->name('manufacturers.datatable');
+    Route::post('/blogs', [AdminBlogController::class, 'getDatatable'])->name('blog-posts.datatable');
 
 
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');

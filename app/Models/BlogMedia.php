@@ -10,4 +10,5 @@ class BlogMedia extends Model
     use HasFactory;
 
     protected $table = 'blog_media';
+    public $timestamps = false;
 }

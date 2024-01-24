@@ -9,7 +9,7 @@
     <div class="card-header border-0 pt-5">
         <div class="d-flex align-items-end justify-content-end position-relative my-1 me-5">
             <div class="me-5">
-                <input type="text" class="form-control form-control-solid w-250px" id="search_input" placeholder="Търсете по име на категория">
+                <input type="text" class="form-control form-control-solid w-250px" id="search_input" placeholder="Търсене по име">
             </div>
             <div class="me-5">
                 <select class="form-select form-select-solid w-250px" id="visibility" data-control="select2" data-placeholder="Тип...">
@@ -288,7 +288,7 @@
 
         $('#remove-category-btn').click(function(e) {
             Swal.fire({
-                title: "Сигурен ли си, че искаш да изтриеш производителя?",
+                title: "Сигурен ли си, че искаш да изтриеш производителите?",
                 type: "warning",
                 showCancelButton: true,
                 confirmButtonText: 'Изтрий',

@@ -9,7 +9,7 @@ $(document).ready(function() {
                 url: route,
                 type: 'POST',
                 data: {
-                    search: $('#search').val()
+                    name: $('#search').val()
                 }
             },
             dom: "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>" +
@@ -21,13 +21,8 @@ $(document).ready(function() {
                     width: 120
                 },
                 {
-                    data: "slug",
-                    name: "slug",
-                    width: 120
-                },
-                {
-                    data: "actions",
-                    name: "actions",
+                    data: "action",
+                    name: "action",
                     className: "text-end",
                     orderable: false,
                     width: 150

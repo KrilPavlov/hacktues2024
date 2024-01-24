@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Brand extends Model
 {
     use HasFactory;
+    public $timestamps = false;
 
     public function getRouteKeyName()
     {
@@ -33,5 +34,9 @@ class Brand extends Model
 
     public function getBrandType(){
         return Type::find($this->type);
+    }
+
+    public function getImagePath(){
+        return asset('Images/Brands/'.$this->image);
     }
 }

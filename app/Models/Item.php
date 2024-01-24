@@ -164,7 +164,7 @@ class Item extends Model
     {
         return $this->belongsTo(Brand::class, 'manufacturer');
     }
-
+ 
     public function brandCompatibles()
     {
         return $this->belongsToMany(Brand::class, 'items_compatibles', 'item', 'brand');

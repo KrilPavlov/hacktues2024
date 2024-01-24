@@ -26,7 +26,6 @@ class CategoryController extends Controller
 
     public function index()
     {
-
         return view('admin.categories.index');
     }
 
@@ -116,6 +115,12 @@ class CategoryController extends Controller
         $categories = Category::withoutGlobalScopes()->where('id', '!=', $category->id)->get();
         $curr_category = $category;
         $seo = Seo::where('type', 7)->where('value', $category->id)->first();
+        if(!$seo){
+            $seo = new Seo;
+            $seo->value = $category->id;
+            $seo->type = 7;
+            $seo->save();
+        }
         return view('admin.categories.edit', compact('types', 'categories', 'curr_category', 'olx', 'emag', 'seo'));
     }
 
@@ -226,6 +231,15 @@ class CategoryController extends Controller
     public function destroy(Category $category)
     {
         if ($category->count()) {
+            if ($category->icon) {
+                $this->deleteImage('categories_images', 'Icons/Big', $category->icon);
+            }
+            if ($category->header_icon) {
+                $this->deleteImage('categories_images', 'Icons/Small', $category->header_icon);
+            }
+            if ($category->image) {
+                $this->deleteImage('categories_images', 'Images', $category->image);
+            }
             $category->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтрита.']);
         }
@@ -248,7 +262,6 @@ class CategoryController extends Controller
 
     private function setSeo($data, $category)
     {
-        // dd($data->all());
         $seo = Seo::where('type', 7)->where('value', $category->id)->first();
         if (!$seo) {
             $seo = new Seo;

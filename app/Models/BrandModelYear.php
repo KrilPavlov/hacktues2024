@@ -26,4 +26,19 @@ class BrandModelYear extends Model
     {
         return $this->belongsTo(BrandModel::class, 'model');
     }
+
+    public function getModel(){
+        $model = BrandModel::find($this->model);
+        if($model){
+            return $model;
+        }
+        return null;
+    }
+    public function getBrand(){
+        $brand = Brand::find($this->brand);
+        if($brand){
+            return $brand;
+        }
+        return null;
+    }
 }

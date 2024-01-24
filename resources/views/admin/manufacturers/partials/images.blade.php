@@ -10,15 +10,15 @@
     <!--end::Card header-->
     <!--begin::Card body-->
     <div class="card-body text-center pt-0">
-        @if(isset($manufactury))
-        <div class="image-input image-input-empty image-input-outline mb-3" data-kt-image-input="true" style="background-image: url('{{ $manufactury->getImagePath()}}')">
+        @if(isset($manufacturer))
+        <div class="image-input image-input-empty image-input-outline mb-3" data-kt-image-input="true" style="background-image: url('{{ $manufacturer->getImagePath()}}')">
             @else
             <div class="image-input image-input-empty image-input-outline mb-3" data-kt-image-input="true" style="background-image: url(assets/media/svg/files/blank-image.svg)">
                 @endif
                 <div class="image-input-wrapper w-150px h-150px" style="background-image: 'none'"></div>
                 <!--end::Preview existing avatar-->
                 <!--begin::Label-->
-                <label class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="change" data-bs-toggle="tooltip" title="Поставете снимка на категорията">
+                <label class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow" data-kt-image-input-action="change" data-bs-toggle="tooltip" title="Поставете снимка на поста">
                     <!--begin::Icon-->
                     <i class="bi bi-pencil-fill fs-7"></i>
                     <!--end::Icon-->
@@ -40,17 +40,6 @@
             <!--end::Image input-->
             <!--begin::Description-->
             <div class="text-muted fs-7 mb-5">Позволени са снимки с разширения *.png, *.jpg, *.jpeg и *.webp </div>
-
-            <div class="mb-2">
-                <label for="exampleFormControlInput1" class="required form-label">Alt:</label>
-                <input type="text" class="form-control form-control-solid" name="image_alt" @if(isset($manufactury)) value="{{$manufactury->image_alt}}" @endif required />
-            </div>
-
-            <div>
-                <label for="exampleFormControlInput1" class="required form-label">Title:</label>
-                <input type="text" class="form-control form-control-solid" name="image_title" @if(isset($manufactury)) value="{{$manufactury->image_title}}" @endif required />
-            </div>
-            <!--end::Description-->
         </div>
         <!--end::Card body-->
     </div>
