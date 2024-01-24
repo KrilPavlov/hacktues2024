@@ -124,23 +124,29 @@
 
                     <label class="form-label">Марка</label>
                     <select class="form-select mb-2 js-data-brands-ajax" multiple="multiple" name="compatibility_brand[]">
+                        @if($compatible_brands)
                         @foreach($compatible_brands as $brand)
                         <option value="{{$brand->id}}" selected> {{$brand->name}}</option>
                         @endforeach
+                        @endif
                     </select>
 
                     <label class="form-label">Модел</label>
                     <select class="form-select mb-2 js-data-models-ajax" multiple="multiple" name="compatibility_model[]">
+                        @if($compatible_models)
                         @foreach($compatible_models as $model)
                         <option value="{{$model->id}}" selected> {{$model->getBrand()->name}} -> {{$model->name}}</option>
                         @endforeach
+                        @endif
                     </select>
 
                     <label class="form-label">Година</label>
                     <select class="form-select mb-2 js-data-years-ajax" multiple="multiple" name="compatibility_year[]">
+                        @if($compatible_years)
                         @foreach($compatible_years as $year)
                         <option value="{{$year->id}}" selected> {{$year->getModel()->name}} -> {{$year->year}}</option>
                         @endforeach
+                        @endif
                     </select>
                 </div>
             </div>
@@ -959,7 +965,7 @@
             // minimumInputLength: 2
         });
 
-      
+
         $('.js-data-years-ajax').select2({
             ajax: {
                 url: yearsUrl,
