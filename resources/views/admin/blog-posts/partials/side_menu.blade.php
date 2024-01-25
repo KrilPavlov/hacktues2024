@@ -57,7 +57,7 @@
         <!--begin::Card body-->
         <div class="card-body text-center pt-0">
             <div class="form-group mb-2">
-                <input type="text" name="date_published" class="form-control mb-2 datepicker" id="kt_daterangepicker_1" @if(isset($blog_post) && $blog_post->date) value="{{$blog_post->date}}" @endif value="{{ old('date_published') }}">
+                <input type="text" name="date_published" class="form-control mb-2 datepicker" id="kt_daterangepicker_1" @if(isset($blog_post) && $blog_post->date) value="{{$blog_post->getDate()}}" @endif value="{{ old('date_published') }}">
                 <div class="text-muted fs-7 mb-5">В случай, че не посочите дата, постът ще бъде активен веднага. </div>
                 @error('date_published') <span class="form-text text-danger">{{ $message }}</span> @enderror
             </div>

@@ -41,7 +41,7 @@
 
 
 @if(isset($editModal))
-<a href="javascript:;" class="btn btn-icon btn-primary btn-sm edit-form-modal edit_modal_form_btn" data-route="{{$editModal}}" data-post="{{$editPost}}" data-toggle="tooltip" title="Редактирай">
+<a href="javascript:;" class="btn btn-icon btn-primary btn-sm edit-form-modal edit_modal_form_btn" data-route="{{$editModal}}" data-post="{{$editModalRoute}}" data-toggle="tooltip" title="Редактирай">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/art/art005.svg-->
     <span class="svg-icon svg-icon-5">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">

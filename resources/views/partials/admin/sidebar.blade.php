@@ -29,7 +29,7 @@
             <div class="menu menu-column menu-title-white-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
                 <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
-                        <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold">Магазин</span>
+                        <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" style="font-size: 16px;">Магазин</span>
                     </div>
                 </div>
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm002.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.products.index'), 'active' => request()->is('admin/products*')])
@@ -75,7 +75,7 @@
             <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
                 <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
-                        <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold">Маркетинг</span>
+                        <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" style="font-size: 16px;">Маркетинг</span>
                     </div>
                 </div>
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2 svg-icon-secondary'), 'route' => route('admin.banners.index'), 'active' => request()->is('admin/banners*')])
@@ -100,7 +100,7 @@
             <!-- <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
                 <div class="menu-item">
                     <div class="menu-content pt-8 pb-2">
-                        <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold">Съдържание</span>
+                        <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" style="font-size: 16px;">Съдържание</span>
                     </div>
                 </div>
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2 svg-icon-secondary'), 'route' => route('admin.blog-posts.index'), 'active' => request()->is('admin/blogs*')])
@@ -108,6 +108,9 @@
                 @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/slider.svg', 'svg-icon svg-icon-2 svg-icon-muted'), 'route' => route('admin.pages.index'), 'active' => request()->is('admin/pages*')])
                 Страници
+                @endcomponent
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/slider.svg', 'svg-icon svg-icon-2 svg-icon-muted'), 'route' => route('admin.faqs.index'), 'active' => request()->is('admin/faqs*')])
+                Полезна информация
                 @endcomponent
                 <div class="menu-item">
                     <div class="menu-content">

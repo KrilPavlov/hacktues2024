@@ -67,6 +67,7 @@ use App\Http\Middleware\AdminMiddleware;
 use App\Http\Controllers\Admin\ManufacturerController as AdminManufacturerController;
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
+use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 
 /*
 |--------------------------------------------------------------------------
@@ -334,6 +335,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('blog-posts', AdminBlogController::class);
 
     Route::resource('pages', AdminPageController::class);
+    Route::resource('faqs', AdminFaqController::class);
 
 });
 
@@ -398,6 +400,8 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/discounts', [AdminDiscountController::class, 'getDatatable'])->name('discounts.datatable');
     Route::post('/manufacturers', [AdminManufacturerController::class, 'getDatatable'])->name('manufacturers.datatable');
     Route::post('/blogs', [AdminBlogController::class, 'getDatatable'])->name('blog-posts.datatable');
+    Route::post('/pages/datatble', [AdminPageController::class, 'getDatatable'])->name('pages.datatable');
+    Route::post('/faqss/datatble', [AdminFaqController::class, 'getDatatable'])->name('faqs.datatable');
 
 
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');

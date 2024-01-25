@@ -136,14 +136,11 @@ class ProductController extends Controller
         $compatible_brands = null;
         $compatible_models = null;
         $compatible_years = null;
-
         if ($compatibles->count() > 0) {
             $compatible_brands = $product->brandCompatibles->unique('id');
             $compatible_models = $product->modelCompatibles->unique('id');
             $compatible_years = $product->yearCompatibles->unique('id');
         }
-
-
         if ($product)
             $this->deleteStorageImages("dropzone_images");
         $item = $product;

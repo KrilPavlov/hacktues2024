@@ -263,7 +263,7 @@
                                         <!--end::Input group-->
                                         <!--begin::Input group-->
                                         <div class="fv-row flex-md-root">
-                                            <!--begin::Label-->
+                                            <!--begin::Label--> 
                                             <label class="form-label">До</label>
                                             <!--end::Label-->
                                             <!--begin::Input-->

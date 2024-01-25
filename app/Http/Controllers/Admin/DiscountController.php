@@ -146,9 +146,9 @@ class DiscountController extends Controller
                 //$showRoute = route('admin.discounts.show', $order->number);
                 $deleteRoute = route('admin.discounts.destroy', $discount);
                 $editModal = route('admin.discounts.edit', $discount->id);
-                $editPost = route('admin.discounts.update', $discount);
+                $editModalRoute = route('admin.discounts.update', $discount);
                 $rowId = 'discount-' . $discount->id;
-                return  view('components.admin.datatables.actions', compact("rowId", "deleteRoute", "editModal", "editPost"));
+                return  view('components.admin.datatables.actions', compact("rowId", "deleteRoute", "editModal", "editModalRoute"));
             })
             ->rawColumns(['action'])
             ->make(true);

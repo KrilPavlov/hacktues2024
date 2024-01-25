@@ -91,6 +91,7 @@ class BlogController extends Controller
 
     public function update(Request $request, Blog $blog_post)
     {
+        // dd($request->all());
         $request->validate(
             [
                 'title' => 'required|string|max:100',
@@ -112,7 +113,7 @@ class BlogController extends Controller
         $blog_post->published = isset($request->published) ? 1 : 0;
 
         if ($request->date_published) {
-            $blog_post->date = DateTime::createFromFormat('Y-m-d', $request->date_published)->getTimestamp();
+            $blog_post->date = DateTime::createFromFormat('d.m.Y', $request->date_published)->getTimestamp();
         } else {
             $blog_post->date = now()->getTimestamp();
         }
@@ -132,8 +133,8 @@ class BlogController extends Controller
             if (Storage::disk('blog')->exists($img)) {
                 Storage::disk('blog')->copy($img, "small/" . $img);
             }
-            $this->setSeo($request, $blog_post);
         }
+        $this->setSeo($request, $blog_post);
         return redirect()->route("admin.blog-posts.index")->with("success", "Успешно редактиран блог-пост.");
     }
     public function getDatatable(Request $request)
