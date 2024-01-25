@@ -41,15 +41,49 @@
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.categories.index'), 'active' => request()->is('admin/categories*')])
                 Категории
                 @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.manufacturers.index'), 'active' => request()->is('admin/manufacturers*')])
-                Производители
-                @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.brand-model.index'), 'active' => request()->is('admin/brand-model*')])
-                Модели
-                @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.model-year.index'), 'active' => request()->is('admin/model-year*')])
-                Модели - години
-                @endcomponent
+
+                <div data-kt-menu-trigger="click" class="menu-item {{ (request()->is('admin/manufacturers*') || request()->is('admin/brand-model*') || request()->is('admin/model-year*') )? 'show' : '' }} menu-accordion">
+                    <span class="menu-link {{ (request()->is('admin/manufacturers*') || request()->is('admin/brand-model*') || request()->is('admin/model-year*') )? 'active' : '' }}">
+                        <span class="menu-icon">
+                            <!--begin::Svg Icon | path: icons/duotune/general/gen025.svg-->
+                            <span class="svg-icon svg-icon-muted svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M8 18L10 14L9.60001 13.2C9.30001 12.6 9.69999 12 10.4 12H13.7C14.3 12 14.7 12.7 14.5 13.2L14 14L16 18H8ZM6 6H4V8H6V6ZM7 11C7 11.6 7.4 12 8 12C8.6 12 9 11.6 9 11V10H7V11ZM10 6V8H20V6H10Z" fill="black" />
+                                    <path opacity="0.3" d="M21 22H3C2.4 22 2 21.6 2 21V3C2 2.4 2.4 2 3 2H21C21.6 2 22 2.4 22 3V21C22 21.6 21.6 22 21 22ZM20 4H4V18H20V4ZM10 9V6H6V9C6 9.6 6.4 10 7 10H9C9.6 10 10 9.6 10 9Z" fill="black" />
+                                </svg></span>
+                            <!--end::Svg Icon-->
+                        </span>
+                        <span class="menu-title" style="font-size: 15px;">Производители</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion menu-active-bg">
+                        <div class="menu-item">
+                            <a class="menu-link {{request()->is('admin/manufacturers*') ? 'active' : ''}}" href="{{route('admin.manufacturers.index')}}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Марки</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link {{request()->is('admin/brand-model*') ? 'active' : ''}}" href="{{route('admin.brand-model.index')}}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Модели</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link {{request()->is('admin/model-year*') ? 'active' : ''}}" href="{{route('admin.model-year.index')}}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Модели - години</span>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm001.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.orders.index'), 'active' => request()->is('admin/orders*')])
                 Поръчки
                 @endcomponent
@@ -109,13 +143,13 @@
                         <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" style="font-size: 16px;">Съдържание</span>
                     </div>
                 </div>
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2 svg-icon-secondary'), 'route' => route('admin.blog-posts.index'), 'active' => request()->is('admin/blogs*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/files/fil001.svg', 'svg-icon svg-icon-2 svg-icon-secondary'), 'route' => route('admin.blog-posts.index'), 'active' => request()->is('admin/blogs*')])
                 Блог
                 @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/slider.svg', 'svg-icon svg-icon-2 svg-icon-muted'), 'route' => route('admin.pages.index'), 'active' => request()->is('admin/pages*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/files/fil003.svg', 'svg-icon svg-icon-2 svg-icon-muted'), 'route' => route('admin.pages.index'), 'active' => request()->is('admin/pages*')])
                 Страници
                 @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/slider.svg', 'svg-icon svg-icon-2 svg-icon-muted'), 'route' => route('admin.faqs.index'), 'active' => request()->is('admin/faqs*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/general/gen046.svg', 'svg-icon svg-icon-2 svg-icon-muted'), 'route' => route('admin.faqs.index'), 'active' => request()->is('admin/faqs*')])
                 Полезна информация
                 @endcomponent
                 <div class="menu-item">
