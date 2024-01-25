@@ -228,7 +228,7 @@
             let delete_route = $(this).data('delete-route');
             Swal.fire({
                 title: "Сигурен ли си ?",
-                type: "warning",
+                icon: "warning",
                 showCancelButton: true,
                 confirmButtonText: 'Изтрий',
                 cancelButtonText: 'Назад',
@@ -343,7 +343,7 @@
         $('#remove-mass-btn').click(function(e) {
             Swal.fire({
                 title: "Сигурен ли си че искаш да изтриеш продуктите?",
-                type: "warning",
+                icon: "warning",
                 showCancelButton: true,
                 confirmButtonText: 'Изтрий',
                 cancelButtonText: 'Назад',
@@ -380,7 +380,7 @@
 
             Swal.fire({
                 title: "Сигурен ли си че искаш да промениш статуса?",
-                type: "warning",
+                icon: "warning",
                 showCancelButton: true,
                 confirmButtonText: 'Да',
                 cancelButtonText: 'Назад',

@@ -317,7 +317,7 @@ class ProductController extends Controller
             return $query->where('name', 'like', "%$searchTerm%");
         })
             ->orderByDesc('id')
-            ->limit(10)
+            ->limit(20)
             ->get();
         $processedBrands = $brands->map(function ($brand) {
 
@@ -332,20 +332,38 @@ class ProductController extends Controller
     public function getModels(Request $request)
     {
         $searchTerm = $request->input('q');
-        $models = BrandModel::withoutGlobalScopes()->when($searchTerm, function ($query, $searchTerm) {
-            return $query->where('name', 'like', "%$searchTerm%");
-        })->whereIn('brand', $request->brands)
-            ->orderByDesc('id')
-            ->limit(10)
-            ->get();
-        $processedModels = $models->map(function ($model) {
+        $processedModels = null;
 
-            return [
-                'id' => $model->id,
-                'name' => $model->getBrand()->name . ' -> ' . $model->name,
-            ];
-        });
-        return response()->json($processedModels);
+        if (isset($request->brands) && is_array($request->brands)) {
+            $models = BrandModel::withoutGlobalScopes()->when($searchTerm, function ($query, $searchTerm) {
+                return $query->where('name', 'like', "%$searchTerm%");
+            })->whereIn('brand', $request->brands)
+                ->orderByDesc('id')
+                ->limit(10)
+                ->get();
+            $processedModels = $models->map(function ($model) {
+
+                return [
+                    'id' => $model->id,
+                    'name' => $model->getBrand()->name . ' -> ' . $model->name,
+                ];
+            });
+        } else {
+            $models = BrandModel::withoutGlobalScopes()->when($searchTerm, function ($query, $searchTerm) {
+                return $query->where('name', 'like', "%$searchTerm%");
+            })->where('brand', $request->brands)
+                ->orderByDesc('id')
+                ->limit(10)
+                ->get();
+            $processedModels = $models->map(function ($model) {
+
+                return [
+                    'id' => $model->id,
+                    'name' => $model->getBrand()->name . ' -> ' . $model->name,
+                ];
+            });
+            return response()->json($processedModels);
+        }
     }
     public function getYears(Request $request)
     {

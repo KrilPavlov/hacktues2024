@@ -10,6 +10,7 @@ class BrandModelYear extends Model
     use HasFactory;
 
     protected $table = 'brands_models_years';
+    public $timestamps = false;
 
     public function getRouteKeyName()
     {

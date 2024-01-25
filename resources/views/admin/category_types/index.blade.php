@@ -202,7 +202,7 @@
 
             Swal.fire({
                 title: "Сигурен ли си ?",
-                type: "warning",
+                icon: "warning",
                 showCancelButton: true,
                 confirmButtonText: 'Изтрий',
                 cancelButtonText: 'Назад',

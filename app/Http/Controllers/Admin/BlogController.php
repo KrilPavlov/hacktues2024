@@ -97,10 +97,11 @@ class BlogController extends Controller
                 'title' => 'required|string|max:100',
                 'content' => 'required',
                 'url' => 'required|string|max:100|unique:blog,url,' . $blog_post->id,
+                'type' => 'required',
             ],
             [
-                'name.required' => 'Полето за име е празно.',
-                'name.min' => 'Името е твърде късо.',
+                'title.required' => 'Полето за име е празно.',
+                'title.min' => 'Името е твърде късо.',
                 'type.required' => 'Не е посочена основна категория.',
                 'url.required' => 'Полето за URL е празно.',
                 'url.max' => 'URL-ът е твърде дълъг.',

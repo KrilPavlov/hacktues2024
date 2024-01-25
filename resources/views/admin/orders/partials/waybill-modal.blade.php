@@ -112,7 +112,7 @@
                         </div>
                     </div>
                     <div id="waybill-address" @if($order->getDeliveryType() != 'address') style="display: none;" @endif>
-                    <label for="waybill-office-wrapper" class="form-label">Населено място &ast;</label>
+                        <label for="waybill-office-wrapper" class="form-label">Населено място &ast;</label>
 
                         <div class="mb-10" id="waybill-office-wrapper">
                             <select class="form-select form-select-solid search_city" id="waybill-city" name="city" data-placeholder="Избери град..." data-ajax-speedy="{{ route('speedy.cities') }}" data-ajax-econt="{{ route('econt.cities') }}">

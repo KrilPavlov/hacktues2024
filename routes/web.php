@@ -68,6 +68,8 @@ use App\Http\Controllers\Admin\ManufacturerController as AdminManufacturerContro
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
+use App\Http\Controllers\Admin\BrandModelController as AdminBrandModelController;
+use App\Http\Controllers\Admin\ModelYearController as AdminModelYearController;
 
 /*
 |--------------------------------------------------------------------------
@@ -274,10 +276,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/products/b2b/media', [DropzoneImageController::class, 'storeB2b'])->name('store.dropzone_b2b');
     Route::delete('/products/media/delete/{image}', [AdminProductController::class, 'deleteMedia'])->name('delete.media');
     Route::delete('/products/media/b2b/delete/{image}', [AdminProductController::class, 'deleteMediaB2b'])->name('delete.mediaB2b');
+
     Route::get('/products/getProducts/json', [AdminProductController::class, 'getProducts'])->name("getProducts.json");
     Route::get('/products/getBrands/json', [AdminProductController::class, 'getBrands'])->name("getBrands.json");
     Route::get('/products/getModels/json', [AdminProductController::class, 'getModels'])->name("getModels.json");
     Route::get('/products/getYears/json', [AdminProductController::class, 'getYears'])->name("getYears.json");
+
     Route::delete('product/variation/delete/{variation}', [AdminProductController::class,'deletevariations'])->name('products.variations_delete');
     Route::post('products/media-sort/{image}', [AdminProductController::class,'setMediaSort'])->name('setMediaSort');
     Route::post('products/media-alt/{image}', [AdminProductController::class,'setMediaAlt'])->name('setAlt');
@@ -336,6 +340,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('pages', AdminPageController::class);
     Route::resource('faqs', AdminFaqController::class);
+    Route::resource('brand-model', AdminBrandModelController::class);
+    Route::resource('model-year', AdminModelYearController::class);
 
 });
 
@@ -401,7 +407,9 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/manufacturers', [AdminManufacturerController::class, 'getDatatable'])->name('manufacturers.datatable');
     Route::post('/blogs', [AdminBlogController::class, 'getDatatable'])->name('blog-posts.datatable');
     Route::post('/pages/datatble', [AdminPageController::class, 'getDatatable'])->name('pages.datatable');
-    Route::post('/faqss/datatble', [AdminFaqController::class, 'getDatatable'])->name('faqs.datatable');
+    Route::post('/faqs/datatble', [AdminFaqController::class, 'getDatatable'])->name('faqs.datatable');
+    Route::post('/brand-model/datatble', [AdminBrandModelController::class, 'getDatatable'])->name('brand-model.datatable');
+    Route::post('/model-year/datatble', [AdminModelYearController::class, 'getDatatable'])->name('model-year.datatable');
 
 
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');

@@ -182,7 +182,6 @@ $(document).ready(function () {
     function initCities() {
         $('select#waybill-city').select2({
             dropdownParent: $('#waybill_modal'),
-            dropdownParent: $('#waybill_modal'),
             ajax: {
                 url: getCityURL(),
                 type: "POST",

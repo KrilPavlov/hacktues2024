@@ -29,6 +29,6 @@ class BrandModel extends Model
     }
 
     public function getBrand(){
-        return Brand::findOrFail($this->brand);
+        return Brand::find($this->brand);
     }
 }

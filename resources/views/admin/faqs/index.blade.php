@@ -9,9 +9,13 @@
 
 @section('content')
 @include('admin.faqs.edit')
+@include('admin.faqs.create')
 <div class="card card-flush">
     <div class="card-header mt-6">
         @include('partials.admin.datatables.search')
+        @component('components.admin.create-button', ['route' => 'javascript:;', 'icon' => getSvgIcon('assets/media/icons/duotune/general/gen035.svg', 'svg-icon svg-icon-3')])
+        Добави FAQ
+        @endcomponent
     </div>
     <!--begin::Card body-->
     <div class="card-body pt-0">
@@ -61,9 +65,11 @@
                 dom: "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>" +
                     "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>",
                 columns: [{
-                        data: "id",
-                        name: "id",
-                        width: 10
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        width: '10',
+                        orderable: false,
+                        searchable: false
                     },
                     {
                         data: "title",
@@ -108,13 +114,43 @@
 
         // Resource delete
         datatable.on('click', '.delete-resource', function(event) {
-            event.preventDefault()
-
-            let delete_route = $(this).data('delete-route')
-            let row_id = $(this).data('row-id')
-
-            deleteResource(delete_route, row_id)
-        })
+            event.preventDefault();
+            let delete_route = $(this).data('delete-route');
+            Swal.fire({
+                title: "Сигурен ли си ?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: 'Изтрий',
+                cancelButtonText: 'Назад',
+                customClass: {
+                    confirmButton: 'btn',
+                    cancelButton: 'btn btn-light'
+                },
+                confirmButtonColor: '#e3342f',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                            url: delete_route,
+                            type: 'DELETE',
+                        })
+                        .done(function(data) {
+                            if (data.success) {
+                                datatable.draw(false);
+                                Swal.fire(data.msgTitle, data.message, "success");
+                            } else {
+                                Swal.fire("Опа", data.message, "error");
+                            }
+                        })
+                        .fail(function(err) {
+                            Swal.fire("Опа", "Възникна грешка!", "error");
+                        })
+                        .always(function() {
+                            // console.log("complete");
+                        })
+                }
+            });
+        });
     })
 </script>
 

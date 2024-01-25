@@ -242,7 +242,7 @@
 
             Swal.fire({
                 title: "Сигурен ли си ?",
-                type: "warning",
+                icon: "warning",
                 showCancelButton: true,
                 confirmButtonText: 'Изтрий',
                 cancelButtonText: 'Назад',
@@ -324,7 +324,7 @@
         $('#remove-category-btn').click(function(e) {
             Swal.fire({
                 title: "Сигурен ли си че искаш да изтриеш категориите?",
-                type: "warning",
+                icon: "warning",
                 showCancelButton: true,
                 confirmButtonText: 'Изтрий',
                 cancelButtonText: 'Назад',
@@ -347,7 +347,7 @@
         $('#remove-promo-btn').click(function(e) {
             Swal.fire({
                 title: "Сигурен ли си че искаш да премахнеш промоциите на всички продукти от тази категория?",
-                type: "warning",
+                icon: "warning",
                 showCancelButton: true,
                 confirmButtonText: 'Изтрий',
                 cancelButtonText: 'Назад',
@@ -371,7 +371,7 @@
 
             Swal.fire({
                 title: "Сигурен ли си че искаш да сложиш промоция на всички продукти от избраните категории?",
-                type: "warning",
+                icon: "warning",
                 showCancelButton: true,
                 confirmButtonText: 'Да',
                 cancelButtonText: 'Назад',

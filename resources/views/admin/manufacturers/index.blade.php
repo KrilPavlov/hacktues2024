@@ -45,7 +45,7 @@
     </div>
     <div class="card-body py-3">
         <div class="collapse" id="mass-action-wrapper">
-            <span class="mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> категории</span>
+            <span class="mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> производители</span>
 
             <div class="row mt-5">
                 <div class="col-md-10">
@@ -55,7 +55,7 @@
 
                         <div class="product-list">
                             <div class="col-md-3">
-                                <button class="btn btn-danger" type="button" id="remove-category-btn">Изтрий категории</button>
+                                <button class="btn btn-danger" type="button" id="remove-category-btn">Изтрий производителите</button>
                             </div>
                         </div>
                     </form>
@@ -206,7 +206,7 @@
             let delete_route = $(this).data('delete-route');
             Swal.fire({
                 title: "Сигурен ли си ?",
-                type: "warning",
+                icon: "warning",
                 showCancelButton: true,
                 confirmButtonText: 'Изтрий',
                 cancelButtonText: 'Назад',

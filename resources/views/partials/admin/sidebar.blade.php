@@ -28,7 +28,7 @@
             <!--begin::Menu-->
             <div class="menu menu-column menu-title-white-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
                 <div class="menu-item">
-                    <div class="menu-content pt-8 pb-2">
+                    <div class="menu-content pt-0 pb-2">
                         <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" style="font-size: 16px;">Магазин</span>
                     </div>
                 </div>
@@ -41,9 +41,15 @@
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.categories.index'), 'active' => request()->is('admin/categories*')])
                 Категории
                 @endcomponent
-                <!-- @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.manufacturers.index'), 'active' => request()->is('admin/manufacturers*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.manufacturers.index'), 'active' => request()->is('admin/manufacturers*')])
                 Производители
-                @endcomponent -->
+                @endcomponent
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.brand-model.index'), 'active' => request()->is('admin/brand-model*')])
+                Модели
+                @endcomponent
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.model-year.index'), 'active' => request()->is('admin/model-year*')])
+                Модели - години
+                @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm001.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.orders.index'), 'active' => request()->is('admin/orders*')])
                 Поръчки
                 @endcomponent
@@ -74,7 +80,7 @@
 
             <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
                 <div class="menu-item">
-                    <div class="menu-content pt-8 pb-2">
+                    <div class="menu-content pt-0 pb-2">
                         <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" style="font-size: 16px;">Маркетинг</span>
                     </div>
                 </div>
@@ -97,9 +103,9 @@
                 </div>
             </div>
 
-            <!-- <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
+            <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
                 <div class="menu-item">
-                    <div class="menu-content pt-8 pb-2">
+                    <div class="menu-content pt-0 pb-2">
                         <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" style="font-size: 16px;">Съдържание</span>
                     </div>
                 </div>
@@ -117,7 +123,7 @@
                         <div class="separator mx-1 my-4"></div>
                     </div>
                 </div>
-            </div> -->
+            </div>
 
 
         </div>
