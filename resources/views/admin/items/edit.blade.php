@@ -47,18 +47,12 @@
                         @endforeach
                     </select>
                 </div>
-                <!--end::Card body-->
-            </div>
-            <div class="card card-flush py-4">
-                <!--begin::Card header-->
+
                 <div class="card-header">
-                    <!--begin::Card title-->
                     <div class="card-title">
                         <h2>Видимост</h2>
                     </div>
                 </div>
-                <!--end::Card header-->
-                <!--begin::Card body-->
                 <div class="card-body pt-0">
                     <select class="form-select mb-2" name="visibility">
                         <option value="0" {{$item->visibility == 0 ? 'selected' : ''}}>Всички</option>
@@ -66,6 +60,22 @@
                         <option value="2" {{$item->visibility == 2 ? 'selected' : ''}}>B2B</option>
                     </select>
                 </div>
+                <!--end::Card body-->
+            </div>
+            <div class="card card-flush py-4">
+                <!--begin::Card header-->
+                <div class="card-header">
+                    <div class="card-title">
+                        <h2>Бележки</h2>
+                    </div>
+
+                </div>
+                <div class="card-body pt-0">
+                    <textarea name="admin_note" id="admin_note" class="form-control" data-kt-autosize="true">{{$item->admin_note}}</textarea>
+                    <div class="text-muted fs-7">Въведи бележка и запази.</div>
+                </div>
+                <a href="javascript:;" class="btn btn-active-light-primary btn-sm" onclick="addNote()" id="admin_note_btn">Запази</a>
+
                 <!--end::Card body-->
             </div>
             <!--end::Status-->
@@ -263,7 +273,7 @@
                                         <!--end::Input group-->
                                         <!--begin::Input group-->
                                         <div class="fv-row flex-md-root">
-                                            <!--begin::Label--> 
+                                            <!--begin::Label-->
                                             <label class="form-label">До</label>
                                             <!--end::Label-->
                                             <!--begin::Input-->
@@ -838,9 +848,35 @@
         });
     }
 
+    function addNote() {
+        var note = $('#admin_note').val();
+        $.ajax({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            url: "{{route('admin.product_note', $item->id)}}",
+            method: 'POST',
+            data: {
+                admin_note: note,
+            },
+            success: function(response) {
+                if (response.success) {
+                    toastr.success(response.message, {
+                        positionClass: "toastr-top-center"
+                    });
+                } else {
+                    toastr.еrror(response.message, {
+                        positionClass: "toastr-top-center"
+                    });
+                }
+            },
+            error: function(error) {
+                console.log(error);
+            }
+        });
+    }
 
     $(document).ready(function() {
-
         $('.product_media_alt').on('input', function() {
             var altTextValue = $(this).val();
             var altUrl = $(this).data('alt-url');

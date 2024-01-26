@@ -496,4 +496,15 @@ class ProductController extends Controller
             return response()->json($result);
         }
     }
+
+    public function setNote(Request $request, $item_id = null)
+    {
+        $item = Item::find($item_id);
+        if ($item) {
+            $item->admin_note = $request->admin_note;
+            $item->save();
+            return response()->json(['success' => true, 'message' => 'Бележката беше вписана.']);
+        }
+        return redirect()->back()->with('error', 'Неуспешно вписване на бележка.');
+    }
 }

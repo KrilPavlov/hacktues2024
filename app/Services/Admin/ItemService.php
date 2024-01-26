@@ -41,6 +41,7 @@ class ItemService
         $item->delivery = $data['weight'];
         $item->warehouse = serialize($data['warehouse']);
         $item->promo = $data['promo'];
+        $item->admin_note = $data['admin_note'];
         if (isset($data['fdate']) && $data['promo']) {
             $item->fdate = DateTime::createFromFormat('d.m.Y', $data['fdate'])->getTimestamp();
         }
