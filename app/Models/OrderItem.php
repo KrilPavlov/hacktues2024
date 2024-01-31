@@ -67,11 +67,16 @@ class OrderItem extends Model
     public function getItemOptions()
     {
         $string = '';
+        $types = null;
 
         if ($this->type) {
+            // if(!is_string($this->type)){
+            //     $types = ItemType::withoutGloblScopes()->where()
+            // }
+            // else{
             $type = unserialize($this->type);
-
             $types = ItemType::whereIn('id', $type)->get();
+            // }
 
             foreach ($types as $itemType) {
                 $string .= ' | ';

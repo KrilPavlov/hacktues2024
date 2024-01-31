@@ -604,7 +604,7 @@
     <!--end::Post-->
 </div>
 <!--end::Content-->
-@if(!$order->b2b_delivery_method)
+@if(!$order->b2b_delivery_method && $order->shipping)
 @include('admin.orders.partials.waybill-modal')
 @endif
 

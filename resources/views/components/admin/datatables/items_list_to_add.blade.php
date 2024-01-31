@@ -19,6 +19,11 @@
         @if(isset($visibility))
         <div class="text-muted fs-7">Видимост: {{$visibility}}</div>
         @endif
+        @if(isset($options_arr) && count($options_arr) > 0)
+        @foreach($options_arr as $option)
+        <div class="text-muted fs-7">{{(strstr($option->value, '#') ? "Цвят" : $option->value)}}: {{$option->name}}</div>
+        @endforeach
+        @endif
         <a href="{{route('items.show', $addItem)}}" target="blank" class="text-muted fs-7">Виж продукта ТУК
     </div>
     <!--end::SKU-->

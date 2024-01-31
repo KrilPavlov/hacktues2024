@@ -67,7 +67,7 @@
                                     </div>
 
                                     <div class="fw-bolder fs-4">Крайна сума:
-                                        <span id="kt_ecommerce_edit_order_total_price">@{{final_price}} лв.</span>
+                                        <span id="kt_ecommerce_edit_order_total_price">@{{final_price}} лв.</span> 
                                     </div>
                                     <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" v-if="admin_discount == 0" data-bs-target="#add_discount_form">Добави отстъпка</button>
                                     <button type="button" class="btn btn-danger btn-sm" @click="removeAdminDiscount" v-if="admin_discount != 0">Премахни отстъпка</button>
@@ -203,17 +203,17 @@
 
                 <div class="modal-body">
                     <label class="form-label">Цвят</label>
-                    <select class="form-select mb-2 js-data-variations-color-ajax" multiple="multiple" id="item_variations_color">
+                    <select class="form-select mb-2 js-data-variations-color-ajax" id="item_variations_color">
                     </select>
                 </div>
                 <div class="modal-body">
                     <label class="form-label">Размер</label>
-                    <select class="form-select mb-2 js-data-variations-size-ajax" multiple="multiple" id="item_variations_size">
+                    <select class="form-select mb-2 js-data-variations-size-ajax" id="item_variations_size">
                     </select>
                 </div>
                 <div class="modal-body">
                     <label class="form-label">Друга разновидност</label>
-                    <select class="form-select mb-2 js-data-variations-custom-ajax" multiple="multiple" id="item_variations_custom">
+                    <select class="form-select mb-2 js-data-variations-custom-ajax" id="item_variations_custom">
                     </select>
                 </div>
 

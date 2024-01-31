@@ -27,7 +27,7 @@ new Vue({
     calculateErrorMessage: null,
     hasItemType: false,
     admin_discount_type: null,
-    admin_discount_value: null,
+    admin_discount_value: 0,
     admin_discount: 0,
     hasColors: false,
     hasVariations: false,
@@ -196,17 +196,17 @@ new Vue({
       const itemId = event.currentTarget.dataset.itemId;
       const itemType = event.currentTarget.getAttribute('data-item-type');
       let data = null;
-      if(itemType){
+      if (itemType) {
         data = {
-          qty: qty, 
+          qty: qty,
           item_id: itemId,
           variations: true,
           type_id: itemType,
         }
       }
-      else{
+      else {
         data = {
-          qty: qty, 
+          qty: qty,
           item_id: itemId,
         }
       }
@@ -406,6 +406,7 @@ new Vue({
         if (event.currentTarget.getAttribute('data-colors-route')) {
           console.log('test ' + event.currentTarget.getAttribute('data-colors-route'))
           $('#add_item_modal').modal('show');
+          // this.destroyProductVariations(event);
           return this.initProductVariations(event);
         } else {
           this.addItem(event)
@@ -443,7 +444,7 @@ new Vue({
       const route = event.currentTarget.getAttribute('data-delete-route');
       const type_id = event.currentTarget.getAttribute('data-delete-type');
       let data = null;
-      if(type_id){
+      if (type_id) {
         data = {
           variations: true,
           type_id: type_id,
@@ -469,6 +470,21 @@ new Vue({
           // console.log("complete");
         })
 
+    },
+
+    destroyProductVariations(event) {
+      var colors = $('.js-data-variations-color-ajax').data('select2');
+      var sizes = $('.js-data-variations-size-ajax').data('select2');
+      var customs = $('.js-data-variations-custom-ajax').data('select2');
+      if (typeof colors !== 'undefined' && colors !== null) {
+        $('.js-data-variations-color-ajax').select2('destroy');
+      }
+      if (typeof sizes !== 'undefined' && sizes !== null) {
+        $('.js-data-variations-size-ajax').select2('destroy');
+      }
+      if (typeof customs !== 'undefined' && customs !== null) {
+        $('.js-data-variations-custom-ajax').select2('destroy');
+      }
     },
 
     initProductVariations(event) {
@@ -767,7 +783,7 @@ new Vue({
     initData() {
       this.payment = $('#controller_payment_method').val();
       this.delivery_method = $('#controller_delivery_method').val();
-      this.admin_discount = $('#controller_admin_discount').val();
+      this.admin_discount = $('#controller_admin_discount').val() ?? 0;
       if ($('#controller_free_delivery').val() == '0') {
         this.free_delivery = 0;
       }

@@ -39,4 +39,10 @@ class ItemType extends Model
     public function itemVariationType(){
         return $this->hasMany(ItemVariationType::class);
     }
+
+    public function getFinalPrice(){
+        $item = Item::withoutGlobalScopes()->find($this->item);
+        $price = priceFormat($item->getFinalPrice() + $this->price);
+        return $price;
+    }
 }

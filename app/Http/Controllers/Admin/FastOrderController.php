@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Item;
+use App\Models\ItemType;
 use App\Models\OrderFast;
 use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
@@ -30,13 +31,13 @@ class FastOrderController extends Controller
     public function getDatatable(Request $request)
     {
         $orders = OrderFast::when($request->filled('daterange'), function ($query) use ($request) {
-                $dates = explode(' - ', $request->daterange);
-                if ($dates[0] !== 'Invalid date' && $dates[1] !== 'Invalid date') {
-                    $startDate = Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay()->timestamp;
-                    $endDate = Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay()->timestamp;
-                    $query->whereBetween('date', [$startDate, $endDate]);
-                }
-            })
+            $dates = explode(' - ', $request->daterange);
+            if ($dates[0] !== 'Invalid date' && $dates[1] !== 'Invalid date') {
+                $startDate = Carbon::createFromFormat('d/m/Y', $dates[0])->startOfDay()->timestamp;
+                $endDate = Carbon::createFromFormat('d/m/Y', $dates[1])->endOfDay()->timestamp;
+                $query->whereBetween('date', [$startDate, $endDate]);
+            }
+        })
             ->when($request->filled('name'), function ($query) use ($request) {
                 $query->where('name', 'like', '%' . $request->input('name') . '%')
                     ->orWhere('phone', 'like', '%' . $request->input('name') . '%')
@@ -53,7 +54,18 @@ class FastOrderController extends Controller
             })
             ->addColumn('item', function ($order) {
                 $addItem = Item::findOrFail($order->item);
-                return view('components.admin.datatables.items_list_to_add', compact('addItem'));
+                $options_arr = [];
+                $options = null;
+                if ($order->options) {
+                    $options = unserialize($order->options);
+                    foreach ($options as $value) {
+                        $item_option = ItemType::where('id', $value)->where('item', $order->item)->first();
+                        if ($item_option) {
+                            array_push($options_arr, $item_option);
+                        }
+                    }
+                }
+                return view('components.admin.datatables.items_list_to_add', compact('addItem', 'options_arr'));
             })
             ->addColumn('customer', function ($order) {
                 $customer = $order;

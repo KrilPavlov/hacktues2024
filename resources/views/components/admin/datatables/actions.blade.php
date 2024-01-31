@@ -103,7 +103,7 @@
         </div>
     </div>
 </div>
-@endif
+@endif 
 
 @if(isset($addItem))
 <a href="javascript:;" class="btn btn-success btn-sm add_item" data-add-route="{{route('admin.orders.add', [$order, $addItem])}}" data-row-id="{{ $rowId }}" @if($addItem->types->count() > 0) data-bs-toggle="" data-colors-route="{{route('admin.products.colors', $addItem)}}" data-sizes-route="{{route('admin.products.sizes', $addItem)}}" data-custom-route="{{route('admin.products.customs', $addItem)}}" @endif>

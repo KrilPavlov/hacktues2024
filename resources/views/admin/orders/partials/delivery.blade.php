@@ -7,10 +7,10 @@
     <input type="hidden" id="controller_payment_method" value="{{$order->payment}}">
     <input type="hidden" id="controller_delivery_method" value="{{$delivery_method}}">
     <input type="hidden" id="controller_courier" value="{{$order->getCourierName()}}">
-    <input type="hidden" id="controller_city_id" value="{{$order->shipping->city_id ?? null}}">
-    <input type="hidden" id="controller_city_name" value="{{$order->shipping->city ?? null}}">
-    <input type="hidden" id="controller_post_code" value="{{$order->shipping->zip ?? null}}">
-    <input type="hidden" id="controller_address" value="{{$order->shipping->address ?? null}}">
+    <input type="hidden" id="controller_city_id" value="{{isset($order->shipping) ? $order->shipping->city_id : null}}">
+    <input type="hidden" id="controller_city_name" value="{{isset($order->shipping) ? $order->shipping->city : null}}">
+    <input type="hidden" id="controller_post_code" value="{{isset($order->shipping) ? $order->shipping->zip : null}}">
+    <input type="hidden" id="controller_address" value="{{isset($order->shipping) ? $order->shipping->address : null}}">
     <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId() ?? null}}">
     <input type="hidden" id="controller_free_delivery" value="{{$order->free_delivery}}">
     <input type="hidden" id="controller_admin_discount" value="{{$order->getAdminDiscount()}}"> 
