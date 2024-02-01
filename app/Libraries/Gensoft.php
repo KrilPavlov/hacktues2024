@@ -64,6 +64,28 @@ class Gensoft
     {
         $url = $this->base_url.'/Order';
 
+        $company = $order->getCompany();
+        $email = $order->getOrderEmail();
+        $phone = $order->getOrderPhone();
+        $city = $order->getCityInvoice();
+        $name = $order->getName();
+        $address = $order->getAddressInvoice();
+        if ($order->deliveryRelation->courier == 1) {
+            $company = 'ЕКОНТ ЕКСПРЕС ДРЕБНО';
+            $name = 'ЕКОНТ ЕКСПРЕС ДРЕБНО';
+            $email = 'contact@maxauto24.com';
+            $phone = '0895536988';
+            $city = '';
+            $address = '';
+        } else if ($order->deliveryRelation->courier == 2) {
+            $company = 'СПИДИ ДРЕБНО';
+            $name = 'СПИДИ ДРЕБНО';
+            $email = 'info@maxauto24.com';
+            $phone = '0887092850';
+            $city = '';
+            $address = '';
+        }
+
         $response = Http::withHeaders([
             'Content-Type' => 'application/json',
             'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
@@ -73,14 +95,14 @@ class Gensoft
             "OrderDate" => strftime("%d-%m-%Y", $order->date),
             "WebURL" => 'https://maxauto24.com/',
             "Contragent" => [
-                "Name" => $order->getCompany(),
-                "Email" => $order->getOrderEmail(),
-                "City" => $order->getCityInvoice(),
-                "Address" => $order->getAddressInvoice(),
-                "Phone" => $order->getOrderPhone(),
+                "Name" => $company,
+                "Email" => $email,
+                "City" => $city,
+                "Address" => $address,
+                "Phone" => $phone,
                 "PostCode" => $order->getZipInvoice(),
                 "Bulstat" => $order->getCompanyVat(),
-                "MOL" => $order->getName(),
+                "MOL" => $name,
                 "VATNumber" => $order->getCompanyVat()
             ],
             'OrderItems' => $order->getItemsForGensoft()
