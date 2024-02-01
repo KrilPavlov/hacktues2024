@@ -31,4 +31,9 @@ class BrandModel extends Model
     public function getBrand(){
         return Brand::find($this->brand);
     }
+
+    public function getTreeName()
+    {
+        return $this->brandRelation->name . ' -> ' . $this->name;
+    }
 }

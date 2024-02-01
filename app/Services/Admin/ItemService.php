@@ -67,7 +67,6 @@ class ItemService
     }
     public function update(array $data, Item $item)
     {
-        // dd($data);
         $item->visibility = $data['visibility'];
         $item->status = $data['status'];
         $item->manufacturer = $data['manufacturer'];
@@ -123,10 +122,10 @@ class ItemService
             $compatibility->delete();
         }
 
-        if (isset($data['compatibility_brand'])) {
-            foreach ($data['compatibility_brand'] as $key => $value) {
-                if (isset($data['compatibility_model']) && count($data['compatibility_model']) > 0) {
-                    $this->setModels($data['compatibility_model'], $item, $data['compatibility_year']);
+        if (isset($data['compatibility_brands'])) {
+            foreach ($data['compatibility_brands'] as $key => $value) {
+                if (isset($data['compatibility_models']) && count($data['compatibility_models']) > 0) {
+                    $this->setModels($data['compatibility_models'], $item, $data['compatibility_years']);
                 } else {
                     $compatibility = new ItemCompatible;
                     $compatibility->item = $item->id;

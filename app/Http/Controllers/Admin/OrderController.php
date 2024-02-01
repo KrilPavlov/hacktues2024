@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Libraries\Gensoft;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
@@ -756,4 +757,19 @@ class OrderController extends Controller
     //     }
     //     return redirect()->back()->with('success', 'Възникна грешка.');
     // }
+
+    public function send(Order $order)
+    {
+        $gensoft = new Gensoft;
+        $response = $gensoft->sendOrder($order);
+
+        if (array_key_exists('OrderID', $response)) {
+            $order->gensoft = $response['OrderID'];
+            $order->save();
+
+            return redirect()->back()->with('success', 'Успешно изпратено към GENSOFT');
+        }
+
+        return redirect()->back()->with('error', 'Възникна грешка с изпращането към gensoft');
+    }
 }

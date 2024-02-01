@@ -141,6 +141,7 @@ class ProductController extends Controller
             $compatible_models = $product->modelCompatibles->unique('id');
             $compatible_years = $product->yearCompatibles->unique('id');
         }
+
         if ($product)
             $this->deleteStorageImages("dropzone_images");
         $item = $product;
@@ -313,12 +314,15 @@ class ProductController extends Controller
     public function getBrands(Request $request)
     {
         $searchTerm = $request->input('q');
-        $brands = Brand::withoutGlobalScopes()->when($searchTerm, function ($query, $searchTerm) {
+        $brands = Brand::where([
+            ['type', 1],
+            ['class', 1]
+        ])->when($searchTerm, function ($query, $searchTerm) {
             return $query->where('name', 'like', "%$searchTerm%");
         })
-            ->orderByDesc('id')
-            ->limit(20)
-            ->get();
+        ->orderBy('name')
+        ->get();
+
         $processedBrands = $brands->map(function ($brand) {
 
             return [

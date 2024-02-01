@@ -26,7 +26,7 @@ class ChangeColumnImageToItemsMedia extends Migration
     public function down()
     {
         Schema::table('items_media', function (Blueprint $table) {
-            //
+
         });
     }
 }

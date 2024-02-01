@@ -4,6 +4,7 @@
 namespace App\Libraries;
 
 
+use App\Models\Order;
 use Illuminate\Support\Facades\Http;
 
 class Gensoft
@@ -55,6 +56,35 @@ class Gensoft
             'Content-Type' => 'application/json',
             'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
         ])->post($url, $codes);
+
+        return $response->json();
+    }
+
+    public function sendOrder(Order $order)
+    {
+        $url = $this->base_url.'/Order';
+
+        $response = Http::withHeaders([
+            'Content-Type' => 'application/json',
+            'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
+        ])->post($url, [
+            "PaymentType" => '1',
+            "OrderNumber" => $order->number,
+            "OrderDate" => strftime("%d-%m-%Y", $order->date),
+            "WebURL" => 'https://maxauto24.com/',
+            "Contragent" => [
+                "Name" => $order->getCompany(),
+                "Email" => $order->getOrderEmail(),
+                "City" => $order->getCityInvoice(),
+                "Address" => $order->getAddressInvoice(),
+                "Phone" => $order->getOrderPhone(),
+                "PostCode" => $order->getZipInvoice(),
+                "Bulstat" => $order->getCompanyVat(),
+                "MOL" => $order->getName(),
+                "VATNumber" => $order->getCompanyVat()
+            ],
+            'OrderItems' => $order->getItemsForGensoft()
+        ]);
 
         return $response->json();
     }

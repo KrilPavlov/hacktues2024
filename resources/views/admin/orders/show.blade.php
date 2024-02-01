@@ -147,6 +147,21 @@
                                         </tr>
                                         @endif
                                         <!--end::Date-->
+                                        <tr>
+                                            <td>Gensoft</td>
+                                            <td>
+                                                @if($order->gensoft)
+                                                    <div class="fw-bolder text-end">{{ $order->gensoft }}</div>
+                                                @else
+                                                    <div class="fw-bolder text-end">
+                                                        <form action="{{ route('admin.orders.send', $order->id) }}" method="POST">
+                                                            @csrf
+                                                            <button class="btn btn-primary" id="gensoft" data-route="{{route('admin.orders.send', $order)}}">Изпрати към Gensoft</button>
+                                                        </form>
+                                                    </div>
+                                                @endif
+                                            </td>
+                                        </tr>
                                     </tbody>
                                     <!--end::Table body-->
                                 </table>

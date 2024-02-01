@@ -1,21 +1,17 @@
-let token = $('meta[name="csrf-token"]').attr('content')
+$(document).ready(function() {
+    let token = $('meta[name="csrf-token"]').attr('content')
 
-if (token) {
-    // CSRF Token injection
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': token
-        }
-    });
-} else {
-    console.error('CSRF token not found: https://laravel.com/docs/csrf#csrf-x-csrf-token')
-}
-
-$.ajaxSetup({
-    headers: {
-        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    if (token) {
+        // CSRF Token injection
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': token
+            }
+        });
+    } else {
+        console.error('CSRF token not found: https://laravel.com/docs/csrf#csrf-x-csrf-token')
     }
-});
+})
 
 function deleteResource(delete_route, row_id) {
     Swal.fire({

@@ -126,40 +126,7 @@
                 </div>
             </div>
 
-            <div class="card card-flush py-4">
-                <div class="card-body pt-2">
-                    <div class="card-title mb-5">
-                        <h2>Съвместимост на продукта</h2>
-                    </div>
-
-                    <label class="form-label">Марка</label>
-                    <select class="form-select mb-2 js-data-brands-ajax" multiple="multiple" name="compatibility_brand[]">
-                        @if($compatible_brands)
-                        @foreach($compatible_brands as $brand)
-                        <option value="{{$brand->id}}" selected> {{$brand->name}}</option>
-                        @endforeach
-                        @endif
-                    </select>
-
-                    <label class="form-label">Модел</label>
-                    <select class="form-select mb-2 js-data-models-ajax" multiple="multiple" name="compatibility_model[]">
-                        @if($compatible_models)
-                        @foreach($compatible_models as $model)
-                        <option value="{{$model->id}}" selected> {{$model->getBrand()->name}} -> {{$model->name}}</option>
-                        @endforeach
-                        @endif
-                    </select>
-
-                    <label class="form-label">Година</label>
-                    <select class="form-select mb-2 js-data-years-ajax" multiple="multiple" name="compatibility_year[]">
-                        @if($compatible_years)
-                        @foreach($compatible_years as $year)
-                        <option value="{{$year->id}}" selected> {{$year->getModel()->name}} -> {{$year->year}}</option>
-                        @endforeach
-                        @endif
-                    </select>
-                </div>
-            </div>
+            @include('admin.items.partials.compatibility')
 
             <div class="card card-flush py-4">
                 <div class="card-body pt-2">
@@ -434,9 +401,9 @@
                             <!--begin::Card body-->
                             <div class="card-body pt-0">
                                 <!--begin::Input group-->
-                                <!-- <div class="mb-10 fv-row">                              
-                                    <label class="required form-label">SKU</label>            
-                                    <input type="text" name="sku" class="form-control mb-2" placeholder="SKU Number" value="011985001" />                                 
+                                <!-- <div class="mb-10 fv-row">
+                                    <label class="required form-label">SKU</label>
+                                    <input type="text" name="sku" class="form-control mb-2" placeholder="SKU Number" value="011985001" />
                                     <div class="text-muted fs-7">Enter the product SKU.</div>
                                 </div> -->
                                 <!--end::Input group-->
@@ -817,6 +784,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 <script src="https://cdn.tiny.cloud/1/u692bc9bnhbjp96x7k5ix4vsf1fw6nvy9zawe31ommj61dxy/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
 
+<script src="{{ asset('assets/js/weband/compatability.js') }}"></script>
+
 <script>
     function colorFormSubmit() {
         const form = document.getElementById('color_form');
@@ -1126,7 +1095,7 @@
     });
     $(document).ready(function() {
 
-        ////  First date 
+        ////  First date
         $("#kt_daterangepicker_1").daterangepicker({
             singleDatePicker: true,
             autoUpdateInput: false,

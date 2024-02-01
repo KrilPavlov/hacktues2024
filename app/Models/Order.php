@@ -230,7 +230,7 @@ class Order extends Model
             $result .= ' - '  . $this->shipping->city . ', ' . $this->shipping->zip . ', ' . $this->shipping->address;
         } else if ($this->shipping && $this->shipping->office) {
             $result .= ' - ' . $this->shipping->address;
-        } 
+        }
         else if ($this->deliveryRelation) {
             if ($this->shipping->office) {
                 $result .= ' - ' . $this->shipping->address;
@@ -447,5 +447,104 @@ class Order extends Model
             return $this->admin_discount;
         }
         return 0;
+    }
+
+    public function getShippingCity()
+    {
+        return $this->shipping ? $this->shipping->city : null;
+    }
+
+    public function getBillingCity()
+    {
+        return $this->billing ? $this->billing->city : null;
+    }
+
+    public function getShippingAddress()
+    {
+        return $this->shipping ? $this->shipping->address : null;
+    }
+
+    public function getBillingAddress()
+    {
+        return $this->billing ? $this->billing->address : null;
+    }
+
+    public function getShippingZip()
+    {
+        return $this->shipping ? $this->shipping->zip : null;
+    }
+
+    public function getBillingZip()
+    {
+        return $this->billing ? $this->billing->zip : null;
+    }
+
+    public function getCompany()
+    {
+        return $this->billing ? $this->billing->company : $this->user->name . ' ' . $this->user->surname;
+    }
+
+    public function getCityInvoice()
+    {
+        return $this->getBillingCity() ?? $this->getShippingCity();
+    }
+
+    public function getAddressInvoice()
+    {
+        return $this->getBillingAddress() ?? $this->getShippingAddress();
+    }
+
+    public function getZipInvoice()
+    {
+        return $this->getBillingZip() ?? $this->getShippingZip();
+    }
+
+    public function getName()
+    {
+        return $this->user ? $this->user->name . ' ' . $this->user->surname : null;
+    }
+
+    public function getOrderEmail()
+    {
+        return $this->user ? $this->user->email : null;
+    }
+
+    public function getOrderPhone()
+    {
+        return $this->user ? $this->user->phone : null;
+    }
+
+    public function getCompanyVat()
+    {
+        return $this->billing ? $this->billing->vat : null;
+    }
+
+    public function getItemsForGensoft()
+    {
+        $items = [];
+        foreach ($this->itemsRelation as $orderItem) {
+            $items[] = [
+                "Warehouse" => null,
+                "Code" => $orderItem->itemRelation->code,
+                "Quantity" => $orderItem->quantity,
+                "TotalPriceWithVAT" => array(
+                    "Amount" => $orderItem->getTotalPrice(),
+                    "Currency" => 'BGN'
+                )
+            ];
+        }
+
+        $deliveryPrice = $this->delivery_price;
+        $items[] = [
+            "Warehouse" => null,
+            "Code" => 182910,
+            "Quantity" => 1,
+            "TotalPriceWithVAT" => array(
+                "Amount" => number_format(((!empty($deliveryPrice) && $deliveryPrice > 0) ? $deliveryPrice : 0), 2),
+                "Currency" => 'BGN'
+            )
+        ];
+
+        return $items;
     }
 }

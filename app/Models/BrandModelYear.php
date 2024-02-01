@@ -18,12 +18,12 @@ class BrandModelYear extends Model
     }
 
     // Relations
-    public function brand()
+    public function brandRelation()
     {
         return $this->belongsTo(Brand::class, 'brand');
     }
 
-    public function model()
+    public function modelRelation()
     {
         return $this->belongsTo(BrandModel::class, 'model');
     }
@@ -41,5 +41,15 @@ class BrandModelYear extends Model
             return $brand;
         }
         return null;
+    }
+
+    public function getTreeName()
+    {
+        $brand = $this->getBrand();
+        $model = $this->getModel();
+        if($brand && $model){
+            return $brand->name . ' -> ' . $model->name . ' -> ' . $this->year;
+        }
+        return $this->year;
     }
 }

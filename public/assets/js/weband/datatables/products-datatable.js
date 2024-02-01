@@ -188,7 +188,7 @@ $(document).ready(function () {
   $('#remove-mass-btn').click(function (e) {
     Swal.fire({
       title: "Сигурен ли си че искаш да изтриеш продуктите?",
-      icon: "warning",
+      type: "warning",
       showCancelButton: true,
       confirmButtonText: 'Изтрий',
       cancelButtonText: 'Назад',
@@ -266,7 +266,7 @@ $(document).ready(function () {
     var delete_route = $(this).data('delete-route');
     Swal.fire({
       title: "Сигурен ли си ?",
-      icon: "warning",
+      type: "warning",
       showCancelButton: true,
       confirmButtonText: 'Изтрий',
       cancelButtonText: 'Назад',

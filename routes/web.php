@@ -260,7 +260,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/change-password', [ChangePasswordController::class, 'editPassword'])->name('edit_password');
     Route::put('/update-password', [ChangePasswordController::class, 'changePassword'])->name('change_password');
- 
+
     Route::get('products/url', [AdminProductController::class, 'getUrl'])->name('getSlug');
     Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
     Route::get('products/seod', [AdminProductController::class, 'generateSeoDescription'])->name('generateSeoDescription');
@@ -306,6 +306,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('orders/status-change/{order}', [AdminOrderController::class, 'changeStatus'])->name('changeStatus');
     Route::put('orders/note/{order}', [AdminOrderController::class, 'setNote'])->name('submit_note');
     Route::put('orders/invoice/{order}', [AdminOrderController::class,'addInvoice'])->name('addInvoice');
+    Route::post('/orders/{order}/send', [AdminOrderController::class, 'send'])->name('orders.send');
     Route::put('/orders-mass/remove-order', [AdminOrderMassUpdateController::class, 'removeOrder'])->name('orders-mass.remove');
     Route::put('/orders-mass/update', [AdminOrderMassUpdateController::class, 'update'])->name('orders-mass.update');
     //Route::post('orders/waybill-store/', [AdminOrderController::class, 'waybillStore'])->name('orders.waybill-store');
@@ -389,6 +390,12 @@ Route::group(['prefix' => TypesHelper::setType()], function () {
 Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*')->name('items.show');
 
 Route::name('data.')->prefix('data')->group(function () {
+    Route::name('select2.')->prefix('select2')->group(function() {
+        Route::post('/brands', [BrandController::class, 'getSelectBrands'])->name('brands');
+        Route::post('/models', [BrandController::class, 'getSelectModels'])->name('models');
+        Route::post('/years', [BrandController::class, 'getSelectModelYears'])->name('years');
+    });
+
     Route::get('/items/{query}', [DataItemController::class, 'search']);
     Route::get('/brands', [BrandController::class, 'getBrands']);
     Route::get('/brands/{brand}/models', [BrandController::class, 'getModels']);
