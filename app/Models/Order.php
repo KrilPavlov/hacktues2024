@@ -17,6 +17,7 @@ class Order extends Model
     use HasFactory, Settings;
 
     public $timestamps = false;
+    protected $dates = ['locked_to'];
 
     public function getRouteKeyName()
     {
@@ -546,5 +547,9 @@ class Order extends Model
         ];
 
         return $items;
+    }
+
+    public function canEdit(){
+        return $this->locked_to === null || $this->locked_to->isPast();// || (!$this->locked_to->isPast() && $this->locked_by == Auth::id());
     }
 }

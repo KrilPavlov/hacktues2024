@@ -20,6 +20,7 @@ use App\Models\OrderShipping;
 use App\Models\OrderUser;
 use Illuminate\Support\Facades\Auth;
 use App\Models\State;
+use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Exp;
 
@@ -159,11 +160,18 @@ class OrderController extends Controller
 
     public function edit(Order $order)
     {
-        // dd(unserialize($order->shipping->office)['id']);
+        if($order->canEdit()){
         $states = State::all();
         $quantity = $order->itemsRelation()->count();
         $delivery_method = $order->getDeliveryMethodKeyAndName()['key'] ?? null;
+        $order->locked_to = now()->addSeconds(6);
+        $order->locked_by = Auth::id();
+        $order->save();
         return view('admin.orders.edit', compact('order', 'states', 'quantity', 'delivery_method'));
+        }
+        $user = User::find($order->locked_by);
+        $user_names = $user->name . " " . $user->surname;
+        return redirect()->back()->with('error', 'Към момента поръчката се редактира от ' . $user_names . '.');
     }
 
     public function createFromFastOrder(OrderFast $fast_order)
@@ -286,7 +294,7 @@ class OrderController extends Controller
         }
         $order->updateAmount();
         $order->save();
-        return redirect()->route('admin.orders.index')->with('success', 'Промените бяха запазени.');
+        return redirect()->route('admin.orders.show', $order)->with('success', 'Промените бяха запазени.');
     }
 
     public function getDatatable(Request $request)
@@ -495,8 +503,6 @@ class OrderController extends Controller
         if ($item->quantity < 1) {
             return response()->json(['message' => 'Няма достатъчно наличност.']);
         }
-        // dd($request->all());
-        // if (isset($request->variations) && $request->variations == 'true') {
         if (isset($request->types) && count($request->types) > 0) {
             $this->checkIfInStock($request->types);
             $item_types_keys = [];
@@ -510,10 +516,8 @@ class OrderController extends Controller
                     $extras += $item_type->price;
                 }
             }
-            // dd(serialize($item_types_keys));
             $order_item = OrderItem::where('order', $order->id)->where('type', serialize($item_types_keys))->first();
             if ($order_item) {
-                // dd($order_item);
                 ++$order_item->quantity;
                 $order_item->save();
             } else {
@@ -528,7 +532,7 @@ class OrderController extends Controller
             $item->quantity = $item->types->sum('quantity');
             // }
         } else {
-            $order_item = OrderItem::where('order', $order->id)->first();
+            $order_item = OrderItem::where('order', $order->id)->where('item', $item->id)->first();
             if ($order_item) {
                 ++$order_item->quantity;
                 $order_item->save();
@@ -775,5 +779,11 @@ class OrderController extends Controller
             $message = $response['Message'];
         }
         return redirect()->back()->with('error', 'Възникна грешка с изпращането към gensoft: '.$message);
+    }
+
+    public function updateLockTime(Request $requet, Order $order){
+        $order->locked_to = now()->addSeconds(6);
+        $order->save();
+        return response()->json(['success' => true]);
     }
 }

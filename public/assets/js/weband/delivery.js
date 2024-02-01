@@ -335,6 +335,9 @@ new Vue({
         "ajax": {
           "url": $('#orders_table').data('route'),
           "type": "POST",
+          "headers": {
+            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr('content')
+          },
           "data": function (d) {
             d['id'] = $('#orders_table').data('id');
           },

@@ -24,6 +24,7 @@
                             <div class="card-title">
                                 <h2>Продукти в поръчка {{$order->number}}</h2>
                                 <input type="hidden" value="{{$order->number}}" id="order_number" data-getRoute="{{route('admin.orders.jsonItems', $order->number)}}">
+                                <input type="hidden" value="{{route('admin.update-lock-time', $order)}}" id="lock_time_url">
                                 <input type="hidden" id="items_quantity" v-model="items_quantity">
                             </div>
                         </div>
@@ -67,7 +68,7 @@
                                     </div>
 
                                     <div class="fw-bolder fs-4">Крайна сума:
-                                        <span id="kt_ecommerce_edit_order_total_price">@{{final_price}} лв.</span> 
+                                        <span id="kt_ecommerce_edit_order_total_price">@{{final_price}} лв.</span>
                                     </div>
                                     <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" v-if="admin_discount == 0" data-bs-target="#add_discount_form">Добави отстъпка</button>
                                     <button type="button" class="btn btn-danger btn-sm" @click="removeAdminDiscount" v-if="admin_discount != 0">Премахни отстъпка</button>
@@ -273,6 +274,21 @@
     <script src="{{ asset('assets/js/weband/delivery.js') }}"></script>
 
     <script>
+        function updateLockTime() {
+            $.ajax({
+                url: $('#lock_time_url').val(),
+                type: 'POST',
+                dataType: 'json',
+                success: function(response) {
+                    console.log('The editing was locked for 5 more sec.')
+                },
+                error: function(error) {
+                    
+                }
+            });
+        }
+        var intervalId = setInterval(updateLockTime, 5000);
+
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
