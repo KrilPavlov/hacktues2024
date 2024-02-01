@@ -133,9 +133,9 @@ class ProductController extends Controller
     public function edit(Item $product)
     {
         $compatibles = ItemCompatible::where('item', $product->id)->get();
-        $compatible_brands = null;
-        $compatible_models = null;
-        $compatible_years = null;
+        $compatible_brands = [];
+        $compatible_models = [];
+        $compatible_years = [];
         if ($compatibles->count() > 0) {
             $compatible_brands = $product->brandCompatibles->unique('id');
             $compatible_models = $product->modelCompatibles->unique('id');

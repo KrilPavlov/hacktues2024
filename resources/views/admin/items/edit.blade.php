@@ -879,9 +879,6 @@
 
 
         var productsUrl = "{{ route('admin.getProducts.json') }}";
-        var modelsUrl = "{{ route('admin.getModels.json') }}";
-        var brandsUrl = "{{ route('admin.getBrands.json') }}";
-        var yearsUrl = "{{ route('admin.getYears.json') }}";
 
         $('.js-data-example-ajax').select2({
             ajax: {
@@ -910,94 +907,6 @@
             },
             placeholder: 'Изберете продукти',
             minimumInputLength: 3
-        });
-
-        $('.js-data-models-ajax').select2({
-            ajax: {
-                url: modelsUrl,
-                dataType: 'json',
-                delay: 100,
-                data: function(params) {
-                    return {
-                        q: params.term,
-                        brands: ($('.js-data-brands-ajax').val())
-                    };
-                },
-                processResults: function(data, params) {
-                    var results = $.map(data, function(obj) {
-                        return {
-                            id: obj.id,
-                            text: obj.name,
-                            hasYears: obj.has_years
-                        };
-                    });
-
-                    return {
-                        results: results,
-                    };
-                },
-                cache: true
-            },
-            placeholder: 'Изберете модел',
-            // minimumInputLength: 2
-        });
-        $('.js-data-brands-ajax').select2({
-            ajax: {
-                url: brandsUrl,
-                dataType: 'json',
-                delay: 100,
-                data: function(params) {
-                    return {
-                        q: params.term,
-                    };
-                },
-                processResults: function(data, params) {
-                    var results = $.map(data, function(obj) {
-                        return {
-                            id: obj.id,
-                            text: obj.name,
-                            hasModels: obj.has_models
-                        };
-                    });
-
-                    return {
-                        results: results,
-                    };
-                },
-                cache: true
-            },
-            placeholder: 'Изберете модел',
-            // minimumInputLength: 2
-        });
-
-
-        $('.js-data-years-ajax').select2({
-            ajax: {
-                url: yearsUrl,
-                dataType: 'json',
-                delay: 100,
-                data: function(params) {
-                    return {
-                        q: params.term,
-                        models: ($('.js-data-models-ajax').val())
-                    };
-                },
-                processResults: function(data, params) {
-                    var results = $.map(data, function(obj) {
-                        return {
-                            id: obj.id,
-                            text: obj.name
-                        };
-                    });
-
-                    return {
-                        results: results,
-                    };
-                },
-                cache: true
-            },
-            placeholder: 'Изберете модел',
-            // minimumInputLength: 2
         });
 
         $('#date-published').flatpickr()

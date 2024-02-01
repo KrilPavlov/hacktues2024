@@ -110,24 +110,7 @@
             </div>
         </div>
 
-        <div class="card card-flush py-4">
-            <div class="card-body pt-2">
-                <div class="card-title mb-5">
-                    <h2>Съвместимост на продукта</h2>
-                </div>
-                <label class="form-label">Марка</label>
-                <select class="form-select mb-2 js-data-brands-ajax" multiple="multiple" name="compatibility_brand[]">
-                </select>
-
-                <label class="form-label">Модел</label>
-                <select class="form-select mb-2 js-data-models-ajax" multiple="multiple" name="compatibility_model[]">
-                </select>
-
-                <label class="form-label">Година</label>
-                <select class="form-select mb-2 js-data-years-ajax" multiple="multiple" name="compatibility_year[]">
-                </select>
-            </div>
-        </div>
+        @include('admin.items.partials.compatibility')
 
         <div class="card card-flush py-4">
             <div class="card-body pt-2">
@@ -400,9 +383,9 @@
                         <!--begin::Card body-->
                         <div class="card-body pt-0">
                             <!--begin::Input group-->
-                            <!-- <div class="mb-10 fv-row">                              
-                                    <label class="required form-label">SKU</label>            
-                                    <input type="text" name="sku" class="form-control mb-2" placeholder="SKU Number" value="011985001" />                                 
+                            <!-- <div class="mb-10 fv-row">
+                                    <label class="required form-label">SKU</label>
+                                    <input type="text" name="sku" class="form-control mb-2" placeholder="SKU Number" value="011985001" />
                                     <div class="text-muted fs-7">Enter the product SKU.</div>
                                 </div> -->
                             <!--end::Input group-->
@@ -726,6 +709,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 <script src="https://cdn.tiny.cloud/1/u692bc9bnhbjp96x7k5ix4vsf1fw6nvy9zawe31ommj61dxy/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
 
+<script src="{{ asset('assets/js/weband/compatability.js') }}"></script>
+
 <script>
     function colorFormSubmit() {
         const form = document.getElementById('color_form');
@@ -760,9 +745,6 @@
 
     $(document).ready(function() {
         var productsUrl = "{{ route('admin.getProducts.json') }}";
-        var modelsUrl = "{{ route('admin.getModels.json') }}";
-        var brandsUrl = "{{ route('admin.getBrands.json') }}";
-        var yearsUrl = "{{ route('admin.getYears.json') }}";
 
         $('.js-data-example-ajax').select2({
             ajax: {
@@ -791,94 +773,6 @@
             },
             placeholder: 'Изберете продукти',
             minimumInputLength: 3 // Минимален брой символи преди изпращане на заявка
-        });
-
-        $('.js-data-models-ajax').select2({
-            ajax: {
-                url: modelsUrl,
-                dataType: 'json',
-                delay: 100,
-                data: function(params) {
-                    return {
-                        q: params.term,
-                        brands: ($('.js-data-brands-ajax').val())
-                    };
-                },
-                processResults: function(data, params) {
-                    var results = $.map(data, function(obj) {
-                        return {
-                            id: obj.id,
-                            text: obj.name,
-                            hasYears: obj.has_years
-                        };
-                    });
-
-                    return {
-                        results: results,
-                    };
-                },
-                cache: true
-            },
-            placeholder: 'Изберете модел',
-            // minimumInputLength: 2
-        });
-        $('.js-data-brands-ajax').select2({
-            ajax: {
-                url: brandsUrl,
-                dataType: 'json',
-                delay: 100,
-                data: function(params) {
-                    return {
-                        q: params.term,
-                    };
-                },
-                processResults: function(data, params) {
-                    var results = $.map(data, function(obj) {
-                        return {
-                            id: obj.id,
-                            text: obj.name,
-                            hasModels: obj.has_models
-                        };
-                    });
-
-                    return {
-                        results: results,
-                    };
-                },
-                cache: true
-            },
-            placeholder: 'Изберете модел',
-            // minimumInputLength: 2
-        });
-
-
-        $('.js-data-years-ajax').select2({
-            ajax: {
-                url: yearsUrl,
-                dataType: 'json',
-                delay: 100,
-                data: function(params) {
-                    return {
-                        q: params.term,
-                        models: ($('.js-data-models-ajax').val())
-                    };
-                },
-                processResults: function(data, params) {
-                    var results = $.map(data, function(obj) {
-                        return {
-                            id: obj.id,
-                            text: obj.name
-                        };
-                    });
-
-                    return {
-                        results: results,
-                    };
-                },
-                cache: true
-            },
-            placeholder: 'Изберете модел',
-            // minimumInputLength: 2
         });
 
 
@@ -1000,7 +894,7 @@
             });
         });
 
-        ////  First date 
+        ////  First date
         $("#kt_daterangepicker_1").daterangepicker({
             singleDatePicker: true,
             autoUpdateInput: false,
