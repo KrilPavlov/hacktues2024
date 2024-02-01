@@ -195,7 +195,7 @@
 @endsection
 
 @push('scripts')
-<script src="https://cdn.tiny.cloud/1/u692bc9bnhbjp96x7k5ix4vsf1fw6nvy9zawe31ommj61dxy/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+<script src="https://cdn.tiny.cloud/1/wodw78xcspozqgnv188p3ojcgvx7otj3s35gq3wpb54h37dh/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
 <script>
     let input1 = document.querySelector("#tags-input");
     new Tagify(input1);

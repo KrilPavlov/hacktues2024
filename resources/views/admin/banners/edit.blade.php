@@ -88,7 +88,7 @@
 @endsection
 
 @push('scripts')
-    <script src="https://cdn.tiny.cloud/1/un08sxees1viyt27r8wtpxzlf40m2uyt1iq5hjthh9wefdva/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="https://cdn.tiny.cloud/1/wodw78xcspozqgnv188p3ojcgvx7otj3s35gq3wpb54h37dh/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script>
         $('document').ready(function () {
             tinymce.init({
