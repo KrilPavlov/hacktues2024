@@ -19,6 +19,7 @@ class AssignWarehouseStatuses extends Seeder
         foreach ($items as $item) {
             $item->warehouse_1_status = $item->station;
             $item->warehouse_9_status = $item->station;
+            $item->warehouse_plovdiv_status = $item->station;
             $items->save();
         }
     }

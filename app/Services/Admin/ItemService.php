@@ -36,6 +36,7 @@ class ItemService
         $item->label = $this->getLabel($data, $item);
         $item->text = $data['short_text'];
         $item->description = $data['description'];
+        $item->description_b2b = $data['description_b2b'];
         $item->guaranty = $data['guaranty'];
         $item->price = $data['price'];
         $item->value = $data['b2b_price'];
@@ -85,6 +86,7 @@ class ItemService
         $item->label = $this->getLabel($data, $item);
         $item->text = $data['short_text'];
         $item->description = $data['description'];
+        $item->description_b2b = $data['description_b2b'];
         $item->guaranty = $data['guaranty'];
         $item->price = $data['price'];
         $item->value = $data['b2b_price'];
@@ -125,7 +127,6 @@ class ItemService
         $item->warehouse_plovdiv_status = 0;
         foreach($warehouses as $warehouse){
             if(isset($data['warehouse-'.$warehouse->id])){
-                dd($warehouse->name);
                 switch($warehouse->id){
                     case 1:
                         $item->warehouse_1_status = 1;

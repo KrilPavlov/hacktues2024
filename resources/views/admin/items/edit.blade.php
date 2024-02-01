@@ -394,6 +394,27 @@
                             <!--begin::Card header-->
                             <div class="card-header">
                                 <div class="card-title">
+                                    <h2>B2b описание</h2>
+                                </div>
+                            </div>
+                            <div class="card-body pt-0">
+                                <!--begin::Label-->
+                                <label class="form-label">B2b описание на продукта</label>
+                                <!--end::Label-->
+                                <!--begin::Editor-->
+                                <textarea name="description_b2b" class="form-control wysiwyg">{{ $item->description_b2b }}</textarea>
+                                <!--end::Editor-->
+                                <!--begin::Description-->
+                                <div class="text-muted fs-7">Тук опишете продукта.</div>
+                                <!--end::Description-->
+                            </div>
+
+                            <!--begin::Card body-->
+                        </div>
+                        <div class="card card-flush py-4">
+                            <!--begin::Card header-->
+                            <div class="card-header">
+                                <div class="card-title">
                                     <h2>Складова наличност</h2>
                                 </div>
                             </div>
@@ -423,7 +444,7 @@
                                     <div class="d-flex gap-10">
                                         <input type="text" class="form-control mb-2" disabled value="СКЛАД 1">
                                         <div class="form-check form-switch form-check-custom form-check-solid">
-                                            <input class="form-check-input" name="warehouse-1" type="checkbox"  {{($item->warehouse_1_status == 1)  ? selected : ''}}" id="flexSwitchDefault" />
+                                            <input class="form-check-input" name="warehouse-1" type="checkbox" {{($item->warehouse_1_status == 1)  ? 'checked' : ''}} id="flexSwitchDefault" />
                                             <label class="form-check-label" for="warehouse-1">
                                                 Статус
                                             </label>
@@ -432,7 +453,7 @@
                                     <div class="d-flex gap-10">
                                         <input type="text" class="form-control mb-2" disabled value="СКЛАД 9  СОФИЯ">
                                         <div class="form-check form-switch form-check-custom form-check-solid">
-                                            <input class="form-check-input" name="warehouse-2" type="checkbox"  {{($item->warehouse_9_status == 1)  ? selected : ''}}" id="flexSwitchDefault" />
+                                            <input class="form-check-input" name="warehouse-2" type="checkbox" {{($item->warehouse_9_status == 1)  ? 'checked' : ''}} id="flexSwitchDefault" />
                                             <label class="form-check-label" for="warehouse-2">
                                                 Статус
                                             </label>
@@ -441,7 +462,7 @@
                                     <div class="d-flex gap-10">
                                         <input type="text" class="form-control mb-2" disabled value="СКЛАД ПЛОВДИВ">
                                         <div class="form-check form-switch form-check-custom form-check-solid">
-                                            <input class="form-check-input" name="warehouse-3" type="checkbox" {{($item->warehouse_plovdiv_status == 1)  ? selected : ''}}" id="flexSwitchDefault" />
+                                            <input class="form-check-input" name="warehouse-3" type="checkbox" {{($item->warehouse_plovdiv_status == 1)  ? 'checked' : ''}} id="flexSwitchDefault" />
                                             <label class="form-check-label" for="warehouse-3">
                                                 Статус
                                             </label>

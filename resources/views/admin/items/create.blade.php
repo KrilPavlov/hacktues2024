@@ -376,6 +376,27 @@
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
+                                <h2>B2b описание</h2>
+                            </div>
+                        </div>
+                        <div class="card-body pt-0">
+                            <!--begin::Label-->
+                            <label class="form-label">B2b описание на продукта</label>
+                            <!--end::Label-->
+                            <!--begin::Editor-->
+                            <textarea name="description_b2b" class="form-control wysiwyg"></textarea>
+                            <!--end::Editor-->
+                            <!--begin::Description-->
+                            <div class="text-muted fs-7">Тук опишете продукта.</div>
+                            <!--end::Description-->
+                        </div>
+
+                        <!--begin::Card body-->
+                    </div>
+                    <div class="card card-flush py-4">
+                        <!--begin::Card header-->
+                        <div class="card-header">
+                            <div class="card-title">
                                 <h2>Складова наличност</h2>
                             </div>
                         </div>
@@ -402,12 +423,33 @@
                                 <label class=" form-label mb-5">Складoве</label>
                                 <!--end::Label-->
                                 <!--begin::Input-->
-                                @foreach($warehouses as $warehouse)
-                                <div class="d-flex gap-3">
-                                    <input type="text" class="form-control mb-2" disabled value="{{$warehouse->name}}">
-                                    <input type="number" name="warehouse[{{$warehouse->name}}]" class="form-control mb-2" placeholder="Количество" />
+                                <div class="d-flex gap-10">
+                                    <input type="text" class="form-control mb-2" disabled value="СКЛАД 1">
+                                    <div class="form-check form-switch form-check-custom form-check-solid">
+                                        <input class="form-check-input" name="warehouse-1" type="checkbox" id="flexSwitchDefault" />
+                                        <label class="form-check-label" for="warehouse-1">
+                                            Статус
+                                        </label>
+                                    </div>
                                 </div>
-                                @endforeach
+                                <div class="d-flex gap-10">
+                                    <input type="text" class="form-control mb-2" disabled value="СКЛАД 9  СОФИЯ">
+                                    <div class="form-check form-switch form-check-custom form-check-solid">
+                                        <input class="form-check-input" name="warehouse-2" type="checkbox" id="flexSwitchDefault" />
+                                        <label class="form-check-label" for="warehouse-2">
+                                            Статус
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-10">
+                                    <input type="text" class="form-control mb-2" disabled value="СКЛАД ПЛОВДИВ">
+                                    <div class="form-check form-switch form-check-custom form-check-solid">
+                                        <input class="form-check-input" name="warehouse-3" type="checkbox" id="flexSwitchDefault" />
+                                        <label class="form-check-label" for="warehouse-3">
+                                            Статус
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
