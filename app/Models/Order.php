@@ -451,37 +451,37 @@ class Order extends Model
 
     public function getShippingCity()
     {
-        return $this->shipping ? $this->shipping->city : null;
+        return ($this->shipping && $this->shipping->city) ? $this->shipping->city : null;
     }
 
     public function getBillingCity()
     {
-        return $this->billing ? $this->billing->city : null;
+        return ($this->billing && $this->billing->city) ? $this->billing->city : null;
     }
 
     public function getShippingAddress()
     {
-        return $this->shipping ? $this->shipping->address : null;
+        return ($this->shipping && $this->shipping->address) ? $this->shipping->address : null;
     }
 
     public function getBillingAddress()
     {
-        return $this->billing ? $this->billing->address : null;
+        return ($this->billing && $this->billing->address) ? $this->billing->address : null;
     }
 
     public function getShippingZip()
     {
-        return $this->shipping ? $this->shipping->zip : null;
+        return ($this->shipping && $this->shipping->zip) ? $this->shipping->zip : null;
     }
 
     public function getBillingZip()
     {
-        return $this->billing ? $this->billing->zip : null;
+        return ($this->billing && $this->billing->zip) ? $this->billing->zip : null;
     }
 
     public function getCompany()
     {
-        return $this->billing ? $this->billing->company : $this->user->name . ' ' . $this->user->surname;
+        return ($this->billing && $this->billing->company) ? $this->billing->company : $this->orderUser->name . ' ' . $this->orderUser->surname;
     }
 
     public function getCityInvoice()
@@ -501,22 +501,22 @@ class Order extends Model
 
     public function getName()
     {
-        return $this->user ? $this->user->name . ' ' . $this->user->surname : null;
+        return $this->orderUser ? $this->orderUser->name . ' ' . $this->orderUser->surname : null;
     }
 
     public function getOrderEmail()
     {
-        return $this->user ? $this->user->email : null;
+        return $this->orderUser ? $this->orderUser->email : null;
     }
 
     public function getOrderPhone()
     {
-        return $this->user ? $this->user->phone : null;
+        return $this->orderUser ? $this->orderUser->phone : null;
     }
 
     public function getCompanyVat()
     {
-        return $this->billing ? $this->billing->vat : null;
+        return ($this->billing && $this->billing->vat) ? $this->billing->vat : null;
     }
 
     public function getItemsForGensoft()

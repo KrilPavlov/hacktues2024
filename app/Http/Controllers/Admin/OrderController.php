@@ -770,6 +770,10 @@ class OrderController extends Controller
             return redirect()->back()->with('success', 'Успешно изпратено към GENSOFT');
         }
 
-        return redirect()->back()->with('error', 'Възникна грешка с изпращането към gensoft');
+        $message = 'Няма съобщение';
+        if (array_key_exists('Message', $response)) {
+            $message = $response['Message'];
+        }
+        return redirect()->back()->with('error', 'Възникна грешка с изпращането към gensoft: '.$message);
     }
 }
