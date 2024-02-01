@@ -20,6 +20,7 @@ class ItemService
         $item->description = $data['description'];
 
         $item->price = $data['price'];
+        $item->value = $data['b2b_price'];
         $item->promo = $data['promo'];
         $item->fdate = $data['fdate'];
         $item->tdate = $data['tdate'];
