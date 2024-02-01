@@ -12,6 +12,7 @@ use App\Models\ItemRelated;
 use App\Models\ItemType;
 use App\Models\ItemVariationType;
 use App\Models\Seo;
+use App\Models\Warehouse;
 use DateTime;
 
 class ItemService
@@ -37,9 +38,9 @@ class ItemService
         $item->description = $data['description'];
         $item->guaranty = $data['guaranty'];
         $item->price = $data['price'];
+        $item->value = $data['b2b_price'];
         $item->promo = $data['promo'];
         $item->delivery = $data['weight'];
-        $item->warehouse = serialize($data['warehouse']);
         $item->promo = $data['promo'];
         $item->admin_note = $data['admin_note'];
         if (isset($data['fdate']) && $data['promo']) {
@@ -56,6 +57,8 @@ class ItemService
         }
         $item->new = now()->getTimestamp();
         $item->save();
+
+        $this->setWarehouseStatus($data, $item);
         $this->setMarketplace($data, $item);
         $this->setSeo($data, $item);
         $this->setCategories($data, $item);
@@ -84,10 +87,10 @@ class ItemService
         $item->description = $data['description'];
         $item->guaranty = $data['guaranty'];
         $item->price = $data['price'];
+        $item->value = $data['b2b_price'];
         $item->promo = $data['promo'];
         $item->sale = $data['b2b_promo'];
         $item->delivery = $data['weight'];
-        $item->warehouse = serialize($data['warehouse']);
 
         if (isset($data['fdate']) && $data['promo']) {
             $item->fdate = DateTime::createFromFormat('d.m.Y', $data['fdate'])->getTimestamp();
@@ -102,9 +105,9 @@ class ItemService
             $item->edate = DateTime::createFromFormat('d.m.Y', $data['edate'])->getTimestamp();
         }
         $item->up = now()->getTimestamp();
-        $item->warehouse = serialize($data['warehouse']);
         $item->save();
 
+        $this->setWarehouseStatus($data, $item);
         $this->setMarketplace($data, $item);
         $this->setSeo($data, $item);
         $this->setCategories($data, $item);
@@ -115,6 +118,31 @@ class ItemService
         return $item;
     }
 
+    private function setWarehouseStatus($data, $item){
+        $warehouses = Warehouse::all();
+        $item->warehouse_1_status = 0;
+        $item->warehouse_9_status = 0;
+        $item->warehouse_plovdiv_status = 0;
+        foreach($warehouses as $warehouse){
+            if(isset($data['warehouse-'.$warehouse->id])){
+                dd($warehouse->name);
+                switch($warehouse->id){
+                    case 1:
+                        $item->warehouse_1_status = 1;
+                        break;
+                    
+                    case 2:
+                        $item->warehouse_9_status = 1;
+                        break;
+
+                    case 3:
+                        $item->warehouse_plovdiv_status = 1;
+                        break;
+                }
+            }
+        }
+        $item->save();
+    }
     private function setCompatibleModels($item, $data)
     {
         $old_compatible = ItemCompatible::where('item', $item->id)->get();

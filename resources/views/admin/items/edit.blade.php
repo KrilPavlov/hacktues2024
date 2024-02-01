@@ -420,12 +420,33 @@
                                     <label class=" form-label mb-5">Складoве</label>
                                     <!--end::Label-->
                                     <!--begin::Input-->
-                                    @foreach($warehouses as $warehouse)
-                                    <div class="d-flex gap-3">
-                                        <input type="text" class="form-control mb-2" disabled value="{{$warehouse->name}}">
-                                        <input type="number" name="warehouse[{{$warehouse->name}}]" class="form-control mb-2" placeholder="Количество" value="{{$item_warehouses[$warehouse->name] ?? 0}}" />
+                                    <div class="d-flex gap-10">
+                                        <input type="text" class="form-control mb-2" disabled value="СКЛАД 1">
+                                        <div class="form-check form-switch form-check-custom form-check-solid">
+                                            <input class="form-check-input" name="warehouse-1" type="checkbox"  {{($item->warehouse_1_status == 1)  ? selected : ''}}" id="flexSwitchDefault" />
+                                            <label class="form-check-label" for="warehouse-1">
+                                                Статус
+                                            </label>
+                                        </div>
                                     </div>
-                                    @endforeach
+                                    <div class="d-flex gap-10">
+                                        <input type="text" class="form-control mb-2" disabled value="СКЛАД 9  СОФИЯ">
+                                        <div class="form-check form-switch form-check-custom form-check-solid">
+                                            <input class="form-check-input" name="warehouse-2" type="checkbox"  {{($item->warehouse_9_status == 1)  ? selected : ''}}" id="flexSwitchDefault" />
+                                            <label class="form-check-label" for="warehouse-2">
+                                                Статус
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-10">
+                                        <input type="text" class="form-control mb-2" disabled value="СКЛАД ПЛОВДИВ">
+                                        <div class="form-check form-switch form-check-custom form-check-solid">
+                                            <input class="form-check-input" name="warehouse-3" type="checkbox" {{($item->warehouse_plovdiv_status == 1)  ? selected : ''}}" id="flexSwitchDefault" />
+                                            <label class="form-check-label" for="warehouse-3">
+                                                Статус
+                                            </label>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -439,7 +460,7 @@
                                         <label class="required form-label">Цена</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="b2b_price" class="form-control mb-2" placeholder="Цена на продукта" value="{{ $item->price }}" />
+                                        <input type="text" name="b2b_price" class="form-control mb-2" placeholder="Цена на продукта" value="{{ $item->value }}" />
                                         <div class="text-muted fs-7 mb-10">Въведете цена в (лв.)</div>
 
                                         <!--end::Input-->
