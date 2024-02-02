@@ -58,6 +58,7 @@
             <h2 style="font-size:14px; color:#111111; text-decoration:none;  padding:0px; margin:0px;"> Тотал: <b>{{ number_format($order->amount, 2) }} лв.</b></h2>
         </td>
     </table>
+    
     <table width="100%" border="0" cellspacing="0" cellpadding="20px">
         <tr>
             <td width="55%">
@@ -104,8 +105,7 @@
                     </tr>
                 </table>
             </td>
-        </tr>
-        <tr><br /></tr>
+        </tr style="margin-bottom: 5px;">
     </table>
     <div class="separator border-5 my-10"></div>
 
@@ -122,24 +122,21 @@
         </tr>
     </table>
     @endforeach
-    <table width="100%" border="0" cellspacing="0" cellpadding="20px">
+    <table width="100%" border="0" cellspacing="0" cellpadding="20px" style="margin-top: 10px;">
         <tr>
             <td width="55%">
 
                 <table>
-
-                    <tr><br /></tr>
                     <tr>
                         <strong><span style="background-color: #CCCCCC; color: #FFFFFF; padding: 5px;">Съобщение: </span></strong>
                     </tr>
-                    <tr>
+                    <tr style="margin-bottom: 10px;">
                         @if($order->message)
                         <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:20px; padding:10px; margin:0px;">{{$order->message}}
                             @else
                             <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:20px; padding:10px; margin:0px;">/празно/
                                 @endif
                     </tr>
-                    <tr><br /></tr>
                     <tr>
                         <strong><span style="background-color: #CCCCCC; color: #FFFFFF; padding: 5px;">Бележки: </span></strong>
                     </tr>
