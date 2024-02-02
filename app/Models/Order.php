@@ -98,11 +98,11 @@ class Order extends Model
     {
         $file = $this->id . '.pdf';
 
-        if (Storage::disk('pdfs')->exists('order/' . $file)) {
-            Storage::disk('pdfs')->delete('order/' .$file);
+        if (Storage::disk('pdfs')->exists('pdfs/' . $file)) {
+            Storage::disk('pdfs')->delete('pdfs/' .$file);
         }
 
-        PDF::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $this->getDeliveryPrice()])->save(storage_path('app/order/' . $file));
+        PDF::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $this->getDeliveryPrice()])->save(storage_path('app/pdfs/' . $file));
 
         $this->file = $file;
         $this->save();
