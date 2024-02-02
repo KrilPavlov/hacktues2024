@@ -62,7 +62,7 @@
         </tr>
     </table> 
 
-    {{--<table width="100%" border="0" cellspacing="0" cellpadding="20px">
+    <table width="100%" border="0" cellspacing="0" cellpadding="20px">
         <tr>
             <td width="55%">
                 <table width="100%" border="0" cellspacing="0" cellpadding="20px">
@@ -125,7 +125,7 @@
         </tr>
     </table>
     @endforeach
-    <table width="100%" border="0" cellspacing="0" cellpadding="20px" style="margin-top: 10px;">
+    {{--<table width="100%" border="0" cellspacing="0" cellpadding="20px" style="margin-top: 10px;">
         <tr>
             <td width="55%">
 
