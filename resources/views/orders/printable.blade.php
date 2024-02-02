@@ -174,11 +174,10 @@
                         <td bgcolor="#CCCCCC" style="background-color:#CCCCCC; font-size:13px; color:#FFFFFF; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>{{ number_format($order->amount, 2) }} лв.</strong></td>
                     </tr>
                 </table>
-                --}}
             </td>
         </tr>
     </table>
-
+    --}}
 </body>
 
 </html>
