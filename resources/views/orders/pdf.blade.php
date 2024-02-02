@@ -10,7 +10,7 @@
     <tr>
         <td align="left" valign="top" colspan="2" style="font-size:14px; color:#000000; text-decoration:none; text-align:left; vertical-align:top; line-height:20px; padding:0px 0px 60px 50px; margin:0px;">
             <h1 style="width:245px; height:50px; display:block; text-align:left; padding:0px; margin:0px;">
-                <img src="{{ asset('images/maxauto.png') }}" width="245px" height="50px" border="0" alt="{{ config('app.name') }}" style="border:0px;" />
+                <img src="{{ public_path('images/maxauto.png') }}" width="245px" height="50px" border="0" alt="{{ config('app.name') }}" style="border:0px;" />
             </h1><br /><br /><br />
             Получател<br />
             <h2 style="font-size:24px; color:#111111; text-decoration:none; line-height:24px; padding:0px; margin:0px;">{{ $order->orderUser->name }} {{ $order->orderUser->surname }}</h2>
