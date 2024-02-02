@@ -129,7 +129,7 @@
         <tr>
             <td width="55%">
 
-                <table>
+                {{--<table>
                     <tr>
                         <strong><span style="background-color: #CCCCCC; color: #FFFFFF; padding: 5px;">Съобщение: </span></strong>
                     </tr>
@@ -151,6 +151,7 @@
                         @endif
                     </tr>
                 </table>
+                --}}
             </td>
             <td valign="top" style="padding:30px 0px 40px 50px; margin:0px;">
                 {{--<table width="100%" border="0" cellpadding="0" cellspacing="0">
