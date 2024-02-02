@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\B2bCart;
 use App\Models\DbCart;
 use App\Models\Item;
 use Gloudemans\Shoppingcart\Facades\Cart;
@@ -13,7 +14,21 @@ class CartController extends Controller
 {
     public function get()
     {
-        if (isB2b() && Cart::content()->count() == 0) {
+        if (isB2b()) {
+            // load from DB
+            if (B2bCart::where('user_id', Auth::id())->exists()) {
+                $cart = B2bCart::where('user_id', Auth::id())->first();
+            } else {
+                // Only the first time
+                $cart = new B2bCart;
+                $cart->user()->associate(Auth::user());
+                $cart->setContent([]);
+                $cart->save();
+            }
+
+            return $this->b2bCartResponse();
+        }
+        /*if (isB2b() && Cart::content()->count() == 0) {
             // load from DB
             if (DbCart::where('user', Auth::id())->exists()) {
                 $cart = DbCart::where('user', Auth::id())->first();
@@ -60,7 +75,7 @@ class CartController extends Controller
                     }
                 }
             }
-        }
+        }*/
 
         return $this->cartResponse();
     }
@@ -202,6 +217,25 @@ class CartController extends Controller
         return [
             'productsCount' => Cart::count(),
             'products' => Cart::content(),
+            'total' => $cartTotal,
+            'original_total' => priceFormat($originalTotal),
+            'tax' => $vat,
+            'weight' => $weight,
+            'addedProductName' => $productName,
+            'addedProductId' => $productId,
+            'addedProductPrice' => $productPrice,
+            'addedProductCategory' => $productCategory,
+            'free' => $free
+        ];
+    }
+
+    private function b2bCartResponse()
+    {
+        $cart = B2bCart::where('user_id', Auth::id())->first();
+
+        return [
+            'productsCount' => $cart->count(),
+            'products' => $cart->content(),
             'total' => $cartTotal,
             'original_total' => priceFormat($originalTotal),
             'tax' => $vat,
