@@ -1,6 +1,6 @@
-<!Doctype html>
+<!doctype html>
 <html lang="bg">
- 
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
@@ -125,9 +125,10 @@
         </tr>
     </table>
     @endforeach
-    {{-- <table>
+    {{--<table width="100%" border="0" cellspacing="0" cellpadding="20px" style="margin-top: 10px;">
         <tr>
-            <td>
+            <td width="55%">
+
                 <table>
                     <tr>
                         <strong><span style="background-color: #CCCCCC; color: #FFFFFF; padding: 5px;">Съобщение: </span></strong>
@@ -150,9 +151,8 @@
                         @endif
                     </tr>
                 </table>
-                
             </td>
-            <td valign="top" style="padding:30px 0px 40px 50px; margin:0px;">
+            <td align="right" valign="top" style="padding:30px 0px 40px 50px; margin:0px;">
                 <table width="100%" border="0" cellpadding="0" cellspacing="0">
                     <tr>
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">Обща сума:</td>
@@ -176,8 +176,8 @@
                 </table>
             </td>
         </tr>
-    </table>
-    --}}
+    </table>--}}
+
 </body>
 
 </html>
