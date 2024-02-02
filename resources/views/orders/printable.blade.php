@@ -69,7 +69,7 @@
                     <tr>
                         <strong><span style="background-color: #CCCCCC; color: #FFFFFF; padding: 5px;">Данни за доставка: </span></strong>
                     </tr>
-                    <tr> <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:20px; padding:10px; margin:0px;">{{$order->getOrderDeliveryDetails()}}</tr>
+                    <tr> <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:20px; padding:10px; margin:0px;">{{$order->getOrderDeliveryDetails()}}</span></tr>
 
                 </table>
             </td>
@@ -135,20 +135,20 @@
                     </tr>
                     <tr style="margin-bottom: 10px;">
                         @if($order->message)
-                        <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:20px; padding:10px; margin:0px;">{{$order->message}}
-                            @else
-                            <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:20px; padding:10px; margin:0px;">/празно/
-                                @endif
+                        <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:20px; padding:10px; margin:0px;">{{$order->message}}</span>
+                        @else
+                        <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:20px; padding:10px; margin:0px;">/празно/</span>
+                        @endif
                     </tr>
                     <tr>
                         <strong><span style="background-color: #CCCCCC; color: #FFFFFF; padding: 5px;">Бележки: </span></strong>
                     </tr>
                     <tr>
                         @if($order->admin_note)
-                        <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:20px; padding:10px; margin:0px;">{{$order->admin_note}}
-                            @else
-                            <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:20px; padding:10px; margin:0px;">/празно/
-                                @endif
+                        <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:20px; padding:10px; margin:0px;">{{$order->admin_note}}</span>
+                        @else
+                        <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:20px; padding:10px; margin:0px;">/празно/</span>
+                        @endif
                     </tr>
                 </table>
             </td>
@@ -176,7 +176,6 @@
                 </table>
             </td>
         </tr>
-
     </table>
 
 </body>
