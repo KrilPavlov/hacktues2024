@@ -102,7 +102,7 @@ class Order extends Model
             Storage::disk('pdfs')->delete('order/' .$file);
         }
 
-        PDF::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => 0])->save(storage_path('app/order/' . $file));
+        PDF::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $this->getDeliveryPrice()])->save(storage_path('app/order/' . $file));
 
         $this->file = $file;
         $this->save();
@@ -110,7 +110,7 @@ class Order extends Model
 
     public function getPdf()
     {
-        return Storage::disk('pdfs')->download('pdfs/'.$order->file);;
+        return Storage::disk('pdfs')->download('pdfs/'. $this->file);
     }
 
     public function getProductsTotal()
