@@ -39,7 +39,6 @@ class OrderWaybillController extends Controller
             $parcelId = $shipmentResponse['parcels'][0]['id'];
             $order->tracking = $parcelId;
             $order->delivery_price = $shipmentResponse['price']['total'];
-            //$order->waybill_info = $shipmentResponse;
             $order->save();
             $order->shipping->courier = 'speedy';
             $order->shipping->save();
@@ -47,7 +46,6 @@ class OrderWaybillController extends Controller
 
         } else if ($request->courier == 'econt') {
             $labelResponse = $this->generateEcontWaybill($request, $order);
-            // dd($labelResponse);
             if (array_key_exists('label', $labelResponse)) {
                 $order->tracking = $labelResponse['label']['shipmentNumber'];
                 $order->shipping->waybill = $labelResponse;
@@ -58,7 +56,6 @@ class OrderWaybillController extends Controller
                 $order->createEventByAdmin('Създаване на товарителница: <strong style="color:#ff00ff; text-decoration:none;">' . $labelResponse['label']['shipmentNumber'] . '</strong>');
 
             } else {
-                // return error
                 $errorMsg = '';
                 while (!empty($labelResponse)) {
                     if (array_key_exists('message', $labelResponse)) {
@@ -136,13 +133,11 @@ class OrderWaybillController extends Controller
 
     private function generateSpeedyWaybill($request, $order)
     {
-        // dd($request->all());
         $office_id = null;
         try {
             $unserializedData = unserialize($request->office);
             $office_id = $unserializedData['id'];
         } catch (Throwable $e) {
-            // Обработка на грешката при десериализация
             $office_id = $request->office;
         }
 

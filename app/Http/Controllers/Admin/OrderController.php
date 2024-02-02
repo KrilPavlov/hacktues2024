@@ -23,7 +23,9 @@ use App\Models\State;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Exp;
-
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\App;
+use PDF;
 class OrderController extends Controller
 {
     public function __construct()
@@ -293,6 +295,7 @@ class OrderController extends Controller
             $order->admin_discount = $request->admin_discount ? floatval($request->admin_discount) : 0;
         }
         $order->updateAmount();
+        $order->generatePdf($order->b2b_delivery_method);
         $order->save();
         return redirect()->route('admin.orders.show', $order)->with('success', 'Промените бяха запазени.');
     }
@@ -785,5 +788,16 @@ class OrderController extends Controller
         $order->locked_to = now()->addSeconds(6);
         $order->save();
         return response()->json(['success' => true]);
+    }
+
+    public function printOrderDocument(Order $order){
+        $file = $order->number . '.pdf';
+
+        if (Storage::disk('pdfs')->exists('order/' . $file)) {
+            Storage::disk('pdfs')->delete('order/' .$file);
+        }
+        return PDF::loadView('orders.printable', ['order' => $order, 'email' => '', 'deliveryPrice' => $order->getDeliveryPrice()])->stream(storage_path('app/order/' . $file));
+
+        // return PDF::loadView('orders.printable', ['order' => $order, 'email' => null, 'deliveryPrice' => $order->amount])->stream('order-'.$order->id.'.pdf');
     }
 }

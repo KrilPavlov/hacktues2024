@@ -174,7 +174,7 @@ Route::get('/garage', function () {
 })->name('garage');
 Route::get('/profil/porachki', [ProfileOrderController::class, 'index'])->name('profile.orders');
 Route::get('/profil/porachki/{order}', [ProfileOrderController::class, 'show'])->name('profile.orders.show');
-Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('profile.orders.pdf');
+Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('profile.orders.pdf'); 
 Route::get('/profil/porachki/{order}/stock_bill/', [ProfileOrderController::class, 'downloadStockBill'])->name('profile.orders.stock_bill');
 Route::get('/profil/porachki/{order}/invoice/', [ProfileOrderController::class, 'downloadInvoice'])->name('profile.orders.invoice');
 Route::get('/profil/porachki/{order:id}/edit-request/', [OrderEditRequestController::class, 'store'])->name('profile.order-edits.store');
@@ -330,6 +330,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('orders', AdminOrderController::class)->except('cancell', 'store');
 
     Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('orders.pdf');
+    Route::get('/profil/porachki/{order}/stock_bill/', [ProfileOrderController::class, 'downloadStockBill'])->name('profile.orders.stock_bill');
     Route::post('orders/add-discount/{order}', [AdminOrderController::class, 'addDiscount'])->name('orders.addDiscount');
     Route::get('products/get-colors/{item}', [AdminProductController::class, 'getProductVariations'])->name('products.colors');
     Route::get('products/get-sizes/{item}', [AdminProductController::class, 'getProductSizes'])->name('products.sizes');
@@ -346,7 +347,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('model-year', AdminModelYearController::class);
 
     Route::post('update-lock-time/{order}', [AdminOrderController::class, 'updateLockTime'])->name('update-lock-time');
-
+    Route::get('printOrderDocument/{order}', [AdminOrderController::class, 'printOrderDocument'])->name('print-order');
 
 });
 

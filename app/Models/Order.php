@@ -94,6 +94,19 @@ class Order extends Model
         $this->file = $file;
         $this->save();
     }
+    public function printOrderDocument()
+    {
+        $file = $this->id . '.pdf';
+
+        if (Storage::disk('pdfs')->exists('order/' . $file)) {
+            Storage::disk('pdfs')->delete('order/' .$file);
+        }
+
+        PDF::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => 0])->save(storage_path('app/order/' . $file));
+
+        $this->file = $file;
+        $this->save();
+    }
 
     public function getPdf()
     {
@@ -366,7 +379,7 @@ class Order extends Model
 
                 return "<a href='" . $link . "' target='_blank'>" . $this->tracking . "</a>";
             }
-            return  '<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#waybill_modal">Създай</button>';
+            return  '<a type="button" class="fw-bolder text-end" data-bs-toggle="modal" data-bs-target="#waybill_modal">Генерирай</a>';
         }
     }
 
@@ -440,6 +453,10 @@ class Order extends Model
         if ($this->shipping && $this->shipping->office) {
             return unserialize($this->shipping->office)['id'];
         }
+    }
+
+    public function getOrderedDateAndTime(){
+        return date('d.m.Y H:i', $this->date);
     }
 
     // Type 1 is %, type 2 is лв.
