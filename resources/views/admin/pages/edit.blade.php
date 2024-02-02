@@ -25,7 +25,7 @@
 </div>
 
 @push('scripts')
-<script src="https://cdn.tiny.cloud/1/wodw78xcspozqgnv188p3ojcgvx7otj3s35gq3wpb54h37dh/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+<script src="https://cdn.tiny.cloud/1/f7dhf0nnkoz4ojd2avzl3szvz6o4mgujvcx4bvt8ap9cbmt0/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
 <script>
     $(document).ready(function() {
         $(document).on('click', '.edit_modal_form_btn', function() {

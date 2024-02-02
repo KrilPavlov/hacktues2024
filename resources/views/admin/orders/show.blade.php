@@ -115,7 +115,7 @@
                                             </td>
                                             <td>
                                                 <div class="fw-bolder text-end">
-                                                    <a href="{{route('admin.orders.pdf', $order)}}">Изтегли</a>
+                                                    <a href="{{route('admin.orders.pdf', $order)}}" class="btn btn-primary btn-sm">Изтегли</a>
 
                                                 </div>
                                             </td>

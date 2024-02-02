@@ -772,6 +772,7 @@ class OrderController extends Controller
 
         if (array_key_exists('OrderID', $response)) {
             $order->gensoft = $response['OrderID'];
+            $order->status = 4;
             $order->save();
 
             return redirect()->back()->with('success', 'Успешно изпратено към GENSOFT');
@@ -792,10 +793,8 @@ class OrderController extends Controller
 
     public function printOrderDocument(Order $order){
         $file = $order->number . '.pdf';
-
-        if (Storage::disk('pdfs')->exists('order/' . $file)) {
-            Storage::disk('pdfs')->delete('order/' .$file);
-        }
+        $order->status = 5;
+        $order->save();
         return PDF::loadView('orders.printable', ['order' => $order, 'email' => '', 'deliveryPrice' => $order->getDeliveryPrice()])->stream(storage_path('app/order/' . $file));
 
         // return PDF::loadView('orders.printable', ['order' => $order, 'email' => null, 'deliveryPrice' => $order->amount])->stream('order-'.$order->id.'.pdf');
