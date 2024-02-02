@@ -12,7 +12,7 @@
         <img src="{{ public_path('images/maxauto.png') }}" width="245px" height="50px" border="0" alt="{{ config('app.name') }}" style="border:0px;" />
     </h1><br />
 
-    <table width="100%" border="0" cellspacing="0" cellpadding="20px">
+    {{-- <table width="100%" border="0" cellspacing="0" cellpadding="20px">
         <tr>
             <td>
                 Получател<br />
@@ -60,7 +60,7 @@
                 <h2 style="font-size:14px; color:#111111; text-decoration:none;  padding:0px; margin:0px;"> Тотал: <b>{{ number_format($order->amount, 2) }} лв.</b></h2>
             </td>
         </tr>
-    </table>
+    </table> --}}
 
     <table width="100%" border="0" cellspacing="0" cellpadding="20px">
         <tr>
