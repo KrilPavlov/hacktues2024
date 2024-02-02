@@ -13,52 +13,55 @@
     </h1><br />
 
     <table width="100%" border="0" cellspacing="0" cellpadding="20px">
-        <td width="55%" align="left" valign="top" colspan="2" style="font-size:14px; color:#000000; text-decoration:none; text-align:left; vertical-align:top; line-height:20px; padding:0px 0px 60px 50px; margin:0px;">
-            Получател<br />
-            <h2 style="font-size:18px; color:#111111; text-decoration:none; line-height:20px; padding:0px; margin:0px;">{{ $order->orderUser->name }} {{ $order->orderUser->surname }}</h2>
+        <tr>
+            <td width="55%" align="left" valign="top" colspan="2" style="font-size:14px; color:#000000; text-decoration:none; text-align:left; vertical-align:top; line-height:20px; padding:0px 0px 60px 50px; margin:0px;">
+                Получател<br />
+                <h2 style="font-size:18px; color:#111111; text-decoration:none; line-height:20px; padding:0px; margin:0px;">{{ $order->orderUser->name }} {{ $order->orderUser->surname }}</h2>
 
-            @if($order->billing->company)
-            <br /><strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ $order->billing->company }}</strong><br />
-            @endif
-            @if($order->billing->vat)
-            {{ $order->billing->vat }} <br>
-            @endif
+                @if($order->billing->company)
+                <br /><strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ $order->billing->company }}</strong><br />
+                @endif
+                @if($order->billing->vat)
+                {{ $order->billing->vat }} <br>
+                @endif
 
-            @if($order->billing->zip || $order->billing->city || $order->billing->state)
-            <br>
-            @if($order->billing->zip)
-            {{ $order->billing->zip }}&nbsp;
-            @endif
-            @if($order->billing->city)
-            {{ $order->billing->city }}
-            @endif
+                @if($order->billing->zip || $order->billing->city || $order->billing->state)
+                <br>
+                @if($order->billing->zip)
+                {{ $order->billing->zip }}&nbsp;
+                @endif
+                @if($order->billing->city)
+                {{ $order->billing->city }}
+                @endif
 
-            @if($order->billing->stateRelation)
-            , {{ $order->billing->stateRelation->name }}
-            @endif
-            @endif
+                @if($order->billing->stateRelation)
+                , {{ $order->billing->stateRelation->name }}
+                @endif
+                @endif
 
-            @if($order->billing->address)
-            <br>
-            {{ $order->billing->address }}
-            @endif
-            @if($order->orderUser->phone)
-            <br>
-            {{ $order->orderUser->phone }}
-            @endif
-            @if($order->orderUser->email)
-            <br>
-            {{ $order->orderUser->email }}
-            @endif
-        </td>
-        <td width="45%">
-            Поръчка: <br />
-            <h2 style="font-size:16px; color:#111111; text-decoration:none;  padding:0px; margin:0px;">{{ $order->number }}</h2><br />
-            <h4 style="font-size:14px; color:#111111; text-decoration:none;  padding:0px; margin:0px;">Дата: {{ strftime("%d.%m.%Y %H:%M", $order->date) }}</h4>
-            <h2 style="font-size:14px; color:#111111; text-decoration:none;  padding:0px; margin:0px;"> Тотал: <b>{{ number_format($order->amount, 2) }} лв.</b></h2>
-        </td>
+                @if($order->billing->address)
+                <br>
+                {{ $order->billing->address }}
+                @endif
+                @if($order->orderUser->phone)
+                <br>
+                {{ $order->orderUser->phone }}
+                @endif
+                @if($order->orderUser->email)
+                <br>
+                {{ $order->orderUser->email }}
+                @endif
+            </td>
+
+            <td width="45%">
+                Поръчка: <br />
+                <h2 style="font-size:16px; color:#111111; text-decoration:none;  padding:0px; margin:0px;">{{ $order->number }}</h2><br />
+                <h4 style="font-size:14px; color:#111111; text-decoration:none;  padding:0px; margin:0px;">Дата: {{ strftime("%d.%m.%Y %H:%M", $order->date) }}</h4>
+                <h2 style="font-size:14px; color:#111111; text-decoration:none;  padding:0px; margin:0px;"> Тотал: <b>{{ number_format($order->amount, 2) }} лв.</b></h2>
+            </td>
+        </tr>
     </table>
-    
+
     <table width="100%" border="0" cellspacing="0" cellpadding="20px">
         <tr>
             <td width="55%">
