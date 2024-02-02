@@ -125,9 +125,9 @@
         </tr>
     </table>
     @endforeach
-    <table width="100%" border="0" cellspacing="0" cellpadding="20px" style="margin-top: 10px;">
+    <table>
         <tr>
-            <td width="55%">
+            <td>
 
                 {{--<table>
                     <tr>
