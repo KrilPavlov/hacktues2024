@@ -795,7 +795,7 @@ class OrderController extends Controller
         $file = $order->number . '.pdf';
         $order->status = 5;
         $order->save();
-        return PDF::loadView('orders.printable', ['order' => $order, 'email' => '', 'deliveryPrice' => $order->getDeliveryPrice()])->stream(storage_path('app/order/' . $file));
+        return PDF::loadView('orders.printable', ['order' => $order, 'email' => '', 'deliveryPrice' => $order->getDeliveryPrice()])->stream($file);
 
         // return PDF::loadView('orders.printable', ['order' => $order, 'email' => null, 'deliveryPrice' => $order->amount])->stream('order-'.$order->id.'.pdf');
     }
