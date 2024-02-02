@@ -14,7 +14,7 @@
 
     <table width="100%" border="0" cellspacing="0" cellpadding="20px">
         <tr>
-            <td width="55%" align="left" valign="top" colspan="2" style="font-size:14px; color:#000000; text-decoration:none; text-align:left; vertical-align:top; line-height:20px; padding:0px 0px 60px 50px; margin:0px;">
+            <td>
                 Получател<br />
                 <h2 style="font-size:18px; color:#111111; text-decoration:none; line-height:20px; padding:0px; margin:0px;">{{ $order->orderUser->name }} {{ $order->orderUser->surname }}</h2>
 
@@ -116,12 +116,12 @@
     <h5 style="font-size:14px; color:#333333; text-decoration:none; font-weight:normal; text-transform:uppercase; padding:0px; margin:0px;">{{ $loop->iteration }}. {{ $orderItem->getItemName() }}</h5>
     <table width="100%" border="0" cellpadding="0" cellspacing="5px" align="left" valign="middle" style="font-size:13px; color:#000000; text-decoration:none; text-align:left; vertical-align:middle; line-height:20px; padding:0px; margin:0px;">
         <tr>
-            <td width="40%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:13px; color:#666666; text-decoration:none; text-align:left; vertical-align:middle; line-height:20px; padding:10px; margin:0px;">
+            <td width="40%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:13px; color:#666666; text-decoration:none; text-align:left; vertical-align:middle; line-height:14px; padding:10px; margin:0px;">
                 {{ $orderItem->itemRelation->code }} {!! $orderItem->getItemOptions() !!}
             </td>
-            <td width="15%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:13px; color:#666666; text-decoration:none; text-align:center; vertical-align:middle; line-height:20px; padding:10px; margin:0px;">{{ number_format($orderItem->price, 2) }} лв.</td>
-            <td width="7%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:13px; color:#666666; text-decoration:none; text-align:center; vertical-align:middle; line-height:20px; padding:10px; margin:0px;">{{ $orderItem->quantity }}</td>
-            <td width="20%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:13px; color:#666666; text-decoration:none; text-align:center; vertical-align:middle; line-height:20px; padding:10px; margin:0px;"><strong>{{ $orderItem->getTotalPrice() }} лв.</strong></td>
+            <td width="15%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:13px; color:#666666; text-decoration:none; text-align:center; vertical-align:middle; line-height:14px; padding:10px; margin:0px;">{{ number_format($orderItem->price, 2) }} лв.</td>
+            <td width="7%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:13px; color:#666666; text-decoration:none; text-align:center; vertical-align:middle; line-height:14px; padding:10px; margin:0px;">{{ $orderItem->quantity }}</td>
+            <td width="20%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:13px; color:#666666; text-decoration:none; text-align:center; vertical-align:middle; line-height:14px; padding:10px; margin:0px;"><strong>{{ $orderItem->getTotalPrice() }} лв.</strong></td>
         </tr>
     </table>
     @endforeach

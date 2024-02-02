@@ -792,10 +792,12 @@ class OrderController extends Controller
     }
 
     public function printOrderDocument(Order $order){
-        $file = $order->number . '.pdf';
-        $order->status = 5;
-        $order->save();
-        return PDF::loadView('orders.printable', ['order' => $order, 'email' => '', 'deliveryPrice' => $order->getDeliveryPrice()])->stream($file);
+        $order->printOrderDocument();
+        return Storage::disk('pdfs')->download('order/'.$order->file);;
+        // $file = $order->number . '.pdf';
+        // $order->status = 5;
+        // $order->save();
+        // return PDF::loadView('orders.printable', ['order' => $order, 'email' => '', 'deliveryPrice' => $order->getDeliveryPrice()])->stream($file);
 
         // return PDF::loadView('orders.printable', ['order' => $order, 'email' => null, 'deliveryPrice' => $order->amount])->stream('order-'.$order->id.'.pdf');
     }
