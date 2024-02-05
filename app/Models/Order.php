@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\Settings;
+use Barryvdh\DomPDF\Facade\Pdf as FacadePdf;
 use PDF;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +11,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
-
+use Knp\Snappy\Pdf as SnappyPdf;
 
 class Order extends Model
 {
@@ -96,16 +97,20 @@ class Order extends Model
     }
     public function printOrderDocument()
     {
-        $file = $this->id . '.pdf';
+        $file = $this->number . '.pdf';
 
-        if (Storage::disk('pdfs')->exists('pdfs/' . $file)) {
-            Storage::disk('pdfs')->delete('pdfs/' .$file);
-        }
+        // if (Storage::disk('pdfs')->exists('orders/' . $file)) {
+        //     Storage::disk('pdfs')->delete('orders/' . $file);
+        // }
 
-        PDF::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $this->getDeliveryPrice()])->save(storage_path('app/pdfs/' . $file));
+        return FacadePdf::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $this->getDeliveryPrice()])->stream( $file);
 
-        $this->file = $file;
-        $this->save();
+        // $this->file = $file;
+        // $this->save();
+    }
+
+    public function getOrderDocument(){
+        return Storage::disk('pdfs')->download('orders/'. $this->number . '.pdf');
     }
 
     public function getPdf()

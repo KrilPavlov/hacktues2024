@@ -792,8 +792,8 @@ class OrderController extends Controller
     }
 
     public function printOrderDocument(Order $order){
-        $order->getDeliveryPrice();
-        return Storage::disk('pdfs')->download('pdfs/'. $order->file);
+        return $order->printOrderDocument();
+        $order->getOrderDocument();
         // $file = $order->number . '.pdf';
         // $order->status = 5;
         // $order->save();
