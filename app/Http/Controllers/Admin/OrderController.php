@@ -26,6 +26,7 @@ use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Exp;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\App;
 use PDF;
+
 class OrderController extends Controller
 {
     public function __construct()
@@ -162,14 +163,14 @@ class OrderController extends Controller
 
     public function edit(Order $order)
     {
-        if($order->canEdit()){
-        $states = State::all();
-        $quantity = $order->itemsRelation()->count();
-        $delivery_method = $order->getDeliveryMethodKeyAndName()['key'] ?? null;
-        $order->locked_to = now()->addSeconds(6);
-        $order->locked_by = Auth::id();
-        $order->save();
-        return view('admin.orders.edit', compact('order', 'states', 'quantity', 'delivery_method'));
+        if ($order->canEdit()) {
+            $states = State::all();
+            $quantity = $order->itemsRelation()->count();
+            $delivery_method = $order->getDeliveryMethodKeyAndName()['key'] ?? null;
+            $order->locked_to = now()->addSeconds(6);
+            $order->locked_by = Auth::id();
+            $order->save();
+            return view('admin.orders.edit', compact('order', 'states', 'quantity', 'delivery_method'));
         }
         $user = User::find($order->locked_by);
         $user_names = $user->name . " " . $user->surname;
@@ -782,23 +783,20 @@ class OrderController extends Controller
         if (array_key_exists('Message', $response)) {
             $message = $response['Message'];
         }
-        return redirect()->back()->with('error', 'Възникна грешка с изпращането към gensoft: '.$message);
+        return redirect()->back()->with('error', 'Възникна грешка с изпращането към gensoft: ' . $message);
     }
 
-    public function updateLockTime(Request $requet, Order $order){
+    public function updateLockTime(Request $requet, Order $order)
+    {
         $order->locked_to = now()->addSeconds(6);
         $order->save();
         return response()->json(['success' => true]);
     }
 
-    public function printOrderDocument(Order $order){
+    public function printOrderDocument(Order $order)
+    {
+        $order->status = 5;
+        $order->save();
         return $order->printOrderDocument();
-        $order->getOrderDocument();
-        // $file = $order->number . '.pdf';
-        // $order->status = 5;
-        // $order->save();
-        // return PDF::loadView('orders.printable', ['order' => $order, 'email' => '', 'deliveryPrice' => $order->getDeliveryPrice()])->stream($file);
-
-        // return PDF::loadView('orders.printable', ['order' => $order, 'email' => null, 'deliveryPrice' => $order->amount])->stream('order-'.$order->id.'.pdf');
     }
 }
