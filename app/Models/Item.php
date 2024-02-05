@@ -244,7 +244,17 @@ class Item extends Model
         if (filled($this->promo)) {
             $now = time();
             if (filled($this->fdate) || filled($this->tdate)) {
-                if ($now >= $this->fdate && $now <= $this->tdate) {
+                if(filled($this->fdate) && !filled($this->tdate)){
+                    if ($now >= $this->fdate) {
+                        return true;
+                    }
+                }
+                elseif(!filled($this->fdate) && filled($this->tdate)){
+                    if ($now <= $this->fdate) {
+                        return true;
+                    }
+                }
+                elseif($now >= $this->fdate && $now <= $this->tdate) {
                     return true;
                 }
             } else {
@@ -275,7 +285,6 @@ class Item extends Model
         if ($this->hasPromo()) {
             return priceFormat($this->promo);
         }
-
         return priceFormat($this->price);
     }
 

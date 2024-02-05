@@ -70,7 +70,7 @@ use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\BrandModelController as AdminBrandModelController;
 use App\Http\Controllers\Admin\ModelYearController as AdminModelYearController;
-
+use App\Http\Controllers\Admin\StatisticController as AdminStatisticController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -293,7 +293,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('categories', AdminCategoryController::class);
     Route::resource('category_types', AdminCategoryTypeController::class);
-    Route::delete('orders/cancell/{order}', [AdminOrderController::class, 'cancellOrder'])->name('orders.cancell');
+    // Route::delete('orders/cancell/{order}', [AdminOrderController::class, 'cancellOrder'])->name('orders.cancell');
     Route::delete('orders/remove-item/{item}', [AdminOrderController::class, 'removeItemFromOrder'])->name('orders.remove');
 
     Route::get('fast_orders/create_fast_order/{fast_order}', [AdminOrderController::class, 'createFromFastOrder'])->name('fast_orders.create');
@@ -348,6 +348,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::post('update-lock-time/{order}', [AdminOrderController::class, 'updateLockTime'])->name('update-lock-time');
     Route::get('printOrderDocument/{order}', [AdminOrderController::class, 'printOrderDocument'])->name('print-order');
+
+    Route::resource('statistics', AdminStatisticController::class);
+    Route::post('statistics/get-sells', [AdminStatisticController::class, 'getSells'])->name('getSellsData');
 
 });
 

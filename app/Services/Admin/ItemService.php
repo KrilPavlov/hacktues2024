@@ -120,18 +120,19 @@ class ItemService
         return $item;
     }
 
-    private function setWarehouseStatus($data, $item){
+    private function setWarehouseStatus($data, $item)
+    {
         $warehouses = Warehouse::all();
         $item->warehouse_1_status = 0;
         $item->warehouse_9_status = 0;
         $item->warehouse_plovdiv_status = 0;
-        foreach($warehouses as $warehouse){
-            if(isset($data['warehouse-'.$warehouse->id])){
-                switch($warehouse->id){
+        foreach ($warehouses as $warehouse) {
+            if (isset($data['warehouse-' . $warehouse->id])) {
+                switch ($warehouse->id) {
                     case 1:
                         $item->warehouse_1_status = 1;
                         break;
-                    
+
                     case 2:
                         $item->warehouse_9_status = 1;
                         break;
@@ -205,23 +206,28 @@ class ItemService
 
     private function setVariations(Item $item, $data)
     {
-        $old_variations = ItemType::where('item', $item->id)->get();
-        foreach ($old_variations as $variation) {
-            $variation->delete();
-        }
-
         if (isset($data['color_id'])) {
             foreach ($data['color_id'] as $i => $value) {
                 if ($data['color_id'][$i] && $data['color_code'][$i]) {
                     $color = null;
+                    $new_color = null;
                     if (is_numeric($data['color_id'][$i])) {
-                        $color = ItemVariationType::findorFail(intval($data['color_id'][$i]));
+                        $color = ItemVariationType::find(intval($data['color_id'][$i]));
+                        $new_color = new ItemType;
                     } else {
+                        $exist = ItemType::where('name', $data['color_id'][$i])
+                            ->where('item', $item->id)
+                            ->where('class', 1)->first();
+
+                        if ($exist) {
+                            $new_color = $exist;
+                        }
+                        else{
+                            $new_color = new ItemType;
+                        }
                         $color = ItemVariationType::where('name', $data['color_id'][$i])->first();
-                        // dd($data['color_id']);
                     }
                     if ($color) {
-                        $new_color = new ItemType;
                         $new_color->name = $color ? $color->name : $data['color_id'][$i];
                         $new_color->item = $item->id;
                         $new_color->class = 1;
@@ -239,7 +245,17 @@ class ItemService
         if ($size_quantity) {
             for ($i = 0; $i < $size_quantity; ++$i) {
                 if ($data['new_size_name'][$i]) {
-                    $new_size = new ItemType;
+                    $new_size = null;
+                    $exist = ItemType::where('name', $data['new_size_name'][$i])
+                        ->where('item', $item->id)
+                        ->where('class', 2)
+                        ->where('value', 'Размер')->first();
+                    if ($exist) {
+                        $new_size = $exist;
+                    }
+                    else{
+                        $new_size = new ItemType;
+                    }
                     $new_size->name = $data['new_size_name'][$i];
                     $new_size->item = $item->id;
                     $new_size->class = 2;
@@ -257,7 +273,17 @@ class ItemService
         if ($custom_quantity) {
             for ($i = 0; $i < $custom_quantity; ++$i) {
                 if ($data['custom_name'][$i]) {
-                    $custom = new ItemType;
+                    $custom = null;
+                    $exist = ItemType::where('name', $data['custom_name'][$i])
+                        ->where('item', $item->id)
+                        ->where('class', 2)->first();
+
+                    if ($exist) {
+                        $custom = $exist;
+                    }
+                    else{
+                        $custom = new ItemType;
+                    }
                     $custom->name = $data['custom_name'][$i];
                     $custom->item = $item->id;
                     $custom->class = 2;
@@ -270,7 +296,7 @@ class ItemService
                 }
             }
         }
-        if(!ItemType::where('item', $item->id)->get()->isEmpty()){
+        if (!ItemType::where('item', $item->id)->get()->isEmpty()) {
             $item->quantity = ItemType::where('item', $item->id)->sum('quantity');
         }
     }

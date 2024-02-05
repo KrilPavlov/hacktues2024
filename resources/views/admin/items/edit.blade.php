@@ -1208,12 +1208,14 @@
 
         $(document).on('click', '[data-repeater-delete=""]', function() {
             if (confirm('Сигурни ли сте, че искате да изтриете този елемент?')) {
+                var self = this;
+
                 $(this).closest('[data-repeater-item]').remove();
             }
         });
         $(document).on('click', '[data-delete]', function() {
-            var self = this;
             if (confirm('Сигурни ли сте, че искате да изтриете този елемент?')) {
+                var self = this;
                 var route = $(this).data('delete');
                 $.ajax({
                     url: route,

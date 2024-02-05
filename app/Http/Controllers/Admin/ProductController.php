@@ -203,7 +203,6 @@ class ProductController extends Controller
 
     public function update(Request $request, $item)
     {
-        // dd($request->all());
         $item = Item::withoutGlobalScopes()->where('url', $item)->first();
         $this->storeProductImages($item);
         $this->storeProductB2bImages($item);
@@ -265,7 +264,6 @@ class ProductController extends Controller
 
     public function storeColor(Request $request)
     {
-        //dd($request->all());
         $validator = Validator::make($request->all(), [
             'color_name' => 'required|string|unique:item_variation_types,name',
             'color_color' => 'required|unique:item_variation_types,value|regex:/^#[a-fA-F0-9]{6}$/',
@@ -320,8 +318,8 @@ class ProductController extends Controller
         ])->when($searchTerm, function ($query, $searchTerm) {
             return $query->where('name', 'like', "%$searchTerm%");
         })
-        ->orderBy('name')
-        ->get();
+            ->orderBy('name')
+            ->get();
 
         $processedBrands = $brands->map(function ($brand) {
 
@@ -408,8 +406,16 @@ class ProductController extends Controller
     public function deletevariations($variation)
     {
         $variation = ItemType::findOrFail($variation);
+        $item_id = null;
         if ($variation) {
+            $item_id = $variation->item;
             $variation->delete();
+            $item = Item::find($item_id);
+            if ($item) {
+                $item->quantity = ItemType::where('item', $item->id)->sum('quantity');
+                $item->save();
+                $item->setQuantityStatus();
+            }
             return response()->json(['success' => true]);
         }
         return response()->json(['success' => false]);
@@ -447,7 +453,6 @@ class ProductController extends Controller
 
     public function getProductVariations(Item $item)
     {
-        // dd($item);
         if ($item) {
             $colors = ItemType::where('item', $item->id)->where('class', 1)->where('quantity', '>', 0)->get();
             $result = $colors->map(function ($type) {

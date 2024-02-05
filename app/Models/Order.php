@@ -86,7 +86,7 @@ class Order extends Model
         $file = $this->id . '.pdf';
 
         if (Storage::disk('pdfs')->exists('pdfs/' . $file)) {
-            Storage::disk('pdfs')->delete('pdfs/' .$file);
+            Storage::disk('pdfs')->delete('pdfs/' . $file);
         }
 
         PDF::loadView('orders.pdf', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $deliveryPrice])->save(storage_path('app/pdfs/' . $file));
@@ -96,25 +96,13 @@ class Order extends Model
     }
     public function printOrderDocument()
     {
-        $file = $this->number . '.pdf';
-
-        // if (Storage::disk('pdfs')->exists('orders/' . $file)) {
-        //     Storage::disk('pdfs')->delete('orders/' . $file);
-        // }
-
-        return FacadePdf::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $this->getDeliveryPrice()])->stream( $file);
-
-        // $this->file = $file;
-        // $this->save();
-    }
-
-    public function getOrderDocument(){
-        return Storage::disk('pdfs')->download('orders/'. $this->number . '.pdf');
+        $file = $this->number;
+        return FacadePdf::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $this->getDeliveryPrice()])->stream($file);
     }
 
     public function getPdf()
     {
-        return Storage::disk('pdfs')->download('pdfs/'. $this->file);
+        return Storage::disk('pdfs')->download('pdfs/' . $this->file);
     }
 
     public function getProductsTotal()
@@ -248,16 +236,14 @@ class Order extends Model
             $result .= ' - '  . $this->shipping->city . ', ' . $this->shipping->zip . ', ' . $this->shipping->address;
         } else if ($this->shipping && $this->shipping->office) {
             $result .= ' - ' . $this->shipping->address;
-        }
-        else if ($this->deliveryRelation) {
+        } else if ($this->deliveryRelation) {
             if ($this->shipping->office) {
                 $result .= ' - ' . $this->shipping->address;
             } else {
                 $result .= ' - гр. ' . $this->shipping->city . ' ' . $this->shipping->zip . ', ' . $this->shipping->address;
             }
-        }
-        else if($this->shipping){
-            $result .= ' - '. $this->shipping->address;
+        } else if ($this->shipping) {
+            $result .= ' - ' . $this->shipping->address;
         }
         return $result;
     }
@@ -437,8 +423,8 @@ class Order extends Model
         $delivery = null;
         if ($this->b2b_delivery_method) {
             // if ($this->b2b_delivery_method == 1 || $this->b2b_delivery_method == 4) {
-                $delivery['key'] = $this->b2b_delivery_method;
-                $delivery['name'] = $this->getB2bDeliveryName();
+            $delivery['key'] = $this->b2b_delivery_method;
+            $delivery['name'] = $this->getB2bDeliveryName();
             // }
         } elseif ($this->shipping) {
             if ($this->shipping->office) {
@@ -459,13 +445,15 @@ class Order extends Model
         }
     }
 
-    public function getOrderedDateAndTime(){
+    public function getOrderedDateAndTime()
+    {
         return date('d.m.Y H:i', $this->date);
     }
 
     // Type 1 is %, type 2 is лв.
-    public function getAdminDiscount() {
-        if($this->admin_discount){
+    public function getAdminDiscount()
+    {
+        if ($this->admin_discount) {
             return $this->admin_discount;
         }
         return 0;
@@ -570,7 +558,8 @@ class Order extends Model
         return $items;
     }
 
-    public function canEdit(){
-        return $this->locked_to === null || $this->locked_to->isPast();// || (!$this->locked_to->isPast() && $this->locked_by == Auth::id());
+    public function canEdit()
+    {
+        return $this->locked_to === null || $this->locked_to->isPast() || (!$this->locked_to->isPast() && $this->locked_by == Auth::id());
     }
 }

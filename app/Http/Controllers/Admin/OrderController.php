@@ -210,7 +210,7 @@ class OrderController extends Controller
                 $order_item->item = $fast_order->item;
                 $order_item->type = $fast_order->options;
                 $order_item->quantity = $fast_order->quantity;
-                $order_item->price = $item->price + $extras = null;;
+                $order_item->price = $item->getFinalPrice() + $extras = null;;
                 $order_item->save();
                 $item->quantity = $item->types->sum('quantity');
                 $item->save();
@@ -243,7 +243,6 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
-        // dd($request->all());
         if ($request->delivery_price == 0) {
             return back()->with('error', 'Има грешка при пресмятане на доставката!');
         }
@@ -529,12 +528,11 @@ class OrderController extends Controller
                 $order_item->order = $order->id;
                 $order_item->item = $item->id;
                 $order_item->quantity = 1;
-                $order_item->price = $item->price + $extras;
+                $order_item->price = $item->getFinalPrice() + $extras;
                 $order_item->type = serialize($item_types_keys);
                 $order_item->save();
             }
             $item->quantity = $item->types->sum('quantity');
-            // }
         } else {
             $order_item = OrderItem::where('order', $order->id)->where('item', $item->id)->first();
             if ($order_item) {
@@ -563,6 +561,8 @@ class OrderController extends Controller
         foreach ($types as $type) {
             if ($type) {
                 $item_type = ItemType::find($type);
+                if (!$item_type) {
+                }
                 if ($item_type->quantity < 1) {
                     return response()->json(['message' => 'Няма достатъчно наличност от ' . $item_type->name . '!']);
                 }
@@ -571,7 +571,6 @@ class OrderController extends Controller
     }
     public function removeItemFromOrder(Request $request, $item)
     {
-        // dd($request->all());
         $item = OrderItem::findOrFail($item);
         if ($item) {
 
@@ -580,9 +579,11 @@ class OrderController extends Controller
             if ($item->type) {
                 $item_types = unserialize($item->type);
                 foreach ($item_types as $item_type) {
-                    $item_type = ItemType::findOrFail($item_type);
-                    $item_type->quantity += $quantity;
-                    $item_type->save();
+                    $item_type = ItemType::find($item_type);
+                    if ($item_type) {
+                        $item_type->quantity += $quantity;
+                        $item_type->save();
+                    }
                 }
                 $item_related->quantity = $item_related->types->sum('quantity');
             } else {
@@ -592,7 +593,7 @@ class OrderController extends Controller
             $item_related->save();
             $item->delete();
             $order = Order::where('id', $item->order)->first();
-            // $order->updateAmount();
+            $order->updateAmount();
             $order->createEventByAdmin('Премахване на продукт');
             return response()->json(['success' => true,]);
         }
@@ -645,7 +646,6 @@ class OrderController extends Controller
 
     public function quantityUpdate(Request $request)
     {
-        // dd($request->all());
         $order = OrderItem::findOrFail($request->item_id);
         if ($order) {
             $item = $order->itemRelation;
@@ -654,7 +654,6 @@ class OrderController extends Controller
             if ($order->type) {
                 $item_types = unserialize($order->type);
                 foreach ($item_types as $item_type) {
-                    // dd($item_type);
                     $item_type = ItemType::findOrFail($item_type);
                     $all_available_quantity = $order->quantity + $item_type->quantity;
                     if ($all_available_quantity >= $request->qty) {
