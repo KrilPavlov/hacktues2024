@@ -85,7 +85,7 @@
                 </div>
 
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm001.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.orders.index'), 'active' => request()->is('admin/orders*')])
-                Поръчки @if($new_orders_count)<span class="position-absolute top-1 start-15 translate-middle  badge badge-circle badge-danger">{{$new_orders_count}}</span>@endif
+                Поръчки @if($new_orders_count)<span class="position-absolute top-90 start-50 translate-middle  badge badge-circle badge-danger">{{$new_orders_count}}</span>@endif
                 @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm001.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.fast_orders.index'), 'active' => request()->is('admin/fast_orders*')])
                 Бързи поръчки
