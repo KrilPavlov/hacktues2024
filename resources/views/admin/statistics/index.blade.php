@@ -520,8 +520,6 @@
                 ],
                 firstDay: 1 // Първият ден от седмицата: 0 - неделя, 1 - понеделник
             },
-            startDate: moment().subtract(1, 'months').startOf('day'),
-            endDate: moment().endOf('day')
         });
 
         $("#kt_daterangepicker_1").on('apply.daterangepicker', function(ev, picker) {
