@@ -349,8 +349,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('update-lock-time/{order}', [AdminOrderController::class, 'updateLockTime'])->name('update-lock-time');
     Route::get('printOrderDocument/{order}', [AdminOrderController::class, 'printOrderDocument'])->name('print-order');
 
-    Route::resource('statistics', AdminStatisticController::class);
     Route::post('statistics/get-sells', [AdminStatisticController::class, 'getSells'])->name('getSellsData');
+    Route::post('statistics/old-vs-new', [AdminStatisticController::class, 'oldVsNewUsers'])->name('old_vs_new_users');
+    Route::post('statistics/setDates', [AdminStatisticController::class, 'setDates'])->name('statistics.setDates');
+    Route::resource('statistics', AdminStatisticController::class);
 
 });
 
@@ -424,7 +426,9 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/pages/datatble', [AdminPageController::class, 'getDatatable'])->name('pages.datatable');
     Route::post('/faqs/datatble', [AdminFaqController::class, 'getDatatable'])->name('faqs.datatable');
     Route::post('/brand-model/datatble', [AdminBrandModelController::class, 'getDatatable'])->name('brand-model.datatable');
-    Route::post('/model-year/datatble', [AdminModelYearController::class, 'getDatatable'])->name('model-year.datatable');
+    Route::post('/model-year/datatable', [AdminModelYearController::class, 'getDatatable'])->name('model-year.datatable');
+    Route::post('/statistics/datatable/top-products', [AdminStatisticController::class, 'getTopProductsDatatable'])->name('statistics.top_products');
+    Route::post('/statistics/datatable/top-locations', [AdminStatisticController::class, 'getTopLocations'])->name('statistics.top_locations');
 
 
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');

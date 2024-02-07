@@ -454,14 +454,25 @@
                                                 <td>
                                                     <div class="d-flex align-items-center">
                                                         <!--begin::Thumbnail-->
-                                                        <a href="{{route('items.show', $item->itemAdminRelation()->url)}}" class="symbol symbol-50px">
-                                                            <span class="symbol-label" style="background-image:url({{$item->getImagePath('Small')}});"></span>
-                                                        </a>
+                                                        <div>
+                                                            <a href="{{route('items.show', $item->itemAdminRelation()->url)}}" class="symbol symbol-50px">
+                                                                <span class="symbol-label" style="background-image:url({{$item->getImagePath('Small')}});"></span>
+                                                            </a>
+                                                        </div>
                                                         <!--end::Thumbnail-->
                                                         <!--begin::Title-->
-                                                        <div class="ms-5">
-                                                            <a href="{{route('items.show', $item->itemAdminRelation()->url)}}" class="fw-bolder text-gray-600 text-hover-primary">{{$item->getItemName()}}</a>
-                                                            <div class="fs-7 text-muted">Категория: {{$item->itemAdminRelation()->getCategoryNames()}}</div>
+                                                        <div>
+                                                            <div class="ms-5">
+                                                                <a href="{{route('items.show', $item->itemAdminRelation()->url)}}" class="fw-bolder text-gray-600 text-hover-primary">{{$item->getItemName()}}</a>
+                                                                <div class="fs-7 text-muted">Категория: {{$item->itemAdminRelation()->getCategoryNames()}}</div>
+                                                            </div>
+                                                            @if($item->itemAdminRelation()->itemTypes)
+                                                            <div class="ms-5">
+                                                                @foreach($item->itemAdminRelation()->itemTypes as $item_type)
+                                                                <div class="text-muted fs-7"> {{$item_type->class == 1 ? 'Цвят' : $item_type->value}} : {{$item_type->name}} </div>
+                                                                @endforeach
+                                                            </div>
+                                                            @endif
                                                         </div>
                                                         <!--end::Title-->
                                                     </div>

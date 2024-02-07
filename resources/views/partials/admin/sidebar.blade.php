@@ -32,15 +32,12 @@
                         <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" style="font-size: 16px;">Магазин</span>
                     </div>
                 </div>
-                <!-- @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm002.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.statistics.index'), 'active' => request()->is('admin/statistics*')])
-                Статистики
-                @endcomponent -->
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm002.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.statistics.index'), 'active' => request()->is('admin/statistics*')])
+                Анализ
+                @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm002.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.products.index'), 'active' => request()->is('admin/products*')])
                 Продукти
                 @endcomponent
-                <!-- @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/type-category.svg', 'svg-icon svg-icon-gray-600 svg-icon-2'), 'route' => route('admin.category_types.index'), 'active' => request()->is('admin/category_types*')]) -->
-                <!-- Тип категории -->
-                <!-- @endcomponent -->
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.categories.index'), 'active' => request()->is('admin/categories*')])
                 Категории
                 @endcomponent
@@ -88,7 +85,7 @@
                 </div>
 
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm001.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.orders.index'), 'active' => request()->is('admin/orders*')])
-                Поръчки
+                Поръчки @if($new_orders_count)<span class="position-absolute top-1 start-15 translate-middle  badge badge-circle badge-danger">{{$new_orders_count}}</span>@endif
                 @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm001.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.fast_orders.index'), 'active' => request()->is('admin/fast_orders*')])
                 Бързи поръчки

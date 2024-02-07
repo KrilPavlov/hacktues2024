@@ -43,7 +43,7 @@ class OrderController extends Controller
     {
         $states = State::all();
         $order = new Order;
-        $order->user = Auth::user()->id;
+        $order->user = 0;
         $order->number = $this->generateOrderNumber();
         $order->date = time();
         $order->quantity = 0;
@@ -163,6 +163,16 @@ class OrderController extends Controller
 
     public function edit(Order $order)
     {
+        if ($order && ($order->status == 2 || $order->status == 10)) {
+            switch ($order->status) {
+                case 2:
+                    return redirect()->back()->with('error', 'Поръчката вече е доставена. Не можете да я редактирате.');
+                    break;
+                case 10:
+                    return redirect()->back()->with('error', 'Поръчката вече е изпратена. Не можете да я редактирате.');
+                    break;
+            }
+        }
         if ($order->canEdit()) {
             $states = State::all();
             $quantity = $order->itemsRelation()->count();
@@ -183,7 +193,7 @@ class OrderController extends Controller
         if ($fast_order->count() > 0) {
             $states = State::all();
             $order = new Order;
-            $order->user = Auth::user()->id;
+            $order->user = 0;
             $order->number = $this->generateOrderNumber();
             $order->date = time();
             $order->amount = 0.00;
