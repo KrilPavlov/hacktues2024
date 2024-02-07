@@ -127,7 +127,7 @@
         <!--begin::Card header-->
         <div class="card-header d-flex justify-content-between align-items-center">
             <div class="card-title">
-                <h2>Топ продадени продукти</h2>
+                <h2>Топ продукти</h2>
             </div>
         </div>
         <!--end::Card header-->
