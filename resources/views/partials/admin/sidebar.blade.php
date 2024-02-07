@@ -32,7 +32,7 @@
                         <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" style="font-size: 16px;">Магазин</span>
                     </div>
                 </div>
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm002.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.statistics.index'), 'active' => request()->is('admin/statistics*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/graphs/gra003.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.statistics.index'), 'active' => request()->is('admin/statistics*')])
                 Анализ
                 @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm002.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.products.index'), 'active' => request()->is('admin/products*')])
