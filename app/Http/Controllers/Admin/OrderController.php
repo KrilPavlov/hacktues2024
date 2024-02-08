@@ -572,6 +572,7 @@ class OrderController extends Controller
             if ($type) {
                 $item_type = ItemType::find($type);
                 if (!$item_type) {
+                    return response()->json(['message' => 'Не е открита такава разновидност!']);
                 }
                 if ($item_type->quantity < 1) {
                     return response()->json(['message' => 'Няма достатъчно наличност от ' . $item_type->name . '!']);

@@ -118,7 +118,7 @@
                         @method("PUT")
                         @csrf
                         @include('admin.orders.partials.delivery')
-                        <div class="d-flex justify-content-end">
+                        <div class="d-flex justify-content-end mt-10">
                             <!--begin::Button-->
                             <a href="#" id="kt_ecommerce_edit_order_cancel" class="btn btn-light me-5">Откажи</a>
                             <!--end::Button-->
@@ -136,64 +136,17 @@
         <!--end::Post-->
     </div>
     <!--end::Content-->
+</div>
 
 
-
-    <div class="modal fade" tabindex="-1" id="invoice_form">
-        <div class="modal-dialog">
-            <form action="{{route('admin.addInvoice', $order)}}" method="POST">
-                @method('PUT')
-                @csrf
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Създаване/Редактиране на фактура</h5>
-
-                        <!--begin::Close-->
-                        <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
-                            <span class="svg-icon svg-icon-2x"></span>
-                        </div>
-                        <!--end::Close-->
-                    </div>
-
-                    <div class="modal-body mb-5">
-                        <div class="row mb-5">
-                            <div class="col">
-                                <label class="required form-label">Наименование на фирма</label>
-                                <input class="form-control" name="icompany" value="{{old('icompany') ?? ($order->billing ? $order->billing->company : '')}}" />
-                            </div>
-                            <div class="col">
-                                <label class="required form-label">ЕИК/ЗДДС</label>
-                                <input class="form-control" name="ivat" value="{{old('ivat') ?? ($order->billing ? $order->billing->vat : '')}}" />
-                            </div>
-                        </div>
-                        <div class="row mb-5">
-                            <div class="col">
-                                <label class="required form-label">Населено място</label>
-                                <input class="form-control" name="icity" value="{{old('icity') ?? ($order->billing ? $order->billing->city : '')}}" />
-                            </div>
-                            <div class="col">
-                                <label class="required form-label">Пощенски код</label>
-                                <input type='text' class="form-control" name="ipost_code" value="{{old('ipost_code') ?? ($order->billing ? $order->billing->zip : '')}}" />
-                            </div>
-                        </div>
-                        <label class="required form-label">Адрес</label>
-                        <input type='text' class="form-control" name="iaddress" value="{{old('icompany_address') ?? ($order->billing ? $order->billing->address : '')}}" />
-                    </div>
-
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Затвори</button>
-                        <button type="submit" class="btn btn-primary">Запази</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div class="modal fade" tabindex="-1" id="add_item_modal">
-        <div class="modal-dialog">
+<div class="modal fade" tabindex="-1" id="invoice_form">
+    <div class="modal-dialog">
+        <form action="{{route('admin.addInvoice', $order)}}" method="POST">
+            @method('PUT')
+            @csrf
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Изберете разновидност</h5>
+                    <h5 class="modal-title">Създаване/Редактиране на фактура</h5>
 
                     <!--begin::Close-->
                     <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
@@ -202,114 +155,162 @@
                     <!--end::Close-->
                 </div>
 
-                <div class="modal-body">
-                    <label class="form-label">Цвят</label>
-                    <select class="form-select mb-2 js-data-variations-color-ajax" id="item_variations_color">
-                    </select>
-                </div>
-                <div class="modal-body">
-                    <label class="form-label">Размер</label>
-                    <select class="form-select mb-2 js-data-variations-size-ajax" id="item_variations_size">
-                    </select>
-                </div>
-                <div class="modal-body">
-                    <label class="form-label">Друга разновидност</label>
-                    <select class="form-select mb-2 js-data-variations-custom-ajax" id="item_variations_custom">
-                    </select>
+                <div class="modal-body mb-5">
+                    <div class="row mb-5">
+                        <div class="col">
+                            <label class="required form-label">Наименование на фирма</label>
+                            <input class="form-control" name="icompany" value="{{old('icompany') ?? ($order->billing ? $order->billing->company : '')}}" />
+                        </div>
+                        <div class="col">
+                            <label class="required form-label">ЕИК/ЗДДС</label>
+                            <input class="form-control" name="ivat" value="{{old('ivat') ?? ($order->billing ? $order->billing->vat : '')}}" />
+                        </div>
+                    </div>
+                    <div class="row mb-5">
+                        <div class="col">
+                            <label class="required form-label">Населено място</label>
+                            <input class="form-control" name="icity" value="{{old('icity') ?? ($order->billing ? $order->billing->city : '')}}" />
+                        </div>
+                        <div class="col">
+                            <label class="required form-label">Пощенски код</label>
+                            <input type='text' class="form-control" name="ipost_code" value="{{old('ipost_code') ?? ($order->billing ? $order->billing->zip : '')}}" />
+                        </div>
+                    </div>
+                    <label class="required form-label">Адрес</label>
+                    <input type='text' class="form-control" name="iaddress" value="{{old('icompany_address') ?? ($order->billing ? $order->billing->address : '')}}" />
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
-                    <button type="button" class="btn btn-primary" id="submit_variation">Добави</button>
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Затвори</button>
+                    <button type="submit" class="btn btn-primary">Запази</button>
                 </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" tabindex="-1" id="add_item_modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Изберете разновидност</h5>
+
+                <!--begin::Close-->
+                <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                    <span class="svg-icon svg-icon-2x"></span>
+                </div>
+                <!--end::Close-->
+            </div>
+
+            <div class="modal-body">
+                <label class="form-label">Цвят</label>
+                <select class="form-select mb-2 js-data-variations-color-ajax" id="item_variations_color">
+                </select>
+            </div>
+            <div class="modal-body">
+                <label class="form-label">Размер</label>
+                <select class="form-select mb-2 js-data-variations-size-ajax" id="item_variations_size">
+                </select>
+            </div>
+            <div class="modal-body">
+                <label class="form-label">Друга разновидност</label>
+                <select class="form-select mb-2 js-data-variations-custom-ajax" id="item_variations_custom">
+                </select>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
+                <button type="button" class="btn btn-primary" id="submit_variation">Добави</button>
             </div>
         </div>
     </div>
+</div>
 
-    <div class="modal fade" tabindex="-1" id="add_discount_form">
-        <div class="modal-dialog">
-            <!-- <form action="{{route('admin.orders.addDiscount', $order)}}" method="POST">
+<div class="modal fade" tabindex="-1" id="add_discount_form">
+    <div class="modal-dialog">
+        <!-- <form action="{{route('admin.orders.addDiscount', $order)}}" method="POST">
                 @csrf
                 @method('POST') -->
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Добави отстъпка</h5>
-                    <!--begin::Close-->
-                    <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
-                        <span class="svg-icon svg-icon-2x"></span>
-                    </div>
-                    <!--end::Close-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Добави отстъпка</h5>
+                <!--begin::Close-->
+                <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                    <span class="svg-icon svg-icon-2x"></span>
                 </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col">
-                            <select class="form-select" aria-label="Тип отстъпка" name="discount_type" v-model="admin_discount_type">
-                                <option value="1">%</option>
-                                <option value="2">лв.</option>
-                            </select>
-                        </div>
-
-                        <div class="col">
-                            <input type="number" class="form-control" step="0.01" name="discount_value" placeholder="Въведете стойност" v-model="admin_discount_value">
-                        </div>
+                <!--end::Close-->
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col">
+                        <select class="form-select" aria-label="Тип отстъпка" name="discount_type" v-model="admin_discount_type">
+                            <option value="1">%</option>
+                            <option value="2">лв.</option>
+                        </select>
                     </div>
-                </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
-                    <button type="button" class="btn btn-primary" @click="storeDiscount" data-bs-dismiss="modal">Добави</button>
+                    <div class="col">
+                        <input type="number" class="form-control" step="0.01" name="discount_value" placeholder="Въведете стойност" v-model="admin_discount_value">
+                    </div>
                 </div>
             </div>
-            <!-- </form> -->
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
+                <button type="button" class="btn btn-primary" @click="storeDiscount" data-bs-dismiss="modal">Добави</button>
+            </div>
         </div>
+        <!-- </form> -->
     </div>
+</div>
 
-    @endsection
 
-    @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <script src="{{ asset('assets/js/weband/delivery.js') }}"></script>
+@endsection
 
-    <script>
-        function updateLockTime() {
-            $.ajax({
-                url: $('#lock_time_url').val(),
-                type: 'POST',
-                dataType: 'json',
-                success: function(response) {
-                    console.log('The editing was locked for 5 more sec.')
-                },
-                error: function(error) {
-                    
-                }
-            });
-        }
-        var intervalId = setInterval(updateLockTime, 5000);
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="{{ asset('assets/js/weband/delivery.js') }}"></script>
 
-        $(document).ready(function() {
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                }
-            });
+<script>
+    function updateLockTime() {
+        $.ajax({
+            url: $('#lock_time_url').val(),
+            type: 'POST',
+            dataType: 'json',
+            success: function(response) {
+                console.log('The editing was locked for 5 more sec.')
+            },
+            error: function(error) {
 
-            $('#kt_ecommerce_edit_order_cancel').on('click', function(e) {
-                e.preventDefault();
-                window.history.back();
-            });
+            }
         });
-    </script>
+    }
+    var intervalId = setInterval(updateLockTime, 5000);
 
-    @endpush
+    $(document).ready(function() {
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        $('#kt_ecommerce_edit_order_cancel').on('click', function(e) {
+            e.preventDefault();
+            window.history.back();
+        });
+    });
+</script>
+
+@endpush
 
 
-    <style>
-        .hidden {
-            display: none !important;
-        }
-    </style>
+<style>
+    .hidden {
+        display: none !important;
+    }
+</style>
 
-    </style>
+</style>

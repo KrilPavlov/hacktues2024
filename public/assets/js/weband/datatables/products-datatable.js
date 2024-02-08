@@ -41,10 +41,12 @@ $(document).ready(function () {
         "beforeSend": function beforeSend() {
           $('#loading_spinner').show(); // Показване на индикатора за зареждане преди изпращане на заявката
         },
+
         "complete": function complete() {
           $('#loading_spinner').hide(); // Скриване на индикатора за зареждане след приключване на заявката
         }
       },
+
       // Selecting rows with checkboxes
       select: {
         style: 'multi',

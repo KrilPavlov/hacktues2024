@@ -189,9 +189,11 @@ section.page article div {
     width: calc(33.3334% - 10px);
     margin: 0 0 0 15px;
   }
+
   section.page article p {
     margin: 15px 0 0;
   }
+
   section.page article img {
     margin: 0 0 15px;
   }
@@ -209,6 +211,7 @@ section.page article div {
     float: none;
     margin: 15px 0 0;
   }
+
   section.page article:first-of-type {
     margin: 0;
   }
@@ -346,6 +349,7 @@ section.contacts div.info strong {
   section.contacts div.info {
     display: none;
   }
+
   section.contacts div.social {
     float: none;
     text-align: center;
@@ -356,6 +360,7 @@ section.contacts div.info strong {
     font-size: 12px;
     line-height: 16px;
   }
+
   section.contacts div.social div.title {
     font-size: 24px;
     line-height: 28px;

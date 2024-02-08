@@ -69,16 +69,20 @@
                             <input type="text" id="tags-input" name="seo_keys" class="form-control mb-2" value="{{ old('seo_keys') ?? $seo->seok}}" />
                         </div>
                         <!--end::Input group-->
+                        <div class="separator my-10 mt-5 mb-0"></div>
                     </div>
                     <!--end::Card header-->
+
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary">Запази</button>
+                    </div>
                 </div>
 
             </div>
         </div>
+
     </div>
-    <div class="card-footer">
-        <button type="submit" class="btn btn-primary">Запази</button>
-    </div>
+
 </form>
 @endsection
 

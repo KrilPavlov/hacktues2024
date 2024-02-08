@@ -16,10 +16,6 @@ section.headline h1 {
   margin: 20px 0 0 0 !important;
 }
 
-<<<<<<< HEAD
-/*! CSS Used from: https://maxauto24.com/Styles/mobile.css */@media only screen and (max-width:1000px){a.item{width:-o-calc(25% - 9px);width:calc(25% - 9px);margin:0 0 24px 12px}a.item:nth-of-type(5n+1){clear:none;margin:0 0 24px 12px}a.item:nth-of-type(4n+1){clear:left;margin:0 0 24px}}@media only screen and (max-width:750px){a.item{width:-o-calc(33.3334% - 10px);width:calc(33.3334% - 10px);margin:0 0 30px 15px}a.item:nth-of-type(4n+1),a.item:nth-of-type(5n+1){clear:none;margin:0 0 30px 15px}a.item:nth-of-type(3n+1){clear:left;margin:0 0 30px}}@media only screen and (max-width:700px){a.item div.buy{display:block}}@media only screen and (max-width:600px){section.page{padding:15px 0}div.filters .show,div.filters .type{width:-o-calc(50% - 20px);width:calc(50% - 20px)}div.filters .order{width:-o-calc(100% - 20px);width:calc(100% - 20px);clear:left;float:none;padding:0 10px 10px}div.filters .order span.slct{max-width:none;display:block;float:none;padding:0;margin:0}div.filters a.button,div.filters strong{display:block}}@media only screen and (max-width:550px){a.item{width:-o-calc(50% - 8px);width:calc(50% - 8px);margin:0 0 20px 16px}a.item:nth-of-type(3n+1),a.item:nth-of-type(4n+1),a.item:nth-of-type(5n+1){clear:none;margin:0 0 20px 16px}a.item:nth-of-type(odd){clear:left;margin:0 0 20px}}@media only screen and (max-width:350px){a.item{width:auto;max-width:none;float:none;margin:0 0 15px}a.item:nth-of-type(3n+1),a.item:nth-of-type(4n+1),a.item:nth-of-type(5n+1),a.item:nth-of-type(odd){clear:none;margin:0 0 15px}}
-/*! CSS Used fontfaces */@font-face{font-family:OpenSansLight;src:url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSansLight.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSansLight.svg#open_sanslight) format("svg");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:BebasNeueBold;src:url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.eot);src:url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/BebasNeueBold.svg#bebas_neuebold) format("svg");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:OpenSansSemiBold;src:url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSansSemiBold.svg#open_sanssemibold) format("svg");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:OpenSansBold;src:url(https://maxauto24.com/Styles/Fonts/OpenSansBold.eot);src:url(https://maxauto24.com/Styles/Fonts/OpenSansBold.eot#iefix) format("embedded-opentype"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.woff2) format("woff2"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.woff) format("woff"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.ttf) format("truetype"),url(https://maxauto24.com/Styles/Fonts/OpenSansBold.svg#open_sansbold) format("svg");font-weight:400;font-style:normal;font-display:swap}a.button{display:inline-block;position:relative;background-color:var(--primary);font-family:OpenSansLight;font-size:12px;color:#fff;text-decoration:none;text-transform:uppercase;font-weight:400;font-style:normal;line-height:36px;padding:0 20px;margin:0;transition:all .3s ease-in-out}a.button:hover{background-color:var(--hovercolor);text-decoration:none}small{display:none;font-family:Gotham,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:11px;padding:10px 0}input,small{text-decoration:none;margin:0 0 15px}input{width:-o-calc(100% - 30px);width:calc(100% - 30px);height:38px;display:block;position:relative;background-color:#fff;border:none;font-family:OpenSansLight;font-size:12px;color:#666;font-weight:400;font-style:normal;text-transform:none;line-height:38px;padding:0 15px}input:disabled{color:#999}div.radio input[type=radio]:checked+label{border:none!important}[type=radio]:checked+label:before,[type=radio]:not(:checked)+label:before{display:none}[type=radio]:checked+label:after,[type=radio]:not(:checked)+label:after{left:.6rem;top:27%;background:#000!important}textarea{height:168px;display:block;position:relative;background-color:#e6e6e6!important;font-family:OpenSansLight;font-size:12px;color:#666;text-decoration:none;font-weight:400;font-style:normal;text-transform:none;line-height:16px;padding:15px;margin:0 0 15px!important}.slct,textarea{width:100%;border:none}.slct{height:38px;display:inline-block;overflow:hidden;background-color:#fff;background-image:url(https://maxauto24.com/Images/Icons/select.png);background-position:calc(100% - 10px) 50%;background-repeat:no-repeat;vertical-align:middle;padding:0;margin:0 0 15px}.slct select{width:-o-calc(100% - 20px);width:calc(100% - 20px);background:#e6e6e6!important;border:0;line-height:1;font-size:12px!important;color:#666;text-decoration:none;font-weight:400;font-style:normal;padding:13px 15px 25px;margin:0;border-radius:0;-webkit-appearance:none}.slct select option{color:#666;padding:0 10px}.slct select:disabled,.slct select:disabled option{color:#ccc}label{cursor:pointer}div.radio{position:relative;float:left;clear:both;overflow:hidden;margin:0 10px 15px 0;border-radius:50%}div.radio,div.radio label{width:24px;height:24px;padding:0}div.radio label{position:absolute;left:0;top:0;background-color:#fff;border:none;cursor:pointer}div.radio label:after{width:12px;height:12px;position:absolute;top:6px;left:6px;background-color:#424242;-ms-filter:progid:DXImageTransform.Microsoft.Alpha(Opacity=0);filter:alpha(opacity=0);opacity:0;content:"";border-radius:50%}div.radio label:hover:after{-ms-filter:progid:DXImageTransform.Microsoft.Alpha(Opacity=30);filter:alpha(opacity=30);opacity:.5}div.radio input[type=radio]:checked+label:after{-ms-filter:progid:DXImageTransform.Microsoft.Alpha(Opacity=100);filter:alpha(opacity=100);opacity:1}section.page div.h3{font-family:BebasNeueLight;font-size:38px;color:#000;line-height:42px;padding:0;margin:0}em.full{background-position:-252px 0!important}.slct,input,textarea{background-color:#e6e6e6}div.radio{display:inline-block;float:none;vertical-align:middle;margin:10px 10px 0 0}div.radio label{background-color:#e6e6e6}section.page div.h3{display:block;border-bottom:1px solid #ddd;font-family:OpenSans;font-size:21px;color:#444;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;line-height:24px;padding:0 0 15px;margin:0 0 30px}section.page input{max-width:680px}section.page a.button{width:120px;display:block;float:left;text-align:center;padding:0 10px;margin:0}section.page div.form{max-width:640px;display:none}section.page div.form .label{display:inline-block;line-height:24px;vertical-align:middle;margin:10px 15px 0 0;color:#666!important;font-size:12px!important}section.page article a.button{width:auto;text-transform:lowercase;line-height:18px;padding:0 10px 2px;margin:15px 10px 0 0}section.page article a.button.remove{background-color:#2e2e2e}section.page article a.button:hover{background-color:var(--primary);color:#fff}@media only screen and (max-width:1250px){section.page div.h3{font-size:20px;line-height:20px}}@media only screen and (max-width:1100px){section.page div.h3{font-size:19px;line-height:19px}}@media only screen and (max-width:1000px){section.page div.h3{font-size:18px;line-height:18px}}@media only screen and (max-width:950px){section.page div.h3{font-size:16px;line-height:16px}}@media only screen and (max-width:850px){section.page div.h3{font-size:24px;line-height:24px;padding:0 0 15px;margin:0 0 15px}section.page article{width:auto;float:none;margin:0}}@media only screen and (max-width:550px){section.page a.button{width:125px;float:none;margin:15px 0 0}}@media only screen and (max-width:450px){section.page div.h3{font-size:18px;line-height:18px}div.radio{margin:10px 4px 0 0}}@media only screen and (max-width:350px){div.radio{display:block;float:left;margin:10px 10px 0 0}section.page div.form .label{width:-o-calc(100% - 25px);width:calc(100% - 25px);display:block;margin:10px 0 0}}@media only screen and (max-width:750px){section.page div.h5{font-size:14px;line-height:18px}}@media only screen and (max-width:500px){section.page div.h5{font-size:12px;line-height:16px}}table tr td p{font-size:11px}table tr td strong{font-family:OpenSansSemiBold;color:#222;text-decoration:none;font-weight:400;padding:0;margin:0}table tr td.trc1,table tr td.trc4{color:#000;text-decoration:none}table tr td.trc4{font-weight:700}table tr td.trc5,table tr td.trc6{font-size:12px}table tr td a p{width:16px;height:16px;display:inline-block;background-image:url(https://maxauto24.com/Images/Icons/all.png);background-position:-265px -111px;background-repeat:no-repeat;vertical-align:middle;padding:0;margin:0 5px 0 0}@media only screen and (max-width:850px){table tr td.trc4,table tr th.trc4{display:none}}@media only screen and (max-width:750px){table tr td a p{margin:0}table tr td a em{display:none}table tr td.trc6,table tr th.trc6{width:20px}}@media only screen and (max-width:550px){table tr th{display:none}table tr td{width:auto;display:block;text-align:left}table tr td.trc1,table tr td.trc2{border-bottom:1px dotted #ccc}table tr td.trc4,table tr td.trc5,table tr th.trc4,table tr th.trc5,table tr th.trc6{display:none}table tr td.trc6{width:auto;background-color:#e9e9e9;border-bottom:1px solid #ccc}table tr td.trc6 a{width:100px;display:block}table tr td a p{margin:0 5px 0 0}table tr td a em{display:inline}}@media only screen and (max-width:450px){section.page div.h5{font-size:14px}table tr{display:block;margin:0 0 5px}table tr th{display:none}table tr td{display:block;text-align:left}}*{outline:none;padding:0;margin:0}.clear{clear:left}.cleall,.clear{height:0;display:block;font-size:0;line-height:0}.cleall{clear:both}img{max-width:100%;height:auto}hr,img{border:none}hr{height:1px;background-color:#ccc;color:#ccc;margin:30px 0}a{text-decoration:none;cursor:pointer}a,a:hover{color:var(--primary)}a:hover{text-decoration:underline}span.count{width:-o-calc(100% - 30px);width:calc(100% - 30px);max-width:1280px;display:block;position:relative;padding:0 15px;margin:0 auto}section.page em{color:#999}section.page strong{color:#2e2e2e}section.page div.h4{font-size:20px;line-height:24px;padding:0;margin:0 0 15px}section.page div.h5{display:block;font-family:OpenSansLight;font-size:16px;color:#000;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;line-height:20px;padding:0;margin:0 0 10px}table{border:1px solid #ccc;border-bottom:none;border-left:none;border-collapse:collapse;padding:0;margin:0}table tr{background-color:#fff}table tr th{background-color:#525252;border-collapse:collapse;font-family:Gotham,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:12px;color:#fff;font-weight:400;transition:all .2s ease-in-out}table tr td,table tr th{text-decoration:none;padding:5px 10px;margin:0}table tr td{border:1px solid #ccc;border-top:none;border-right:none;border-collapse:collapse;font-size:14px;color:#666}table tr:hover{background-color:#fff8e6}section.page.purchase tr a{display:flex!important;align-items:center;color:var(--primary)!important;font-size:14px!important}@media only screen and (max-width:900px){section.page{padding:30px 0}}@media only screen and (max-width:750px){section.page div.h4{font-size:18px;line-height:22px}section.page div.h5{font-size:14px;line-height:18px}}@media only screen and (max-width:600px){section.page{padding:15px 0}}@media only screen and (max-width:500px){section.page div.h4{font-size:16px;line-height:20px}section.page div.h5{font-size:12px;line-height:16px}}section.page div.h4{display:block;font-family:OpenSans;font-size:18px;color:#222;text-decoration:none;font-weight:400;font-style:normal;text-transform:uppercase;margin:30px 0 15px}section.page{font-size:14px}section.page table{margin:30px 0 0}section.page article{width:-o-calc(50% - 15px);width:calc(50% - 15px);position:relative;float:left;font-size:14px;text-align:left;padding:0;margin:0 0 0 30px}section.page article:nth-of-type(odd){clear:left;margin:0}section.page article strong{min-width:150px}section.page span.total{min-width:280px;display:block;float:right;text-align:left;padding:0;margin:15px 0 0;font-family:OpenSansLight!important;font-size:14px!important}section.page span.total strong{min-width:190px;display:inline-block;font-style:normal}table tr td.trci1 em{display:inline-block;color:#999;text-decoration:none;font-style:normal;margin:0 0 0 10px}table tr td.trci1 img{display:block;float:left;margin:0 10px 0 0}table tr td.trci1,table tr td.trci4{color:#000;text-decoration:none}table tr td a em{color:#999}table tr td a:hover,table tr td a em{text-decoration:none}table tr td a:hover em{color:#329ff1;text-decoration:none}@media only screen and (max-width:1250px){section.page div.h4{font-size:16px}}@media only screen and (max-width:1000px){section.page div.h4{font-size:14px}}@media only screen and (max-width:850px){section.page article{width:auto;float:none;margin:0}table tr td.trci2,table tr th.trci2{display:none}}@media only screen and (max-width:750px){table tr td a em{display:none}}@media only screen and (max-width:550px){table tr th{display:none}table tr td{width:auto;display:block;text-align:left}table tr td.trci1{color:#222;font-weight:700;border-bottom:1px dotted #ccc}table tr td.trci2,table tr th.trci2{display:none}table tr td a em{display:inline}}@media only screen and (max-width:450px){section.page div.h4{font-size:14px;line-height:14px}section.page div.h5{font-size:14px}table tr{display:block;margin:0 0 5px}table tr th{display:none}table tr td{display:block;text-align:left}}@media print{section.page{padding:0}}#add-address-form input{width:100%!important}#addresend{width:-webkit-fit-content;width:-moz-fit-content;width:fit-content}div.price .old-price{text-decoration:line-through;color:#111!important;font-family:OpenSansBold!important;display:block;font-size:2rem}div.price .new-price{color:var(--primary);font-size:2.5rem;font-family:OpenSansBold;line-height:1}div.price .saving-m{font-size:1.4rem!important;color:#505050!important;margin-bottom:1rem!important}@media only screen and (max-width:550px){div.price .saving-m{font-size:1.2rem!important}}div.price .saving-m span{font-size:1.4rem!important;color:#000!important;font-family:OpenSansBold!important}@media only screen and (max-width:550px){div.price .saving-m span{font-size:1.2rem!important;white-space:nowrap}}div.price .price{font-size:2.5rem!important;font-family:OpenSansBold!important;line-height:1;margin-bottom:3rem;display:block;color:#111}div.price .in-stock{color:#048645!important;font-family:OpenSansSemiBold!important;font-size:1.2rem!important;position:relative;margin-left:1.5rem;margin-bottom:2rem!important}div.price .in-stock:before{position:absolute;content:"";background-color:#048645;width:1.2rem;height:1.2rem;border-radius:100%;top:50%;left:-1.5rem;transform:translateY(-50%)}div.price .exhausted{color:#fc0!important;font-family:OpenSansSemiBold!important;font-size:1.2rem!important;position:relative;margin-left:1.5rem;margin-bottom:2rem!important}div.price .exhausted:before{position:absolute;content:"";background-color:#fc0;width:1.2rem;height:1.2rem;border-radius:100%;top:50%;left:-1.5rem;transform:translateY(-50%)}div.price .out-of-stock{color:#c50026!important;font-family:OpenSansSemiBold!important;font-size:1.2rem!important;position:relative;margin-left:1.5rem;margin-bottom:2rem!important}div.price .out-of-stock:before{position:absolute;content:"";background-color:#c50026;width:1.2rem;height:1.2rem;border-radius:100%;top:50%;left:-1.5rem;transform:translateY(-50%)}
-=======
 hr {
   height: 1px;
   background-color: #CCC;
@@ -197,6 +193,7 @@ section.page a.button {
     float: none;
     margin: 0;
   }
+
   section.page a.button {
     width: 100% !important;
     float: none;
@@ -1161,14 +1158,17 @@ div.filters .type a.list.select {
     width: calc(25% - 9px);
     margin: 0 0 24px 12px;
   }
+
   a.item:nth-of-type(5n + 1) {
     clear: none;
     margin: 0 0 24px 12px;
   }
+
   a.item:nth-of-type(4n + 1) {
     clear: left;
     margin: 0 0 24px;
   }
+
   a.item.list {
     margin: 25px 0 0;
   }
@@ -1179,14 +1179,17 @@ div.filters .type a.list.select {
     width: calc(33.3334% - 10px);
     margin: 0 0 30px 15px;
   }
+
   a.item:nth-of-type(5n + 1), a.item:nth-of-type(4n + 1) {
     clear: none;
     margin: 0 0 30px 15px;
   }
+
   a.item:nth-of-type(3n + 1) {
     clear: left;
     margin: 0 0 30px;
   }
+
   a.item.list {
     margin: 20px 0 0;
   }
@@ -1201,6 +1204,7 @@ div.filters .type a.list.select {
     width: -o-calc(50% - 20px);
     width: calc(50% - 20px);
   }
+
   div.filters .order {
     width: -o-calc(100% - 20px);
     width: calc(100% - 20px);
@@ -1210,6 +1214,7 @@ div.filters .type a.list.select {
     display: flex;
     flex-direction: column;
   }
+
   div.filters .order span.slct {
     max-width: none;
     display: block;
@@ -1217,19 +1222,23 @@ div.filters .type a.list.select {
     padding: 0;
     margin: 0;
   }
+
   div.filters a.button {
     display: block;
     color: #ffffff !important;
   }
+
   div.filters strong {
     display: block;
   }
+
   div.filters .content {
     height: 0;
     max-height: 0;
     overflow: hidden;
     transition: all 1s;
   }
+
   div.filters #content.content.active {
     height: auto !important;
     max-height: 100rem;
@@ -1242,14 +1251,17 @@ div.filters .type a.list.select {
     width: calc(50% - 8px);
     margin: 0 0 20px 16px;
   }
+
   a.item:nth-of-type(5n + 1), a.item:nth-of-type(4n + 1), a.item:nth-of-type(3n + 1) {
     clear: none;
     margin: 0 0 20px 16px;
   }
+
   a.item:nth-of-type(2n + 1) {
     clear: left;
     margin: 0 0 20px;
   }
+
   a.item.list div.img {
     width: auto;
     float: none;
@@ -1263,6 +1275,7 @@ div.filters .type a.list.select {
     float: none;
     margin: 0 0 15px;
   }
+
   a.item:nth-of-type(5n + 1), a.item:nth-of-type(4n + 1), a.item:nth-of-type(3n + 1), a.item:nth-of-type(2n + 1) {
     clear: none;
     margin: 0 0 15px;
@@ -1649,10 +1662,12 @@ a.item:hover {
     width: calc(25% - 9px);
     margin: 0 0 24px 12px;
   }
+
   a.item:nth-of-type(5n + 1) {
     clear: none;
     margin: 0 0 24px 12px;
   }
+
   a.item:nth-of-type(4n + 1) {
     clear: left;
     margin: 0 0 24px;
@@ -1669,10 +1684,12 @@ a.item:hover {
     width: calc(33.3334% - 10px);
     margin: 0 0 30px 15px;
   }
+
   a.item:nth-of-type(5n + 1), a.item:nth-of-type(4n + 1) {
     clear: none;
     margin: 0 0 30px 15px;
   }
+
   a.item:nth-of-type(3n + 1) {
     clear: left;
     margin: 0 0 30px;
@@ -1687,10 +1704,12 @@ a.item:hover {
   section.page {
     padding: 15px 0;
   }
+
   div.filters .show, div.filters .type {
     width: -o-calc(50% - 20px);
     width: calc(50% - 20px);
   }
+
   div.filters .order {
     width: -o-calc(100% - 20px);
     width: calc(100% - 20px);
@@ -1698,6 +1717,7 @@ a.item:hover {
     float: none;
     padding: 0 10px 10px;
   }
+
   div.filters .order span.slct {
     max-width: none;
     display: block;
@@ -1705,6 +1725,7 @@ a.item:hover {
     padding: 0;
     margin: 0;
   }
+
   div.filters strong, div.filters a.button {
     display: block;
   }
@@ -1715,10 +1736,12 @@ a.item:hover {
     width: calc(50% - 8px);
     margin: 0 0 20px 16px;
   }
+
   a.item:nth-of-type(5n + 1), a.item:nth-of-type(4n + 1), a.item:nth-of-type(3n + 1) {
     clear: none;
     margin: 0 0 20px 16px;
   }
+
   a.item:nth-of-type(2n + 1) {
     clear: left;
     margin: 0 0 20px;
@@ -1731,6 +1754,7 @@ a.item:hover {
     float: none;
     margin: 0 0 15px;
   }
+
   a.item:nth-of-type(5n + 1), a.item:nth-of-type(4n + 1), a.item:nth-of-type(3n + 1), a.item:nth-of-type(2n + 1) {
     clear: none;
     margin: 0 0 15px;
@@ -2172,6 +2196,7 @@ section.page article a.button:hover {
     padding: 0 0 15px;
     margin: 0 0 15px;
   }
+
   section.page article {
     width: auto;
     float: none;
@@ -2190,6 +2215,7 @@ section.page article a.button:hover {
     font-size: 18px;
     line-height: 18px;
   }
+
   div.radio {
     margin: 10px 4px 0 0;
   }
@@ -2200,6 +2226,7 @@ section.page article a.button:hover {
     float: left;
     margin: 10px 10px 0 0;
   }
+
   section.page div.form .label {
     width: -o-calc(100% - 25px);
     width: calc(100% - 25px);
@@ -2399,9 +2426,11 @@ table tr td a:hover em {
   table tr td a p {
     margin: 0;
   }
+
   table tr td a em {
     display: none;
   }
+
   table tr th.trc6, table tr td.trc6 {
     width: 20px;
   }
@@ -2410,29 +2439,36 @@ table tr td a:hover em {
   table tr th {
     display: none;
   }
+
   table tr td {
     width: auto;
     display: block;
     text-align: left;
   }
+
   table tr td.trc1, table tr td.trc2 {
     border-bottom: 1px dotted #ccc;
   }
+
   table tr th.trc4, table tr td.trc4, table tr th.trc5, table tr td.trc5, table tr th.trc6 {
     display: none;
   }
+
   table tr td.trc6 {
     width: auto;
     background-color: #E9E9E9;
     border-bottom: 1px solid #ccc;
   }
+
   table tr td.trc6 a {
     width: 100px;
     display: block;
   }
+
   table tr td a p {
     margin: 0 5px 0 0;
   }
+
   table tr td a em {
     display: inline;
   }
@@ -2441,13 +2477,16 @@ table tr td a:hover em {
   section.page div.h5 {
     font-size: 14px;
   }
+
   table tr {
     display: block;
     margin: 0 0 5px;
   }
+
   table tr th {
     display: none;
   }
+
   table tr td {
     display: block;
     text-align: left;
@@ -2605,6 +2644,7 @@ section.page.purchase tr a {
     font-size: 18px;
     line-height: 22px;
   }
+
   section.page div.h5 {
     font-size: 14px;
     line-height: 18px;
@@ -2620,6 +2660,7 @@ section.page.purchase tr a {
     font-size: 16px;
     line-height: 20px;
   }
+
   section.page div.h5 {
     font-size: 12px;
     line-height: 16px;
@@ -2731,6 +2772,7 @@ table tr td a:hover em {
     float: none;
     margin: 0;
   }
+
   table tr th.trci2, table tr td.trci2 {
     display: none;
   }
@@ -2744,21 +2786,26 @@ table tr td a:hover em {
   table tr th {
     display: none;
   }
+
   table tr td {
     width: auto;
     display: block;
     text-align: left;
   }
+
   table tr td.trci1 {
     color: #222;
     font-weight: 700;
   }
+
   table tr td.trci1 {
     border-bottom: 1px dotted #ccc;
   }
+
   table tr th.trci2, table tr td.trci2 {
     display: none;
   }
+
   table tr td a em {
     display: inline;
   }
@@ -2768,16 +2815,20 @@ table tr td a:hover em {
     font-size: 14px;
     line-height: 14px;
   }
+
   section.page div.h5 {
     font-size: 14px;
   }
+
   table tr {
     display: block;
     margin: 0 0 5px;
   }
+
   table tr th {
     display: none;
   }
+
   table tr td {
     display: block;
     text-align: left;
@@ -2828,6 +2879,7 @@ div.price .saving-m span {
 @media only screen and (max-width: 550px) {
   div.price .saving-m span {
     font-size: 1.2rem !important;
+    white-space: nowrap;
   }
 }
 div.price .price {
@@ -2895,4 +2947,3 @@ div.price .out-of-stock::before {
   left: -1.5rem;
   transform: translateY(-50%);
 }
->>>>>>> admin

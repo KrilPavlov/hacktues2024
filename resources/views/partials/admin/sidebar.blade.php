@@ -143,7 +143,7 @@
                         <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" style="font-size: 16px;">Съдържание</span>
                     </div>
                 </div>
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/files/fil001.svg', 'svg-icon svg-icon-2 svg-icon-secondary'), 'route' => route('admin.blog-posts.index'), 'active' => request()->is('admin/blogs*')])
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/files/fil001.svg', 'svg-icon svg-icon-2 svg-icon-secondary'), 'route' => route('admin.blog-posts.index'), 'active' => request()->is('admin/blog-post*')])
                 Блог
                 @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/files/fil003.svg', 'svg-icon svg-icon-2 svg-icon-muted'), 'route' => route('admin.pages.index'), 'active' => request()->is('admin/pages*')])

@@ -512,6 +512,7 @@ section.page a.button {
     font-size: 20px;
     line-height: 20px;
   }
+
   section.page div.h4 {
     font-size: 16px;
   }
@@ -521,11 +522,13 @@ section.page a.button {
     font-size: 19px;
     line-height: 19px;
   }
+
   section.page div.login, section.page div.sigin {
     width: -o-calc(38% - 10px);
     width: calc(38% - 10px);
     font-size: 12px;
   }
+
   section.page div.social {
     width: -o-calc(24% - 10px);
     width: calc(24% - 10px);
@@ -538,6 +541,7 @@ section.page a.button {
     font-size: 18px;
     line-height: 18px;
   }
+
   section.page div.h4 {
     font-size: 14px;
   }
@@ -547,6 +551,7 @@ section.page a.button {
     font-size: 16px;
     line-height: 16px;
   }
+
   section.page div.social a {
     font-size: 12px;
   }
@@ -556,6 +561,7 @@ section.page a.button {
     float: none;
     margin: 15px 0 0;
   }
+
   section.page div.login a.forgot-b2b {
     float: none;
     margin: 15px 0 0;
@@ -568,19 +574,23 @@ section.page a.button {
     padding: 0 0 15px;
     margin: 0 0 15px;
   }
+
   section.page div.login, section.page div.sigin {
     width: auto;
     float: none;
     margin: 0;
   }
+
   section.page div.social {
     width: auto;
     float: none;
     margin: 30px 0;
   }
+
   section.page div.social a {
     max-width: 300px;
   }
+
   section.page div.login .password div.h3 {
     margin: 15px 0;
   }
@@ -597,6 +607,7 @@ section.page a.button {
     font-size: 18px;
     line-height: 18px;
   }
+
   section.page div.h4 {
     font-size: 14px;
     line-height: 14px;

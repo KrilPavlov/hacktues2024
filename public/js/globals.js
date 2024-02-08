@@ -1046,35 +1046,35 @@ $(document).ready(function () {
     $('#cookieAlert').removeClass('show');
     $('main').removeClass('cookie');
   })
-   var cookieAlert = document.querySelector(".cookiealert");
+    var cookieAlert = document.querySelector(".cookiealert");
   var mainClass = document.querySelector("main.cookie");
-   var acceptMessage = document.querySelector(".acceptcookies");
-   if (!cookieAlert) {
+    var acceptMessage = document.querySelector(".acceptcookies");
+    if (!cookieAlert) {
      return;
   }
-   cookieAlert.offsetHeight; // Force browser to trigger reflow (https://stackoverflow.com/a/39451131)
-   // Show the alert if we cant find the "acceptCookies" cookie
+    cookieAlert.offsetHeight; // Force browser to trigger reflow (https://stackoverflow.com/a/39451131)
+    // Show the alert if we cant find the "acceptCookies" cookie
   if (!getMsgCookie("acceptMessage")) {
       cookieAlert.classList.add("show");
       mainClass.classList.add("cookie");
   }
-   // When clicking on the agree button, create a 1 year
+    // When clicking on the agree button, create a 1 year
   // cookie to remember user's choice and close the banner
   acceptMessage.addEventListener("click", function () {
       setMsgCookie("acceptMessage", true, 365);
       cookieAlert.classList.remove("show");
       mainClass.classList.remove("cookie");
-       // dispatch the accept event
+        // dispatch the accept event
       window.dispatchEvent(new Event("cookieAlertAccept"))
   });
-   // Cookie functions from w3schools
+    // Cookie functions from w3schools
   function setMsgCookie(cname, cvalue, exdays) {
       var d = new Date();
       d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
       var expires = "expires=" + d.toUTCString();
       document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
   }
-   function getMsgCookie(cname) {
+    function getMsgCookie(cname) {
       var name = cname + "=";
       var decodedCookie = decodeURIComponent(document.cookie);
       var ca = decodedCookie.split(';');
@@ -1090,6 +1090,7 @@ $(document).ready(function () {
       return "";
   }*/
 });
+
 $(window).scroll(function () {
   if ($(this).scrollTop() > 40) {
     $('.cookiealert').removeClass("scroll");

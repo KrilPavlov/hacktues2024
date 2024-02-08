@@ -501,6 +501,7 @@ section.page div.social .links a.instagram {
     font-size: 15px;
     line-height: 19px;
   }
+
   section.page div.social .info .title {
     font-size: 28px;
     line-height: 32px;
@@ -521,10 +522,12 @@ section.page div.social .links a.instagram {
   section.page div.social {
     text-align: center;
   }
+
   section.page div.social .info {
     float: none;
     margin: 0 0 15px;
   }
+
   section.page div.social .links {
     float: none;
   }
@@ -534,11 +537,13 @@ section.page div.social .links a.instagram {
     font-size: 14px;
     line-height: 18px;
   }
+
   section.page div.contacts aside {
     width: -o-calc(50% - 8px);
     width: calc(50% - 8px);
     margin: 0 0 16px 16px;
   }
+
   section.page div.contacts aside:nth-of-type(2n + 1) {
     clear: left;
     margin: 0 0 16px;
@@ -549,6 +554,7 @@ section.page div.social .links a.instagram {
     font-size: 13px;
     line-height: 17px;
   }
+
   section.page div.social .info .title {
     font-size: 20px;
     line-height: 24px;
@@ -566,6 +572,7 @@ section.page div.social .links a.instagram {
     font-size: 12px;
     line-height: 16px;
   }
+
   section.page div.social .info .title {
     font-size: 18px;
     line-height: 22px;

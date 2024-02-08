@@ -38,7 +38,7 @@
                             @error('content') <span class="form-text text-danger">{{ $message }}</span> @enderror
                         </div>
 
-                        
+
                     </div>
                 </div>
 
@@ -69,15 +69,17 @@
                             <input type="text" id="tags-input" name="seo_keys" class="form-control mb-2" value="{{ old('seo_keys') }}" />
                         </div>
                         <!--end::Input group-->
+                        <div class="separator my-10 mt-5 mb-0"></div>
+
                     </div>
                     <!--end::Card header-->
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary">Запази</button>
+                    </div>
                 </div>
 
             </div>
         </div>
-    </div>
-    <div class="card-footer">
-        <button type="submit" class="btn btn-primary">Запази</button>
     </div>
 </form>
 @endsection
@@ -87,19 +89,20 @@
 <script>
     $(document).ready(function() {
 
-        $("#date-published").daterangepicker({
+        $("#kt_daterangepicker_1").daterangepicker({
             singleDatePicker: true,
             autoUpdateInput: false,
             locale: {
                 format: 'DD.MM.YYYY'
             }
         });
-        $("#date-published").on('apply.daterangepicker', function(ev, picker) {
+        $("#kt_daterangepicker_1").on('apply.daterangepicker', function(ev, picker) {
             $(this).val(picker.startDate.format('DD.MM.YYYY'));
         });
-        $("#date-published").on('cancel.daterangepicker', function(ev, picker) {
+        $("#kt_daterangepicker_1").on('cancel.daterangepicker', function(ev, picker) {
             $(this).val('');
         });
+
         var csrfToken = $('meta[name="csrf-token"]').attr('content');
         let input1 = document.querySelector("#tags-input");
         new Tagify(input1);

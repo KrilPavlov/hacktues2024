@@ -104,10 +104,12 @@ section.page a.manufacturer:hover {
     padding: 10px;
     margin: 0 0 12px 12px;
   }
+
   section.page a.manufacturer:nth-of-type(5n + 1) {
     clear: none;
     margin: 0 0 12px 12px;
   }
+
   section.page a.manufacturer:nth-of-type(4n + 1) {
     clear: left;
     margin: 0 0 12px;
@@ -119,10 +121,12 @@ section.page a.manufacturer:hover {
     width: calc(33.3334% - 32px);
     margin: 0 0 12px 12px;
   }
+
   section.page a.manufacturer:nth-of-type(5n + 1), section.page a.manufacturer:nth-of-type(4n + 1) {
     clear: none;
     margin: 0 0 12px 12px;
   }
+
   section.page a.manufacturer:nth-of-type(3n + 1) {
     clear: left;
     margin: 0 0 12px;
@@ -134,10 +138,12 @@ section.page a.manufacturer:hover {
     width: calc(50% - 5px);
     margin: 0 0 10px 10px;
   }
+
   section.page a.manufacturer:nth-of-type(5n + 1), section.page a.manufacturer:nth-of-type(4n + 1), section.page a.manufacturer:nth-of-type(3n + 1) {
     clear: none;
     margin: 0 0 10px 10px;
   }
+
   section.page a.manufacturer:nth-of-type(2n + 1) {
     clear: left;
     margin: 0 0 10px;
@@ -297,10 +303,12 @@ section.warning a.model:nth-of-type(6n + 1) {
     width: calc(20% - 28px);
     margin: 0 0 10px 10px;
   }
+
   section.warning a.model:nth-of-type(6n + 1) {
     clear: none;
     margin: 0 0 10px 10px;
   }
+
   section.warning a.model:nth-of-type(5n + 1) {
     clear: left;
     margin: 0 0 10px;
@@ -312,10 +320,12 @@ section.warning a.model:nth-of-type(6n + 1) {
     width: calc(25% - 29px);
     margin: 0 0 12px 12px;
   }
+
   section.warning a.model:nth-of-type(6n + 1), section.warning a.model:nth-of-type(5n + 1) {
     clear: none;
     margin: 0 0 12px 12px;
   }
+
   section.warning a.model:nth-of-type(4n + 1) {
     clear: left;
     margin: 0 0 12px;
@@ -325,36 +335,45 @@ section.warning a.model:nth-of-type(6n + 1) {
   section.warning div.title a.button {
     display: block;
   }
+
   section.warning div.title a.button:focus {
     background-color: #000 !important;
   }
+
   section.warning div.title a.button:active {
     background-color: #000 !important;
   }
+
   section.warning div.title a.button span.show {
     display: block;
     font-size: 12px;
   }
+
   section.warning div.title a.button span.hide {
     display: none;
     font-size: 12px;
   }
+
   section.warning div.title a.button.active span.show {
     display: none !important;
   }
+
   section.warning div.title a.button.active span.hide {
     display: block !important;
     color: #000;
   }
+
   section.warning a.model {
     width: -o-calc(33.3334% - 26px);
     width: calc(33.3334% - 26px);
     margin: 0 0 9px 9px;
   }
+
   section.warning a.model:nth-of-type(6n + 1), section.warning a.model:nth-of-type(5n + 1), section.warning a.model:nth-of-type(4n + 1) {
     clear: none;
     margin: 0 0 9px 9px;
   }
+
   section.warning a.model:nth-of-type(3n + 1) {
     clear: left;
     margin: 0 0 9px;
@@ -364,10 +383,12 @@ section.warning a.model:nth-of-type(6n + 1) {
   section.warning {
     padding: 15px 0;
   }
+
   section.warning div.title {
     font-size: 24px;
     line-height: 28px;
   }
+
   section.warning div.title a.button {
     text-transform: lowercase;
     padding: 1px 8px 3px;
@@ -380,10 +401,12 @@ section.warning a.model:nth-of-type(6n + 1) {
     width: calc(50% - 6px);
     margin: 0 0 10px 10px;
   }
+
   section.warning a.model:nth-of-type(6n + 1), section.warning a.model:nth-of-type(5n + 1), section.warning a.model:nth-of-type(4n + 1), section.warning a.model:nth-of-type(3n + 1) {
     clear: none;
     margin: 0 0 10px 10px;
   }
+
   section.warning a.model:nth-of-type(2n + 1) {
     clear: left;
     margin: 0 0 10px;
@@ -950,10 +973,12 @@ div.pagination a.next:hover {
     width: calc(25% - 9px);
     margin: 0 0 24px 12px;
   }
+
   a.item:nth-of-type(5n + 1) {
     clear: none;
     margin: 0 0 24px 12px;
   }
+
   a.item:nth-of-type(4n + 1) {
     clear: left;
     margin: 0 0 24px;
@@ -970,10 +995,12 @@ div.pagination a.next:hover {
     width: calc(33.3334% - 10px);
     margin: 0 0 30px 15px;
   }
+
   a.item:nth-of-type(5n + 1), a.item:nth-of-type(4n + 1) {
     clear: none;
     margin: 0 0 30px 15px;
   }
+
   a.item:nth-of-type(3n + 1) {
     clear: left;
     margin: 0 0 30px;
@@ -988,10 +1015,12 @@ div.pagination a.next:hover {
   section.page {
     padding: 15px 0;
   }
+
   div.filters .show, div.filters .type {
     width: -o-calc(50% - 20px);
     width: calc(50% - 20px);
   }
+
   div.filters .order {
     width: -o-calc(100% - 20px);
     width: calc(100% - 20px);
@@ -999,6 +1028,7 @@ div.pagination a.next:hover {
     float: none;
     padding: 0 10px 10px;
   }
+
   div.filters .order span.slct {
     max-width: none;
     display: block;
@@ -1006,34 +1036,41 @@ div.pagination a.next:hover {
     padding: 0;
     margin: 0;
   }
+
   div.filters strong, div.filters a.button {
     display: block;
   }
+
   div.filters a.button {
     color: #FFF !important;
   }
+
   section.warning #all {
     height: 0;
     max-height: 0;
     overflow: hidden;
     transition: all 1s;
   }
+
   section.warning #all.active {
     height: auto !important;
     max-height: 140rem;
     transition: all 1s;
   }
+
   div.filters .content {
     height: 0;
     max-height: 0;
     overflow: hidden;
     transition: all 1s;
   }
+
   div.filters #content.content.active {
     height: auto !important;
     max-height: 100rem;
     transition: all 1s;
   }
+
   em.full {
     background-position: -252px 0 !important;
   }
@@ -1044,10 +1081,12 @@ div.pagination a.next:hover {
     width: calc(50% - 8px);
     margin: 0 0 20px 16px;
   }
+
   a.item:nth-of-type(5n + 1), a.item:nth-of-type(4n + 1), a.item:nth-of-type(3n + 1) {
     clear: none;
     margin: 0 0 20px 16px;
   }
+
   a.item:nth-of-type(2n + 1) {
     clear: left;
     margin: 0 0 20px;
@@ -1065,6 +1104,7 @@ div.pagination a.next:hover {
     float: none;
     margin: 0 0 15px;
   }
+
   a.item:nth-of-type(5n + 1), a.item:nth-of-type(4n + 1), a.item:nth-of-type(3n + 1), a.item:nth-of-type(2n + 1) {
     clear: none;
     margin: 0 0 15px;
@@ -1220,10 +1260,12 @@ section.warning a.year.select {
     padding: 15px 0;
     margin-bottom: 0 !important;
   }
+
   section.warning div.title {
     font-size: 24px;
     line-height: 28px;
   }
+
   section.warning div.title a.button {
     text-transform: lowercase;
     padding: 1px 8px 3px;

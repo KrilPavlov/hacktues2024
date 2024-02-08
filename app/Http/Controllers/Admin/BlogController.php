@@ -40,12 +40,13 @@ class BlogController extends Controller
 
             ],
             [
-                'name.required' => 'Полето за име е празно.',
-                'name.min' => 'Името е твърде късо.',
-                'type.required' => 'Не е посочена основна категория.',
-                'url.required' => 'Полето за URL е празно.',
-                'url.max' => 'URL-ът е твърде дълъг.',
-                'url.unique' => 'URL-ът се дублира.',
+                'name.required' => 'Полето за име е празно!',
+                'name.min' => 'Името е твърде късо!',
+                'content.required' => 'Полето за съдържание е празно!',
+                'type.required' => 'Не е посочена основна категория!',
+                'url.required' => 'Полето за URL е празно!',
+                'url.max' => 'URL-ът е твърде дълъг!',
+                'url.unique' => 'URL-ът се дублира!',
             ]
         );
 
@@ -102,6 +103,7 @@ class BlogController extends Controller
             [
                 'title.required' => 'Полето за име е празно.',
                 'title.min' => 'Името е твърде късо.',
+                'content.required' => 'Полето за съдържание е празно!',
                 'type.required' => 'Не е посочена основна категория.',
                 'url.required' => 'Полето за URL е празно.',
                 'url.max' => 'URL-ът е твърде дълъг.',
