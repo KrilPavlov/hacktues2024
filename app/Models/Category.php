@@ -94,13 +94,6 @@ class Category extends Model
         return asset('Images/Categories/Icons/Big/'.$this->icon);
     }
 
-    public function getCategoryFirstProductImage($size = 'BIG')
-    {
-        if($this->items->count() > 0){
-            return $this->items->first()->getImagePath($size);
-        }
-    }
-
     public function getParents()
     {
         $parents = collect([]);
@@ -118,5 +111,21 @@ class Category extends Model
     public function getTreeName()
     {
         return $this->getParents()->implode('name', ' > ');
+    }
+
+    public function getTypeName(){
+        return Type::findOrFail($this->type)->name;
+    }
+
+    public function getVisibilityName()
+    {
+        switch ($this->visibility) {
+            case 0:
+                return 'Всички';
+            case 1:
+                return 'MaxAuto24';
+            case 2:
+                return 'B2b';
+        }
     }
 }
