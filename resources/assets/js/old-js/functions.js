@@ -723,7 +723,7 @@ document.addEventListener("DOMContentLoaded", function () {
         swal({
             title: "\u0421\u0438\u0433\u0443\u0440\u043d\u0438 \u043b\u0438 \u0441\u0442\u0435?",
             text: "\u041d\u044f\u043c\u0430 \u0434\u0430 \u043c\u043e\u0436\u0435 \u0434\u0430 \u0433\u043e \u0432\u044a\u0437\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435 \u0441\u043b\u0435\u0434 \u0438\u0437\u0442\u0440\u0438\u0432\u0430\u043d\u0435\u0442\u043e!",
-            type: "warning",
+            icon: "warning",
             showCancelButton: !0,
             confirmButtonColor: "#2bae21",
             confirmButtonText: "\u0414\u0430, \u0441\u0438\u0433\u0443\u0440\u0435\u043d \u0441\u044a\u043c!",
@@ -774,7 +774,7 @@ document.addEventListener("DOMContentLoaded", function () {
         swal({
             title: "\u0418\u043c\u0430\u0442\u0435 \u043d\u043e\u0432 \u0430\u0432\u0442\u043e\u043c\u043e\u0431\u0438\u043b?",
             text: "\u0414\u0430 \u0434\u043e\u0431\u0430\u0432\u0438\u043c \u043b\u0438 " + e + " " + g + " " + i + " \u0432\u044a\u0432 \u0432\u0430\u0448\u0438\u044f \u0433\u0430\u0440\u0430\u0436.",
-            type: "warning",
+            icon: "warning",
             showCancelButton: !0,
             confirmButtonColor: "#30942B",
             confirmButtonText: "\u0414\u0430",
@@ -836,7 +836,7 @@ document.addEventListener("DOMContentLoaded", function () {
         swal({
             title: "\u0421\u0438\u0433\u0443\u0440\u043d\u0438 \u043b\u0438 \u0441\u0442\u0435?",
             text: "\u041d\u044f\u043c\u0430 \u0434\u0430 \u043c\u043e\u0436\u0435 \u0434\u0430 \u0433\u043e \u0432\u044a\u0437\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435 \u0441\u043b\u0435\u0434 \u0438\u0437\u0442\u0440\u0438\u0432\u0430\u043d\u0435\u0442\u043e!",
-            type: "warning",
+            icon: "warning",
             showCancelButton: !0,
             confirmButtonColor: "#2bae21",
             confirmButtonText: "\u0414\u0430, \u0441\u0438\u0433\u0443\u0440\u0435\u043d \u0441\u044a\u043c!",

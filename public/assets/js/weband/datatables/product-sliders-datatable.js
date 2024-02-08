@@ -1,1 +1,59 @@
-$(document).ready((function(){function a(){var a=$("#product_sliders_datatable").data("load-route");return $("#product_sliders_datatable").DataTable({processing:!0,serverSide:!0,ajax:{url:a,type:"POST",data:{search:$("#search").val()}},dom:"<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>><'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>",columns:[{data:"title",name:"title",width:120},{data:"actions",name:"actions",className:"text-end",orderable:!1,width:150}]})}var e=a();$("#search_button").on("click",(function(t){t.preventDefault(),$("#product_sliders_datatable").DataTable().destroy(),e=a()})),$("#search").keypress((function(t){if(13==t.which)return $("#product_sliders_datatable").DataTable().destroy(),e=a(),!1})),e.on("click",".delete-resource",(function(a){a.preventDefault();var e=$(this).data("delete-route"),t=$(this).data("row-id");deleteResource(e,t)}))}));
+/******/ (() => { // webpackBootstrap
+var __webpack_exports__ = {};
+/*!*********************************************************!*\
+  !*** ./resources/js/admin/product-sliders-datatable.js ***!
+  \*********************************************************/
+$(document).ready(function () {
+  function fill_datatable() {
+    var route = $('#product_sliders_datatable').data('load-route');
+    return $('#product_sliders_datatable').DataTable({
+      processing: true,
+      serverSide: true,
+      ordering: false,
+      ajax: {
+        url: route,
+        type: 'POST',
+        data: {
+          search: $('#search').val()
+        }
+      },
+      dom: "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>" + "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>",
+      columns: [{
+        data: "title",
+        name: "title",
+        width: 120
+      }, {
+        data: "actions",
+        name: "actions",
+        className: "text-end",
+        orderable: false,
+        width: 150
+      }]
+    });
+  }
+  var datatable = fill_datatable();
+
+  // Search at the press of a button
+  $('#search_button').on('click', function (e) {
+    e.preventDefault();
+    $('#product_sliders_datatable').DataTable().destroy();
+    datatable = fill_datatable();
+  });
+  $('#search').keypress(function (e) {
+    if (e.which == 13) {
+      $('#product_sliders_datatable').DataTable().destroy();
+      datatable = fill_datatable();
+      return false;
+    }
+  });
+
+  // Resource delete
+  datatable.on('click', '.delete-resource', function (event) {
+    event.preventDefault();
+    var delete_route = $(this).data('delete-route');
+    var row_id = $(this).data('row-id');
+    deleteResource(delete_route, row_id);
+  });
+});
+/******/ })()
+;

@@ -28,6 +28,22 @@ class Category extends Model
     }
 
     /**
+     * Retrieve the model for a bound value.
+     *
+     * @param  mixed  $value
+     * @param  string|null  $field
+     * @return \Illuminate\Database\Eloquent\Model|null
+     */
+    public function resolveRouteBinding($value, $field = null)
+    {
+        if (request()->is('admin/*')) {
+            return $this->withoutGlobalScopes()->where('url', $value)->firstOrFail();
+        }
+
+        return parent::resolveRouteBinding($value, $field);
+    }
+
+    /**
      * Scope a query to only include published categories.
      *
      * @param  \Illuminate\Database\Eloquent\Builder  $query
@@ -69,6 +85,14 @@ class Category extends Model
     {
         return asset('Images/Categories/Images/'.$this->image);
     }
+    public function getHeaderIcon()
+    {
+        return asset('Images/Categories/Icons/Small/'.$this->header_icon);
+    }
+    public function getIcon()
+    {
+        return asset('Images/Categories/Icons/Big/'.$this->icon);
+    }
 
     public function getCategoryFirstProductImage($size = 'BIG')
     {
@@ -94,22 +118,5 @@ class Category extends Model
     public function getTreeName()
     {
         return $this->getParents()->implode('name', ' > ');
-    }
-
-    public function getPromoProducts()
-    {
-        return $this->items()->inRandomOrder()->limit(8)->get();
-    }
-
-    public function gatNameSpanned()
-    {
-        $name = null;
-        $nameParts = explode(' ', $this->name);
-
-        $name = array_shift($nameParts);
-
-        $name .= '<span>'.implode( ' ', $nameParts).'</span>';
-
-        return $name;
     }
 }

@@ -145,7 +145,7 @@
                             <hr>
                         @endif
                     @endif
-                @endif
+                @endif 
 
                 <div class="h4">Тип на доставка: </div>
                 <strong>{{ $order->getB2bDeliveryName() }}</strong><br>

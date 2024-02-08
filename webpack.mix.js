@@ -40,6 +40,7 @@ mix.js('resources/assets/js/globals.js', 'public/js')
     .js('resources/js/admin/product-sliders-datatable.js', 'public/assets/js/weband/datatables')
     .js('resources/js/admin/product-select.js', 'public/assets/js/weband/')
     .js('resources/js/admin/product-slider.js', 'public/assets/js/weband/')
+    .js('resources/js/admin/products/compatability.js', 'public/assets/js/weband/')
 
 mix.js('resources/js/app.js', 'public/js')
     .vue();

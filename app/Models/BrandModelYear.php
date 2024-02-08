@@ -10,6 +10,7 @@ class BrandModelYear extends Model
     use HasFactory;
 
     protected $table = 'brands_models_years';
+    public $timestamps = false;
 
     public function getRouteKeyName()
     {
@@ -17,13 +18,38 @@ class BrandModelYear extends Model
     }
 
     // Relations
-    public function brand()
+    public function brandRelation()
     {
         return $this->belongsTo(Brand::class, 'brand');
     }
 
-    public function model()
+    public function modelRelation()
     {
         return $this->belongsTo(BrandModel::class, 'model');
+    }
+
+    public function getModel(){
+        $model = BrandModel::find($this->model);
+        if($model){
+            return $model;
+        }
+        return null;
+    }
+    public function getBrand(){
+        $brand = Brand::find($this->brand);
+        if($brand){
+            return $brand;
+        }
+        return null;
+    }
+
+    public function getTreeName()
+    {
+        $brand = $this->getBrand();
+        $model = $this->getModel();
+        if($brand && $model){
+            return $brand->name . ' -> ' . $model->name . ' -> ' . $this->year;
+        }
+        return $this->year;
     }
 }

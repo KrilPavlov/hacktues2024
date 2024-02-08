@@ -146,14 +146,14 @@
                                     <div v-if="is_delivery_speedy_to_address" class="form-group">
                                         <input type="hidden" name="city" id="city-text" v-model="place">
                                         <input type="hidden" name="post_code" id="post-code" v-model="postCode">
-                                        <select id="speedy-city" class="select2" v-model="city">
+                                        <select id="speedy-city" name="city_id" class="select2" v-model="city">
                                             <option value="" selected disabled hidden>Населено място *</option>
                                         </select>
                                     </div>
                                     <div v-if="is_delivery_econt_to_address" class="form-group">
                                         <input type="hidden" name="city" id="city-text" v-model="place">
                                         <input type="hidden" name="post_code" id="post-code" v-model="postCode">
-                                        <select id="econt-city" class="select2" v-model="city">
+                                        <select id="econt-city" name="city_id" class="select2" v-model="city">
                                             <option value="" selected disabled hidden>Населено място *</option>
                                         </select>
 <!--                                        <input :class="{ hasContent: place }" v-model="place" type="text" id="city" name="city" value="{{ old('city') }}" required>

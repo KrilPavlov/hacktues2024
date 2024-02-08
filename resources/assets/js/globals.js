@@ -199,7 +199,7 @@ $(document).ready(function () {
       swal({
         title: "\u0421\u0438\u0433\u0443\u0440\u043d\u0438 \u043b\u0438 \u0441\u0442\u0435?",
         text: "\u041d\u044f\u043c\u0430 \u0434\u0430 \u043c\u043e\u0436\u0435 \u0434\u0430 \u0433\u043e \u0432\u044a\u0437\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435 \u0441\u043b\u0435\u0434 \u0438\u0437\u0442\u0440\u0438\u0432\u0430\u043d\u0435\u0442\u043e!",
-        type: "warning",
+        icon: "warning",
         showCancelButton: !0,
         confirmButtonColor: "#2bae21",
         confirmButtonText: "\u0414\u0430, \u0441\u0438\u0433\u0443\u0440\u0435\u043d \u0441\u044a\u043c!",
@@ -252,6 +252,7 @@ $(document).ready(function () {
       data: { id: b, person: c, number: d, email: f, address: g, quantity: quantity, options: JSON.stringify(e) },
       success: function (a) {
         if ("success" === a) {
+          window.location.href = $('#call').attr("data-route");
           $("#person,#sms,#fast_email,#fast_address,#fast_quantity").val(""), fbq("track", "Purchase", {
             content_ids: [b],
             content_type: "product",

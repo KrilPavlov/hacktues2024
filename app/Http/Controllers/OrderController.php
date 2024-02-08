@@ -26,7 +26,7 @@ class OrderController extends Controller
             $optionsSql = null;
             if(!empty($request->options) && $request->options != '[]'){
                 $optionsSql = serialize($options);
-
+ 
                 foreach($options as $get){
                     $type = ItemType::find($get);
                     if ($type) {
@@ -47,11 +47,18 @@ class OrderController extends Controller
             $orderFast->save();
 
             // Mail to maxauto
-            Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewFastOrderNotification($request->number, $body));
+            //Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewFastOrderNotification($request->number, $body));
 
             return 'success';
         }
 
         return "error 1";
+    }
+
+    public function success($item_id){
+        $order = OrderFast::where('item', $item_id)->orderBy('id', 'desc')->first();
+        $item = Item::findOrFail($item_id);
+        $price = $item->getFinalPrice() * $order->quantity;
+        return view('checkout.success_fast_order', compact('order','price', 'item'));
     }
 }

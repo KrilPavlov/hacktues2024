@@ -3,8 +3,12 @@
 namespace App\Http\Controllers\Data;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Select\BrandModelResource;
+use App\Http\Resources\Select\BrandModelYearResource;
+use App\Http\Resources\Select\BrandResource;
 use App\Models\Brand;
 use App\Models\BrandModel;
+use App\Models\BrandModelYear;
 use App\Models\Item;
 use App\Services\PaginationService;
 use App\Services\SeoService;
@@ -85,7 +89,7 @@ class BrandController extends Controller
         return view('manufacturers.show', compact("brand", "pages", "allPages", "page", "items", "altCount", "showOptions", "show", "listType", "sort", "sortOptions", "seo"));
     }
 
-    public function getBrands()
+    public function  getBrands()
     {
         return Brand::where([
             ['type', 1],
@@ -101,5 +105,33 @@ class BrandController extends Controller
     public function getYears(BrandModel $brandModel)
     {
         return $brandModel->years;
+    }
+
+    public function getSelectBrands()
+    {
+        $brands = Brand::where([
+            ['type', 1],
+            ['class', 1]
+        ])->orderBy('name')->get();
+
+        return BrandResource::collection($brands);
+    }
+
+    public function getSelectModels(Request $request)
+    {
+        $brands = $request->brands;
+
+        $models = BrandModel::whereIn('brand', $brands)->orderBy('name')->get();
+
+        return BrandModelResource::collection($models);
+    }
+
+    public function getSelectModelYears(Request $request)
+    {
+        $models = $request->models;
+
+        $years = BrandModelYear::whereIn('model', $models)->orderBy('year')->get();
+
+        return BrandModelYearResource::collection($years);
     }
 }

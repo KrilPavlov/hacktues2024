@@ -4,123 +4,169 @@
 @section('header_title', 'Блог')
 
 @section('content')
-    <div class="card shadow-sm">
-        <div class="card-header">
-            <h3 class="card-title align-items-start flex-column">
-                <span class="card-label fw-bolder fs-3 mb-1">Създай нова блог статия</span>
-            </h3>
-        </div>
-        <form method="POST" action="{{ route('admin.blog-posts.store') }}" enctype="multipart/form-data">
-            @csrf
 
-            <div class="card-body">
-                @if($errors->any())
-                    <div class="alert alert-danger">
-                        <div class="d-flex flex-column">
-                            <h4 class="mb-1 text-dark">Възникнаха проблеми</h4>
-                            <span>Уверете се, че сте попълнили данни на всички езици</span>
+<form method="POST" action="{{ route('admin.blog-posts.store') }}" enctype="multipart/form-data" method="POST">
+    @csrf
+    @method('POST')
+    <div class="form d-flex flex-column flex-lg-row mb-5">
+        <div class="d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10">
+            @include('admin.blog-posts.partials.side_menu')
+            <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+                <div class="card card-flush py-4">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Основни</h2>
                         </div>
                     </div>
-                @endif
-
-                <ul class="nav nav-tabs nav-line-tabs nav-line-tabs-2x mb-5 fs-6">
-                    @foreach(LaravelLocalization::getLocalesOrder() as $localeCode => $properties)
-                        <li class="nav-item">
-                            <a class="nav-link{{ $loop->first ? ' active' : '' }}" data-bs-toggle="tab" href="#language-tab-{{ $localeCode }}">{{ Str::ucfirst($properties['native']) }}</a>
-                        </li>
-                    @endforeach
-                </ul>
-
-                <div class="tab-content mb-10">
-                    @foreach(LaravelLocalization::getLocalesOrder() as $localeCode => $properties)
-                        <div class="tab-pane fade{{ $loop->first ? ' active show' : '' }}" id="language-tab-{{ $localeCode }}">
-                            <div class="form-group mb-2">
-                                <label for="title-{{ $localeCode }}" class="col-form-label">Заглавие</label>
-                                <input type="text" name="languages[{{ $localeCode }}][title]" value="{{ old('languages.'.$localeCode.'.title') }}" id="title-{{ $localeCode }}" class="form-control">
-                                @error('languages.'.$localeCode.'.title') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="form-group mb-2">
-                                <label for="meta-description-{{ $localeCode }}" class="col-form-label">Мета описание</label>
-                                @component('components.admin.forms.info-tooltip')
-                                    Кратко описание на основната страница на сайта. Използва се от търсачките и има за цел даде на потребителя представа за съдържанието на страницата. Препоръчителна дължина: между 50 и 160 символа
-                                @endcomponent
-                                <textarea class="form-control count-symbols" maxlength="160" name="languages[{{ $localeCode }}][meta_description]" id="meta-description-{{ $localeCode }}" rows="4">{{ old('languages.'.$localeCode.'.meta_description') }}</textarea>
-                                @error('languages.'.$localeCode.'.meta_description') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="form-group mb-2">
-                                <label for="short-description-{{ $localeCode }}" class="col-form-label">Кратко описание</label>
-                                <textarea class="form-control" name="languages[{{ $localeCode }}][short_description]" id="short-description-{{ $localeCode }}" rows="4">{{ old('languages.'.$localeCode.'.short_description') }}</textarea>
-                                @error('languages.'.$localeCode.'.short_description') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="form-group mb-2">
-                                <label for="text-{{ $localeCode }}" class="col-form-label">Съдържание</label>
-                                <textarea name="languages[{{ $localeCode }}][content]" id="text-{{ $localeCode }}" class="form-control wysiwyg">{{ old('languages.'.$localeCode.'.content') }}</textarea>
-                                @error('languages.'.$localeCode.'.content') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                            </div>
+                    <div class="card-body pt-0">
+                        <div class="form-group mb-2">
+                            <label for="title" class="col-form-label">Заглавие</label>
+                            <input type="text" name="title" value="{{ old('title') }}" id="title" class="form-control count-symbols" maxlength="100">
+                            @error('title') <span class="form-text text-danger">{{ $message }}</span> @enderror
                         </div>
-                    @endforeach
-                </div>
-                <div class="form-group mb-2">
-                    <label for="slug" class="form-label">
-                        Слъг
-                        @component('components.admin.forms.info-tooltip')
+                        <div class="form-group mb-2">
+                            <label for="title" class="col-form-label">URL</label>
+                            @component('components.admin.forms.info-tooltip')
                             Ако бъде оставено празно, се попълва автоматично, като използва полето 'Заглавие'. Трябва да бъде уникално.
-                        @endcomponent
-                    </label>
-                    <input type="text" id="slug" class="form-control" name="slug" value="{{ old('slug') }}" />
-                    @error('slug') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                            @endcomponent
+                            <input type="text" name="url" value="{{ old('url') }}" id="url" class="form-control count-symbols" maxlength="120">
+                            @error('url') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                        </div>
+                        <div class="form-group mb-2">
+                            <label for="text" class="col-form-label">Съдържание</label>
+                            <textarea name="content" id="text" class="form-control wysiwyg count-symbols" maxlength="20000">{{ old('content') }}</textarea>
+                            @error('content') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                        </div>
+
+                        
+                    </div>
                 </div>
-                <div class="form-group mb-2">
-                    <label for="date-published" class="col-form-label">Дата<br></label>
-                    <input type="text" name="date_published" id="date-published" class="form-control" readonly value="{{ old('date_published') }}">
-                    @error('date_published') <span class="form-text text-danger">{{ $message }}</span> @enderror
+
+                <div class="card card-flush py-4">
+                    <!--begin::Card header-->
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>SEO настройки</h2>
+                        </div>
+                    </div>
+
+                    <div class="card-body pt-0">
+                        <div class="form-group mb-2">
+                            <label for="title" class="col-form-label">SEO заглавие</label>
+                            <input type="text" name="meta_title" value="{{ old('meta_title') }}" id="meta_title" class="form-control count-symbols" maxlength="50">
+                            @error('meta_title') <span class=" form-text text-danger">{{ $message }}</span> @enderror
+                        </div>
+                        <div class="form-group mb-2">
+                            <label for="meta-description" class="col-form-label">SEO описание</label>
+                            @component('components.admin.forms.info-tooltip')
+                            Кратко описание на основната страница на сайта. Използва се от търсачките и има за цел даде на потребителя представа за съдържанието на страницата. Препоръчителна дължина: между 50 и 160 символа
+                            @endcomponent
+                            <textarea class="form-control count-symbols" maxlength="160" name="meta_description" id="meta-description" rows="4">{{ old('meta_description') }}</textarea>
+                            @error('meta_description') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                        </div>
+                        <div>
+                            <label class="form-label">SEO ключови думи</label>
+                            <input type="text" id="tags-input" name="seo_keys" class="form-control mb-2" value="{{ old('seo_keys') }}" />
+                        </div>
+                        <!--end::Input group-->
+                    </div>
+                    <!--end::Card header-->
                 </div>
-                <div class="form-group mb-2">
-                    <label for="image" class="col-form-label">Снимка<br></label>
-                    <input type="file" name="image" id="image" class="form-control">
-                    @error('image') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                </div>
-                <div class="form-group mb-2">
-                    <label for="og-image" class="col-form-label">OG Снимка<br></label>
-                    <input type="file" name="og_image" id="og-image" class="form-control">
-                    @error('og_image') <span class="form-text text-danger">{{ $message }}</span> @enderror
-                </div>
+
             </div>
-            <div class="card-footer">
-                <button type="submit" class="btn btn-primary">Запази</button>
-            </div>
-        </form>
+        </div>
     </div>
+    <div class="card-footer">
+        <button type="submit" class="btn btn-primary">Запази</button>
+    </div>
+</form>
 @endsection
 
 @push('scripts')
-    <script src="https://cdn.tiny.cloud/1/p7cr7vjfknfwa5pxd4nwtw71zmye2skp8r7mao241bfkfzxa/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
-    <script>
-        $(document).ready(function () {
-            $('#date-published').flatpickr()
+<script src="https://cdn.tiny.cloud/1/f7dhf0nnkoz4ojd2avzl3szvz6o4mgujvcx4bvt8ap9cbmt0/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+    $(document).ready(function() {
 
-            tinymce.init({
-                // Warning: the selector must match with the id attribute
-                selector: 'textarea.wysiwyg',
-                height: 300,
-                plugins: [
-                    'advlist autolink lists link charmap print preview anchor',
-                    'searchreplace visualblocks code fullscreen',
-                    'insertdatetime media table contextmenu paste code',
-                    'textcolor', 'code', 'image'
-                ],
-                toolbar: 'code | undo redo | insert | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor | fontsizeselect fontselect | image',
-                content_css: '//www.tinymce.com/css/codepen.min.css',
-                images_upload_url: '{{ route('admin.wysiwyg-media.store') }}'
+        $("#date-published").daterangepicker({
+            singleDatePicker: true,
+            autoUpdateInput: false,
+            locale: {
+                format: 'DD.MM.YYYY'
+            }
+        });
+        $("#date-published").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD.MM.YYYY'));
+        });
+        $("#date-published").on('cancel.daterangepicker', function(ev, picker) {
+            $(this).val('');
+        });
+        var csrfToken = $('meta[name="csrf-token"]').attr('content');
+        let input1 = document.querySelector("#tags-input");
+        new Tagify(input1);
+
+
+        tinymce.init({
+            // Warning: the selector must match with the id attribute
+            selector: 'textarea.wysiwyg',
+            height: 300,
+            plugins: [
+                'advlist autolink lists link charmap print preview anchor',
+                'searchreplace visualblocks code fullscreen',
+                'insertdatetime media table contextmenu paste code',
+                'textcolor', 'code', 'image'
+            ],
+            toolbar: 'code | undo redo | insert | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor | fontsizeselect fontselect | image',
+            content_css: '//www.tinymce.com/css/codepen.min.css',
+            images_upload_url: "{{ route('admin.wysiwyg-media.store') }}",
+            images_upload_handler: function(blobInfo, success, failure) {
+                var xhr, formData;
+                xhr = new XMLHttpRequest();
+                xhr.withCredentials = false;
+                xhr.open('POST', "{{ route('admin.wysiwyg-media.store') }}");
+                xhr.setRequestHeader('X-CSRF-Token', csrfToken);
+                xhr.onload = function() {
+                    var json;
+                    if (xhr.status !== 200) {
+                        failure('HTTP Error: ' + xhr.status);
+                        return;
+                    }
+                    json = JSON.parse(xhr.responseText);
+                    if (!json || typeof json.location !== 'string') {
+                        failure('Invalid JSON: ' + xhr.responseText);
+                        return;
+                    }
+                    success(json.location);
+                };
+                formData = new FormData();
+                formData.append('file', blobInfo.blob(), blobInfo.filename());
+                xhr.send(formData);
+            }
+        });
+
+        $('#title').change(function(e) {
+            let title = $('#title').val();
+            $('#url').val(title);
+            $.ajax({
+                url: "{{ route('admin.getCategoryUrl') }}",
+                method: "GET",
+                data: {
+                    title: title
+                },
+                success: function(data) {
+                    $('#url').val(data.slug);
+                    $('#meta_title').val(data.slug);
+
+                }
             });
         });
-    </script>
+    });
+</script>
 @endpush
 @push('scripts')
-    <script>
-        $('.count-symbols').maxlength({
-            warningClass: "badge badge-warning",
-            limitReachedClass: "badge badge-success"
-        });
-    </script>
+<script>
+    $('.count-symbols').maxlength({
+        warningClass: "badge badge-warning",
+        limitReachedClass: "badge badge-success"
+    });
+</script>
 @endpush

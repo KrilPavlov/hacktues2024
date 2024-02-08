@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 
 class ItemType extends Model
@@ -33,5 +34,15 @@ class ItemType extends Model
             ->orderBy('sort')
             ->groupBy('name', 'id', 'price', 'quantity')
             ->get();
+    }
+
+    public function itemVariationType(){
+        return $this->hasMany(ItemVariationType::class);
+    }
+
+    public function getFinalPrice(){
+        $item = Item::withoutGlobalScopes()->find($this->item);
+        $price = priceFormat($item->getFinalPrice() + $this->price);
+        return $price;
     }
 }

@@ -1,19 +1,34 @@
 @extends('layouts.admin')
 
 @push('styles')
-    <link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css"/>
+<link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" />
+
 @endpush
 
 @section('title', 'Продукти')
 @section('header_title', 'Продукти')
 
 @section('content')
-    <!--begin::Form-->
-    <form method="POST" action="{{ route('admin.products.update', $item->id) }}" id="kt_ecommerce_add_product_form" class="form d-flex flex-column flex-lg-row">
-        @csrf
-        @method('PUT')
-        <!--begin::Aside column-->
+<!--begin::Form-->
+<form method="POST" action="{{ route('admin.products.update', $item) }}" id="kt_ecommerce_add_product_form">
+    @csrf
+    @method('PUT')
+    <!--begin::Aside column-->
+    <div class="d-flex justify-content-end col">
+        <a href="{{ url()->previous() }}" id="kt_ecommerce_add_product_cancel" class="btn btn-light me-5">Назад</a>
+        <button type="submit" id="kt_ecommerce_add_product_submit" class="btn btn-primary me-5">
+            <span class="indicator-label">Запази</span>
+            <span class="indicator-progress">Моля изчакайте...<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+        </button>
+        <button type="button" class="btn btn-primary submit_close">
+            <span class="indicator-label">Запази и затвори</span>
+            <span class="indicator-progress">Моля изчакайте...<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+        </button>
+    </div>
+    <div class="form d-flex flex-column flex-lg-row">
         <div class="d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10">
+
             <!--begin::Status-->
             <div class="card card-flush py-4">
                 <!--begin::Card header-->
@@ -22,22 +37,45 @@
                     <div class="card-title">
                         <h2>Статус</h2>
                     </div>
-                    <!--end::Card title-->
-                    <!--begin::Card toolbar-->
-                    <div class="card-toolbar">
-                        <div class="rounded-circle bg-success w-15px h-15px" id="kt_ecommerce_add_product_status"></div>
-                    </div>
-                    <!--begin::Card toolbar-->
                 </div>
                 <!--end::Card header-->
                 <!--begin::Card body-->
                 <div class="card-body pt-0">
-                    <select class="form-select mb-2">
+                    <select class="form-select mb-2" name="status">
                         @foreach($statuses as $key => $value)
-                            <option value="{{ $key }}" {{ $item->status == $key ? 'selected' : '' }}>{{ $value }}</option>
+                        <option value="{{ $key }}" {{ $item->status == $key ? 'selected' : '' }}>{{ $value }}</option>
                         @endforeach
                     </select>
                 </div>
+
+                <div class="card-header">
+                    <div class="card-title">
+                        <h2>Видимост</h2>
+                    </div>
+                </div>
+                <div class="card-body pt-0">
+                    <select class="form-select mb-2" name="visibility">
+                        <option value="0" {{$item->visibility == 0 ? 'selected' : ''}}>Всички</option>
+                        <option value="1" {{$item->visibility == 1 ? 'selected' : ''}}>MaxAuto24</option>
+                        <option value="2" {{$item->visibility == 2 ? 'selected' : ''}}>B2B</option>
+                    </select>
+                </div>
+                <!--end::Card body-->
+            </div>
+            <div class="card card-flush py-4">
+                <!--begin::Card header-->
+                <div class="card-header">
+                    <div class="card-title">
+                        <h2>Бележки</h2>
+                    </div>
+
+                </div>
+                <div class="card-body pt-0">
+                    <textarea name="admin_note" id="admin_note" class="form-control" data-kt-autosize="true">{{$item->admin_note}}</textarea>
+                    <div class="text-muted fs-7">Въведи бележка и запази.</div>
+                </div>
+                <a href="javascript:;" class="btn btn-active-light-primary btn-sm" onclick="addNote()" id="admin_note_btn">Запази</a>
+
                 <!--end::Card body-->
             </div>
             <!--end::Status-->
@@ -54,25 +92,18 @@
                 <!--end::Card header-->
                 <!--begin::Card body-->
                 <div class="card-body pt-0">
-                    <label class="form-label">Съвместимост</label>
-                    <select class="form-select mb-2" name="type" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
-                        <option></option>
-                        @foreach($types as $type)
-                            <option value="{{ $type->id }}">{{ $type->name }}</option>
-                        @endforeach
-                    </select>
-                    <label class="form-label">Категории</label>
-                    <select class="form-select mb-2" name="category" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
+                    <label class="required form-label">Категории</label>
+                    <select class="form-select mb-2" name="category[]" data-control="select2" data-placeholder="Изберете категории" multiple="multiple" required>
                         <option></option>
                         @foreach($categories as $category)
-                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                        <option value="{{ $category->id }}" {{ in_array($category->id, $item_categories_id) ? 'selected' : '' }}>{{$category->typeRelation->name}} -> {{ $category->name }}</option>
                         @endforeach
                     </select>
                     <label class="form-label">Производител</label>
-                    <select class="form-select mb-2" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
+                    <select class="form-select mb-2" name="manufacturer" data-control="select2" data-placeholder="Изберете производител">
                         <option></option>
                         @foreach($brands as $brand)
-                        <option value="{{ $brand->id }}">{{ $brand->name }}</option>
+                        <option value="{{ $brand->id }}" {{$brand->id == $item->manufacturer ? 'selected' : ''}}>{{ $brand->name }}</option>
                         @endforeach
                     </select>
 
@@ -80,29 +111,69 @@
                 <!--end::Card body-->
             </div>
             <!--end::Category & tags-->
+
+            <div class="card card-flush py-4">
+                <div class="card-body pt-2">
+                    <div class="card-title mb-5">
+                        <h2>Свързани продукти</h2>
+                    </div>
+                    <label class="form-label">Продукти</label>
+                    <select class="form-select mb-2 js-data-example-ajax" multiple="multiple" name="connected_items[]">
+                        @foreach($item_related as $related)
+                        <option value="{{$related->id}}" selected>{{$related->name}}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+
+            @include('admin.items.partials.compatibility')
+
+            <div class="card card-flush py-4">
+                <div class="card-body pt-2">
+                    <div class="card-title mb-5">
+                        <h2>Други</h2>
+                    </div>
+                    <div class="form-check form-check-custom form-check-solid mb-2">
+                        <input id="published" name="published" class="form-check-input" type="checkbox" @if($item->published) checked @endif value="{{$item->published}}" />
+                        <label for="published" class="form-check-label">Публикуване на продукта</label>
+                    </div>
+                    <div class="form-check form-check-custom form-check-solid mb-2">
+                        <input id="stock_hide" name="stock_hide" class="form-check-input" type="checkbox" @if($item->hide_price_when_out_of_stock) checked @endif value="{{$item->hide_price_when_out_of_stock}}" />
+                        <label for="stock_hide" class="form-check-label">Скрий цената при изчерпана наличност</label>
+                    </div>
+                    <div class="form-check form-check-custom form-check-solid mb-2">
+                        <input id="delivery_on_request" name="delivery_on_request" class="form-check-input" type="checkbox" @if($item->status_delivery_on_request) checked @endif value="{{$item->status_delivery_on_request}}" />
+                        <label for="delivery_on_request" class="form-check-label">Доставка по заявка</label>
+                    </div>
+                </div>
+            </div>
         </div>
         <!--end::Aside column-->
         <!--begin::Main column-->
         <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+
             <!--begin:::Tabs-->
             <ul class="nav nav-custom nav-tabs nav-line-tabs nav-line-tabs-2x border-0 fs-4 fw-bold mb-n2">
-                <!--begin:::Tab item-->
                 <li class="nav-item">
                     <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#kt_ecommerce_add_product_general">Основни</a>
                 </li>
-                <!--end:::Tab item-->
-                <!--begin:::Tab item-->
+                <li class="nav-item">
+                    <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_media">Снимки</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_seo">SEO</a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_add_product_advanced">B2B</a>
                 </li>
-                <!--end:::Tab item-->
-                <!--begin:::Tab item-->
+
                 <li class="nav-item">
-                    <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_add_product_reviews">Отзиви</a>
+                    <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#kt_ecommerce_add_product_variations">Разновидности</a>
                 </li>
-                <!--end:::Tab item-->
+
             </ul>
             <!--end:::Tabs-->
+
             <!--begin::Tab content-->
             <div class="tab-content">
                 <!--begin::Tab pane-->
@@ -122,15 +193,69 @@
                                 <!--begin::Input group-->
                                 <div class="mb-10 fv-row">
                                     <!--begin::Label-->
-                                    <label class="required form-label">Име</label>
+                                    <label class="required form-label">Наименование на продукта</label>
                                     <!--end::Label-->
                                     <!--begin::Input-->
-                                    <input type="text" name="product_name" class="form-control mb-2" placeholder="Product name" value="{{ $item->name }}" />
+                                    <input type="text" name="product_name" class="form-control mb-2" placeholder="Въведете наименованието на продукта." value="{{ $item->name }}" required />
+                                    <label class="required form-label">URL</label>
+                                    <!--end::Label-->
+                                    <!--begin::Input-->
+                                    <input type="text" name="url" class="form-control mb-4" placeholder="Въведете наименованието на продукта." value="{{ $item->url }}" required />
                                     <!--end::Input-->
                                     <div class="d-flex flex-wrap gap-5">
+                                        <!--begin::Input group-->
+                                        <div class="fv-row flex-md-root">
+                                            <!--begin::Label-->
+                                            <label class="required form-label">Цена</label>
+                                            <!--end::Label-->
+                                            <!--begin::Input-->
+                                            <input type="text" name="price" class="form-control mb-2" placeholder="Цена на продукта" value="{{ $item->price }}" />
+                                            <!--end::Input-->
+                                            <div class="text-muted fs-7 mb-10">Въведете цена в (лв.)</div>
+                                        </div>
+
+                                        <!--end::Input group-->
+                                        <!--begin::Input group-->
+                                        <div class="fv-row flex-md-root">
+                                            <!--begin::Label-->
+                                            <label class="form-label">Промоция</label>
+                                            <!--end::Label-->
+                                            <!--begin::Input-->
+                                            <input type="text" name="promo" class="form-control mb-2" value="{{ $item->promo }}" />
+                                            <!--end::Input-->
+                                            <div class="text-muted fs-7 mb-10">Въведете промо цена в (лв.)</div>
+                                        </div>
+                                        <!--end::Input group-->
+                                        <!--begin::Input group-->
+                                        <div class="fv-row flex-md-root">
+                                            <!--begin::Label-->
+                                            <label class="form-label">От</label>
+                                            <!--end::Label-->
+                                            <!--begin::Input-->
+                                            <input type="text" name="fdate" class="form-control mb-2 datepicker" @if($item->fdate) value="{{ $item->getPromodates($item->fdate)}}" @endif id="kt_daterangepicker_1"/>
+                                            <div class="text-muted fs-7 mb-10">Начало на промоцията.</div>
+
+                                            <!--end::Input-->
+                                        </div>
+                                        <!--end::Input group-->
+                                        <!--begin::Input group-->
+                                        <div class="fv-row flex-md-root">
+                                            <!--begin::Label-->
+                                            <label class="form-label">До</label>
+                                            <!--end::Label-->
+                                            <!--begin::Input-->
+                                            <input type="text" name="tdate" class="form-control mb-2 datepicker" @if($item->tdate) value="{{ $item->getPromodates($item->tdate)}}" @endif id="kt_daterangepicker_2"/>
+                                            <div class="text-muted fs-7 mb-10">Край на промоцията.</div>
+
+                                            <!--end::Input-->
+                                        </div>
+                                        <!--end::Input group-->
+                                    </div>
+
+                                    <div class="d-flex flex-wrap gap-5 mb-5">
                                         <div class="fv-row w-100 flex-md-root">
                                             <div class="required form-label">
-                                                Код
+                                                Код на продукта
                                             </div>
                                             <input type="text" name="code" class="form-control" value="{{ $item->code }}" />
                                         </div>
@@ -152,79 +277,200 @@
                                             </div>
                                             <input type="number" name="quantity" class="form-control" value="{{ $item->quantity }}" />
                                         </div>
+                                    </div>
+                                    <div class="d-flex flex-wrap gap-5 ">
+                                        <div class=" fv-row me-5">
+                                            <!--begin::Label-->
+                                            <label class="required form-label">Тегло</label>
+                                            <!--end::Label-->
+                                            <!--begin::Editor-->
+                                            <input type="text" name="weight" class="form-control mb-2" placeholder="Тегло на продукта в кг." value="{{$item->delivery}}" require />
+                                            <div class="text-muted fs-7 mb-10">Въведете теглото на продукта в кг.</div>
+                                        </div>
                                         <div class="fv-row w-100 flex-md-root">
                                             <div class="form-label">
-                                                Тегло
+                                                Цвят на фона
                                             </div>
-                                            <input type="number" step="0.01" name="weight" class="form-control" value="{{ $item->weight }}" />
+                                            <input type="color" id="head" name="background" value="{{old('background') ?? $label['background']}}" />
                                         </div>
+                                        <div class="fv-row w-100 flex-md-root">
+                                            <div class="form-label">
+                                                Цвят на текста
+                                            </div>
+                                            <input type="color" id="head" name="color" value="{{old('color') ?? $label['color']}}" />
+                                        </div>
+                                        <div class="fv-row w-100 flex-md-root">
+                                            <div class="form-label">
+                                                Етикет
+                                            </div>
+                                            <input type="text" name="label" class="form-control" value="{{ old('label') ?? $label['text'] }}" />
+                                        </div>
+
                                     </div>
                                 </div>
+
+
                                 <!--end::Input group-->
                                 <!--begin::Input group-->
                                 <div>
                                     <!--begin::Label-->
-                                    <label class="form-label">Описание</label>
+                                    <label class="form-label">Описание на продукта</label>
                                     <!--end::Label-->
                                     <!--begin::Editor-->
                                     <textarea name="description" class="form-control wysiwyg">{{ $item->description }}</textarea>
                                     <!--end::Editor-->
                                     <!--begin::Description-->
-                                    <div class="text-muted fs-7">Set a description to the product for better visibility.</div>
+                                    <div class="text-muted fs-7">Тук опишете продукта.</div>
+                                    <!--end::Description-->
+                                </div>
+
+                                <div>
+                                    <!--begin::Label-->
+                                    <label class="form-label pt-5">Кратък текст (до 150 символа)</label>
+                                    <!--end::Label-->
+                                    <!--begin::Editor-->
+                                    <textarea name="short_text" class="form-control wysiwyg">{{ $item->text }}</textarea>
+                                    <!--end::Editor-->
+                                    <!--begin::Description-->
+                                    <div class="text-muted fs-7">Тук можете да оставите кратък текст.</div>
+                                    <!--end::Description-->
+                                </div>
+
+                                <div>
+                                    <!--begin::Label-->
+                                    <label class="form-label pt-5">Гаранция</label>
+                                    <!--end::Label-->
+                                    <!--begin::Editor-->
+                                    <textarea name="guaranty" class="form-control wysiwyg">{{ $item->guaranty }}</textarea>
+                                    <!--end::Editor-->
+                                    <!--begin::Description-->
+                                    <div class="text-muted fs-7">Тук можете да посочите условията за гаранция.</div>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Input group-->
                             </div>
                             <!--end::Card header-->
                         </div>
-                        <!--end::General options-->
-                        <!--begin::Media-->
+
+                    </div>
+                </div>
+                <!--end::Tab pane-->
+                <div class="tab-pane fade" id="kt_ecommerce_media" role="tab-panel">
+                    @include('admin.items.partials.media')
+                </div>
+                <div class="tab-pane fade" id="kt_ecommerce_seo" role="tab-panel">
+                    <div class="card card-flush py-4">
+                        <!--begin::Card header-->
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h2>SEO</h2>
+                            </div>
+                        </div>
+                        <!--end::Card header-->
+                        <!--begin::Card body-->
+                        <div class="card-body pt-0">
+                            <!--begin::Input group-->
+                            <div class="mb-10 fv-row">
+                                <label class="form-label">SEO заглавие (от 10 до 70 символа)</label>
+                                <input type="text" name="seo_title" class="form-control mb-2" value="{{ old('seo_title') ?? $seo->seot }}" />
+
+                                <label class="form-label">SEO описание (между 70 и 160 символа)</label>
+                                <textarea name="seo_description" class="form-control mb-2">{{ old('seo_description') ?? $seo->seod }}</textarea>
+
+                                <label class="form-label">SEO ключови думи (между 100 и 200 символа)</label>
+                                <input type="text" id="tags-input" name="seo_keys" class="form-control mb-2" value="{{ old('seo_keys') ?? $seo->seok }}" />
+                                <!--end::Input-->
+                            </div>
+                            <!--end::Input group-->
+                        </div>
+                        <!--end::Card header-->
+                    </div>
+                </div>
+                <!--begin::Tab pane-->
+                <div class="tab-pane fade" id="kt_ecommerce_add_product_advanced" role="tab-panel">
+                    <div class="d-flex flex-column gap-7 gap-lg-10">
+                        <!--begin::Inventory-->
                         <div class="card card-flush py-4">
                             <!--begin::Card header-->
                             <div class="card-header">
                                 <div class="card-title">
-                                    <h2>Снимки</h2>
+                                    <h2>B2b описание</h2>
+                                </div>
+                            </div>
+                            <div class="card-body pt-0">
+                                <!--begin::Label-->
+                                <label class="form-label">B2b описание на продукта</label>
+                                <!--end::Label-->
+                                <!--begin::Editor-->
+                                <textarea name="description_b2b" class="form-control wysiwyg">{{ $item->description_b2b }}</textarea>
+                                <!--end::Editor-->
+                                <!--begin::Description-->
+                                <div class="text-muted fs-7">Тук опишете продукта.</div>
+                                <!--end::Description-->
+                            </div>
+
+                            <!--begin::Card body-->
+                        </div>
+                        <div class="card card-flush py-4">
+                            <!--begin::Card header-->
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <h2>Складова наличност</h2>
                                 </div>
                             </div>
                             <!--end::Card header-->
                             <!--begin::Card body-->
                             <div class="card-body pt-0">
                                 <!--begin::Input group-->
-                                <div class="fv-row mb-2">
-                                    <!--begin::Dropzone-->
-                                    <div class="dropzone" id="kt_ecommerce_add_product_media">
-                                        <!--begin::Message-->
-                                        <div class="dz-message needsclick">
-                                            <!--begin::Icon-->
-                                            <i class="bi bi-file-earmark-arrow-up text-primary fs-3x"></i>
-                                            <!--end::Icon-->
-                                            <!--begin::Info-->
-                                            <div class="ms-4">
-                                                <h3 class="fs-5 fw-bolder text-gray-900 mb-1">Drop files here or click to upload.</h3>
-                                                <span class="fs-7 fw-bold text-gray-400">Upload up to 10 files</span>
-                                            </div>
-                                            <!--end::Info-->
+                                <!-- <div class="mb-10 fv-row">
+                                    <label class="required form-label">SKU</label>
+                                    <input type="text" name="sku" class="form-control mb-2" placeholder="SKU Number" value="011985001" />
+                                    <div class="text-muted fs-7">Enter the product SKU.</div>
+                                </div> -->
+                                <!--end::Input group-->
+                                <!--begin::Input group-->
+                                <!-- <div class="mb-10 fv-row">
+                                    <label class="required form-label">Barcode</label>
+                                    <input type="text" name="sku" class="form-control mb-2" placeholder="Barcode Number" value="45874521458" />
+                                    <div class="text-muted fs-7">Enter the product barcode number.</div>
+                                </div> -->
+                                <!--end::Input group-->
+                                <!--begin::Input group-->
+                                <div class="mb-5 fv-row">
+                                    <!--begin::Label-->
+                                    <label class=" form-label mb-5">Складoве</label>
+                                    <!--end::Label-->
+                                    <!--begin::Input-->
+                                    <div class="d-flex gap-10">
+                                        <input type="text" class="form-control mb-2" disabled value="СКЛАД 1">
+                                        <div class="form-check form-switch form-check-custom form-check-solid">
+                                            <input class="form-check-input" name="warehouse-1" type="checkbox" {{($item->warehouse_1_status == 1)  ? 'checked' : ''}} id="flexSwitchDefault" />
+                                            <label class="form-check-label" for="warehouse-1">
+                                                Статус
+                                            </label>
                                         </div>
                                     </div>
-                                    <!--end::Dropzone-->
+                                    <div class="d-flex gap-10">
+                                        <input type="text" class="form-control mb-2" disabled value="СКЛАД 9  СОФИЯ">
+                                        <div class="form-check form-switch form-check-custom form-check-solid">
+                                            <input class="form-check-input" name="warehouse-2" type="checkbox" {{($item->warehouse_9_status == 1)  ? 'checked' : ''}} id="flexSwitchDefault" />
+                                            <label class="form-check-label" for="warehouse-2">
+                                                Статус
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-10">
+                                        <input type="text" class="form-control mb-2" disabled value="СКЛАД ПЛОВДИВ">
+                                        <div class="form-check form-switch form-check-custom form-check-solid">
+                                            <input class="form-check-input" name="warehouse-3" type="checkbox" {{($item->warehouse_plovdiv_status == 1)  ? 'checked' : ''}} id="flexSwitchDefault" />
+                                            <label class="form-check-label" for="warehouse-3">
+                                                Статус
+                                            </label>
+                                        </div>
+                                    </div>
                                 </div>
-                                <!--end::Input group-->
-                                <!--begin::Description-->
-                                <div class="text-muted fs-7">Set the product media gallery.</div>
-                                <!--end::Description-->
                             </div>
-                            <!--end::Card header-->
-                        </div>
-                        <!--end::Media-->
-                        <!--begin::Pricing-->
-                        <div class="card card-flush py-4">
-                            <!--begin::Card header-->
-                            <div class="card-header">
-                                <div class="card-title">
-                                    <h2>Цени</h2>
-                                </div>
-                            </div>
-                            <!--end::Card header-->
+
                             <!--begin::Card body-->
                             <div class="card-body pt-0">
                                 <!--begin::Tax-->
@@ -235,7 +481,9 @@
                                         <label class="required form-label">Цена</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="price" class="form-control mb-2" placeholder="Product price" value="{{ $item->price }}" />
+                                        <input type="text" name="b2b_price" class="form-control mb-2" placeholder="Цена на продукта" value="{{ $item->value }}" />
+                                        <div class="text-muted fs-7 mb-10">Въведете цена в (лв.)</div>
+
                                         <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
@@ -245,7 +493,9 @@
                                         <label class="form-label">Промоция</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="promo" class="form-control mb-2" value="{{ $item->promo }}" />
+                                        <input type="text" name="b2b_promo" class="form-control mb-2" value="{{ $item->promo }}" />
+                                        <div class="text-muted fs-7 mb-10">Въведете промо цена в (лв.)</div>
+
                                         <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
@@ -255,7 +505,9 @@
                                         <label class="form-label">От</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="fdate" class="form-control mb-2 datepicker" value="{{ $item->fdate }}" />
+                                        <input type="text" name="sdate" class="form-control mb-2 datepicker" @if($item->sdate) value="{{ $item->getPromodates($item->sdate)}}" @endif id="kt_daterangepicker_3"/>
+                                        <div class="text-muted fs-7 mb-10">Начало на промоцията.</div>
+
                                         <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
@@ -265,7 +517,9 @@
                                         <label class="form-label">До</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="tdate" class="form-control mb-2 datepicker" value="{{ $item->tdate }}" />
+                                        <input type="text" name="edate" class="form-control mb-2 datepicker" @if($item->edate) value="{{ $item->getPromodates($item->edate)}}" @endif id="kt_daterangepicker_4"/>
+                                        <div class="text-muted fs-7 mb-10">Край на промоцията.</div>
+
                                         <!--end::Input-->
                                     </div>
                                     <!--end::Input group-->
@@ -274,1486 +528,813 @@
                             </div>
                             <!--end::Card header-->
                         </div>
-                        <!--end::Pricing-->
-                        <!--begin::General options-->
+                        @include('admin.items.partials.media-b2b')
+                        <!--end::Media-->
+
                         <div class="card card-flush py-4">
-                            <!--begin::Card header-->
                             <div class="card-header">
                                 <div class="card-title">
-                                    <h2>SEO</h2>
+                                    <h2>Marketplace мрежа</h2>
                                 </div>
                             </div>
-                            <!--end::Card header-->
-                            <!--begin::Card body-->
+
                             <div class="card-body pt-0">
-                                <!--begin::Input group-->
-                                <div class="mb-10 fv-row">
-                                    <label class="form-label">SEO заглавие</label>
-                                    <input type="text" name="seot" class="form-control mb-2" value="{{ $item->seot }}" />
+                                <!--begin::Tax-->
+                                <div class="d-flex flex-wrap gap-5">
+                                    <!--begin::Input group-->
 
-                                    <label class="form-label">SEO описание</label>
-                                    <textarea name="seod" class="form-control mb-2">{{ $item->seod }}</textarea>
-
-                                    <label class="form-label">SEO ключови думи</label>
-                                    <input type="text" name="seok" class="form-control mb-2" value="{{ $item->seok }}" />
-                                    <!--end::Input-->
-<!--                                    <div class="d-flex flex-wrap gap-5">
-                                        <div class="fv-row w-100 flex-md-root">
-                                            <div class="required form-label">
-                                                Код
-                                            </div>
-                                            <input type="text" name="code" class="form-control" value="{{ $item->code }}" />
-                                        </div>
-                                        <div class="fv-row w-100 flex-md-root">
-                                            <div class="form-label">
-                                                EAN
-                                            </div>
-                                            <input type="text" name="ean" class="form-control" value="{{ $item->ean }}" />
-                                        </div>
-                                        <div class="fv-row w-100 flex-md-root">
-                                            <div class="form-label">
-                                                Допълнителен код
-                                            </div>
-                                            <input type="text" name="s_code" class="form-control" value="{{ $item->s_code }}" />
-                                        </div>
-                                        <div class="fv-row w-100 flex-md-root">
-                                            <div class="form-label">
-                                                Тегло
-                                            </div>
-                                            <input type="number" step="0.01" name="weight" class="form-control" value="{{ $item->weight }}" />
-                                        </div>
-                                    </div>-->
+                                    <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
+                                        <input id="olx" name="olx" class="form-check-input" type="checkbox" @if($item->olx) checked @endif value="{{$item->olx}}" />
+                                        <label for="olx" class="form-check-label">Публикувай в OLX</label>
+                                    </div>
+                                    <!--end::Input group-->
+                                    <!--begin::Input group-->
+                                    <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
+                                        <input id="emag" name="emag" class="form-check-input" type="checkbox" @if($item->emag) checked @endif value="{{$item->emag}}" />
+                                        <label for="emag" class="form-check-label">Публикувай в eMag</label>
+                                    </div>
+                                    <!--end::Input group-->
+                                    <!--begin::Input group-->
+                                    <div class="fv-row flex-md-root form-check form-check-custom form-check-solid mb-2">
+                                        <input id="bazar" name="bazar" class="form-check-input" type="checkbox" @if($item->bazar) checked @endif value="{{$item->bazar}}" />
+                                        <label for="bazar" class="form-check-label">Публикувай в Pazaruvaj.com</label>
+                                    </div>
+                                    <!--end::Input group-->
                                 </div>
-                                <!--end::Input group-->
+                                <!--end:Tax-->
                             </div>
-                            <!--end::Card header-->
                         </div>
-                        <!--end::General options-->
+
                     </div>
                 </div>
-                <!--end::Tab pane-->
-                <!--begin::Tab pane-->
-                <div class="tab-pane fade" id="kt_ecommerce_add_product_advanced" role="tab-panel">
+
+                <div class="tab-pane fade" id="kt_ecommerce_add_product_variations" role="tab-panel">
                     <div class="d-flex flex-column gap-7 gap-lg-10">
-                        <!--begin::Inventory-->
-                        <div class="card card-flush py-4">
+                        <div class="card card-flush py-4 mb-5">
                             <!--begin::Card header-->
                             <div class="card-header">
                                 <div class="card-title">
-                                    <h2>Inventory</h2>
+                                    <h2>Цвят</h2>
                                 </div>
                             </div>
-                            <!--end::Card header-->
-                            <!--begin::Card body-->
+
                             <div class="card-body pt-0">
-                                <!--begin::Input group-->
-                                <div class="mb-10 fv-row">
-                                    <!--begin::Label-->
-                                    <label class="required form-label">SKU</label>
-                                    <!--end::Label-->
-                                    <!--begin::Input-->
-                                    <input type="text" name="sku" class="form-control mb-2" placeholder="SKU Number" value="011985001" />
-                                    <!--end::Input-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Enter the product SKU.</div>
-                                    <!--end::Description-->
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Input group-->
-                                <div class="mb-10 fv-row">
-                                    <!--begin::Label-->
-                                    <label class="required form-label">Barcode</label>
-                                    <!--end::Label-->
-                                    <!--begin::Input-->
-                                    <input type="text" name="sku" class="form-control mb-2" placeholder="Barcode Number" value="45874521458" />
-                                    <!--end::Input-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Enter the product barcode number.</div>
-                                    <!--end::Description-->
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Input group-->
-                                <div class="mb-10 fv-row">
-                                    <!--begin::Label-->
-                                    <label class="required form-label">Quantity</label>
-                                    <!--end::Label-->
-                                    <!--begin::Input-->
-                                    <div class="d-flex gap-3">
-                                        <input type="number" name="shelf" class="form-control mb-2" placeholder="On shelf" value="24" />
-                                        <input type="number" name="warehouse" class="form-control mb-2" placeholder="In warehouse" />
-                                    </div>
-                                    <!--end::Input-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Enter the product quantity.</div>
-                                    <!--end::Description-->
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Input group-->
-                                <div class="fv-row">
-                                    <!--begin::Label-->
-                                    <label class="form-label">Allow Backorders</label>
-                                    <!--end::Label-->
-                                    <!--begin::Input-->
-                                    <div class="form-check form-check-custom form-check-solid mb-2">
-                                        <input class="form-check-input" type="checkbox" value="" />
-                                        <label class="form-check-label">Yes</label>
-                                    </div>
-                                    <!--end::Input-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Allow customers to purchase products that are out of stock.</div>
-                                    <!--end::Description-->
-                                </div>
-                                <!--end::Input group-->
-                            </div>
-                            <!--end::Card header-->
-                        </div>
-                        <!--end::Inventory-->
-                        <!--begin::Variations-->
-                        <div class="card card-flush py-4">
-                            <!--begin::Card header-->
-                            <div class="card-header">
-                                <div class="card-title">
-                                    <h2>Variations</h2>
-                                </div>
-                            </div>
-                            <!--end::Card header-->
-                            <!--begin::Card body-->
-                            <div class="card-body pt-0">
-                                <!--begin::Input group-->
                                 <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
-                                    <!--begin::Label-->
-                                    <label class="form-label">Add Product Variations</label>
-                                    <!--end::Label-->
-                                    <!--begin::Repeater-->
-                                    <div id="kt_ecommerce_add_product_options">
-                                        <!--begin::Form group-->
+                                    <div id="kt_ecommerce_add_product_color">
                                         <div class="form-group">
-                                            <div data-repeater-list="kt_ecommerce_add_product_options" class="d-flex flex-column gap-3">
-                                                <div data-repeater-item="" class="form-group d-flex flex-wrap gap-5">
+                                            @foreach($item_colors as $color)
+                                            <div class="form-group d-flex flex-wrap gap-5 mb-5" data-size="">
+                                                <input type="text" class="form-control mw-100 w-150px" name="color_id[]" value="{{$color->name}}" />
+                                                <input type="number" step='1' class="form-control mw-100 w-150px" name="color_quantity[]" placeholder="Количество" value="{{$color->quantity}}" />
+                                                <input type="number" step='0.01' class="form-control mw-100 w-150px" name="color_price[]" placeholder="Оскъпяване (лв.)" value="{{$color->price}}" />
+                                                <input type="color" id="favcolor" name="color_code[]" value="{{$color->value}}"><br><br>
+                                                <button type="button" data-delete="{{route('admin.products.variations_delete', $color)}}" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                            <rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />
+                                                            <rect x="8.46447" y="7.05029" width="12" height="2" rx="1" transform="rotate(45 8.46447 7.05029)" fill="black" />
+                                                        </svg> </span> <!--end::Svg Icon--></button>
+                                            </div>
+                                            @endforeach
+
+                                            <div data-repeater-list="kt_ecommerce_add_product_color" class="d-flex flex-column gap-3">
+                                                <div data-repeater-item="color" class="form-group d-flex flex-wrap gap-5">
                                                     <!--begin::Select2-->
-                                                    <div class="w-100 w-md-200px">
-                                                        <select class="form-select" name="product_option" data-placeholder="Select a variation" data-kt-ecommerce-catalog-add-product="product_option">
-                                                            <option></option>
-                                                            <option value="color">Color</option>
-                                                            <option value="size">Size</option>
-                                                            <option value="material">Material</option>
-                                                            <option value="style">Style</option>
-                                                        </select>
-                                                    </div>
-                                                    <!--end::Select2-->
-                                                    <!--begin::Input-->
-                                                    <input type="text" class="form-control mw-100 w-200px" name="product_option_value" placeholder="Variation" />
-                                                    <!--end::Input-->
-                                                    <button type="button" data-repeater-delete="" class="btn btn-sm btn-icon btn-light-danger">
-                                                        <!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg-->
-                                                        <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />
-																							<rect x="8.46447" y="7.05029" width="12" height="2" rx="1" transform="rotate(45 8.46447 7.05029)" fill="black" />
-																						</svg>
-																					</span>
-                                                        <!--end::Svg Icon-->
-                                                    </button>
+                                                    {{-- <div class="w-80 w-md-120px" style="width: 200px;">
+                                            <select class="form-select" name="color_id[]" data-control="select2" data-placeholder="Изберете цвят" data-kt-ecommerce-catalog-add-product="product_option">
+                                                <option></option>
+                                                @foreach(App\Models\ItemVariationType::where('type', 'color')->get() as $color)
+                                                <option value="{{$color->id}}">{{$color->name}}</option>
+                                                    @endforeach
+                                                    </select>
                                                 </div>
+                                                <input type="number" step='1' class="form-control mw-100 w-150px" name="color_quantity[]" placeholder="Количество" />
+                                                <input type="number" step='0.01' class="form-control mw-100 w-150px" name="color_price[]" placeholder="Оскъпяване (лв.)" />
+                                                <input type="color" id="favcolor" name="color_code[]"><br><br>
+                                                --}}
                                             </div>
                                         </div>
-                                        <!--end::Form group-->
-                                        <!--begin::Form group-->
-                                        <div class="form-group mt-5">
-                                            <button type="button" data-repeater-create="" class="btn btn-sm btn-light-primary">
-                                                <!--begin::Svg Icon | path: icons/duotune/arrows/arr087.svg-->
-                                                <span class="svg-icon svg-icon-2">
-																			<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																				<rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
-																				<rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
-																			</svg>
-																		</span>
-                                                <!--end::Svg Icon-->Add another variation</button>
-                                        </div>
-                                        <!--end::Form group-->
                                     </div>
-                                    <!--end::Repeater-->
+                                    <div class="form-group mt-5">
+                                        <button type="button" class="btn btn-primary" id="dynamic-add-color" data-repeater-create="" class="btn btn-sm btn-light-primary">
+                                            <span class="svg-icon svg-icon-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                                    <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                                </svg>
+                                            </span>
+                                            Добави цвят
+                                        </button>
+                                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#kt_modal_1"> <!--begin::Svg Icon | path: icons/duotune/arrows/arr087.svg-->
+                                            <span class="svg-icon svg-icon-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                                    <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                                </svg>
+                                            </span>
+                                            Създай нов цвят
+                                        </button>
+
+                                    </div>
                                 </div>
-                                <!--end::Input group-->
                             </div>
-                            <!--end::Card header-->
                         </div>
-                        <!--end::Variations-->
-                        <!--begin::Shipping-->
-                        <div class="card card-flush py-4">
-                            <!--begin::Card header-->
-                            <div class="card-header">
-                                <div class="card-title">
-                                    <h2>Shipping</h2>
-                                </div>
-                            </div>
-                            <!--end::Card header-->
-                            <!--begin::Card body-->
-                            <div class="card-body pt-0">
-                                <!--begin::Input group-->
-                                <div class="fv-row">
-                                    <!--begin::Input-->
-                                    <div class="form-check form-check-custom form-check-solid mb-2">
-                                        <input class="form-check-input" type="checkbox" id="kt_ecommerce_add_product_shipping_checkbox" value="1" checked="checked" />
-                                        <label class="form-check-label">This is a physical product</label>
-                                    </div>
-                                    <!--end::Input-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Set if the product is a physical or digital item. Physical products may require shipping.</div>
-                                    <!--end::Description-->
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Shipping form-->
-                                <div id="kt_ecommerce_add_product_shipping" class="mt-10">
-                                    <!--begin::Input group-->
-                                    <div class="mb-10 fv-row">
-                                        <!--begin::Label-->
-                                        <label class="form-label">Weight</label>
-                                        <!--end::Label-->
-                                        <!--begin::Editor-->
-                                        <input type="text" name="weight" class="form-control mb-2" placeholder="Product weight" value="4.3" />
-                                        <!--end::Editor-->
-                                        <!--begin::Description-->
-                                        <div class="text-muted fs-7">Set a product weight in kilograms (kg).</div>
-                                        <!--end::Description-->
-                                    </div>
-                                    <!--end::Input group-->
-                                    <!--begin::Input group-->
-                                    <div class="fv-row">
-                                        <!--begin::Label-->
-                                        <label class="form-label">Dimension</label>
-                                        <!--end::Label-->
-                                        <!--begin::Input-->
-                                        <div class="d-flex flex-wrap flex-sm-nowrap gap-3">
-                                            <input type="number" name="width" class="form-control mb-2" placeholder="Width (w)" value="12" />
-                                            <input type="number" name="height" class="form-control mb-2" placeholder="Height (h)" value="4" />
-                                            <input type="number" name="length" class="form-control mb-2" placeholder="Lengtn (l)" value="8.5" />
-                                        </div>
-                                        <!--end::Input-->
-                                        <!--begin::Description-->
-                                        <div class="text-muted fs-7">Enter the product dimensions in centimeters (cm).</div>
-                                        <!--end::Description-->
-                                    </div>
-                                    <!--end::Input group-->
-                                </div>
-                                <!--end::Shipping form-->
-                            </div>
-                            <!--end::Card header-->
-                        </div>
-                        <!--end::Shipping-->
-                        <!--begin::Meta options-->
-                        <div class="card card-flush py-4">
-                            <!--begin::Card header-->
-                            <div class="card-header">
-                                <div class="card-title">
-                                    <h2>Meta Options</h2>
-                                </div>
-                            </div>
-                            <!--end::Card header-->
-                            <!--begin::Card body-->
-                            <div class="card-body pt-0">
-                                <!--begin::Input group-->
-                                <div class="mb-10">
-                                    <!--begin::Label-->
-                                    <label class="form-label">Meta Tag Title</label>
-                                    <!--end::Label-->
-                                    <!--begin::Input-->
-                                    <input type="text" class="form-control mb-2" name="meta_title" placeholder="Meta tag name" />
-                                    <!--end::Input-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Set a meta tag title. Recommended to be simple and precise keywords.</div>
-                                    <!--end::Description-->
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Input group-->
-                                <div class="mb-10">
-                                    <!--begin::Label-->
-                                    <label class="form-label">Meta Tag Description</label>
-                                    <!--end::Label-->
-                                    <!--begin::Editor-->
-                                    <div id="kt_ecommerce_add_product_meta_description" name="kt_ecommerce_add_product_meta_description" class="min-h-100px mb-2"></div>
-                                    <!--end::Editor-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Set a meta tag description to the product for increased SEO ranking.</div>
-                                    <!--end::Description-->
-                                </div>
-                                <!--end::Input group-->
-                                <!--begin::Input group-->
-                                <div>
-                                    <!--begin::Label-->
-                                    <label class="form-label">Meta Tag Keywords</label>
-                                    <!--end::Label-->
-                                    <!--begin::Editor-->
-                                    <input id="kt_ecommerce_add_product_meta_keywords" name="kt_ecommerce_add_product_meta_keywords" class="form-control mb-2" />
-                                    <!--end::Editor-->
-                                    <!--begin::Description-->
-                                    <div class="text-muted fs-7">Set a list of keywords that the product is related to. Separate the keywords by adding a comma
-                                        <code>,</code>between each keyword.</div>
-                                    <!--end::Description-->
-                                </div>
-                                <!--end::Input group-->
-                            </div>
-                            <!--end::Card header-->
-                        </div>
-                        <!--end::Meta options-->
                     </div>
                 </div>
-                <!--end::Tab pane-->
-                <!--begin::Tab pane-->
-                <div class="tab-pane fade" id="kt_ecommerce_add_product_reviews" role="tab-panel">
-                    <div class="d-flex flex-column gap-7 gap-lg-10">
-                        <!--begin::Reviews-->
-                        <div class="card card-flush py-4">
-                            <!--begin::Card header-->
-                            <div class="card-header">
-                                <!--begin::Card title-->
-                                <div class="card-title">
-                                    <h2>Customer Reviews</h2>
-                                </div>
-                                <!--end::Card title-->
-                                <!--begin::Card toolbar-->
-                                <div class="card-toolbar">
-                                    <!--begin::Rating label-->
-                                    <span class="fw-bolder me-5">Overall Rating:</span>
-                                    <!--end::Rating label-->
-                                    <!--begin::Overall rating-->
-                                    <div class="rating">
-                                        <div class="rating-label checked">
-                                            <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                            <span class="svg-icon svg-icon-2">
-																			<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																				<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																			</svg>
-																		</span>
-                                            <!--end::Svg Icon-->
+
+
+                <div class="card card-flush py-4 mb-5">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Размери</h2>
+                        </div>
+                    </div>
+                    <div class="card-body pt-0 mb-5">
+                        <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
+                            <div id="kt_ecommerce_add_product_size">
+                                <div class="form-group">
+                                    @foreach($item_sizes as $size)
+                                    <div class="form-group d-flex flex-wrap gap-5 mb-5" data-size="">
+                                        <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" value="{{$size->name}}" />
+                                        <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" value="{{$size->quantity}}" />
+                                        <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" value="{{$size->price}}" />
+                                        <div class="col">
+                                            <label for="size_filter[]" class="form-label">Само филтър</label>
+                                            <select class="form-select-sm" aria-label="Select example" name="size_filter[]">
+                                                <option value="">НЕ</option>
+                                                <option value="1" @if($size->is_filter_only) selected @endif>ДА</option>
+                                            </select>
                                         </div>
-                                        <div class="rating-label checked">
-                                            <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                            <span class="svg-icon svg-icon-2">
-																			<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																				<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																			</svg>
-																		</span>
-                                            <!--end::Svg Icon-->
-                                        </div>
-                                        <div class="rating-label checked">
-                                            <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                            <span class="svg-icon svg-icon-2">
-																			<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																				<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																			</svg>
-																		</span>
-                                            <!--end::Svg Icon-->
-                                        </div>
-                                        <div class="rating-label checked">
-                                            <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                            <span class="svg-icon svg-icon-2">
-																			<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																				<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																			</svg>
-																		</span>
-                                            <!--end::Svg Icon-->
-                                        </div>
-                                        <div class="rating-label">
-                                            <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                            <span class="svg-icon svg-icon-2">
-																			<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																				<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																			</svg>
-																		</span>
-                                            <!--end::Svg Icon-->
+                                        <button type="button" data-delete="{{route('admin.products.variations_delete', $size)}}" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />
+                                                    <rect x="8.46447" y="7.05029" width="12" height="2" rx="1" transform="rotate(45 8.46447 7.05029)" fill="black" />
+                                                </svg> </span> <!--end::Svg Icon--></button>
+
+                                    </div>
+                                    @endforeach
+                                    <div data-repeater-list="kt_ecommerce_add_product_size" class="d-flex flex-column gap-3">
+                                        <div data-repeater-item="size" class="form-group d-flex flex-wrap gap-5">
+                                            <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" />
+                                            <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" />
+                                            <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" />
+                                            <div class="col">
+                                                <label for="size_filter[]" class="form-label">Само филтър</label>
+                                                <select class="form-select-sm" aria-label="Select example" name="size_filter[]">
+                                                    <option value="">НЕ</option>
+                                                    <option value="1">ДА</option>
+                                                </select>
+                                            </div>
                                         </div>
                                     </div>
-                                    <!--end::Overall rating-->
                                 </div>
-                                <!--end::Card toolbar-->
+                                <div class="form-group mt-5">
+                                    <button type="button" class="btn btn-primary" id="dynamic-add-size" data-repeater-create="size" class="btn btn-sm btn-light-primary">
+                                        <span class="svg-icon svg-icon-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                                <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                            </svg>
+                                        </span>
+                                        Добави размер
+                                    </button>
+                                </div>
                             </div>
-                            <!--end::Card header-->
-                            <!--begin::Card body-->
-                            <div class="card-body pt-0">
-                                <!--begin::Table-->
-                                <table class="table table-row-dashed fs-6 gy-5 my-0" id="kt_ecommerce_add_product_reviews">
-                                    <!--begin::Table head-->
-                                    <thead>
-                                    <tr class="text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">
-                                        <th class="w-10px pe-2">
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid me-3">
-                                                <input class="form-check-input" type="checkbox" data-kt-check="true" data-kt-check-target="#kt_ecommerce_add_product_reviews .form-check-input" value="1" />
-                                            </div>
-                                        </th>
-                                        <th class="min-w-125px">Rating</th>
-                                        <th class="min-w-175px">Customer</th>
-                                        <th class="min-w-175px">Comment</th>
-                                        <th class="min-w-100px text-end fs-7">Date</th>
-                                    </tr>
-                                    </thead>
-                                    <!--end::Table head-->
-                                    <!--begin::Table body-->
-                                    <tbody>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-5">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <div class="symbol-label bg-light-danger">
-                                                        <span class="text-danger">M</span>
-                                                    </div>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">Melody Macy</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">I like this design</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">Today</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-5">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <span class="symbol-label" style="background-image:url(assets/media/avatars/300-1.jpg)"></span>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">Max Smith</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">Good product for outdoors or indoors</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">day ago</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-4">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <span class="symbol-label" style="background-image:url(assets/media/avatars/300-5.jpg)"></span>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">Sean Bean</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">Awesome quality with great materials used, but could be more comfortable</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">11:20 PM</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-5">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <span class="symbol-label" style="background-image:url(assets/media/avatars/300-25.jpg)"></span>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">Brian Cox</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">This is the best product I've ever used.</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">2 days ago</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-3">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <div class="symbol-label bg-light-warning">
-                                                        <span class="text-warning">C</span>
-                                                    </div>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">Mikaela Collins</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">I thought it was just average, I prefer other brands</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">July 25</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-5">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <span class="symbol-label" style="background-image:url(assets/media/avatars/300-9.jpg)"></span>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">Francis Mitcham</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">Beautifully crafted. Worth every penny.</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">July 24</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-4">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <div class="symbol-label bg-light-danger">
-                                                        <span class="text-danger">O</span>
-                                                    </div>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">Olivia Wild</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">Awesome value for money. Shipping could be faster tho.</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">July 13</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-5">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <div class="symbol-label bg-light-primary">
-                                                        <span class="text-primary">N</span>
-                                                    </div>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">Neil Owen</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">Excellent quality, I got it for my son's birthday and he loved it!</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">May 25</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-5">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <span class="symbol-label" style="background-image:url(assets/media/avatars/300-23.jpg)"></span>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">Dan Wilson</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">I got this for Christmas last year, and it's still the best product I've ever used!</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">April 15</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-5">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <div class="symbol-label bg-light-danger">
-                                                        <span class="text-danger">E</span>
-                                                    </div>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">Emma Bold</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">Was skeptical at first, but after using it for 3 months, I'm hooked! Will definately buy another!</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">April 3</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-4">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <span class="symbol-label" style="background-image:url(assets/media/avatars/300-12.jpg)"></span>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">Ana Crown</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">Great product, too bad I missed out on the sale.</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">March 17</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-5">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <div class="symbol-label bg-light-info">
-                                                        <span class="text-info">A</span>
-                                                    </div>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">Robert Doe</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">Got this on sale! Best decision ever!</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">March 12</span>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <!--begin::Checkbox-->
-                                            <div class="form-check form-check-sm form-check-custom form-check-solid mt-1">
-                                                <input class="form-check-input" type="checkbox" value="1" />
-                                            </div>
-                                            <!--end::Checkbox-->
-                                        </td>
-                                        <td data-order="rating-5">
-                                            <!--begin::Rating-->
-                                            <div class="rating">
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                                <div class="rating-label checked">
-                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen029.svg-->
-                                                    <span class="svg-icon svg-icon-2">
-																						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-																							<path d="M11.1359 4.48359C11.5216 3.82132 12.4784 3.82132 12.8641 4.48359L15.011 8.16962C15.1523 8.41222 15.3891 8.58425 15.6635 8.64367L19.8326 9.54646C20.5816 9.70867 20.8773 10.6186 20.3666 11.1901L17.5244 14.371C17.3374 14.5803 17.2469 14.8587 17.2752 15.138L17.7049 19.382C17.7821 20.1445 17.0081 20.7069 16.3067 20.3978L12.4032 18.6777C12.1463 18.5645 11.8537 18.5645 11.5968 18.6777L7.69326 20.3978C6.99192 20.7069 6.21789 20.1445 6.2951 19.382L6.7248 15.138C6.75308 14.8587 6.66264 14.5803 6.47558 14.371L3.63339 11.1901C3.12273 10.6186 3.41838 9.70867 4.16744 9.54646L8.3365 8.64367C8.61089 8.58425 8.84767 8.41222 8.98897 8.16962L11.1359 4.48359Z" fill="black" />
-																						</svg>
-																					</span>
-                                                    <!--end::Svg Icon-->
-                                                </div>
-                                            </div>
-                                            <!--end::Rating-->
-                                        </td>
-                                        <td>
-                                            <a href="../../demo1/dist/apps/inbox/reply.html" class="d-flex text-dark text-gray-800 text-hover-primary">
-                                                <!--begin::Avatar-->
-                                                <div class="symbol symbol-circle symbol-25px me-3">
-                                                    <span class="symbol-label" style="background-image:url(assets/media/avatars/300-13.jpg)"></span>
-                                                </div>
-                                                <!--end::Avatar-->
-                                                <!--begin::Name-->
-                                                <span class="fw-bolder">John Miller</span>
-                                                <!--end::Name-->
-                                            </a>
-                                        </td>
-                                        <td class="text-gray-600 fw-bolder">Firesale is on! Buy now! Totally worth it!</td>
-                                        <td class="text-end">
-                                            <span class="fw-bold text-muted">March 11</span>
-                                        </td>
-                                    </tr>
-                                    </tbody>
-                                    <!--end::Table body-->
-                                </table>
-                                <!--end::Table-->
-                            </div>
-                            <!--end::Card body-->
                         </div>
-                        <!--end::Reviews-->
                     </div>
                 </div>
-                <!--end::Tab pane-->
+
+                <div class="card card-flush py-4">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Разновидности</h2>
+                        </div>
+                    </div>
+                    <div class="card-body pt-0">
+                        <div class="" data-kt-ecommerce-catalog-add-product="auto-options">
+                            <div id="kt_ecommerce_add_product_custom">
+                                <div class="form-group">
+                                    @foreach($item_variations as $variation)
+                                    <div class="form-group d-flex flex-wrap gap-5 mb-5" data-size="">
+                                        <input type="text" class="form-control mw-100 w-150px" name="custom_name[]" placeholder="Наименование" value="{{$variation->name}}" />
+                                        <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" value="{{$variation->quantity}}" />
+                                        <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)  " value="{{$variation->price}}" />
+                                        <input type="text" class="form-control mw-100 w-150px" name="custom_value[]" placeholder="Разновидност" value="{{$variation->value}}" />
+                                        <label for="custom_filter[]" class="form-label">Само филтър</label>
+
+                                        <div class="col">
+                                            <select class="form-select-sm" aria-label="Select example" name="custom_filter[]">
+                                                <option value="">НЕ</option>
+                                                <option value="1" @if($variation->is_filter_only) selected @endif>ДА</option>
+                                            </select>
+                                        </div>
+                                        <button type="button" data-delete="{{route('admin.products.variations_delete', $variation)}}" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />
+                                                    <rect x="8.46447" y="7.05029" width="12" height="2" rx="1" transform="rotate(45 8.46447 7.05029)" fill="black" />
+                                                </svg> </span> <!--end::Svg Icon--></button>
+                                    </div>
+                                    @endforeach
+
+                                    <div data-repeater-list="kt_ecommerce_add_product_custom" class="d-flex flex-column gap-3">
+                                        <div data-repeater-item="custom" class="form-group d-flex flex-wrap gap-5">
+                                            <input type="text" class="form-control mw-100 w-150px" name="custom_name[]" placeholder="Наименование" />
+                                            <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" />
+                                            <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)  " />
+                                            <input type="text" class="form-control mw-100 w-150px" name="custom_value[]" placeholder="Тип разновидност" />
+                                            <div class="col">
+                                                <label for="custom_filter[]" class="form-label">Само филтър</label>
+                                                <select class="form-select-sm" aria-label="Select example" name="custom_filter[]">
+                                                    <option value="">НЕ</option>
+                                                    <option value="1">ДА</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group mt-5">
+                                    <button type="button" class="btn btn-primary" id="dynamic-add-custom" data-repeater-create="custom" class="btn btn-sm btn-light-primary">
+                                        <span class="svg-icon svg-icon-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                <rect opacity="0.5" x="11" y="18" width="12" height="2" rx="1" transform="rotate(-90 11 18)" fill="black" />
+                                                <rect x="6" y="11" width="12" height="2" rx="1" fill="black" />
+                                            </svg>
+                                        </span>
+                                        Добави разновидност
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <!--end::Tab content-->
-            <div class="d-flex justify-content-end">
-                <!--begin::Button-->
-                <a href="{{ url()->previous() }}" id="kt_ecommerce_add_product_cancel" class="btn btn-light me-5">Назад</a>
-                <!--end::Button-->
-                <!--begin::Button-->
-                <button type="submit" id="kt_ecommerce_add_product_submit" class="btn btn-primary">
-                    <span class="indicator-label">Запази</span>
-                    <span class="indicator-progress">Please wait...<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
-                </button>
-                <!--end::Button-->
-            </div>
+            <!--end::Tab pane-->
         </div>
-        <!--end::Main column-->
-    </form>
-    <!--end::Form-->
+
+        <!--end::Tab content-->
+        <div class="d-flex justify-content-end">
+            <!--begin::Button-->
+            <a href="{{ url()->previous() }}" id="kt_ecommerce_add_product_cancel" class="btn btn-light me-5">Назад</a>
+            <!--end::Button-->
+            <!--begin::Button-->
+            <button type="submit" id="kt_ecommerce_add_product_submit" class="btn btn-primary me-5">
+                <span class="indicator-label">Запази</span>
+                <span class="indicator-progress">Моля изчакайте...<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+            </button>
+            <button type="button" class="btn btn-primary submit_close">
+                <span class="indicator-label">Запази и затвори</span>
+                <span class="indicator-progress">Моля изчакайте...<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+            </button>
+            <!--end::Button-->
+        </div>
+    </div>
+    <!--end::Main column-->
+    </div>
+</form>
+<!--end::Form-->
+
+<div class="modal fade" tabindex="-1" id="kt_modal_1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Създай нов цвят
+                    <!--begin::Close-->
+                    <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="svg-icon svg-icon-2x"></span>
+                    </div>
+                    <!--end::Close-->
+            </div>
+            <form name="color_form" id="color_form" method="POST" action="{{route('admin.store.color')}}">
+                @csrf
+                <div class="modal-body">
+                    <div class="form-group mb-5">
+                        <label for="exampleInputEmail1">Наименование на цвета</label>
+                        <input type="text" id="color_name" name="color_name" class="form-control" required="">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">Цвят</label>
+                        <input type="text" id="color_color" name="color_color" class="form-control" required="">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
+                    <button type="button" id="color_form_submit" onclick="colorFormSubmit()" class="btn btn-primary">Запази</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('scripts')
-    <script src="https://cdn.tiny.cloud/1/u692bc9bnhbjp96x7k5ix4vsf1fw6nvy9zawe31ommj61dxy/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
-    <script>
-        $(document).ready(function () {
-            $('#date-published').flatpickr()
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+<script src="https://cdn.tiny.cloud/1/f7dhf0nnkoz4ojd2avzl3szvz6o4mgujvcx4bvt8ap9cbmt0/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
 
-            tinymce.init({
-                // Warning: the selector must match with the id attribute
-                selector: 'textarea.wysiwyg',
-                height: 300,
-                plugins: [
-                    'advlist autolink lists link charmap print preview anchor',
-                    'searchreplace visualblocks code fullscreen',
-                    'insertdatetime media table contextmenu paste code',
-                    'textcolor', 'code', 'image'
-                ],
-                toolbar: 'code | undo redo | insert | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor | fontsizeselect fontselect | image',
-                content_css: '//www.tinymce.com/css/codepen.min.css',
-                images_upload_url: '{{ route('admin.wysiwyg-media.store') }}',
-                relative_urls : false,
-                remove_script_host : false,
-                convert_urls : true
+<script src="{{ asset('assets/js/weband/compatability.js') }}"></script>
+
+<script>
+    function colorFormSubmit() {
+        const form = document.getElementById('color_form');
+        var formData = new FormData(form);
+        $.ajax({
+            url: form.getAttribute('action'),
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(data) {
+                document.querySelector('[data-bs-dismiss="modal"]').click();
+                Swal.fire("Успешно създадена.");
+            },
+            error: function(xhr) {
+                if (xhr.status === 422) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Грешка!',
+                        text: xhr.responseJSON.error
+                    });
+                } else {
+                    console.error(xhr);
+                }
+            }
+        });
+    }
+
+    function addNote() {
+        var note = $('#admin_note').val();
+        $.ajax({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            url: "{{route('admin.product_note', $item->id)}}",
+            method: 'POST',
+            data: {
+                admin_note: note,
+            },
+            success: function(response) {
+                if (response.success) {
+                    toastr.success(response.message, {
+                        positionClass: "toastr-top-center"
+                    });
+                } else {
+                    toastr.еrror(response.message, {
+                        positionClass: "toastr-top-center"
+                    });
+                }
+            },
+            error: function(error) {
+                console.log(error);
+            }
+        });
+    }
+
+    $(document).ready(function() {
+        $('.product_media_alt').on('input', function() {
+            var altTextValue = $(this).val();
+            var altUrl = $(this).data('alt-url');
+            var $this = $(this);
+            $.ajax({
+                url: altUrl,
+                method: 'POST',
+                data: {
+                    alt_text: altTextValue
+                },
+                success: function(response) {
+                    $this.closest('.alert-success').html('Промените бяха запазени.').show();
+                    $this.closest('.alert-danger').hide();
+                },
+                error: function(error) {
+                    $this.closest('.alert-danger').html('Вече съществува такъв Alt текст!').show();
+                    $this.closest('.alert-success').hide();
+                }
             });
         });
-    </script>
 
-    <script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
-    <script>
-        $(document).ready(function() {
-            $(".datepicker").daterangepicker({
-                singleDatePicker: true,
-                showDropdowns: true,
-                autoUpdateInput: false
+
+        $(".submit_close").on("click", function() {
+            $("<input>").attr({
+                type: "hidden",
+                name: "save_and_close",
+                value: "1"
+            }).appendTo("form");
+            $('#kt_ecommerce_add_product_form').submit();
+        });
+
+
+        var productsUrl = "{{ route('admin.getProducts.json') }}";
+
+        $('.js-data-example-ajax').select2({
+            ajax: {
+                url: productsUrl,
+                dataType: 'json',
+                delay: 100,
+                data: function(params) {
+                    return {
+                        q: params.term,
+                        page: params.page
+                    };
+                },
+                processResults: function(data, params) {
+                    var results = $.map(data, function(obj) {
+                        return {
+                            id: obj.id,
+                            text: obj.name
+                        };
+                    });
+
+                    return {
+                        results: results,
+                    };
+                },
+                cache: true
+            },
+            placeholder: 'Изберете продукти',
+            minimumInputLength: 3
+        });
+
+        $('#date-published').flatpickr()
+
+        tinymce.init({
+            // Warning: the selector must match with the id attribute
+            selector: 'textarea.wysiwyg',
+            height: 300,
+            plugins: [
+                'advlist autolink lists link charmap print preview anchor',
+                'searchreplace visualblocks code fullscreen',
+                'insertdatetime media table contextmenu paste code',
+                'textcolor', 'code', 'image'
+            ],
+            toolbar: 'code | undo redo | insert | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor | fontsizeselect fontselect | image',
+            content_css: '//www.tinymce.com/css/codepen.min.css',
+
+            relative_urls: false,
+            remove_script_host: false,
+            convert_urls: true
+        });
+    });
+</script>
+
+<script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
+<script>
+    Dropzone.autoDiscover = false; // Disable auto-initialization
+
+    // Initialize Dropzone
+
+
+    const imageDeleteButtons = document.querySelectorAll(".image-delete-btn");
+    imageDeleteButtons.forEach(function(button) {
+        button.addEventListener("click", function(e) {
+            e.preventDefault();
+
+            const route = button.getAttribute('data-route');
+            const divId = button.getAttribute('data-div-id');
+
+            Swal.fire({
+                text: "Сигурни ли сте, че искате да изтриете тази снимка?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Да",
+                cancelButtonText: "Не",
+                buttonsStyling: false,
+                customClass: {
+                    confirmButton: "btn btn-danger",
+                    cancelButton: "btn btn-secondary",
+                },
+            }).then(result => {
+                if (result.isConfirmed) {
+                    fetch(route, {
+                            method: 'DELETE',
+                            headers: {
+                                'X-CSRF-TOKEN': document.querySelector(
+                                    'meta[name="csrf-token"]').getAttribute('content')
+                            }
+                        })
+                        .then(response => {
+                            if (response.ok) {
+                                Swal.fire({
+                                    text: "Снимката е успешно изтрита.",
+                                    icon: "success",
+                                    buttonsStyling: false,
+                                    confirmButtonText: "Добре",
+                                    customClass: {
+                                        confirmButton: "btn btn-primary",
+                                    },
+                                });
+
+                                const row = document.getElementById(divId);
+                                console.log(row);
+                                if (row) {
+                                    row.remove();
+                                }
+                            } else {
+                                throw new Error('Грешка при изтриване на снимката.');
+                            }
+                        })
+                        .catch(error => {
+                            Swal.fire({
+                                text: "Възникна грешка при изтриването на снимката.",
+                                icon: "error",
+                                buttonsStyling: false,
+                                confirmButtonText: "Добре",
+                                customClass: {
+                                    confirmButton: "btn btn-primary",
+                                },
+                            });
+                        });
+                }
             });
+        });
+    });
+    $(document).ready(function() {
+
+        ////  First date
+        $("#kt_daterangepicker_1").daterangepicker({
+            singleDatePicker: true,
+            autoUpdateInput: false,
+            locale: {
+                format: 'DD.MM.YYYY'
+            }
+        });
+        $("#kt_daterangepicker_1").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD.MM.YYYY'));
+        });
+        $("#kt_daterangepicker_1").on('cancel.daterangepicker', function(ev, picker) {
+            $(this).val('');
+        });
+
+        ////    Second date
+        $("#kt_daterangepicker_2").daterangepicker({
+            singleDatePicker: true,
+            autoUpdateInput: false,
+            locale: {
+                format: 'DD.MM.YYYY'
+            }
+        });
+        $("#kt_daterangepicker_2").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD.MM.YYYY'));
+        });
+        $("#kt_daterangepicker_2").on('cancel.daterangepicker', function(ev, picker) {
+            $(this).val('');
+        });
+
+        ////    Third date
+        $("#kt_daterangepicker_3").daterangepicker({
+            singleDatePicker: true,
+            autoUpdateInput: false,
+            locale: {
+                format: 'DD.MM.YYYY'
+            }
+        });
+        $("#kt_daterangepicker_3").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD.MM.YYYY'));
+        });
+        $("#kt_daterangepicker_3").on('cancel.daterangepicker', function(ev, picker) {
+            $(this).val('');
+        });
+        ////    Fourth date
+        $("#kt_daterangepicker_4").daterangepicker({
+            singleDatePicker: true,
+            autoUpdateInput: false,
+            locale: {
+                format: 'DD.MM.YYYY'
+            }
+        });
+        $("#kt_daterangepicker_4").on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('DD.MM.YYYY'));
+        });
+        $("#kt_daterangepicker_4").on('cancel.daterangepicker', function(ev, picker) {
+            $(this).val('');
+        });
+    });
+
+    let input1 = document.querySelector("#tags-input");
+    new Tagify(input1);
+</script>
+
+<!-- Dinamicaly add new inputs -->
+<script>
+    $(document).ready(function() {
+        const deleteBtn = '<button type="button" data-repeater-delete="" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">			<rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />			<rect x="8.46447" y="7.05029" width="12" height="2" rx="1" transform="rotate(45 8.46447 7.05029)" fill="black" />		</svg>	</span>    <!--end::Svg Icon--></button>';
+        $('#dynamic-add-color').on('click', function() {
+            var colorContainer = document.createElement('div');
+            colorContainer.setAttribute('data-repeater-item', 'color');
+            colorContainer.className = 'form-group d-flex flex-wrap gap-5';
+
+            // Create Select2 container
+            var selectContainer = document.createElement('div');
+            selectContainer.className = 'w-80 w-md-120px';
+            selectContainer.style.width = '200px';
+
+            var select = document.createElement('select');
+            select.className = 'form-select';
+            select.setAttribute('name', 'color_id[]');
+            select.setAttribute('data-placeholder', 'Изберете цвят');
+            select.setAttribute('data-kt-ecommerce-catalog-add-product', 'product_option');
+            var option = document.createElement('option');
+            select.appendChild(option);
+
+            selectContainer.appendChild(select);
+            colorContainer.appendChild(selectContainer);
+
+            // Init Select2
+            $(select).select2();
+
+            // Create options
+            var colors = <?php echo json_encode(App\Models\ItemVariationType::where('type', 'color')->get()); ?>;
+            colors.forEach(function(color) {
+                var option = document.createElement('option');
+                option.value = color.id;
+                option.text = color.name;
+                console.log(color.value);
+                option.dataset.color = color.value;
+                select.appendChild(option);
+            });
+
+            selectContainer.appendChild(select);
+            colorContainer.appendChild(selectContainer);
+
+            // Create quantity input
+            var quantityInput = document.createElement('input');
+            quantityInput.type = 'number';
+            quantityInput.step = '1';
+            quantityInput.className = 'form-control mw-100 w-150px';
+            quantityInput.setAttribute('name', 'color_quantity[]');
+            quantityInput.setAttribute('placeholder', 'Количество');
+            colorContainer.appendChild(quantityInput);
+
+            // Create price input
+            var priceInput = document.createElement('input');
+            priceInput.type = 'number';
+            priceInput.step = '0.01';
+            priceInput.className = 'form-control mw-100 w-150px';
+            priceInput.setAttribute('name', 'color_price[]');
+            priceInput.setAttribute('placeholder', 'Оскъпяване (лв.)');
+            colorContainer.appendChild(priceInput);
+
+            // Create color input
+            var colorInput = document.createElement('input');
+            colorInput.type = 'color';
+            colorInput.id = 'favcolor';
+            colorInput.setAttribute('name', 'color_code[]');
+            // colorInput.setAttribute('disabled', true);
+            colorContainer.appendChild(colorInput);
+            colorContainer.insertAdjacentHTML('beforeend', deleteBtn);
+
+            $('[data-repeater-list="kt_ecommerce_add_product_color"]').append(colorContainer);
+
         })
-    </script>
+
+        $(document).on('change', '[name="color_id[]"]', function() {
+            var parentElement = this.closest('.form-group');
+            var selectedColor = this.options[this.selectedIndex].dataset.color;
+            var favcolorInput = parentElement.querySelector('[name="color_code[]"]');
+            favcolorInput.value = selectedColor;
+        });
+        $('#dynamic-add-size').on('click', function() {
+            var newItem = $('[data-repeater-item="size"]:first').clone(true);
+            newItem.find('input[type="text"]').val('');
+            newItem.find('input[type="number"]').val('');
+            newItem.css('display', 'block');
+            newItem.append(deleteBtn);
+            $('[data-repeater-list="kt_ecommerce_add_product_size"]').append(newItem);
+        })
+        $('#dynamic-add-custom').on('click', function() {
+            var newItem = $('[data-repeater-item="custom"]:first').clone(true);
+            newItem.find('input[type="text"]').val('');
+            newItem.find('input[type="number"]').val('');
+            newItem.css('display', 'block');
+            newItem.append(deleteBtn);
+            $('[data-repeater-list="kt_ecommerce_add_product_custom"]').append(newItem);
+        })
+
+        $(document).on('click', '[data-repeater-delete=""]', function() {
+            if (confirm('Сигурни ли сте, че искате да изтриете този елемент?')) {
+                var self = this;
+
+                $(this).closest('[data-repeater-item]').remove();
+            }
+        });
+        $(document).on('click', '[data-delete]', function() {
+            if (confirm('Сигурни ли сте, че искате да изтриете този елемент?')) {
+                var self = this;
+                var route = $(this).data('delete');
+                $.ajax({
+                    url: route,
+                    method: "DELETE",
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(data) {
+                        $(self).closest('[data-size=""]').remove();
+                    }
+                });
+
+            }
+        });
+        $(document).on('input', '[data-sort-url]', function() {
+            var self = this;
+            var route = $(this).data('sort-url');
+            $.ajax({
+                url: route,
+                method: "POST",
+                data: {
+                    sort: $(this).val()
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(data) {
+                    console.log("Промените бяха запазени.");
+                }
+            });
+        });
+
+        $(document).on('input', '[data-alt-url]', function() {
+            var self = this;
+            var route = $(this).data('alt-url');
+            $.ajax({
+                url: route,
+                method: "POST",
+                data: {
+                    alt: $(this).val()
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(data) {
+                    console.log("Промените бяха запазени.");
+                }
+            });
+        });
+
+
+
+        $('input[name="new_size_name[]"]').on('input', function() {
+            const inputText = $(this).val();
+            const select2Input = $(this).siblings('select');
+
+            if (inputText.trim() !== '') {
+                // Задаване на въведения текст като стойност в Select2
+                select2Input.val(inputText).trigger('change');
+                console.log(select2Input.val());
+            }
+        });
+
+
+        $('#product_name').change(function(e) {
+            let title = $('#product_name').val();
+            $('#seo_title').val(title);
+            $.ajax({
+                url: "{{ route('admin.getSlug') }}",
+                method: "GET",
+                data: {
+                    title: title
+                },
+                success: function(data) {
+                    $('#url').val(data.slug);
+                }
+            });
+        });
+
+        tinyMCE.triggerSave();
+
+        $('#description').change(function(e) {
+            let description = $('#description').val();
+            console.log('description');
+            $.ajax({
+                url: "{{ route('admin.generateSeoDescription') }}",
+                method: "GET",
+                data: {
+                    description: description
+                },
+                success: function(data) {
+                    $('#seo_description').val(data.seod);
+                }
+            });
+        });
+
+        function clearAdditionalFields(parentForm) {
+            var additionalFieldsType = parentForm.find('.additional-fields-type');
+            var additionalFieldsColor = parentForm.find('.additional-fields-color');
+
+            if (additionalFieldsType.length > 0) {
+                parentForm.find('.additional-fields-type').remove();
+            } else if (additionalFieldsColor.length > 0) {
+                parentForm.find('.additional-fields-color').remove();
+            }
+        }
+
+        function appendDeleteBtn(parentForm) {
+            const existingDeleteBtn = parentForm.find('[data-repeater-deletе]');
+            if (existingDeleteBtn.length > 0) {
+                parentForm.find('[data-repeater-delete=""]').remove();
+            }
+            if ($('[data-repeater-list="kt_ecommerce_add_product_color"]').find('[data-repeater-item=""]').length > 1) {
+                const deleteBtn = '<button type="button" data-repeater-delete="" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">			<rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />			<rect x="8.46447" y="7.05029" width="12" height="2" rx="1" transform="rotate(45 8.46447 7.05029)" fill="black" />		</svg>	</span>    <!--end::Svg Icon--></button>';
+                parentForm.append(deleteBtn);
+            }
+        }
+    });
+</script>
+
+
 @endpush

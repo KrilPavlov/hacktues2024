@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Str;
 
 class Item extends Model
 {
@@ -26,9 +27,26 @@ class Item extends Model
         static::addGlobalScope(new ItemSortScope());
     }
 
+    public function resolveRouteBinding($value, $field = null)
+    {
+        if (request()->is('admin/*')) {
+            return $this->withoutGlobalScopes()->where('url', $value)->firstOrFail();
+        }
+
+        return parent::resolveRouteBinding($value, $field);
+    }
+
     public function getRouteKeyName()
     {
         return 'url';
+    }
+
+    public function checkUrl($url, $item = null)
+    {
+        if ($item) {
+            return Item::where('url', $url)->where('id', '!=', $item->id)->exists();
+        }
+        return Item::where('url', $url)->exists();
     }
 
     /**
@@ -127,6 +145,11 @@ class Item extends Model
         return $this->belongsToMany(Category::class, 'items_categories', 'item', 'category');
     }
 
+    public function seo()
+    {
+        return $this->belongsTo(Seo::class, 'seo', 'value');
+    }
+
     public function media()
     {
         return $this->hasMany(ItemMedia::class, 'item');
@@ -141,7 +164,7 @@ class Item extends Model
     {
         return $this->belongsTo(Brand::class, 'manufacturer');
     }
-
+ 
     public function brandCompatibles()
     {
         return $this->belongsToMany(Brand::class, 'items_compatibles', 'item', 'brand');
@@ -170,11 +193,18 @@ class Item extends Model
     public function types()
     {
         return $this->hasMany(ItemType::class, 'item');
+        // return $this->hasMany(Type::class, 'item');
     }
 
     public function reviews()
     {
         return $this->hasMany(ItemReview::class, 'item');
+    }
+
+    public function getRelatedProducts()
+    {
+        $relatedItems = ItemRelated::where('item', $this->id)->get()->pluck('product')->toArray();
+        return Item::whereIn('id', $relatedItems)->get();
     }
 
     // Helper functions
@@ -183,7 +213,6 @@ class Item extends Model
         if ($this->media->count()) {
             return $this->media->sortBy('sort')->first()->image;
         }
-
         return 'no-image.png';
     }
 
@@ -215,7 +244,17 @@ class Item extends Model
         if (filled($this->promo)) {
             $now = time();
             if (filled($this->fdate) || filled($this->tdate)) {
-                if ($now >= $this->fdate && $now <= $this->tdate) {
+                if(filled($this->fdate) && !filled($this->tdate)){
+                    if ($now >= $this->fdate) {
+                        return true;
+                    }
+                }
+                elseif(!filled($this->fdate) && filled($this->tdate)){
+                    if ($now <= $this->fdate) {
+                        return true;
+                    }
+                }
+                elseif($now >= $this->fdate && $now <= $this->tdate) {
                     return true;
                 }
             } else {
@@ -246,7 +285,6 @@ class Item extends Model
         if ($this->hasPromo()) {
             return priceFormat($this->promo);
         }
-
         return priceFormat($this->price);
     }
 
@@ -404,6 +442,10 @@ class Item extends Model
 
         return $rating;
     }
+
+    // public function seoTextCutted(){
+    // return substr(strip_tags($this->description), 0, 150).'...';
+    // }
 
     public function getTextCutted()
     {
@@ -731,5 +773,39 @@ class Item extends Model
     public function getFirstCategory()
     {
         return $this->categories->first();
+    }
+
+    public function getPromodates($timestamp)
+    {
+        return date('d.m.Y', $timestamp);
+    }
+
+    public function getVisibilityName()
+    {
+        switch ($this->visibility) {
+            case 0:
+                return 'Всички';
+            case 1:
+                return 'MaxAuto24';
+            case 2:
+                return 'B2b';
+        }
+    }
+
+    public function setQuantityStatus()
+    {
+        if ($this->quantity <= 0) {
+            if (in_array($this->status, [3, 4])) {
+                $itemStatus = $this->status;
+            } else {
+                $itemStatus = 3;
+            }
+        } else if ($this->quantity > 0 && $this->quantity <= 5) {
+            $itemStatus = 2;
+        } else {
+            $itemStatus = 1;
+        }
+        $this->status = $itemStatus;
+        $this->save();
     }
 }
