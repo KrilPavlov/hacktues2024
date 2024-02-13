@@ -120,6 +120,19 @@ class Category extends Model
         return $this->getParents()->implode('name', ' > ');
     }
 
+    public function getPromoProducts()
+    {
+        return $this->items()->inRandomOrder()->limit(8)->get();
+    }
+    public function gatNameSpanned()
+    {
+        $name = null;
+        $nameParts = explode(' ', $this->name);
+        $name = array_shift($nameParts);
+        $name .= '<span>'.implode( ' ', $nameParts).'</span>';
+        return $name;
+    }
+
     public function getTypeName(){
         return Type::findOrFail($this->type)->name;
     }
