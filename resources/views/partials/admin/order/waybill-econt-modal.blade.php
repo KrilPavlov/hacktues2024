@@ -87,7 +87,7 @@
                         <div class="mb-10">
                             <select class="form-select form-select-solid" id="waybill-office" name="office" data-placeholder="Избери офис..." data-ajax--url="{{ route('data.econt.offices') }}">
                                 @if($order->shipping->office)
-                                    <option value="{{ $order->shipping->getOffice() }}" selected="selected">{{ $order->shipping->getOffice()['name'] }}</option>
+                                    <option value="{{ $order->shipping->getOffice()['id'] }}" selected="selected">{{ $order->shipping->getOffice()['name'] }}</option>
                                 @endif
                             </select>
                         </div>
