@@ -39,6 +39,21 @@ class Econt
         return $response->json()['cities'];
     }
 
+    public function getOffice($id, $cityId = null)
+    {
+        $data = [
+            'countryCode' => $this->country,
+            'cityID' => $cityId
+        ];
+
+        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
+
+        // array_values is used to reset the keys of the array
+        return array_values(Arr::where($response->json()['offices'], function ($value, $key) use ($id) {
+            return $value['id'] == $id;
+        }));
+    }
+
     public function getOffices($cityId = null)
     {
         $data = [

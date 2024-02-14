@@ -72,8 +72,8 @@ class OrderWaybillController extends Controller
             }
         }
 
-        //return redirect()->back()->with('success', 'Товарителницата беше създадена успешно');
-        return redirect()->route('admin.order-waybills.show', $order);
+        return redirect()->back()->with('success', 'Товарителницата беше създадена успешно');
+//        return redirect()->route('admin.order-waybills.show', $order);
     }
 
     public function destroy(Order $order){
@@ -114,7 +114,12 @@ class OrderWaybillController extends Controller
         $sender_agent = 'Служител';
         if ($request->delivery_method == 'office') {
             $juridicalEntity = true;
-            $labelResponse = $econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $request->office_code, $request->weight, $request->amount, $request->content, $request->declared_value, $request->courier_payer, $sender_office);
+            // get office code
+            $office = $econt->getOffice($request->office);
+            if (!$office) {
+                return ['message' => 'Не е намерен офис с този идентификатор'];
+            }
+            $labelResponse = $econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office[0]['code'], $request->weight, $request->amount, $request->content, $request->declared_value, $request->courier_payer, $sender_office);
         } else {
             $cities = $econt->getCities();
             $cities = Arr::where($cities, function ($value, $key) use ($request) {

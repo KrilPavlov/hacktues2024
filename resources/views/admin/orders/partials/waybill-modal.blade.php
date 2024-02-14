@@ -105,7 +105,7 @@
                         <div class="mb-10">
                             <select class="form-select form-select-solid" id="waybill-office" name="office" data-placeholder="Избери офис..." data-ajax-speedy="{{ route('speedy.offices') }}" data-ajax-econt="{{ route('econt.offices') }}">
                                 @if($order->shipping && $order->shipping->office)
-                                <option value="{{ $order->shipping->office }}" selected="selected">{{ $order->shipping->address }}</option>
+                                <option value="{{ $order->shipping->getOffice()['id'] }}" selected="selected">{{ $order->shipping->address }}</option>
                                 @endif
                             </select>
                             <input type="hidden" name="office_code" id="office_code">
