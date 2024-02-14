@@ -31,13 +31,17 @@ class ProfileOrderController extends Controller
         return view('auth.purchase', compact("order"));
     }
 
-    public function downloadPdf(Order $order)
+    public function downloadPdf(Order $order) 
     {
-        if (Auth::check() && $order->user != Auth::id()) {
+        if (Auth::check() && ($order->user != Auth::id() && !Auth::user()->hasRole('admin'))) {
             abort(403);
         }
 
-        return Storage::disk('pdfs')->download('pdfs/'.$order->file);
+        if(Storage::disk('pdfs')->exists('pdfs/'.$order->file)){
+            return Storage::disk('pdfs')->download('pdfs/'.$order->file);
+        }
+
+        return redirect()->back()->with('error', 'Документът не е открит.');
     }
 
     public function downloadStockBill(Order $order)

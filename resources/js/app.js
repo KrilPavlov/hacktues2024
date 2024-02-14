@@ -1,5 +1,5 @@
 require('./bootstrap');
-
+require('bootstrap');
 import Vue from 'vue';
 import Vuex from 'vuex'
 
@@ -212,7 +212,7 @@ const checkout_cart = new Vue({
         is_delivery_speedy_to_office: function() {
             return this.selected_delivery_method_object.type == '1' && this.selected_delivery_method_object.courier == '2'
         },
-        is_delivery_speedy_to_address: function() {
+        is_delivery_speedy_to_address: function() { 
             return this.is_delivery_to_address && this.selected_delivery_method_object.courier == '2'
         },
         is_delivery_econt_to_office: function() {

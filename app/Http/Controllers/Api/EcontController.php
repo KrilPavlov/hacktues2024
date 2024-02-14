@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Couriers\EcontCityResource;
 use App\Http\Resources\Couriers\EcontOfficeResource;
+use App\Http\Resources\Couriers\EcontStreetResource;
 use App\Libraries\Econt;
+use App\Models\EcontStreet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -15,17 +17,17 @@ class EcontController extends Controller
     /**
      * @var Econt
      */
-    private $econt;
+    private $econt, $sender_office;
 
     public function __construct()
     {
         $this->econt = new Econt;
+        $this->sender_office = env('ECONT_SENDER_OFFICE_CODE', '1056');
     }
 
     public function cities(Request $request)
     {
         $cities = $this->econt->getCities();
-
         if ($request->has('q') && $request->q) {
             $cities = Arr::where($cities, function ($value, $key) use ($request) {
                 return Str::contains(Str::lower($value['name']), Str::lower($request->q)) || Str::contains(Str::lower($value['nameEn']), Str::lower($request->q));
@@ -34,17 +36,26 @@ class EcontController extends Controller
 
         return EcontCityResource::collection($cities);
     }
+    public function streets(Request $request)
+    {
+        $streets = $this->econt->getStreets($request->siteId);
+        if ($request->has('name') && $request->name) {
+            $streets = Arr::where($streets, function ($value, $key) use ($request) {
+                return Str::contains(Str::lower($value['name']), Str::lower($request->name)) || Str::contains(Str::lower($value['nameEn']), Str::lower($request->name));
+            });
+        }
+        return EcontStreetResource::collection($streets);
+
+    }
 
     public function offices(Request $request)
     {
         $offices = $this->econt->getOffices($request->city_id);
-
         if ($request->has('q') && $request->q) {
-            $offices = Arr::where($offices, function($value, $key) use ($request) {
+            $offices = Arr::where($offices, function ($value, $key) use ($request) {
                 return Str::contains(Str::lower($value['name']), Str::lower($request->q)) || Str::contains(Str::lower($value['nameEn']), Str::lower($request->q)) || Str::contains(Str::lower($value['address']['fullAddress']), Str::lower($request->q));
             });
         }
-
         return EcontOfficeResource::collection($offices);
     }
 
@@ -53,13 +64,11 @@ class EcontController extends Controller
         try {
             if ($request->delivery_method == 'office') {
                 $offices = $this->econt->getOffices($request->city_id);
-                $offices = Arr::where($offices, function($value, $key) use ($request) {
+                $offices = Arr::where($offices, function ($value, $key) use ($request) {
                     return $value['id'] == $request->office;
                 });
-
                 $office = $offices[array_keys($offices)[0]];
-
-                $label = $this->econt->claculateDeliveryOffice($office['code'], $request->weight);
+                $label = $this->econt->claculateDeliveryOffice($office['code'], $request->weight, $request->amount, $this->sender_office, $request->free_delivery);
             } else {
                 $city = $request->city;
                 $postCode = $request->post_code;
@@ -68,7 +77,7 @@ class EcontController extends Controller
                 $quarter = $request->quarter;
                 $other = $request->other;
 
-                $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $request->weight);
+                $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $request->weight, $request->amount, $this->sender_office, $request->free_delivery);
             }
 
             if (!array_key_exists('label', $label)) {
@@ -88,15 +97,14 @@ class EcontController extends Controller
                 return response()->json(['success' => false, 'message' => trim($errorMsg)]);
             }
 
-            if (count($label['label']['services'])) {
-                $price = $label['label']['services'][0]['price'];
-                return response()->json(['success' => true, 'price' => priceFormat($price / 1.4)]);
+            if (count($label['label'])) {
+                $price = $label['label']['totalPrice'] ?? 0;
+                return response()->json(['success' => true, 'price' => priceFormat($price)]);
             }
 
             return response()->json(['success' => false, 'message' => 'Невалиден label', 'label_info' => $label]);
         } catch (\Exception $exception) {
             return response()->json(['success' => false, 'message' => $exception->getMessage()]);
         }
-
     }
 }

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Item;
 
 class OrderItem extends Model
 {
@@ -22,11 +23,19 @@ class OrderItem extends Model
     {
         return $this->belongsTo(Item::class, 'item');
     }
+    public function itemAdminRelation()
+    {
+        return Item::withoutGlobalScopes()->findOrFail( $this->item);
+    }
 
     // Helper functions
     public function getItemName()
     {
-        return $this->itemRelation->name;
+        return $this->itemAdminRelation()->name;
+    }
+
+    public function getImagePath($size = 'Small'){
+        return $this->itemAdminRelation()->getImagePath($size);
     }
 
     public function getItemOptionsArray()
@@ -58,11 +67,16 @@ class OrderItem extends Model
     public function getItemOptions()
     {
         $string = '';
+        $types = null;
 
         if ($this->type) {
+            // if(!is_string($this->type)){
+            //     $types = ItemType::withoutGloblScopes()->where()
+            // }
+            // else{
             $type = unserialize($this->type);
-
             $types = ItemType::whereIn('id', $type)->get();
+            // }
 
             foreach ($types as $itemType) {
                 $string .= ' | ';

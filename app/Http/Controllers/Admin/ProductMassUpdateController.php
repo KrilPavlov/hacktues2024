@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Item;
+use App\Models\Order;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -54,9 +55,10 @@ class ProductMassUpdateController extends Controller
             }
 
             $product->save();
+            $product->setQuantityStatus();
         }
 
-        return redirect()->back()->with('success', $products->count().' продукта бяха редактирани');
+        return redirect()->back()->with('success', $products->count() . ' продукта бяха редактирани');
     }
 
     public function removePromo(Request $request)
@@ -70,6 +72,21 @@ class ProductMassUpdateController extends Controller
             $product->save();
         }
 
-        return redirect()->back()->with('success', 'Промоциите на '.$products->count().' продукта бяха премахнати');
+        return redirect()->back()->with('success', 'Промоциите на ' . $products->count() . ' продукта бяха премахнати');
+    }
+
+    public function remove(Request $request)
+    {
+        $products_ids = $request->products;
+        $all_ok = true;
+        foreach ($products_ids as $product) {
+            $product = Item::findOrFail($product);
+            if ($product) {
+               $product->delete();
+            } else {
+                $all_ok = false;
+            }
+        }
+        return $all_ok ? redirect()->route('admin.products.index')->with('success', 'Продуктите бяха изтрити.') : redirect()->route('admin.orders.index')->with('success', 'Не всички продукти бяха изтрити.');
     }
 }

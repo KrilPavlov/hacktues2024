@@ -11,4 +11,17 @@ class OrderHistory extends Model
 
     protected $table = 'orders_history';
     public $timestamps = false;
+
+    public function user(){
+        //dd(User::findOrFail($this->user));
+        return User::where('id', $this->user)->first();
+    }
+
+    public function getAuthor(){
+        $user = User::where('id', $this->user)->first();
+        if($user){
+            return $user->name . ' ' . $user->surname;
+        }
+        return 'Система';
+    }
 }

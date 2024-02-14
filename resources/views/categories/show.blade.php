@@ -52,7 +52,7 @@
             <h1><strong>{{ $h1 }}</strong></h1>
             @foreach($category->children as $child)
             <a href="{{ route('categories.show', $child->url) }}" class="cat">
-                <img width="225px" height="160px" alt="{{ $category->name }} - {{ $altCount }}" title="{{ $category->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ $child->getImagePath() }}" style="">
+                <img width="225px" height="160px" @if($child->image_alt) alt="{{$child->image_alt}}" @else alt="{{ $category->name }} - {{ $altCount }}" @endif @if($child->image_title) title="{{$child->image_title}}" @else title="{{ $category->name }} - {{ $altCount }} - MaxAuto24.com" @endif class="lazy" src="{{ $child->getImagePath() }}" style="">
                 {{ $child->name }}
                 @php $altCount++ @endphp
             </a>

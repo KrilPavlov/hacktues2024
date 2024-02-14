@@ -117,9 +117,7 @@ class CheckoutController extends Controller
 
         // Default status
         $status = Status::where('type', 1)->first();
-
         DB::beginTransaction();
-
         $order = new Order;
         $order->number = $number;
         $order->date = $date;
@@ -190,6 +188,7 @@ class CheckoutController extends Controller
         $orderShipping->order = $order->id;;
         $orderShipping->state = $request->state;
         $orderShipping->city = $request->city;
+        $orderShipping->city_id = $request->city_id;
         $orderShipping->zip = $request->post_code;
         $orderShipping->address = $request->address;
         if($request->office) {

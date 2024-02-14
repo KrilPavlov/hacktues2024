@@ -21,33 +21,60 @@ class SpeedyRest
         $this->countryId = 100;
     }
 
+    public function streets($name, $siteId)
+    {
+        $response = Http::post($this->base_url . '/location/street', [
+            'userName' => $this->user,
+            'password' => $this->pass,
+            'siteId' => intval($siteId),
+            'name' => $name,
+        ]);
+
+        return $response->json()['streets'];
+    }
     public function cities($query, $region = null)
     {
-        $response = Http::post($this->base_url.'/location/site', [
+        $response = Http::post($this->base_url . '/location/site', [
             'userName' => $this->user,
             'password' => $this->pass,
             'countryId' => $this->countryId,
             'name' => $query,
             'region' => $region
         ]);
-
         return $response->json()['sites'];
     }
 
-    public function getOffices($search = '')
+    public function createShipment(array $recipient, array $service, array $content, array $payment, $comment)
     {
-        $url = $this->base_url.'/location/office';
+        $response = Http::post($this->base_url . '/shipment', [
+            'userName' => $this->user,
+            'password' => $this->pass,
+            'recipient' => $recipient,
+            'service' => $service,
+            'content' => $content,
+            'payment' => $payment,
+            'shipmentNote' => $comment
+        ]);
+
+        //dd($response);
+        return $response->json();
+    }
+
+    public function getOffices($search = '', $city, $city_id)
+    {
+        $url = $this->base_url . '/location/office';
 
         $response = Http::post($url, [
             'userName' => $this->user,
             'password' => $this->pass,
-            'name' => $search
+            'name' => $search,
+            'siteName ' => $city,
+            'siteId' => $city_id
         ]);
-
         return $response->json()['offices'];
     }
 
-    public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight)
+    public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight, $declared_value, $free_delivery)
     {
         if ($deliveryMethod == 'office') {
             $recipient = [
@@ -58,8 +85,8 @@ class SpeedyRest
             $recipient = [
                 'privatePerson' => true,
                 'addressLocation' => [
-                    'siteId' => $siteId,
-                    'postCode' => $postCode
+                    'siteId' => intval($siteId),
+                    'postCode' => intval($postCode),
                 ],
             ];
         }
@@ -76,7 +103,7 @@ class SpeedyRest
                         'amount' => $amount
                     ],
                     'declaredValue' => [
-                        'amount' => $amount,
+                        'amount' => $declared_value ?? $amount,
                         'fragile' => true
                     ]
                 ]
@@ -84,14 +111,47 @@ class SpeedyRest
             'content' => [
                 'parcelsCount' => 1,
                 'totalWeight' => $weight
-            ],
-            'payment' => [
-                'courierServicePayer' => 'RECIPIENT'
+            ]
+            ];
+
+            if($free_delivery){
+                $data['payment']['courierServicePayer'] = 'SENDER';
+            }else{
+                $data['payment']['courierServicePayer'] = 'RECIPIENT';
+            }
+
+        $response = Http::post($this->base_url . '/calculate', $data);
+
+        return $response->json();
+    }
+
+    public function printRequest($parcelId)
+    {
+        $printRequest = [
+            'userName' => $this->user,
+            'password' => $this->pass,
+            'paperSize' => 'A6',
+            'parcels' => [
+                [
+                    'parcel' => [
+                        'id' => $parcelId
+                    ]
+                ]
             ]
         ];
+        $response = Http::post($this->base_url . '/print', $printRequest);
+        return $response->body();
+    }
 
-        $response = Http::post($this->base_url.'/calculate', $data);
-
+    public function destroy($parcelId)
+    {
+        $destroyRequest = [
+            'userName' => $this->user,
+            'password' => $this->pass,
+            "shipmentId" => $parcelId,
+            "comment" => "Изтриване на поръчка."
+        ];
+        $response = Http::post($this->base_url . '/shipment/cancel', $destroyRequest);
         return $response->json();
     }
 }

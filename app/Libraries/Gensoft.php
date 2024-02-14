@@ -4,6 +4,7 @@
 namespace App\Libraries;
 
 
+use App\Models\Order;
 use Illuminate\Support\Facades\Http;
 
 class Gensoft
@@ -55,6 +56,57 @@ class Gensoft
             'Content-Type' => 'application/json',
             'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
         ])->post($url, $codes);
+
+        return $response->json();
+    }
+
+    public function sendOrder(Order $order)
+    {
+        $url = $this->base_url.'/Order';
+
+        $company = $order->getCompany();
+        $email = $order->getOrderEmail();
+        $phone = $order->getOrderPhone();
+        $city = $order->getCityInvoice();
+        $name = $order->getName();
+        $address = $order->getAddressInvoice();
+        if ($order->deliveryRelation->courier == 1) {
+            $company = 'ЕКОНТ ЕКСПРЕС ДРЕБНО';
+            $name = 'ЕКОНТ ЕКСПРЕС ДРЕБНО';
+            $email = 'contact@maxauto24.com';
+            $phone = '0895536988';
+            $city = '';
+            $address = '';
+        } else if ($order->deliveryRelation->courier == 2) {
+            $company = 'СПИДИ ДРЕБНО';
+            $name = 'СПИДИ ДРЕБНО';
+            $email = 'info@maxauto24.com';
+            $phone = '0887092850';
+            $city = '';
+            $address = '';
+        }
+
+        $response = Http::withHeaders([
+            'Content-Type' => 'application/json',
+            'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
+        ])->post($url, [
+            "PaymentType" => '1',
+            "OrderNumber" => $order->number,
+            "OrderDate" => strftime("%d-%m-%Y", $order->date),
+            "WebURL" => 'https://maxauto24.com/',
+            "Contragent" => [
+                "Name" => $company,
+                "Email" => $email,
+                "City" => $city,
+                "Address" => $address,
+                "Phone" => $phone,
+                "PostCode" => $order->getZipInvoice(),
+                "Bulstat" => $order->getCompanyVat(),
+                "MOL" => $name,
+                "VATNumber" => $order->getCompanyVat()
+            ],
+            'OrderItems' => $order->getItemsForGensoft()
+        ]);
 
         return $response->json();
     }

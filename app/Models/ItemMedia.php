@@ -10,6 +10,7 @@ class ItemMedia extends Model
     use HasFactory;
 
     protected $table = 'items_media';
+    public $timestamps = false;
 
     // Relations
     public function item()
@@ -20,6 +21,24 @@ class ItemMedia extends Model
     // Helper functions
     public function getBig()
     {
-        return asset('Images/Items/Big/'.$this->image);
+        return asset('Images/Items/Big/' . $this->image);
+    }
+
+    public function getImagePath($size = 'Medium')
+    {
+        return asset('Images/Items/'.$size.'/'. $this->image);
+    }
+    public function deleteImage()
+    {
+        if (file_exists($this->getImagePath())) {
+            unlink($this->getImagePath());
+        }
+        if (file_exists($this->getImagePath('Small'))) {
+            unlink($this->getImagePath('Small'));
+        }
+        if (file_exists($this->getImagePath('Big'))) {
+            unlink($this->getImagePath('Big'));
+        }
+        return true;
     }
 }

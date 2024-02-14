@@ -38,7 +38,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => env('APP_URL').'/storage',
+            'url' => env('APP_URL') . '/storage',
             'visibility' => 'public',
         ],
 
@@ -78,7 +78,46 @@ return [
             'driver' => 'local',
             'root' => storage_path('app/public/slider_images'),
             'visibility' => 'public'
-        ]
+        ],
+        'dropzone_images' => [
+            'driver' => 'local',
+            'root' => public_path('Images/void'),
+            'visibility' => 'public'
+
+        ],
+        'categories_images' => [
+            'driver' => 'local',
+            'root' => public_path('Images/Categories'),
+            'visibility' => 'public'
+        ],
+        'brands_images' => [
+            'driver' => 'local',
+            'root' => public_path('Images/Brands'),
+            'visibility' => 'public'
+        ],
+        'void' => [
+            'driver' => 'local',
+            'root' => storage_path('app/void'),
+            'visibility' => 'public'
+        ],
+
+        'my_public' => [
+            'driver' => 'local',
+            'root' => public_path(),
+            'visibility' => 'public'
+        ],
+
+        'wysiwyg_media' => [
+            'driver' => 'local',
+            'root' => public_path('images/media'),
+            'url' => env('APP_URL') . '/images/media',
+            'visibility' => 'public',
+        ],
+        'blog' => [
+            'driver' => 'local',
+            'root' => public_path('images/blog'),
+            'visibility' => 'public',
+        ],
     ],
 
     /*

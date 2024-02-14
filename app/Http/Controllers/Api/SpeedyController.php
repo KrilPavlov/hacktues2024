@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Couriers\SpeedyOfficeResource;
 use App\Http\Resources\Couriers\SpeedySiteResource;
+use App\Http\Resources\Couriers\SpeedyStreetResource;
 use App\Http\Resources\SpeedyOffice;
 use App\Libraries\SpeedyRest;
 use App\Services\SpeedyCalculationService;
@@ -16,7 +17,7 @@ class SpeedyController extends Controller
      * @var SpeedyRest
      */
     private $speedy;
-    /**
+    /** 
      * @var SpeedyCalculationService
      */
     private $speedyCalculationService;
@@ -32,9 +33,20 @@ class SpeedyController extends Controller
         return SpeedySiteResource::collection($this->speedy->cities($request->q, $request->region));
     }
 
+    // public function streets(Request $request) {
+    //     return $this->speedy->streets($request->siteId, $request->name);
+    // }
+    public function streets(Request $request) {
+        return SpeedyStreetResource::collection($this->speedy->streets($request->name, $request->siteId));
+    }
+
     public function offices(Request $request)
     {
-        $offices = collect($this->speedy->getOffices($request->q));
+        $city_id = null;
+        if(isset($request->city_id)){
+            $city_id = intval($request->city_id); 
+        }
+        $offices = collect($this->speedy->getOffices($request->q, $request->city ?? null, $city_id));
 
         $offices = $offices->filter(function ($office) {
             return $office['type'] === "OFFICE";
@@ -46,7 +58,7 @@ class SpeedyController extends Controller
     public function calculateDelivery(Request $request)
     {
         try {
-            $calculations = $this->speedy->calculateDelivery($request->delivery_method, $request->office, $request->site_id, $request->post_code, $request->amount, $request->weight);
+            $calculations = $this->speedy->calculateDelivery($request->delivery_method, $request->office, $request->city_id, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null, $request->free_delivery);
 
             if (array_key_exists('error', $calculations)) {
                 return response()->json(['success' => false, 'message' => $calculations['error']['message'], 'calculations' => $calculations]);
@@ -63,6 +75,6 @@ class SpeedyController extends Controller
             return response()->json(['success' => true, 'price' => priceFormat($finalPrice), 'calculations' => $calculations]);
         } catch (\Exception $exception) {
             return response()->json(['success' => false, 'message' => $exception->getMessage()]);
-        }
+        } 
     }
 }

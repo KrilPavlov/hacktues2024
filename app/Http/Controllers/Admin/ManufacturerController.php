@@ -1,0 +1,184 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Traits\Image;
+use Illuminate\Http\Request;
+use App\Models\Brand;
+use App\Models\Seo;
+use App\Models\Type;
+use GrahamCampbell\ResultType\Success;
+use Yajra\DataTables\Facades\DataTables;
+
+class ManufacturerController extends Controller
+{
+    use Image;
+    public function __construct()
+    {
+        $this->middleware('admin');
+    }
+
+    public function index()
+    {
+        $types = Type::all();
+        return view('admin.manufacturers.index', compact('types'));
+    }
+
+    public function create()
+    {
+        $types = Type::all();
+        return view('admin.manufacturers.create', compact('types'));
+    }
+
+    public function store(Request $request)
+    {
+        $validatedData = $request->validate(
+            [
+                'name' => 'required|string|max:50',
+                'type' => 'required',
+                'url' => 'required|string|max:50|unique:brands,url',
+            ],
+            [
+                'name.required' => 'Полето за име е празно.',
+                'type.required' => 'Не е посочен типът.',
+                'url.required' => 'Полето за URL е празно.',
+                'url.max' => 'URL-ът е твърде дълъг.',
+                'url.unique' => 'URL-ът се дублира.',
+            ]
+        );
+        $manufactury = new Brand();
+        $manufactury->name = $request->name;
+        $manufactury->type = $request->type;
+        $manufactury->url = $request->url;
+        $manufactury->text = $request->description;
+
+        if ($request->thumbnail && $request->thumbnail != null) {
+            $img = $request->thumbnail;
+            $manufactury->image = $this->saveImage('brands_images', $img, '');
+        }
+        $manufactury->save();
+        $this->setSeo($request, $manufactury);
+        return redirect()->route('admin.manufacturers.index')->with('success', 'Успешно добави производител.');
+    }
+
+    public function edit(Request $request, Brand $manufacturer)
+    {
+        $types = Type::all();
+        $seo = Seo::where('type', 3)->where('value', $manufacturer->id)->first();
+        if (!$seo) {
+            $seo = new Seo;
+            $seo->value = $manufacturer->id;
+            $seo->type = 3;
+            $seo->save();
+        }
+        return view('admin.manufacturers.edit', compact('manufacturer', 'seo', 'types'));
+    }
+
+    public function update(Request $request, Brand $manufacturer)
+    {
+        if ($manufacturer) {
+            $validatedData = $request->validate(
+                [
+                    'name' => 'required|string|max:50',
+                    'type' => 'required',
+                    'url' => 'required|string|max:50|unique:brands,url,' . $manufacturer->id,
+                ],
+                [
+                    'name.required' => 'Полето за име е празно.',
+                    'type.required' => 'Не е посочен типът.',
+                    'url.required' => 'Полето за URL е празно.',
+                    'url.max' => 'URL-ът е твърде дълъг.',
+                    'url.unique' => 'URL-ът се дублира.',
+                ]
+            );
+            $manufacturer->name = $request->name;
+            $manufacturer->type = $request->type;
+            $manufacturer->url = $request->url;
+            $manufacturer->text = $request->description;
+            if ($request->thumbnail && $request->thumbnail != null) {
+                if ($manufacturer->image) {
+                    $this->deleteImage('brands_images', '', $manufacturer->image);
+                }
+                $img = $request->thumbnail;
+                $manufacturer->image = $this->saveImage('brands_images', $img, '');
+            }
+            $manufacturer->save();
+            $this->setSeo($request, $manufacturer);
+            return redirect()->route('admin.manufacturers.index')->with('success', 'Успешно редактиран производител.');
+        }
+        return redirect()->route('')->with('error', 'Производителят не е намерен!');
+    }
+    public function destroy(Brand $manufacturer)
+    {
+        if ($manufacturer) {
+            $manufacturer->delete();
+            return response()->json(['success' => true, 'message' => 'Производителят беше успешно изтрит.']);
+        }
+        return response()->json(['success' => false, 'message' => 'Изникна грешка!']);
+    }
+
+    public function getDatatable(Request $request)
+    {
+        $manufacturers = Brand::withoutGlobalScopes()
+            ->when($request->filled('name'), function ($query) use ($request) {
+                $query->where('name', 'like', '%' . $request->input('name') . '%');
+            })->when($request->filled('type') && $request->type != 'all', function ($query) use ($request) {
+                $query->where('type', $request->type);
+            })
+            ->orderBy('id', 'desc');
+
+        return DataTables::of($manufacturers)
+            ->addIndexColumn()
+            ->addColumn('select', function ($manufacturer) {
+                return null;
+            })
+            ->addColumn('name', function ($manufacturer) {
+                return $manufacturer->name;
+            })
+            ->addColumn('type', function ($manufacturer) {
+                return $manufacturer->getBrandType()->name;
+            })
+            ->addColumn('action', function ($manufacturer) {
+                $editRoute = route('admin.manufacturers.edit', $manufacturer->url);
+                $deleteRoute = route('admin.manufacturers.destroy', $manufacturer->url);
+                $rowId = 'manufacturer-' . $manufacturer['id'];
+                return view('components.admin.datatables.actions', compact("editRoute", "deleteRoute", "rowId"));
+            })
+            ->rawColumns(['action'])
+            ->make(true);
+    }
+
+    public function remove( Request $request)
+    {
+        $cnt = count($request->categories);
+        if($cnt > 0) {
+            foreach ($request->categories as $category) {
+                $category = Brand::findOrFail($category);
+                if($category){
+                    $category->delete();
+                }
+            }
+            return redirect()->back()->with('success',$cnt . ' производителя бяха изтрити.');
+        }
+        return redirect()->back()->with('error','Възникна грешка!');
+    }
+
+    private function setSeo($data, $manufactury)
+    {
+        $seo = Seo::where('type', 3)->where('value', $manufactury->id)->first();
+        if (!$seo) {
+            $seo = new Seo;
+            $seo->value = $manufactury->id;
+            $seo->type = 3;
+        }
+        $seo_keys = json_decode($data->seo_keys, true);
+        if ($seo_keys) {
+            $valuesArray = array_column($seo_keys, 'value');
+            $seo->seok = implode(', ', $valuesArray);
+        }
+        $seo->seot = $data->seo_title;
+        $seo->seod = $data->seo_description;
+        $seo->save();
+    }
+}

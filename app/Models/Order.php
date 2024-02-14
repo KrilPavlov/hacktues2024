@@ -3,16 +3,21 @@
 namespace App\Models;
 
 use App\Traits\Settings;
+use Barryvdh\DomPDF\Facade\Pdf as FacadePdf;
 use PDF;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 class Order extends Model
 {
     use HasFactory, Settings;
 
     public $timestamps = false;
+    protected $dates = ['locked_to'];
 
     public function getRouteKeyName()
     {
@@ -55,13 +60,18 @@ class Order extends Model
         return $this->belongsTo(Delivery::class, 'delivery');
     }
 
+    public function history()
+    {
+        return $this->hasMany(OrderHistory::class, 'orders');
+    }
+
     // Helper functions
     public function getClientNameHtml()
     {
         $clientName = "{$this->orderUser->name} {$this->orderUser->surname}";
 
         if ($this->billing && $this->billing->company) {
-            return '<strong>'.$clientName.'</strong> - '.$this->billing->company;
+            return '<strong>' . $clientName . '</strong> - ' . $this->billing->company;
         }
 
         return $clientName;
@@ -75,58 +85,78 @@ class Order extends Model
 
         $file = $this->id . '.pdf';
 
-        if (Storage::disk('pdfs')->exists($file)) {
-            Storage::disk('pdfs')->delete($file);
+        if (Storage::disk('pdfs')->exists('pdfs/' . $file)) {
+            Storage::disk('pdfs')->delete('pdfs/' . $file);
         }
 
-        PDF::loadView('orders.pdf', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $deliveryPrice])->save(storage_path('app/pdfs/'.$file));
+        PDF::loadView('orders.pdf', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $deliveryPrice])->save(storage_path('app/pdfs/' . $file));
 
         $this->file = $file;
         $this->save();
     }
+    public function printOrderDocument()
+    {
+        $file = $this->number;
+        return FacadePdf::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $this->getDeliveryPrice()])->stream($file);
+    }
+
+    public function getPdf()
+    {
+        return Storage::disk('pdfs')->download('pdfs/' . $this->file);
+    }
 
     public function getProductsTotal()
     {
-        $total = $this->itemsRelation->sum(function($orderItem) {
+        $total = $this->itemsRelation->sum(function ($orderItem) {
             return $orderItem->getTotalPrice();
         });
         return number_format($total, 2, '.', '');
     }
 
+    public function updateAmount()
+    {
+        $this->amount = $this->getProductsTotal() + $this->delivery_price;
+        $this->amount -= $this->getAdminDiscount();
+        $this->save();
+    }
+
     public function getProductsTotalConverted()
     {
-        $total = $this->getProductsTotal()/$this->rate;
+        $total = $this->getProductsTotal() / $this->rate;
 
         return priceFormat($total);
     }
 
-    public function getPaymentMethodName()
+    public function getPaymentMethodList()
     {
-        $paymentMethods = [
+        return [
             1 => 'Плащане при доставка',
             2 => 'Банков превод',
             3 => 'Чрез системата на PayPal',
             4 => 'Кредитна или дебитна карта',
             5 => 'През офис на EasyPay'
         ];
+    }
 
+    public function getPaymentMethodName()
+    {
+        $paymentMethods = $this->getPaymentMethodList();
         if (array_key_exists($this->payment, $paymentMethods)) {
             return $paymentMethods[$this->payment];
         }
-
         return null;
     }
 
     public function getVat()
     {
-        $vatvalue = ($this->amount/100)*20;
-        return $vatvalue;
+        $vatvalue = ($this->amount / 100) * 20;
+        return number_format($vatvalue, 2, '.', '');
     }
 
     public function getVatConverted()
     {
         $vatvalue = $this->getVat();
-        return priceFormat($vatvalue/$this->rate);
+        return priceFormat($vatvalue / $this->rate);
     }
 
     public function getDeliveryPrice()
@@ -135,7 +165,12 @@ class Order extends Model
             return $this->delivery_price;
         }
 
-        return $this->deliveryRelation->price;
+        return $this->deliveryRelation ? $this->deliveryRelation->price : 0;
+    }
+
+    public function getDeliveryPriceIfHas()
+    {
+        return $this->amount - $this->getProductsTotal();
     }
 
     public function getB2bDeliveryName()
@@ -151,13 +186,12 @@ class Order extends Model
         if (array_key_exists($this->b2b_delivery_method, $deliveryMap)) {
             return $deliveryMap[$this->b2b_delivery_method];
         }
-
         return null;
     }
 
     public function getAmountConverted()
     {
-        return priceFormat($this->amount/$this->rate);
+        return priceFormat($this->amount / $this->rate);
     }
 
     public function getCurrencySymbol()
@@ -183,17 +217,349 @@ class Order extends Model
         ];
 
         $address = '';
-
         $courier = $this->deliveryRelation->courier;
-
         if ($this->shipping) {
             if ($this->shipping->office) {
-                $address = 'офис на '.$courierMap[$courier].' '.$this->shipping->address;
+                $address = 'офис на ' . $courierMap[$courier] . ' ' . $this->shipping->address;
             } else {
-                $address = 'гр. '.$this->shipping->city.' '.$this->shipping->zip.', '.$this->shipping->address;
+                $address = 'гр. ' . $this->shipping->city . ' ' . $this->shipping->zip . ', ' . $this->shipping->address;
             }
         }
 
         return $address;
+    }
+
+    public function getOrderDeliveryDetails()
+    {
+        $result = $this->getDeliveryMethod();
+        if ($this->b2b_delivery_method && ($this->b2b_delivery_method == 1 || $this->b2b_delivery_method == 4)) {
+            $result .= ' - '  . $this->shipping->city . ', ' . $this->shipping->zip . ', ' . $this->shipping->address;
+        } else if ($this->shipping && $this->shipping->office) {
+            $result .= ' - ' . $this->shipping->address;
+        } else if ($this->deliveryRelation) {
+            if ($this->shipping->office) {
+                $result .= ' - ' . $this->shipping->address;
+            } else {
+                $result .= ' - гр. ' . $this->shipping->city . ' ' . $this->shipping->zip . ', ' . $this->shipping->address;
+            }
+        } else if ($this->shipping) {
+            $result .= ' - ' . $this->shipping->address;
+        }
+        return $result;
+    }
+
+    public function getCourierPayer()
+    {
+        if ($this->delivery_price > 0) {
+            return 'RECIPIENT';
+        }
+        return 'SENDER';
+    }
+
+    public function getMyCourierPayer()
+    {
+        if ($this->delivery_price > 0 && $this->payment != 1) {
+            return 'SENDER';
+        } else if ($this->delivery_price > 0) {
+            return 'RECIPIENT';
+        } else {
+            return 'SENDER';
+        }
+    }
+
+    public function getCourierName()
+    {
+        if ($this->shipping && $this->shipping->courier) {
+            return $this->shipping->courier;
+        } elseif ($this->deliveryRelation && $this->deliveryRelation != '0') {
+            return ($this->deliveryRelation->courier == 1) ? 'econt' : 'speedy';
+        }
+    }
+
+    public function getDeliveryMethod()
+    {
+        if ($this->b2b_delivery_method) {
+            return $this->getB2bDeliveryName();
+        }
+
+        $courier = $this->getCourierName();
+        if ($courier) {
+            if ($courier == 'econt') {
+                if ($this->shipping->office) {
+                    return 'До офис на Еконт';
+                }
+                return 'До адрес с Еконт';
+            }
+            if ($this->shipping->office) {
+                return 'До офис на Спиди';
+            }
+            return 'До адрес със Спиди';
+        }
+        return null;
+    }
+
+    public function getDeliveryCityName()
+    {
+        if ($this->b2b_delivery_method) {
+            return $this->getB2bDeliveryName();
+        } else if ($this->shipping) {
+            $this->shipping->city ?? explode(' ', $this->shipping->address)[0];
+        }
+    }
+
+    public function getDeliveryType()
+    {
+        if ($this->shipping) {
+            if ($this->shipping->office) {
+                return 'office';
+            }
+            return 'address';
+        }
+    }
+
+    public function getSubtotal()
+    {
+        return $this->free_delivery ? $this->amount : $this->amount - $this->delivery_price;
+    }
+
+    public function getInvData()
+    {
+        $invoice_data = OrderBilling::where('order', $this->id)->first();
+        if ($invoice_data && $invoice_data->company) {
+            return $invoice_data;
+        }
+        return null;
+    }
+
+    public function getWeight()
+    {
+        $total_weight = 0;
+        if ($this->itemsRelation) {
+            foreach ($this->itemsRelation as $item) {
+                if ($item->itemRelation) {
+                    $total_weight += $item->itemRelation->delivery;
+                }
+            }
+            return $total_weight;
+        }
+        return 0;
+    }
+
+    public function getPackages()
+    {
+        $total_packages = 0;
+        if ($this->itemsRelation) {
+            return $this->itemsRelation()->count();
+        }
+        return 1;
+    }
+
+    public function getTrackingLink()
+    {
+        if ($this->shipping) {
+            $econt_link = 'https://www.econt.com/services/track-shipment/';
+            $speedy_link = 'https://www.speedy.bg/bg/track-shipment?shipmentNumber=';
+            $link = null;
+            if ($this->tracking) {
+                if ($this->shipping->courier == 'econt' || ($this->shipping->courier == null && $this->deliveryRelation->courier == 1)) {
+                    $link = $econt_link . $this->tracking;
+                } else if ($this->shipping->courier == 'speedy' ||  ($this->shipping->courier == null && $this->deliveryRelation->courier == 2)) {
+                    $link = $speedy_link . $this->tracking;
+                }
+
+                return "<a href='" . $link . "' target='_blank'>" . $this->tracking . "</a>";
+            }
+            return  '<a type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#waybill_modal">Генерирай</a>';
+        }
+    }
+
+    public function getStateName()
+    {
+        $state_name = $this->shipping->stateRelation;
+        if ($state_name) {
+            return $state_name->name;
+        }
+        return $this->shipping->state;
+    }
+
+    public function getHTMLStatus()
+    {
+        if ($this->status) {
+            return '<span class="badge badge-' . $this->statusRelation->badge . '">' . $this->statusRelation->name . '</span>';
+        }
+        return '<span class="badge badge-dark">Чернова</span>';
+    }
+
+    public function getPromocodeName()
+    {
+        $data = DB::table('codes')->where('id', $this->code)->first();
+        return $data ? $data->code : null;
+    }
+
+    public function getPromocodeValue()
+    {
+        $data = DB::table('codes')->where('id', $this->code)->first();
+        if ($data) {
+            if ($data->type == 2) {
+                return $data->value;
+            }
+            return ($this->amount / 100) * 20;
+        }
+        return null;
+    }
+
+    public function createEventByAdmin($event)
+    {
+        $order_history = new OrderHistory;
+        $order_history->orders = $this->id;
+        $order_history->user = Auth::user()->id;
+        $order_history->operation = $event;
+        $order_history->date = Carbon::now()->timestamp;
+        $order_history->save();
+    }
+
+    public function getDeliveryMethodKeyAndName()
+    {
+        $delivery = null;
+        if ($this->b2b_delivery_method) {
+            // if ($this->b2b_delivery_method == 1 || $this->b2b_delivery_method == 4) {
+            $delivery['key'] = $this->b2b_delivery_method;
+            $delivery['name'] = $this->getB2bDeliveryName();
+            // }
+        } elseif ($this->shipping) {
+            if ($this->shipping->office) {
+                $delivery['key'] = 'office';
+                $delivery['name'] = 'Доставка до офис на куриер';
+            } else {
+                $delivery['key'] = 'address';
+                $delivery['name'] = 'Доставка до адрес с куриер';
+            }
+        }
+        return $delivery;
+    }
+
+    public function getCourierOfficeId()
+    {
+        if ($this->shipping && $this->shipping->office) {
+            return unserialize($this->shipping->office)['id'];
+        }
+    }
+
+    public function getOrderedDateAndTime()
+    {
+        return date('d.m.Y H:i', $this->date);
+    }
+
+    // Type 1 is %, type 2 is лв.
+    public function getAdminDiscount()
+    {
+        if ($this->admin_discount) {
+            return $this->admin_discount;
+        }
+        return 0;
+    }
+
+    public function getShippingCity()
+    {
+        return ($this->shipping && $this->shipping->city) ? $this->shipping->city : null;
+    }
+
+    public function getBillingCity()
+    {
+        return ($this->billing && $this->billing->city) ? $this->billing->city : null;
+    }
+
+    public function getShippingAddress()
+    {
+        return ($this->shipping && $this->shipping->address) ? $this->shipping->address : null;
+    }
+
+    public function getBillingAddress()
+    {
+        return ($this->billing && $this->billing->address) ? $this->billing->address : null;
+    }
+
+    public function getShippingZip()
+    {
+        return ($this->shipping && $this->shipping->zip) ? $this->shipping->zip : null;
+    }
+
+    public function getBillingZip()
+    {
+        return ($this->billing && $this->billing->zip) ? $this->billing->zip : null;
+    }
+
+    public function getCompany()
+    {
+        return ($this->billing && $this->billing->company) ? $this->billing->company : $this->orderUser->name . ' ' . $this->orderUser->surname;
+    }
+
+    public function getCityInvoice()
+    {
+        return $this->getBillingCity() ?? $this->getShippingCity();
+    }
+
+    public function getAddressInvoice()
+    {
+        return $this->getBillingAddress() ?? $this->getShippingAddress();
+    }
+
+    public function getZipInvoice()
+    {
+        return $this->getBillingZip() ?? $this->getShippingZip();
+    }
+
+    public function getName()
+    {
+        return $this->orderUser ? $this->orderUser->name . ' ' . $this->orderUser->surname : null;
+    }
+
+    public function getOrderEmail()
+    {
+        return $this->orderUser ? $this->orderUser->email : null;
+    }
+
+    public function getOrderPhone()
+    {
+        return $this->orderUser ? $this->orderUser->phone : null;
+    }
+
+    public function getCompanyVat()
+    {
+        return ($this->billing && $this->billing->vat) ? $this->billing->vat : null;
+    }
+
+    public function getItemsForGensoft()
+    {
+        $items = [];
+        foreach ($this->itemsRelation as $orderItem) {
+            $items[] = [
+                "Warehouse" => null,
+                "Code" => $orderItem->itemRelation->code,
+                "Quantity" => $orderItem->quantity,
+                "TotalPriceWithVAT" => array(
+                    "Amount" => $orderItem->getTotalPrice(),
+                    "Currency" => 'BGN'
+                )
+            ];
+        }
+
+        $deliveryPrice = $this->delivery_price;
+        $items[] = [
+            "Warehouse" => null,
+            "Code" => 182910,
+            "Quantity" => 1,
+            "TotalPriceWithVAT" => array(
+                "Amount" => number_format(((!empty($deliveryPrice) && $deliveryPrice > 0) ? $deliveryPrice : 0), 2),
+                "Currency" => 'BGN'
+            )
+        ];
+
+        return $items;
+    }
+
+    public function canEdit()
+    {
+        return $this->locked_to === null || $this->locked_to->isPast() || (!$this->locked_to->isPast() && $this->locked_by == Auth::id());
     }
 }
