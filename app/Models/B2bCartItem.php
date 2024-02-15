@@ -123,4 +123,29 @@ class B2bCartItem
 
         $this->qty = $qty;
     }
+
+    public function __get($attribute)
+    {
+        if (property_exists($this, $attribute)) {
+            return $this->{$attribute};
+        }
+
+        return $this->getAttribute($attribute);
+    }
+
+    public function getAttribute(string $attribute)
+    {
+        $decimals = config('cart.format.decimals', 2);
+
+        switch ($attribute) {
+            case 'priceTotal':
+                return round($this->price * $this->qty, $decimals);
+            case 'subtotal':
+                return max(round($this->priceTotal - $this->discountTotal, $decimals), 0);
+            case 'total':
+                return round($this->subtotal + $this->taxTotal, $decimals);
+            default:
+                return;
+        }
+    }
 }

@@ -12,19 +12,26 @@ use Illuminate\Support\Facades\DB;
 
 class CartController extends Controller
 {
+    private function getB2bCart()
+    {
+        // load from DB
+        if (B2bCart::where('user_id', Auth::id())->exists()) {
+            $cart = B2bCart::where('user_id', Auth::id())->first();
+        } else {
+            // Only the first time
+            $cart = new B2bCart;
+            $cart->user()->associate(Auth::user());
+            $cart->setContent([]);
+            $cart->save();
+        }
+
+        return $cart;
+    }
+
     public function get()
     {
         if (isB2b()) {
-            // load from DB
-            if (B2bCart::where('user_id', Auth::id())->exists()) {
-                $cart = B2bCart::where('user_id', Auth::id())->first();
-            } else {
-                // Only the first time
-                $cart = new B2bCart;
-                $cart->user()->associate(Auth::user());
-                $cart->setContent([]);
-                $cart->save();
-            }
+            $cart = $this->getB2bCart();
 
             return $this->b2bCartResponse();
         }
@@ -104,6 +111,21 @@ class CartController extends Controller
             $delivery = 0;
         }
 
+        if (isB2b()) {
+            $cart = $this->getB2bCart();
+
+            $cart->add($item->id, $item->name, $quantity, $price, $delivery, [
+                'image' => $item->getImagePath('Small'),
+                'weight' => $delivery,
+                'types' => $itemTypes,
+                'color' => $itemColor,
+                'original_price' => $item->value,
+                'code' => $item->code
+            ]);
+
+            return $this->b2bCartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
+        }
+
         Cart::add($item->id, $item->name, $quantity, $price, $delivery, [
             'image' => $item->getImagePath('Small'),
             'weight' => $delivery,
@@ -118,6 +140,14 @@ class CartController extends Controller
 
     public function remove(Request $request)
     {
+        if (isB2b()) {
+            $cart = $this->getB2bCart();
+
+            $cart->remove($request->row_id);
+
+            return $this->b2bCartResponse();
+        }
+
         Cart::remove($request->row_id);
 
         return $this->cartResponse();
@@ -125,6 +155,16 @@ class CartController extends Controller
 
     public function removeQty(Request $request)
     {
+        if (isB2b()) {
+            $cart = $this->getB2bCart();
+
+            $cartItem = $cart->get($request->row_id);
+
+            $cart->updateItem($request->row_id, --$cartItem->qty);
+
+            return $this->b2bCartResponse();
+        }
+
         $cartItem = Cart::get($request->row_id);
 
         Cart::update($request->row_id, --$cartItem->qty);
@@ -134,6 +174,16 @@ class CartController extends Controller
 
     public function addQty(Request $request)
     {
+        if (isB2b()) {
+            $cart = $this->getB2bCart();
+
+            $cartItem = $cart->get($request->row_id);
+
+            $cart->updateItem($request->row_id, ++$cartItem->qty);
+
+            return $this->b2bCartResponse();
+        }
+
         $cartItem = Cart::get($request->row_id);
 
         Cart::update($request->row_id, ++$cartItem->qty);
@@ -143,7 +193,13 @@ class CartController extends Controller
 
     public function updateQty(Request $request)
     {
-        $cartItem = Cart::get($request->row_id);
+        if (isB2b()) {
+            $cart = $this->getB2bCart();
+
+            $cart->updateItem($request->row_id, $request->quantity);
+
+            return $this->b2bCartResponse();
+        }
 
         Cart::update($request->row_id, $request->quantity);
 
@@ -157,22 +213,36 @@ class CartController extends Controller
             return $item->canOrder();
         });
 
-        foreach ($items as $item) {
-            if (isB2b()) {
-                $price = $item->getFinalPriceB2b();
-            } else {
-                $price = $item->getFinalPrice();
-            }
-            $price = priceFormat($price);
-            $quantity = 1;
+        if (isB2b()) {
+            $cart = $this->getB2bCart();
 
-            Cart::add($item->id, $item->name, $quantity, $price, $item->delivery, [
-                'image' => $item->getImagePath('Small'),
-                'weight' => $item->delivery,
-                'types' => collect([]),
-                'color' => null,
-                'original_price' => $item->value
-            ]);
+            foreach ($items as $item) {
+                $price = $item->getFinalPriceB2b();
+                $price = priceFormat($price);
+                $quantity = 1;
+
+                $cart->add($item->id, $item->name, $quantity, $price, $item->delivery, [
+                    'image' => $item->getImagePath('Small'),
+                    'weight' => $item->delivery,
+                    'types' => collect([]),
+                    'color' => null,
+                    'original_price' => $item->value
+                ]);
+            }
+        } else {
+            foreach ($items as $item) {
+                $price = $item->getFinalPrice();
+                $price = priceFormat($price);
+                $quantity = 1;
+
+                Cart::add($item->id, $item->name, $quantity, $price, $item->delivery, [
+                    'image' => $item->getImagePath('Small'),
+                    'weight' => $item->delivery,
+                    'types' => collect([]),
+                    'color' => null,
+                    'original_price' => $item->value
+                ]);
+            }
         }
 
         return redirect()->back()->with('success', 'Продуктите бяха добавени в количката');
@@ -191,7 +261,6 @@ class CartController extends Controller
 
         $originalTotal = 0;
 
-//        $contentProducts = Cart::content();
         $contentProducts = [];
         foreach (Cart::content() as $rowId => $cartProduct) {
             $originalTotal += $cartProduct->options->original_price*$cartProduct->qty;
@@ -211,7 +280,7 @@ class CartController extends Controller
             $cart->save();
         }
 
-        // TODO get free delivery
+        // get free delivery
         $free = getFree();
 
         return [
@@ -229,17 +298,25 @@ class CartController extends Controller
         ];
     }
 
-    private function b2bCartResponse()
+    private function b2bCartResponse($productName = null, $productId = null, $productPrice = null, $productCategory = null)
     {
         $cart = B2bCart::where('user_id', Auth::id())->first();
+
+        // Calculate VAT
+        $cartTotal = $cart->total(2, '.', '');
+        $vat = number_format(round($cartTotal / 120, 2), 2, '.', '');
+        $vat *= 20;
+        $vat = number_format(round($vat, 2), 2, '.', '');
+
+        $free = getFree();
 
         return [
             'productsCount' => $cart->count(),
             'products' => $cart->content(),
             'total' => $cartTotal,
-            'original_total' => priceFormat($originalTotal),
+            'original_total' => priceFormat($cart->originalTotal()),
             'tax' => $vat,
-            'weight' => $weight,
+            'weight' => $cart->weight(),
             'addedProductName' => $productName,
             'addedProductId' => $productId,
             'addedProductPrice' => $productPrice,
