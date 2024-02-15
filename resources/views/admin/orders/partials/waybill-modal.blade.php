@@ -6,12 +6,13 @@
             <input type="hidden" id="controller_courier" value="{{$order->getCourierName()}}">
             <input type="hidden" id="controller_city_id" value="{{$order->shipping->city_id}}">
             <input type="hidden" id="controller_city_name" value="{{$order->shipping->city}}">
-            <input type="hidden" id="controller_post_code" value="{{$order->shipping->zip}}">
             <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId()}}">
             <form action="{{ route('admin.order-waybills.store', $order) }}" method="POST">
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title">Издаване на товарителница</h5>
+                    <input type="hidden" id="controller_post_code" name="post_code" value="{{$order->shipping->zip}}">
+
 
                     <!--begin::Close-->
                     <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
@@ -165,12 +166,6 @@
                             <input type="number" step="0.01" class="form-control" name="weight" id="weight" value="{{ $weight }}">
                         </div>
 
-                        {{-- <div class="form-group col">
-                            <div class="mb-10">
-                                <label for="packages" class="form-label">Пакет &ast;</label>
-                                <input type="number" step="1" id="packages" class="form-control" name="packages" value="{{ $packages }}">
-                    </div>
-                </div> --}}
                 <div class="form-group col">
                     <div class="mb-10">
                         <label for="content" class="form-label">Съдържание &ast;</label>
@@ -178,7 +173,7 @@
                     </div>
                 </div>
         </div>
-        {{-- <h3 id="delivery_price">Доставка: {{$order->delivery_price}} лв.</h3> --}}
+       
     </div>
 
     <div class="modal-footer">

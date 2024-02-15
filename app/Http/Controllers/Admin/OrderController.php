@@ -264,10 +264,12 @@ class OrderController extends Controller
             [
                 'delivery' => 'required',
                 'payment_method' => 'required',
+                'delivery_price' => 'required'
             ],
             [
                 'delivery.required' => 'Не сте избрали начин на доставка',
-                'payment_method.required' => 'Не сте избрали начин на плащане'
+                'payment_method.required' => 'Не сте избрали начин на плащане',
+                'delivery_price.required' => 'Не е пресметната доставката'
             ]
         );
 
