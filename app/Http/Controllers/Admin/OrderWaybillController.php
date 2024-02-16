@@ -24,12 +24,12 @@ class OrderWaybillController extends Controller
     public function store(Request $request, Order $order)
     {
         // dd($request->all());
-        if($order->tracking){
+        if ($order->tracking) {
             return redirect()->back()->with('error', 'Вече има създадена товарителница за тази поръчка.');
         }
         if ($request->courier == 'speedy') {
             $shipmentResponse = $this->generateSpeedyWaybill($request, $order);
-            if(!$shipmentResponse){
+            if (!$shipmentResponse) {
                 return redirect()->back()->with('error', 'Неуспешно създаване на товарителница.');
             }
             if (array_key_exists('error', $shipmentResponse)) {
@@ -43,7 +43,6 @@ class OrderWaybillController extends Controller
             $order->shipping->courier = 'speedy';
             $order->shipping->save();
             $order->createEventByAdmin('Създаване на товарителница: <strong style="color:#ff00ff; text-decoration:none;">' . $parcelId . '</strong>');
-
         } else if ($request->courier == 'econt') {
             $labelResponse = $this->generateEcontWaybill($request, $order);
             if (array_key_exists('label', $labelResponse)) {
@@ -54,7 +53,6 @@ class OrderWaybillController extends Controller
                 $order->delivery_price = $labelResponse['label']['totalPrice'];
                 $order->save();
                 $order->createEventByAdmin('Създаване на товарителница: <strong style="color:#ff00ff; text-decoration:none;">' . $labelResponse['label']['shipmentNumber'] . '</strong>');
-
             } else {
                 $errorMsg = '';
                 while (!empty($labelResponse)) {
@@ -73,24 +71,24 @@ class OrderWaybillController extends Controller
         }
 
         return redirect()->back()->with('success', 'Товарителницата беше създадена успешно');
-//        return redirect()->route('admin.order-waybills.show', $order);
+        //        return redirect()->route('admin.order-waybills.show', $order);
     }
 
-    public function destroy(Order $order){
+    public function destroy(Order $order)
+    {
         //dd($order);
-        if($order->tracking){
+        if ($order->tracking) {
             $label = null;
-            if($order->getCourierName() == 'speedy'){
+            if ($order->getCourierName() == 'speedy') {
                 $label = new SpeedyRest;
-            }
-            else{
+            } else {
                 $label = new Econt;
             }
             $response = $label->destroy($order->tracking);
-            if(isset($response['error'])){
+            if (isset($response['error'])) {
                 return response()->json(['success' => false, 'message' => $response['error']['message']]);
             }
-            if($order->getCourierName() == 'speedy'){
+            if ($order->getCourierName() == 'speedy') {
                 $label = new SpeedyRest;
                 $text = "Изтриване на товарителница: " . $order->tracking;
                 $order->createEventByAdmin($text);
@@ -179,13 +177,22 @@ class OrderWaybillController extends Controller
             $recipient['address'] = $recipientAddress;
         }
 
+        $amount = doubleval($request->amount);
+
+        // If $request->courier_payer == "SENDER" - free delivery
+        if (!$order->free_delivery) {
+            $delivery_price = $speedy->calculateDelivery($request->delivery_method, $office_id, $request->city, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null, true);
+            $amount += $delivery_price['calculations'][0]['price']['total'];
+        }
         $service = [
             'autoAdjustPickupDate' => true,
             // TODO change dynamically ?
             'serviceId' => 505,
             'additionalServices' => [
                 'cod' => [
-                    'amount' => doubleval($request->amount)
+                    'amount' => $amount,
+                    "processingType" => "POSTAL_MONEY_TRANSFER",
+                    // "includeShippingPrice" => true
                 ],
                 'declaredValue' => [
                     'amount' => doubleval($request->declared_value),
@@ -204,11 +211,11 @@ class OrderWaybillController extends Controller
             'parcelsCount' => 1,
             'totalWeight' => $request->weight ?? 1,
             'contents' => $request->content ?? 'Автоаксесоари',
-            'package' => 'BAG'
+            'package' => 'пакет'
         ];
 
         $payment = [
-            'courierServicePayer' => $request->courier_payer,
+            'courierServicePayer' => 'SENDER',
             // 'senderBankAccount' => env('BANK_IBAN', null)
         ];
 

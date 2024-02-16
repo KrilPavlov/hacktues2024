@@ -100,7 +100,8 @@ class SpeedyRest
                 'serviceIds' => [505],
                 'additionalServices' => [
                     'cod' => [
-                        'amount' => $amount
+                        'amount' => $amount,
+                        "processingType" => "POSTAL_MONEY_TRANSFER",
                     ],
                     'declaredValue' => [
                         'amount' => $declared_value ?? $amount,
@@ -112,13 +113,14 @@ class SpeedyRest
                 'parcelsCount' => 1,
                 'totalWeight' => $weight
             ]
-            ];
+        ];
 
-            if($free_delivery){
-                $data['payment']['courierServicePayer'] = 'SENDER';
-            }else{
-                $data['payment']['courierServicePayer'] = 'RECIPIENT';
-            }
+        $data['payment']['courierServicePayer'] = 'SENDER';
+        // if ($free_delivery) {
+        //     $data['payment']['courierServicePayer'] = 'SENDER';
+        // } else {
+        //     $data['payment']['courierServicePayer'] = 'RECIPIENT';
+        // }
 
         $response = Http::post($this->base_url . '/calculate', $data);
 

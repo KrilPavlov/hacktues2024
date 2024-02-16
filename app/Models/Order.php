@@ -337,7 +337,7 @@ class Order extends Model
         if ($this->itemsRelation) {
             foreach ($this->itemsRelation as $item) {
                 if ($item->itemRelation) {
-                    $total_weight += $item->itemRelation->delivery;
+                    $total_weight += $item->itemRelation->delivery * $item->quantity;
                 }
             }
             return $total_weight;

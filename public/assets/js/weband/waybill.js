@@ -197,7 +197,7 @@ $(document).ready(function () {
 
     $('select#waybill-city').on('select2:select', function (e) {
         selectedCity = e.params.data.id
-        // post_code = e.params.data.post_code
+        $('#controller_post_code').val(e.params.data.post_code)
         if (delivery_method == "office") {
             initOffices();
         } else {

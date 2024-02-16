@@ -260,6 +260,7 @@ class Econt
                 'services' => [
                     'cdAmount' => $amount,
                     'smsNotification' => true,
+                    'payAfterAccept' => true,
                     'declaredValueAmount' => $declared,
                     'declaredValueCurrency' => 'BGN'
                 ],

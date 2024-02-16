@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Item;
 use App\Models\Message;
 use App\Models\Order;
+use App\Models\OrderFast;
 use App\Models\Setting;
 use App\Models\Type;
 use Carbon\Carbon;
@@ -149,6 +150,10 @@ class ViewServiceProvider extends ServiceProvider
             $new_orders_count = Order::where('type', 0)->where('status', 6)->count();
 
             $view->with('new_orders_count', $new_orders_count);
+        });
+        View::composer('partials.admin.sidebar', function ($view) {
+            $new_fast_orders_count  = OrderFast::where('finish', 0)->count();
+            $view->with('new_fast_orders_count', $new_fast_orders_count );
         });
     }
 }
