@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Traits\Settings;
-use Barryvdh\DomPDF\Facade\Pdf as FacadePdf;
 use PDF;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
