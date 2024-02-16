@@ -78,7 +78,7 @@ class CheckoutController extends Controller
 
         // Insert order items
         foreach ($cart->content() as $cartProduct) {
-            $this->b2bOrderService->insertOrderItem($cartProduct, $order);
+            $this->b2bOrderService->insertB2bOrderItem($cartProduct, $order);
         }
 
         DB::commit();
