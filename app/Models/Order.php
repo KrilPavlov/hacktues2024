@@ -152,7 +152,6 @@ class Order extends Model
         $vatvalue = ($this->amount / 100) * 20;
         return number_format($vatvalue, 2, '.', '');
     }
-
     public function getVatConverted()
     {
         $vatvalue = $this->getVat();
@@ -217,8 +216,8 @@ class Order extends Model
         ];
 
         $address = '';
-        $courier = $this->deliveryRelation->courier;
         if ($this->shipping) {
+            $courier = $this->shipping->courier ?? $this->deliveryRelation->courier;
             if ($this->shipping->office) {
                 $address = 'офис на ' . $courierMap[$courier] . ' ' . $this->shipping->address;
             } else {

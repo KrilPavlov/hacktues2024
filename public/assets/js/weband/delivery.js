@@ -50,13 +50,8 @@ new Vue({
     items_quantity: function (newv, oldv) {
       this.getOrderItems();
       this.getTotalWeight();
+      this.calculateDeliveryPrice();
       this.getTotalPrice();
-      if (this.courier == "speedy") {
-        this.calculateSpeedyDelivery();
-      }
-      else if (this.courier == "econt") {
-        this.calculateEcontDelivery();
-      }
     },
     delivery_method: function (newv, oldv) {
       this.destroyCitySelect();
@@ -396,6 +391,10 @@ new Vue({
           app.items = response.data;
           app.$nextTick(() => {
             app.getTotalPrice();
+            app.getTotalWeight();
+            app.calculateDeliveryPrice();
+            app.getTotalPrice();
+
           });
         })
         .catch(error => {

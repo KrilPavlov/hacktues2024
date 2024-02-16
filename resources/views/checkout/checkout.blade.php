@@ -146,6 +146,7 @@
                                     <div v-if="is_delivery_speedy_to_address" class="form-group">
                                         <input type="hidden" name="city" id="city-text" v-model="place">
                                         <input type="hidden" name="post_code" id="post-code" v-model="postCode">
+                                        <input type="hidden" name="courier" value="speedy">
                                         <select id="speedy-city" name="city_id" class="select2" v-model="city">
                                             <option value="" selected disabled hidden>Населено място *</option>
                                         </select>
@@ -153,6 +154,7 @@
                                     <div v-if="is_delivery_econt_to_address" class="form-group">
                                         <input type="hidden" name="city" id="city-text" v-model="place">
                                         <input type="hidden" name="post_code" id="post-code" v-model="postCode">
+                                        <input type="hidden" name="courier" value="econt">
                                         <select id="econt-city" name="city_id" class="select2" v-model="city">
                                             <option value="" selected disabled hidden>Населено място *</option>
                                         </select>
@@ -170,6 +172,7 @@
                             <template v-if="is_delivery_speedy_to_office">
                             <h3>Данни за доставка</h3>
                                 <input type="hidden" name="address" id="office-text">
+                                <input type="hidden" name="courier" value="speedy">
                                 <div class="form-con mb-5">
                                     <div class="select-container n-aft">
                                         <select id="office" class="select2" v-model="office" data-ajax-url="{{ route('speedy.offices') }}" name="office">
@@ -182,10 +185,11 @@
                             <template v-if="is_delivery_econt_to_office">
                                 <h3>Данни за доставка</h3>
                                 <input type="hidden" name="address" id="office-text">
-                                <input type="hidden" name="office" id="office-code" :value="office_code">
+                                <input type="hidden" name="office_code" id="office-code" :value="office_code">
+                                <input type="hidden" name="courier" value="econt">
                                 <div class="form-con mb-5">
                                     <div class="select-container n-aft">
-                                        <select id="office" data-ajax-url="{{ route('econt.offices') }}" name="office_id">
+                                        <select id="office" data-ajax-url="{{ route('econt.offices') }}" name="office">
                                             <option value="" selected disabled hidden>Избери офис</option>
                                         </select>
                                     </div>

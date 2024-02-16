@@ -25,8 +25,6 @@ class Econt
     public function getCountries()
     {
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getCountries.json');
-
-        //dd($response->body());
     }
 
     public function getCities()
@@ -98,10 +96,7 @@ class Econt
                         'name' => $city,
                         'postCode' => $postCode
                     ],
-                    'street' => $street,
-                    'num' => $num,
-                    'quarter' => $quarter,
-                    'other' => $other
+                    'other' => $street
                 ],
                 'packCount' => 1,
                 'shipmentType' => 'PACK',
@@ -110,26 +105,27 @@ class Econt
                 'services' => [
                     'cdAmount' => $amount,
                     'smsNotification' => true,
-                    //'declaredValueAmount' => $amount,
+                    'declaredValueAmount' => $amount,
                     'declaredValueCurrency' => 'BGN',
                 ],
             ],
             'mode' => 'calculate'
         ];
-        if($free_delivery){
-            $data['label']['paymentSenderMethod'] = 'cash';
-        }else{
-            $data['label']['paymentReceiverMethod'] = 'cash';
-        }
+        // if ($free_delivery) {
+        $data['label']['paymentSenderMethod'] = 'cash';
+        // } else {
+        //     $data['label']['paymentReceiverMethod'] = 'cash';
+        // }
 
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
 
         return $response->json();
     }
 
-    public function destroy($parcelId){
+    public function destroy($parcelId)
+    {
         $data = [
-            'shipmentNumbers' => $parcelId
+            'shipmentNumbers' => "[$parcelId]"
         ];
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.deleteLabels.json', $data);
         return $response->json();
@@ -156,44 +152,53 @@ class Econt
                 'services' => [
                     'cdAmount' => $amount,
                     'smsNotification' => true,
-                    //'declaredValueAmount' => $amount,
+                    'declaredValueAmount' => $amount,
                     'declaredValueCurrency' => 'BGN',
                 ],
             ],
             'mode' => 'calculate'
         ];
 
-        if($free_delivery){
-            $data['label']['paymentSenderMethod'] = 'cash';
-        }else{
-            $data['label']['paymentReceiverMethod'] = 'cash';
-        }
+        // if ($free_delivery) {
+        $data['label']['paymentSenderMethod'] = 'cash';
+        // } else {
+        //     $data['label']['paymentReceiverMethod'] = 'cash';
+        // }
 
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
 
         return $response->json();
     }
 
-    public function createLabel($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $city, $postCode, $street, $num, $weight, $amount, $description, $address_note, $declared, $sender_office, $delivery_payer)
+    public function createLabel($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $city, $postCode, $street, $num, $weight, $amount, $description, $address_note, $declared, $sender_office, $delivery_payer, $contact_name, $mode = "create")
     {
-        //dd($street);
+        if ($delivery_payer == "RECIPIENT" && $mode != 'calculate') {
+            $delivery_price = $this->createLabel($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $city, $postCode, $street, $num, $weight, $amount, $description, $address_note, $declared, $sender_office, $delivery_payer, $contact_name, "calculate");
+            if (!isset($delivery_price['label'])) {
+                return $delivery_price;
+            }
+            $amount += $delivery_price['label']['totalPrice'];
+        }
         $sendDate = Carbon::now();
+
         $data = [
             'label' => [
                 'senderClient' => [
                     'name' => $senderName,
-                    'phones' => [$senderPhone]
+                    'phones' => [$senderPhone],
                 ],
+
                 'senderAgent' => [
                     'name' => $senderAgent,
                     'phones' => [$senderPhone],
                 ],
-                'juridicalEntity' => $juridicalEntity,
                 'senderOfficeCode' => $sender_office,
                 'sendDate' => $sendDate->format('Y-m-d'),
+                "holidayDeliveryDay" => "workday",
                 'receiverClient' => [
                     'name' => $clientName,
-                    'phones' => [$clientPhone]
+                    'phones' => [$clientPhone],
+                    'smsNo' => $clientPhone
                 ],
                 'receiverAddress' => [
                     'city' => [
@@ -203,9 +208,7 @@ class Econt
                         'name' => $city,
                         'postCode' => $postCode
                     ],
-                    'street' => $street,
-                    'num' => $num,
-                    'other' => $address_note
+                    "other" => $street,
                 ],
                 'packCount' => 1,
                 'shipmentType' => 'PACK',
@@ -214,25 +217,39 @@ class Econt
                 'services' => [
                     'cdAmount' => $amount,
                     'smsNotification' => true,
+                    'payAfterAccept' => true,
                     'declaredValueAmount' => $declared,
                     'declaredValueCurrency' => 'BGN',
+                    'cdPayOptionsTemplate' => "CD98269"
                 ],
-                'paymentReceiverMethod' => 'cash'
+                'payment' => [
+                    'side' => 'SENDER',
+                    'method' => 'CREDIT',
+                    'key_word' => 'ДГ0068',
+                ],
             ],
-            'mode' => 'create'
+            'mode' => $mode
         ];
-
-        if ($delivery_payer == "SENDER") {
-            $data['label']['paymentSenderMethod'] = 'cash';
+        if ($juridicalEntity) {
+            $data['label']['juridicalEntity'] = true;
+            $data['label']['receiverAgent']['name'] = $contact_name;
         } else {
-            $data['label']['paymentReceiverMethod'] = 'cash';
+            $data['label']['juridicalEntity'] = false;
         }
-
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
         return $response->json();
     }
 
-    public function createLabelToOffice($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $office, $weight, $amount, $description, $declared, $delivery_payer, $sender_office){
+    public function createLabelToOffice($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $office, $weight, $amount, $description, $declared, $delivery_payer, $sender_office, $contact_name, $mode = 'create')
+    {
+        if ($delivery_payer == "RECIPIENT" && $mode != 'calculate') {
+            $delivery_price = $this->createLabelToOffice($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $office, $weight, $amount, $description, $declared, $delivery_payer, $sender_office, $contact_name, 'calculate');
+            if (!isset($delivery_price['label'])) {
+                return $delivery_price;
+            }
+            $amount += $delivery_price['label']['totalPrice'];
+        }
+        // dd($delivery_payer);
         $sendDate = Carbon::now();
         $data = [
             'label' => [
@@ -240,11 +257,11 @@ class Econt
                     'name' => $senderName,
                     'phones' => [$senderPhone],
                 ],
+
                 'senderAgent' => [
                     'name' => $senderAgent,
                     'phones' => [$senderPhone],
                 ],
-                'juridicalEntity' => $juridicalEntity,
                 'senderOfficeCode' => $sender_office,
                 'sendDate' => $sendDate->format('Y-m-d'),
                 'receiverClient' => [
@@ -262,21 +279,26 @@ class Econt
                     'smsNotification' => true,
                     'payAfterAccept' => true,
                     'declaredValueAmount' => $declared,
-                    'declaredValueCurrency' => 'BGN'
+                    'declaredValueCurrency' => 'BGN',
+                    'cdPayOptionsTemplate' => "CD98269"
                 ],
-                'paymentReceiverMethod' => 'cash'
+                'payment' => [
+                    'side' => 'SENDER',
+                    'method' => 'CREDIT',
+                    'key_word' => 'ДГ0068',
+                ],
             ],
-            'mode' => 'create'
+            'mode' => $mode
         ];
 
-        if ($delivery_payer == "SENDER") {
-            $data['label']['paymentSenderMethod'] = 'cash';
+        if ($juridicalEntity) {
+            $data['label']['juridicalEntity'] = true;
+            $data['label']['receiverAgent']['name'] = $contact_name;
         } else {
-            $data['label']['paymentReceiverMethod'] = 'cash';
+            $data['label']['juridicalEntity'] = false;
         }
 
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
-
         return $response->json();
     }
 }
