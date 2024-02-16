@@ -108,7 +108,7 @@
                     </tr>
                 </table>
             </td>
-        </tr style="margin-bottom: 5px;">
+        </tr>
     </table>
     <div class="separator border-5 my-10"></div>
 
