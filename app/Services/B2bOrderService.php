@@ -139,4 +139,27 @@ class B2bOrderService
         $orderItem->price = number_format($cartProduct->price, 2, '.', '');
         $orderItem->save();
     }
+
+    public function insertB2bOrderItem($cartProduct, Order $order)
+    {
+        $orderItem = new OrderItem;
+        $orderItem->order = $order->id;
+        $orderItem->item = $cartProduct->id;
+        $orderItem->quantity = $cartProduct->qty;
+        if ($cartProduct->options['types']->count() || $cartProduct->options['color']) {
+            $type = [];
+            if ($cartProduct->options['types']->count()) {
+                $type = array_merge($cartProduct->options['types']->pluck('id')->toArray(), $type);
+            }
+            if ($cartProduct->options['color']) {
+                $type = array_merge([$cartProduct->options['color']->id], $type);
+            }
+
+            $orderItem->type = serialize($type);
+        } else {
+            $orderItem->type = null;
+        }
+        $orderItem->price = number_format($cartProduct->price, 2, '.', '');
+        $orderItem->save();
+    }
 }

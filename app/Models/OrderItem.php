@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Item;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Item;
 
 class OrderItem extends Model
 {
@@ -25,7 +25,7 @@ class OrderItem extends Model
     }
     public function itemAdminRelation()
     {
-        return Item::withoutGlobalScopes()->findOrFail( $this->item);
+        return Item::withoutGlobalScopes()->findOrFail($this->item);
     }
 
     // Helper functions

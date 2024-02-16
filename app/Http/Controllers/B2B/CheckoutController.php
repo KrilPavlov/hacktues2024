@@ -4,6 +4,7 @@ namespace App\Http\Controllers\B2B;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\B2B\StoreOrderRequest;
+use App\Models\B2bCart;
 use App\Models\DbCart;
 use App\Models\Order;
 use App\Models\OrderShipping;
@@ -36,8 +37,13 @@ class CheckoutController extends Controller
 
     public function store(StoreOrderRequest $request)
     {
-//        dd($request->all());
-        $total = Cart::total(2, '.', '');
+        if (B2bCart::where('user_id', Auth::id())->exists()) {
+            $cart = B2bCart::where('user_id', Auth::id())->first();
+        } else {
+            return redirect()->back()->withErrors(['cart' => 'Количката е празна.']);
+        }
+
+        $total = $cart->total(2, '.', '');
 
         // Default status
         $status = Status::where('type', 1)->first();
@@ -71,19 +77,16 @@ class CheckoutController extends Controller
         }
 
         // Insert order items
-        foreach (Cart::content() as $cartProduct) {
-            $this->b2bOrderService->insertOrderItem($cartProduct, $order);
+        foreach ($cart->content() as $cartProduct) {
+            $this->b2bOrderService->insertB2bOrderItem($cartProduct, $order);
         }
 
         DB::commit();
         // TODO send mail
 
         // clear cart
-        Cart::destroy();
-        if (DbCart::where('user', Auth::id())->exists()) {
-            $cart = DbCart::where('user', Auth::id())->first();
-            $cart->delete();
-        }
+        $cart->clear();
+
         return redirect(URL::signedRoute('b2b.success', ['order' => $order->number]));
     }
 

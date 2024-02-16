@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Traits\Settings;
-use Barryvdh\DomPDF\Facade\Pdf as FacadePdf;
 use PDF;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -97,7 +96,7 @@ class Order extends Model
     public function printOrderDocument()
     {
         $file = $this->number;
-        return FacadePdf::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $this->getDeliveryPrice()])->stream($file);
+        return PDF::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $this->getDeliveryPrice()])->stream($file);
     }
 
     public function getPdf()
