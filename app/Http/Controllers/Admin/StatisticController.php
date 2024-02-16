@@ -195,7 +195,7 @@ class StatisticController extends Controller
 
         return DataTables::of($items)
             ->addColumn('item', function ($order) {
-                $addItem = $order->itemAdminRelation;
+                $addItem = $order->itemAdminRelation();
                 return view('admin.statistics.components.item', compact('addItem'));
             })
             ->addColumn('orders', function ($order) {
