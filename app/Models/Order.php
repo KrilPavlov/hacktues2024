@@ -96,7 +96,7 @@ class Order extends Model
     public function printOrderDocument()
     {
         $file = $this->number;
-        return FacadePdf::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $this->getDeliveryPrice()])->stream($file);
+        return PDF::loadView('orders.printable', ['order' => $this, 'email' => $this->getEmail(), 'deliveryPrice' => $this->getDeliveryPrice()])->stream($file);
     }
 
     public function getPdf()
