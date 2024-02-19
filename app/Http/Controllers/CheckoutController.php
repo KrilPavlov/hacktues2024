@@ -142,7 +142,6 @@ class CheckoutController extends Controller
             $order->free_delivery = true;
         }
         $order->user_agent = $request->header('User-Agent');
-        $order->courier = $request->courier == 'econt' ? 1 : 2;
         $order->save();
 
         // Insert in orders_history
