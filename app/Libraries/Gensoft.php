@@ -70,14 +70,14 @@ class Gensoft
         $city = $order->getCityInvoice();
         $name = $order->getName();
         $address = $order->getAddressInvoice();
-        if ($order->deliveryRelation->courier == 1) {
+        if ((isset($order->shipping) && $order->shipping == "econt") || $order->deliveryRelation->courier == 1) {
             $company = 'ЕКОНТ ЕКСПРЕС ДРЕБНО';
             $name = 'ЕКОНТ ЕКСПРЕС ДРЕБНО';
             $email = 'contact@maxauto24.com';
             $phone = '0895536988';
             $city = '';
             $address = '';
-        } else if ($order->deliveryRelation->courier == 2) {
+        } else if ((isset($order->shipping) && $order->shipping == "speedy") || $order->deliveryRelation->courier == 2) {
             $company = 'СПИДИ ДРЕБНО';
             $name = 'СПИДИ ДРЕБНО';
             $email = 'info@maxauto24.com';
