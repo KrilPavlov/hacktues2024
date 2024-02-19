@@ -263,14 +263,13 @@ class Econt
                     'payAfterAccept' => true,
                     'declaredValueAmount' => $declared,
                     'declaredValueCurrency' => 'BGN'
-                ],
-                'paymentReceiverMethod' => 'cash'
+                ]
             ],
             'mode' => 'create'
         ];
 
         if ($delivery_payer == "SENDER") {
-            $data['label']['paymentSenderMethod'] = 'cash';
+            $data['label']['paymentSenderMethod'] = 'credit';
         } else {
             $data['label']['paymentReceiverMethod'] = 'cash';
         }
