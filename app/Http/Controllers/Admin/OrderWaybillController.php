@@ -185,6 +185,9 @@ class OrderWaybillController extends Controller
         // If $request->courier_payer == "SENDER" - free delivery
         if ($request->courier_payer != "SENDER") {
             $delivery_price = $speedy->calculateDelivery($request->delivery_method, $office_id, $request->city, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null, true);
+            if (!isset($delivery_price['calculations'][0])) {
+                return $delivery_price;
+            }
             $amount += $delivery_price['calculations'][0]['price']['total'];
         }
         $service = [
