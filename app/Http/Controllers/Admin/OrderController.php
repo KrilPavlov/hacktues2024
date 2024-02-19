@@ -66,6 +66,7 @@ class OrderController extends Controller
 
     public function store(Request $request, Order $order)
     {
+        // dd($request->all());
         $validatedData = $request->validate(
             [
                 'names' => 'required|string|max:255',
@@ -105,6 +106,8 @@ class OrderController extends Controller
         $orderShipping->zip = $request->post_code;
         $orderShipping->city_id = $request->city;
         $orderShipping->courier = $request->courier;
+        $order->courier = $request->courier == "econt" ? 1 : 2;
+        
         if ($request->delivery == 'office') {
             $orderShipping->address = $request->office_name;
             $orderShipping->office = serialize(['id' => $request->courier_office, 'name' => $request->office_name]);
@@ -137,8 +140,8 @@ class OrderController extends Controller
         $order->save();
         $order->updateAmount();
 
-        if ($request->fast_order_id) {
-            $fast_order = OrderFast::find($request->fast_order_id);
+        if ($request->fast_order) {
+            $fast_order = OrderFast::find($request->fast_order);
             $fast_order->finish = 1;
             $fast_order->save();
             $order_history = "Получаване на данни от бърза поръчка с ID: $fast_order->id.";
@@ -306,6 +309,7 @@ class OrderController extends Controller
         if (isset($request->admin_discount)) {
             $order->admin_discount = $request->admin_discount ? floatval($request->admin_discount) : 0;
         }
+        $order->courier = ($request->courier == 'econt') ? 1 : 2 ;
         $order->updateAmount();
         $order->generatePdf($order->b2b_delivery_method);
         $order->save();
@@ -807,8 +811,10 @@ class OrderController extends Controller
 
     public function printOrderDocument(Order $order)
     {
-        $order->status = 5;
-        $order->save();
+        if ($order->status == 6) {
+            $order->status = 5;
+            $order->save();
+        }
         return $order->printOrderDocument();
     }
 }
