@@ -217,6 +217,11 @@ class Order extends Model
         $address = '';
         if ($this->shipping) {
             $courier = $this->shipping->courier ?? $this->deliveryRelation->courier;
+            if ($courier == 'econt') {
+                $courier = 1;
+            } else if ($courier == 'speedy') {
+                $courier = 2;
+            }
             if ($this->shipping->office) {
                 $address = 'офис на ' . $courierMap[$courier] . ' ' . $this->shipping->address;
             } else {
