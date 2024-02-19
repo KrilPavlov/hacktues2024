@@ -37,9 +37,4 @@ class OrderShipping extends Model
 
         return null;
     }
-
-    public function getAddress()
-    {
-
-    }
 }

@@ -40,6 +40,7 @@ class OrderWaybillController extends Controller
             if ($request->courier_payer != "SENDER") {
                 $order->delivery_price = $shipmentResponse['price']['total'];
             }
+            $order->status = 4;
             $order->save();
             $order->shipping->courier = 'speedy';
             $order->shipping->save();
@@ -71,6 +72,7 @@ class OrderWaybillController extends Controller
                 $order->delivery_price = $labelResponse['label']['totalPrice'];
             }
             $order->createEventByAdmin('Създаване на товарителница: <strong style="color:#ff00ff; text-decoration:none;">' . $labelResponse['label']['shipmentNumber'] . '</strong>');
+            $order->status = 4;
             $order->save();
         }
         $order->updateAmount();
@@ -238,7 +240,7 @@ class OrderWaybillController extends Controller
             $name = $order->tracking . '.pdf';
             Storage::disk('void')->put('waybills/' . $name, $pdf);
             return response()->file(storage_path('app/void/waybills/' . $name));
-        } else if ($order->shipping->courier == 'econt') {
+        } else if ($order->getCourierName() == 'econt') {
             // dd($order->shipping->waybill);
             return redirect(json_decode($order->shipping->waybill, true)['label']['pdfURL']);
         }
