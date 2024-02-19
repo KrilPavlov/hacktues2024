@@ -17,6 +17,7 @@ class EcontOfficeResource extends JsonResource
         return [
             'id' => $this['id'],
             'code' => $this['code'],
+            'name' => $this['name'],
             'text' => $this['name'] . ' - ' . $this['address']['fullAddress'],
             'address' => $this['address']
         ];

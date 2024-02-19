@@ -275,6 +275,8 @@ class Order extends Model
         } elseif ($this->deliveryRelation && $this->deliveryRelation != '0') {
             return ($this->deliveryRelation->courier == 1) ? 'econt' : 'speedy';
         }
+
+        return null;
     }
 
     public function getDeliveryMethod()
