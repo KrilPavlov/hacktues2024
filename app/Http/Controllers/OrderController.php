@@ -24,10 +24,9 @@ class OrderController extends Controller
             $body = '<h3 style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:24px; color:#c30027; text-decoration:none; text-align:left; vertical-align:top; line-height:33px; padding:0px; margin:0px;">Бърза поръчка</h3><br /><br /><strong style="color:#000000; text-decoration:none;">' . $request->person . '</strong> с телефонен номер <strong style="color:#000000; text-decoration:none;">' . $request->number . '</strong> желае да закупи продукт: <br /><br /><a href="' . route('items.show', $item->url) . '" style="color:#c30027; text-decoration:none;">' . $item->name . '</a>' . ((!empty($item->code)) ? '<strong> [' . $item->code . ']</strong>' : '') . '<br />';
 
             $optionsSql = null;
-            if(!empty($request->options) && $request->options != '[]'){
+            if (!empty($request->options) && $request->options != '[]') {
                 $optionsSql = serialize($options);
- 
-                foreach($options as $get){
+                foreach ($options as $get) {
                     $type = ItemType::find($get);
                     if ($type) {
                         $body .= '<br />' . (($type->class == 1) ? 'Цвят: ' : $type->value . ': ') . '<strong style="color:#000000; text-decoration:none;">' . $type->name . '</strong>';
@@ -55,10 +54,14 @@ class OrderController extends Controller
         return "error 1";
     }
 
-    public function success($item_id){
+    public function success($item_id)
+    {
         $order = OrderFast::where('item', $item_id)->orderBy('id', 'desc')->first();
         $item = Item::findOrFail($item_id);
-        $price = $item->getFinalPrice() * $order->quantity;
-        return view('checkout.success_fast_order', compact('order','price', 'item'));
+        if ($order && $item) {
+            $price = $item->getFinalPrice() * $order->quantity;
+            return view('checkout.success_fast_order', compact('order', 'price', 'item'));
+        }
+        return redirect()->back()->with('error', "Възникна грешка. Моля опитайте по-късно.");
     }
 }

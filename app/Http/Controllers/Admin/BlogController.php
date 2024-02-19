@@ -92,19 +92,16 @@ class BlogController extends Controller
 
     public function update(Request $request, Blog $blog_post)
     {
-        // dd($request->all());
         $request->validate(
             [
                 'title' => 'required|string|max:100',
                 'content' => 'required',
                 'url' => 'required|string|max:100|unique:blog,url,' . $blog_post->id,
-                'type' => 'required',
             ],
             [
                 'title.required' => 'Полето за име е празно.',
                 'title.min' => 'Името е твърде късо.',
                 'content.required' => 'Полето за съдържание е празно!',
-                'type.required' => 'Не е посочена основна категория.',
                 'url.required' => 'Полето за URL е празно.',
                 'url.max' => 'URL-ът е твърде дълъг.',
                 'url.unique' => 'URL-ът се дублира.',

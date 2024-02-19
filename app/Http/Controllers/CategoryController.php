@@ -41,11 +41,11 @@ class CategoryController extends Controller
     private $seoService;
 
     public function __construct(ItemService $itemService, PaginationService $paginationService, SeoService $seoService)
-     {
-         $this->itemService = $itemService;
-         $this->paginationService = $paginationService;
-         $this->seoService = $seoService;
-     }
+    {
+        $this->itemService = $itemService;
+        $this->paginationService = $paginationService;
+        $this->seoService = $seoService;
+    }
 
     /**
      * Display a listing of the resource.
@@ -133,7 +133,7 @@ class CategoryController extends Controller
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
-//        $filterAdditional = $this->itemService->getFilterAdditional();
+        //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
         $categoryIds = $category->children->pluck('id')->toArray();
@@ -141,7 +141,7 @@ class CategoryController extends Controller
 
         $allItems = DB::table('items')
             ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
-            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
             ->where('published', 1)
             ->whereIn('visibility', getItemVisibility())
             ->get(['manufacturer', 'id', 'total']);
@@ -160,7 +160,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                if (Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -230,7 +230,7 @@ class CategoryController extends Controller
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
-//        $filterAdditional = $this->itemService->getFilterAdditional();
+        //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
         $categoryIds = $category->children->pluck('id')->toArray();
@@ -238,7 +238,7 @@ class CategoryController extends Controller
 
         $allItems = DB::table('items')
             ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
-            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
             ->where('published', 1)
             ->whereIn('visibility', [0, 1])
             ->get(['manufacturer', 'id', 'total']);
@@ -253,7 +253,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                if (Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -315,7 +315,7 @@ class CategoryController extends Controller
         $filterBrands = [$brand->id];
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
-//        $filterAdditional = $this->itemService->getFilterAdditional();
+        //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
         $categoryIds = $category->children->pluck('id')->toArray();
@@ -323,7 +323,7 @@ class CategoryController extends Controller
 
         $allItems = DB::table('items')
             ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
-            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
             ->where('published', 1)
             ->whereIn('visibility', [0, 1])
             ->get(['manufacturer', 'id', 'total']);
@@ -338,7 +338,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                if (Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -400,14 +400,14 @@ class CategoryController extends Controller
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
-//        $filterAdditional = $this->itemService->getFilterAdditional();
+        //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
         $categoryIds = $category->children->pluck('id')->toArray();
         $categoryIds[] = $category->id;
 
         $allItems = Item::selectRaw('manufacturer, id, coalesce(promo, price) as total')
-            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
             ->where('published', 1)
             /*->whereIn('visibility', [0, 1])*/
             ->get(['manufacturer', 'id', 'total']);
@@ -422,7 +422,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if ($filterValue->value != 'Размер' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                if ($filterValue->value != 'Размер' && Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -490,7 +490,7 @@ class CategoryController extends Controller
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
-//        $filterAdditional = $this->itemService->getFilterAdditional();
+        //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
         $categoryIds = $category->children->pluck('id')->toArray();
@@ -498,7 +498,7 @@ class CategoryController extends Controller
 
         $allItems = DB::table('items')
             ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
-            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
             ->where('published', 1)
             ->whereIn('visibility', [0, 1])
             ->get(['manufacturer', 'id', 'total']);
@@ -513,7 +513,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if ($filterValue->value != 'Тип' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                if ($filterValue->value != 'Тип' && Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -524,9 +524,11 @@ class CategoryController extends Controller
             }
         }
 
-        $typeFilter = $additionalFilters['Тип']->firstWhere('name', $type);
-        if ($typeFilter) {
-            $filterAdditional[] = $typeFilter->id;
+        if (isset($additionalFilters['Тип'])) {
+            $typeFilter = $additionalFilters['Тип']->firstWhere('name', $type);
+            if ($typeFilter) {
+                $filterAdditional[] = $typeFilter->id;
+            }
         }
         $filterAdditionalValues['Тип'] = $type;
 
@@ -581,7 +583,7 @@ class CategoryController extends Controller
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
-//        $filterAdditional = $this->itemService->getFilterAdditional();
+        //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
         $categoryIds = $category->children->pluck('id')->toArray();
@@ -589,7 +591,7 @@ class CategoryController extends Controller
 
         $allItems = DB::table('items')
             ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
-            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
             ->where('published', 1)
             ->whereIn('visibility', [0, 1])
             ->get(['manufacturer', 'id', 'total']);
@@ -604,7 +606,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if ($filterValue->value != 'Вид' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                if ($filterValue->value != 'Вид' && Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -706,7 +708,7 @@ class CategoryController extends Controller
         }
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
-//        $filterAdditional = $this->itemService->getFilterAdditional();
+        //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
         $categoryIds = $category->children->pluck('id')->toArray();
@@ -714,7 +716,7 @@ class CategoryController extends Controller
 
         $allItems = DB::table('items')
             ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
-            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
             ->where('published', 1)
             ->whereIn('visibility', [0, 1])
             ->get(['manufacturer', 'id', 'total']);
@@ -729,7 +731,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if ($filterValue->value != 'Размер' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                if ($filterValue->value != 'Размер' && Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -832,7 +834,7 @@ class CategoryController extends Controller
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
         $filterRating = $this->itemService->getFilterRating();
-//        $filterAdditional = $this->itemService->getFilterAdditional();
+        //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
         $categoryIds = $category->children->pluck('id')->toArray();
@@ -840,7 +842,7 @@ class CategoryController extends Controller
 
         $allItems = DB::table('items')
             ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
-            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
+            ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
             ->where('published', 1)
             ->whereIn('visibility', [0, 1])
             ->get(['manufacturer', 'id', 'total']);
@@ -856,7 +858,7 @@ class CategoryController extends Controller
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
                 if ($viskozitet) {
-                    if ($filterValue->value != 'Вискозитет' && Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                    if ($filterValue->value != 'Вискозитет' && Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
                         $filterAdditional[] = $filterValue->id;
                         if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                             $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -865,7 +867,7 @@ class CategoryController extends Controller
                         }
                     }
                 } else {
-                    if (Cookie::has('f'.$filterValue->id) && Cookie::get('f'.$filterValue->id) != "[]") {
+                    if (Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
                         $filterAdditional[] = $filterValue->id;
                         if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                             $filterAdditionalValues[$filterValue->value][] = $filterValue->name;

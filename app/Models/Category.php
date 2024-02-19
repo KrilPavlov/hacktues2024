@@ -83,22 +83,23 @@ class Category extends Model
     // Helper functions
     public function getImagePath()
     {
-        return asset('Images/Categories/Images/'.$this->image);
+        return asset('Images/Categories/Images/' . $this->image);
     }
     public function getHeaderIcon()
     {
-        return asset('Images/Categories/Icons/Small/'.$this->header_icon);
+        return asset('Images/Categories/Icons/Small/' . $this->header_icon);
     }
     public function getIcon()
     {
-        return asset('Images/Categories/Icons/Big/'.$this->icon);
+        return asset('Images/Categories/Icons/Big/' . $this->icon);
     }
 
     public function getCategoryFirstProductImage($size = 'BIG')
     {
-        if($this->items->count() > 0){
+        if ($this->items->count() > 0) {
             return $this->items->first()->getImagePath($size);
         }
+        return asset('images/paolo.png');
     }
 
     public function getParents()
@@ -107,7 +108,7 @@ class Category extends Model
 
         $parent = $this->parent;
 
-        while(!is_null($parent)) {
+        while (!is_null($parent)) {
             $parents->push($parent);
             $parent = $parent->parent;
         }
@@ -129,11 +130,12 @@ class Category extends Model
         $name = null;
         $nameParts = explode(' ', $this->name);
         $name = array_shift($nameParts);
-        $name .= '<span>'.implode( ' ', $nameParts).'</span>';
+        $name .= '<span>' . implode(' ', $nameParts) . '</span>';
         return $name;
     }
 
-    public function getTypeName(){
+    public function getTypeName()
+    {
         return Type::findOrFail($this->type)->name;
     }
 

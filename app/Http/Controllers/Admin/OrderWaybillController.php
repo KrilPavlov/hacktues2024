@@ -19,8 +19,6 @@ class OrderWaybillController extends Controller
     {
         $this->middleware('admin');
     }
-
-
     public function store(Request $request, Order $order)
     {
         // dd($request->all());
@@ -38,22 +36,18 @@ class OrderWaybillController extends Controller
 
             $parcelId = $shipmentResponse['parcels'][0]['id'];
             $order->tracking = $parcelId;
-            $order->delivery_price = $shipmentResponse['price']['total'];
+            $order->delivery_price = 0;
+            if ($request->courier_payer != "SENDER") {
+                $order->delivery_price = $shipmentResponse['price']['total'];
+            }
             $order->save();
             $order->shipping->courier = 'speedy';
             $order->shipping->save();
             $order->createEventByAdmin('Създаване на товарителница: <strong style="color:#ff00ff; text-decoration:none;">' . $parcelId . '</strong>');
         } else if ($request->courier == 'econt') {
             $labelResponse = $this->generateEcontWaybill($request, $order);
-            if (array_key_exists('label', $labelResponse)) {
-                $order->tracking = $labelResponse['label']['shipmentNumber'];
-                $order->shipping->waybill = $labelResponse;
-                $order->shipping->courier = 'econt';
-                $order->shipping->save();
-                $order->delivery_price = $labelResponse['label']['totalPrice'];
-                $order->save();
-                $order->createEventByAdmin('Създаване на товарителница: <strong style="color:#ff00ff; text-decoration:none;">' . $labelResponse['label']['shipmentNumber'] . '</strong>');
-            } else {
+
+            if (!array_key_exists('label', $labelResponse)) {
                 $errorMsg = '';
                 while (!empty($labelResponse)) {
                     if (array_key_exists('message', $labelResponse)) {
@@ -65,11 +59,21 @@ class OrderWaybillController extends Controller
                         $labelResponse = [];
                     }
                 }
-
                 return redirect()->back()->with('error', 'Възникнаха грешки при издаване на товарителница с Еконт - ' . $errorMsg);
             }
-        }
 
+            $order->tracking = $labelResponse['label']['shipmentNumber'];
+            $order->shipping->waybill = $labelResponse;
+            $order->shipping->courier = 'econt';
+            $order->shipping->save();
+            $order->delivery_price = 0;
+            if ($request->courier_payer != "SENDER") {
+                $order->delivery_price = $labelResponse['label']['totalPrice'];
+            }
+            $order->createEventByAdmin('Създаване на товарителница: <strong style="color:#ff00ff; text-decoration:none;">' . $labelResponse['label']['shipmentNumber'] . '</strong>');
+            $order->save();
+        }
+        $order->updateAmount();
         return redirect()->back()->with('success', 'Товарителницата беше създадена успешно');
         //        return redirect()->route('admin.order-waybills.show', $order);
     }
@@ -104,20 +108,19 @@ class OrderWaybillController extends Controller
 
     private function generateEcontWaybill($request, $order)
     {
-        //dd($request->all());
         $econt = new Econt;
+        $sender_office = env('ECONT_SENDER_OFFICE_CODE', '1056');
         $sender_name = env('SENDER_NAME', 'ПАОЛО ЕООД');
         $sender_phone = env('SENDER_PHONE', '0888888888');
-        $sender_office = env('ECONT_SENDER_OFFICE_CODE', '1056');
         $sender_agent = 'Служител';
+
+        $juridicalEntity = isset($request->legal_person);
         if ($request->delivery_method == 'office') {
-            $juridicalEntity = true;
-            // get office code
-            $office = $econt->getOffice($request->office);
+            $office = $econt->getOffice(intval($request->office));
             if (!$office) {
                 return ['message' => 'Не е намерен офис с този идентификатор'];
             }
-            $labelResponse = $econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office[0]['code'], $request->weight, $request->amount, $request->content, $request->declared_value, $request->courier_payer, $sender_office);
+            $labelResponse = $econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office[0]['code'], $request->weight, $request->amount, $request->content, $request->declared_value, $request->courier_payer, $sender_office, $request->contact_name);
         } else {
             $cities = $econt->getCities();
             $cities = Arr::where($cities, function ($value, $key) use ($request) {
@@ -129,7 +132,7 @@ class OrderWaybillController extends Controller
             $street = $request->street;
             $num = $request->street_number;
             $juridicalEntity = true;
-            $labelResponse = $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $num, $request->weight, $request->amount, $request->content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer);
+            $labelResponse = $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $num, $request->weight, $request->amount, $request->content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name);
         }
         return $labelResponse;
     }
@@ -180,7 +183,7 @@ class OrderWaybillController extends Controller
         $amount = doubleval($request->amount);
 
         // If $request->courier_payer == "SENDER" - free delivery
-        if (!$order->free_delivery) {
+        if ($request->courier_payer != "SENDER") {
             $delivery_price = $speedy->calculateDelivery($request->delivery_method, $office_id, $request->city, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null, true);
             $amount += $delivery_price['calculations'][0]['price']['total'];
         }
