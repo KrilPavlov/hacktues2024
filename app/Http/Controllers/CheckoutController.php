@@ -194,7 +194,7 @@ class CheckoutController extends Controller
         $orderShipping->address = $request->address;
         $orderShipping->courier = $request->courier;
         if($request->office) {
-            $orderShipping->office = serialize(['id' => $request->office, 'name' => $request->officename]);
+            $orderShipping->office = serialize(['id' => $request->office, 'name' => $request->address, 'code' => $request->office_code]);
         } else {
             $orderShipping->office = null;
         }
