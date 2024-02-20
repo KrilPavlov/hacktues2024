@@ -188,6 +188,7 @@ class Econt
                 'senderClient' => [
                     'name' => $senderName,
                     'phones' => [$senderPhone],
+                    'clientNumber' => 'ДГ0068'
                 ],
 
                 'senderAgent' => [
@@ -266,6 +267,7 @@ class Econt
                 'senderClient' => [
                     'name' => $senderName,
                     'phones' => [$senderPhone],
+                    'clientNumber' => 'ДГ0068'
                 ],
 
                 'senderAgent' => [
