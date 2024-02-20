@@ -77,23 +77,11 @@ class ProductController extends Controller
             })->editColumn('manufacturer', function (Item $item) {
                 return $item->brand ? $item->brand->name : null;
             })->editColumn('price', function (Item $item) {
-                $value = $item->price;
-                $route = route('admin.products.update-price', $item->id);
-                $class = 'price-input';
-
-                return view('components.admin.datatables.input', compact("value", "route", "class"));
+                return unserialize($item->warehouse)["СКЛАД 1"] ?? 0;
             })->addColumn('promo_price', function (Item $item) {
-                $value = $item->promo;
-                $route = route('admin.products.update-promo', $item->id);
-                $class = 'promo-input';
-
-                return view('components.admin.datatables.input', compact("value", "route", "class"));
+                return unserialize($item->warehouse)["СКЛАД 9  СОФИЯ"] ?? 0;
             })->editColumn('quantity', function (Item $item) {
-                $value = $item->quantity;
-                $route = route('admin.products.update-quantity', $item->id);
-                $class = 'quantity-input';
-
-                return view('components.admin.datatables.input', compact("value", "route", "class"));
+                return unserialize($item->warehouse)["СКЛАД ПЛОВДИВ"] ?? 0;
             })->addColumn('actions', function (Item $item) {
                 $deleteRoute = route('admin.products.destroy', $item);
                 $editRoute = route('admin.products.edit', $item);
