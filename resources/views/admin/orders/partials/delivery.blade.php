@@ -13,17 +13,17 @@
     <input type="hidden" id="controller_address" value="{{isset($order->shipping) ? $order->shipping->address : null}}">
     <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId() ?? null}}">
     <input type="hidden" id="controller_free_delivery" value="{{$order->free_delivery}}">
-    <input type="hidden" id="controller_admin_discount" value="{{$order->getAdminDiscount()}}"> 
+    <input type="hidden" id="controller_admin_discount" value="{{$order->getAdminDiscount()}}">
     @endif
- 
+
     <div class="card-body pt-0">
         <div class="row">
             <div class="col">
                 <label class="required form-label">Начин на плащане</label>
-                <select class="form-select mb-2"  name="payment_method"  v-model="payment">
+                <select class="form-select mb-2" name="payment_method" v-model="payment">
                     @foreach($order->getPaymentMethodList() as $key=>$method)
                     @if($key < 3)<option value="{{$key}}">{{$method}}</option> @endif
-                    @endforeach
+                        @endforeach
                 </select>
             </div>
             <input type="hidden" id="order_items_route" value="{{route('admin.orders.jsonItems', $order)}}">
@@ -36,10 +36,10 @@
                         <option value="address">Доставка до адрес с куриер</option>
                     </optgroup>
                     <!-- <optgroup label="B2B"> -->
-                        <!-- <option value="1">С транспорт на фирма ПАОЛО</option> -->
-                        <!-- <option value="2">До склад Димитровград</option> -->
-                        <!-- <option value="3">До склад София</option> -->
-                        <!-- <option value="5">До склад Пловдив</option> -->
+                    <!-- <option value="1">С транспорт на фирма ПАОЛО</option> -->
+                    <!-- <option value="2">До склад Димитровград</option> -->
+                    <!-- <option value="3">До склад София</option> -->
+                    <!-- <option value="5">До склад Пловдив</option> -->
                     <!-- </optgroup> -->
                 </select>
             </div>
@@ -78,12 +78,6 @@
                 <input class="form-control" type="text" name="address" v-model="street">
             </div>
 
-<!--            <div class="col">
-                <label for="street_number" class="form-label">Номер &ast;</label>
-                <input class="form-control" style="width: 30%;" type="number" name="street_number">
-            </div>-->
-
-
         </div>
         <div class="fv-row flex-row-fluid ">
             <div class="form-check form-check-custom form-check-solid">
@@ -97,19 +91,31 @@
 
     </div>
     <!--end::Order details-->
-    <div class="card-footer">
-        <div class="text-muted fs-7">Доставка:
-            <span id="kt_ecommerce_edit_order_total_price" v-if="calculateErrorMessage"> @{{calculateErrorMessage}}</span>
-            <span id="kt_ecommerce_edit_order_total_price" v-else> @{{delivery_price}} лв.</span>
-            <input type="hidden" name="delivery_price" v-model="delivery_price">
-            <input type="hidden" name="admin_discount" v-model="admin_discount">
+    <div class="card-footer row">
+        <div class="col">
+            <div class="text-muted fs-7">Доставка:
+                <span id="kt_ecommerce_edit_order_total_price" v-if="calculateErrorMessage"> @{{calculateErrorMessage}}</span>
+                <span id="kt_ecommerce_edit_order_total_price" v-else> @{{delivery_price}} лв.</span>
+                <input type="hidden" name="delivery_price" v-model="delivery_price">
+                <input type="hidden" name="admin_discount" v-model="admin_discount">
 
+            </div>
+            <div class="text-muted fs-7"> Тегло:
+                <span id="kt_ecommerce_edit_order_total_weight">@{{total_weight}} кг.</span>
+            </div>
+            <div class="fw-bolder fs-4">Крайна сума:
+                <span id="kt_ecommerce_edit_order_final_price">@{{final_price}} лв.</span>
+            </div>
         </div>
-        <div class="text-muted fs-7"> Тегло:
-            <span id="kt_ecommerce_edit_order_total_weight">@{{total_weight}} кг.</span>
+        @if(isset($fast_order))
+        <div class="card shadow-sm col">
+            <div class="card-header">
+                <h3 class="card-title">Адрес посочен в бързата поръчка:</h3>
+            </div>
+            <div class="card-body">
+                {{$fast_order->address}}
+            </div>
         </div>
-        <div class="fw-bolder fs-4">Крайна сума:
-            <span id="kt_ecommerce_edit_order_final_price">@{{final_price}} лв.</span>
-        </div>
+        @endif
     </div>
 </div>

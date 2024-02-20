@@ -7,6 +7,7 @@
             <input type="hidden" id="controller_city_id" value="{{$order->shipping->city_id}}">
             <input type="hidden" id="controller_city_name" value="{{$order->shipping->city}}">
             <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId()}}">
+            <input type="hidden" id="controller_free_delivery" value="{{$order->free_delivery}}">
             <form action="{{ route('admin.order-waybills.store', $order) }}" method="POST">
                 @csrf
                 <div class="modal-header">
@@ -137,13 +138,8 @@
                         <div class="form-group col">
                             <label for="courier-payer" class="form-label">Доставка &ast;</label>
                             <select class="form-select" id="courier-payer" name="courier_payer">
-                                <option value="SENDER" @if($order->getMyCourierPayer() == 'SENDER') selected @endif>
-                                    За
-                                    сметка на изпращач
-                                </option>
-                                <option value="RECIPIENT" @if($order->getMyCourierPayer() == 'RECIPIENT') selected @endif>За сметка на
-                                    клиента
-                                </option>
+                                <option value="SENDER">За сметка на изпращач</option>
+                                <option value="RECIPIENT">За сметка на клиента </option>
                             </select>
                         </div>
 
@@ -166,28 +162,41 @@
                             <input type="number" step="0.01" class="form-control" name="weight" id="weight" value="{{ $weight }}">
                         </div>
 
-                <div class="form-group col">
-                    <div class="mb-10">
-                        <label for="content" class="form-label">Съдържание &ast;</label>
-                        <input type="text" id="content" class="form-control" name="content" value="Автоаксесоари">
+                        <div class="form-group col">
+                            <div class="mb-10">
+                                <label for="content" class="form-label">Съдържание &ast;</label>
+                                <input type="text" id="content" class="form-control" name="content" value="Поръчка: {{$order->number}}">
+                            </div>
+                        </div>
+                        <div class="form-group col">
+                            <div class="mb-10">
+                                <label for="content" class="form-label">Доставка (лв.)&ast;</label>
+                                <input type="text" id="delivery_price" class="form-control" name="content" disabled value="{{$order->delivery_price}}">
+                                <div id="loadingIndicator" style="display: none;">Изчисляване...</div>
+                                <div id="calculatingError" style="display: none;">Възникна грешка!</div>
+                            </div>
+                        </div>
                     </div>
-                </div>
-        </div>
-       
-    </div>
 
-    <div class="modal-footer">
-        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Затвори</button>
-        <button type="submit" class="btn btn-primary">Създай товарителница</button>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Затвори</button>
+                    <button type="button" id="calculate_delivery" class="btn btn-light">Изчисли</button>
+                    <button type="submit" class="btn btn-primary">Създай товарителница</button>
+                </div>
+            </form>
+        </div>
     </div>
-    </form>
-</div>
-</div>
 </div>
 
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="{{ asset('assets/js/weband/waybill.js') }}"></script>
+<script>
+    var routeToEcontDeliveryPrice = "{{ route('admin.getEcontDeliveryPrice', $order) }}";
+    var routeToSpeedyDeliveryPrice = "{{ route('admin.getSpeedyDeliveryPrice', $order) }}";
+</script>
 
 <script>
     $('#legal-person').click(function() {

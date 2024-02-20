@@ -44,7 +44,7 @@
                                     <tbody class="fw-bold text-gray-600">
                                         <!--begin::Date-->
                                         <tr>
-                                            <td class="text-muted">
+                                            <td class="text-dark">
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Svg Icon | path: icons/duotune/files/fil002.svg-->
                                                     <span class="svg-icon svg-icon-2 me-2">
@@ -61,7 +61,7 @@
                                         <!--end::Date-->
                                         <!--begin::Payment method-->
                                         <tr>
-                                            <td class="text-muted">
+                                            <td class="text-dark">
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Svg Icon | path: icons/duotune/finance/fin008.svg-->
                                                     <span class="svg-icon svg-icon-2 me-2">
@@ -80,7 +80,7 @@
                                         <!--end::Payment method-->
                                         <!--begin::Date-->
                                         <tr>
-                                            <td class="text-muted">
+                                            <td class="text-dark">
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm006.svg-->
                                                     <span class="svg-icon svg-icon-2 me-2">
@@ -102,7 +102,7 @@
                                         </tr>
                                         @if($order->file)
                                         <tr>
-                                            <td class="text-muted">
+                                            <td class="text-dark">
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Svg Icon | path: assets/media/icons/duotune/ecommerce/ecm008.svg-->
                                                     <span class="svg-icon svg-icon-muted svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -123,7 +123,7 @@
                                         @endif
                                         @if(!$order->b2b_delivery_method && $order->shipping)
                                         <tr>
-                                            <td class="text-muted">
+                                            <td class="text-dark">
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm006.svg-->
                                                     <span class="svg-icon svg-icon-2 me-2">
@@ -141,7 +141,7 @@
                                                 </div>
                                                 @if($order->tracking)
                                                 <div class="fw-bolder text-end">
-                                                    {{-- <button class="btn btn-light-danger btn-sm" id="delete-label" data-route="{{route('admin.label_delete', $order)}}">Изтрий</button>--}}
+                                                    <button class="btn btn-light-danger btn-sm" id="delete-label" data-route="{{route('admin.label_delete', $order)}}">Изтрий</button>
                                                 </div>
                                                 <div class="fw-bolder text-end">
                                                     <a href="{{route('admin.order-waybills.show', $order)}}" target="t_blank">Виж товарителницата </а>
@@ -194,7 +194,7 @@
                                     <tbody class="fw-bold text-gray-600">
                                         <!--begin::Customer name-->
                                         <tr>
-                                            <td class="text-muted">
+                                            <td class="text-dark">
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Svg Icon | path: icons/duotune/communication/com006.svg-->
                                                     <span class="svg-icon svg-icon-2 me-2">
@@ -217,7 +217,7 @@
                                         <!--end::Customer name-->
                                         <!--begin::Customer email-->
                                         <tr>
-                                            <td class="text-muted">
+                                            <td class="text-dark">
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Svg Icon | path: icons/duotune/communication/com011.svg-->
                                                     <span class="svg-icon svg-icon-2 me-2">
@@ -236,7 +236,7 @@
                                         <!--end::Payment method-->
                                         <!--begin::Date-->
                                         <tr>
-                                            <td class="text-muted">
+                                            <td class="text-dark">
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Svg Icon | path: icons/duotune/electronics/elc003.svg-->
                                                     <span class="svg-icon svg-icon-2 me-2">
@@ -251,7 +251,7 @@
                                             <td class="fw-bolder text-end">@if($order->orderUser) {{$order->orderUser->phone}} @endif</td>
                                         </tr>
                                         <tr>
-                                            <td class="text-muted">
+                                            <td class="text-dark">
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Svg Icon | path: icons/duotune/electronics/elc003.svg-->
                                                     <span class="svg-icon svg-icon-2 me-2">
@@ -294,7 +294,7 @@
                                     <tbody class="fw-bold text-gray-600">
                                         <!--begin::Invoice-->
                                         <tr>
-                                            <td class="text-muted">
+                                            <td class="text-dark">
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm008.svg-->
                                                     <span class="svg-icon svg-icon-2 me-2">
@@ -314,7 +314,7 @@
                                         <!--end::Invoice-->
                                         <!--begin::Shipping-->
                                         <tr>
-                                            <td class="text-muted">
+                                            <td class="text-dark">
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm006.svg-->
                                                     <span class="svg-icon svg-icon-2 me-2">
@@ -334,7 +334,7 @@
                                         <!--end::Shipping-->
                                         <!--begin::Rewards-->
                                         <tr>
-                                            <td class="text-muted">
+                                            <td class="text-dark">
                                                 <div class="d-flex align-items-center">
                                                     <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm011.svg-->
                                                     <span class="svg-icon svg-icon-2 me-2">
@@ -452,7 +452,7 @@
                                                 <tr>
                                                     <!--begin::Product-->
                                                     <td>
-                                                        <div class="d-flex align-items-center">
+                                                        <div class="d-flex align-items-center text-dark">
                                                             <!--begin::Thumbnail-->
                                                             <div>
                                                                 <a href="{{route('items.show', $item->itemAdminRelation()->url)}}" class="symbol symbol-50px">
@@ -463,13 +463,13 @@
                                                             <!--begin::Title-->
                                                             <div>
                                                                 <div class="ms-5">
-                                                                    <a href="{{route('items.show', $item->itemAdminRelation()->url)}}" class="fw-bolder text-gray-600 text-hover-primary">{{$item->getItemName()}}</a>
-                                                                    <div class="fs-7 text-muted">Категория: {{$item->itemAdminRelation()->getCategoryNames()}}</div>
+                                                                    <a href="{{route('items.show', $item->itemAdminRelation()->url)}}" class="fw-bolder text-dark text-hover-primary">{{$item->getItemName()}}</a>
+                                                                    <div class="fs-7 text-danger">Категория: {{$item->itemAdminRelation()->getCategoryNames()}}</div>
                                                                 </div>
                                                                 @if($item->itemAdminRelation()->itemTypes)
                                                                 <div class="ms-5">
                                                                     @foreach($item->itemAdminRelation()->itemTypes as $item_type)
-                                                                    <div class="text-muted fs-7"> {{$item_type->class == 1 ? 'Цвят' : $item_type->value}} : {{$item_type->name}} </div>
+                                                                    <div class="text-danger fs-7"> {{$item_type->class == 1 ? 'Цвят' : $item_type->value}} : {{$item_type->name}} </div>
                                                                     @endforeach
                                                                 </div>
                                                                 @endif
@@ -479,40 +479,40 @@
                                                     </td>
                                                     <!--end::Product-->
                                                     <!--begin::SKU-->
-                                                    <td class="text-end">{{$item->itemAdminRelation()->code}}</td>
+                                                    <td class="text-end text-dark">{{$item->itemAdminRelation()->code}}</td>
                                                     <!--end::SKU-->
                                                     <!--begin::Quantity-->
-                                                    <td class="text-end">{{$item->quantity}}</td>
+                                                    <td class="text-end text-dark">{{$item->quantity}}</td>
                                                     <!--end::Quantity-->
                                                     <!--begin::Price-->
-                                                    <td class="text-end">{{$item->getPrice()}} лв.</td>
+                                                    <td class="text-end text-dark">{{$item->getPrice()}} лв.</td>
                                                     <!--end::Price-->
                                                     <!--begin::Total-->
-                                                    <td class="text-end">{{$item->getTotalPrice()}} лв.</td>
+                                                    <td class="text-end text-dark">{{$item->getTotalPrice()}} лв.</td>
                                                     <!--end::Total-->
                                                 </tr>
                                                 @endforeach
                                                 <!--begin::Subtotal-->
                                                 <tr>
-                                                    <td colspan="4" class="text-end">Междинна сума</td>
-                                                    <td class="text-end">{{$order->getProductsTotal()}} лв.</td>
+                                                    <td colspan="4" class="text-end text-dark">Междинна сума</td>
+                                                    <td class="text-end text-dark">{{$order->getProductsTotal()}} лв.</td>
                                                 </tr>
                                                 <!--end::Subtotal-->
                                                 <tr>
-                                                    <td colspan="4" class="text-end">Доставка</td>
-                                                    <td class="text-end">{{$order->getDeliveryPrice()}} лв.</td>
+                                                    <td colspan="4" class="text-end text-dark">Доставка</td>
+                                                    <td class="text-end text-dark">{{$order->getDeliveryPrice()}} лв.</td>
                                                 </tr>
                                                 <!--begin::VAT-->
                                                 <tr>
-                                                    <td colspan="4" class="text-end">ДДС (20%)</td>
-                                                    <td class="text-end">{{$order->getVat()}} лв.</td>
+                                                    <td colspan="4" class="text-end text-dark">ДДС (20%)</td>
+                                                    <td class="text-end text-dark">{{$order->getVat()}} лв.</td>
                                                 </tr>
                                                 <!--end::VAT-->
                                                 <!--begin::Shipping-->
                                                 @if($order->getPromocodeName())
                                                 <tr>
-                                                    <td colspan="4" class="text-end">Промокод
-                                                        <div class="fs-7 text-muted">Промокод: {{$order->getPromocodeName()}}</div>
+                                                    <td colspan="4" class="text-end text-dark">Промокод
+                                                        <div class="fs-7  text-dark">Промокод: {{$order->getPromocodeName()}}</div>
                                                     </td>
                                                     <td class="text-end">{{$order->getPromocodeValue()}} лв.</td>
                                                 </tr>

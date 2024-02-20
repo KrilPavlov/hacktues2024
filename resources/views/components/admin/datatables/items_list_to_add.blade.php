@@ -15,16 +15,16 @@
         </div>
         <!--end::Price-->
         <!--begin::SKU-->
-        <div class="text-muted fs-7">Артикул номер: {{$addItem->code}}</div>
+        <div class="text-danger fs-7">Артикул номер: {{$addItem->code}}</div>
         @if(isset($visibility))
-        <div class="text-muted fs-7">Видимост: {{$visibility}}</div>
+        <div class="text-danger fs-7">Видимост: {{$visibility}}</div>
         @endif
         @if(isset($options_arr) && count($options_arr) > 0)
         @foreach($options_arr as $option)
-        <div class="text-muted fs-7">{{(strstr($option->value, '#') ? "Цвят" : $option->value)}}: {{$option->name}}</div>
+        <div class="text-danger fs-7">{{(strstr($option->value, '#') ? "Цвят" : $option->value)}}: {{$option->name}}</div>
         @endforeach
         @endif
-        <a href="{{route('items.show', $addItem)}}" target="blank" class="text-muted fs-7">Виж продукта ТУК
+        <a href="{{route('items.show', $addItem)}}" target="blank" class="text-danger fs-7">Виж продукта ТУК
     </div>
     <!--end::SKU-->
 </div>
@@ -39,7 +39,7 @@
 <div class="fw-bold fs-7">Телефон:
     <span data-kt-ecommerce-edit-order-filter="email">{{$customer->phone}}</span>
 </div>
-<div class="text-muted fs-7">Адрес: {{$customer->address}}</div>
+<div class="text-danger fs-7">Адрес: {{$customer->address}}</div>
 @endif
 
 @if(isset($adminNote))

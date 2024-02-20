@@ -8,6 +8,7 @@ $(document).ready(function () {
     let selectedCity = $('#controller_city_id').val();
     let delivery_price = 0;
     let courier = $('#controller_courier').val();
+    let legal_person;
     //let post_code = $('#controller_post_code').val();
 
     initData();
@@ -23,17 +24,11 @@ $(document).ready(function () {
         }
     }
 
-
     $('input[type=radio][name=delivery_method]').change(function () {
         delivery_method = $(this).val();
-        console.log("куриер: " + courier)
-        console.log("доставка: " + delivery_method)
         destroyCities();
         $('#waybill-street').val(null);
         destroyOffices();
-        // $('#waybill-city').hide()
-        // $('#waybill-address').hide()
-        // $('#waybill-office-wrapper').hide()
 
         if (courier && delivery_method == "office") {
             $('#waybill-office-wrapper').show()
@@ -47,8 +42,6 @@ $(document).ready(function () {
 
     $('input[type=radio][name=courier]').change(function () {
         courier = $(this).val();
-        console.log("куриер: " + courier)
-        console.log("доставка: " + delivery_method)
         destroyCities();
         destroyOffices();
         if (courier == 'speedy' && delivery_method == "office") {
@@ -85,48 +78,11 @@ $(document).ready(function () {
         // selectedCity = null; 
     }
 
-    
+
 
     function getSpeedyDelivery() {
 
-        fetch('/speedy/delivery', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': csrfToken,
-            },
-            body: JSON.stringify({
-                weight: $('input#weight').val(),
-                office: office,
-                amount: $('input#amount').val(),
-                delivery_method: delivery_method,
-                declared_value: $('input#declared_value').val(),
-                site_id: $('select#waybill-city').val(),
-                // post_code: post_code
-            }),
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    document.getElementById('delivery_price').textContent = 'Доставка: ' + parseFloat(data.price) + ' лв.';
-
-                } else {
-                    Swal.fire({
-                        title: "Грешка",
-                        text: data.message,
-                        icon: "error",
-                        showCancelButton: true,
-                        confirmButtonText: "OK",
-                    });
-                }
-            })
-            .catch(error => {
-                //console.error(error);
-            });
-    }
-
-    function getEcontDelivery() {
-        fetch('/econt/delivery', {
+        fetch(routeToSpeedyDeliveryPrice, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -137,17 +93,63 @@ $(document).ready(function () {
                 office: office,
                 office_code: office_code,
                 amount: $('input#amount').val(),
+                declared_value: $('input#declared_value').val(),
                 delivery_method: delivery_method,
-                //declared_value: $('input#declared_value').val(),
+                city: selectedCity,
+                street: $('#waybill-street').val(),
+                clent_name: $('#client-name').val(),
+                phone: $('#phone').val(),
+                content: $('#content').val(),
+                courier_payer: $('#courier-payer').val(),
+                post_code: $('#controller_post_code').val(),
             }),
         })
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    document.getElementById('delivery_price').textContent = 'Доставка: ' + parseFloat(data.price) + ' лв.';
+                    $('#loadingIndicator').hide();
+                    console.log(data);
+                    $("#delivery_price").val(data.price);
 
                 } else {
-                    alert("Грешка при пресмятане на доставката.");
+                    $('#calculatingError').show();
+                }
+            })
+            .catch(error => {
+                //console.error(error);
+            });
+    }
+
+    function getEcontDelivery() {
+        fetch(routeToEcontDeliveryPrice, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken,
+            },
+            body: JSON.stringify({
+                weight: $('input#weight').val(),
+                office: office,
+                office_code: office_code,
+                amount: $('input#amount').val(),
+                declared_value: $('input#declared_value').val(),
+                delivery_method: delivery_method,
+                city: selectedCity,
+                street: $('#waybill-street').val(),
+                clent_name: $('#client-name').val(),
+                phone: $('#phone').val(),
+                content: $('#content').val(),
+                courier_payer: $('#courier-payer').val(),
+            }),
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    $('#loadingIndicator').hide();
+                    console.log(data);
+                    $("#delivery_price").val(data.price);
+                } else {
+                    $('#calculatingError').show();
                 }
             })
             .catch(error => {
@@ -156,21 +158,28 @@ $(document).ready(function () {
     }
 
     function getDeliveryPrice() {
+        $('#loadingIndicator').show();
+        $('#calculatingError').hide();
         if (courier == "speedy") {
             getSpeedyDelivery();
         }
         getEcontDelivery();
     }
 
-    // $('input#amount').on('change', function(){
-    // getSpeedyDelivery();
-    // })
-    // $('input#weight').on('change', function(){
-    // getSpeedyDelivery();
-    // })
-    // $('input#declared_value').on('change', function(){
-    // getSpeedyDelivery();
-    // })
+    var calculateButton = document.getElementById('calculate_delivery');
+    calculateButton.addEventListener('click', function () {
+        getDeliveryPrice();
+    });
+
+    $('input#amount').on('change', function () {
+        getDeliveryPrice();
+    })
+    $('input#weight').on('change', function () {
+        getDeliveryPrice();
+    })
+    $('input#declared_value').on('change', function () {
+        getDeliveryPrice();
+    })
 
     function getCityURL() {
         if (courier == 'speedy') {
@@ -205,35 +214,6 @@ $(document).ready(function () {
         }
 
     });
-
-    // function initStreets() {
-    //     $('select#waybill-street').select2({
-    //         ajax: {
-    //             url: getStreetURL(),
-    //             type: "POST",
-    //             delay: 250,
-    //             data: function (params) {
-    //                 return {
-    //                     name: params.term,
-    //                     siteId: selectedCity
-    //                 }
-    //             },
-    //             processResults: function (response) {
-    //                 return {
-    //                     results: response.data,
-    //                 };
-    //             }
-    //         },
-    //         templateResult: function (data) {
-    //             // Използваме text свойството като текст в списъка
-    //             return data.text;
-    //         },
-    //         templateSelection: function (data, container) {
-    //             // Използваме text свойството като избран текст
-    //             return data.text;
-    //         },
-    //     })
-    // }
 
     function getStreetURL() {
         if (courier == 'speedy') {
@@ -270,14 +250,13 @@ $(document).ready(function () {
             }
         })
     }
-
-
     $('select#waybill-office').on('select2:select', function (e) {
         office = e.params.data.id;
         office_code = e.params.data.code
         address = null;
         if (courier == "econt") {
             $('input#office_code').val(office_code)
+            // calculateEcontDelivery();
         }
         //getDeliveryPrice();
     });
