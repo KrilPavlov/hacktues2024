@@ -17,6 +17,9 @@
     <!--begin::Aside column-->
     <div class="d-flex justify-content-end col">
         <a href="{{ url()->previous() }}" id="kt_ecommerce_add_product_cancel" class="btn btn-light me-5">Назад</a>
+        <a href="{{route('admin.item_clone', $item)}}" id="clone" class="btn btn-primary me-5">
+            <span class="indicator-label">Клонирай</span>
+        </a>
         <button type="submit" id="kt_ecommerce_add_product_submit" class="btn btn-primary me-5">
             <span class="indicator-label">Запази</span>
             <span class="indicator-progress">Моля изчакайте...<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>

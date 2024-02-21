@@ -289,6 +289,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('products/media-b2b-alt/{image}', [AdminProductController::class,'setB2bMediaAlt'])->name('setB2bAlt');
     Route::post('products/b2b-media-sort/{image}', [AdminProductController::class,'setB2bMediaSort'])->name('setB2bMediaSort');
     Route::post('products/note/{item_id}', [AdminProductController::class, 'setNote'])->name('product_note');
+    Route::get('products/clone/{product}', [AdminProductController::class, 'clone'])->name('item_clone');
 
     Route::resource('products', AdminProductController::class);
 

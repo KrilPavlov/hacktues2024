@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ProductStore;
+use App\Http\Requests\StoreItemRequest;
+use App\Http\Requests\UpdateItemRequest;
 use App\Models\Brand;
 use App\Models\BrandModelYear;
 use App\Models\Category;
@@ -77,11 +79,26 @@ class ProductController extends Controller
             })->editColumn('manufacturer', function (Item $item) {
                 return $item->brand ? $item->brand->name : null;
             })->editColumn('price', function (Item $item) {
-                return unserialize($item->warehouse)["СКЛАД 1"] ?? 0;
+                $value = $item->price;
+                $route = route('admin.products.update-price', $item->id);
+                $class = 'price-input';
+                $warehouse[] = "Д. град";
+                $warehouse[] = unserialize($item->warehouse)["СКЛАД 1"] ?? 0;
+                return view('components.admin.datatables.input', compact("value", "route", "class", "warehouse"));
             })->addColumn('promo_price', function (Item $item) {
-                return unserialize($item->warehouse)["СКЛАД 9  СОФИЯ"] ?? 0;
+                $value = $item->promo;
+                $route = route('admin.products.update-promo', $item->id);
+                $class = 'promo-input';
+                $warehouse[] = "София";
+                $warehouse[] = unserialize($item->warehouse)["СКЛАД 9  СОФИЯ"] ?? 0;
+                return view('components.admin.datatables.input', compact("value", "route", "class", "warehouse"));
             })->editColumn('quantity', function (Item $item) {
-                return unserialize($item->warehouse)["СКЛАД ПЛОВДИВ"] ?? 0;
+                $value = $item->quantity;
+                $route = route('admin.products.update-quantity', $item->id);
+                $class = 'quantity-input';
+                $warehouse[] = "Пловдив";
+                $warehouse[] = unserialize($item->warehouse)["СКЛАД ПЛОВДИВ"] ?? 0;;
+                return view('components.admin.datatables.input', compact("value", "route", "class", "warehouse"));
             })->addColumn('actions', function (Item $item) {
                 $deleteRoute = route('admin.products.destroy', $item);
                 $editRoute = route('admin.products.edit', $item);
@@ -164,7 +181,7 @@ class ProductController extends Controller
         return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo", "item_colors", "item_sizes", "item_variations", "media", "compatible_brands", "compatible_models", "compatible_years"));
     }
 
-    public function store(Request $request)
+    public function store(StoreItemRequest $request)
     {
         $item = new Item;
         $this->itemService->store($request->all(), $item);
@@ -189,16 +206,24 @@ class ProductController extends Controller
         return response()->json(['success' => false, 'message' => 'Неуспешна операция.']);
     }
 
-    public function update(Request $request, $item)
+    public function update(UpdateItemRequest $request, Item $product)
     {
-        $item = Item::withoutGlobalScopes()->where('url', $item)->first();
-        $this->storeProductImages($item);
-        $this->storeProductB2bImages($item);
-        $this->itemService->update($request->all(), $item);
+        $this->storeProductImages($product);
+        $this->storeProductB2bImages($product);
+        $this->itemService->update($request->all(), $product);
         if (isset($request->save_and_close)) {
             return redirect()->route('admin.products.index')->with('success',  'Промените бяха запазени.');
         }
         return redirect()->back()->with('success',  'Промените бяха запазени.');
+    }
+
+    public function clone(Item $product)
+    {
+        $this->itemService->clone($product);
+        if ($this->itemService) {
+            return redirect()->route('admin.products.index')->with('success', 'Продуктът беше клониран.');
+        }
+        return redirect()->route('admin.products.index')->with('error', 'Възникна грешка.');
     }
 
     public function updatePrice(Request $request, $item)
@@ -377,7 +402,9 @@ class ProductController extends Controller
     public function deleteMedia(ItemMedia $image)
     {
         if ($image->count() != 0) {
-            $image->deleteImage();
+            if (ItemMedia::where('name', $image->image)->count() < 2) {
+                $image->deleteImage();
+            }
             $image->delete();
             return response()->json(['success' => true]);
         }
@@ -385,7 +412,9 @@ class ProductController extends Controller
     public function deleteMediaB2b(ItemMediaB2b $image)
     {
         if ($image->count() != 0) {
-            $image->deleteImage();
+            if (ItemMediaB2b::where('name', $image->image)->count() < 2) {
+                $image->deleteImage();
+            }
             $image->delete();
             return response()->json(['success' => true]);
         }

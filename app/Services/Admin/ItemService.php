@@ -8,6 +8,8 @@ use App\Models\BrandModel;
 use App\Models\BrandModelYear;
 use App\Models\Item;
 use App\Models\ItemCompatible;
+use App\Models\ItemMedia;
+use App\Models\ItemMediaB2b;
 use App\Models\ItemRelated;
 use App\Models\ItemType;
 use App\Models\ItemVariationType;
@@ -120,6 +122,81 @@ class ItemService
         return $item;
     }
 
+    public function clone(Item $product)
+    {
+        // dd($product->categories());
+        if ($product) {
+            $new_product = $product->replicate();
+            $new_product->published = 0;
+            $new_product->new = now()->getTimestamp();
+            $new_name = $product->name;
+            $new_url = $product->url;
+            do {
+                $new_name = $new_name . '-copy';
+                $new_url = $new_url . '-copy';
+            } while (Item::withoutGlobalScopes()->where('url', $new_url)->exists());
+            $new_product->name = $new_name;
+            $new_product->url = $new_url;
+            $new_product->save();
+
+            $old_compatible = ItemCompatible::where('item', $product->id)->get();
+            foreach ($old_compatible as $compatible) {
+                $new_compatible = $compatible->replicate();
+                $new_compatible->item = $new_product->id;
+                $new_compatible->save();
+            }
+
+            $old_seo = Seo::where('type', 8)->where('value', $product->id)->first();
+            if ($old_seo) {
+                $new_seo = $old_seo->replicate();
+                $new_seo->value = $new_product->id;
+                $new_seo->save();
+            }
+
+            if ($product->categories()->exists()) {
+                foreach ($product->categories() as $category) {
+                    $new_product->categories()->attach($category);
+                }
+            }
+            $old_item_related = ItemRelated::where('item', $product->id)->get();
+            if ($old_item_related->count()) {
+                foreach ($old_item_related as $item) {
+                    $new_product_related = $item->replicate();
+                    $new_product_related->item = $new_product->id;
+                    $new_product_related->save();
+                }
+            }
+
+            $old_variations = ItemType::where('item', $product->id)->get();
+            if ($old_variations->count()) {
+                foreach ($old_variations as $variation) {
+                    $new_product_variation = $variation->replicate();
+                    $new_product_variation->item = $new_product->id;
+                    $new_product_variation->save();
+                }
+            }
+
+            $old_item_media = ItemMedia::where('item', $product->id)->get();
+            if ($old_item_media->count()) {
+                foreach ($old_item_media as $image) {
+                    $new_item_image = $image->replicate();
+                    $new_item_image->item = $new_product->id;
+                    $new_item_image->save();
+                }
+            }
+            $old_item_b2b_media = ItemMediaB2b::where('item', $product->id)->get();
+            if ($old_item_b2b_media->count()) {
+                foreach ($old_item_b2b_media as $image) {
+                    $new_item_image = $image->replicate();
+                    $new_item_image->item = $new_product->id;
+                    $new_item_image->save();
+                }
+            }
+            return $new_product;
+        }
+        return null;
+    }
+
     private function setWarehouseStatus($data, $item)
     {
         $warehouses = Warehouse::all();
@@ -221,8 +298,7 @@ class ItemService
 
                         if ($exist) {
                             $new_color = $exist;
-                        }
-                        else{
+                        } else {
                             $new_color = new ItemType;
                         }
                         $color = ItemVariationType::where('name', $data['color_id'][$i])->first();
@@ -252,8 +328,7 @@ class ItemService
                         ->where('value', 'Размер')->first();
                     if ($exist) {
                         $new_size = $exist;
-                    }
-                    else{
+                    } else {
                         $new_size = new ItemType;
                     }
                     $new_size->name = $data['new_size_name'][$i];
@@ -280,8 +355,7 @@ class ItemService
 
                     if ($exist) {
                         $custom = $exist;
-                    }
-                    else{
+                    } else {
                         $custom = new ItemType;
                     }
                     $custom->name = $data['custom_name'][$i];
@@ -320,6 +394,7 @@ class ItemService
 
     private function setCategories($data, $item)
     {
+        // dd($item->categories());
         if ($item->categories()->exists()) {
             $item->categories()->detach();
         }
