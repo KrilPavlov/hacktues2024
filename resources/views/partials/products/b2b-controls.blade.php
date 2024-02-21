@@ -17,7 +17,7 @@
             <input type="hidden" id="promo" value="{{ $item->getFinalPriceB2b(true) }}">
             <meta itemprop="price" content="{{ $item->getFinalPriceB2b(true) }}">
             <span id="p2" class="old">
-                <p class="line-t d-none"></p>{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}
+                <p class="line-t d-none"></p>{{ $item->getFinalValue(true) }} {!! getCurrencySymbol() !!}
             </span>
             <a class="toggle-btn" href="javascript:;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
@@ -31,11 +31,11 @@
                     </g>
                 </svg>
             </a>
-            <span id="p1" class="actual d-none">{{ $item->getFinalPriceB2b(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
-            <span id="p3" class="discount d-none">Отстъпка: <strong>{{ Auth::user()->percentage }}%</strong><br>Спестявате: <strong>{{ $item->getDifferenceB2b(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</strong></span>
+            <span id="p1" class="actual d-none">{{ $item->getFinalPriceB2b(true) }} {!! getCurrencySymbol() !!}</span>
+            <span id="p3" class="discount d-none">Отстъпка: <strong>{{ Auth::user()->percentage }}%</strong><br>Спестявате: <strong>{{ $item->getDifferenceB2b(true) }} {!! getCurrencySymbol() !!}</strong></span>
         @else
             <meta itemprop="price" content="{{ $item->getFinalValue(true) }}" />
-            <span id="p1" class="actual">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
+            <span id="p1" class="actual">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol() !!}</span>
         @endif
         <div class="clear"></div>
     </div>
@@ -72,7 +72,7 @@
                 <div class="slct">
                     <select id="{{ $setid }}" v-model="types[{{ $loop->index }}]">
                         @foreach($itemType->getSubTypes($item->id, false) as $subType)
-                            <option value="{{ $subType->id }}" rel="0">{{ $subType->name }}{!! $subType->price > 0 ? ' (+'.$subType->price.getCurrencySymbol(Cookie::get('currency')).')' : '' !!}</option>
+                            <option value="{{ $subType->id }}" rel="0">{{ $subType->name }}{!! $subType->price > 0 ? ' (+'.$subType->price.getCurrencySymbol().')' : '' !!}</option>
                         @endforeach
                     </select>
                     <span class="label">Моля посочете вариация</span>

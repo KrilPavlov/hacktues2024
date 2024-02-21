@@ -342,7 +342,7 @@
                     </div>
                 </div>
                 <div class="col-lg-4">
-                        <checkout-cart currency="{{ Cookie::get('currency', 'BGN') }}" currency_symbol="{!! getCurrencySymbol(Cookie::get('currency', 'BGN')) !!}" rate="{{ config('website.eur_bgn_rate') }}"></checkout-cart>
+                        <checkout-cart currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}"></checkout-cart>
 {{--                    @include('partials.checkout.slider_products')--}}
                     <div class="purchase-details d-none d-md-block">
                         <div class="sum">

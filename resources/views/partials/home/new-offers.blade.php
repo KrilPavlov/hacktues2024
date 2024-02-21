@@ -21,7 +21,7 @@
                         </div>
                         <div class="price-cont">
                             @if(isB2b())
-                                <span class="new-price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
+                                <span class="new-price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol() !!}</span>
                             @else
                                 @if($item->hasPromo())
                                     <span class="old-price">{{ number_format($item->price, 2) }}лв. </span>
