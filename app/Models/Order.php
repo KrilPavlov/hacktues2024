@@ -112,6 +112,11 @@ class Order extends Model
         return number_format($total, 2, '.', '');
     }
 
+    public function getWaybillAmount()
+    {
+        return priceFormat($this->getProductsTotal() + $this->delivery_price);
+    }
+
     public function updateAmount()
     {
         $this->amount = $this->getProductsTotal() + $this->delivery_price;

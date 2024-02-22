@@ -82,8 +82,7 @@
                             <!--begin::Radio-->
                             <label class="btn btn-outline-secondary text-muted text-hover-white text-active-white btn-outline btn-active-primary @if($order->getCourierName() == 'speedy') active @endif" data-kt-button="true">
                                 <!--begin::Input-->
-                                <input class="btn-check" type="radio" name="courier" @if($order->getCourierName() == 'speedy') checked="checked"
-                                @endif value="speedy"/>
+                                <input class="btn-check" type="radio" name="courier" @if($order->getCourierName() == 'speedy') checked="checked" @endif value="speedy"/>
                                 <!--end::Input-->
                                 Спиди
                             </label>
@@ -92,8 +91,7 @@
                             <!--begin::Radio-->
                             <label class="btn btn-outline-secondary text-muted text-hover-white text-active-white btn-outline btn-active-primary @if($order->getCourierName() == 'econt') active @endif" data-kt-button="true">
                                 <!--begin::Input-->
-                                <input class="btn-check" type="radio" name="courier" @if($order->getCourierName() == 'econt') checked="checked"
-                                @endif value="econt"/>
+                                <input class="btn-check" type="radio" name="courier" @if($order->getCourierName() == 'econt') checked="checked" @endif value="econt"/>
                                 <!--end::Input-->
                                 Еконт
                             </label>
@@ -146,13 +144,13 @@
                         <div class="form-group col">
                             <div class="mb-2">
                                 <label for="amount" class="form-label">Наложен платеж &ast;</label>
-                                <input type="number" step="0.01" id="amount" class="form-control" name="amount" @if($order->payment == 1) value="{{ $order->getProductsTotal() }}" @else value="0" @endif>
+                                <input type="number" step="0.01" id="amount" class="form-control" name="amount" @if($order->payment == 1) value="{{ $order->getWaybillAmount() }}" @else value="0" @endif>
                             </div>
                         </div>
                         <div class="form-group col">
                             <div class="mb-2">
                                 <label for="declared_value" class="form-label">Декларирана стойност &ast;</label>
-                                <input type="number" step="0.01" id="declared_value" class="form-control" name="declared_value" value="{{ $order->getProductsTotal() }}">
+                                <input type="number" step="0.01" id="declared_value" class="form-control" name="declared_value" value="{{ $order->getWaybillAmount() }}">
                             </div>
                         </div>
                     </div>

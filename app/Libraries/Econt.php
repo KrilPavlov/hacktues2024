@@ -250,17 +250,8 @@ class Econt
         return $response->json();
     }
 
-    public function createLabelToOffice($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $office, $weight, $amount, $description, $declared, $delivery_payer, $sender_office, $contact_name, $free_delivery, $mode = 'create')
+    public function createLabelToOffice($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $office, $weight, $amount, $description, $declared, $delivery_payer, $sender_office, $contact_name, $mode = 'create')
     {
-        if ($delivery_payer == "SENDER" && $mode != 'calculate' && !$free_delivery) {
-            $delivery_price = $this->createLabelToOffice($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $office, $weight, $amount, $description, $declared, $delivery_payer, $sender_office, $contact_name, $free_delivery, 'calculate');
-            if (!isset($delivery_price['label'])) {
-                // Return ERR
-                return $delivery_price;
-            }
-            $amount += $delivery_price['label']['totalPrice'];
-        }
-        // dd($delivery_payer);
         $sendDate = Carbon::now();
         $data = [
             'label' => [
@@ -269,7 +260,6 @@ class Econt
                     'phones' => [$senderPhone],
                     'clientNumber' => 'ДГ0068'
                 ],
-
                 'senderAgent' => [
                     'name' => $senderAgent,
                     'phones' => [$senderPhone],
@@ -293,12 +283,7 @@ class Econt
                     'declaredValueCurrency' => 'BGN',
                     'cdPayOptionsTemplate' => "CD98269"
                 ],
-                // 'payment' => [
-                //     'side' => 'SENDER',
-                //     'method' => 'CREDIT',
-                //     'key_word' => 'ДГ0068',
-                // ],
-                'payAfterAccept' => 1,
+                'payAfterAccept' => 1
             ],
             'mode' => $mode
         ];
