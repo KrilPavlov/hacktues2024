@@ -53,7 +53,10 @@ class FastOrderController extends Controller
                 return '';
             })
             ->addColumn('item', function ($order) {
-                $addItem = Item::findOrFail($order->item);
+                $addItem = Item::find($order->item);
+                if(!$addItem){
+                    return "Продуктът вече не е наличен!";
+                }
                 $options_arr = [];
                 $options = null;
                 if ($order->options) {
@@ -91,6 +94,11 @@ class FastOrderController extends Controller
                 //     $addNote['route'] = route('adminfast_orders.add_note', $order);
                 //     $addNote['tooltip'] = $order->text;
                 // }
+                $addItem = Item::find($order->item);
+                if(!$addItem){
+                    return view('components.admin.datatables.actions', compact("rowId", "deleteRoute", "addNote"));
+
+                }
                 return view('components.admin.datatables.actions', compact("rowId", "deleteRoute", "createOrder", "addNote"));
             })
             ->rawColumns(['action', 'item', 'note', 'status'])
