@@ -16,6 +16,9 @@
     <input type="hidden" id="controller_admin_discount" value="{{$order->getAdminDiscount()}}">
     <input type="hidden" id="econt_delivery_route" value="{{route('admin.getEcontDeliveryPrice', $order)}}">
     <input type="hidden" id="speedy_delivery_route" value="{{route('admin.getSpeedyDeliveryPrice', $order)}}">
+    @else
+    <input type="hidden" id="econt_delivery_route" value="{{route('admin.getEcontDeliveryPrice')}}">
+    <input type="hidden" id="speedy_delivery_route" value="{{route('admin.getSpeedyDeliveryPrice')}}">
     @endif
 
     <div class="card-body pt-0">
