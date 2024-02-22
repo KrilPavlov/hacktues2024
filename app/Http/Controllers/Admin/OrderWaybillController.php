@@ -122,7 +122,7 @@ class OrderWaybillController extends Controller
             if (!$office) {
                 return ['message' => 'Не е намерен офис с този идентификатор'];
             }
-            $labelResponse = $econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office[0]['code'], $request->weight, $request->amount, $request->content, $request->declared_value, $request->courier_payer, $sender_office, $request->contact_name);
+            $labelResponse = $econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office[0]['code'], $request->weight, $request->amount, $request->waybill_content, $request->declared_value, $request->courier_payer, $sender_office, $request->contact_name);
         } else {
             $cities = $econt->getCities();
             $cities = Arr::where($cities, function ($value, $key) use ($request) {
@@ -134,7 +134,7 @@ class OrderWaybillController extends Controller
             $street = $request->street;
             $num = $request->street_number;
             $juridicalEntity = $request->legal_person ? $request->legal_person : null;
-            $labelResponse = $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $num, $request->weight, $request->amount, $request->content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name, $order->free_delivery);
+            $labelResponse = $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $num, $request->weight, $request->amount, $request->waybill_content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name, $order->free_delivery);
         }
         return $labelResponse;
     }
@@ -216,7 +216,7 @@ class OrderWaybillController extends Controller
         $content = [
             'parcelsCount' => 1,
             'totalWeight' => $request->weight ?? 1,
-            'contents' => $request->content ?? 'Автоаксесоари',
+            'contents' => $request->waybill_content ?? 'Автоаксесоари',
             'package' => 'пакет'
         ];
 
@@ -252,7 +252,7 @@ class OrderWaybillController extends Controller
         return redirect()->back()->with('success', 'Имейлът е изпратен');
     }
 
-    public function getEcontDeliveryPrice(Request $request, Order $order)
+    public function getEcontDeliveryPrice(Request $request, Order $order = null)
     {
         $econt = new Econt;
         $sender_office = env('ECONT_SENDER_OFFICE_CODE', '6406');
@@ -267,13 +267,10 @@ class OrderWaybillController extends Controller
             if (!$office) {
                 return 0;
             }
-            if (!isset($econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office[0]['code'], $request->weight, $request->amount, $request->content, $request->declared_value, $request->courier_payer, $sender_office, $request->contact_name, "calculate")['label']['totalPrice'])) {
+            if (!isset($econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office[0]['code'], $request->weight, $request->amount, $request->waybill_content, $request->declared_value, $request->courier_payer, $sender_office, $request->contact_name, "calculate")['label']['totalPrice'])) {
                 return response()->json(['success' => false]);
             }
-            if (!$order->free_delivery) {
-                $amount += $econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office[0]['code'], $request->weight, $request->amount, $request->content, $request->declared_value, $request->courier_payer, $sender_office, $request->contact_name, "calculate")['label']['totalPrice'];
-            }
-            $labelResponse = $econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office[0]['code'], $request->weight, $amount, $request->content, $request->declared_value, $request->courier_payer, $sender_office, $request->contact_name, "calculate");
+            $labelResponse = $econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office[0]['code'], $request->weight, $amount, $request->waybill_content, $request->declared_value, $request->courier_payer, $sender_office, $request->contact_name, "calculate");
         } else {
             $cities = $econt->getCities();
             $cities = Arr::where($cities, function ($value, $key) use ($request) {
@@ -284,13 +281,13 @@ class OrderWaybillController extends Controller
             $postCode = $cityArray['postCode'];
             $street = $request->street;
             $juridicalEntity = $request->legal_person ? $request->legal_person : null;
-            if (!isset($econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $request->weight, $request->amount, $request->content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name, 0, "calculate")['label']['totalPrice'])) {
+            if (!isset($econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $request->weight, $request->amount, $request->waybill_content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name, "calculate")['label']['totalPrice'])) {
                 return response()->json(['success' => false]);
             }
-            if (!$order->free_delivery) {
-                $amount += $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $request->weight, $request->amount, $request->content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name, 0, "calculate")['label']['totalPrice'];
+            if ((isset($request->free_delivery) && $request->free_delivery) || (isset($order->free_delivery) && !$order->free_delivery)) {
+                $amount += $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $request->weight, $request->amount, $request->waybill_content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name, "calculate")['label']['totalPrice'];
             }
-            $labelResponse = $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $request->weight, $amount, $request->content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name, 0, "calculate");
+            $labelResponse = $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $request->weight, $amount, $request->waybill_content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name, "calculate");
         }
         return response()->json(['success' => true, 'price' => $labelResponse['label']['totalPrice']]);
     }
@@ -308,7 +305,7 @@ class OrderWaybillController extends Controller
         if (!isset($speedy->calculateDelivery($request->delivery_method, $office_id, $request->city, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null, true)["calculations"][0]["price"])) {
             return response()->json(['success' => false]);
         }
-        if (!$order->free_delivery) {
+        if ((isset($request->free_delivery) && $request->free_delivery) || (isset($order->free_delivery) && !$order->free_delivery)) {
             $amount += $speedy->calculateDelivery($request->delivery_method, $office_id, $request->city, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null, true)["calculations"][0]["price"]["total"];
         }
         return response()->json(['success' => true, 'price' => $speedy->calculateDelivery($request->delivery_method, $office_id, $request->city, $request->post_code, $amount, $request->weight, $request->declared_value ?? null, true)["calculations"][0]["price"]["total"]]);

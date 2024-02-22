@@ -107,7 +107,7 @@ class OrderController extends Controller
         $orderShipping->city_id = $request->city;
         $orderShipping->courier = $request->courier;
         $order->courier = $request->courier == "econt" ? 1 : 2;
-        
+
         if ($request->delivery == 'office') {
             $orderShipping->address = $request->office_name;
             $orderShipping->office = serialize(['id' => $request->courier_office, 'name' => $request->office_name]);
@@ -166,7 +166,7 @@ class OrderController extends Controller
 
     public function edit(Order $order)
     {
-        if ($order && ($order->status == 2 || $order->status == 10)) {
+        if ($order && ($order->status == 2 || $order->status == 10 || $order->tracking)) {
             switch ($order->status) {
                 case 2:
                     return redirect()->back()->with('error', 'Поръчката вече е доставена. Не можете да я редактирате.');
@@ -174,6 +174,9 @@ class OrderController extends Controller
                 case 10:
                     return redirect()->back()->with('error', 'Поръчката вече е изпратена. Не можете да я редактирате.');
                     break;
+            }
+            if ($order->tracking) {
+                return redirect()->back()->with('error', 'Поръчката вече е изпратена. Не можете да я редактирате.');
             }
         }
         if ($order->canEdit()) {
@@ -309,7 +312,7 @@ class OrderController extends Controller
         if (isset($request->admin_discount)) {
             $order->admin_discount = $request->admin_discount ? floatval($request->admin_discount) : 0;
         }
-        $order->courier = ($request->courier == 'econt') ? 1 : 2 ;
+        $order->courier = ($request->courier == 'econt') ? 1 : 2;
         $order->updateAmount();
         $order->generatePdf($order->b2b_delivery_method);
         $order->save();
@@ -567,7 +570,7 @@ class OrderController extends Controller
         }
         $item->save();
         $item->setQuantityStatus();
-        // $order->updateAmount();
+        $order->updateAmount();
         $order->createEventByAdmin('Добавяне на продукт');
         return response()->json(['success' => 'Успешно добавихте продукт', 'message' => 'Продуктът вече е добавен към поръчката.']);
     }
@@ -684,6 +687,7 @@ class OrderController extends Controller
                 $order->save();
                 $item->quantity = $item->types->sum('quantity');
                 $item->save();
+                $order->updateAmount();
                 $item->setQuantityStatus();
                 return response()->json(['success' => true]);
             } else if ($curr_quantity >= $request->qty) {
@@ -691,6 +695,7 @@ class OrderController extends Controller
                 $order->save();
                 $item->quantity = $curr_quantity - $request->qty;
                 $item->save();
+                $order->updateAmount();
                 $item->setQuantityStatus();
                 return response()->json(['success' => true]);
             } else {

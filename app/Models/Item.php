@@ -164,7 +164,7 @@ class Item extends Model
     {
         return $this->belongsTo(Brand::class, 'manufacturer');
     }
- 
+
     public function brandCompatibles()
     {
         return $this->belongsToMany(Brand::class, 'items_compatibles', 'item', 'brand');
@@ -244,17 +244,15 @@ class Item extends Model
         if (filled($this->promo)) {
             $now = time();
             if (filled($this->fdate) || filled($this->tdate)) {
-                if(filled($this->fdate) && !filled($this->tdate)){
+                if (filled($this->fdate) && !filled($this->tdate)) {
                     if ($now >= $this->fdate) {
                         return true;
                     }
-                }
-                elseif(!filled($this->fdate) && filled($this->tdate)){
+                } elseif (!filled($this->fdate) && filled($this->tdate)) {
                     if ($now <= $this->fdate) {
                         return true;
                     }
-                }
-                elseif($now >= $this->fdate && $now <= $this->tdate) {
+                } elseif ($now >= $this->fdate && $now <= $this->tdate) {
                     return true;
                 }
             } else {
@@ -290,7 +288,7 @@ class Item extends Model
 
     public function getFinalPriceB2b($convert = false)
     {
-        $currency = Cookie::get('currency', 'BGN');
+        $currency = getCurrency();
 
         if (isB2b()) {
             $discountedB2bPrice = removePercent($this->value, Auth::user()->percentage);
@@ -311,7 +309,7 @@ class Item extends Model
 
     public function getFinalValue($convert = false)
     {
-        $currency = Cookie::get('currency', 'BGN');
+        $currency = getCurrency();
 
         if ($convert) {
             return priceFormat(convertCurrency($this->value, $currency));
@@ -748,15 +746,15 @@ class Item extends Model
                 }
             }
         } else if ($warehouse == 3) {
-                if ($this->warehouse_plovdiv_status == 1) {
-                    return false;
-                }
-                if (!empty($warehouseInfo)) {
-                    if (array_key_exists('СКЛАД ПЛОВДИВ', $warehouseInfo)) {
-                        return $warehouseInfo['СКЛАД ПЛОВДИВ'] > 0;
-                    }
+            if ($this->warehouse_plovdiv_status == 1) {
+                return false;
+            }
+            if (!empty($warehouseInfo)) {
+                if (array_key_exists('СКЛАД ПЛОВДИВ', $warehouseInfo)) {
+                    return $warehouseInfo['СКЛАД ПЛОВДИВ'] > 0;
                 }
             }
+        }
 
         return $this->qty > 0;
     }

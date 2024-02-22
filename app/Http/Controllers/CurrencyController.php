@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 
 class CurrencyController extends Controller
@@ -13,7 +14,7 @@ class CurrencyController extends Controller
             'EUR' => 'BGN',
             'BGN' => 'EUR'
         ];
-        $currency = Cookie::get('currency', 'BGN');
+        $currency = getCurrency();
 
         $newCurrency = $map[$currency];
         // Keep the cookie for 1 month - 43800 minutes

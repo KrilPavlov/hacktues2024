@@ -327,8 +327,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/orders/{order}/waybill', [OrderWaybillController::class, 'show'])->name('order-waybills.show');
     Route::post('/orders/{order}/waybill', [OrderWaybillController::class, 'store'])->name('order-waybills.store');
     Route::post('/orders/{order}/waybill-mail', [OrderWaybillController::class, 'sendMail'])->name('order-waybills.send-mail');
-    Route::post('orders/econt-delivery-price/{order}', [OrderWaybillController::class, 'getEcontDeliveryPrice'])->name('getEcontDeliveryPrice');
-    Route::post('orders/speedy-delivery-price/{order}', [OrderWaybillController::class, 'getSpeedyDeliveryPrice'])->name('getSpeedyDeliveryPrice');
+    Route::post('orders/econt-delivery-price/{order?}', [OrderWaybillController::class, 'getEcontDeliveryPrice'])->name('getEcontDeliveryPrice');
+    Route::post('orders/speedy-delivery-price/{order?}', [OrderWaybillController::class, 'getSpeedyDeliveryPrice'])->name('getSpeedyDeliveryPrice');
     Route::post('/orders/{order}/waybill-delete', [OrderWaybillController::class, 'destroy'])->name('label_delete');
     Route::post('/orders/store/{order}', [AdminOrderController::class, 'store'])->name('orders.store');
     Route::resource('orders', AdminOrderController::class)->except('cancell', 'store');

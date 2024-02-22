@@ -172,15 +172,8 @@ class Econt
         return $response->json();
     }
 
-    public function createLabel($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $city, $postCode, $street, $weight, $amount, $description, $address_note, $declared, $sender_office, $delivery_payer, $contact_name, $free_delivery, $mode = "create")
+    public function createLabel($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $city, $postCode, $street, $weight, $amount, $description, $address_note, $declared, $sender_office, $delivery_payer, $contact_name, $mode = "create")
     {
-        if ($delivery_payer == "SENDER" && $mode != 'calculate' && !$free_delivery) {
-            $delivery_price = $this->createLabel($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $city, $postCode, $street, $weight, $amount, $description, $address_note, $declared, $sender_office, $delivery_payer, $contact_name, $free_delivery, "calculate");
-            if (!isset($delivery_price['label'])) {
-                return $delivery_price;
-            }
-            $amount += $delivery_price['label']['totalPrice'];
-        }
         $sendDate = Carbon::now();
 
         $data = [

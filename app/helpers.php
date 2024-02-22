@@ -99,11 +99,16 @@ function convertCurrency($price, $currency = 'BGN') {
 }
 
 function getCurrencySymbol($currency = 'BGN') {
+    $currency = getCurrency();
     if ($currency == 'EUR') {
         return '&euro;';
     }
 
     return 'лв.';
+}
+
+function getCurrency(){
+    return Auth::user()->currency ?? Cookie::get('currency', 'BGN');
 }
 
 function getRate($currency = 'BGN') {

@@ -29,11 +29,11 @@
     <div class="price">
         @if(isB2b())
             @if(Cookie::get('show-discounts') && Auth::user()->percentage)
-                <span class="new-price">{{ $item->getFinalPriceB2b(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
-                <span class="old-price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
-                <p class="saving-m">Вие спестявате: <span>{{ $item->getDifferenceB2b(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span> </p>
+                <span class="new-price">{{ $item->getFinalPriceB2b(true) }} {!! getCurrencySymbol() !!}</span>
+                <span class="old-price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol() !!}</span>
+                <p class="saving-m">Вие спестявате: <span>{{ $item->getDifferenceB2b(true) }} {!! getCurrencySymbol() !!}</span> </p>
             @else
-                <span class="price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</span>
+                <span class="price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol() !!}</span>
             @endif
         @else
 
@@ -49,9 +49,9 @@
                 <span class="price">{{ number_format($item->price, 2) }} лв.</span>
             @endif
 
-                <!-- {{ $item->getFinalPrice() }}<sub> {!! getCurrencySymbol(Cookie::get('currency')) !!}</sub>
+                <!-- {{ $item->getFinalPrice() }}<sub> {!! getCurrencySymbol() !!}</sub>
                 @if($item->hasPromo())
-                    <p>Вие спестявате <strong style="color:#c30027">{{ $item->getPromoDifference() }} {!! getCurrencySymbol(Cookie::get('currency')) !!}</strong></p>
+                    <p>Вие спестявате <strong style="color:#c30027">{{ $item->getPromoDifference() }} {!! getCurrencySymbol() !!}</strong></p>
                 @endif -->
 
             @endif

@@ -1,17 +1,18 @@
 <header id="header">
     @if(!isB2b())
-        @include('partials.messages')
+    @include('partials.messages')
     @endif
     <div class="top-line d-none d-lg-flex">
         <div class="container">
             <div class="social-m d-flex align-items-center">
                 @if(isB2b())
+                @if(!Auth::user()->currency)
                 <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('currency-form').submit();" style="color:#fff!important;">EUR/BGN</a>
                 <form action="{{ route('change-currency') }}" method="POST" id="currency-form" style="display: none;">
                     @csrf
-                    <input type="hidden" name="currency" value="{{ Cookie::get('currency') }}">
+                    <input type="hidden" name="currency" value="{{ getCurrency() }}">
                 </form>
-
+                @endif
                 <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('discount-form').submit();" style="color:#fff!important;">
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="25.108" height="24.051" viewBox="0 0 25.108 24.051">
@@ -111,7 +112,7 @@
                     @endif
                 </a>
             </div>
-            <search class="d-none d-lg-block disabled" search="{{ $search }}" currency="{{ Cookie::get('currency', 'BGN') }}" currency_symbol="{!! getCurrencySymbol(Cookie::get('currency', 'BGN')) !!}"></search>
+            <search class="d-none d-lg-block disabled" search="{{ $search }}" currency="{{getCurrency()}}" currency_symbol="{!! getCurrencySymbol() !!}"></search>
             <div class="basket-login">
                 <div class="login-con d-none d-lg-flex">
                     <!-- guest -->
@@ -213,7 +214,7 @@
                 </div>
                 @endauth
 
-                <cart currency="{{ Cookie::get('currency', 'BGN') }}" currency_symbol="{!! getCurrencySymbol(Cookie::get('currency', 'BGN')) !!}" rate="{{ config('website.eur_bgn_rate') }}"></cart>
+                <cart currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}"></cart>
                 <div class="burgur-menu d-flex d-lg-none">
                     <div class="menu-btn">
                         <div class="menu-btn__burger"></div>
@@ -229,9 +230,9 @@
             <div id="{{ $type->icon_class }}" class="cat-cont">
                 <i class="{{ $type->icon_class }}"></i>
                 @if($type->url)
-                    <a href="{{ route('types.show', ['type' => $type->url]) }}">{{ $type->name }}</a>
+                <a href="{{ route('types.show', ['type' => $type->url]) }}">{{ $type->name }}</a>
                 @else
-                    <a href="javascript:;">{{ $type->name }}</a>
+                <a href="javascript:;">{{ $type->name }}</a>
                 @endif
                 <i class="arrow down"></i>
                 <div class="hover-con-cat">
@@ -240,49 +241,49 @@
                     </div>
                     <div class="cat-scroll">
                         @foreach($type->parentCategories->where('id', '!=', 317) as $category)
-                            @if($category->id == 293 || $category->id == 312 || $category->id == 318) <!-- remove black friday and b2b special -->
-                                @continue
-                           @endif
-                            <div class="category">
-                                <div class="cat-btn">
-                                    @if($category->header_icon)
-                                        <div class="icon-cont">
-                                            <img src="{{ asset('Images/Categories/Icons/Small/'.$category->header_icon) }}" alt="{{ $category->name }} image">
-                                        </div>
-                                    @endif
-
-                                    @if($category->url == 'tubi' && $type->name == 'Камиони')
-                                        <a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $category->name }}</a>
-                                    @else
-                                        <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}</a>
-                                    @endif
-
-                                    @if($category->children->count())
-                                        <i class="arrow right"></i>
-                                    @endif
+                        @if($category->id == 293 || $category->id == 312 || $category->id == 318) <!-- remove black friday and b2b special -->
+                        @continue
+                        @endif
+                        <div class="category">
+                            <div class="cat-btn">
+                                @if($category->header_icon)
+                                <div class="icon-cont">
+                                    <img src="{{ asset('Images/Categories/Icons/Small/'.$category->header_icon) }}" alt="{{ $category->name }} image">
                                 </div>
-                                @if($category->children->count())
-                                    <div class="category-listing">
-                                        <ul>
-                                            @foreach($category->children->where('id', '!=', 317) as $child)
-                                                @if(($child->url == 'tubi' || $child->url == 'tubi-za-gorivo-183') && $type->name == 'Камиони')
-                                                    <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
-                                                @else
-                                                    <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
-                                                @endif
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                @endif
+
+                                @if($category->url == 'tubi' && $type->name == 'Камиони')
+                                <a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $category->name }}</a>
                                 @else
-                                    <div class="category-listing hide">
-                                        <ul>
-                                            @foreach($category->children as $child)
-                                                <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                <a href="{{ TypesHelper::getTypeUrl($type->url, $category->url) }}">{{ $category->name }}</a>
+                                @endif
+
+                                @if($category->children->count())
+                                <i class="arrow right"></i>
                                 @endif
                             </div>
+                            @if($category->children->count())
+                            <div class="category-listing">
+                                <ul>
+                                    @foreach($category->children->where('id', '!=', 317) as $child)
+                                    @if(($child->url == 'tubi' || $child->url == 'tubi-za-gorivo-183') && $type->name == 'Камиони')
+                                    <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
+                                    @else
+                                    <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
+                                    @endif
+                                    @endforeach
+                                </ul>
+                            </div>
+                            @else
+                            <div class="category-listing hide">
+                                <ul>
+                                    @foreach($category->children as $child)
+                                    <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            @endif
+                        </div>
                         @endforeach
                     </div>
                 </div>
@@ -290,16 +291,16 @@
             @endforeach
             <div class="discounts-wrapper">
                 @if(!$blackFridayBtn || isB2b())
-                    <div class="discounts @if($blackFridayBtn && !isB2b()) black @endif">
-                        @if(isB2b())
-                            <a class="primary-btn" href="{{ route('products.new-b2b') }}">Ново</a>
-                        @if($specialB2b)
-                            <a class="primary-btn" href="{{ route('products.special-b2b') }}">{{ $specialB2b->name }}</a>
-                        @endif
-                        @else
-                            <a class="primary-btn" href="{{ route('products.new') }}">Нови предложения</a>
-                        @endif
-                    </div>
+                <div class="discounts @if($blackFridayBtn && !isB2b()) black @endif">
+                    @if(isB2b())
+                    <a class="primary-btn" href="{{ route('products.new-b2b') }}">Ново</a>
+                    @if($specialB2b)
+                    <a class="primary-btn" href="{{ route('products.special-b2b') }}">{{ $specialB2b->name }}</a>
+                    @endif
+                    @else
+                    <a class="primary-btn" href="{{ route('products.new') }}">Нови предложения</a>
+                    @endif
+                </div>
                 @endif
                 @if($blackFridayBtn && !isB2b())
                 <div class="black-friday">
@@ -317,19 +318,19 @@
                         </span>
                     </a>
                 </div>
-               @endif
-               @if($christmas && !isB2b())
-                   <div class="christmas">
-                       <a class="primary-btn" href="{{ route('categories.show', 'koledno-namalenie') }}">
-                           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 203.599 203.194">
-                               <g id="christmas" transform="translate(0.30 0.036)">
-                                   <path id="Path_2567" data-name="Path 2567" d="M176.9,44.2c2.6,2.7,3,5.8,1.1,8.3-1.7,2.3-4.5,2.6-7.9.9-5.5-2.8-11-5.5-16.5-8.4-2.1-1.1-4.2-1.5-5.9.4-1.7,1.8-1.3,3.8-.2,5.8,3.1,5.7,6.1,11.5,9.1,17.2,1.8,3.4,1.7,4.2-1.1,7-4.9,4.9-9.9,9.7-14.6,14.7-.8.9-1.4,3-.9,3.9.6,1.2,2.3,2,3.7,2.8.6.3,1.5,0,2.2-.1,6.6-1.1,13.2-2.1,19.7-3.2a4.186,4.186,0,0,1,5.2,2.6c3.1,6.3,6.3,12.5,9.4,18.7.9,1.9,2.4,3.1,4.6,2.8s3.1-1.9,3.5-4c1-6.5,2-13,3.1-19.5.6-3.5,2.4-5.2,5.3-5.2,2.8,0,4.9,2,5.5,5.4a83.971,83.971,0,0,1,.5,27.4,92.4,92.4,0,0,1-30.9,58c-16.5,14.6-35.9,22.3-57.9,23.4a89.044,89.044,0,0,1-32-4.2,8.059,8.059,0,0,1-5.9-9,8.382,8.382,0,0,1,7.1-7.6c6-1.1,12-1.9,18-3.1a5.706,5.706,0,0,0,3.7-2.7c.5-1-.3-2.8-.8-4.1-.3-.7-1.4-1.1-2.2-1.5-5.8-3-11.7-6-17.6-8.9-3.2-1.6-3.6-2.3-3.1-5.9,1-6.5,2-13,3.1-19.5.4-2.2,.4-4.3-1.8-5.4-2.2-1.2-4.1-.2-5.8,1.5-4.4,4.6-9,9.2-13.5,13.7-3,3-3.8,3.2-7.6,1.3-5.9-3-11.9-6-17.8-9a4.115,4.115,0,0,0-5.3.7,4.21,4.21,0,0,0-.5,5.1c.3.7.7,1.3,1,2,3,5.9,5.9,11.7,8.9,17.6a3.368,3.368,0,0,1-1.2,4.8c-1.7,1.1-3.3.7-4.7-.8a17.094,17.094,0,0,1-1.1-1.4c-22-30.8-25.5-63.5-9.6-98.1,1.1-2.3,.6-3.5-1.5-4.6-3.8-2-7.6-4.1-11.4-6.2-3.3-1.9-3.7-4.3-1-7,3.5-3.5,6.9-7,10.4-10.4,2.8-2.8,2.8-4,0-6.8C15.2,26.9,8.6,20.3,2,13.7-.7,11-.7,9.2,2.1,6.6,3.8,5,5.4,3.5,7.1,2c2.9-2.7,4.6-2.6,7.4,.2C20.9,8.6,27.4,15,33.8,21.4c3,3,4.6,3,7.7,0,3.5-3.5,6.9-7,10.4-10.4,2.5-2.4,4.5-2.1,6.1,1,1.8,3.5,3.4,7,5.2,10.5,1.9,3.8,1.9,3.8,5.8,2,12.8-6.1,26.2-9.2,42.6-9.3C135.7,15.7,158.3,25.1,176.9,44.2Zm-72.8,19A4.047,4.047,0,0,1,99.7,60c-1.1-3.6-2.2-7.3-3.6-10.9-.4-1.1-1.9-2.7-2.6-2.6a5.094,5.094,0,0,0-3,2.6C89.1,52.6,88,56.3,86.9,60a4.137,4.137,0,0,1-4.4,3.2H71c-1.6,0-2.7.5-3.2,2.2s.4,2.4,1.6,3.2c2.8,1.9,5.6,3.9,8.3,5.9,3,2.1,3.2,2.9,2.1,6.3-1.1,3.3-2.3,6.6-3.2,10-.3,1.2-.1,3.2,.6,3.7.8.6,2.7.2,3.7-.4,3.3-2.1,6.4-4.4,9.6-6.8a3.8,3.8,0,0,1,5,0c3.1,2.3,6.3,4.7,9.6,6.8a4.419,4.419,0,0,0,3.7.3c.7-.4,1-2.4.7-3.5-1-3.7-2.3-7.3-3.5-10.9-.7-2.1-.3-3.7,1.6-4.9,3.2-2.2,6.5-4.4,9.5-6.9a4.26,4.26,0,0,0,1.4-3.2c-.1-.7-1.8-1.5-2.9-1.6a40.073,40.073,0,0,0-6-.1C107.7,63.2,105.9,63.2,104.1,63.2Zm19.7,79.5c1.6,1.2,3.2,2.4,4.8,3.5,2.1,1.4,2.8,3.1,1.8,5.5a40.968,40.968,0,0,0-2,5.9,2.4,2.4,0,0,0,.4,2.1,2.834,2.834,0,0,0,2.2-.1c2-1.2,3.8-2.6,5.7-4a3.693,3.693,0,0,1,5,0,46.656,46.656,0,0,0,5.1,3.6,8.865,8.865,0,0,0,2.8.7,15.063,15.063,0,0,0,.1-3,43.426,43.426,0,0,0-1.6-4.7c-1.1-3.4-.9-4.1,1.9-6.1,1.6-1.2,3.3-2.3,4.8-3.5.6-.5,1.2-1.6,1-1.9a3.077,3.077,0,0,0-2.1-1.3,54.213,54.213,0,0,0-5.7-.1c-3.7,0-4.3-.5-5.6-4-.6-1.7-1.1-3.5-1.8-5.2a11.793,11.793,0,0,0-1.8-2.1,6.479,6.479,0,0,0-1.7,2c-.8,2-1.5,4.1-2.1,6.1a4.047,4.047,0,0,1-4.4,3.2c-2.1-.1-4.2-.1-6.2,0a13.422,13.422,0,0,0-2.5,1.2A11.838,11.838,0,0,0,123.8,142.7Z" fill="#FFFFFF" />
-                               </g>
-                           </svg>
-                           <span>Коледно намаление</span>
-                       </a>
-                   </div>
-               @endif
+                @endif
+                @if($christmas && !isB2b())
+                <div class="christmas">
+                    <a class="primary-btn" href="{{ route('categories.show', 'koledno-namalenie') }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 203.599 203.194">
+                            <g id="christmas" transform="translate(0.30 0.036)">
+                                <path id="Path_2567" data-name="Path 2567" d="M176.9,44.2c2.6,2.7,3,5.8,1.1,8.3-1.7,2.3-4.5,2.6-7.9.9-5.5-2.8-11-5.5-16.5-8.4-2.1-1.1-4.2-1.5-5.9.4-1.7,1.8-1.3,3.8-.2,5.8,3.1,5.7,6.1,11.5,9.1,17.2,1.8,3.4,1.7,4.2-1.1,7-4.9,4.9-9.9,9.7-14.6,14.7-.8.9-1.4,3-.9,3.9.6,1.2,2.3,2,3.7,2.8.6.3,1.5,0,2.2-.1,6.6-1.1,13.2-2.1,19.7-3.2a4.186,4.186,0,0,1,5.2,2.6c3.1,6.3,6.3,12.5,9.4,18.7.9,1.9,2.4,3.1,4.6,2.8s3.1-1.9,3.5-4c1-6.5,2-13,3.1-19.5.6-3.5,2.4-5.2,5.3-5.2,2.8,0,4.9,2,5.5,5.4a83.971,83.971,0,0,1,.5,27.4,92.4,92.4,0,0,1-30.9,58c-16.5,14.6-35.9,22.3-57.9,23.4a89.044,89.044,0,0,1-32-4.2,8.059,8.059,0,0,1-5.9-9,8.382,8.382,0,0,1,7.1-7.6c6-1.1,12-1.9,18-3.1a5.706,5.706,0,0,0,3.7-2.7c.5-1-.3-2.8-.8-4.1-.3-.7-1.4-1.1-2.2-1.5-5.8-3-11.7-6-17.6-8.9-3.2-1.6-3.6-2.3-3.1-5.9,1-6.5,2-13,3.1-19.5.4-2.2,.4-4.3-1.8-5.4-2.2-1.2-4.1-.2-5.8,1.5-4.4,4.6-9,9.2-13.5,13.7-3,3-3.8,3.2-7.6,1.3-5.9-3-11.9-6-17.8-9a4.115,4.115,0,0,0-5.3.7,4.21,4.21,0,0,0-.5,5.1c.3.7.7,1.3,1,2,3,5.9,5.9,11.7,8.9,17.6a3.368,3.368,0,0,1-1.2,4.8c-1.7,1.1-3.3.7-4.7-.8a17.094,17.094,0,0,1-1.1-1.4c-22-30.8-25.5-63.5-9.6-98.1,1.1-2.3,.6-3.5-1.5-4.6-3.8-2-7.6-4.1-11.4-6.2-3.3-1.9-3.7-4.3-1-7,3.5-3.5,6.9-7,10.4-10.4,2.8-2.8,2.8-4,0-6.8C15.2,26.9,8.6,20.3,2,13.7-.7,11-.7,9.2,2.1,6.6,3.8,5,5.4,3.5,7.1,2c2.9-2.7,4.6-2.6,7.4,.2C20.9,8.6,27.4,15,33.8,21.4c3,3,4.6,3,7.7,0,3.5-3.5,6.9-7,10.4-10.4,2.5-2.4,4.5-2.1,6.1,1,1.8,3.5,3.4,7,5.2,10.5,1.9,3.8,1.9,3.8,5.8,2,12.8-6.1,26.2-9.2,42.6-9.3C135.7,15.7,158.3,25.1,176.9,44.2Zm-72.8,19A4.047,4.047,0,0,1,99.7,60c-1.1-3.6-2.2-7.3-3.6-10.9-.4-1.1-1.9-2.7-2.6-2.6a5.094,5.094,0,0,0-3,2.6C89.1,52.6,88,56.3,86.9,60a4.137,4.137,0,0,1-4.4,3.2H71c-1.6,0-2.7.5-3.2,2.2s.4,2.4,1.6,3.2c2.8,1.9,5.6,3.9,8.3,5.9,3,2.1,3.2,2.9,2.1,6.3-1.1,3.3-2.3,6.6-3.2,10-.3,1.2-.1,3.2,.6,3.7.8.6,2.7.2,3.7-.4,3.3-2.1,6.4-4.4,9.6-6.8a3.8,3.8,0,0,1,5,0c3.1,2.3,6.3,4.7,9.6,6.8a4.419,4.419,0,0,0,3.7.3c.7-.4,1-2.4.7-3.5-1-3.7-2.3-7.3-3.5-10.9-.7-2.1-.3-3.7,1.6-4.9,3.2-2.2,6.5-4.4,9.5-6.9a4.26,4.26,0,0,0,1.4-3.2c-.1-.7-1.8-1.5-2.9-1.6a40.073,40.073,0,0,0-6-.1C107.7,63.2,105.9,63.2,104.1,63.2Zm19.7,79.5c1.6,1.2,3.2,2.4,4.8,3.5,2.1,1.4,2.8,3.1,1.8,5.5a40.968,40.968,0,0,0-2,5.9,2.4,2.4,0,0,0,.4,2.1,2.834,2.834,0,0,0,2.2-.1c2-1.2,3.8-2.6,5.7-4a3.693,3.693,0,0,1,5,0,46.656,46.656,0,0,0,5.1,3.6,8.865,8.865,0,0,0,2.8.7,15.063,15.063,0,0,0,.1-3,43.426,43.426,0,0,0-1.6-4.7c-1.1-3.4-.9-4.1,1.9-6.1,1.6-1.2,3.3-2.3,4.8-3.5.6-.5,1.2-1.6,1-1.9a3.077,3.077,0,0,0-2.1-1.3,54.213,54.213,0,0,0-5.7-.1c-3.7,0-4.3-.5-5.6-4-.6-1.7-1.1-3.5-1.8-5.2a11.793,11.793,0,0,0-1.8-2.1,6.479,6.479,0,0,0-1.7,2c-.8,2-1.5,4.1-2.1,6.1a4.047,4.047,0,0,1-4.4,3.2c-2.1-.1-4.2-.1-6.2,0a13.422,13.422,0,0,0-2.5,1.2A11.838,11.838,0,0,0,123.8,142.7Z" fill="#FFFFFF" />
+                            </g>
+                        </svg>
+                        <span>Коледно намаление</span>
+                    </a>
+                </div>
+                @endif
             </div>
             <div class="contacts-mobile d-flex d-lg-none">
                 <div class="contacts">
@@ -374,7 +375,7 @@
                     <a class="mb-3" href="javascript:;" onclick="event.preventDefault(); document.getElementById('currency-form').submit();" style="color:#fff!important;">EUR/BGN</a>
                     <form action="{{ route('change-currency') }}" method="POST" id="currency-form" style="display: none;">
                         @csrf
-                        <input type="hidden" name="currency" value="{{ Cookie::get('currency') }}">
+                        <input type="hidden" name="currency" value="{{ getCurrency() }}">
                     </form>
 
                     <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('discount-form').submit();" style="color:#fff!important;">
@@ -492,6 +493,6 @@
         </div>
     </nav>
     <div class="search-mobile">
-        <search class="d-flex d-lg-none" search="{{ $search }}" currency="{{ Cookie::get('currency', 'BGN') }}" currency_symbol="{!! getCurrencySymbol(Cookie::get('currency', 'BGN')) !!}"></search>
+        <search class="d-flex d-lg-none" search="{{ $search }}" currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}"></search>
     </div>
 </header>

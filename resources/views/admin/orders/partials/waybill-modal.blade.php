@@ -163,13 +163,13 @@
                         <div class="form-group col">
                             <div class="mb-10">
                                 <label for="content" class="form-label">Съдържание &ast;</label>
-                                <input type="text" id="content" class="form-control" name="content" value="Поръчка: {{$order->number}}">
+                                <input type="text" id="content" class="form-control" name="waybill_content" value="Поръчка: {{$order->number}}">
                             </div>
                         </div>
                         <div class="form-group col">
                             <div class="mb-10">
-                                <label for="content" class="form-label">Доставка (лв.)&ast;</label>
-                                <input type="text" id="delivery_price" class="form-control" name="content" disabled value="{{$order->delivery_price}}">
+                                <label for="delivery_price" class="form-label">Доставка (лв.)&ast;</label>
+                                <input type="text" id="delivery_price" class="form-control" name="del_price" disabled value="{{$order->delivery_price}}">
                                 <div id="loadingIndicator" style="display: none;">Изчисляване...</div>
                                 <div id="calculatingError" style="display: none;">Възникна грешка!</div>
                             </div>
