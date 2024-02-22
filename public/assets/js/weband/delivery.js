@@ -140,6 +140,7 @@ new Vue({
       this.showNewItemsList = true;
     },
     calculateDeliveryPrice: function () {
+      $('#loadingIndicator').show();
       if (this.courier == "speedy") {
         this.calculateSpeedyDelivery();
       }
@@ -228,6 +229,7 @@ new Vue({
     },
 
     calculateEcontDelivery: function (office) {
+      let econtDeliveryRoute = $('#econt_delivery_route').val();
       if (this.office || this.street) {
         var app = this;
         let amount = 0;
@@ -235,15 +237,21 @@ new Vue({
           amount = this.total_price;
         }
         this.$nextTick(() => {
-          axios.post('/econt/delivery', {
-            city_id: app.selected_city,
+          axios.post(econtDeliveryRoute, {
+            city: app.selected_city,
             weight: app.total_weight,
             office: app.office,
             amount: amount,
+            declared_value: this.total_price,
             office_code: app.office_code,
+            street: app.street,
             delivery_method: this.delivery_method,
+            clent_name: null,
+            phone: null,
+            content: null,
             free_delivery: app.free_delivery,
-            post_code: app.post_code
+            post_code: app.post_code,
+            courier_payer: 'SENDER'
           }).then(function (response) {
             if (response.data.success) {
               app.delivery_price = parseFloat(response.data.price);
@@ -255,11 +263,14 @@ new Vue({
           })["catch"](function (err) {
             console.log(err);
           });
+          $('#loadingIndicator').hide();
         });
       }
     },
 
     calculateSpeedyDelivery: function (office) {
+      let speedyDeliveryRoute = $('#speedy_delivery_route').val();
+
       if (this.office || this.street) {
         var app = this;
         let amount = 0;
@@ -267,15 +278,20 @@ new Vue({
           amount = this.total_price;
         }
         this.$nextTick(() => {
-          axios.post('/speedy/delivery', {
-            city_id: app.selected_city,
+          axios.post(speedyDeliveryRoute, {
+            city: app.selected_city,
+            street: $('#waybill-street').val(),
             weight: app.total_weight,
             office: app.office,
+            declared_value: this.total_price,
             amount: amount,
             delivery_method: this.delivery_method,
             free_delivery: app.free_delivery,
-            post_code: app.post_code
-
+            post_code: app.post_code,
+            clent_name: null,
+            phone: null,
+            content: null,
+            courier_payer: 'SENDER'
           }).then(function (response) {
             if (response.data.success) {
               app.delivery_price = parseFloat(response.data.price);
@@ -287,6 +303,7 @@ new Vue({
           })["catch"](function (err) {
             console.log(err);
           });
+          $('#loadingIndicator').hide();
         });
       }
     },
