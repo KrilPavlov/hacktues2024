@@ -31,6 +31,9 @@ License: For each use you must have a valid license purchased only from above li
     <link href="{{ asset('assets/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link rel="SHORTCUT ICON" href="https://maxauto24.com/Images/Icons/favicon.ico">
     <!--end::Global Stylesheets Bundle-->
+
+    <script src={{ asset('assets/js/tinymce/tinymce.min.js') }} referrerpolicy="origin"></script>
+
 </head>
 <!--end::Head-->
 <!--begin::Body-->
