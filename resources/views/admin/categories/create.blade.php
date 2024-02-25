@@ -13,7 +13,7 @@
     @method('POST')
     <div class="form d-flex flex-column flex-lg-row mb-5">
         <div class="d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10">
-        @include('admin.categories.partials.images')
+            @include('admin.categories.partials.images')
 
             <div class="card card-flush py-4">
                 <div class="card-header">
@@ -66,8 +66,8 @@
                 <div class="card-body pt-0">
                     <!--begin::Select2-->
                     <select class="form-select" data-placeholder="Изберете дали да е активна категорията" name="published">
-                        <option value=1 @if(old('published') == 1) selected @endif>Активен</option>
-                        <option value=0 @if(old('published') == 0) selected @endif>Спрян</option>
+                        <option value=1 @if(old('published')==1) selected @endif>Активен</option>
+                        <option value=0 @if(old('published')==0) selected @endif>Спрян</option>
                     </select>
                 </div>
             </div>
@@ -144,11 +144,11 @@
                         <!-- <div class="card-body pt-0"> -->
                         <div class="col">
                             <label class="form-label">eMAG ID</label>
-                            <input type="text" class="form-control mb-2" name="emag_id" value="{{old('emag_id')}}"/>
+                            <input type="text" class="form-control mb-2" name="emag_id" value="{{old('emag_id')}}" />
                         </div>
                         <div class="col">
                             <label class="form-label">eMAG атрибут</label>
-                            <input type="text" class="form-control mb-2" name="emag_attribute" value="{{old('emag_attribute')}}"/>
+                            <input type="text" class="form-control mb-2" name="emag_attribute" value="{{old('emag_attribute')}}" />
                         </div>
                         <!--end::Input group-->
                         <!-- </div> -->
@@ -157,15 +157,15 @@
                         <!-- <div class="card-body pt-0"> -->
                         <div class="col">
                             <label class="form-label">OLX ID</label>
-                            <input type="text" class="form-control mb-2" name="olx_id" value="{{old('olx_id')}}"/>
+                            <input type="text" class="form-control mb-2" name="olx_id" value="{{old('olx_id')}}" />
                         </div>
                         <div class="col">
                             <label class="form-label">OLX атрибут</label>
-                            <input type="text" class="form-control mb-2" name="olx_attribute" value="{{old('olx_attribute')}}"/>
+                            <input type="text" class="form-control mb-2" name="olx_attribute" value="{{old('olx_attribute')}}" />
                         </div>
                         <div class="col">
                             <label class="form-label">OLX код</label>
-                            <input type="text" class="form-control mb-2" name="olx_code" value="{{old('olx_code')}}"/>
+                            <input type="text" class="form-control mb-2" name="olx_code" value="{{old('olx_code')}}" />
                         </div>
                         <!--end::Input group-->
                         <!-- </div> -->
@@ -174,7 +174,7 @@
                         <!-- <div class="card-body pt-0"> -->
                         <div class="col">
                             <label class="form-label">Google ID</label>
-                            <input type="text" class="form-control mb-2" name="google_id" value="{{old('google_id')}}"/>
+                            <input type="text" class="form-control mb-2" name="google_id" value="{{old('google_id')}}" />
                         </div>
                         <!--end::Input group-->
                         <!-- </div> -->
@@ -195,7 +195,6 @@
 @endsection
 
 @push('scripts')
-<script src="https://cdn.tiny.cloud/1/f7dhf0nnkoz4ojd2avzl3szvz6o4mgujvcx4bvt8ap9cbmt0/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
 <script>
     let input1 = document.querySelector("#tags-input");
     new Tagify(input1);
@@ -214,7 +213,30 @@
             ],
             toolbar: 'code | undo redo | insert | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor | fontsizeselect fontselect | image',
             content_css: '//www.tinymce.com/css/codepen.min.css',
-            //images_upload_url: '{{ route('admin.wysiwyg-media.store') }}',
+            images_upload_url: "{{ route('admin.wysiwyg-media.store') }}",
+            images_upload_handler: function(blobInfo, success, failure) {
+                var xhr, formData;
+                xhr = new XMLHttpRequest();
+                xhr.withCredentials = false;
+                xhr.open('POST', "{{ route('admin.wysiwyg-media.store') }}");
+                xhr.setRequestHeader('X-CSRF-Token', csrfToken);
+                xhr.onload = function() {
+                    var json;
+                    if (xhr.status !== 200) {
+                        failure('HTTP Error: ' + xhr.status);
+                        return;
+                    }
+                    json = JSON.parse(xhr.responseText);
+                    if (!json || typeof json.location !== 'string') {
+                        failure('Invalid JSON: ' + xhr.responseText);
+                        return;
+                    }
+                    success(json.location);
+                };
+                formData = new FormData();
+                formData.append('file', blobInfo.blob(), blobInfo.filename());
+                xhr.send(formData);
+            }
             relative_urls: false,
             remove_script_host: false,
             convert_urls: true

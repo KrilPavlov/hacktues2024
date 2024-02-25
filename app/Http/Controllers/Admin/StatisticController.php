@@ -194,20 +194,23 @@ class StatisticController extends Controller
             ->get();
 
         return DataTables::of($items)
-            ->addColumn('item', function ($order) {
-                $addItem = $order->itemAdminRelation();
-                return view('admin.statistics.components.item', compact('addItem'));
+            ->addColumn('item', function ($item) {
+                $addItem = $item->itemAdminRelation();
+                if($addItem){
+                    return view('admin.statistics.components.item', compact('addItem'));
+                }
+                return "Продуктът вече не съществува.";
             })
-            ->addColumn('orders', function ($order) {
-                return  $order->orders_count;
+            ->addColumn('orders', function ($item) {
+                return  $item->orders_count;
             })
-            ->addColumn('qty', function ($order) {
-                return  $order->total_quantity;
+            ->addColumn('qty', function ($item) {
+                return  $item->total_quantity;
             })
-            ->addColumn('amount', function ($order) {
-                return  priceFormat($order->total_amount) . ' лв.';
+            ->addColumn('amount', function ($item) {
+                return  priceFormat($item->total_amount) . ' лв.';
             })
-            ->rawColumns(['item_name'])
+            ->rawColumns(['item'])
             ->make(true);
     }
 

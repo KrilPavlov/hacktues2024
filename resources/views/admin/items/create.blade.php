@@ -749,7 +749,6 @@
 
 @push('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
-<script src="https://cdn.tiny.cloud/1/f7dhf0nnkoz4ojd2avzl3szvz6o4mgujvcx4bvt8ap9cbmt0/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
 
 <script src="{{ asset('assets/js/weband/compatability.js') }}"></script>
 
@@ -832,7 +831,30 @@
             ],
             toolbar: 'code | undo redo | insert | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor | fontsizeselect fontselect | image',
             content_css: '//www.tinymce.com/css/codepen.min.css',
-
+            images_upload_url: "{{ route('admin.wysiwyg-media.store') }}",
+            images_upload_handler: function(blobInfo, success, failure) {
+                var xhr, formData;
+                xhr = new XMLHttpRequest();
+                xhr.withCredentials = false;
+                xhr.open('POST', "{{ route('admin.wysiwyg-media.store') }}");
+                xhr.setRequestHeader('X-CSRF-Token', csrfToken);
+                xhr.onload = function() {
+                    var json;
+                    if (xhr.status !== 200) {
+                        failure('HTTP Error: ' + xhr.status);
+                        return;
+                    }
+                    json = JSON.parse(xhr.responseText);
+                    if (!json || typeof json.location !== 'string') {
+                        failure('Invalid JSON: ' + xhr.responseText);
+                        return;
+                    }
+                    success(json.location);
+                };
+                formData = new FormData();
+                formData.append('file', blobInfo.blob(), blobInfo.filename());
+                xhr.send(formData);
+            }
             relative_urls: false,
             remove_script_host: false,
             convert_urls: true
