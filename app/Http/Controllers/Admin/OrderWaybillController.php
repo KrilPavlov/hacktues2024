@@ -183,13 +183,13 @@ class OrderWaybillController extends Controller
 
         $amount = doubleval($request->amount);
 
-        if ($request->courier_payer == "SENDER" && $order->free_delivery != 1) {
+        /*if ($request->courier_payer == "SENDER" && $order->free_delivery != 1) {
             $delivery_price = $speedy->calculateDelivery($request->delivery_method, $office_id, $request->city, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null, true);
             if (!isset($delivery_price['calculations'][0])) {
                 return $delivery_price;
             }
             $amount += $delivery_price['calculations'][0]['price']['total'];
-        }
+        }*/
         $service = [
             'autoAdjustPickupDate' => true,
             // TODO change dynamically ?
