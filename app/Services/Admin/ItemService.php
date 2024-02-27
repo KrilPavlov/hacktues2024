@@ -95,6 +95,10 @@ class ItemService
         $item->promo = $data['promo'];
         $item->sale = $data['b2b_promo'];
         $item->delivery = $data['weight'];
+        $item->fdate = null;
+        $item->tdate  = null;
+        $item->sdate = null;
+        $item->edate = null;
 
         if (isset($data['fdate']) && $data['promo']) {
             $item->fdate = DateTime::createFromFormat('d.m.Y', $data['fdate'])->getTimestamp();
