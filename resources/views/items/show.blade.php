@@ -81,7 +81,6 @@
       }
     }
 </script>
-
     <main class="cookie">
         <section class="headline">
             {{-- <div class="breadcrumbs">
@@ -348,7 +347,7 @@
                 </div>
                 <article style="width: 100%;">
                     <div class="h3">
-                        <p></p>Най-продавани продукти<span> 
+                        <p></p>Най-продавани продукти<span>
                             <div id="nprev" class="prevs"><a class="bx-prev" href="javascript:;"></a></div> / <div
                                 id="nnext" class="nexts"><a class="bx-next" href="javascript:;"></a></div>
                         </span>
@@ -374,7 +373,7 @@
                 @if($relatedItems->count() > 0)
                 <article style="width: 100%;">
                     <div class="h3">
-                        <p></p>Свързани продукти<span> 
+                        <p></p>Свързани продукти<span>
                             <div id="nprev" class="prevs"><a class="bx-prev" href="javascript:;"></a></div> / <div
                                 id="nnext" class="nexts"><a class="bx-next" href="javascript:;"></a></div>
                         </span>
@@ -385,7 +384,7 @@
                             <ul class="new"
                                 style="width: 6215%; position: relative; transition-duration: 0s; transform: translate3d(-632px, 0px, 0px); display: flex; gap: 20px">
                                 @foreach ($relatedItems as $relatedItem)
-                                
+
                                     <li style="width: 300px; max-width: 316px" aria-hidden="true">
                                         @component('components.item', ['alt' => $item->name . ' - ' . $altCount, 'listType' => 1, 'item' => $relatedItem])
                                         @endcomponent
@@ -418,7 +417,7 @@
                 // place item height in an array
                 heightArray.push($(this).height());
             });
-            // Return the heighst value 
+            // Return the heighst value
             const maxHeight = heightArray.sort((a,b)=>a-b)[heightArray.length - 1];
             $('section.page article ul.new li a.item').css('height', maxHeight);
 

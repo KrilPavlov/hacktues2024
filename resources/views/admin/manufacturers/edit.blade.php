@@ -144,7 +144,7 @@
                 formData = new FormData();
                 formData.append('file', blobInfo.blob(), blobInfo.filename());
                 xhr.send(formData);
-            }
+            },
             relative_urls: false,
             remove_script_host: false,
             convert_urls: true
