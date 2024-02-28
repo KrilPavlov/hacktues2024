@@ -21,7 +21,6 @@ class OrderWaybillController extends Controller
     }
     public function store(Request $request, Order $order)
     {
-        // dd($request->all());
         if ($order->tracking) {
             return redirect()->back()->with('error', 'Вече има създадена товарителница за тази поръчка.');
         }
@@ -36,10 +35,10 @@ class OrderWaybillController extends Controller
 
             $parcelId = $shipmentResponse['parcels'][0]['id'];
             $order->tracking = $parcelId;
-            $order->delivery_price = 0;
-            if (!$order->free_delivery) {
-                $order->delivery_price = $shipmentResponse['price']['total'];
-            }
+            // $order->delivery_price = 0;
+            // if (!$order->free_delivery) {
+            //     $order->delivery_price = $shipmentResponse['price']['total'];
+            // }
             $order->status = 4;
             $order->save();
             $order->shipping->courier = 'speedy';
@@ -67,10 +66,10 @@ class OrderWaybillController extends Controller
             $order->shipping->waybill = $labelResponse;
             $order->shipping->courier = 'econt';
             $order->shipping->save();
-            $order->delivery_price = 0;
-            if (!$order->free_delivery) {
-                $order->delivery_price = $labelResponse['label']['totalPrice'];
-            }
+            // $order->delivery_price = 0;
+            // if (!$order->free_delivery) {
+            //     $order->delivery_price = $labelResponse['label']['totalPrice'];
+            // }
             $order->createEventByAdmin('Създаване на товарителница: <strong style="color:#ff00ff; text-decoration:none;">' . $labelResponse['label']['shipmentNumber'] . '</strong>');
             $order->status = 4;
             $order->save();

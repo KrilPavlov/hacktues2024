@@ -6,6 +6,7 @@
     @if(isset($delivery_method))
     <input type="hidden" id="controller_payment_method" value="{{$order->payment}}">
     <input type="hidden" id="controller_delivery_method" value="{{$delivery_method}}">
+    <input type="hidden" id="controller_delivery_price" value="{{$order->delivery_price ?? 0}}">
     <input type="hidden" id="controller_courier" value="{{$order->getCourierName()}}">
     <input type="hidden" id="controller_city_id" value="{{isset($order->shipping) ? $order->shipping->city_id : null}}">
     <input type="hidden" id="controller_city_name" value="{{isset($order->shipping) ? $order->shipping->city : null}}">
@@ -14,11 +15,13 @@
     <input type="hidden" id="controller_office_id" value="{{$order->getCourierOfficeId() ?? null}}">
     <input type="hidden" id="controller_free_delivery" value="{{$order->free_delivery}}">
     <input type="hidden" id="controller_admin_discount" value="{{$order->getAdminDiscount()}}">
-    <input type="hidden" id="econt_delivery_route" value="{{route('admin.getEcontDeliveryPrice', $order)}}">
-    <input type="hidden" id="speedy_delivery_route" value="{{route('admin.getSpeedyDeliveryPrice', $order)}}">
+    <!-- <input type="hidden" id="econt_delivery_route" value="{{route('admin.getEcontDeliveryPrice', $order)}}">
+    <input type="hidden" id="speedy_delivery_route" value="{{route('admin.getSpeedyDeliveryPrice', $order)}}"> -->
     @else
-    <input type="hidden" id="econt_delivery_route" value="{{route('admin.getEcontDeliveryPrice')}}">
-    <input type="hidden" id="speedy_delivery_route" value="{{route('admin.getSpeedyDeliveryPrice')}}">
+    <input type="hidden" id="controller_delivery_price" value="0">
+
+    <!-- <input type="hidden" id="econt_delivery_route" value="{{route('admin.getEcontDeliveryPrice')}}">
+    <input type="hidden" id="speedy_delivery_route" value="{{route('admin.getSpeedyDeliveryPrice')}}"> -->
     @endif
 
     <div class="card-body pt-0">

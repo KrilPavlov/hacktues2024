@@ -687,7 +687,7 @@ class OrderController extends Controller
                 $order->save();
                 $item->quantity = $item->types->sum('quantity');
                 $item->save();
-                $order->updateAmount();
+                $order->orderRelation->updateAmount();
                 $item->setQuantityStatus();
                 return response()->json(['success' => true]);
             } else if ($curr_quantity >= $request->qty) {
@@ -695,7 +695,7 @@ class OrderController extends Controller
                 $order->save();
                 $item->quantity = $curr_quantity - $request->qty;
                 $item->save();
-                $order->updateAmount();
+                $order->orderRelation->updateAmount();
                 $item->setQuantityStatus();
                 return response()->json(['success' => true]);
             } else {

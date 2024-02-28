@@ -50,7 +50,6 @@ new Vue({
     items_quantity: function (newv, oldv) {
       this.getOrderItems();
       this.getTotalWeight();
-      this.calculateDeliveryPrice();
       this.getTotalPrice();
     },
     delivery_method: function (newv, oldv) {
@@ -63,18 +62,9 @@ new Vue({
     },
     delivery_price: function (newv, oldv) {
       this.restoreFinalPrice();
-      this.final_price = parseFloat(this.total_price);
-      if (!this.free_delivery) {
-        this.final_price += parseFloat(this.delivery_price);
-      }
-      this.final_price -= this.admin_discount;
     },
     total_price: function (newv, oldv) {
       this.restoreFinalPrice();
-      this.final_price = parseFloat(this.total_price).toFixed(2) - this.admin_discount;
-      if (!this.free_delivery) {
-        this.final_price += parseFloat(this.delivery_price) - this.admin_discount;
-      }
     },
     final_price: function (newv, oldv) {
       this.final_price = parseFloat(this.final_price).toFixed(2);
@@ -129,9 +119,7 @@ new Vue({
       }
     },
     free_delivery: function free_delivery(newv, oldv) {
-      this.calculateDeliveryPrice();
       this.restoreFinalPrice()
-      this.final_price -= parseFloat(this.admin_discount);
     },
 
   },
@@ -229,7 +217,6 @@ new Vue({
     },
 
     calculateEcontDelivery: function (office) {
-      let econtDeliveryRoute = $('#econt_delivery_route').val();
       if (this.office || this.street) {
         var app = this;
         let amount = 0;
@@ -237,21 +224,15 @@ new Vue({
           amount = this.total_price;
         }
         this.$nextTick(() => {
-          axios.post(econtDeliveryRoute, {
-            city: app.selected_city,
+          axios.post('/econt/delivery', {
+            city_id: app.selected_city,
             weight: app.total_weight,
             office: app.office,
             amount: amount,
-            declared_value: this.total_price,
             office_code: app.office_code,
-            street: app.street,
             delivery_method: this.delivery_method,
-            clent_name: null,
-            phone: null,
-            content: null,
             free_delivery: app.free_delivery,
-            post_code: app.post_code,
-            courier_payer: 'SENDER'
+            post_code: app.post_code
           }).then(function (response) {
             if (response.data.success) {
               app.delivery_price = parseFloat(response.data.price);
@@ -263,14 +244,11 @@ new Vue({
           })["catch"](function (err) {
             console.log(err);
           });
-          $('#loadingIndicator').hide();
         });
       }
     },
 
     calculateSpeedyDelivery: function (office) {
-      let speedyDeliveryRoute = $('#speedy_delivery_route').val();
-
       if (this.office || this.street) {
         var app = this;
         let amount = 0;
@@ -278,20 +256,15 @@ new Vue({
           amount = this.total_price;
         }
         this.$nextTick(() => {
-          axios.post(speedyDeliveryRoute, {
-            city: app.selected_city,
-            street: $('#waybill-street').val(),
+          axios.post('/speedy/delivery', {
+            city_id: app.selected_city,
             weight: app.total_weight,
             office: app.office,
-            declared_value: this.total_price,
             amount: amount,
             delivery_method: this.delivery_method,
             free_delivery: app.free_delivery,
-            post_code: app.post_code,
-            clent_name: null,
-            phone: null,
-            content: null,
-            courier_payer: 'SENDER'
+            post_code: app.post_code
+
           }).then(function (response) {
             if (response.data.success) {
               app.delivery_price = parseFloat(response.data.price);
@@ -303,7 +276,6 @@ new Vue({
           })["catch"](function (err) {
             console.log(err);
           });
-          $('#loadingIndicator').hide();
         });
       }
     },
@@ -407,11 +379,8 @@ new Vue({
         .then(response => {
           app.items = response.data;
           app.$nextTick(() => {
-            app.getTotalPrice();
             app.getTotalWeight();
-            app.calculateDeliveryPrice();
             app.getTotalPrice();
-
           });
         })
         .catch(error => {
@@ -826,7 +795,6 @@ new Vue({
     },
 
     storeDiscount() {
-      this.restoreFinalPrice();
       this.$nextTick(() => {
         if (this.admin_discount_type == 1) {
           this.admin_discount = (this.admin_discount_value * this.final_price) / 100
@@ -834,19 +802,19 @@ new Vue({
         else if (this.admin_discount_type == 2) {
           this.admin_discount = this.admin_discount_value
         }
-        this.final_price -= this.admin_discount;
-        this.calculateDeliveryPrice();
+        this.restoreFinalPrice();
       })
 
     },
     restoreFinalPrice() {
       this.final_price = this.total_price;
+      this.calculateDeliveryPrice();
       if (this.free_delivery == false && this.delivery_price != null) {
         this.final_price = parseFloat(this.final_price) + this.delivery_price;
       }
+      this.final_price -= parseFloat(this.admin_discount);
     },
     removeAdminDiscount() {
-      console.log('remove discount');
       this.$nextTick(() => {
         this.admin_discount = 0;
         this.restoreFinalPrice();
@@ -863,5 +831,7 @@ new Vue({
     $(document).on('change', '.input_quantity', this.updateItemQuantity);
     $(document).on('click', '#submit_variation', this.submitItemWithVariations);
     this.initData();
+    this.delivery_price = $('#controller_delivery_price').val();
+
   },
 });
