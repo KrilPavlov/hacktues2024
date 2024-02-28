@@ -110,7 +110,7 @@ class OrderWaybillController extends Controller
     private function generateEcontWaybill(Request $request, $order)
     {
         $econt = new Econt;
-        $sender_office = env('ECONT_SENDER_OFFICE_CODE', '6402');
+        $sender_office = env('ECONT_SENDER_OFFICE_CODE', '6406');
         $sender_name = env('SENDER_NAME', 'ПАОЛО ЕООД');
         $sender_phone = env('SENDER_PHONE', '0895536988');
         $sender_agent = 'М. Ауто24';
