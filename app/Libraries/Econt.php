@@ -298,4 +298,10 @@ class Econt
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
         return $response->json();
     }
+
+    public function getTracking($tracking_number){
+        $data['shipmentNumbers'] = ["$tracking_number"];
+        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/ShipmentService.getShipmentStatuses.json', $data);
+        return $response->json();
+    }
 }

@@ -228,6 +228,7 @@ Route::post('/speedy/delivery', [SpeedyController::class, 'calculateDelivery'])-
 Route::post('/speedy/streets', [SpeedyController::class, 'streets'])->name('speedy.streets');
 Route::post('/porachvane/deliveries', [CheckoutController::class, 'deliveries'])->name('checkout.deliveries');
 Route::post('/porachvane/9', [BoricaController::class, 'pay'])->name('borica-pay');
+Route::get('/speedy/tracking/{tracking_number}', [SpeedyController::class, 'tracking'])->name('speedy.tracking');
 
 Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufacturers.index');
 Route::get('/proizvoditeli/{brand}', [BrandController::class, 'show'])->name('manufacturers.show');

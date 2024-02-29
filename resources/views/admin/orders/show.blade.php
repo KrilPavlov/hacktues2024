@@ -386,8 +386,36 @@
                                     <!--end::Card header-->
                                     <!--begin::Card body-->
                                     <div class="card-body pt-0">{{$order->getOrderDeliveryDetails()}}
+
+                                        @if($order->tracking)
+                                        @if(isset($order->getTracking()['error']))
+                                        <h3 class="pt-5">{{$order->getTracking()['error']}}</h3>
+                                        @else
+                                        <div class="table-responsive pt-5">
+                                            <table class="table">
+                                                <thead>
+                                                    <tr class="fw-bolder fs-6 text-gray-800">
+                                                        <th>Час</th>
+                                                        <th>Местоположение</th>
+                                                        <th>Описание</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach($order->getTracking() as $track)
+                                                    <tr>
+                                                        <td>{{$track['time']}}</td>
+                                                        <td>{{$track['location']}}</td>
+                                                        <td>{{$track['description']}}</td>
+
+                                                    </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        @endif
+                                        @endif
+                                        <!--end::Card body-->
                                     </div>
-                                    <!--end::Card body-->
                                 </div>
                                 <!--end::Payment address-->
                                 <!--begin::Shipping address-->

@@ -35,6 +35,7 @@ class OrderWaybillController extends Controller
 
             $parcelId = $shipmentResponse['parcels'][0]['id'];
             $order->tracking = $parcelId;
+            // dd($shipmentResponse);
             // $order->delivery_price = 0;
             // if (!$order->free_delivery) {
             //     $order->delivery_price = $shipmentResponse['price']['total'];

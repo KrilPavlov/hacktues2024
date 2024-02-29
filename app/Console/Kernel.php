@@ -27,7 +27,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('export:facebook')->daily();
         $schedule->command('sync:gensoft')->everyTwoHours();
         $schedule->command('generate:sitemap')->daily();
-//        $schedule->command('sync:deliveries')->daily();
+        //        $schedule->command('sync:deliveries')->daily();
         $schedule->command('generate:sitemap-items-images')->dailyAt('01:00');
         $schedule->command('generate:products-export-xml')->dailyAt('02:00');
         $schedule->command('generate:products-export-b2b-xml')->dailyAt('03:00');
@@ -35,6 +35,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('generate:products-export-b2b-xml --warehouse=9')->dailyAt('05:00');
         $schedule->command('generate:products-export-b2b-xml --warehouse=3')->dailyAt('06:00');
         $schedule->command('queue:work --tries=3 --stop-when-empty --timeout=200')->everyMinute()->withoutOverlapping();
+        $schedule->command('orders:check-delivery')->hourly();
     }
 
     /**
@@ -44,7 +45,7 @@ class Kernel extends ConsoleKernel
      */
     protected function commands()
     {
-        $this->load(__DIR__.'/Commands');
+        $this->load(__DIR__ . '/Commands');
 
         require base_path('routes/console.php');
     }

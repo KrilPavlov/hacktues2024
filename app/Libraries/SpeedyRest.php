@@ -156,4 +156,16 @@ class SpeedyRest
         $response = Http::post($this->base_url . '/shipment/cancel', $destroyRequest);
         return $response->json();
     }
+
+    public function getTracking($tracking_number)
+    {
+        $url = $this->base_url . '/track';
+        $response = Http::post($url, [
+            'userName' => $this->user,
+            'password' => $this->pass,
+            'parcels' => [["id" => $tracking_number]],
+            // "lastOperationOnly" => true
+        ]);
+        return $response->json();
+    }
 }

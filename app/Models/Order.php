@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Libraries\Econt;
+use App\Libraries\SpeedyRest;
 use App\Traits\Settings;
 use PDF;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,6 +12,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
+use DateTime;
 
 class Order extends Model
 {
@@ -566,5 +569,70 @@ class Order extends Model
     public function canEdit()
     {
         return $this->locked_to === null || $this->locked_to->isPast() || (!$this->locked_to->isPast() && $this->locked_by == Auth::id());
+    }
+
+    public function getTracking()
+    {
+        $courier = $this->getCourierName();
+        $tracking = null;
+        if ($courier == 'speedy') {
+            $speedy = new SpeedyRest;
+            $tracking = $speedy->getTracking($this->tracking)['parcels']; //[0]['operations'];
+            if ($tracking && isset($tracking[0]['operations']['operationCode'])) {
+                $tracking = collect($tracking[0]['operations'])->map(function ($track) {
+                    // dd($track);
+                    $time = new DateTime($track['dateTime']);
+                    $time = $time->format('d.m.Y H:i');
+                    return [
+                        'time' => $time,
+                        'location' => $track['place'] ?? $track['comment'] ?? null,
+                        'description' => $track['description']
+                    ];
+                });
+            } else {
+                $tracking['error'] = 'Възникна грешка при проследяването!';
+            }
+        } else if ($courier == 'econt') {
+            $econt = new Econt;
+            $tracking = $econt->getTracking($this->tracking)['shipmentStatuses'][0];
+            if ($tracking['status']) {
+                $tracking = collect($tracking['status']['trackingEvents'])->map(function ($track) {
+                    $timeInSeconds = $track['time'] / 1000;
+                    $dateTime = (new DateTime())->setTimestamp($timeInSeconds);
+                    $time = $dateTime->format('d.m.Y H:i');
+                    return [
+                        'time' => $time,
+                        'location' => $track['cityName'],
+                        'description' => ($track['destinationType'] == 'client') ? 'Доставена' : $track['destinationDetails']
+                    ];
+                });
+            } else {
+                $tracking['error'] = $tracking['error']['message'];
+            }
+        }
+        return $tracking ?? "Възникна грешка при проследяването!";
+    }
+
+    // It use Speedy and Econt delivery status to tell if the product was delivered
+    public function isDeliveredByCourierStatus()
+    {
+        $courier = $this->getCourierName();
+        $delivered = false;
+        if ($courier) {
+            if ($courier == 'speedy') {
+                $speedy = new SpeedyRest;
+                $tracking = $speedy->getTracking($this->tracking)['parcels']; //[0]['operations'];
+                if ($tracking && isset($tracking[0]['operations']['operationCode']) && end($tracking[0]['operations'])['operationCode'] == -14) {
+                    $delivered = true;
+                }
+            } else if ($courier == 'econt') {
+                $econt = new Econt;
+                $tracking = $econt->getTracking($this->tracking)['shipmentStatuses'][0];
+                if ($tracking['status'] && $tracking['status']['deliveryTime']) {
+                    $delivered = true;
+                }
+            }
+        }
+        return $delivered;
     }
 }
