@@ -166,19 +166,19 @@ class OrderController extends Controller
 
     public function edit(Order $order)
     {
-        if ($order && ($order->status == 2 || $order->status == 10 || $order->tracking)) {
-            switch ($order->status) {
-                case 2:
-                    return redirect()->back()->with('error', 'Поръчката вече е доставена. Не можете да я редактирате.');
-                    break;
-                case 10:
-                    return redirect()->back()->with('error', 'Поръчката вече е изпратена. Не можете да я редактирате.');
-                    break;
-            }
-            if ($order->tracking) {
-                return redirect()->back()->with('error', 'Поръчката вече е изпратена. Не можете да я редактирате.');
-            }
-        }
+        // if ($order && ($order->status == 2 || $order->status == 10 || $order->tracking)) {
+        //     switch ($order->status) {
+        //         case 2:
+        //             return redirect()->back()->with('error', 'Поръчката вече е доставена. Не можете да я редактирате.');
+        //             break;
+        //         case 10:
+        //             return redirect()->back()->with('error', 'Поръчката вече е изпратена. Не можете да я редактирате.');
+        //             break;
+        //     }
+        //     if ($order->tracking) {
+        //         return redirect()->back()->with('error', 'Поръчката вече е изпратена. Не можете да я редактирате.');
+        //     }
+        // }
         if ($order->canEdit()) {
             $states = State::all();
             $quantity = $order->itemsRelation()->count();
@@ -262,9 +262,9 @@ class OrderController extends Controller
         if ($request->delivery_price == 0) {
             return back()->with('error', 'Има грешка при пресмятане на доставката!');
         }
-        if ($order->tracking) {
-            return redirect()->back()->with('error', 'Не можете да редактиране доставка, тъй като вече има създадена товарителница за нея.');
-        }
+        // if ($order->tracking) {
+        //     return redirect()->back()->with('error', 'Не можете да редактиране доставка, тъй като вече има създадена товарителница за нея.');
+        // }
 
         $validatedData = $request->validate(
             [
