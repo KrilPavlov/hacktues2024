@@ -53,11 +53,14 @@
                                     <input class="form-control" id="promo" type="number" name="promo_percent" placeholder="Отстъпка %">
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <button class="btn btn-danger" type="button" id="remove-promo-btn">Премахни промоция</button>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <button class="btn btn-danger" type="button" id="remove-mass-btn">Изтрий продукти</button>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-primary" type="button" id="clone-mass-btn">Клонирай</button>
                             </div>
                         </div>
                         <div class="row mb-4">
@@ -127,6 +130,14 @@
         <form action="{{ route('admin.products-mass.remove') }}" method="POST" id="product-remove-form">
             @csrf
             @method('PUT')
+
+            <div class="product-list">
+
+            </div>
+        </form>
+        <form action="{{ route('admin.products-mass.clone') }}" method="POST" id="product-clone-form">
+            @csrf
+            @method('POST')
 
             <div class="product-list">
 

@@ -119,7 +119,7 @@ class ProductController extends Controller
         $this->deleteStorageImages("dropzone_images");
         $categories = Category::withoutGlobalScopes()->get();
         $manufacturers = Brand::all();
-        $items = Item::all();
+        $items = Item::withGlobalScopes()->all();
         $colors_options = ItemVariationType::where('type', 'color')->get();
         $sizes_options = ItemVariationType::where('type', 'size')->get();
         $statuses = [
@@ -254,9 +254,9 @@ class ProductController extends Controller
     public function getSelectData(Request $request)
     {
         if ($request->has('q') && $request->q) {
-            $items = Item::select('id', 'name')->where('name', 'like', '%' . $request->q . '%')->get();
+            $items = Item::withGlobalScopes()->select('id', 'name')->where('name', 'like', '%' . $request->q . '%')->get();
         } else {
-            $items = Item::select('id', 'name')->get();
+            $items = Item::withGlobalScopes()->select('id', 'name')->get();
         }
         return ItemResource::collection($items);
     }
@@ -402,7 +402,7 @@ class ProductController extends Controller
     public function deleteMedia(ItemMedia $image)
     {
         if ($image->count() != 0) {
-            if (ItemMedia::where('name', $image->image)->count() < 2) {
+            if (ItemMedia::where('image', $image->image)->count() < 2) {
                 $image->deleteImage();
             }
             $image->delete();
@@ -412,7 +412,7 @@ class ProductController extends Controller
     public function deleteMediaB2b(ItemMediaB2b $image)
     {
         if ($image->count() != 0) {
-            if (ItemMediaB2b::where('name', $image->image)->count() < 2) {
+            if (ItemMediaB2b::where('image', $image->image)->count() < 2) {
                 $image->deleteImage();
             }
             $image->delete();
@@ -427,7 +427,7 @@ class ProductController extends Controller
         if ($variation) {
             $item_id = $variation->item;
             $variation->delete();
-            $item = Item::find($item_id);
+            $item = Item::withoutGlobalScopes()->find($item_id);
             if ($item) {
                 $item->quantity = ItemType::where('item', $item->id)->sum('quantity');
                 $item->save();
@@ -525,7 +525,7 @@ class ProductController extends Controller
 
     public function setNote(Request $request, $item_id = null)
     {
-        $item = Item::find($item_id);
+        $item = Item::withGlobalScopes()->find($item_id);
         if ($item) {
             $item->admin_note = $request->admin_note;
             $item->save();

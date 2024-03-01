@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Item;
 use App\Models\Order;
+use App\Services\Admin\ItemService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -80,7 +81,7 @@ class ProductMassUpdateController extends Controller
         $products_ids = $request->products;
         $all_ok = true;
         foreach ($products_ids as $product) {
-            $product = Item::findOrFail($product);
+            $product = Item::withoutGlobalScopes()->findOrFail($product);
             if ($product) {
                $product->delete();
             } else {
@@ -88,5 +89,19 @@ class ProductMassUpdateController extends Controller
             }
         }
         return $all_ok ? redirect()->route('admin.products.index')->with('success', 'Продуктите бяха изтрити.') : redirect()->route('admin.orders.index')->with('success', 'Не всички продукти бяха изтрити.');
+    }
+
+    public function clone(Request $request){
+        if($request->products){
+            foreach($request->products as $item){
+                $item = Item::withoutGlobalScopes()->find($item);
+                if($item){
+                    $itemService = new ItemService();
+                    $item_controller = new ProductController($itemService);
+                    $item_controller->clone($item);
+                }
+            }
+        }
+        return redirect()->back();
     }
 }
