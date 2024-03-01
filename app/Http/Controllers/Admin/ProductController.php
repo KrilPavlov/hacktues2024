@@ -200,6 +200,18 @@ class ProductController extends Controller
             }
             ItemRelated::where('item', $product->id)->delete();
 
+            $item_media = $product->media;
+            if($item_media){
+                foreach($item_media as $image){
+                    $this->deleteMedia($image);
+                }
+            }
+            $item_b2b_media = $product->mediaB2b;
+            if($item_b2b_media){
+                foreach($item_b2b_media as $image){
+                    $this->deleteMediaB2b($image);
+                }
+            }
             $product->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтри продукта.']);
         }
