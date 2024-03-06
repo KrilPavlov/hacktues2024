@@ -119,7 +119,7 @@ class ProductController extends Controller
         $this->deleteStorageImages("dropzone_images");
         $categories = Category::withoutGlobalScopes()->get();
         $manufacturers = Brand::all();
-        $items = Item::withGlobalScopes()->all();
+        $items = Item::all();
         $colors_options = ItemVariationType::where('type', 'color')->get();
         $sizes_options = ItemVariationType::where('type', 'size')->get();
         $statuses = [
@@ -266,9 +266,9 @@ class ProductController extends Controller
     public function getSelectData(Request $request)
     {
         if ($request->has('q') && $request->q) {
-            $items = Item::withGlobalScopes()->select('id', 'name')->where('name', 'like', '%' . $request->q . '%')->get();
+            $items = Item::select('id', 'name')->where('name', 'like', '%' . $request->q . '%')->get();
         } else {
-            $items = Item::withGlobalScopes()->select('id', 'name')->get();
+            $items = Item::select('id', 'name')->get();
         }
         return ItemResource::collection($items);
     }
@@ -537,7 +537,7 @@ class ProductController extends Controller
 
     public function setNote(Request $request, $item_id = null)
     {
-        $item = Item::withGlobalScopes()->find($item_id);
+        $item = Item::find($item_id);
         if ($item) {
             $item->admin_note = $request->admin_note;
             $item->save();
