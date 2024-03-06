@@ -83,7 +83,7 @@ class ProductController extends Controller
                 $route = route('admin.products.update-price', $item->id);
                 $class = 'price-input';
                 $warehouse[] = "Склад 1";
-                $warehouse[] = unserialize($item->warehouse)["СКЛАД 9  СОФИЯ"] ?? 0;
+                $warehouse[] = unserialize($item->warehouse)["СКЛАД 1"] ?? 0;
                 return view('components.admin.datatables.input', compact("value", "route", "class", "warehouse"));
             })->addColumn('promo_price', function (Item $item) {
                 $value = $item->promo;
@@ -97,7 +97,7 @@ class ProductController extends Controller
                 $route = route('admin.products.update-quantity', $item->id);
                 $class = 'quantity-input';
                 $warehouse[] = "Магазин Д-град";
-                $warehouse[] = unserialize($item->warehouse)["СКЛАД 1"] ?? 0;
+                $warehouse[] =  0;
                 return view('components.admin.datatables.input', compact("value", "route", "class", "warehouse"));
             })->addColumn('actions', function (Item $item) {
                 $deleteRoute = route('admin.products.destroy', $item);
