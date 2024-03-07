@@ -590,6 +590,7 @@
                                                 <input type="text" class="form-control mw-100 w-150px" name="color_id[]" value="{{$color->name}}" />
                                                 <input type="number" step='1' class="form-control mw-100 w-150px" name="color_quantity[]" placeholder="Количество" value="{{$color->quantity}}" />
                                                 <input type="number" step='0.01' class="form-control mw-100 w-150px" name="color_price[]" placeholder="Оскъпяване (лв.)" value="{{$color->price}}" />
+                                                <input type="number" step='1' class="form-control mw-100 w-100px" name="color_sort[]" value="{{$color->sort}}"><br><br>
                                                 <input type="color" id="favcolor" name="color_code[]" value="{{$color->value}}"><br><br>
                                                 <button type="button" data-delete="{{route('admin.products.variations_delete', $color)}}" class="btn btn-sm btn-icon btn-light-danger"><!--begin::Svg Icon | path: icons/duotune/arrows/arr088.svg--><span class="svg-icon svg-icon-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                                             <rect opacity="0.5" x="7.05025" y="15.5356" width="12" height="2" rx="1" transform="rotate(-45 7.05025 15.5356)" fill="black" />
@@ -659,6 +660,8 @@
                                         <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" value="{{$size->name}}" />
                                         <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" value="{{$size->quantity}}" />
                                         <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" value="{{$size->price}}" />
+                                        <input type="number" step='1' class="form-control mw-50 w-100px" name="size_sort[]" placeholder="Сортиране" value="{{$size->sort}}"/>
+
                                         <div class="col">
                                             <label for="size_filter[]" class="form-label">Само филтър</label>
                                             <select class="form-select-sm" aria-label="Select example" name="size_filter[]">
@@ -678,6 +681,7 @@
                                             <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" />
                                             <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" />
                                             <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" />
+                                            <input type="number" step='1' class="form-control mw-50 w-100px" name="size_sort[]" placeholder="Сортиране" />
                                             <div class="col">
                                                 <label for="size_filter[]" class="form-label">Само филтър</label>
                                                 <select class="form-select-sm" aria-label="Select example" name="size_filter[]">
@@ -720,6 +724,8 @@
                                         <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" value="{{$variation->quantity}}" />
                                         <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)  " value="{{$variation->price}}" />
                                         <input type="text" class="form-control mw-100 w-150px" name="custom_value[]" placeholder="Разновидност" value="{{$variation->value}}" />
+                                        <input type="number" step="1" class="form-control mw-100 w-100px" name="custom_sort[]" value="{{$variation->sort}}" placeholder="Сортиране" />
+
                                         <label for="custom_filter[]" class="form-label">Само филтър</label>
 
                                         <div class="col">
@@ -741,6 +747,7 @@
                                             <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" />
                                             <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)  " />
                                             <input type="text" class="form-control mw-100 w-150px" name="custom_value[]" placeholder="Тип разновидност" />
+                                            <input type="number" step="1" class="form-control mw-100 w-100px" name="custom_sort[]" placeholder="Сортиране" />
                                             <div class="col">
                                                 <label for="custom_filter[]" class="form-label">Само филтър</label>
                                                 <select class="form-select-sm" aria-label="Select example" name="custom_filter[]">
@@ -1194,6 +1201,15 @@
             priceInput.setAttribute('name', 'color_price[]');
             priceInput.setAttribute('placeholder', 'Оскъпяване (лв.)');
             colorContainer.appendChild(priceInput);
+
+            // Create sort input
+            var sortInput = document.createElement('input');
+            sortInput.type = 'number';
+            sortInput.step = '1';
+            sortInput.className = 'form-control mw-100 w-150px';
+            sortInput.setAttribute('name', 'color_sort[]');
+            sortInput.setAttribute('placeholder', 'Сортиране');
+            colorContainer.appendChild(sortInput);
 
             // Create color input
             var colorInput = document.createElement('input');

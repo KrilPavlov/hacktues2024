@@ -314,6 +314,7 @@ class ItemService
                         $new_color->price = $data['color_price'][$i] ?? 0;
                         $new_color->quantity = $data['color_quantity'][$i] ?? 1;
                         $new_color->value = $data['color_code'][$i];
+                        $new_color->sort = $data['color_sort'][$i];
                         $new_color->type_id = $color->id;
                         $new_color->save();
                     }
@@ -341,6 +342,7 @@ class ItemService
                     $new_size->price = $data['size_price'][$i] ?? 0;
                     $new_size->quantity = $data['size_quantity'][$i] ?? 0;
                     $new_size->value = 'Размер';
+                    $new_size->sort = $data['size_sort'][$i] ?? 0;
                     $new_size->is_filter_only = $data['size_filter'][$i] ?? 0;
                     $new_size->type_id = 0;
                     $new_size->save();
@@ -368,6 +370,7 @@ class ItemService
                     $custom->price = $data['custom_price'][$i] ?? 0;
                     $custom->quantity = $data['custom_quantity'][$i] ?? 0;
                     $custom->value = $data['custom_value'][$i];
+                    $custom->sort = $data['custom_sort'][$i];
                     $custom->is_filter_only = $data['custom_filter'][$i] ?? 0;
                     $custom->type_id = 0;
                     $custom->save();

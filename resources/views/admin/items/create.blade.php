@@ -622,6 +622,7 @@
                                             <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" />
                                             <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" />
                                             <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" />
+                                            <input type="number" step='1' class="form-control mw-50 w-100px" name="size_sort[]" placeholder="Сортиране" />
                                             <div class="col">
                                                 <label for="size_filter[]" class="form-label">Само филтър</label>
                                                 <select class="form-select-sm" aria-label="Select example" name="size_filter[]">
@@ -664,6 +665,7 @@
                                             <input type="number" step='1' class="form-control mw-100 w-150px" name="custom_quantity[]" placeholder="Количество" />
                                             <input type="number" step='0.01' class="form-control mw-100 w-150px" name="custom_price[]" placeholder="Оскъпяване (лв.)" />
                                             <input type="text" class="form-control mw-100 w-150px" name="custom_value[]" placeholder="Тип разновидност" />
+                                            <input type="number" step="1" class="form-control mw-100 w-100px" name="custom_sort[]" placeholder="Сортиране" />
 
                                             <div class="col">
                                                 <label for="custom_filter[]" class="form-label">Само филтър</label>
@@ -1081,6 +1083,15 @@
             priceInput.setAttribute('name', 'color_price[]');
             priceInput.setAttribute('placeholder', 'Оскъпяване (лв.)');
             colorContainer.appendChild(priceInput);
+
+            // Create sort input
+            var sortInput = document.createElement('input');
+            sortInput.type = 'number';
+            sortInput.step = '1';
+            sortInput.className = 'form-control mw-100 w-150px';
+            sortInput.setAttribute('name', 'color_sort[]');
+            sortInput.setAttribute('placeholder', 'Сортиране');
+            colorContainer.appendChild(sortInput);
 
             // Create color input
             var colorInput = document.createElement('input');
