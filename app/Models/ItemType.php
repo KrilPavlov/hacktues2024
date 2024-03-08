@@ -22,6 +22,7 @@ class ItemType extends Model
                 ->where('item', $item_id)
                 ->where('class', 1)
                 ->where('value', $this->value)
+                ->where('quantity', '>', 0)
                 ->orderBy('sort')
                 ->groupBy('name', 'id', 'price', 'quantity')
                 ->get();
@@ -30,6 +31,7 @@ class ItemType extends Model
         return DB::table($this->table)
             ->where('item', $item_id)
             ->where('class', '!=',1)
+            ->where('quantity', '>', 0)
             ->where('value', $this->value)
             ->orderBy('sort')
             ->groupBy('name', 'id', 'price', 'quantity')
