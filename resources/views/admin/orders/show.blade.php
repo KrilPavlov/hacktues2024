@@ -277,7 +277,7 @@
                     <!--end::Customer details-->
                     <!--begin::Documents-->
                     @if($order->getInvData())
-                    <div class="card card-flush py-4 flex-row-fluid">
+                    <div class="card card-flush py-4 flex-row-fluid "  style="background-color: #DFF5FF;">
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
@@ -419,7 +419,7 @@
                                 </div>
                                 <!--end::Payment address-->
                                 <!--begin::Shipping address-->
-                                <div class="card card-flush py-4 flex-row-fluid overflow-hidden" style="max-width: 50%;">
+                                <div class="card card-flush py-4 flex-row-fluid overflow-hidden" style="max-width: 50%; {{$order->message ? 'background-color: #F7DED0;' : ''}}">
                                     <div class="card-header">
                                         <div class="card-title">
                                             <h2>Бележки на клиент</h2>
@@ -430,7 +430,7 @@
                                     <div class="card-body pt-0">{{$order->message}} </div>
                                     <!--end::Card body-->
                                 </div>
-                                <div class="card card-flush py-4 flex-row-fluid overflow-hidden" style="max-width: 50%;">
+                                <div class="card card-flush py-4 flex-row-fluid overflow-hidden" style="max-width: 50%; {{$order->admin_note ? 'background-color: #C5EBAA;' : ''}}">
                                     <div class="card-header">
                                         <div class="card-title">
                                             <h2>Бележки на админ</h2>
