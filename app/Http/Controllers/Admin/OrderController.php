@@ -469,7 +469,7 @@ class OrderController extends Controller
                 ->addColumn('item', function ($item) {
                     $result = '<p>' . $item->itemAdminRelation()->name . '</p> ';
                     if ($item->type) {
-                        $item_types = ItemType::whereIn('id', unserialize($item->type))->get();
+                        $item_types = $item->getOrderedItemTypes();
                         foreach ($item_types as $item_type) {
                             $result .= '<div class="text-muted fs-7">' . ($item_type->class == 1 ? 'Цвят' : $item_type->value) . ': ' . $item_type->name . '</div>';
                         }

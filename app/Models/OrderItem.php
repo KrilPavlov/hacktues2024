@@ -23,6 +23,10 @@ class OrderItem extends Model
     {
         return $this->belongsTo(Item::class, 'item');
     }
+
+    public function getOrderedItemTypes(){
+        return ItemType::whereIn('id', unserialize($this->type))->get();
+    }
     public function itemAdminRelation()
     {
         return Item::withoutGlobalScopes()->findOrFail($this->item);

@@ -496,7 +496,7 @@
                                                                 </div>
                                                                 @if($item->itemAdminRelation()->itemTypes)
                                                                 <div class="ms-5">
-                                                                    @foreach($item->itemAdminRelation()->itemTypes as $item_type)
+                                                                    @foreach($item->getOrderedItemTypes() as $item_type)
                                                                     <div class="text-danger fs-7"> {{$item_type->class == 1 ? 'Цвят' : $item_type->value}} : {{$item_type->name}} </div>
                                                                     @endforeach
                                                                 </div>
