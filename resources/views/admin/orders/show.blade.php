@@ -494,7 +494,7 @@
                                                                     <a href="{{route('items.show', $item->itemAdminRelation()->url)}}" class="fw-bolder text-dark text-hover-primary">{{$item->getItemName()}}</a>
                                                                     <div class="fs-7 text-danger">Категория: {{$item->itemAdminRelation()->getCategoryNames()}}</div>
                                                                 </div>
-                                                                @if($item->itemAdminRelation()->itemTypes)
+                                                                @if($item->getOrderedItemTypes())
                                                                 <div class="ms-5">
                                                                     @foreach($item->getOrderedItemTypes() as $item_type)
                                                                     <div class="text-danger fs-7"> {{$item_type->class == 1 ? 'Цвят' : $item_type->value}} : {{$item_type->name}} </div>

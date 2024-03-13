@@ -25,7 +25,10 @@ class OrderItem extends Model
     }
 
     public function getOrderedItemTypes(){
-        return ItemType::whereIn('id', unserialize($this->type))->get();
+        if($this->type){
+            return ItemType::whereIn('id', unserialize($this->type))->get();
+        }
+        return null;
     }
     public function itemAdminRelation()
     {
