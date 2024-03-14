@@ -277,7 +277,7 @@
                     <!--end::Customer details-->
                     <!--begin::Documents-->
                     @if($order->getInvData())
-                    <div class="card card-flush py-4 flex-row-fluid "  style="background-color: #DFF5FF;">
+                    <div class="card card-flush py-4 flex-row-fluid " style="background-color: #DFF5FF;">
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
@@ -346,7 +346,7 @@
                                                     <!--end::Svg Icon-->Адрес:
                                                 </div>
                                             </td>
-                                            <td class="fw-bolder text-end">{{$order->getInvData()->city}}, {{$order->getInvData()->zip}} , {{$order->getInvData()->address}}</td>
+                                            <td class="fw-bolder text-end">{{$order->getInvData()->city}}, @if($order->getInvData()->zip){{$order->getInvData()->zip}} , @endif {{$order->getInvData()->address}}</td>
                                         </tr>
                                         <!--end::Rewards-->
                                     </tbody>

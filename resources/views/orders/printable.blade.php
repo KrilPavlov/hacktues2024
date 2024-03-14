@@ -73,6 +73,25 @@
                                             <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:14px; padding:10px; margin:0px;">Плащане при доставка
                                                 @endswitch
                     </tr>
+                    @if($order->getInvData())
+                    <tr>
+                        <table width="100%" border="0" cellspacing="0" cellpadding="20px">
+                            <tr> <strong><span style="background-color: #858585; color: #FFFFFF; ">Данни за фактура: </span></strong></tr>
+                            <tr><span style="font-size:14px;"><b>Фирма: </b>{{$order->getInvData()->company}}</span></tr>
+
+                            @if($order->orderUser->phone)
+                            <tr>
+                                <span style="font-size:14px;"><b>Булстат: </b>{{ $order->getInvData()->vat }} </span>
+                            </tr>
+                            @endif
+                            @if($order->orderUser->email)
+                            <tr>
+                                <span style="font-size:14px;"><b>Адрес: </b>{{$order->getInvData()->city}}, @if($order->getInvData()->zip){{$order->getInvData()->zip}} , @endif {{$order->getInvData()->address}} </span>
+                            </tr>
+                            @endif
+                        </table>
+                    </tr>
+                    @endif
                 </table>
             </td>
         </tr><br>
