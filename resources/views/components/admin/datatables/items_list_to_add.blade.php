@@ -5,29 +5,54 @@
         <span class="symbol-label" style="background-image:url({{$addItem->getImagePath('Small')}});"></span>
     </a>
     <!--end::Thumbnail-->
-    <div class="ms-5">
-        <!--begin::Title-->
+    <div class="row d-flex">
         <a href="{{route('admin.products.edit', $addItem)}}" class="text-gray-800 text-hover-primary fs-5 fw-bolder">{{$addItem->name}}</a>
-        <!--end::Title-->
-        <!--begin::Price-->
-        <div class="fw-bold fs-7">Цена:
-            <span data-kt-ecommerce-edit-order-filter="price">{{$addItem->getFinalPrice()}} лв.</span>
-        </div>
-        <!--end::Price-->
-        <!--begin::SKU-->
-        <div class="text-danger fs-7">Артикул номер: {{$addItem->code}}</div>
-        @if(isset($visibility))
-        <div class="text-danger fs-7">Видимост: {{$visibility}}</div>
-        @endif
-        @if(isset($options_arr) && count($options_arr) > 0)
-        @foreach($options_arr as $option)
-        <div class="text-danger fs-7">{{(strstr($option->value, '#') ? "Цвят" : $option->value)}}: {{$option->name}}</div>
-        @endforeach
-        @endif
-        <a href="{{route('items.show', $addItem)}}" target="blank" class="text-danger fs-7">Виж продукта ТУК
+        <table class="table table-striped gy-7 gs-5 mt-0">
+            <tbody>
+                <tr>
+                    <td>
+                        <!--begin::Title-->
+                        <div class="col">
+                            <div class="fw-bold fs-7">Цена:
+                                <span data-kt-ecommerce-edit-order-filter="price">{{$addItem->getFinalPrice()}} лв.</span>
+                            </div>
+                            <!--end::Price-->
+                            <!--begin::SKU-->
+                            <div class="text-danger fs-7">Артикул номер: {{$addItem->code}}</div>
+                            @if(isset($visibility))
+                            <div class="text-danger fs-7">Видимост: {{$visibility}}</div>
+                            @endif
+                            @if(isset($options_arr) && count($options_arr) > 0)
+                            @foreach($options_arr as $option)
+                            <div class="text-danger fs-7">{{(strstr($option->value, '#') ? "Цвят" : $option->value)}}: {{$option->name}}</div>
+                            @endforeach
+                            @endif
+                            <a href="{{route('items.show', $addItem)}}" target="blank" class="text-danger fs-7">Виж продукта ТУК
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="col">
+                            @if(isset($warehouse))
+
+                            <div class="fw-bold fs-7">{{$warehouse[0]}}
+                                <span data-kt-ecommerce-edit-order-filter="price">{{$warehouse[1]}}</span>
+                            </div>
+
+                            <div class="fw-bold fs-7">{{$warehouse[2]}}
+                                <span data-kt-ecommerce-edit-order-filter="price">{{$warehouse[3]}}</span>
+                            </div>
+
+                            <div class="fw-bold fs-7">{{$warehouse[4]}}
+                                <span data-kt-ecommerce-edit-order-filter="price">{{$warehouse[5]}}</span>
+                            </div>
+                            @endif
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
     </div>
-    <!--end::SKU-->
-</div>
 </div>
 @endif
 

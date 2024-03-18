@@ -73,7 +73,17 @@ class ProductController extends Controller
             })->editColumn('name', function (Item $item) {
                 $addItem = $item;
                 $visibility = $item->getVisibilityName();
-                return view('components.admin.datatables.items_list_to_add', compact('addItem', 'visibility'));
+
+                $warehouse[] = "Склад Д-град";
+                $warehouse[] = unserialize($item->warehouse)["СКЛАД 1"] ?? 0;
+
+                $warehouse[] = "Склад Пловдив";
+                $warehouse[] = unserialize($item->warehouse)["СКЛАД ПЛОВДИВ"] ?? 0;
+
+                $warehouse[] = "Магазин Д-град";
+                $warehouse[] =  unserialize($item->warehouse)["СКЛАД 10 МАГАЗИН"] ?? 0;
+
+                return view('components.admin.datatables.items_list_to_add', compact('addItem', 'visibility', 'warehouse'));
             })->editColumn('promo', function (Item $item) {
                 return $item->promo ? $item->getPromoPercent() . '%' : '0 %';
             })->editColumn('manufacturer', function (Item $item) {
@@ -82,23 +92,20 @@ class ProductController extends Controller
                 $value = $item->price;
                 $route = route('admin.products.update-price', $item->id);
                 $class = 'price-input';
-                $warehouse[] = "Склад 1";
-                $warehouse[] = unserialize($item->warehouse)["СКЛАД 1"] ?? 0;
-                return view('components.admin.datatables.input', compact("value", "route", "class", "warehouse"));
+                
+                return view('components.admin.datatables.input', compact("value", "route", "class"));
             })->addColumn('promo_price', function (Item $item) {
                 $value = $item->promo;
                 $route = route('admin.products.update-promo', $item->id);
                 $class = 'promo-input';
-                $warehouse[] = "Склад Пловдив";
-                $warehouse[] = unserialize($item->warehouse)["СКЛАД ПЛОВДИВ"] ?? 0;
-                return view('components.admin.datatables.input', compact("value", "route", "class", "warehouse"));
+                
+                return view('components.admin.datatables.input', compact("value", "route", "class"));
             })->editColumn('quantity', function (Item $item) {
                 $value = $item->quantity;
                 $route = route('admin.products.update-quantity', $item->id);
                 $class = 'quantity-input';
-                $warehouse[] = "Магазин Д-град";
-                $warehouse[] =  unserialize($item->warehouse)["СКЛАД 10 МАГАЗИН"] ?? 0;
-                return view('components.admin.datatables.input', compact("value", "route", "class", "warehouse"));
+                
+                return view('components.admin.datatables.input', compact("value", "route", "class"));
             })->addColumn('actions', function (Item $item) {
                 $deleteRoute = route('admin.products.destroy', $item);
                 $editRoute = route('admin.products.edit', $item);
