@@ -74,13 +74,13 @@ class ProductController extends Controller
                 $addItem = $item;
                 $visibility = $item->getVisibilityName();
 
-                $warehouse[] = "Склад Д-град";
+                $warehouse[] = "Склад Д-град : ";
                 $warehouse[] = unserialize($item->warehouse)["СКЛАД 1"] ?? 0;
 
-                $warehouse[] = "Склад Пловдив";
+                $warehouse[] = "Склад Пловдив : ";
                 $warehouse[] = unserialize($item->warehouse)["СКЛАД ПЛОВДИВ"] ?? 0;
 
-                $warehouse[] = "Магазин Д-град";
+                $warehouse[] = "Магазин Д-град: ";
                 $warehouse[] =  unserialize($item->warehouse)["СКЛАД 10 МАГАЗИН"] ?? 0;
 
                 return view('components.admin.datatables.items_list_to_add', compact('addItem', 'visibility', 'warehouse'));

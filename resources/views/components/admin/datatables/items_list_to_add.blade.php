@@ -36,15 +36,15 @@
                             @if(isset($warehouse))
 
                             <div class="fw-bold fs-7">{{$warehouse[0]}}
-                                <span data-kt-ecommerce-edit-order-filter="price">{{$warehouse[1]}}</span>
+                                <span data-kt-ecommerce-edit-order-filter="price"><b>{{$warehouse[1]}}</b></span>
                             </div>
 
                             <div class="fw-bold fs-7">{{$warehouse[2]}}
-                                <span data-kt-ecommerce-edit-order-filter="price">{{$warehouse[3]}}</span>
+                                <span data-kt-ecommerce-edit-order-filter="price"><b>{{$warehouse[3]}}</b></span>
                             </div>
 
                             <div class="fw-bold fs-7">{{$warehouse[4]}}
-                                <span data-kt-ecommerce-edit-order-filter="price">{{$warehouse[5]}}</span>
+                                <span data-kt-ecommerce-edit-order-filter="price"><b>{{$warehouse[5]}}</b></span>
                             </div>
                             @endif
                         </div>
