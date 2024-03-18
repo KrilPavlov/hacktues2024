@@ -97,7 +97,7 @@ class ProductController extends Controller
                 $route = route('admin.products.update-quantity', $item->id);
                 $class = 'quantity-input';
                 $warehouse[] = "Магазин Д-град";
-                $warehouse[] =  0;
+                $warehouse[] =  unserialize($item->warehouse)["СКЛАД 10 МАГАЗИН"] ?? 0;
                 return view('components.admin.datatables.input', compact("value", "route", "class", "warehouse"));
             })->addColumn('actions', function (Item $item) {
                 $deleteRoute = route('admin.products.destroy', $item);
