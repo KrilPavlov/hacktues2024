@@ -47,7 +47,7 @@ class AdminUserController extends Controller
         $admin_user->email = $request->email;
         $admin_user->phone = $request->phone;
         if ($request->password) {
-            $admin_user->password = bcrypt($request->password);
+            $admin_user->password = md5($request->email . md5($request->password));
         }
 
         $admin_user->admin = 0;
@@ -93,7 +93,7 @@ class AdminUserController extends Controller
             $admin_user->email = $request->email;
             $admin_user->phone = $request->phone;
             if ($request->password) {
-                $admin_user->password = bcrypt($request->password);
+                $admin_user->password = md5($request->email . md5($request->password));
             }
 
             if (!isset($request->isAdmin)) {
@@ -145,7 +145,7 @@ class AdminUserController extends Controller
                 $editRoute = route('admin.admins.edit', $admin);
                 // $deleteRoute = route('admin.admins.destroy', $admin);
                 $rowId = 'admin-' . $admin->id;
-                return view('components.admin.datatables.actions', compact("editRoute", "deleteRoute", "rowId"));
+                return view('components.admin.datatables.actions', compact("editRoute", "rowId"));
             })
             ->rawColumns(['action'])
             ->make(true);
