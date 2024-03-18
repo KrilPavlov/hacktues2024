@@ -96,6 +96,12 @@
                     <span class="ms-2 badge badge-danger">{{$new_fast_orders_count}}</span>
                     @endif
                     @endcomponent
+                </div>
+                <div class="d-flex align-items-center position-relative">
+
+                    @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/general/gen049.svg', 'svg-icon svg-icon-2x'), 'route' => route('admin.admins.index'), 'active' => request()->is('admin/admins*')])
+                    Админи и модератори
+                    @endcomponent
 
                 </div>
                 <div class="menu-item">
