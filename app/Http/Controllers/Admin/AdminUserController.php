@@ -53,8 +53,10 @@ class AdminUserController extends Controller
         $admin_user->admin = 0;
         if (isset($request->isAdmin)) {
             $admin_user->admin = 1;
+            $admin_user->setRole('admin');
         }
         $admin_user->save();
+        $this->setPermissions($request, $admin_user);
         return redirect()->route('admin.admins.index')->with('success', 'Промените бяха запазени.');
     }
 
@@ -86,6 +88,7 @@ class AdminUserController extends Controller
      */
     public function update(AdminUserRequest $request, $admin)
     {
+
         $admin_user = User::find($admin);
         if ($admin_user) {
             $admin_user->name = $request->name;
@@ -98,15 +101,17 @@ class AdminUserController extends Controller
 
             if (!isset($request->isAdmin)) {
                 if ($admin_user->roles->count()) {
-                    $admin_user->detach(1);
+                    $admin_user->roles()->detach(1);
                 }
-                if ($admin_user->admin) {
-                    $admin_user->admin = 0;
-                }
+                $admin_user->admin = 0;
             } else {
                 $admin_user->admin = 1;
+                $admin_user->save();
+                $admin_user->setRole('admin');
             }
+
             $admin_user->save();
+            $this->setPermissions($request, $admin_user);
             return redirect()->route('admin.admins.index')->with('success', 'Промените бяха запазени.');
         }
         return redirect()->route('admin.admins.index')->with('error', 'Потребителят не е открит!');
@@ -117,9 +122,15 @@ class AdminUserController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function destroy()
+    public function destroy(User $admin)
     {
-        //
+        if ($admin) {
+            $admin->permissions()->detach();
+            $admin->roles()->detach();
+            $admin->delete();
+            return response()->json(['success' => true, 'message' => "Потребителят беше изтрит."]);
+        }
+        return response()->json(['success' => false, 'message' => "Потребителят не е открит."]);
     }
 
     public function getDatatable(Request $request)
@@ -143,11 +154,19 @@ class AdminUserController extends Controller
             })
             ->addColumn('action', function ($admin) {
                 $editRoute = route('admin.admins.edit', $admin);
-                // $deleteRoute = route('admin.admins.destroy', $admin);
+                $deleteRoute = route('admin.admins.destroy', $admin);
                 $rowId = 'admin-' . $admin->id;
-                return view('components.admin.datatables.actions', compact("editRoute", "rowId"));
+                return view('components.admin.datatables.actions', compact("editRoute", "rowId", "deleteRoute"));
             })
             ->rawColumns(['action'])
             ->make(true);
+    }
+
+    public function setPermissions($request, $user)
+    {
+        $user->permissions()->detach();
+        foreach ($request->permissions as $permission) {
+            $user->setPermission($permission);
+        }
     }
 }

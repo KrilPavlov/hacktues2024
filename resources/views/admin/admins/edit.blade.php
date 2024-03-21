@@ -49,7 +49,7 @@
 
 
             </div>
-            <div class="row">
+            <div class="row mb-5">
                 <div class="col-md-6">
                     <div class="form-group mb-2">
                         <label for="password" class="col-form-label">Парола</label>
@@ -66,10 +66,34 @@
                 </div>
             </div>
             <div class="row mb-5">
-                <div class="form-check form-check-custom form-check-solid">
+                <div class="form-check form-check-custom form-check-solid mb-5 col">
                     <input class="form-check-input" type="checkbox" value="{{true}}" name="isAdmin" id="flexCheckDefault" @if($user->hasRole('admin')) checked="checked" @endif/>
                     <label class="form-check-label" for="flexCheckDefault">
                         Админ
+                    </label>
+                </div>
+                <div class="form-check form-check-custom form-check-solid mb-5 col">
+                    <input class="form-check-input" type="checkbox" value="shop" name="permissions[]" id="shop_permission" @if($user->hasPermission('shop')) checked="checked" @endif/>
+                    <label class="form-check-label" for="shop_permission">
+                        Магазин
+                    </label>
+                </div>
+                <div class="form-check form-check-custom form-check-solid mb-5 col">
+                    <input class="form-check-input" type="checkbox" value="marketing" name="permissions[]" id="marketing_permission" @if($user->hasPermission('marketing')) checked="checked" @endif/>
+                    <label class="form-check-label" for="marketing_permission">
+                        Маркетинг
+                    </label>
+                </div>
+                <div class="form-check form-check-custom form-check-solid mb-5 col">
+                    <input class="form-check-input" type="checkbox" value="content" name="permissions[]" id="content_permission" @if($user->hasPermission('content')) checked="checked" @endif/>
+                    <label class="form-check-label" for="content_permission">
+                        Съдържание
+                    </label>
+                </div>
+                <div class="form-check form-check-custom form-check-solid mb-5 col">
+                    <input class="form-check-input" type="checkbox" value="user" name="permissions[]" id="user_permission" @if($user->hasPermission('user')) checked="checked" @endif/>
+                    <label class="form-check-label" for="user_permission">
+                        Потребители
                     </label>
                 </div>
             </div>

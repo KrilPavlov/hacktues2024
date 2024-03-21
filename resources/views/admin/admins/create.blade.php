@@ -65,10 +65,34 @@
                 </div>
             </div>
             <div class="row mb-5">
-                <div class="form-check form-check-custom form-check-solid">
-                    <input class="form-check-input" type="checkbox" value="{{true}}" name="isAdmin" id="flexCheckDefault" checked="checked" />
+                <div class="form-check form-check-custom form-check-solid mb-5 col">
+                    <input class="form-check-input" type="checkbox" value="{{true}}" name="isAdmin" id="flexCheckDefault"/>
                     <label class="form-check-label" for="flexCheckDefault">
                         Админ
+                    </label>
+                </div>
+                <div class="form-check form-check-custom form-check-solid mb-5 col">
+                    <input class="form-check-input" type="checkbox" value="shop" name="permissions[]" id="shop_permission"/>
+                    <label class="form-check-label" for="shop_permission">
+                        Магазин
+                    </label>
+                </div>
+                <div class="form-check form-check-custom form-check-solid mb-5 col">
+                    <input class="form-check-input" type="checkbox" value="marketing" name="permissions[]" id="marketing_permission" />
+                    <label class="form-check-label" for="marketing_permission">
+                        Маркетинг
+                    </label>
+                </div>
+                <div class="form-check form-check-custom form-check-solid mb-5 col">
+                    <input class="form-check-input" type="checkbox" value="content" name="permissions[]" id="content_permission"/>
+                    <label class="form-check-label" for="content_permission">
+                        Съдържание
+                    </label>
+                </div>
+                <div class="form-check form-check-custom form-check-solid mb-5 col">
+                    <input class="form-check-input" type="checkbox" value="user" name="permissions[]" id="user_permission" />
+                    <label class="form-check-label" for="user_permission">
+                        Потребители
                     </label>
                 </div>
             </div>

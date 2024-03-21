@@ -48,6 +48,10 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Role::class);
     }
+    public function permissions()
+    {
+        return $this->belongsToMany(Permission::class);
+    }
 
     public function orders()
     {
@@ -87,8 +91,32 @@ class User extends Authenticatable
     //To do have to remove $this->admin from here
     public function hasRole($role)
     {
-        return $this->roles->contains('alias', $role) || $this->admin;
+        return $this->roles->contains('alias', $role);
     }
 
-    
+    public function setRole($role){
+        if(!$this->hasRole($role)){
+            $role_id = Role::where('alias', $role)->first()->id;
+            $this->roles()->attach($role_id);
+        }
+    }
+
+    public function hasPermission($permission)
+    {
+        return $this->permissions->contains('alias', $permission);
+    }
+
+    public function setPermission($permission){
+        if(!$this->hasPermission($permission)){
+            $permision_id = Permission::where('alias', $permission)->first()->id;
+            $this->permissions()->attach($permision_id);
+        }
+    }
+
+    public function removePermission($permission){
+        if(!$this->hasPermission($permission)){
+            $permision_id = Permission::where('alias', $permission)->first()->id;
+            $this->permissions()->detach($permision_id);
+        }
+    }
 }

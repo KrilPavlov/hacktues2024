@@ -66,5 +66,9 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'type_session' => \App\Http\Middleware\TypeSession::class,
         'prevent_refresh' => PreventRefresh::class,
+        'user' => \App\Http\Middleware\UserMiddleware::class,
+        'marketing' => \App\Http\Middleware\MarketingMiddleware::class,
+        'content' => \App\Http\Middleware\ContentMiddleware::class,
+        'shop' => \App\Http\Middleware\ShopMiddleware::class,
     ];
 }

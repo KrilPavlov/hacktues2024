@@ -11,6 +11,7 @@ use App\Models\OrderUser;
 use App\Models\User;
 use Carbon\Carbon;
 use DateTime;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use PhpOffice\PhpSpreadsheet\Calculation\TextData\Format;
 use Yajra\DataTables\Contracts\DataTable;

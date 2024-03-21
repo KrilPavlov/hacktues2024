@@ -176,7 +176,7 @@ Route::get('/garage', function () {
 })->name('garage');
 Route::get('/profil/porachki', [ProfileOrderController::class, 'index'])->name('profile.orders');
 Route::get('/profil/porachki/{order}', [ProfileOrderController::class, 'show'])->name('profile.orders.show');
-Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('profile.orders.pdf'); 
+Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('profile.orders.pdf');
 Route::get('/profil/porachki/{order}/stock_bill/', [ProfileOrderController::class, 'downloadStockBill'])->name('profile.orders.stock_bill');
 Route::get('/profil/porachki/{order}/invoice/', [ProfileOrderController::class, 'downloadInvoice'])->name('profile.orders.invoice');
 Route::get('/profil/porachki/{order:id}/edit-request/', [OrderEditRequestController::class, 'store'])->name('profile.order-edits.store');
@@ -250,7 +250,7 @@ Route::get('/tarsene/{query}', [ItemController::class, 'search'])->name('items.s
 Route::get('/tarsene/{query}/stranitsa/{page}', [ItemController::class, 'search'])->name('items.search.page');
 
 Route::post('/orders/fast', [OrderController::class, 'fast'])->name('orders.fast');
-Route::get('/orders/fast/success/{item_id}', [OrderController::class,'success'])->name('orders.fast_success');
+Route::get('/orders/fast/success/{item_id}', [OrderController::class, 'success'])->name('orders.fast_success');
 Route::post('/items/question/{item}', [ItemController::class, 'sendQuestion'])->name('items.send-question');
 
 Route::get('/items-xml', [ItemXmlController::class, 'index']);
@@ -264,104 +264,112 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/change-password', [ChangePasswordController::class, 'editPassword'])->name('edit_password');
     Route::put('/update-password', [ChangePasswordController::class, 'changePassword'])->name('change_password');
 
-    Route::get('products/url', [AdminProductController::class, 'getUrl'])->name('getSlug');
-    Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
-    Route::get('products/seod', [AdminProductController::class, 'generateSeoDescription'])->name('generateSeoDescription');
-    Route::get('categories/seod', [AdminCategoryController::class, 'generateSeoDescription'])->name('generateCategorySeoDescription');
-    Route::put('products/{item:id}/price', [AdminProductController::class, 'updatePrice'])->name('products.update-price');
-    Route::put('products/{item:id}/promo', [AdminProductController::class, 'updatePromo'])->name('products.update-promo');
-    Route::put('products/{item:id}/quantity', [AdminProductController::class, 'updateQuantity'])->name('products.update-quantity');
-    Route::put('/products-mass/update', [AdminProductMassUpdateController::class, 'update'])->name('products-mass.update');
-    Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
-    Route::put('/products-mass/remove', [AdminProductMassUpdateController::class, 'remove'])->name('products-mass.remove');
-    Route::post('/products-mass/clone', [AdminProductMassUpdateController::class, 'clone'])->name('products-mass.clone');
-    Route::post('/products/create/color', [AdminProductController::class, 'storeColor'])->name('store.color');
-    Route::post('/products/media', [DropzoneImageController::class, 'store'])->name('store.dropzone');
-    Route::post('/products/b2b/media', [DropzoneImageController::class, 'storeB2b'])->name('store.dropzone_b2b');
-    Route::delete('/products/media/delete/{image}', [AdminProductController::class, 'deleteMedia'])->name('delete.media');
-    Route::delete('/products/media/b2b/delete/{image}', [AdminProductController::class, 'deleteMediaB2b'])->name('delete.mediaB2b');
-
-    Route::get('/products/getProducts/json', [AdminProductController::class, 'getProducts'])->name("getProducts.json");
-    Route::get('/products/getBrands/json', [AdminProductController::class, 'getBrands'])->name("getBrands.json");
-    Route::get('/products/getModels/json', [AdminProductController::class, 'getModels'])->name("getModels.json");
-    Route::get('/products/getYears/json', [AdminProductController::class, 'getYears'])->name("getYears.json");
-
-    Route::delete('product/variation/delete/{variation}', [AdminProductController::class,'deletevariations'])->name('products.variations_delete');
-    Route::post('products/media-sort/{image}', [AdminProductController::class,'setMediaSort'])->name('setMediaSort');
-    Route::post('products/media-alt/{image}', [AdminProductController::class,'setMediaAlt'])->name('setAlt');
-    Route::post('products/media-b2b-alt/{image}', [AdminProductController::class,'setB2bMediaAlt'])->name('setB2bAlt');
-    Route::post('products/b2b-media-sort/{image}', [AdminProductController::class,'setB2bMediaSort'])->name('setB2bMediaSort');
-    Route::post('products/note/{item_id}', [AdminProductController::class, 'setNote'])->name('product_note');
-    Route::get('products/clone/{product}', [AdminProductController::class, 'clone'])->name('item_clone');
-
-    Route::resource('products', AdminProductController::class);
-
-    Route::resource('categories', AdminCategoryController::class);
-    Route::resource('category_types', AdminCategoryTypeController::class);
-    // Route::delete('orders/cancell/{order}', [AdminOrderController::class, 'cancellOrder'])->name('orders.cancell');
-    Route::delete('orders/remove-item/{item}', [AdminOrderController::class, 'removeItemFromOrder'])->name('orders.remove');
-
-    Route::get('fast_orders/create_fast_order/{fast_order}', [AdminOrderController::class, 'createFromFastOrder'])->name('fast_orders.create');
-    Route::post('fast_orders/admin_note/{order}', [AdminFastOrderController::class, 'storeNote'])->name('fast_orders.admin_note');
-    Route::resource('fast_orders', AdminFastOrderController::class)->except('create');
-    Route::post('orders/add-item/{order}/{item}', [AdminOrderController::class, 'addItemToOrder'])->name('orders.add');
-    Route::get('orders/items/{order_number}', [AdminOrderController::class, 'getJsonOrderItems'])->name('orders.jsonItems');
-    Route::post('orders/item-quantity-update', [AdminOrderController::class, 'quantityUpdate'])->name('orders.item-quantity-update');
-    Route::post('orders/user-edit/', [AdminOrderController::class, 'userEditStore'])->name('orders.user_edit');
-    Route::put('orders/status-change/{order}', [AdminOrderController::class, 'changeStatus'])->name('changeStatus');
-    Route::put('orders/note/{order}', [AdminOrderController::class, 'setNote'])->name('submit_note');
-    Route::put('orders/invoice/{order}', [AdminOrderController::class,'addInvoice'])->name('addInvoice');
-    Route::post('/orders/{order}/send', [AdminOrderController::class, 'send'])->name('orders.send');
-    Route::put('/orders-mass/remove-order', [AdminOrderMassUpdateController::class, 'removeOrder'])->name('orders-mass.remove');
-    Route::put('/orders-mass/update', [AdminOrderMassUpdateController::class, 'update'])->name('orders-mass.update');
-    //Route::post('orders/waybill-store/', [AdminOrderController::class, 'waybillStore'])->name('orders.waybill-store');
-    Route::put('/categories-mass/remove', [AdminCategoryMassUpdateController::class, 'remove'])->name('categories-mass.remove');
-    Route::put('/categories-mass/update', [AdminCategoryMassUpdateController::class, 'update'])->name('categories-mass.update');
-    Route::put('/categories-mass/remove-promo', [AdminCategoryMassUpdateController::class, 'promoRemove'])->name('categories-mass.promo-remove');
-    Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
-
-    Route::resource('discounts', AdminDiscountController::class);
-    Route::resource('banners', AdminBannerController::class);
-    Route::resource('product-sliders', AdminProductSliderController::class);
-    Route::resource('sliders', AdminSliderController::class);
-    Route::post('slider-settings/update', [SliderSettingController::class, 'update'])->name('slider-settings.update');
+    Route::middleware(['shop'])->group(function () {
+        Route::post('statistics/get-sells', [AdminStatisticController::class, 'getSells'])->name('getSellsData');
+        Route::post('statistics/old-vs-new', [AdminStatisticController::class, 'oldVsNewUsers'])->name('old_vs_new_users');
+        Route::post('statistics/setDates', [AdminStatisticController::class, 'setDates'])->name('statistics.setDates');
+        Route::resource('statistics', AdminStatisticController::class);
 
 
-    Route::get('/orders/{order}/waybill', [OrderWaybillController::class, 'show'])->name('order-waybills.show');
-    Route::post('/orders/{order}/waybill', [OrderWaybillController::class, 'store'])->name('order-waybills.store');
-    Route::post('/orders/{order}/waybill-mail', [OrderWaybillController::class, 'sendMail'])->name('order-waybills.send-mail');
-    Route::post('orders/econt-delivery-price/{order?}', [OrderWaybillController::class, 'getEcontDeliveryPrice'])->name('getEcontDeliveryPrice');
-    Route::post('orders/speedy-delivery-price/{order?}', [OrderWaybillController::class, 'getSpeedyDeliveryPrice'])->name('getSpeedyDeliveryPrice');
-    Route::post('/orders/{order}/waybill-delete', [OrderWaybillController::class, 'destroy'])->name('label_delete');
-    Route::post('/orders/store/{order}', [AdminOrderController::class, 'store'])->name('orders.store');
-    Route::resource('orders', AdminOrderController::class)->except('cancell', 'store');
+        Route::get('products/url', [AdminProductController::class, 'getUrl'])->name('getSlug');
+        Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
+        Route::get('products/seod', [AdminProductController::class, 'generateSeoDescription'])->name('generateSeoDescription');
+        Route::get('categories/seod', [AdminCategoryController::class, 'generateSeoDescription'])->name('generateCategorySeoDescription');
+        Route::put('products/{item:id}/price', [AdminProductController::class, 'updatePrice'])->name('products.update-price');
+        Route::put('products/{item:id}/promo', [AdminProductController::class, 'updatePromo'])->name('products.update-promo');
+        Route::put('products/{item:id}/quantity', [AdminProductController::class, 'updateQuantity'])->name('products.update-quantity');
+        Route::put('/products-mass/update', [AdminProductMassUpdateController::class, 'update'])->name('products-mass.update');
+        Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
+        Route::put('/products-mass/remove', [AdminProductMassUpdateController::class, 'remove'])->name('products-mass.remove');
+        Route::post('/products-mass/clone', [AdminProductMassUpdateController::class, 'clone'])->name('products-mass.clone');
+        Route::post('/products/create/color', [AdminProductController::class, 'storeColor'])->name('store.color');
+        Route::post('/products/media', [DropzoneImageController::class, 'store'])->name('store.dropzone');
+        Route::post('/products/b2b/media', [DropzoneImageController::class, 'storeB2b'])->name('store.dropzone_b2b');
+        Route::delete('/products/media/delete/{image}', [AdminProductController::class, 'deleteMedia'])->name('delete.media');
+        Route::delete('/products/media/b2b/delete/{image}', [AdminProductController::class, 'deleteMediaB2b'])->name('delete.mediaB2b');
 
-    Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('orders.pdf');
-    Route::get('/profil/porachki/{order}/stock_bill/', [ProfileOrderController::class, 'downloadStockBill'])->name('profile.orders.stock_bill');
-    Route::post('orders/add-discount/{order}', [AdminOrderController::class, 'addDiscount'])->name('orders.addDiscount');
-    Route::get('products/get-colors/{item}', [AdminProductController::class, 'getProductVariations'])->name('products.colors');
-    Route::get('products/get-sizes/{item}', [AdminProductController::class, 'getProductSizes'])->name('products.sizes');
-    Route::get('products/get-customs/{item}', [AdminProductController::class, 'getProductCustoms'])->name('products.customs');
+        Route::get('/products/getProducts/json', [AdminProductController::class, 'getProducts'])->name("getProducts.json");
+        Route::get('/products/getBrands/json', [AdminProductController::class, 'getBrands'])->name("getBrands.json");
+        Route::get('/products/getModels/json', [AdminProductController::class, 'getModels'])->name("getModels.json");
+        Route::get('/products/getYears/json', [AdminProductController::class, 'getYears'])->name("getYears.json");
 
-    Route::resource('manufacturers', AdminManufacturerController::class);
-    Route::put('/manufacturers-mass/remove', [AdminManufacturerController::class, 'remove'])->name('manufacturers-mass.remove');
+        Route::delete('product/variation/delete/{variation}', [AdminProductController::class, 'deletevariations'])->name('products.variations_delete');
+        Route::post('products/media-sort/{image}', [AdminProductController::class, 'setMediaSort'])->name('setMediaSort');
+        Route::post('products/media-alt/{image}', [AdminProductController::class, 'setMediaAlt'])->name('setAlt');
+        Route::post('products/media-b2b-alt/{image}', [AdminProductController::class, 'setB2bMediaAlt'])->name('setB2bAlt');
+        Route::post('products/b2b-media-sort/{image}', [AdminProductController::class, 'setB2bMediaSort'])->name('setB2bMediaSort');
+        Route::post('products/note/{item_id}', [AdminProductController::class, 'setNote'])->name('product_note');
+        Route::get('products/clone/{product}', [AdminProductController::class, 'clone'])->name('item_clone');
 
-    Route::resource('blog-posts', AdminBlogController::class);
+        Route::resource('products', AdminProductController::class);
 
-    Route::resource('pages', AdminPageController::class);
-    Route::resource('faqs', AdminFaqController::class);
-    Route::resource('brand-model', AdminBrandModelController::class);
-    Route::resource('model-year', AdminModelYearController::class);
+        Route::resource('categories', AdminCategoryController::class);
+        Route::resource('category_types', AdminCategoryTypeController::class);
+        // Route::delete('orders/cancell/{order}', [AdminOrderController::class, 'cancellOrder'])->name('orders.cancell');
+        Route::delete('orders/remove-item/{item}', [AdminOrderController::class, 'removeItemFromOrder'])->name('orders.remove');
 
-    Route::post('update-lock-time/{order}', [AdminOrderController::class, 'updateLockTime'])->name('update-lock-time');
-    Route::get('printOrderDocument/{order}', [AdminOrderController::class, 'printOrderDocument'])->name('print-order');
+        Route::get('fast_orders/create_fast_order/{fast_order}', [AdminOrderController::class, 'createFromFastOrder'])->name('fast_orders.create');
+        Route::post('fast_orders/admin_note/{order}', [AdminFastOrderController::class, 'storeNote'])->name('fast_orders.admin_note');
+        Route::resource('fast_orders', AdminFastOrderController::class)->except('create');
+        Route::post('orders/add-item/{order}/{item}', [AdminOrderController::class, 'addItemToOrder'])->name('orders.add');
+        Route::get('orders/items/{order_number}', [AdminOrderController::class, 'getJsonOrderItems'])->name('orders.jsonItems');
+        Route::post('orders/item-quantity-update', [AdminOrderController::class, 'quantityUpdate'])->name('orders.item-quantity-update');
+        Route::post('orders/user-edit/', [AdminOrderController::class, 'userEditStore'])->name('orders.user_edit');
+        Route::put('orders/status-change/{order}', [AdminOrderController::class, 'changeStatus'])->name('changeStatus');
+        Route::put('orders/note/{order}', [AdminOrderController::class, 'setNote'])->name('submit_note');
+        Route::put('orders/invoice/{order}', [AdminOrderController::class, 'addInvoice'])->name('addInvoice');
+        Route::post('/orders/{order}/send', [AdminOrderController::class, 'send'])->name('orders.send');
+        Route::put('/orders-mass/remove-order', [AdminOrderMassUpdateController::class, 'removeOrder'])->name('orders-mass.remove');
+        Route::put('/orders-mass/update', [AdminOrderMassUpdateController::class, 'update'])->name('orders-mass.update');
+        //Route::post('orders/waybill-store/', [AdminOrderController::class, 'waybillStore'])->name('orders.waybill-store');
+        Route::put('/categories-mass/remove', [AdminCategoryMassUpdateController::class, 'remove'])->name('categories-mass.remove');
+        Route::put('/categories-mass/update', [AdminCategoryMassUpdateController::class, 'update'])->name('categories-mass.update');
+        Route::put('/categories-mass/remove-promo', [AdminCategoryMassUpdateController::class, 'promoRemove'])->name('categories-mass.promo-remove');
+        Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
 
-    Route::post('statistics/get-sells', [AdminStatisticController::class, 'getSells'])->name('getSellsData');
-    Route::post('statistics/old-vs-new', [AdminStatisticController::class, 'oldVsNewUsers'])->name('old_vs_new_users');
-    Route::post('statistics/setDates', [AdminStatisticController::class, 'setDates'])->name('statistics.setDates');
-    Route::resource('statistics', AdminStatisticController::class);
-    Route::resource('admins', AdminUserController::class);
 
+
+        Route::get('/orders/{order}/waybill', [OrderWaybillController::class, 'show'])->name('order-waybills.show');
+        Route::post('/orders/{order}/waybill', [OrderWaybillController::class, 'store'])->name('order-waybills.store');
+        Route::post('/orders/{order}/waybill-mail', [OrderWaybillController::class, 'sendMail'])->name('order-waybills.send-mail');
+        Route::post('orders/econt-delivery-price/{order?}', [OrderWaybillController::class, 'getEcontDeliveryPrice'])->name('getEcontDeliveryPrice');
+        Route::post('orders/speedy-delivery-price/{order?}', [OrderWaybillController::class, 'getSpeedyDeliveryPrice'])->name('getSpeedyDeliveryPrice');
+        Route::post('/orders/{order}/waybill-delete', [OrderWaybillController::class, 'destroy'])->name('label_delete');
+        Route::post('/orders/store/{order}', [AdminOrderController::class, 'store'])->name('orders.store');
+        Route::resource('orders', AdminOrderController::class)->except('cancell', 'store');
+
+        Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('orders.pdf');
+        Route::get('/profil/porachki/{order}/stock_bill/', [ProfileOrderController::class, 'downloadStockBill'])->name('profile.orders.stock_bill');
+        Route::post('orders/add-discount/{order}', [AdminOrderController::class, 'addDiscount'])->name('orders.addDiscount');
+        Route::get('products/get-colors/{item}', [AdminProductController::class, 'getProductVariations'])->name('products.colors');
+        Route::get('products/get-sizes/{item}', [AdminProductController::class, 'getProductSizes'])->name('products.sizes');
+        Route::get('products/get-customs/{item}', [AdminProductController::class, 'getProductCustoms'])->name('products.customs');
+
+        Route::resource('manufacturers', AdminManufacturerController::class);
+        Route::put('/manufacturers-mass/remove', [AdminManufacturerController::class, 'remove'])->name('manufacturers-mass.remove');
+        Route::post('update-lock-time/{order}', [AdminOrderController::class, 'updateLockTime'])->name('update-lock-time');
+        Route::get('printOrderDocument/{order}', [AdminOrderController::class, 'printOrderDocument'])->name('print-order');
+        Route::resource('brand-model', AdminBrandModelController::class);
+        Route::resource('model-year', AdminModelYearController::class);
+    });
+
+    Route::middleware(['marketing'])->group(function () {
+        Route::resource('discounts', AdminDiscountController::class);
+        Route::resource('banners', AdminBannerController::class);
+        Route::resource('product-sliders', AdminProductSliderController::class);
+        Route::resource('sliders', AdminSliderController::class);
+        Route::post('slider-settings/update', [SliderSettingController::class, 'update'])->name('slider-settings.update');
+    });
+
+    Route::middleware(['content'])->group(function () {
+        Route::resource('blog-posts', AdminBlogController::class);
+        Route::resource('pages', AdminPageController::class);
+        Route::resource('faqs', AdminFaqController::class);
+    });
+
+    Route::middleware(['user'])->group(function () {
+        Route::resource('admins', AdminUserController::class);
+    });
 });
 
 Route::get('black-friday', [BlackFridayController::class, 'index'])->name('black-friday');
@@ -408,7 +416,7 @@ Route::group(['prefix' => TypesHelper::setType()], function () {
 Route::get('/{item}', [ItemController::class, 'show'])->where('item', 'pr-[^\/]*')->name('items.show');
 
 Route::name('data.')->prefix('data')->group(function () {
-    Route::name('select2.')->prefix('select2')->group(function() {
+    Route::name('select2.')->prefix('select2')->group(function () {
         Route::post('/brands', [BrandController::class, 'getSelectBrands'])->name('brands');
         Route::post('/models', [BrandController::class, 'getSelectModels'])->name('models');
         Route::post('/years', [BrandController::class, 'getSelectModelYears'])->name('years');
