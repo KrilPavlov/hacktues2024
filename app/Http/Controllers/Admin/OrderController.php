@@ -815,7 +815,7 @@ class OrderController extends Controller
         $order->billing->company = $request->icompany;
         $order->billing->vat = $request->ivat;
         $order->billing->city = $request->icity;
-        $order->billing->zip = $request->izip;
+        $order->billing->zip = $request->ipost_code;
         $order->billing->address = $request->iaddress;
         $order->billing->save();
 

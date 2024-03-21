@@ -277,7 +277,7 @@
                     <!--end::Customer details-->
                     <!--begin::Documents-->
                     @if($order->getInvData())
-                    <div class="card card-flush py-4 flex-row-fluid " style="background-color: #DFF5FF;">
+                    <div class="card card-flush py-4 flex-row-fluid " style="background-color: #DFF5FF; max-width: 400px;">
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
@@ -289,7 +289,7 @@
                         <div class="card-body pt-0">
                             <div class="table-responsive">
                                 <!--begin::Table-->
-                                <table class="table align-middle table-row-bordered mb-0 fs-6 gy-5 min-w-300px">
+                                <table class="table align-middle table-row-bordered mb-0 fs-6 gy-5 max-w-300px">
                                     <!--begin::Table body-->
                                     <tbody class="fw-bold text-gray-600">
                                         <!--begin::Invoice-->
@@ -307,7 +307,7 @@
                                                     <!--end::Svg Icon-->Фирма
                                                 </div>
                                             </td>
-                                            <td class="fw-bolder text-end">
+                                            <td class="fw-bolder text-end wrap-content">
                                                 <p class="text-gray-600 text-hover-primary">{{$order->getInvData()->company}}</p>
                                             </td>
                                         </tr>
@@ -346,7 +346,7 @@
                                                     <!--end::Svg Icon-->Адрес:
                                                 </div>
                                             </td>
-                                            <td class="fw-bolder text-end">{{$order->getInvData()->city}}, @if($order->getInvData()->zip){{$order->getInvData()->zip}} , @endif {{$order->getInvData()->address}}</td>
+                                            <td class="fw-bolder text-end wrap-content">{{$order->getInvData()->city}}, @if($order->getInvData()->zip){{$order->getInvData()->zip}} , @endif {{$order->getInvData()->address}}</td>
                                         </tr>
                                         <!--end::Rewards-->
                                     </tbody>
@@ -728,3 +728,10 @@
     });
 </script>
 @endpush
+
+<style>
+    .wrap-content {
+        word-wrap: break-word;
+        max-width: 150px;
+    }
+</style>
