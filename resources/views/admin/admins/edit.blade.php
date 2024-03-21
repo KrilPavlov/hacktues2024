@@ -67,7 +67,7 @@
             </div>
             <div class="row mb-5">
                 <div class="form-check form-check-custom form-check-solid mb-5 col">
-                    <input class="form-check-input" type="checkbox" value="{{true}}" name="isAdmin" id="flexCheckDefault" @if($user->hasRole('admin')) checked="checked" @endif/>
+                    <input class="form-check-input" type="checkbox" value="{{true}}" name="isAdmin" id="flexCheckDefault" @if($user->hasRole('admin') || $user->admin) checked="checked" @endif/>
                     <label class="form-check-label" for="flexCheckDefault">
                         Админ
                     </label>
