@@ -57,7 +57,7 @@ trait Image
                 $item_media = new ItemMedia;
                 $item_media->item = $item->id;
                 $item_media->image = $new_image;
-                $item_media->alt = str_replace('.'.$fileExtension, '', $new_image);
+                $item_media->alt = str_replace('.' . $fileExtension, '', $new_image);
                 $item_media->sort = 1;
                 $item_media->save();
             }
@@ -66,7 +66,6 @@ trait Image
     private function storeProductB2bImages(Item $item)
     {
         $files = Storage::disk('dropzone_images')->files('b2b');
-        // dd($files);
         foreach ($files as $filePath) {
             $fileName = pathinfo($filePath, PATHINFO_FILENAME);
             $fileExtension = pathinfo($filePath, PATHINFO_EXTENSION);
@@ -84,7 +83,7 @@ trait Image
                 $item_media = new ItemMediaB2b;
                 $item_media->item = $item->id;
                 $item_media->image = $new_image;
-                $item_media->alt = str_replace('.'.$fileExtension, '', $new_image);
+                $item_media->alt = str_replace('.' . $fileExtension, '', $new_image);
                 $item_media->sort = 1;
                 $item_media->save();
             }
@@ -98,14 +97,13 @@ trait Image
 
         do {
             ++$number;
-            if ($is_b2b) {
-                $is_exists = ItemMedia::where('item', $name . '-b2b-' . $number . '.' . $fileExtension)->exists();
-            } else {
-                $is_exists = ItemMedia::where('item', $name . '-' . $number . '.' . $fileExtension)->exists();
-            }
+            $new_name = $name;
+            $new_name .= $is_b2b ? '-b2b-' : '-';
+            $new_name .=  $item->id . '-' . $number . '.' . $fileExtension;
+            $is_exists = ItemMedia::where('item', $new_name)->exists();
+
             if (!$is_exists) {
-                $name .= $is_b2b ? '-b2b-' : '-';
-                $name .= $number . '.' . $fileExtension;
+                $name = $new_name;
             }
         } while ($is_exists);
         return $name;
