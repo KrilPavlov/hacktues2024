@@ -186,6 +186,9 @@
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/general/gen049.svg', 'svg-icon svg-icon-2x'), 'route' => route('admin.admins.index'), 'active' => request()->is('admin/admins*')])
                 Админи и модератори
                 @endcomponent
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/communication/com014.svg', 'svg-icon svg-icon-2x'), 'route' => route('admin.customers.index'), 'active' => request()->is('admin/customers*')])
+                Клиенти
+                @endcomponent
 
                 <div class="menu-item">
                     <div class="menu-content">

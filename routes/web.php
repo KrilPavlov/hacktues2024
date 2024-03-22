@@ -3,6 +3,7 @@
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\BannerController as AdminBannerController;
+use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\ProductSliderController as AdminProductSliderController;
 use App\Http\Controllers\Admin\SliderController as AdminSliderController;
 use App\Http\Controllers\Admin\SliderSettingController;
@@ -268,9 +269,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('statistics/old-vs-new', [AdminStatisticController::class, 'oldVsNewUsers'])->name('old_vs_new_users');
     Route::post('statistics/setDates', [AdminStatisticController::class, 'setDates'])->name('statistics.setDates');
     Route::resource('statistics', AdminStatisticController::class);
+
     Route::middleware(['shop'])->group(function () {
-
-
         Route::get('products/url', [AdminProductController::class, 'getUrl'])->name('getSlug');
         Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
         Route::get('products/seod', [AdminProductController::class, 'generateSeoDescription'])->name('generateSeoDescription');
@@ -369,6 +369,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware(['user'])->group(function () {
         Route::resource('admins', AdminUserController::class);
+        Route::resource('customers', CustomerController::class);
     });
 });
 
@@ -446,7 +447,8 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/model-year/datatable', [AdminModelYearController::class, 'getDatatable'])->name('model-year.datatable');
     Route::post('/statistics/datatable/top-products', [AdminStatisticController::class, 'getTopProductsDatatable'])->name('statistics.top_products');
     Route::post('/statistics/datatable/top-locations', [AdminStatisticController::class, 'getTopLocations'])->name('statistics.top_locations');
-    Route::post('/admins', [AdminUserController::class, 'getDatatable'])->name('admins.datatable');
+    Route::post('/admins/datatable', [AdminUserController::class, 'getDatatable'])->name('admins.datatable');
+    Route::post('/customers/datatable', [CustomerController::class, 'getDatatable'])->name('customers.datatable');
 
 
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
