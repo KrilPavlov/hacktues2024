@@ -377,8 +377,8 @@ class ItemService
                 }
             }
         }
-        if (!ItemType::where('item', $item->id)->get()->isEmpty()) {
-            $item->quantity = ItemType::where('item', $item->id)->sum('quantity');
+        if (!ItemType::where('item', $item->id)->where('is_filter_only', 0)->get()->isEmpty()) {
+            $item->quantity = ItemType::where('item', $item->id)->where('is_filter_only', 0)->sum('quantity');
         }
     }
     private function setSeo($data, $item)
