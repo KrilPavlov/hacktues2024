@@ -267,6 +267,10 @@ $(document).ready(function () {
                 toastr.success(res.message, {
                     positionClass: "toastr-top-center"
                 });
+            } else {
+                toastr.error(res.message, {
+                    positionClass: "toastr-top-center"
+                });
             }
         }).fail(function () { });
     }); // Resource delete

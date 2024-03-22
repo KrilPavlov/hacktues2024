@@ -92,19 +92,19 @@ class ProductController extends Controller
                 $value = $item->price;
                 $route = route('admin.products.update-price', $item->id);
                 $class = 'price-input';
-                
+
                 return view('components.admin.datatables.input', compact("value", "route", "class"));
             })->addColumn('promo_price', function (Item $item) {
                 $value = $item->promo;
                 $route = route('admin.products.update-promo', $item->id);
                 $class = 'promo-input';
-                
+
                 return view('components.admin.datatables.input', compact("value", "route", "class"));
             })->editColumn('quantity', function (Item $item) {
                 $value = $item->quantity;
                 $route = route('admin.products.update-quantity', $item->id);
                 $class = 'quantity-input';
-                
+
                 return view('components.admin.datatables.input', compact("value", "route", "class"));
             })->addColumn('actions', function (Item $item) {
                 $deleteRoute = route('admin.products.destroy', $item);
@@ -208,14 +208,14 @@ class ProductController extends Controller
             ItemRelated::where('item', $product->id)->delete();
 
             $item_media = $product->media;
-            if($item_media){
-                foreach($item_media as $image){
+            if ($item_media) {
+                foreach ($item_media as $image) {
                     $this->deleteMedia($image);
                 }
             }
             $item_b2b_media = $product->mediaB2b;
-            if($item_b2b_media){
-                foreach($item_b2b_media as $image){
+            if ($item_b2b_media) {
+                foreach ($item_b2b_media as $image) {
                     $this->deleteMediaB2b($image);
                 }
             }
@@ -265,6 +265,9 @@ class ProductController extends Controller
     {
         $item = Item::withoutGLobalScopes()->find($item);
         $item->quantity = $request->quantity;
+        if (!ItemType::where('item', $item->id)->where('is_filter_only', 0)->get()->isEmpty()) {
+            return response()->json(['success' => false, 'message' => 'Продуктът съдържа няколко разновидности. Моля редактирайте ги поотделно.']);
+        }
         $item->save();
         $item->setQuantityStatus();
         return response()->json(['success' => true, 'message' => 'Количеството беше редактирано']);
