@@ -264,11 +264,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/change-password', [ChangePasswordController::class, 'editPassword'])->name('edit_password');
     Route::put('/update-password', [ChangePasswordController::class, 'changePassword'])->name('change_password');
 
+    Route::post('statistics/get-sells', [AdminStatisticController::class, 'getSells'])->name('getSellsData');
+    Route::post('statistics/old-vs-new', [AdminStatisticController::class, 'oldVsNewUsers'])->name('old_vs_new_users');
+    Route::post('statistics/setDates', [AdminStatisticController::class, 'setDates'])->name('statistics.setDates');
+    Route::resource('statistics', AdminStatisticController::class);
     Route::middleware(['shop'])->group(function () {
-        Route::post('statistics/get-sells', [AdminStatisticController::class, 'getSells'])->name('getSellsData');
-        Route::post('statistics/old-vs-new', [AdminStatisticController::class, 'oldVsNewUsers'])->name('old_vs_new_users');
-        Route::post('statistics/setDates', [AdminStatisticController::class, 'setDates'])->name('statistics.setDates');
-        Route::resource('statistics', AdminStatisticController::class);
 
 
         Route::get('products/url', [AdminProductController::class, 'getUrl'])->name('getSlug');

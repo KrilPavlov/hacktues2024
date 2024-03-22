@@ -20,6 +20,6 @@ class MarketingMiddleware
         if (Auth::check() && Auth::user()->hasPermission('marketing')) {
             return $next($request);
         }
-        return redirect()->back();
+        return redirect()->route('admin.login');
     }
 }

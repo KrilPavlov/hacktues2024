@@ -20,6 +20,6 @@ class UserMiddleware
         if (Auth::check() && Auth::user()->hasPermission('user')) {
             return $next($request);
         }
-        return redirect()->back();
+        return redirect()->route('admin.login');
     }
 }

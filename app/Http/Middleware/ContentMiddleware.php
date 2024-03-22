@@ -20,6 +20,6 @@ class ContentMiddleware
         if (Auth::check() && Auth::user()->hasPermission('content')) {
             return $next($request);
         }
-        return redirect()->back();
+        return redirect()->route('admin.login');
     }
 }

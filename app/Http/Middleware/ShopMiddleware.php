@@ -20,6 +20,6 @@ class ShopMiddleware
         if (Auth::check() && Auth::user()->hasPermission('shop')) {
             return $next($request);
         }
-        return redirect()->back();
+        return redirect()->route('admin.login');
     }
 }
