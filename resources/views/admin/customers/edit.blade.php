@@ -68,7 +68,7 @@
 --}}
 <div class="input-group mb-5">
     <span class="input-group-text" id="basic-addon1">%</span>
-    <input type="number" step="1" class="form-control" placeholder="Въведи отстъпка" aria-describedby="basic-addon1" name="percentage" value="{{$customer->percentage}}"/>
+    <input type="number" step="1" class="form-control" placeholder="Въведи отстъпка" aria-describedby="basic-addon1" name="percentage" value="{{$customer->discount}}"/>
 </div>
 </div>
 <div class="card-footer">

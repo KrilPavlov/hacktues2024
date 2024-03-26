@@ -36,7 +36,7 @@ class CustomerController extends Controller
     public function update(Request $request, User $customer)
     {
         if($customer){
-            $customer->percentage = $request->percentage;
+            $customer->discount = $request->percentage;
             $customer->save();
             return redirect()->route('admin.customers.index')->with('success', 'Промените бяха запазени.');
         }
