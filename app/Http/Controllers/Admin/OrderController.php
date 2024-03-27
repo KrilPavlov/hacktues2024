@@ -35,7 +35,7 @@ class OrderController extends Controller
     }
     public function index()
     {
-        $statuses = Status::all();
+        $statuses = Status::orderByDesc('sort')->get();
         return view('admin.orders.index', compact('statuses'));
     }
 
@@ -158,7 +158,7 @@ class OrderController extends Controller
     {
         $weight = $order->getWeight();
         $packages = $order->getPackages();
-        $statuses = Status::all();
+        $statuses = Status::orderByDesc('sort')->get();
         $delivery_method = $order->getDeliveryMethodKeyAndName()['key'] ?? null;
         $city_name = $order->getDeliveryCityName();
         return view('admin.orders.show', compact('order', 'statuses', 'weight', 'packages', 'city_name', 'delivery_method'));
@@ -365,7 +365,7 @@ class OrderController extends Controller
                     </a>';
                 }
 
-                if($order->admin_note){
+                if ($order->admin_note) {
                     $status .= '<a type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="Коментар от админ: ' . $order->admin_note . '">
                     <!--begin::Svg Icon | path: assets/media/icons/duotune/general/gen049.svg-->
                     <span class="svg-icon svg-icon-danger svg-icon-2x"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
