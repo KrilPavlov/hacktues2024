@@ -270,6 +270,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('statistics/setDates', [AdminStatisticController::class, 'setDates'])->name('statistics.setDates');
     Route::resource('statistics', AdminStatisticController::class);
 
+    Route::post('/orders/{order}/send', [AdminOrderController::class, 'send'])->name('orders.send');
+
     Route::middleware(['shop'])->group(function () {
         Route::get('products/url', [AdminProductController::class, 'getUrl'])->name('getSlug');
         Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
@@ -318,7 +320,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('orders/status-change/{order}', [AdminOrderController::class, 'changeStatus'])->name('changeStatus');
         Route::put('orders/note/{order}', [AdminOrderController::class, 'setNote'])->name('submit_note');
         Route::put('orders/invoice/{order}', [AdminOrderController::class, 'addInvoice'])->name('addInvoice');
-        Route::post('/orders/{order}/send', [AdminOrderController::class, 'send'])->name('orders.send');
         Route::put('/orders-mass/remove-order', [AdminOrderMassUpdateController::class, 'removeOrder'])->name('orders-mass.remove');
         Route::put('/orders-mass/update', [AdminOrderMassUpdateController::class, 'update'])->name('orders-mass.update');
         //Route::post('orders/waybill-store/', [AdminOrderController::class, 'waybillStore'])->name('orders.waybill-store');
