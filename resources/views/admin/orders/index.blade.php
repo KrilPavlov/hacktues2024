@@ -107,7 +107,7 @@
             e.preventDefault();
             datatable.draw();
         });
-        $('#search_input').on('change', function(e) {
+        $('#status').on('change', function(e) {
             datatable.draw();
         });
         $('#remove_filters').on('click', function(e) {
@@ -213,9 +213,6 @@
         datepicker.addEventListener('change', toggleRemoveFiltersButton);
 
         function toggleRemoveFiltersButton() {
-            console.log(searchInput.value);
-            console.log(statusSelect.value);
-            console.log(datepicker.value);
 
             const anyFilterApplied = searchInput.value.trim() !== '' ||
                 statusSelect.value !== 'all' || datepicker.value.trim() !== '';
