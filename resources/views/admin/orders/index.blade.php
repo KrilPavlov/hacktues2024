@@ -110,6 +110,9 @@
         $('#status').on('change', function(e) {
             datatable.draw();
         });
+        $('#search_input').on('change', function(e) {
+            datatable.draw();
+        });
         $('#remove_filters').on('click', function(e) {
             datatable.destroy();
             e.preventDefault();
