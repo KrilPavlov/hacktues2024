@@ -33,9 +33,9 @@ class ProfileOrderController extends Controller
 
     public function downloadPdf(Order $order) 
     {
-        if (Auth::check() && ($order->user != Auth::id() && !Auth::user()->hasRole('admin'))) {
-            abort(403);
-        }
+        // if (Auth::check() && ($order->user != Auth::id() && !Auth::user()->hasRole('admin'))) {
+        //     abort(403);
+        // }
 
         if(Storage::disk('pdfs')->exists('pdfs/'.$order->file)){
             return Storage::disk('pdfs')->download('pdfs/'.$order->file);

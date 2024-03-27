@@ -91,7 +91,7 @@ class User extends Authenticatable
     //To do have to remove $this->admin from here
     public function hasRole($role)
     {
-        return $this->roles->contains('alias', $role);
+        return $this->roles->contains('alias', $role) || ($role == 'admin' && $this->admin);
     }
 
     public function setRole($role){
