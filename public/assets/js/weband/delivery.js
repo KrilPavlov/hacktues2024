@@ -257,7 +257,7 @@ new Vue({
         }
         this.$nextTick(() => {
           axios.post('/speedy/delivery', {
-            city_id: app.selected_city,
+            site_id: app.selected_city,
             weight: app.total_weight,
             office: app.office,
             amount: amount,

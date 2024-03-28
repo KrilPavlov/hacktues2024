@@ -123,7 +123,6 @@ class SpeedyRest
         // }
 
         $response = Http::post($this->base_url . '/calculate', $data);
-
         return $response->json();
     }
 
