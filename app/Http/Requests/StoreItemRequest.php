@@ -25,7 +25,7 @@ class StoreItemRequest extends FormRequest
     {
         return [
             'product_name' => 'required',
-            'url' => 'required|unique:items,url',
+            'url' => 'required|regex:/^pr-/|unique:items,url',
             'price' => 'required',
             'code' => 'required',
             'weight' => 'required',
@@ -41,6 +41,7 @@ class StoreItemRequest extends FormRequest
             'product_name.required' => 'Полето "Наименование на продукта" е празно.',
             'url.required' => 'Полето "URL" е празно.',
             'url.unique' => 'Посоченият URL вече се използва.',
+            'url.regex' => 'Посоченият URL не е валиден. Трябва да започва с "pr-".',
             'price.required' => 'Полето "Цена" е празно.',
             'code.required' => 'Полето "Код на продукта" е празно.',
             'weight.required' => 'Полето "Тегло" е празно.',
