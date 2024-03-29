@@ -14,8 +14,11 @@ class RenameProductURLSeeder extends Seeder
      */
     public function run()
     {
-        $item = Item::where('name', 'Каска за скутер AIROH HELIOS ANTHRACITE MATT')->skip(1)->first();
-        $item->url = "pr-promeni-url";
-        $item->save();
+        $item = Item::where('name', 'Каска за скутер AIROH HELIOS ANTHRACITE MATT')->first();
+        $new_item = Item::find($item->id - 1);
+        if($new_item && $new_item->name == "Каска за скутер AIROH HELIOS ANTHRACITE MATT"){
+            $item->url = "pr-promeni-url";
+            $item->save();
+        }
     }
 }
