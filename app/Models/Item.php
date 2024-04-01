@@ -341,13 +341,14 @@ class Item extends Model
         }
 
         if (isB2b()) {
-            if ($this->qty < 1) {
+            $qty = $this->getQty();
+            if ($qty < 1) {
                 return '<p class="out-of-stock">Изчерпан</p>';
-            } else if ($this->qty >= 1 && $this->qty <= 10) {
+            } else if ($qty >= 1 && $qty <= 10) {
                 return '<p class="exhausted">Последни бройки</p>';
-            } else if ($this->qty > 10 && $this->qty <= 20) {
+            } else if ($qty > 10 && $qty <= 20) {
                 return '<p class="exhausted">На изчерпване</p>';
-            } else if ($this->qty > 20) {
+            } else if ($qty > 20) {
                 return '<p class="in-stock">Налично</p>';
             }
         }
@@ -385,13 +386,14 @@ class Item extends Model
                     }
                 }
             }
-            if ($this->qty < 1) {
+            $qty = $this->getQty();
+            if ($qty < 1) {
                 return '<em class="exhausted"></em>Изчерпан';
-            } else if ($this->qty >= 1 && $this->qty <= 10) {
+            } else if ($qty >= 1 && $qty <= 10) {
                 return '<em class="warning"></em>Последни бройки';
-            } else if ($this->qty > 10 && $this->qty <= 20) {
+            } else if ($qty > 10 && $qty <= 20) {
                 return '<em class="warning"></em>На изчерпване';
-            } else if ($this->qty > 20) {
+            } else if ($qty > 20) {
                 return '<em class="available"></em>Налично';
             }
         }
@@ -650,7 +652,7 @@ class Item extends Model
                 return false;
             }
 
-            return $this->qty > 0;
+            return $this->getQty() > 0;
         }
 
         return $this->quantity > 0;
@@ -702,23 +704,6 @@ class Item extends Model
         }
 
         return 'out of stock';
-    }
-
-    public function isOutOfStock()
-    {
-        if (isB2b()) {
-            if ($this->qty < 1) {
-                return true;
-            }
-
-            return false;
-        }
-
-        if ($this->status == 4) {
-            return true;
-        }
-
-        return false;
     }
 
     public function isAvailableInWarehouse($warehouse)
