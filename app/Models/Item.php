@@ -616,7 +616,7 @@ class Item extends Model
                 return false;
             }*/
 
-            return $this->qty > 0;
+            return $this->getQty() > 0;
         }
 
         return $this->quantity > 0;
@@ -805,5 +805,32 @@ class Item extends Model
         }
         $this->status = $itemStatus;
         $this->save();
+    }
+
+    // Returns the quantity of the item in waiting orders. It is to be used for substraction from the total qty.
+    private function getWaitingOrdersQty()
+    {
+        $waitingOrdersQty = 0;
+        $waitingOrders = Order::where('status', 6)
+            ->where('type', 1)
+            ->whereHas('itemsRelation', function ($query) {
+                $query->where('item', $this->id);
+            })
+            ->get();
+
+        foreach ($waitingOrders as $order) {
+            foreach ($order->itemsRelation as $orderTtem) {
+                if ($orderTtem->item == $this->id) {
+                    $waitingOrdersQty += $orderTtem->quantity;
+                }
+            }
+        }
+
+        return $waitingOrdersQty;
+    }
+
+    public function getQty()
+    {
+        return $this->qty - $this->getWaitingOrdersQty();
     }
 }
