@@ -241,6 +241,15 @@ class Item extends Model
 
     public function hasPromo()
     {
+        if (Auth::check() && Auth::user()->discount > 0) {
+            return true;
+        }
+
+        return $this->hasProductPromo();
+    }
+
+    private function hasProductPromo()
+    {
         if (filled($this->promo)) {
             $now = time();
             if (filled($this->fdate) || filled($this->tdate)) {
@@ -270,6 +279,26 @@ class Item extends Model
 
     public function getPromoPercent()
     {
+        $promoPercent = round(100 - (($this->promo / $this->price) * 100));
+
+        if (Auth::check() && Auth::user()->discount > 0) {
+            if ($this->hasProductPromo()) {
+                // compare the promos
+                if ($promoPercent > Auth::user()->discount) {
+                    return $promoPercent;
+                } else {
+                    return Auth::user()->discount;
+                }
+            }
+
+            return Auth::user()->discount;
+        }
+
+        return $promoPercent;
+    }
+
+    private function getProductPromoPercent()
+    {
         return round(100 - (($this->promo / $this->price) * 100));
     }
 
@@ -280,7 +309,17 @@ class Item extends Model
 
     public function getFinalPrice()
     {
-        if ($this->hasPromo()) {
+        if (Auth::check() && Auth::user()->discount > 0) {
+            $priceWithUserDiscount = removePercent($this->price, Auth::user()->discount);
+
+            if ($this->hasProductPromo() && $this->promo < $priceWithUserDiscount) {
+                return priceFormat($this->promo);
+            }
+
+            return priceFormat($priceWithUserDiscount);
+        }
+
+        if ($this->hasProductPromo()) {
             return priceFormat($this->promo);
         }
         return priceFormat($this->price);
