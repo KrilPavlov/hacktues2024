@@ -14,6 +14,7 @@ use App\Services\ItemService;
 use App\Services\PaginationService;
 use App\Services\SeoService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use TypesHelper;

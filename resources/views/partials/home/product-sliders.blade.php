@@ -20,7 +20,7 @@
                                 <div class="price">
                                     @if($item->hasPromo())
                                         <span class="old-price">{{ number_format($item->price, 2) }}лв. </span>
-                                        <span class="new-price">{{ number_format($item->promo, 2) }} лв.</span>
+                                        <span class="new-price">{{ number_format($item->getFinalPrice(), 2) }} лв.</span>
                                         <p class="saving-m">Вие спестявате: <span>{{ $item->getPromoDifference() }} лв.</span> </p>
                                     @else
                                         <span class="price" style="font-size: 20px; font-weight: bold">{{ number_format($item->price, 2) }} лв.</span>

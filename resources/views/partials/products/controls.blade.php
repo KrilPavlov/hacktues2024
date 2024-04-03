@@ -18,9 +18,10 @@
             <span id="p1" class="actual">Изчерпан</span>
         @else
             @if ($item->hasPromo())
-                <input type="hidden" id="promo" value="{{ $item->promo }}">
-                <meta itemprop="price" content="{{ number_format($item->promo, 2) }}">
-                <span id="p1" class="actual">{{ number_format($item->promo, 2) }} лв.</span>
+                @php $finalPrice = $item->getFinalPrice(); @endphp
+                <input type="hidden" id="promo" value="{{ $finalPrice }}">
+                <meta itemprop="price" content="{{ number_format($finalPrice, 2) }}">
+                <span id="p1" class="actual">{{ number_format($finalPrice, 2) }} лв.</span>
                 <span id="p2" class="old ml-5">
                     <p></p>{{ number_format($item->price, 2) }} лв.
                 </span>
@@ -85,7 +86,7 @@
     <span id="result" :class="{ error: errorTypes }">
         <template v-if="errorTypes">
             <img src="{{ asset('images/error.png') }}" width="18px" height="16px" alt="Грешка: ">
-            Моля, отстранете възникналите грешки! 
+            Моля, отстранете възникналите грешки!
         </template>
     </span>
     <div class="action">

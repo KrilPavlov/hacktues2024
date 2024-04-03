@@ -241,6 +241,15 @@ class Item extends Model
 
     public function hasPromo()
     {
+        if (Auth::check() && Auth::user()->discount > 0) {
+            return true;
+        }
+
+        return $this->hasProductPromo();
+    }
+
+    private function hasProductPromo()
+    {
         if (filled($this->promo)) {
             $now = time();
             if (filled($this->fdate) || filled($this->tdate)) {
@@ -270,6 +279,26 @@ class Item extends Model
 
     public function getPromoPercent()
     {
+        $promoPercent = round(100 - (($this->promo / $this->price) * 100));
+
+        if (Auth::check() && Auth::user()->discount > 0) {
+            if ($this->hasProductPromo()) {
+                // compare the promos
+                if ($promoPercent > Auth::user()->discount) {
+                    return $promoPercent;
+                } else {
+                    return Auth::user()->discount;
+                }
+            }
+
+            return Auth::user()->discount;
+        }
+
+        return $promoPercent;
+    }
+
+    private function getProductPromoPercent()
+    {
         return round(100 - (($this->promo / $this->price) * 100));
     }
 
@@ -280,7 +309,17 @@ class Item extends Model
 
     public function getFinalPrice()
     {
-        if ($this->hasPromo()) {
+        if (Auth::check() && Auth::user()->discount > 0) {
+            $priceWithUserDiscount = removePercent($this->price, Auth::user()->discount);
+
+            if ($this->hasProductPromo() && $this->promo < $priceWithUserDiscount) {
+                return priceFormat($this->promo);
+            }
+
+            return priceFormat($priceWithUserDiscount);
+        }
+
+        if ($this->hasProductPromo()) {
             return priceFormat($this->promo);
         }
         return priceFormat($this->price);
@@ -341,13 +380,14 @@ class Item extends Model
         }
 
         if (isB2b()) {
-            if ($this->qty < 1) {
+            $qty = $this->getQty();
+            if ($qty < 1) {
                 return '<p class="out-of-stock">Изчерпан</p>';
-            } else if ($this->qty >= 1 && $this->qty <= 10) {
+            } else if ($qty >= 1 && $qty <= 10) {
                 return '<p class="exhausted">Последни бройки</p>';
-            } else if ($this->qty > 10 && $this->qty <= 20) {
+            } else if ($qty > 10 && $qty <= 20) {
                 return '<p class="exhausted">На изчерпване</p>';
-            } else if ($this->qty > 20) {
+            } else if ($qty > 20) {
                 return '<p class="in-stock">Налично</p>';
             }
         }
@@ -385,13 +425,14 @@ class Item extends Model
                     }
                 }
             }
-            if ($this->qty < 1) {
+            $qty = $this->getQty();
+            if ($qty < 1) {
                 return '<em class="exhausted"></em>Изчерпан';
-            } else if ($this->qty >= 1 && $this->qty <= 10) {
+            } else if ($qty >= 1 && $qty <= 10) {
                 return '<em class="warning"></em>Последни бройки';
-            } else if ($this->qty > 10 && $this->qty <= 20) {
+            } else if ($qty > 10 && $qty <= 20) {
                 return '<em class="warning"></em>На изчерпване';
-            } else if ($this->qty > 20) {
+            } else if ($qty > 20) {
                 return '<em class="available"></em>Налично';
             }
         }
@@ -616,7 +657,7 @@ class Item extends Model
                 return false;
             }*/
 
-            return $this->qty > 0;
+            return $this->getQty() > 0;
         }
 
         return $this->quantity > 0;
@@ -650,7 +691,7 @@ class Item extends Model
                 return false;
             }
 
-            return $this->qty > 0;
+            return $this->getQty() > 0;
         }
 
         return $this->quantity > 0;
@@ -702,23 +743,6 @@ class Item extends Model
         }
 
         return 'out of stock';
-    }
-
-    public function isOutOfStock()
-    {
-        if (isB2b()) {
-            if ($this->qty < 1) {
-                return true;
-            }
-
-            return false;
-        }
-
-        if ($this->status == 4) {
-            return true;
-        }
-
-        return false;
     }
 
     public function isAvailableInWarehouse($warehouse)
@@ -805,5 +829,32 @@ class Item extends Model
         }
         $this->status = $itemStatus;
         $this->save();
+    }
+
+    // Returns the quantity of the item in waiting orders. It is to be used for substraction from the total qty.
+    private function getWaitingOrdersQty()
+    {
+        $waitingOrdersQty = 0;
+        $waitingOrders = Order::where('status', 6)
+            ->where('type', 1)
+            ->whereHas('itemsRelation', function ($query) {
+                $query->where('item', $this->id);
+            })
+            ->get();
+
+        foreach ($waitingOrders as $order) {
+            foreach ($order->itemsRelation as $orderTtem) {
+                if ($orderTtem->item == $this->id) {
+                    $waitingOrdersQty += $orderTtem->quantity;
+                }
+            }
+        }
+
+        return $waitingOrdersQty;
+    }
+
+    public function getQty()
+    {
+        return $this->qty - $this->getWaitingOrdersQty();
     }
 }

@@ -635,4 +635,13 @@ class Order extends Model
         }
         return $delivered;
     }
+
+    public function getCourier()
+    {
+        if ($this->deliveryRelation) {
+            return $this->deliveryRelation->courier;
+        }
+
+        return $this->courier;
+    }
 }
