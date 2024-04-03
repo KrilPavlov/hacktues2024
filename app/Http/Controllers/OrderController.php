@@ -46,8 +46,7 @@ class OrderController extends Controller
             $orderFast->save();
 
             // Mail to maxauto
-            //Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewFastOrderNotification($request->number, $body));
-
+            Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewFastOrderNotification($request->number, $body));
             return 'success';
         }
 

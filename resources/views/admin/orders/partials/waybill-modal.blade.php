@@ -177,6 +177,7 @@
                     </div>
 
                 </div>
+                <input type="hidden" id="send_notification_2" value="{{ true }}" name="send_notification_2" />
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Затвори</button>

@@ -349,7 +349,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('manufacturers', AdminManufacturerController::class);
         Route::put('/manufacturers-mass/remove', [AdminManufacturerController::class, 'remove'])->name('manufacturers-mass.remove');
         Route::post('update-lock-time/{order}', [AdminOrderController::class, 'updateLockTime'])->name('update-lock-time');
-        Route::get('printOrderDocument/{order}', [AdminOrderController::class, 'printOrderDocument'])->name('print-order');
+        Route::post('printOrderDocument/{order}', [AdminOrderController::class, 'printOrderDocument'])->name('print-order');
         Route::resource('brand-model', AdminBrandModelController::class);
         Route::resource('model-year', AdminModelYearController::class);
     });

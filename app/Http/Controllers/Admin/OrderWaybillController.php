@@ -9,9 +9,12 @@ use App\Libraries\Speedy;
 use App\Libraries\SpeedyRest;
 use App\Notifications\SentOrderNotification;
 use App\Models\Order;
+use App\Notifications\StatusNotification;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
+use Illuminate\Support\Facades\Notification;
+
 
 class OrderWaybillController extends Controller
 {
@@ -76,6 +79,9 @@ class OrderWaybillController extends Controller
             $order->save();
         }
         $order->updateAmount();
+        if ($request->send_notification_2 == 1) {
+            Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
+        }
         return redirect()->back()->with('success', 'Товарителницата беше създадена успешно');
         //        return redirect()->route('admin.order-waybills.show', $order);
     }

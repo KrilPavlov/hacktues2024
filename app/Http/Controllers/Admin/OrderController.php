@@ -21,6 +21,8 @@ use App\Models\OrderUser;
 use Illuminate\Support\Facades\Auth;
 use App\Models\State;
 use App\Models\User;
+use App\Notifications\StatusNotification;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Exp;
 use Illuminate\Support\Facades\View;
@@ -783,6 +785,9 @@ class OrderController extends Controller
             $order->save();
             $order_history = 'Промяна на статуса на поръчката: ' . $order->getHTMLStatus();
             $order->createEventByAdmin($order_history);
+            if ($request->notify == "true") {
+                Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
+            }
             return response()->json(['success' => true, 'message' => 'Статусът е променен на ' . $order->getHTMLStatus()]);
         }
         return response()->json(['success' => false, 'message' => 'Поръчката не е намерена.']);
@@ -867,11 +872,14 @@ class OrderController extends Controller
         return response()->json(['success' => true]);
     }
 
-    public function printOrderDocument(Order $order)
+    public function printOrderDocument(Order $order, Request $request)
     {
         if ($order->status == 6) {
             $order->status = 5;
             $order->save();
+            if ($request->send_notification == 1) {
+                Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
+            }
         }
         return $order->printOrderDocument();
     }

@@ -14,7 +14,7 @@ class RenameProductURLSeeder extends Seeder
      */
     public function run()
     {
-        $item = Item::where('url', '.')->first();
+        $item = Item::where('url', ' .')->first();
         $item->url = "pr-promeni-url";
         $item->save();
     }

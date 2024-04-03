@@ -14,14 +14,20 @@
         <!--begin::Container-->
         <div id="kt_content_container" class="container-xxl">
             <!--begin::Order details page-->
-            <div class="d-flex flex-column gap-7 gap-lg-10">
-                <div class="raw gap-7 gap-lg-10">
-                    <!--begin::Button-->
-                    <a href="{{route('admin.print-order', $order)}}" class="btn btn-primary btn-sm col" target="_blank">Разпечатай</a>
-                    <a href="{{route('admin.orders.edit', $order->number)}}" class="btn btn-primary btn-sm col">Редактирай поръчката</a>
-                    <!--end::Button-->
-                    <!--begin::Button-->
-                    <!--end::Button-->
+            <div class="d-flex flex-column gap-7">
+                <div class="d-flex">
+                    <div class="col">
+                        <!-- Форма за разпечатване -->
+                        <form action="{{ route('admin.print-order', $order) }}" method="POST" target="_blank">
+                            @csrf
+                            <input type="hidden" id="send_notification" value="{{ true }}" name="send_notification" />
+                            <button type="submit" class="btn btn-primary btn-sm col">Разпечатай</button>
+                        </form>
+                    </div>
+                    <div class="col">
+                        <!-- Връзка за редактиране на поръчката -->
+                        <a href="{{ route('admin.orders.edit', $order->number) }}" class="btn btn-primary btn-sm col">Редактирай поръчката</a>
+                    </div>
                 </div>
                 <!--begin::Order summary-->
                 <div class="d-flex flex-column flex-xl-row gap-7 gap-lg-10">
@@ -81,7 +87,7 @@
                                         <!--begin::Date-->
                                         <tr>
                                             <td class="text-dark">
-                                                <div class="d-flex align-items-center">
+                                                <div class="d-flex align-items-center mb-2">
                                                     <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm006.svg-->
                                                     <span class="svg-icon svg-icon-2 me-2">
                                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -91,6 +97,15 @@
                                                     </span>
                                                     <!--end::Svg Icon-->Статус
                                                 </div>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="form-check form-check-custom form-check-solid">
+                                                        <input class="form-check-input" type="checkbox" value="" id="notifyCheckbox" checked="" />
+                                                        <label class="form-check-label" for="notifyCheckbox">
+                                                            Информирай клиента при промяна на статус
+                                                        </label>
+                                                    </div>
+                                                </div>
+
                                             </td>
                                             <td class="fw-bolder text-end">
                                                 <select name="status" id="status_select" class="form-select" data-control="select2" data-placeholder="Изберете статус" data-url="{{route('admin.changeStatus', $order)}}">
@@ -99,6 +114,7 @@
                                                     @endforeach
                                                 </select>
                                             </td>
+
                                         </tr>
                                         @if($order->file)
                                         <tr>
@@ -659,24 +675,30 @@
     $(document).ready(function() {
         // Скриване на контейнера
         $("#admin_note_submit").on('click', function() {
-            console.log('OK');
             $('#kt_modal_1').modal('hide')
+        });
+
+        $('#notifyCheckbox').on('change', function() {
+            let val = document.getElementById('notifyCheckbox').checked ? 1 : 0;
+            $('#send_notification').val(val);
+            $('#send_notification_2').val(val);
         });
 
         $('#status_select').on('change', function(e) {
             let status = $('#status_select').val();
             let url = $('#status_select').data('url');
-            console.log(url);
             $.ajax({
                     url: url,
                     method: "PUT",
                     data: {
-                        status: status
+                        status: status,
+                        notify: document.getElementById('notifyCheckbox').checked
                     },
                 })
                 .done(function(data) {
                     if (data.success) {
                         Swal.fire('', data.message, "success");
+                        console.log('dsdvf ' + document.getElementById('notifyCheckbox').checked);
                     } else {
                         Swal.fire('', data.message, "error");
                     }

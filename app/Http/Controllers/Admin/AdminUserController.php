@@ -4,11 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminUserRequest;
-use App\Models\c;
 use App\Models\User;
 use Illuminate\Http\Request;
-use ResourceBundle;
-use Yajra\DataTables\Contracts\DataTable;
 use Yajra\DataTables\Facades\DataTables;
 
 class AdminUserController extends Controller
