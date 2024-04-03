@@ -110,20 +110,32 @@
                                 <div class="form-group">
                                     <input type="text" id="fname" name="first_name" value="{{ old('first_name') }}" required>
                                     <label for="fname">Име *</label>
+                                    @error('first_name')
+                                    <span class="text-danger">{{ $message }}</span>
+                                    @enderror
                                 </div>
                                 <div class="form-group">
                                     <input type="text" id="lname" name="surname" value="{{ old('surname') }}" required>
                                     <label for="lname">Фамилия *</label>
+                                    @error('surname')
+                                    <span class="text-danger">{{ $message }}</span>
+                                    @enderror
                                 </div>
                             </div>
                             <div class="form-con">
                                 <div class="form-group">
                                     <input type="text" id="phone" name="phone" value="{{ old('phone') }}" required>
                                     <label for="phone">Телефон *</label>
+                                    @error('phone')
+                                    <span class="text-danger">{{ $message }}</span>
+                                    @enderror
                                 </div>
                                 <div class="form-group">
                                     <input type="email" id="email" name="mail" value="{{ old('mail') }}" required>
                                     <label for="email">E-mail *</label>
+                                    @error('mail')
+                                    <span class="text-danger">{{ $message }}</span>
+                                    @enderror
                                 </div>
                             </div>
                             {{--<div class="conformation">
