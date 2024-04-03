@@ -56,9 +56,9 @@
             <h4 style="font-size:18px; color:#000000; text-decoration:none; font-weight:normal;">Данни за доставка</h4>
 
             @if($order->shipping->office)
-            @if($order->shipping->courier == "econt" || $delivery->courier == 1)
+            @if((isset($order->shipping->courier) && $order->shipping->courier == "econt") || (isset($delivery->courier) && $delivery->courier == 1))
             <br />Куриер: <strong style="color:#000000; text-decoration:none; font-weight:normal;">EKONT</strong>
-            @elseif($order->shipping->courier == "speedy" || $delivery->courier == 2)
+            @elseif((isset($order->shipping->courier) && $order->shipping->courier == "speedy") || (isset($delivery->courier) && $delivery->courier == 2))
             <br />Куриер: <strong style="color:#000000; text-decoration:none; font-weight:normal;">Speedy</strong>
             @endif
 
