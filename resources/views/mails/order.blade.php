@@ -1,4 +1,4 @@
-<h3 style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:24px; color:#000000; text-decoration:none; text-align:left; vertical-align:top; line-height:33px; padding:0px; margin:0px;">@if($status) Статуса на поръчка {{$order->number}} е променена на {{$status}} @else Нова поръчка @endif</h3>
+<h3 style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:24px; color:#000000; text-decoration:none; text-align:left; vertical-align:top; line-height:33px; padding:0px; margin:0px;">@if(isset($status)) Статуса на поръчка {{$order->number}} е променена на {{$status}} @else Нова поръчка @endif</h3>
 <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="background-color:#ffffff; margin:0px auto;">
     <tr>
         <td width="50%" align="left" valign="top" bgcolor="#ffffff" style="background-color:#ffffff; font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#666666; text-decoration:none; text-align:left; vertical-align:top; line-height:16px; padding:30px 15px 0px 0px; margin:0px;">
