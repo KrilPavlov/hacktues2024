@@ -148,6 +148,11 @@
                         <input id="delivery_on_request" name="delivery_on_request" class="form-check-input" type="checkbox" @if($item->status_delivery_on_request) checked @endif value="{{$item->status_delivery_on_request}}" />
                         <label for="delivery_on_request" class="form-check-label">Доставка по заявка</label>
                     </div>
+
+                    <div class="form-check form-check-custom form-check-solid mb-2">
+                        <input name="new_product" class="form-check-input" type="checkbox" id="new_product" @if($item->isNew()) checked="checked" @endif/>
+                        <label for="new_product" class="form-check-label">Маркирай като нов продукт</label>
+                    </div>
                 </div>
             </div>
         </div>
@@ -660,7 +665,7 @@
                                         <input type="text" class="form-control mw-100 w-150px" name="new_size_name[]" placeholder="Нов размер" value="{{$size->name}}" />
                                         <input type="number" step='1' class="form-control mw-100 w-150px" name="size_quantity[]" placeholder="Количество" value="{{$size->quantity}}" />
                                         <input type="number" step='0.01' class="form-control mw-100 w-150px" name="size_price[]" placeholder="Оскъпяване (лв.)" value="{{$size->price}}" />
-                                        <input type="number" step='1' class="form-control mw-50 w-100px" name="size_sort[]" placeholder="Сортиране" value="{{$size->sort}}"/>
+                                        <input type="number" step='1' class="form-control mw-50 w-100px" name="size_sort[]" placeholder="Сортиране" value="{{$size->sort}}" />
 
                                         <div class="col">
                                             <label for="size_filter[]" class="form-label">Само филтър</label>

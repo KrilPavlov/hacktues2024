@@ -15,6 +15,7 @@ use App\Models\ItemType;
 use App\Models\ItemVariationType;
 use App\Models\Seo;
 use App\Models\Warehouse;
+use Carbon\Carbon;
 use DateTime;
 
 class ItemService
@@ -58,7 +59,10 @@ class ItemService
         if (isset($data['edate']) && $data['b2b_promo']) {
             $item->edate = DateTime::createFromFormat('d.m.Y', $data['edate'])->getTimestamp();
         }
-        $item->new = now()->getTimestamp();
+        if(isset($data['new_product'])){
+            $new = Carbon::now()->addMonth()->timestamp;
+            $item->new = $new;
+        }
         $item->save();
 
         $this->setWarehouseStatus($data, $item);
@@ -112,7 +116,12 @@ class ItemService
         if (isset($data['edate']) && $data['b2b_promo']) {
             $item->edate = DateTime::createFromFormat('d.m.Y', $data['edate'])->getTimestamp();
         }
-        $item->up = now()->getTimestamp();
+        if(isset($data['new_product'])){
+            $new = Carbon::now()->addMonth()->timestamp;
+            $item->new = $new;
+        } else{
+            $item->new = null;
+        }
         $item->save();
 
         $this->setWarehouseStatus($data, $item);

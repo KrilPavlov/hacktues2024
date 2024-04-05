@@ -129,6 +129,10 @@
                     <input name="delivery_on_request" class="form-check-input" type="checkbox" id="delivery_on_request" />
                     <label for="delivery_on_request" class="form-check-label">Доставка по заявка</label>
                 </div>
+                <div class="form-check form-check-custom form-check-solid mb-2">
+                    <input name="new_product" class="form-check-input" type="checkbox" id="new_product" />
+                    <label for="new_product" class="form-check-label">Маркирай като нов продукт</label>
+                </div>
             </div>
         </div>
     </div>
