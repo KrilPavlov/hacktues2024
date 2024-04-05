@@ -16,18 +16,14 @@
             <!--begin::Order details page-->
             <div class="d-flex flex-column gap-7">
                 <div class="d-flex">
-                    <div class="col">
-                        <!-- Форма за разпечатване -->
-                        <form action="{{ route('admin.print-order', $order) }}" method="POST" target="_blank">
-                            @csrf
-                            <input type="hidden" id="send_notification" value="{{ true }}" name="send_notification" />
-                            <button type="submit" class="btn btn-primary btn-sm col">Разпечатай</button>
-                        </form>
-                    </div>
-                    <div class="col">
-                        <!-- Връзка за редактиране на поръчката -->
-                        <a href="{{ route('admin.orders.edit', $order->number) }}" class="btn btn-primary btn-sm col">Редактирай поръчката</a>
-                    </div>
+                    <!-- Форма за разпечатване -->
+                    <form action="{{ route('admin.print-order', $order) }}" method="POST" target="_blank" style="margin-bottom: 0; margin-right: 1rem;">
+                        @csrf
+                        <input type="hidden" id="send_notification" value="{{ true }}" name="send_notification" />
+                        <button type="submit" class="btn btn-primary btn-sm col">Разпечатай</button>
+                    </form>
+                    <!-- Връзка за редактиране на поръчката -->
+                    <a href="{{ route('admin.orders.edit', $order->number) }}" class="btn btn-primary btn-sm">Редактирай поръчката</a>
                 </div>
                 <!--begin::Order summary-->
                 <div class="d-flex flex-column flex-xl-row gap-7 gap-lg-10">
