@@ -40,12 +40,12 @@
                     <div class="mb-10">
                         <div class="form-check form-check-custom form-check-solid">
                             <input class="form-check-input" name="legal_person" type="checkbox" @if($order->getInvData()) checked @endif value="1" id="legal-person"/>
-                            <label фор="legal-person" class="form-check-label" for="legal-person">
+                            <label for="legal-person" class="form-check-label" for="legal-person">
                                 Юридическо лице
                             </label>
                         </div>
                     </div>
-                    <div class="row" id="legal-person-info" style="display: none;">
+                    <div class="row" id="legal-person-info" @if($order->getInvData()) style="display: block;" @else style="display: none;" @endif>
                         <div class="mb-10">
                             <label for="contact-name" class="form-label">Лице за контакт &ast;</label>
                             <input type="text" id="contact-name" class="form-control form-control-solid" name="contact_name">
