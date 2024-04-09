@@ -1062,7 +1062,6 @@
                 var option = document.createElement('option');
                 option.value = color.id;
                 option.text = color.name;
-                console.log(color.value);
                 option.dataset.color = color.value;
                 select.appendChild(option);
             });

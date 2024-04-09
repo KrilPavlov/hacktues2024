@@ -694,7 +694,6 @@
                 .done(function(data) {
                     if (data.success) {
                         Swal.fire('', data.message, "success");
-                        console.log('dsdvf ' + document.getElementById('notifyCheckbox').checked);
                     } else {
                         Swal.fire('', data.message, "error");
                     }
