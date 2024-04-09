@@ -135,12 +135,13 @@ class OrderWaybillController extends Controller
                 return $value['id'] == $request->city;
             });
             $cityArray = $cities[array_keys($cities)[0]];
+            // dd($cityArray);
             $city = $cityArray['name'];
             $postCode = $cityArray['postCode'];
             $street = $request->street;
             $num = $request->street_number;
             $juridicalEntity = $request->legal_person ? $request->legal_person : null;
-            $labelResponse = $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $num, $request->weight, $request->amount, $request->waybill_content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name, $order->free_delivery);
+            $labelResponse = $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $request->weight, $request->amount, $request->waybill_content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name);
         }
         return $labelResponse;
     }
