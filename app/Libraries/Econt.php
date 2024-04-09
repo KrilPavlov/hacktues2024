@@ -229,6 +229,7 @@ class Econt
         if ($juridicalEntity) {
             $data['label']['juridicalEntity'] = true;
             $data['label']['receiverAgent']['name'] = $contact_name;
+            $data['label']['receiverAgent']['phones'] = [$clientPhone];
         } else {
             $data['label']['juridicalEntity'] = false;
         }
@@ -284,6 +285,7 @@ class Econt
         if ($juridicalEntity) {
             $data['label']['juridicalEntity'] = true;
             $data['label']['receiverAgent']['name'] = $contact_name;
+            $data['label']['receiverAgent']['phones'] = [$clientPhone];
         } else {
             $data['label']['juridicalEntity'] = false;
         }

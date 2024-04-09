@@ -122,7 +122,7 @@ class OrderWaybillController extends Controller
         $sender_phone = env('SENDER_PHONE', '0895536988');
         $sender_agent = 'М. Ауто24';
 
-        $juridicalEntity = isset($request->legal_person);
+        $juridicalEntity = $request->has('legal_person') ? 1 : null;
         if ($request->delivery_method == 'office') {
             $office = $econt->getOffice(intval($request->office));
             if (!$office) {
@@ -139,8 +139,8 @@ class OrderWaybillController extends Controller
             $postCode = $cityArray['postCode'];
             $street = $request->street;
             $num = $request->street_number;
-            $juridicalEntity = $request->legal_person ? $request->legal_person : null;
-            $labelResponse = $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $num, $request->weight, $request->amount, $request->waybill_content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name, $order->free_delivery);
+            $juridicalEntity = $request->has('legal_person') ? 1 : null;
+            $labelResponse = $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $request->weight, $request->amount, $request->waybill_content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name);
         }
         return $labelResponse;
     }

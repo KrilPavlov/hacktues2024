@@ -54,17 +54,24 @@
                                 </div>
                             </div>
                             <div class="col-md-2">
+                                <select class="form-select" aria-label="Select example" name="visibility">
+                                    <option value="" selected>Видимост</option>
+                                    <option value="0">Всички</option>
+                                    <option value="1">MaxAuto24</option>
+                                    <option value="2">B2B</option>
+                                </select>
+                            </div>
+
+
+                            <div class="col-md-2">
                                 <button class="btn btn-danger" type="button" id="remove-promo-btn">Премахни промоция</button>
                             </div>
                             <div class="col-md-2">
                                 <button class="btn btn-danger" type="button" id="remove-mass-btn">Изтрий продукти</button>
                             </div>
-                            <div class="col-md-2">
-                                <button class="btn btn-primary" type="button" id="clone-mass-btn">Клонирай</button>
-                            </div>
                         </div>
                         <div class="row mb-4">
-                                <span class="mt-2 fw-bold fs-6">Корекция на основната цена на продукта/и</span>
+                            <span class="mt-2 fw-bold fs-6">Корекция на основната цена на продукта/и</span>
                             <div class="col-md-1">
                                 <div class="form-group">
                                     <select name="price_change_mode" id="price-change-mode" class="form-control">
@@ -89,28 +96,30 @@
                             <div class="col-md-2">
                                 <button class="btn btn-primary" type="button" id="update-products-btn">Запази</button>
                             </div>
-
+                            <div class="col-md-2">
+                                <button class="btn btn-primary" type="button" id="clone-mass-btn">Клонирай</button>
+                            </div>
                         </div>
-                            <div class="row">
-<!--                                <div class="col-md-2">
+                        <div class="row">
+                            <!--                                <div class="col-md-2">
                                     <div class="form-group">
                                         <label for="promo">Промоция</label>
                                         <input class="form-control" id="promo" type="number" step="0.01" name="promo">
                                     </div>
                                 </div>-->
-                                <div class="col-md-2">
-                                    <div class="form-group">
-                                        <label for="fdate">От</label>
-                                        <input class="form-control" id="fdate" type="date" name="fdate">
-                                    </div>
-                                </div>
-                                <div class="col-md-2">
-                                    <div class="form-group">
-                                        <label for="tdate">До</label>
-                                        <input class="form-control" id="tdate" type="date" name="tdate">
-                                    </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label for="fdate">От</label>
+                                    <input class="form-control" id="fdate" type="date" name="fdate">
                                 </div>
                             </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label for="tdate">До</label>
+                                    <input class="form-control" id="tdate" type="date" name="tdate">
+                                </div>
+                            </div>
+                        </div>
 
                         <div class="product-list">
 
@@ -144,7 +153,7 @@
             </div>
         </form>
         <!--begin::Table-->
-        <div id="loading_spinner" style="display: none;">Зареждане...</div> 
+        <div id="loading_spinner" style="display: none;">Зареждане...</div>
 
         <table class="table align-middle table-row-dashed fs-6 gy-5 mb-0" id="products_datatable" data-load-route="{{ route('data.products.datatable') }}">
             <!--begin::Table head-->

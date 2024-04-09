@@ -13,6 +13,8 @@ class ProductMassUpdateController extends Controller
 {
     public function update(Request $request)
     {
+            
+
         $products = Item::withoutGlobalScopes()->whereIn('id', $request->products)->get();
 
         foreach ($products as $product) {
@@ -55,6 +57,9 @@ class ProductMassUpdateController extends Controller
                 }
             }
 
+            if($request->visibility != null){
+                $product->visibility = $request->visibility;
+            }
             $product->save();
             $product->setQuantityStatus();
         }

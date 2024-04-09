@@ -786,7 +786,11 @@ class OrderController extends Controller
             $order_history = 'Промяна на статуса на поръчката: ' . $order->getHTMLStatus();
             $order->createEventByAdmin($order_history);
             if ($request->notify == "true") {
-                Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
+                try {
+                    Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
+                } catch (\Exception $e) {
+                    return response()->json(['success' => false, 'message' =>'Грешка при изпращане на email: ' . $e->getMessage()]);
+                }
             }
             return response()->json(['success' => true, 'message' => 'Статусът е променен на ' . $order->getHTMLStatus()]);
         }
