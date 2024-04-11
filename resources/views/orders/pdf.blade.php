@@ -132,6 +132,19 @@
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">ДДС 20% (включено):</td>
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>{{ number_format(round($order->amount - ($order->amount/1.2), 2), 2) }} лв.</strong></td>
                     </tr>
+                    @if($order->admin_discount)
+                    <tr>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">Ръчно въведена отстъпка:</td>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>-{{$order->admin_discount}} лв.</strong></td>
+                    </tr>
+                    @endif
+                    @if($order->getPromocodeName())
+                    <tr>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">Промокод: <div class="fs-7  text-dark">Промокод: {{$order->getPromocodeName()}}</div>
+                        </td>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>-{{$order->getPromocodeValue()}} лв.</strong></td>
+                    </tr>
+                    @endif
                     <tr>
                         <td colspan="2">&nbsp;</td>
                     </tr>

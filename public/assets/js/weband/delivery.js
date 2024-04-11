@@ -124,6 +124,19 @@ new Vue({
 
   },
   methods: {
+    storeDiscount: function () {
+      console.log('Add discount');
+      this.$nextTick(() => {
+        if (this.admin_discount_type == 1) {
+          this.admin_discount = (this.admin_discount_value * this.final_price) / 100
+        }
+        else if (this.admin_discount_type == 2) {
+          this.admin_discount = this.admin_discount_value
+        }
+        this.restoreFinalPrice();
+      })
+
+    },
     showItems: function () {
       this.showNewItemsList = true;
     },
@@ -794,18 +807,7 @@ new Vue({
       })
     },
 
-    storeDiscount() {
-      this.$nextTick(() => {
-        if (this.admin_discount_type == 1) {
-          this.admin_discount = (this.admin_discount_value * this.final_price) / 100
-        }
-        else if (this.admin_discount_type == 2) {
-          this.admin_discount = this.admin_discount_value
-        }
-        this.restoreFinalPrice();
-      })
-
-    },
+    
     restoreFinalPrice() {
       this.final_price = this.total_price;
       this.calculateDeliveryPrice();

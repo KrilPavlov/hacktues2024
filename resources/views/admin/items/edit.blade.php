@@ -1015,8 +1015,6 @@
     Dropzone.autoDiscover = false; // Disable auto-initialization
 
     // Initialize Dropzone
-
-
     const imageDeleteButtons = document.querySelectorAll(".image-delete-btn");
     imageDeleteButtons.forEach(function(button) {
         button.addEventListener("click", function(e) {

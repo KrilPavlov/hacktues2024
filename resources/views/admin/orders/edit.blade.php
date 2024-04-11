@@ -136,6 +136,43 @@
         <!--end::Post-->
     </div>
     <!--end::Content-->
+    <div class="modal fade" tabindex="-1" id="add_discount_form">
+        <div class="modal-dialog">
+            <!-- <form action="{{route('admin.orders.addDiscount', $order)}}" method="POST">
+                @csrf
+                @method('POST') -->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Добави отстъпка</h5>
+                    <!--begin::Close-->
+                    <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="svg-icon svg-icon-2x"></span>
+                    </div>
+                    <!--end::Close-->
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col">
+                            <select class="form-select" aria-label="Тип отстъпка" name="discount_type" v-model="admin_discount_type">
+                                <option value="1" selected >%</option>
+                                <option value="2">лв.</option>
+                            </select>
+                        </div>
+
+                        <div class="col">
+                            <input type="number" class="form-control" step="0.01" name="discount_value" placeholder="Въведете стойност" v-model="admin_discount_value">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
+                    <button type="button" class="btn btn-primary" @click="storeDiscount" data-bs-dismiss="modal">Добави</button>
+                </div>
+            </div>
+            <!-- </form> -->
+        </div>
+    </div>
 </div>
 
 
@@ -226,43 +263,7 @@
     </div>
 </div>
 
-<div class="modal fade" tabindex="-1" id="add_discount_form">
-    <div class="modal-dialog">
-        <!-- <form action="{{route('admin.orders.addDiscount', $order)}}" method="POST">
-                @csrf
-                @method('POST') -->
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Добави отстъпка</h5>
-                <!--begin::Close-->
-                <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
-                    <span class="svg-icon svg-icon-2x"></span>
-                </div>
-                <!--end::Close-->
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col">
-                        <select class="form-select" aria-label="Тип отстъпка" name="discount_type" v-model="admin_discount_type">
-                            <option value="1">%</option>
-                            <option value="2">лв.</option>
-                        </select>
-                    </div>
 
-                    <div class="col">
-                        <input type="number" class="form-control" step="0.01" name="discount_value" placeholder="Въведете стойност" v-model="admin_discount_value">
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Откажи</button>
-                <button type="button" class="btn btn-primary" @click="storeDiscount" data-bs-dismiss="modal">Добави</button>
-            </div>
-        </div>
-        <!-- </form> -->
-    </div>
-</div>
 
 
 @endsection
