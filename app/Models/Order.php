@@ -330,6 +330,11 @@ class Order extends Model
         return $this->free_delivery ? $this->amount : $this->amount - $this->delivery_price;
     }
 
+    public function hasInvoice()
+    {
+        return (bool)$this->billing;
+    }
+
     public function getInvData()
     {
         $invoice_data = OrderBilling::where('order', $this->id)->first();

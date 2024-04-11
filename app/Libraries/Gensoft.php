@@ -64,26 +64,29 @@ class Gensoft
     {
         $url = $this->base_url.'/Order';
 
-        $company = $order->getCompany();
-        $email = $order->getOrderEmail();
-        $phone = $order->getOrderPhone();
-        $city = $order->getCityInvoice();
-        $name = $order->getName();
-        $address = $order->getAddressInvoice();
-        if ((isset($order->shipping) && $order->shipping == "econt") || $order->getCourier() == 1) {
-            $company = 'ЕКОНТ ЕКСПРЕС ДРЕБНО';
-            $name = 'ЕКОНТ ЕКСПРЕС ДРЕБНО';
-            $email = 'contact@maxauto24.com';
-            $phone = '0895536988';
-            $city = '';
-            $address = '';
-        } else if ((isset($order->shipping) && $order->shipping == "speedy") || $order->getCourier() == 2) {
-            $company = 'СПИДИ ДРЕБНО';
-            $name = 'СПИДИ ДРЕБНО';
-            $email = 'info@maxauto24.com';
-            $phone = '0887092850';
-            $city = '';
-            $address = '';
+        if ($order->getInvData()) {
+            $company = $order->getCompany();
+            $email = $order->getOrderEmail();
+            $phone = $order->getOrderPhone();
+            $city = $order->getCityInvoice();
+            $name = $order->getName();
+            $address = $order->getAddressInvoice();
+        } else {
+            if ((isset($order->shipping) && $order->shipping == "econt") || $order->getCourier() == 1) {
+                $company = 'ЕКОНТ ЕКСПРЕС ДРЕБНО';
+                $name = 'ЕКОНТ ЕКСПРЕС ДРЕБНО';
+                $email = 'contact@maxauto24.com';
+                $phone = '0895536988';
+                $city = '';
+                $address = '';
+            } else if ((isset($order->shipping) && $order->shipping == "speedy") || $order->getCourier() == 2) {
+                $company = 'СПИДИ ДРЕБНО';
+                $name = 'СПИДИ ДРЕБНО';
+                $email = 'info@maxauto24.com';
+                $phone = '0887092850';
+                $city = '';
+                $address = '';
+            }
         }
 
         $response = Http::withHeaders([
