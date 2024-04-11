@@ -64,7 +64,7 @@ class Gensoft
     {
         $url = $this->base_url.'/Order';
 
-        if ($order->hasInvoice()) {
+        if ($order->getInvData()) {
             $company = $order->getCompany();
             $email = $order->getOrderEmail();
             $phone = $order->getOrderPhone();
