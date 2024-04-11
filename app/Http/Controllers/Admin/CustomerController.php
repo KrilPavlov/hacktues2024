@@ -35,13 +35,12 @@ class CustomerController extends Controller
 
     public function update(Request $request, User $customer)
     {
-        if($customer){
+        if ($customer) {
             $customer->discount = $request->percentage;
             $customer->save();
             return redirect()->route('admin.customers.index')->with('success', 'Промените бяха запазени.');
         }
         return redirect()->route('admin.customers.index')->with('error', 'Потребителят не е открит!');
-
     }
 
     public function destroy(User $customer)
@@ -52,9 +51,14 @@ class CustomerController extends Controller
         }
         return response()->json(['success' => false, 'message' => "Потребителят не е открит."]);
     }
-    public function getDatatable()
+    public function getDatatable(Request $request)
     {
         $customers = User::where('admin', 0)
+            ->when($request->filled('name'), function ($query) use ($request) {
+                return $query->where('name', 'like', '%' . $request->input('name') . '%')
+                    ->orWhere('email', 'like', '%' . $request->input('name') . '%')
+                    ->orWhere('phone', 'like', '%' . $request->input('name') . '%');
+            })
             ->orderBy('id', 'desc');
 
         return DataTables::of($customers)
