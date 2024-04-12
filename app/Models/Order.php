@@ -584,7 +584,7 @@ class Order extends Model
             $speedy = new SpeedyRest;
             $tracking = $speedy->getTracking($this->tracking)['parcels']; //[0]['operations'];
             if ($tracking && !isset($tracking[0]['error'])) {
-                $tracking = collect($tracking[0]['perations'])->map(function ($track) {
+                $tracking = collect($tracking[0]['operations'])->map(function ($track) {
                     $time = new DateTime($track['dateTime']);
                     $time = $time->format('d.m.Y H:i');
                     return [
