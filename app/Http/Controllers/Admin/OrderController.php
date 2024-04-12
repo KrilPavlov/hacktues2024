@@ -139,6 +139,7 @@ class OrderController extends Controller
             $order->delivery_price = $request->delivery_price;
         }
         $order->status = 6;
+        $order->payment = $request->payment_method;
         $order->save();
         $order->updateAmount();
 
@@ -315,6 +316,7 @@ class OrderController extends Controller
             $order->admin_discount = $request->admin_discount ? floatval($request->admin_discount) : 0;
         }
         $order->courier = ($request->courier == 'econt') ? 1 : 2;
+        $order->payment = $request->payment_method;
         $order->updateAmount();
         $order->generatePdf($order->b2b_delivery_method);
         $order->save();
