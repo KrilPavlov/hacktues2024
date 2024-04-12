@@ -627,7 +627,7 @@ class Order extends Model
             if ($courier == 'speedy') {
                 $speedy = new SpeedyRest;
                 $tracking = $speedy->getTracking($this->tracking)['parcels']; //[0]['operations'];
-                if ($tracking && isset($tracking[0]['operations']['operationCode']) && end($tracking[0]['operations'])['operationCode'] == -14) {
+                if ($tracking && isset($tracking[0]['operations'][1]['operationCode']) && end($tracking[0]['operations'])['operationCode'] == -14) {
                     $delivered = true;
                 }
             } else if ($courier == 'econt') {
