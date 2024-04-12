@@ -532,6 +532,10 @@
                                     </div>
                                     <!--end::Input group-->
                                 </div>
+                                <div class="form-check form-check-custom form-check-solid mb-2">
+                                    <input name="b2b_new_product" class="form-check-input" type="checkbox" id="b2b_new_product" @if($item->isUp()) checked="checked" @endif/>
+                                    <label for="b2b_new_product" class="form-check-label">Маркирай като нов продукт</label>
+                                </div>
                                 <!--end:Tax-->
                             </div>
                             <!--end::Card header-->

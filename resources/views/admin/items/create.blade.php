@@ -130,7 +130,7 @@
                     <label for="delivery_on_request" class="form-check-label">Доставка по заявка</label>
                 </div>
                 <div class="form-check form-check-custom form-check-solid mb-2">
-                    <input name="new_product" class="form-check-input" type="checkbox" id="new_product" />
+                    <input name="new_product" class="form-check-input" type="checkbox" id="new_product" checked="checked"/>
                     <label for="new_product" class="form-check-label">Маркирай като нов продукт</label>
                 </div>
             </div>
@@ -505,6 +505,10 @@
                                     <!--end::Input-->
                                 </div>
                                 <!--end::Input group-->
+                            </div>
+                            <div class="form-check form-check-custom form-check-solid mb-2">
+                                <input name="b2b_new_product" class="form-check-input" type="checkbox" id="b2b_new_product" checked="checked"/>
+                                <label for="b2b_new_product" class="form-check-label">Маркирай като нов продукт</label>
                             </div>
                             <!--end:Tax-->
                         </div>
