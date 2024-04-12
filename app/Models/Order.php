@@ -583,7 +583,7 @@ class Order extends Model
         if ($courier == 'speedy') {
             $speedy = new SpeedyRest;
             $tracking = $speedy->getTracking($this->tracking)['parcels']; //[0]['operations'];
-            if ($tracking && isset($tracking[0]['operations']['operationCode'])) {
+            if ($tracking && isset($tracking[0]['operations'][1]['operationCode'])) {
                 $tracking = collect($tracking[0]['operations'])->map(function ($track) {
                     // dd($track);
                     $time = new DateTime($track['dateTime']);
