@@ -582,10 +582,9 @@ class Order extends Model
         $tracking = null;
         if ($courier == 'speedy') {
             $speedy = new SpeedyRest;
-            $tracking = $speedy->getTracking($this->tracking)['parcels']; //[0]['operations'];
-            if ($tracking && isset($tracking[0]['operations'][1]['operationCode'])) {
-                $tracking = collect($tracking[0]['operations'])->map(function ($track) {
-                    // dd($track);
+            $tracking = $speedy->getTracking(654645146)['parcels']; //[0]['operations'];
+            if ($tracking && !isset($tracking[0]['error'])) {
+                $tracking = collect($tracking[0o]['perations'])->map(function ($track) {
                     $time = new DateTime($track['dateTime']);
                     $time = $time->format('d.m.Y H:i');
                     return [
@@ -595,7 +594,7 @@ class Order extends Model
                     ];
                 });
             } else {
-                $tracking['error'] = 'Възникна грешка при проследяването!';
+                $tracking['error'] = $tracking[0]['error']['message'];
             }
         } else if ($courier == 'econt') {
             $econt = new Econt;
