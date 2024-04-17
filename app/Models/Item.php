@@ -248,7 +248,7 @@ class Item extends Model
         return $this->hasProductPromo();
     }
 
-    private function hasProductPromo()
+    public function hasProductPromo()
     {
         if (filled($this->promo)) {
             $now = time();
