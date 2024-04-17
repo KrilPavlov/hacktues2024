@@ -150,8 +150,8 @@
                     </div>
 
                     <div class="form-check form-check-custom form-check-solid mb-2">
-                        <input name="new_product" class="form-check-input" type="checkbox" id="new_product" @if($item->isNew()) checked="checked" @endif/>
-                        <label for="new_product" class="form-check-label">Маркирай като нов продукт</label>
+                        <button class="btn btn-warning" id="new-mark-button" @if($item->isNew()) style="display: none;" @endif data-route="{{route('admin.mark_as_new', $item)}}" data-is-b2b="">Маркирай като нов продукт </button>
+                        <button class="btn btn-secondary" id="new-unmark-button" @if(!$item->isNew()) style="display: none;" @endif data-route="{{route('admin.unmark_as_new', $item)}}" data-is-b2b="">Отмаркирай като нов продукт</button>
                     </div>
                 </div>
             </div>
@@ -533,8 +533,8 @@
                                     <!--end::Input group-->
                                 </div>
                                 <div class="form-check form-check-custom form-check-solid mb-2">
-                                    <input name="b2b_new_product" class="form-check-input" type="checkbox" id="b2b_new_product" @if($item->isUp()) checked="checked" @endif/>
-                                    <label for="b2b_new_product" class="form-check-label">Маркирай като нов продукт</label>
+                                    <button class="btn btn-warning" id="b2b-new-mark-button" @if($item->isUp()) style="display: none;" @endif data-route="{{route('admin.mark_as_new', $item)}}" data-is-b2b="1">Маркирай като нов продукт </button>
+                                    <button class="btn btn-secondary" id="b2b-new-unmark-button" @if(!$item->isUp()) style="display: none;" @endif data-route="{{route('admin.unmark_as_new', $item)}}" data-is-b2b="1">Отмаркирай като нов продукт</button>
                                 </div>
                                 <!--end:Tax-->
                             </div>
@@ -906,6 +906,63 @@
     }
 
     $(document).ready(function() {
+
+        function markAsNew(button) {
+            var route = $(button).data('route');
+            var isB2b = $(button).data('is-b2b');
+
+            $.ajax({
+                url: route,
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    is_b2b: isB2b
+                },
+                success: function(response) {
+                    console.log('Операцията е успешна:', response);
+                    // Обновление на UI в зависимост от това кой бутон е натиснат
+                    if (button.id === 'b2b-new-mark-button') {
+                        $('#b2b-new-mark-button').hide();
+                        $('#b2b-new-unmark-button').show();
+                    } else if (button.id === 'b2b-new-unmark-button') {
+                        $('#b2b-new-unmark-button').hide();
+                        $('#b2b-new-mark-button').show();
+                    } else if (button.id === 'new-unmark-button') {
+                        $('#new-unmark-button').hide();
+                        $('#new-mark-button').show();
+                    } else if (button.id === 'new-mark-button') {
+                        $('#new-mark-button').hide();
+                        $('#new-unmark-button').show();
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Грешка при операцията:', error);
+                }
+            });
+        }
+
+        $('#b2b-new-mark-button').click(function(event) {
+            event.preventDefault();
+            markAsNew(this);
+        });
+
+        $('#b2b-new-unmark-button').click(function(event) {
+            event.preventDefault();
+            markAsNew(this);
+        });
+
+        $('#new-mark-button').click(function(event) {
+            event.preventDefault();
+            markAsNew(this);
+        });
+
+        $('#new-unmark-button').click(function(event) {
+            event.preventDefault();
+            markAsNew(this);
+        });
+
+
+
         $('.product_media_alt').on('input', function() {
             var altTextValue = $(this).val();
             var altUrl = $(this).data('alt-url');

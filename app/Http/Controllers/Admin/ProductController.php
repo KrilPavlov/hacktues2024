@@ -28,8 +28,7 @@ use App\Models\Seo;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
 use App\Traits\Image;
-
-
+use Carbon\Carbon;
 
 class ProductController extends Controller
 {
@@ -554,5 +553,30 @@ class ProductController extends Controller
             return response()->json(['success' => true, 'message' => 'Бележката беше вписана.']);
         }
         return redirect()->back()->with('error', 'Неуспешно вписване на бележка.');
+    }
+
+    public function markAsNew(Request $request, Item $item){
+        if($item){
+            $new = Carbon::now()->addMonth()->timestamp;
+
+            if($request->is_b2b == 1){
+                $item->up = $new;
+            }else{
+                $item->new = $new;
+            }
+            $item->save(); 
+            return response()->json(['success' => true, 'message' => "Успешно маркирахте продукта като нов"]);
+        }
+    }
+    public function unmarkAsNew(Request $request, Item $item){
+        if($item){
+            if($request->is_b2b == 1){
+                $item->up = null;
+            }else{
+                $item->new = null;
+            }
+            $item->save(); 
+            return response()->json(['success' => true, 'message' => "Успешно отмаркирахте продукта като нов"]);
+        }
     }
 }

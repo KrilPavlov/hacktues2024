@@ -815,7 +815,6 @@
                             text: obj.name
                         };
                     });
-
                     return {
                         results: results,
                     };
@@ -825,7 +824,6 @@
             placeholder: 'Изберете продукти',
             minimumInputLength: 3 // Минимален брой символи преди изпращане на заявка
         });
-
 
         $('#date-published').flatpickr()
 

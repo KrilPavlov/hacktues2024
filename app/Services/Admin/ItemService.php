@@ -120,15 +120,6 @@ class ItemService
         if (isset($data['edate']) && $data['b2b_promo']) {
             $item->edate = DateTime::createFromFormat('d.m.Y', $data['edate'])->getTimestamp();
         }
-        $item->new = null;
-        $item->up = null;
-        $new = Carbon::now()->addMonth()->timestamp;
-        if(isset($data['new_product'])){
-            $item->new = $new;
-        }
-        if(isset($data['b2b_new_product'])){
-            $item->up = $new;
-        }
         $item->save();
 
         $this->setWarehouseStatus($data, $item);
