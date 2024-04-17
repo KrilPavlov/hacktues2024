@@ -108,6 +108,7 @@ if (document.getElementById('products-app')) {
                     quantity: this.quantity
                 })
                     .then(res => {
+                        if(res.data.success){
                         this.$store.commit('products', res.data.products)
                         this.$store.commit('total', res.data.total)
                         this.$store.commit('original_total', res.data.original_total)
@@ -129,7 +130,16 @@ if (document.getElementById('products-app')) {
                             value: res.data.addedProductPrice,
                             currency: 'BGN'
                         });
-
+                    }
+                    else{
+                        this.$toastr.Add({
+                            name: 'add_to_cart_faild',
+                            title: "Този продукт не може да бъде добавен в количката, защото няма зададено тегло.",
+                            msg: '',
+                            position: 'toast-top-center',
+                            type: 'error'
+                        });
+                    }
                         /*this.$toastr.Add({
                             name: 'add_to_cart_success',
                             title: 'Продуктът беше добавен в количката.',
