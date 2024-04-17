@@ -119,4 +119,13 @@ class User extends Authenticatable
             $this->permissions()->detach($permision_id);
         }
     }
+
+    public function getWarehouse()
+    {
+        if ($this->operatorRelation) {
+            return $this->operatorRelation->warehouse;
+        }
+
+        return null;
+    }
 }

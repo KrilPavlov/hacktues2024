@@ -657,7 +657,7 @@ class Item extends Model
                 return false;
             }*/
 
-            return $this->getQty() > 0;
+            return $this->getWarehouseQty(Auth::user()->getWarehouse()) > 0;
         }
 
         return $this->quantity > 0;
@@ -721,10 +721,16 @@ class Item extends Model
 
             if (!empty($warehouse)) {
                 foreach ($warehouse as $name => $qty) {
-                    if ($qty > 0) {
-                        $wh = $warehouses->where('name', $name)->first();
+                    $modelWarehouse = $warehouses->where('name', $name)->first();
+                    if ($modelWarehouse) {
+                        $finalQty = $this->getWarehouseQty($modelWarehouse->id);
+                    } else {
+                        $finalQty = $qty;
+                    }
+                    if ($finalQty > 0) {
+                        $wh = $modelWarehouse;
                         if ($wh) {
-                            $av[] = $warehouses->where('name', $name)->first()->short;
+                            $av[] = $modelWarehouse->short;
                         }
                     }
                 }
@@ -832,15 +838,32 @@ class Item extends Model
     }
 
     // Returns the quantity of the item in waiting orders. It is to be used for substraction from the total qty.
-    private function getWaitingOrdersQty()
+    private function getWaitingOrdersQty($warehouse = null)
     {
         $waitingOrdersQty = 0;
-        $waitingOrders = Order::where('status', 6)
-            ->where('type', 1)
-            ->whereHas('itemsRelation', function ($query) {
-                $query->where('item', $this->id);
+
+        if ($warehouse) {
+            $waitingOrders = Order::whereHas('user', function ($query) use ($warehouse) {
+                $query->whereHas('operatorRelation', function ($query) use ($warehouse) {
+                    $query->where('warehouse', $warehouse);
+                });
             })
-            ->get();
+                ->where('status', 6)
+                ->where('type', 1)
+                ->whereHas('itemsRelation', function ($query) {
+                    $query->where('item', $this->id);
+                })
+                ->get();
+        } else {
+            $waitingOrders = Order::where('status', 6)
+                ->where('type', 1)
+                ->whereHas('itemsRelation', function ($query) {
+                    $query->where('item', $this->id);
+                })
+                ->get();
+        }
+
+
 
         foreach ($waitingOrders as $order) {
             foreach ($order->itemsRelation as $orderTtem) {
@@ -857,4 +880,19 @@ class Item extends Model
     {
         return $this->qty - $this->getWaitingOrdersQty();
     }
+
+    public function getWarehouseQty($warehouse)
+    {
+        $warehouseModel = Warehouse::find($warehouse);
+        if (!$warehouseModel) {
+            return 0;
+        }
+        // get waiting orders for the warehouse
+        $waitingOrdersQty = $this->getWaitingOrdersQty($warehouse);
+        // get the qty for the warehouse
+        $warehouseQty = (int)unserialize($this->warehouse)[$warehouseModel->name] ?? 0;
+
+        return $warehouseQty - $waitingOrdersQty;
+    }
+
 }

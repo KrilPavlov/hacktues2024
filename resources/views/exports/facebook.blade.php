@@ -27,8 +27,8 @@
         <g:condition>new</g:condition>
         <g:availability>{{ $item->getAvailabilityForFacebookExport() }}</g:availability>
         <g:price>{{ $item->price }} BGN</g:price>
-        @if($item->hasPromo())
-            <g:sale_price>{{ $item->getFinalPrice() }} BGN</g:sale_price>
+        @if($item->hasProductPromo())
+            <g:sale_price>{{ $item->promo }} BGN</g:sale_price>
             <g:custom_label_{{ $labelCount }}>Намален</g:custom_label_{{ $labelCount }}>
             @php $labelCount++; @endphp
         @endif
