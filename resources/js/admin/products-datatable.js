@@ -7,6 +7,9 @@ $(document).ready(function () {
     $('#manufacturer').val(localStorage.getItem('admin_products_manufacturer'));
     $('#manufacturer').trigger('change');
     $('#visibility').val(localStorage.getItem('admin_products_visibility'));
+    $('#visibility').trigger('change');
+    $('#weight').val(localStorage.getItem('admin_products_weight'));
+    $('#weight').trigger('change');
 
     function fill_datatable() {
         var route = $('#products_datatable').data('load-route');
@@ -15,11 +18,13 @@ $(document).ready(function () {
         var published = $('#published').val();
         var manufacturer = $('#manufacturer').val();
         var visibility = $('#visibility').val();
+        var weight = $('#weight').val();
         localStorage.setItem('admin_products_search', search);
         localStorage.setItem('admin_products_category', category);
         localStorage.setItem('admin_products_published', published);
         localStorage.setItem('admin_products_manufacturer', manufacturer);
         localStorage.setItem('admin_products_visibility', visibility);
+        localStorage.setItem('admin_products_weight', weight);
         return $('#products_datatable').DataTable({
             processing: true,
             serverSide: true,
@@ -34,6 +39,7 @@ $(document).ready(function () {
                     published: published,
                     manufacturer: manufacturer,
                     visibility: visibility,
+                    weight: weight
                 },
                 "beforeSend": function () {
                     $('#loading_spinner').show(); // Показване на индикатора за зареждане преди изпращане на заявката
@@ -120,6 +126,7 @@ $(document).ready(function () {
         $('#published').val('all').trigger('change');
         $('#manufacturer').val('all').trigger('change');
         $('#visibility').val('all').trigger('change');
+        $('#weight').val('all').trigger('change');
         datatable = fill_datatable();
     })
     datatable.on('select', function (e, dt, type, indexes) {
@@ -321,6 +328,7 @@ $(document).ready(function () {
     const manufacturerSelect = document.getElementById('manufacturer');
     const publishedSelect = document.getElementById('published');
     const visibilitySelect = document.getElementById('visibility');
+    const weightSelect = document.getElementById('weight');
     const removeFiltersButton = document.getElementById('remove_filters');
 
     searchInput.addEventListener('input', toggleRemoveFiltersButton);
@@ -328,13 +336,15 @@ $(document).ready(function () {
     manufacturerSelect.addEventListener('change', toggleRemoveFiltersButton);
     publishedSelect.addEventListener('change', toggleRemoveFiltersButton);
     visibilitySelect.addEventListener('change', toggleRemoveFiltersButton);
+    weightSelect.addEventListener('change', toggleRemoveFiltersButton);
 
     function toggleRemoveFiltersButton() {
         const anyFilterApplied = searchInput.value.trim() !== '' ||
             categorySelect.value !== 'all' ||
             manufacturerSelect.value !== 'all' ||
             publishedSelect.value !== 'all' ||
-            visibilitySelect.value !== 'all';
+            visibilitySelect.value !== 'all' || 
+            weightSelect.value !== 'all';
         removeFiltersButton.style.display = anyFilterApplied ? 'inline-block' : 'none';
     }
     toggleRemoveFiltersButton();
