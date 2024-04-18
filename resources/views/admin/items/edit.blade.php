@@ -204,11 +204,11 @@
                                     <label class="required form-label">Наименование на продукта</label>
                                     <!--end::Label-->
                                     <!--begin::Input-->
-                                    <input type="text" name="product_name" class="form-control mb-2" placeholder="Въведете наименованието на продукта." value="{{ $item->name }}" required />
+                                    <input type="text" id="product_name" name="product_name" class="form-control mb-2" placeholder="Въведете наименованието на продукта." value="{{ $item->name }}" required />
                                     <label class="required form-label">URL</label>
                                     <!--end::Label-->
                                     <!--begin::Input-->
-                                    <input type="text" name="url" class="form-control mb-4" placeholder="Въведете наименованието на продукта." value="{{ $item->url }}" required />
+                                    <input type="text" name="url" id="url" class="form-control mb-4" placeholder="Въведете уникален URL на продукта." value="{{ $item->url }}" required />
                                     <!--end::Input-->
                                     <div class="d-flex flex-wrap gap-5">
                                         <!--begin::Input group-->
@@ -1387,7 +1387,6 @@
 
         $('#product_name').change(function(e) {
             let title = $('#product_name').val();
-            $('#seo_title').val(title);
             $.ajax({
                 url: "{{ route('admin.getSlug') }}",
                 method: "GET",
