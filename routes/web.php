@@ -87,10 +87,6 @@ use App\Http\Controllers\Admin\StatisticController as AdminStatisticController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/info', function () {
-    phpinfo();
-});
-
 Route::get('joomla-export', [JoomlaExportController::class, 'index']);
 Route::get('joomla-export/prices', [JoomlaExportController::class, 'prices']);
 Route::get('/facebook', [ExportController::class, 'facebook']);

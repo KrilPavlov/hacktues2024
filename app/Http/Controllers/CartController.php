@@ -89,10 +89,10 @@ class CartController extends Controller
 
     public function add(Request $request, Item $item)
     {
-        if(!$item->delivery || $item->delivery == 0){
+        /*if(!$item->delivery || $item->delivery == 0){
             return ['success' => false];
 
-        }
+        }*/
         $itemTypes = DB::table('items_types')->whereIn('id', $request->type)->get();
         $itemColor = DB::table('items_types')->where('id', $request->color)->first();
 
