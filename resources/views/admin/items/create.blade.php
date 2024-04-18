@@ -270,7 +270,7 @@
                                         <label class="required form-label">Тегло</label>
                                         <!--end::Label-->
                                         <!--begin::Editor-->
-                                        <input type="text" name="weight" class="form-control mb-2" placeholder="Тегло на продукта в кг." require />
+                                        <input type="text" name="weight" class="form-control mb-2" placeholder="Тегло на продукта в кг." required />
                                         <div class="text-muted fs-7 mb-10">Въведете теглото на продукта в кг.</div>
                                     </div>
                                     <div class="fv-row w-100 flex-md-root">
