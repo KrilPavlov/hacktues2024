@@ -316,6 +316,7 @@ class CartController extends Controller
         $free = getFree();
 
         return [
+            'success' => true,
             'productsCount' => $cart->count(),
             'products' => $cart->content(),
             'total' => $cartTotal,
