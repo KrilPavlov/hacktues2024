@@ -343,9 +343,11 @@ class OrderController extends Controller
                     $query->whereHas('orderUser', function ($query) use ($request) {
                         $query->where('name', 'like', '%' . $request->input('name') . '%')
                             ->orWhere('surname', 'like', '%' . $request->input('name') . '%')
-                            ->orWhere('phone', 'like', '%' . $request->input('name') . '%');
+                            ->orWhere('phone', 'like', '%' . $request->input('name') . '%')
+                            ->orWhere('email', 'like', '%' . $request->input('name') . '%');
                     })
-                        ->orWhere('number', 'like', '%' . $request->input('name') . '%');
+                        ->orWhere('number', 'like', '%' . $request->input('name') . '%')
+                        ->orWhere('tracking', 'like', '%' . $request->input('name') . '%');
                 });
             })
             ->orderByDesc('id');
