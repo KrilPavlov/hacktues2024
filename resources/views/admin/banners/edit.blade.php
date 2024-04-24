@@ -95,12 +95,12 @@
                 selector: 'textarea.wysiwyg',
                 height: 300,
                 plugins: [
-                    'advlist autolink lists link charmap print preview anchor',
-                    'searchreplace visualblocks code fullscreen',
-                    'insertdatetime media table contextmenu paste code',
-                    'textcolor', 'code'
-                ],
-                toolbar: 'code | undo redo | insert | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor | fontsizeselect fontselect',
+                'advlist autolink lists link charmap print preview anchor',
+                'searchreplace visualblocks code fullscreen',
+                'insertdatetime media table contextmenu paste code',
+                'textcolor', 'code', 'image', 'lists'
+            ],
+            toolbar: 'code | undo redo | insert | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor | fontsizeselect fontselect | image | numlist bullist',
                 content_css: '//www.tinymce.com/css/codepen.min.css'
             });
         });

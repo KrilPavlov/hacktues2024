@@ -94,7 +94,7 @@ class ModelYearController extends Controller
     public function getDatatable(Request $request)
     {
         $years = BrandModelYear::when($request->filled('name'), function ($query) use ($request) {
-            $query->where('name', 'like', '%' . $request->input('name') . '%');
+            $query->where('year', 'like', '%' . $request->input('name') . '%');
         })->when($request->filled('brand') && $request->brand != 'all', function ($query) use ($request) {
             $query->where('brand', $request->brand);
         })->when($request->filled('model') && $request->model != 'all', function ($query) use ($request) {

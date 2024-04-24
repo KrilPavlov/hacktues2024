@@ -84,12 +84,12 @@
                 selector: 'textarea.wysiwyg',
                 height: 300,
                 plugins: [
-                    'advlist autolink lists link charmap print preview anchor',
-                    'searchreplace visualblocks code fullscreen',
-                    'insertdatetime media table contextmenu paste code',
-                    'textcolor', 'code', 'image'
-                ],
-                toolbar: 'code | undo redo | insert | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor | fontsizeselect fontselect | image',
+                'advlist autolink lists link charmap print preview anchor',
+                'searchreplace visualblocks code fullscreen',
+                'insertdatetime media table contextmenu paste code',
+                'textcolor', 'code', 'image', 'lists'
+            ],
+            toolbar: 'code | undo redo | insert | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor | fontsizeselect fontselect | image | numlist bullist',
                 content_css: '//www.tinymce.com/css/codepen.min.css',
                 images_upload_url: "{{ route('admin.wysiwyg-media.store') }}",
                 images_upload_handler: function(blobInfo, success, failure) {
