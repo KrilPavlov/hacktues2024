@@ -267,7 +267,7 @@ $(document).ready(function () {
           toastMsg('error', errorIcon, 'Възникна грешка, моля опитайте отново');
         }
 
-        // Close popup 
+        // Close popup
         $.fancybox.close();
         setTimeout(() => detachToast(), 10000);
       },
