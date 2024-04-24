@@ -202,6 +202,6 @@
 </main>
 @endsection
 
-@push('pre_scripts')
+{{--@push('pre_scripts')
     <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
-@endpush
+@endpush--}}
