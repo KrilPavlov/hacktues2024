@@ -495,7 +495,7 @@
                                                         <div class="d-flex align-items-center text-dark">
                                                             <!--begin::Thumbnail-->
                                                             <div>
-                                                                <a href="{{route('items.show', $item->itemAdminRelation()->url)}}" class="symbol symbol-50px">
+                                                                <a href="{{route('admin.products.edit', $item->itemAdminRelation())}}" class="symbol symbol-100px">
                                                                     <span class="symbol-label" style="background-image:url({{$item->getImagePath('Small')}});"></span>
                                                                 </a>
                                                             </div>

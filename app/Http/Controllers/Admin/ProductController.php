@@ -64,10 +64,10 @@ class ProductController extends Controller
             ->when(filled($request->visibility) && $request->visibility != 'all', function ($query) use ($request) {
                 return $query->where('visibility', $request->visibility);
             })
-            ->when(filled($request->weight) && $request->weight == 0, function ($query) use ($request) {
+            ->when(filled($request->weight) && $request->weight != 'all' && $request->weight == 0, function ($query){
                 return $query->where('delivery', 0)->orWhereNull('delivery');
             })
-            ->when(filled($request->weight) && $request->weight == 1, function ($query) use ($request) {
+            ->when(filled($request->weight) && $request->weight != 'all' && $request->weight == 1, function ($query) {
                 return $query->where('delivery','!=', 0)->WhereNotNull('delivery');
             })
             ->orderBy('id', 'desc');

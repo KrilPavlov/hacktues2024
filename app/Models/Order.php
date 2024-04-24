@@ -117,6 +117,9 @@ class Order extends Model
 
     public function getWaybillAmount()
     {
+        if($this->admin_discount){
+            return priceFormat($this->getProductsTotal() - $this->admin_discount + $this->delivery_price);
+        }
         return priceFormat($this->getProductsTotal() + $this->delivery_price);
     }
 
