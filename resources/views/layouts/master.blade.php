@@ -443,7 +443,7 @@
 
     <!-- Custom JS -->
     @stack('pre_scripts')
-    <script src="{{ asset('js/globals.js?v=4.5.8') }}"></script>
+    <script src="{{ asset('js/globals.js?v=4.5.9') }}"></script>
 
     @stack('scripts')
 
