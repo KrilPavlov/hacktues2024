@@ -933,15 +933,6 @@ $(document).ready(function () {
   }))
 
   function sendContactSend() {
-      grecaptcha.ready(function() {
-          grecaptcha.execute('6LfifcUpAAAAAL6fg03VAOwFWZKliLfkryy6Dvp-', {action: 'submit'}).then(function(token) {
-              document.getElementById('contactform').insertAdjacentHTML('beforeend', '<input type="hidden" name="recaptcha" value="' + token + '">');
-              var a = !1, b = $("#theme").val(), c = $("#subject").val(), d = $("#other").val(), e = $("#name").val(),
-                  h = ($("#company").val(), $("#phone").val(), $("#email").val()),
-                  m = ($("#state").val(), $("#city").val(), $("#zip").val(), $("#address").val(), $("#text").val());
-              "" === b || null === b || void 0 === b || "undefined" === b ? (a = !0, $("#theme").parent(".slct").addClass("error")) : $("#theme").parent(".slct").removeClass("error"), "" === c || null === c || void 0 === c || "undefined" === c || 0 === c || "0" === c ? (a = !0, $("#subject").parent(".slct").addClass("error")) : $("#subject").parent(".slct").removeClass("error"), "other" === c && ("" === d || null === d || void 0 === d || "undefined" === d || 0 === d || "0" === d ? (a = !0, $("#other").addClass("error")) : $("#other").removeClass("error")), "" === e || null === e || void 0 === e || "undefined" === e ? (a = !0, $("#name").addClass("error")) : $("#name").removeClass("error"), "" === h || null === h || void 0 === h || "undefined" === h ? (a = !0, $("#email").addClass("error")) : h.indexOf("@") < 1 || h.lastIndexOf(".") < h.indexOf("@") + 2 || h.lastIndexOf(".") + 2 >= h.length ? (a = !0, $("#email").addClass("error")) : $("#email").removeClass("error"), "" === m || null === m || void 0 === m || "undefined" === m ? (a = !0, $("#text").addClass("error")) : $("#text").removeClass("error"), $("#accept").is(":checked") ? $("#accept").parent(".checkbox").removeClass("error") : (a = !0, $("#accept").parent(".checkbox").addClass("error")), "" == grecaptcha.getResponse() ? (a = !0, $("#scode").css("color", "#c30027")) : $("#scode").css("color", "#222222"), a ? $("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f \u043a\u043e\u0440\u0438\u0433\u0438\u0440\u0430\u0439\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!") : ($("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(sendIcon + "\u041c\u043e\u043b\u044f \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."), $("#contactform").submit())
-          });
-      });
     var a = !1, b = $("#theme").val(), c = $("#subject").val(), d = $("#other").val(), e = $("#name").val(),
       h = ($("#company").val(), $("#phone").val(), $("#email").val()),
       m = ($("#state").val(), $("#city").val(), $("#zip").val(), $("#address").val(), $("#text").val());

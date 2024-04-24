@@ -8,6 +8,7 @@ use App\Notifications\ContactNotification;
 use App\Notifications\NewFastOrderNotification;
 use App\Traits\Settings;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 
 class ContactController extends Controller
@@ -45,8 +46,9 @@ class ContactController extends Controller
 //        dd($request->all());
 
         $recaptcha = new \App\Libraries\Recaptcha;
-        $response = $recaptcha->verify($request->recaptcha);
+        $response = $recaptcha->verify($request->input('g-recaptcha-response'));
         if (!$response->success) {
+            Log::debug('Recaptcha error');
             return redirect()->back()->with('error', 'Възникна грешка');
         }
 
