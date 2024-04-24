@@ -44,6 +44,12 @@ class ContactController extends Controller
     {
 //        dd($request->all());
 
+        $recaptcha = new \App\Libraries\Recaptcha;
+        $response = $recaptcha->verify($request->recaptcha);
+        if (!$response->success) {
+            return redirect()->back()->with('error', 'Възникна грешка');
+        }
+
         if($request->theme == 1){
             if($request->subject == 1) $title = 'Продукти | Запитване за продукт';
             elseif($request->subject == 2) $title = 'Продукти | Промоционални продукти';

@@ -100,7 +100,6 @@
             <div class="social">
                 <div class="info"><div class="title">Бъди част от нашата социална мрежа</div><p>чети, гледай, споделяй, харесвай, препоръчвай, последвай</p></div>
                 <div class="links">
-                    {{-- TODO replace with settings vars --}}
                     @if(!empty($social['facebook']))
                     <a href="{{ $social['facebook'] }}" target="_blank" class="facebook">Facebook</a>
                     @endif
@@ -202,3 +201,7 @@
 	</section>
 </main>
 @endsection
+
+@push('pre_scripts')
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
+@endpush
