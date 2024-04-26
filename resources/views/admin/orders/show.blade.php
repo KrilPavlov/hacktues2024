@@ -495,7 +495,7 @@
                                                         <div class="d-flex align-items-center text-dark">
                                                             <!--begin::Thumbnail-->
                                                             <div>
-                                                                <a href="{{route('admin.products.edit', $item->itemAdminRelation())}}" class="symbol symbol-100px">
+                                                                <a href="{{route('admin.products.edit', $item->itemAdminRelation())}}" target="_blank" class="symbol symbol-100px">
                                                                     <span class="symbol-label" style="background-image:url({{$item->getImagePath('Small')}});"></span>
                                                                 </a>
                                                             </div>
@@ -503,7 +503,7 @@
                                                             <!--begin::Title-->
                                                             <div>
                                                                 <div class="ms-5">
-                                                                    <a href="{{route('items.show', $item->itemAdminRelation()->url)}}" class="fw-bolder text-dark text-hover-primary">{{$item->getItemName()}}</a>
+                                                                    <a href="{{route('items.show', $item->itemAdminRelation()->url)}}" target="_blank" class="fw-bolder text-dark text-hover-primary">{{$item->getItemName()}}</a>
                                                                     <div class="fs-7 text-danger">Категория: {{$item->itemAdminRelation()->getCategoryNames()}}</div>
                                                                 </div>
                                                                 @if($item->getOrderedItemTypes())
