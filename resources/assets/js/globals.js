@@ -251,6 +251,7 @@ $(document).ready(function () {
       type: "POST",
       data: { id: b, person: c, number: d, email: f, address: g, quantity: quantity, options: JSON.stringify(e) },
       success: function (a) {
+          console.log(a)
         if ("success" === a) {
           window.location.href = $('#call').attr("data-route");
           $("#person,#sms,#fast_email,#fast_address,#fast_quantity").val(""), fbq("track", "Purchase", {
@@ -264,7 +265,7 @@ $(document).ready(function () {
             toastMsg('success', successIcon, 'Вашата поръчка е приета!');
         } else {
           $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error");
-          toastMsg('error', errorIcon, 'Възникна грешка, моля опитайте отново');
+          toastMsg('error', errorIcon, a.error);
         }
 
         // Close popup

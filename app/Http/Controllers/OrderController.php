@@ -20,7 +20,7 @@ class OrderController extends Controller
         if (!empty($request->id) && !empty($request->person) && !empty($request->number) && $request->quantity > 0) {
             $names = explode(' ', $request->person);
             if(count($names) < 2){
-                return redirect()->back()->with('error', 'Моля въведете поне 2 имена.');
+                return response()->json(['error' => 'Моля въведете поне 2 имена.']);
             }
             $options = json_decode($request->options, true);
             $item = Item::findOrFail($request->id);
