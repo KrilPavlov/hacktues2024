@@ -21,7 +21,7 @@ class OrderItem extends Model
 
     public function itemRelation()
     {
-        return $this->belongsTo(Item::class, 'item');
+        return $this->belongsTo(Item::class, 'item')->withoutGlobalScopes();
     }
 
     public function getOrderedItemTypes(){
