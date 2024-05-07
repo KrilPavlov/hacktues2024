@@ -318,7 +318,7 @@ class OrderController extends Controller
         $order->courier = ($request->courier == 'econt') ? 1 : 2;
         $order->payment = $request->payment_method;
         $order->updateAmount();
-        $order->generatePdf($order->b2b_delivery_method);
+        $order->generatePdf($request->delivery_price);
         $order->save();
         return redirect()->route('admin.orders.show', $order)->with('success', 'Промените бяха запазени.');
     }

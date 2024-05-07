@@ -243,11 +243,20 @@
                         <a href="../../demo1/dist/apps/ecommerce/catalog/products.html" id="kt_ecommerce_edit_order_cancel" class="btn btn-light me-5">Откажи</a>
                         <!--end::Button-->
                         <!--begin::Button-->
-                        <button type="submit" id="kt_ecommerce_edit_order_submit" class="btn btn-primary">
-                            <span class="indicator-label">Запази промените</span>
-                            <span class="indicator-progress">Моля изчакайте...
-                                <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
-                        </button>
+                        <div v-if="!free_delivery && delivery_price == 0" title="Доставката не е изчислена">
+                            <button type="submit" id="kt_ecommerce_edit_order_submit" class="btn btn-primary" disabled>
+                                <span class="indicator-label">Запази промените</span>
+                                <span class="indicator-progress">Моля изчакайте...
+                                    <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                            </button>
+                        </div>
+                        <div v-else>
+                            <button type="submit" id="kt_ecommerce_edit_order_submit" class="btn btn-primary">
+                                <span class="indicator-label">Запази промените</span>
+                                <span class="indicator-progress">Моля изчакайте...
+                                    <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                            </button>
+                        </div>
                         <!--end::Button-->
                     </div>
                 </div>

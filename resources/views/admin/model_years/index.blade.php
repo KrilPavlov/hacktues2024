@@ -78,8 +78,7 @@
     $(document).ready(function() {
 
         $('#search').val(localStorage.getItem('admin_search'));
-        $('#brands_search').val(localStorage.getItem('admin_brand'));
-        $('#brands_search').trigger('change');
+        
         $('#models_search').val(localStorage.getItem('admin_model'));
         $('#models_search').trigger('change');
 
@@ -92,7 +91,7 @@
             localStorage.setItem('admin_search', search);
             localStorage.setItem('admin_brand', brand);
             localStorage.setItem('admin_model', model);
-
+            console.log('After change: ' + localStorage.getItem('admin_brand'));
             return $('#faqs_datatable').DataTable({
                 processing: true,
                 serverSide: true,
@@ -277,10 +276,10 @@
                     text: selectedBrandName,
                 });
             }
-        }).on('select2:ready', function() {
-            // Изпълнява се, когато select2 е напълно готов
-            $('#brands_search').val(localStorage.getItem('admin_brand')).trigger('change');
         });
+        $('#brands_search').val(132);
+        console.log('localStore ' + localStorage.getItem('admin_brand') + ' -> ' +  $('#brands_search').val())
+        $('#brands_search').trigger('change');
 
         $('.js-data-brands-ajax').select2({
             ajax: {
