@@ -38,7 +38,6 @@
                     $('#text').val(data.content);
                     tinymce.activeEditor.setContent(data.content);
                     document.getElementById('modal-title').innerText = 'Редактиране на "' + data.name + '"';
-
                     document.getElementById('edit-form').action = post;
                 },
                 error: function(xhr, status, error) {

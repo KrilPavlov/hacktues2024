@@ -34,7 +34,7 @@ class PageController extends Controller
             return response()->json(['content' => $page->text, 'name'=> $page->name]);
         }
         return redirect()->back()->with('error', "Има грешка.");
-    }
+    } 
 
     public function update(Request $request, Info $page)
     {

@@ -72,8 +72,11 @@ use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\BrandModelController as AdminBrandModelController;
+use App\Http\Controllers\Admin\HiddenPageController as AdminHiddenPageController;
 use App\Http\Controllers\Admin\ModelYearController as AdminModelYearController;
 use App\Http\Controllers\Admin\StatisticController as AdminStatisticController;
+use App\Models\HiddenPage;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -148,6 +151,9 @@ Route::delete('/profil/adresi/delete/{type}/{address}', [AddressController::clas
 Route::post('/forgot-password', [ForgotPasswordController::class, 'sendPasswordResetLink'])->name('password.send-reset');
 Route::get('/password-reset', [ForgotPasswordController::class, 'resetPasswordForm'])->name('password.reset');
 Route::post('/password-reset', [ForgotPasswordController::class, 'resetPassword'])->name('password.reset');
+
+Route::get('pages/{url}', [AdminHiddenPageController::class, 'show'])->name('page_show');
+
 
 // b2b Links
 
@@ -364,8 +370,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     });
 
     Route::middleware(['content'])->group(function () {
+        Route::get('getUrl', [AdminHiddenPageController::class, 'getUrl'])->name('get_page_url');
         Route::resource('blog-posts', AdminBlogController::class);
         Route::resource('pages', AdminPageController::class);
+        Route::resource('hidden-pages', AdminHiddenPageController::class);
         Route::resource('faqs', AdminFaqController::class);
     });
 
@@ -444,6 +452,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/manufacturers', [AdminManufacturerController::class, 'getDatatable'])->name('manufacturers.datatable');
     Route::post('/blogs', [AdminBlogController::class, 'getDatatable'])->name('blog-posts.datatable');
     Route::post('/pages/datatble', [AdminPageController::class, 'getDatatable'])->name('pages.datatable');
+    Route::post('/hidden-pages/datatble', [AdminHiddenPageController::class, 'getDatatable'])->name('hidden_pages.datatable');
     Route::post('/faqs/datatble', [AdminFaqController::class, 'getDatatable'])->name('faqs.datatable');
     Route::post('/brand-model/datatble', [AdminBrandModelController::class, 'getDatatable'])->name('brand-model.datatable');
     Route::post('/model-year/datatable', [AdminModelYearController::class, 'getDatatable'])->name('model-year.datatable');

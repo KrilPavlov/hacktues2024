@@ -164,6 +164,9 @@
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/files/fil003.svg', 'svg-icon svg-icon-2 svg-icon-muted'), 'route' => route('admin.pages.index'), 'active' => request()->is('admin/pages*')])
                 Страници
                 @endcomponent
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/files/fil003.svg', 'svg-icon svg-icon-2 svg-icon-muted'), 'route' => route('admin.hidden-pages.index'), 'active' => request()->is('admin/hidden-pages*')])
+                Скрити страници
+                @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/general/gen046.svg', 'svg-icon svg-icon-2 svg-icon-muted'), 'route' => route('admin.faqs.index'), 'active' => request()->is('admin/faqs*')])
                 Полезна информация
                 @endcomponent
