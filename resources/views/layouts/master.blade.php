@@ -209,7 +209,7 @@
     <!-- Footer css -->
     <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.7') }}">
     <!-- Custom css  -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.7') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.8') }}">
 
     @stack('head_styles')
 
