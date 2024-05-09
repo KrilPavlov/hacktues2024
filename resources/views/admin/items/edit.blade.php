@@ -1386,19 +1386,17 @@
 
 
         $('#product_name').change(function(e) {
-            if ($('#url').val() == '') {
-                let title = $('#product_name').val();
-                $.ajax({
-                    url: "{{ route('admin.getSlug') }}",
-                    method: "GET",
-                    data: {
-                        title: title
-                    },
-                    success: function(data) {
-                        $('#url').val(data.slug);
-                    }
-                });
-            }
+            let title = $('#product_name').val();
+            $.ajax({
+                url: "{{ route('admin.getSlug') }}",
+                method: "GET",
+                data: {
+                    title: title
+                },
+                success: function(data) {
+                    $('#url').val(data.slug);
+                }
+            });
         });
 
         tinyMCE.triggerSave();

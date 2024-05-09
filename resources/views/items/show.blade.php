@@ -530,7 +530,7 @@
                     errors++;
                 }
 
-                return !!errors;
+                return errors <= 0;
             }
         });
     </script>
