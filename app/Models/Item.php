@@ -849,6 +849,8 @@ class Item extends Model
                 });
             })
                 ->where('status', 6)
+                ->orWhere('status', 7)
+                ->orWhere('status', 4)
                 ->where('type', 1)
                 ->whereHas('itemsRelation', function ($query) {
                     $query->where('item', $this->id);
@@ -856,6 +858,8 @@ class Item extends Model
                 ->get();
         } else {
             $waitingOrders = Order::where('status', 6)
+                ->orWhere('status', 7)
+                ->orWhere('status', 4)
                 ->where('type', 1)
                 ->whereHas('itemsRelation', function ($query) {
                     $query->where('item', $this->id);
@@ -899,5 +903,4 @@ class Item extends Model
 
         return $warehouseQty - $waitingOrdersQty;
     }
-
 }
