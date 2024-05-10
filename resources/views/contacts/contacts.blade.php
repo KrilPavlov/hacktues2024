@@ -320,7 +320,10 @@
             document.querySelectorAll('input:invalid').forEach(input => {
                 input.classList.add('error');
             });
-            // TODO: SEND DATA
+
+            if (theme.value !== '' && document.querySelectorAll('input:invalid').length === 0) {
+                document.getElementById('contactform').submit();
+            }
         })
     </script>
 @endpush
