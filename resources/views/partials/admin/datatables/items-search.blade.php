@@ -52,6 +52,12 @@
     </div>
 
     <div class="d-flex mt-3">
+        <div class="form-check me-5">
+            <input class="form-check-input" type="checkbox" name="out_of_stock" value="true" id="out_of_stock" />
+            <label class="form-check-label" for="flexCheckDefault">
+                Изчерпана наличност
+            </label>
+        </div>
         <div class="me-5">
             <a href="#" class="btn btn-icon btn-primary me-5" id="search_button">
                 <span class="svg-icon svg-icon-1">

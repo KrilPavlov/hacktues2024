@@ -70,6 +70,9 @@ class ProductController extends Controller
             ->when(filled($request->weight) && $request->weight != 'all' && $request->weight == 1, function ($query) {
                 return $query->where('delivery','!=', 0)->WhereNotNull('delivery');
             })
+            ->when($request->outofstock === 'true', function ($query) {
+                return $query->where('quantity', 0);
+            })
             ->orderBy('id', 'desc');
 
         return DataTables::of($items)
@@ -570,7 +573,7 @@ class ProductController extends Controller
             }else{
                 $item->new = $new;
             }
-            $item->save(); 
+            $item->save();
             return response()->json(['success' => true, 'message' => "Успешно маркирахте продукта като нов"]);
         }
     }
@@ -581,7 +584,7 @@ class ProductController extends Controller
             }else{
                 $item->new = null;
             }
-            $item->save(); 
+            $item->save();
             return response()->json(['success' => true, 'message' => "Успешно отмаркирахте продукта като нов"]);
         }
     }
