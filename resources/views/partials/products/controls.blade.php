@@ -90,48 +90,14 @@
         </template>
     </span>
     <div class="action">
-        @if ($item->quantity > 0)
-            <a id="call" dir="{{ $item->id }}" data-route="{{ route('orders.fast_success', $item->id) }}"
-                data-name="{{ $item->name }}" class="btn"
-                onclick="document.getElementById('fast-order__modal').showModal()">Бърза поръчка</a>
-            <dialog id="fast-order__modal" class="modal">
-                <div class="modal__content fancybox-content sms">
-                    <div class='d-flex align-items-center justify-content-between mb-4'>
-                        <span class="title" style="margin-bottom: 0px;">Бърза поръчка</span>
-                        <button class="close-btn"
-                            style="background: none; appereance: none; border: 0; margin-left: auto;"
-                            onclick="document.getElementById('fast-order__modal').close()">
-                            <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M5.29289 5.29289C5.68342 4.90237 6.31658 4.90237 6.70711 5.29289L12 10.5858L17.2929 5.29289C17.6834 4.90237 18.3166 4.90237 18.7071 5.29289C19.0976 5.68342 19.0976 6.31658 18.7071 6.70711L13.4142 12L18.7071 17.2929C19.0976 17.6834 19.0976 18.3166 18.7071 18.7071C18.3166 19.0976 17.6834 19.0976 17.2929 18.7071L12 13.4142L6.70711 18.7071C6.31658 19.0976 5.68342 19.0976 5.29289 18.7071C4.90237 18.3166 4.90237 17.6834 5.29289 17.2929L10.5858 12L5.29289 6.70711C4.90237 6.31658 4.90237 5.68342 5.29289 5.29289Z"
-                                    fill="#0F1729" />
-                            </svg>
-                        </button>
-                    </div>
-                    <span style="font-weight: normal">Въведете Вашите данни и финализирайте с бутона ПОРЪЧАЙ</span>
-                    {{-- TODO: ADD ACTION AND SUBMIT FORM LOGIC --}}
-                    {{-- IF NEEDED REMOVE: event.preventDefault() --}}
-                    <form id="fast_order_form" onsubmit="fastOrderSubmit(event)">
-                        <input type="text" id="person" placeholder="Вашето име" required>
-                        <input type="text" id="sms" placeholder="Телефон за връзка" required>
-                        <input type="email" id="fast_email" placeholder="Имейл"
-                            pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" required>
-                        <input type="text" id="fast_address" placeholder="Данни за доставка" required>
-                        <input type="number" id="fast_quantity" placeholder="Количество" min="1"
-                            value="" required>
-
-                        <input id="now" class="btn" style="background-color: #2e2e2e; color: white" type="submit" value="Поръчай"></input>
-
-                    </form>
-                </div>
-            </dialog>
+        @if($item->quantity > 0)
+            <a id="call" dir="{{ $item->id }}" data-route="{{route('orders.fast_success', $item->id)}}" data-name="{{ $item->name }}" class="btn">Бърза поръчка</a>
             <div class="input-cont">
                 <a class="btn btn-minus" @click="quantity > 0 ? quantity-- : null">
                     <span>&#8722;</span>
                 </a>
-                <input class="form-control quantity" id="product-qty" min="0" v-model="quantity"
-                    name="quantity" type="text">
+                <input class="form-control quantity" id="product-qty" min="0" v-model="quantity" name="quantity"
+                    type="text">
                 <a class="btn btn-plus" @click="quantity++">
                     <span>&#43;</span>
                 </a>
@@ -236,14 +202,3 @@
         <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Massenger</a>
     </div>
 </div>
-@push('scripts')
-    <script>
-        const fastOrderForm = document.getElementById('fast_order_form');
-
-        function fastOrderSubmit(event) {
-            event.preventDefault();
-            const formData = new FormData(fastOrderForm);
-            // TODO: SUBMIT FORM
-        }
-    </script>
-@endpush

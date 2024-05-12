@@ -341,29 +341,3 @@
   100%
     opacity: 0
     transform: translateY(-100%)
-
-dialog
-  opacity: 0
-  pointer-events: none
-  appearance: none
-  border: 0
-  &[open]
-    display: grid
-    align-items: center
-    justify-content: center
-    position: fixed
-    top: 50%
-    left: 50%
-    translate: -50% -50%
-    width: 100%
-    height: 100%
-    opacity: 1
-    pointer-events: all
-    background-color: transparent
-  &::backdrop
-    background-color: rgba(0, 0, 0, 0.5)
-
-.modal__content
-  min-width: 300px
-  min-height: 300px
-  background-color: white
