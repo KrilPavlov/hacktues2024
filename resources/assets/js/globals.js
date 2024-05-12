@@ -262,7 +262,7 @@ $(document).ready(function () {
                         },
                         $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("success"));
 
-                    toastMsg('success', successIcon, 'Ð’Ð°ÑˆÐ°Ñ‚Ð° Ð¿Ð¾Ñ€ÑŠÑ‡ÐºÐ° Ðµ Ð¿Ñ€Ð¸ÐµÑ‚Ð°!');
+                    toastMsg('success', successIcon, 'Вашата поръка беше успешно приета!');
                 } else {
                     $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error");
                     toastMsg('error', errorIcon, a.error);
@@ -276,7 +276,7 @@ $(document).ready(function () {
                 $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error");
                 $.fancybox.update();
                 $.fancybox.close();
-                toastMsg('error', errorIcon, 'Ð’ÑŠÐ·Ð½Ð¸ÐºÐ½Ð° Ð³Ñ€ÐµÑˆÐºÐ°, Ð¼Ð¾Ð»Ñ Ð¾Ð¿Ð¸Ñ‚Ð°Ð¹Ñ‚Ðµ Ð¾Ñ‚Ð½Ð¾Ð²Ð¾');
+                toastMsg('error', errorIcon, 'Възникна проблем с изпращането на поръчката!');
                 setTimeout(() => detachToast(), 10000);
             }
         }));
@@ -303,7 +303,7 @@ $(document).ready(function () {
                 var b = "#name" + $(this).attr("data-id").replace("#", ""), c = $(this).val();
                 "" == c || null == c || void 0 == c || "undefined" == c || 0 == c || "0" == c ? (a = !0, $(b).css("color", "#c30027")) : $(b).css("color", "#000000")
             }), a ? $("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("error").html(errorIcon + "\u041c\u043e\u043b\u044f, \u043e\u0442\u0441\u0442\u0440\u0430\u043d\u0435\u0442\u0435 \u0432\u044a\u0437\u043d\u0438\u043a\u043d\u0430\u043b\u0438\u0442\u0435 \u0433\u0440\u0435\u0448\u043a\u0438!") : ($("#result").removeClass("error").removeClass("loading").removeClass("success").addClass("loading").html(loadIcon + "\u041c\u043e\u043b\u044f \u0438\u0437\u0447\u0430\u043a\u0430\u0439\u0442\u0435 ..."), $.fancybox.open({
-                src: '<div class="sms"><div class="title">\u0411\u044a\u0440\u0437\u0430 \u043f\u043e\u0440\u044a\u0447\u043a\u0430</div>Ð’ÑŠÐ²ÐµÐ´ÐµÑ‚Ðµ Ð²Ð°ÑˆÐ¸Ñ‚Ðµ Ð´Ð°Ð½Ð½Ð¸ Ð¸ Ñ„Ð¸Ð½Ð°Ð»Ð¸Ð·Ð¸Ñ€Ð°Ð¹Ñ‚Ðµ Ñ Ð±ÑƒÑ‚Ð¾Ð½Ð° ÐŸÐžÐ ÐªÐ§ÐÐ™<br /><input type="text" id="person" placeholder="\u0412\u0430\u0448\u0435\u0442\u043e \u0438\u043c\u0435" /><input type="text" id="sms" placeholder="\u0422\u0435\u043b\u0435\u0444\u043e\u043d \u0437\u0430 \u0432\u0440\u044a\u0437\u043a\u0430" /><input type="email" id="fast_email" placeholder="Ð˜Ð¼ÐµÐ¹Ð»" /><input type="text" id="fast_address" placeholder="Ð”Ð°Ð½Ð½Ð¸ Ð·Ð° Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ°" /><input type="number" id="fast_quantity" placeholder="ÐšÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾" value="" /><span id="smsresult"></span><a id="now" class="btn">\u041f\u043e\u0440\u044a\u0447\u0430\u0439</a></div>',
+                src: '<div class="sms"><div class="title">\u0411\u044a\u0440\u0437\u0430 \u043f\u043e\u0440\u044a\u0447\u043a\u0430</div>Въведете Вашите данни и финализирайте с бутона ПОРЪЧАЙ<br /><input type="text" id="person" placeholder="\u0412\u0430\u0448\u0435\u0442\u043e \u0438\u043c\u0435" /><input type="text" id="sms" placeholder="\u0422\u0435\u043b\u0435\u0444\u043e\u043d \u0437\u0430 \u0432\u0440\u044a\u0437\u043a\u0430" /><input type="email" id="fast_email" placeholder="Имейл»" /><input type="text" id="fast_address" placeholder="Данни за доставка" /><input type="number" id="fast_quantity" placeholder="Количество" value="" /><span id="smsresult"></span><a id="now" class="btn">\u041f\u043e\u0440\u044a\u0447\u0430\u0439</a></div>',
                 type: "html",
                 opts: {
                     afterLoad: function () {
