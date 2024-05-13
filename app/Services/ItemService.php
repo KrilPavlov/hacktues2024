@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Models\Brand;
 use App\Models\BrandModel;
+use App\Models\BrandModelYear;
 use App\Models\Item;
 use App\Models\ItemType;
 use App\Models\Status;
@@ -43,6 +44,17 @@ class ItemService
         }
 
         return $filterModels;
+    }
+
+    public function getFilterYears()
+    {
+        $filterYears = [];
+        if (Cookie::has('years')) {
+            $rawCookie = Cookie::get('years');
+            $filterYears = json_decode(Cookie::get('years'), true);
+        }
+
+        return $filterYears;
     }
 
     public function getFilterRating()
@@ -87,6 +99,18 @@ class ItemService
     {
         return BrandModel::whereIn('brand', $filterBrands)->orderBy('name')->get();
     }
+
+    public function getYears($modelId)
+    {
+        $years = BrandModelYear::where('model', $modelId)
+            ->select('id', 'year')
+            ->groupBy('id', 'year')
+            ->orderBy('year', 'asc')
+            ->get();
+
+        return $years;
+    }
+
 
     public function getAdditionalFilters($allItemIds)
     {
@@ -146,7 +170,7 @@ class ItemService
         return $allPages;
     }
 
-    public function getCategoryItems(array $categoryIds, array $filterManufacturers, array $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort)
+    public function getCategoryItems(array $categoryIds, array $filterManufacturers, array $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort)
     {
         $items = Item::select('items.*')
             ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
@@ -163,6 +187,13 @@ class ItemService
                     ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
                     ->whereIn('items_compatibles.brand', $filterBrands)
                     ->whereIn('items_compatibles.model', $filterModels);
+            })
+            ->when(!empty($filterBrands) && !empty($filterModels) && !empty($filterYears), function ($query) use ($filterModels, $filterBrands, $filterYears) {
+                return $query->addSelect('ic.model')
+                    ->join('items_compatibles as ic', 'ic.item', '=', 'items.id')
+                    ->whereIn('ic.brand', $filterBrands)
+                    ->whereIn('ic.model', $filterModels)
+                    ->whereIn('ic.year', $filterYears);
             })
             ->when(!empty($filterRating), function($query) use ($filterRating) {
                 return $query->whereIn('reating', $filterRating);
@@ -193,6 +224,7 @@ class ItemService
 
         return $items;
     }
+
 
     public function updateQuantities($cartProduct)
     {

@@ -1,1 +1,80 @@
-$(document).ready((function(){$("#compatibility_brands").select2({ajax:{type:"POST",delay:250,processResults:function(t){return{results:t.data}}}});var t=$("#compatibility_brands").val();function e(t){$("#compatibility_models").select2({ajax:{type:"POST",delay:250,data:function(e){return{search:e.term,brands:t}},processResults:function(t){return{results:t.data}}}});var e=$("#compatibility_models").val();e&&s(e),$("#compatibility_models").on("select2:select",(function(t){s($(this).val())})),$("#compatibility_models").on("select2:unselect",(function(t){s($(this).val())}))}function s(t){$("#compatibility_years").select2({ajax:{type:"POST",delay:250,data:function(e){return{search:e.term,models:t}},processResults:function(t){return{results:t.data}}}})}t&&e(t),$("#compatibility_brands").on("select2:select",(function(t){e($(this).val())})),$("#compatibility_brands").on("select2:unselect",(function(t){e($(this).val())}))}));
+/******/ (() => { // webpackBootstrap
+var __webpack_exports__ = {};
+/*!******************************************************!*\
+  !*** ./resources/js/admin/products/compatability.js ***!
+  \******************************************************/
+$(document).ready(function () {
+  $('#compatibility_brands').select2({
+    ajax: {
+      type: "POST",
+      delay: 250,
+      processResults: function processResults(response) {
+        return {
+          results: response.data
+        };
+      }
+    }
+  });
+  var compatibility_brands = $('#compatibility_brands').val();
+  if (compatibility_brands) {
+    loadsModels(compatibility_brands);
+  }
+  $('#compatibility_brands').on('select2:select', function (e) {
+    loadsModels($(this).val());
+  });
+  $('#compatibility_brands').on('select2:unselect', function (e) {
+    loadsModels($(this).val());
+  });
+  function loadsModels(brands) {
+    $('#compatibility_models').select2({
+      ajax: {
+        type: "POST",
+        delay: 250,
+        data: function data(params) {
+          var query = {
+            search: params.term,
+            brands: brands
+          };
+          return query;
+        },
+        processResults: function processResults(response) {
+          return {
+            results: response.data
+          };
+        }
+      }
+    });
+    var compatibility_models = $('#compatibility_models').val();
+    if (compatibility_models) {
+      loadYears(compatibility_models);
+    }
+    $('#compatibility_models').on('select2:select', function (e) {
+      loadYears($(this).val());
+    });
+    $('#compatibility_models').on('select2:unselect', function (e) {
+      loadYears($(this).val());
+    });
+  }
+  function loadYears(models) {
+    $('#compatibility_years').select2({
+      ajax: {
+        type: "POST",
+        delay: 250,
+        data: function data(params) {
+          var query = {
+            search: params.term,
+            models: models
+          };
+          return query;
+        },
+        processResults: function processResults(response) {
+          return {
+            results: response.data
+          };
+        }
+      }
+    });
+  }
+});
+/******/ })()
+;

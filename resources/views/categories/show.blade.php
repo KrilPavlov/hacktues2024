@@ -108,6 +108,10 @@
 				@if($models->count())
                     @include('partials.category.models-filters')
 				@endif
+                @if($years->count())
+                @foreach($years as $year) @endforeach
+                    @include('partials.category.years-filters')
+                @endif
 				@foreach($additionalFilters as $filterName => $additionalFilterValues)
 				<div class="h3">{{ $filterName }}</div>
 				<ul class="height filter" data-button="morefilters">
