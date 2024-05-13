@@ -112,7 +112,7 @@
                     <span style="font-weight: normal">Въведете Вашите данни и финализирайте с бутона ПОРЪЧАЙ</span>
                     {{-- TODO: ADD ACTION AND SUBMIT FORM LOGIC --}}
                     {{-- IF NEEDED REMOVE: event.preventDefault() --}}
-                    <form id="fast_order_form" onsubmit="fastOrderSubmit(event)">
+                    <form id="fast_order_form">
                         <input type="text" id="person" placeholder="Вашето име" required>
                         <input type="text" id="sms" placeholder="Телефон за връзка" required>
                         <input type="email" id="fast_email" placeholder="Имейл"
@@ -121,7 +121,8 @@
                         <input type="number" id="fast_quantity" placeholder="Количество" min="1"
                             value="" required>
 
-                        <input id="now" class="btn" style="background-color: #2e2e2e; color: white" type="submit" value="Поръчай"></input>
+                        <input id="now" class="btn" style="background-color: #2e2e2e; color: white"
+                            type="submit" value="Поръчай"></input>
 
                     </form>
                 </div>
@@ -237,13 +238,12 @@
     </div>
 </div>
 @push('scripts')
-    <script>
+    <script defer>
         const fastOrderForm = document.getElementById('fast_order_form');
-
         function fastOrderSubmit(event) {
             event.preventDefault();
             const formData = new FormData(fastOrderForm);
-            // TODO: SUBMIT FORM
+            // TODO: SUBMIT FOR
         }
     </script>
 @endpush
