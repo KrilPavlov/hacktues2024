@@ -3,16 +3,23 @@
 @section('title', 'Поръчка')
 @section('header_title', 'Поръчка')
 
-@section('content')
 @push('styles')
-<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 @endpush
-<div class="content d-flex flex-column flex-column-fluid" id="delivery_vue">
 
+@section('content')
+
+<div class="content d-flex flex-column flex-column-fluid" id="delivery_vue">
     <!--begin::Post-->
     <div class="post d-flex flex-column-fluid" id="kt_post">
         <!--begin::Container-->
         <div id="kt_content_container" class="container-xxl">
+            @if($order->requiresCardPaymentVerification() && $order->bank === null)
+                <div class="alert alert-danger">
+                    <p><strong>Поръчката е с карта и не е получен отговор от системата. Възможно е плащането да е неуспешно.</strong></p>
+                </div>
+            @endif
+
             <!--begin::Order details page-->
             <div class="d-flex flex-column gap-7">
                 <div class="d-flex">

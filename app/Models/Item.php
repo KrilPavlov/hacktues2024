@@ -848,9 +848,7 @@ class Item extends Model
                     $query->where('warehouse', $warehouse);
                 });
             })
-                ->where('status', 6)
-                ->orWhere('status', 7)
-                ->orWhere('status', 4)
+                ->whereIn('status', [6, 7, 4])
                 ->where('type', 1)
                 ->whereHas('itemsRelation', function ($query) {
                     $query->where('item', $this->id);
