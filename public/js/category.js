@@ -1,1 +1,100 @@
-(()=>{function e(e,o,i){"use strict";(""==i||null==i||null==i||"undefined"==i)&&(i=365);var t=new Date;t.setDate(t.getDate()+i),document.cookie=e+"="+escape(o)+(null===i?"":"; expires="+t.toUTCString())+";path=/"}function o(e){"use strict";var o,i,t,n=document.cookie.split(";");for(o=0;o<n.length;o++)if(i=n[o].substr(0,n[o].indexOf("=")),t=n[o].substr(n[o].indexOf("=")+1),(i=i.replace(/^\s+|\s+$/g,""))===e)return unescape(t)}function i(e){"use strict";o(e)&&(document.cookie=e+"=;path=/;Max-Age=-99999999;expires=Thu, 01 Jan 1970 00:00:01 GMT")}$(document).ready((function(){$("a.shows").click((function(o){o.preventDefault(),"null"==$(this).attr("dir")?i("shows"):e("shows",encodeURIComponent($(this).attr("dir"))),window.location.reload(!0)})),$("#order").length>0&&$(document).on("change","#order",(function(){var o=$(this).val();0==o?i("order"):e("order",o),window.location.reload(!0)})),$("a.types").click((function(o){o.preventDefault(),"null"==$(this).attr("dir")?i("types"):e("types",encodeURIComponent($(this).attr("dir"))),window.location.reload(!0)})),$("#filters input[type=checkbox]:not(.smart-filter):not(.no-filter)").click((function(){var i=o(this.name),t=[];if(i){var n=i?JSON.parse(i):null;$.isArray(n)&&(t=n)}if(this.checked)t.push(this.value);else for(var c=0;c<t.length;c++)t[c]===this.value&&t.splice(c,1);e(this.name,JSON.stringify(t)),$(window).width()>992&&window.location.reload(!0)})),$("#filters input[type=checkbox].smart-filter").click((function(){$(this).hasClass("uncheck")?window.location.href=$(this).data("root-url"):window.location.href=$(this).data("brand")})),($("#fprice").length>0||$("#tprice").length>0)&&($(document).on("click","#go",(function(){console.log("clicked"),$("#fprice").val()<=0?i("fprice"):e("fprice",encodeURIComponent($("#fprice").val())),$("#tprice").val()<=0?i("tprice"):e("tprice",encodeURIComponent($("#tprice").val())),window.location.reload(!0)})),$("#fprice").keypress((function(o){13==o.which&&($("#fprice").val()<=0?i("fprice"):e("fprice",encodeURIComponent($("#fprice").val())),window.location.reload(!0))})),$("#tprice").keypress((function(o){13==o.which&&($("#tprice").val()<=0?i("tprice"):e("tprice",encodeURIComponent($("#tprice").val())),window.location.reload(!0))})))})),$(document).ready((function(){$("input#b2b-price").on("change",(function(){$(this).is(":checked")?($(".price").removeClass("active"),$(".b2b-price").addClass("active"),$.ajax("/b2b/prices-cookie",{method:"POST"}).done((function(e){location.reload()})).fail((function(e){console.log(e)}))):($(".price").addClass("active"),$(".b2b-price").removeClass("active"),$.ajax("/b2b/remove-prices-cookie",{method:"POST"}).done((function(e){location.reload()})).fail((function(e){console.log(e)})))}))}))})();
+/******/ (() => { // webpackBootstrap
+var __webpack_exports__ = {};
+/*!**********************************!*\
+  !*** ./resources/js/category.js ***!
+  \**********************************/
+function setCookie(a, b, c) {
+  "use strict";
+
+  ("" == c || null == c || void 0 == c || "undefined" == c) && (c = 365);
+  var d = new Date();
+  // console.log(escape(b))
+  d.setDate(d.getDate() + c), document.cookie = a + "=" + escape(b) + (null === c ? "" : "; expires=" + d.toUTCString()) + ";path=/";
+}
+function getCookie(a) {
+  "use strict";
+
+  var b,
+    c,
+    d,
+    e = document.cookie.split(";");
+  for (b = 0; b < e.length; b++) if (c = e[b].substr(0, e[b].indexOf("=")), d = e[b].substr(e[b].indexOf("=") + 1), c = c.replace(/^\s+|\s+$/g, ""), c === a) return unescape(d);
+}
+function deleteCookie(a) {
+  "use strict";
+
+  getCookie(a) && (document.cookie = a + "=;path=/;Max-Age=-99999999;expires=Thu, 01 Jan 1970 00:00:01 GMT");
+}
+$(document).ready(function () {
+  $('a.shows').click(function (event) {
+    event.preventDefault();
+    "null" == $(this).attr("dir") ? deleteCookie("shows") : setCookie("shows", encodeURIComponent($(this).attr("dir"))), window.location.reload(!0);
+  });
+  $("#order").length > 0 && $(document).on("change", "#order", function () {
+    var a = $(this).val();
+    0 == a ? deleteCookie("order") : setCookie("order", a), window.location.reload(!0);
+  });
+  $('a.types').click(function (event) {
+    event.preventDefault();
+    "null" == $(this).attr("dir") ? deleteCookie("types") : setCookie("types", encodeURIComponent($(this).attr("dir"))), window.location.reload(!0);
+  });
+  $("#filters input[type=checkbox]:not(.smart-filter):not(.no-filter)").click(function () {
+    var a = getCookie(this.name),
+      b = [];
+    if (a) {
+      var c = a ? JSON.parse(a) : null;
+      $.isArray(c) && (b = c);
+    }
+    if (this.checked) b.push(this.value);else for (var d = 0; d < b.length; d++) b[d] === this.value && b.splice(d, 1);
+    setCookie(this.name, JSON.stringify(b));
+    if ($(window).width() > 992) {
+      window.location.reload(!0);
+    }
+  });
+  $("#filters input[type=checkbox].smart-filter").click(function () {
+    if ($(this).hasClass('uncheck')) {
+      window.location.href = $(this).data('root-url');
+    } else {
+      window.location.href = $(this).data('brand');
+    }
+  });
+  if ($("#fprice").length > 0 || $("#tprice").length > 0) {
+    $(document).on("click", "#go", function () {
+      console.log('clicked');
+      $("#fprice").val() <= 0 ? deleteCookie("fprice") : setCookie("fprice", encodeURIComponent($("#fprice").val())), $("#tprice").val() <= 0 ? deleteCookie("tprice") : setCookie("tprice", encodeURIComponent($("#tprice").val())), window.location.reload(!0);
+    }), $("#fprice").keypress(function (a) {
+      13 == a.which && ($("#fprice").val() <= 0 ? deleteCookie("fprice") : setCookie("fprice", encodeURIComponent($("#fprice").val())), window.location.reload(!0));
+    }), $("#tprice").keypress(function (a) {
+      13 == a.which && ($("#tprice").val() <= 0 ? deleteCookie("tprice") : setCookie("tprice", encodeURIComponent($("#tprice").val())), window.location.reload(!0));
+    });
+  }
+});
+$(document).ready(function () {
+  $('input#b2b-price').on('change', function () {
+    if ($(this).is(':checked')) {
+      $('.price').removeClass("active");
+      $('.b2b-price').addClass("active");
+
+      // set back-end cookie
+      $.ajax('/b2b/prices-cookie', {
+        method: 'POST'
+      }).done(function (res) {
+        location.reload();
+      }).fail(function (err) {
+        console.log(err);
+      });
+    } else {
+      $('.price').addClass("active");
+      $('.b2b-price').removeClass("active");
+      $.ajax('/b2b/remove-prices-cookie', {
+        method: 'POST'
+      }).done(function (res) {
+        location.reload();
+      }).fail(function (err) {
+        console.log(err);
+      });
+    }
+  });
+});
+/******/ })()
+;
