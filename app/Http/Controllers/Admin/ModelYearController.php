@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Brand;
+use App\Models\BrandModel;
 use App\Models\BrandModelYear;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
@@ -50,7 +52,14 @@ class ModelYearController extends Controller
     public function edit(BrandModelYear $model_year)
     {
         if ($model_year) {
-            return response()->json(['name' => $model_year->year, 'url' => $model_year->url, 'brand_id' => $model_year->brand, 'model_id' => $model_year->model]);
+            return response()->json([
+                'name' => $model_year->year,
+                'url' => $model_year->url,
+                'brand_id' => $model_year->brand,
+                'brand_name' => $model_year->brandRelation->name,
+                'model_id' => $model_year->model,
+                'model_name' => $model_year->modelRelation->name
+            ]);
         }
         return redirect()->back()->with('error', "Има грешка.");
     }
@@ -93,6 +102,8 @@ class ModelYearController extends Controller
 
     public function getDatatable(Request $request)
     {
+        $this->keepSearchInSession($request->name, $request->brand, $request->model);
+
         $years = BrandModelYear::when($request->filled('name'), function ($query) use ($request) {
             $query->where('year', 'like', '%' . $request->input('name') . '%');
         })->when($request->filled('brand') && $request->brand != 'all', function ($query) use ($request) {
@@ -127,5 +138,14 @@ class ModelYearController extends Controller
             })
             ->rawColumns(['action'])
             ->make(true);
+    }
+
+    private function keepSearchInSession($name, $brand, $model)
+    {
+        session()->put('model_year_search_name', $name);
+        session()->put('model_year_search_brand', $brand);
+        session()->put('model_year_search_model', $model);
+        session()->put('model_year_search_brand_name', Brand::find($brand) ? Brand::find($brand)->name : null);
+        session()->put('model_year_search_model_name', BrandModel::find($model) ? BrandModel::find($model)->name : null);
     }
 }
