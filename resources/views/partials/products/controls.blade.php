@@ -112,16 +112,20 @@
                     <span style="font-weight: normal">Въведете Вашите данни и финализирайте с бутона ПОРЪЧАЙ</span>
                     {{-- TODO: ADD ACTION AND SUBMIT FORM LOGIC --}}
                     {{-- IF NEEDED REMOVE: event.preventDefault() --}}
-                    <form id="fast_order_form" onsubmit="fastOrderSubmit(event)">
-                        <input type="text" id="person" placeholder="Вашето име" required>
-                        <input type="text" id="sms" placeholder="Телефон за връзка" required>
-                        <input type="email" id="fast_email" placeholder="Имейл"
+                    <form action="{{ route('orders.fast') }}" method="POST" id="fast_order_form">
+                        @csrf
+                        <input type="hidden" name="id" value="{{ $item->id }}">
+                        <input type="hidden" name="options" value="[]">
+                        <input type="text" name="name" id="person" placeholder="Вашето име" required>
+                        <input type="text" name="phone" id="sms" placeholder="Телефон за връзка" required>
+                        <input type="email" name="email" id="fast_email" placeholder="Имейл"
                             pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" required>
-                        <input type="text" id="fast_address" placeholder="Данни за доставка" required>
-                        <input type="number" id="fast_quantity" placeholder="Количество" min="1"
+                        <input type="text" name="address" id="fast_address" placeholder="Данни за доставка" required>
+                        <input type="number" name="quantity" id="fast_quantity" placeholder="Количество" min="1"
                             value="" required>
 
-                        <input id="now" class="btn" style="background-color: #2e2e2e; color: white" type="submit" value="Поръчай"></input>
+                        <input id="now" class="btn" style="background-color: #2e2e2e; color: white"
+                            type="submit" value="Поръчай"></input>
 
                     </form>
                 </div>
@@ -236,14 +240,3 @@
         <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Massenger</a>
     </div>
 </div>
-@push('scripts')
-    <script>
-        const fastOrderForm = document.getElementById('fast_order_form');
-
-        function fastOrderSubmit(event) {
-            event.preventDefault();
-            const formData = new FormData(fastOrderForm);
-            // TODO: SUBMIT FORM
-        }
-    </script>
-@endpush

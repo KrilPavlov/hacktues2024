@@ -534,4 +534,25 @@
             }
         });
     </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $("#fast_order_form").submit( function(eventObj) {
+                let options = []
+
+                if ($("#color").length > 0) {
+                    options.push($("#color").val())
+                }
+
+                $('input.types').each(function() {
+                    options.push($(this).val())
+                })
+
+                $('#fast_order_form input[name=options]').val(JSON.stringify(options))
+
+                $('#fast_order_form input[type=submit]').prop('disabled', true)
+
+                // return true;
+            });
+        })
+    </script>
 @endpush
