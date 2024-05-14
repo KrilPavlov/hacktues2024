@@ -25,7 +25,7 @@ class StoreItemRequest extends FormRequest
     {
         return [
             'product_name' => 'required',
-            'url' => 'required|regex:/^pr-/|unique:items,url',
+            'url' => 'nullable|regex:/^pr-/|unique:items,url',
             'price' => 'required',
             'code' => 'required',
             'weight' => 'required',

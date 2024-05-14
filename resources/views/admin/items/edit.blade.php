@@ -208,7 +208,7 @@
                                         <label class="required form-label">URL</label>
                                         <!--end::Label-->
                                         <!--begin::Input-->
-                                        <input type="text" name="url" id="url" class="form-control mb-4" placeholder="Въведете уникален URL на продукта." value="{{ $item->url }}" required />
+                                        <input type="text" name="url" id="url" class="form-control mb-4" placeholder="Въведете уникален URL на продукта." value="{{ $item->url }}" />
                                         <!--end::Input-->
                                         <div class="d-flex flex-wrap gap-5">
                                             <!--begin::Input group-->
@@ -1385,7 +1385,7 @@
             });
 
 
-            $('#product_name').change(function(e) {
+            /*$('#product_name').change(function(e) {
                 if ($('#url').val() == '') {
                     let title = $('#product_name').val();
                     $.ajax({
@@ -1399,7 +1399,7 @@
                         }
                     });
                 }
-            });
+            });*/
 
             tinyMCE.triggerSave();
 
