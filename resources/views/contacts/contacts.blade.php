@@ -142,12 +142,13 @@
                     поръчки, информация относно продукти, плащанията или замяната и връщането на стока, моля, не се
                     колебайте да се свържете с нас:<br><br>
                     <form action="{{ route('contacts.store') }}" id="contactform" class="cform" method="POST"
-                          enctype="application/x-www-form-urlencoded">
+                        enctype="application/x-www-form-urlencoded">
                         @csrf
                         <aside>
                             <strong>Тема на запитването: </strong>
                             <div class="slct">
-                                <select id="theme" name="theme" onclick="this.parentElement.classList.remove('error')">
+                                <select id="theme" name="theme"
+                                    onclick="this.parentElement.classList.remove('error')">
                                     <option value="">Относно тема</option>
                                     <option value="1">Продукти</option>
                                     <option value="2">Поръчки</option>
@@ -164,7 +165,7 @@
                                     <option value="3">Нови продукт</option>
                                     <option value="4">Поръчване на продукт</option>
                                     <option value="5"
-                                            onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
+                                        onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
                                     </option>
                                 </select>
                                 <select name="subject" data-trigger-2 class="hide">
@@ -174,7 +175,7 @@
                                     <option value="3">Проблем с поръчката</option>
                                     <option value="4">Проблем с доставката</option>
                                     <option value="5"
-                                            onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
+                                        onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
                                     </option>
                                 </select>
                                 <select name="subject" data-trigger-3 class="hide">
@@ -184,7 +185,7 @@
                                     <option value="3">Откраднат профил</option>
                                     <option value="4">Помощ с профила</option>
                                     <option value="5"
-                                            onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
+                                        onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
                                     </option>
                                 </select>
                                 <select name="subject" data-trigger-4 class="hide">
@@ -194,7 +195,7 @@
                                     <option value="3">Замяна на продукт</option>
                                     <option value="4">Връщане на продукт</option>
                                     <option value="5"
-                                            onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
+                                        onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
                                     </option>
                                 </select>
                                 <select name="subject" data-trigger-5 class="hide">
@@ -204,24 +205,24 @@
                                     <option value="3">С профила</option>
                                     <option value="4">Със сайта</option>
                                     <option value="5"
-                                            onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
+                                        onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
                                     </option>
                                 </select>
 
                             </div>
                             <input type="text" id="other" name="other"
-                                   placeholder="Посочете тема на запитването" class="hide">
+                                placeholder="Посочете тема на запитването" class="hide">
                         </aside>
                         <aside>
                             <strong>Вашите данни: </strong>
                             <input type="text" id="name" name="name" placeholder="Име и Фамилия"
-                                   value="{{ old('name') }}" required>
+                                value="{{ old('name') }}" required>
                             <input type="text" id="company" name="company" placeholder="Наименование на фирмата"
-                                   value="{{ old('company') }}">
+                                value="{{ old('company') }}">
                             <input type="text" id="phone" name="phone" placeholder="Телефон за връзка"
-                                   value="{{ old('phone') }}" required>
+                                value="{{ old('phone') }}" required>
                             <input type="text" id="email" name="email" placeholder="E-mail адрес"
-                                   value="{{ old('email') }}" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" required>
+                                value="{{ old('email') }}" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" required>
                         </aside>
                         <aside>
                             <strong>Адрес: </strong>
@@ -234,11 +235,11 @@
                                 </select>
                             </div>
                             <input type="text" id="city" name="city" placeholder="Населено място"
-                                   value="{{ old('city') }}">
+                                value="{{ old('city') }}">
                             <input type="text" id="zip" name="zip" placeholder="Пощенски код"
-                                   value="{{ old('zip') }}">
+                                value="{{ old('zip') }}">
                             <input type="text" id="address" name="address" placeholder="Адрес"
-                                   value="{{ old('address') }}">
+                                value="{{ old('address') }}">
                         </aside>
                         <aside>
                             <strong>Запитване: </strong>
@@ -265,8 +266,8 @@
                         </div>
                         @if (Session::has('success'))
                             <span id="result" class="success"><img data-src="{{ asset('images/success.png') }}"
-                                                                   width="18px" height="16px" alt="За връзка с MaxAuto24 - 1"
-                                                                   title="За връзка с MaxAuto24 - 1 - MaxAuto24.com" class="lazy" />Запитването е
+                                    width="18px" height="16px" alt="За връзка с MaxAuto24 - 1"
+                                    title="За връзка с MaxAuto24 - 1 - MaxAuto24.com" class="lazy" />Запитването е
                                 успешно изпратено!</span>
                         @endif
                     </form>
@@ -312,17 +313,36 @@
             })
             selectOptionsContainer.classList.remove('hide')
             selected.classList.remove('hide');
-        })
+        });
+
+
+
 
         // SEND BUTTON LOGIC
         document.getElementById('csend').addEventListener('click', () => {
-            theme.value === '' ? theme.parentElement.classList.add('error') : theme.parentElement.classList.remove('error');
+            theme.value === '' ? theme.parentElement.classList.add('error') : theme.parentElement.classList.remove(
+                'error');
             document.querySelectorAll('input:invalid').forEach(input => {
                 input.classList.add('error');
             });
 
             if (theme.value !== '' && document.querySelectorAll('input:invalid').length === 0) {
-                document.getElementById('contactform').submit();
+                const form = document.getElementById('contactform');
+                const formData = new FormData(form);
+
+                // Check for empty values and delete DOM elements.
+                for (const [key, value] of formData.entries()) {
+                    if (!value.trim()) { // Check for empty or whitespace-only values
+                        const element = form.querySelector(`[name="${key}"]`);
+                        if (element) {
+                            element.parentNode.removeChild(element); // Remove the element from the DOM
+                        }
+                    }
+                }
+
+
+                form.submit();
+
             }
         })
     </script>
