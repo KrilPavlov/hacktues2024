@@ -94,7 +94,7 @@
             <a id="call" dir="{{ $item->id }}" data-route="{{ route('orders.fast_success', $item->id) }}"
                 data-name="{{ $item->name }}" class="btn"
                 onclick="document.getElementById('fast-order__modal').showModal()">Бърза поръчка</a>
-            <dialog id="fast-order__modal" class="modal">
+            <dialog id="fast-order__modal" class="modal" style='min-width: 300px'>
                 <div class="modal__content fancybox-content sms">
                     <div class='d-flex align-items-center justify-content-between mb-4'>
                         <span class="title" style="margin-bottom: 0px;">Бърза поръчка</span>
