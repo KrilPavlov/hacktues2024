@@ -848,16 +848,14 @@ class Item extends Model
                     $query->where('warehouse', $warehouse);
                 });
             })
-                ->whereIn('status', [6, 7, 4])
+                ->whereIn('status', [6, 7])
                 ->where('type', 1)
                 ->whereHas('itemsRelation', function ($query) {
                     $query->where('item', $this->id);
                 })
                 ->get();
         } else {
-            $waitingOrders = Order::where('status', 6)
-                ->orWhere('status', 7)
-                ->orWhere('status', 4)
+            $waitingOrders = Order::whereIn('status', [6, 7])
                 ->where('type', 1)
                 ->whereHas('itemsRelation', function ($query) {
                     $query->where('item', $this->id);
