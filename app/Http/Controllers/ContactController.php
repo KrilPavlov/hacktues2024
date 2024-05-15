@@ -51,10 +51,10 @@ class ContactController extends Controller
             Log::debug('Recaptcha error');
             return redirect()->back()->with('error', 'Възникна грешка');
         }*/
-        if (!$request->input('g-recaptcha-response')) {
+        /*if (!$request->input('g-recaptcha-response')) {
             Log::debug('Recaptcha error');
             return redirect()->back()->with('error', 'Възникна грешка');
-        }
+        }*/
 
         if($request->theme == 1){
             if($request->subject == 1) $title = 'Продукти | Запитване за продукт';

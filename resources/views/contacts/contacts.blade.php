@@ -147,7 +147,7 @@
                         <aside>
                             <strong>Тема на запитването: </strong>
                             <div class="slct">
-                                <select id="theme" name="theme"
+                                <select id="theme" name="theme" v-model="theme"
                                     onclick="this.parentElement.classList.remove('error')">
                                     <option value="">Относно тема</option>
                                     <option value="1">Продукти</option>
@@ -158,7 +158,7 @@
                                 </select>
                             </div>
                             <div id="select-options" class="slct hide">
-                                <select name="subject" data-trigger-1 class="hide">
+                                <select name="subject" v-if="theme==1">
                                     <option value="">Детайли относно темата</option>
                                     <option value="1">Запитване за продукт</option>
                                     <option value="2">Промоционални продукти</option>
@@ -168,7 +168,7 @@
                                         onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
                                     </option>
                                 </select>
-                                <select name="subject" data-trigger-2 class="hide">
+                                <select name="subject" v-if="theme==2">
                                     <option value="">Детайли относно темата</option>
                                     <option value="1">Запитване за поръчка</option>
                                     <option value="2">Запитване за доставка</option>
@@ -178,7 +178,7 @@
                                         onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
                                     </option>
                                 </select>
-                                <select name="subject" data-trigger-3 class="hide">
+                                <select name="subject" v-if="theme==3">
                                     <option value="">Детайли относно темата</option>
                                     <option value="1">Проблем с профила</option>
                                     <option value="2">Закриване на профила</option>
@@ -188,7 +188,7 @@
                                         onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
                                     </option>
                                 </select>
-                                <select name="subject" data-trigger-4 class="hide">
+                                <select name="subject" v-if="theme==4">
                                     <option value="">Детайли относно темата</option>
                                     <option value="1">Повреден продукт</option>
                                     <option value="2">Объркан продукт</option>
@@ -198,7 +198,7 @@
                                         onclick="other.classList.remove('hide'); other.setAttribute('required', '')">Друго
                                     </option>
                                 </select>
-                                <select name="subject" data-trigger-5 class="hide">
+                                <select name="subject" v-if="theme==5">
                                     <option value="">Детайли относно темата</option>
                                     <option value="1"> С продуктите</option>
                                     <option value="2">С поръчка</option>
@@ -277,6 +277,16 @@
     </main>
 @endsection
 @push('scripts')
+    <script src="{{ asset('js/vue.js') }}"></script>
+    <script type="text/javascript">
+        new Vue({
+            el: '#contactform',
+            data: {
+                theme: null
+            }
+        });
+    </script>
+
     <script async defer>
         const theme = document.getElementById('theme');
         const selectOptionsContainer = document.getElementById('select-options');
@@ -286,20 +296,15 @@
 
         theme.addEventListener('change', () => {
             // REMOVE VALUES FROM 'Друго' input
-            other.classList.add('hide');
             other.value = '';
             other.removeAttribute('required');
             // hide elements if theme value is none
             if (theme.value == '') {
-                selectOptionsContainer.classList.add('hide');
                 return
             }
             // Hide all select inputs and show only the selected one
             selectOptionsContainer.querySelectorAll('select').forEach(select => {
                 select.value = '';
-                if (!select.classList.contains('hide')) {
-                    select.classList.add('hide')
-                }
             })
 
             const value = +theme.value;
@@ -307,12 +312,9 @@
 
             // CLEAR VALUES OF 'ДРУГО' if select value is changed
             selected.addEventListener('change', () => {
-                other.classList.add('hide');
                 other.value = '';
                 other.removeAttribute('required');
             })
-            selectOptionsContainer.classList.remove('hide')
-            selected.classList.remove('hide');
         });
 
 
@@ -327,22 +329,7 @@
             });
 
             if (theme.value !== '' && document.querySelectorAll('input:invalid').length === 0) {
-                const form = document.getElementById('contactform');
-                const formData = new FormData(form);
-
-                // Check for empty values and delete DOM elements.
-                for (const [key, value] of formData.entries()) {
-                    if (!value.trim()) { // Check for empty or whitespace-only values
-                        const element = form.querySelector(`[name="${key}"]`);
-                        if (element) {
-                            element.parentNode.removeChild(element); // Remove the element from the DOM
-                        }
-                    }
-                }
-
-
-                form.submit();
-
+                document.getElementById('contactform').submit();
             }
         })
     </script>
