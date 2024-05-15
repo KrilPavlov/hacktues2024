@@ -17,10 +17,10 @@ class OrderController extends Controller
     public function fast(Request $request)
     {
         // TODO extract mail logic and body in the notification class
-        if (!empty($request->id) && !empty($request->person) && !empty($request->number) && $request->quantity > 0) {
-            $names = explode(' ', $request->person);
+        if (!empty($request->id) && !empty($request->name) && !empty($request->phone) && $request->quantity > 0) {
+            $names = explode(' ', $request->name);
             if(count($names) < 2){
-                return response()->json(['error' => 'Моля въведете поне 2 имена.']);
+                return redirect()->back()->with('error', 'Моля въведете поне 2 имена.');
             }
             $options = json_decode($request->options, true);
             $item = Item::findOrFail($request->id);
@@ -42,8 +42,8 @@ class OrderController extends Controller
             $orderFast->item = $item->id;
             $orderFast->quantity = $request->quantity;
             $orderFast->options = $optionsSql;
-            $orderFast->name = $request->person;
-            $orderFast->phone = $request->number;
+            $orderFast->name = $request->name;
+            $orderFast->phone = $request->phone;
             $orderFast->email = $request->email;
             $orderFast->address = $request->address;
             $orderFast->date = time();
@@ -51,10 +51,10 @@ class OrderController extends Controller
 
             // Mail to maxauto
             Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewFastOrderNotification($request->number, $body));
-            return 'success';
+            return redirect()->back()->with('success', 'Вашата поръчка беше изпратена успешно. Ще се свържем с Вас в най-кратък срок.');
         }
 
-        return "error 1";
+        return redirect()->back()->with('error', 'Възникна грешка. Моля опитайте по-късно.');
     }
 
     public function success($item_id)

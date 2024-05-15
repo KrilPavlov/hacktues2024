@@ -14,16 +14,22 @@
     <div class="card-header mt-6">
         <div class="card-title">
             <div class="d-flex align-items-center position-relative my-1 me-5">
-                <input type="text" class="form-control form-control-solid w-250px" id="search" placeholder="Търси">
+                <input type="text" class="form-control form-control-solid w-250px" id="search" placeholder="Търси" value="{{ session()->get('model_year_search_name') }}">
             </div>
             <div class="me-5">
                 <select class="form-select form-select-solid w-250px" id="brands_search" data-control="select2">
                     <option value="all">Без значение от марка</option>
+                    @if(filled(session()->get('model_year_search_brand')) && session()->get('model_year_search_brand') != 'all')
+                        <option value="{{ session()->get('model_year_search_brand') }}" selected>{{ session()->get('model_year_search_brand_name') }}</option>
+                    @endif
                 </select>
             </div>
             <div class="me-5">
                 <select class="form-select form-select-solid w-250px" id="models_search" data-control="select2">
                     <option value="all">Без значение от модел</option>
+                    @if(filled(session()->get('model_year_search_model')) && session()->get('model_year_search_model') != 'all')
+                        <option value="{{ session()->get('model_year_search_model') }}" selected>{{ session()->get('model_year_search_model_name') }}</option>
+                    @endif
                 </select>
             </div>
             <a href="#" class="btn btn-icon btn-primary me-5" id="search_button">
@@ -46,7 +52,7 @@
     <!--begin::Card body-->
     <div class="card-body pt-0">
         <!--begin::Table-->
-        <table class="table align-middle table-row-dashed fs-6 gy-5 mb-0" id="faqs_datatable" data-load-route="{{ route('data.model-year.datatable') }}">
+        <table class="table align-middle table-row-dashed fs-6 gy-5 mb-0" id="model_years_datatable" data-load-route="{{ route('data.model-year.datatable') }}">
             <!--begin::Table head-->
             <thead>
                 <!--begin::Table row-->
@@ -76,23 +82,13 @@
 <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
 <script>
     $(document).ready(function() {
-
-        $('#search').val(localStorage.getItem('admin_search'));
-        
-        $('#models_search').val(localStorage.getItem('admin_model'));
-        $('#models_search').trigger('change');
-
         function fill_datatable() {
             var brand = $('#brands_search').val();
             var search = $('#search').val();
             var model = $('#models_search').val();
-            let route = $('#faqs_datatable').data('load-route')
+            var route = $('#model_years_datatable').data('load-route')
 
-            localStorage.setItem('admin_search', search);
-            localStorage.setItem('admin_brand', brand);
-            localStorage.setItem('admin_model', model);
-            console.log('After change: ' + localStorage.getItem('admin_brand'));
-            return $('#faqs_datatable').DataTable({
+            return $('#model_years_datatable').DataTable({
                 processing: true,
                 serverSide: true,
                 orderable: false,
@@ -100,9 +96,9 @@
                     url: route,
                     type: 'POST',
                     data: {
-                        name: $('#search').val(),
-                        brand: $('#brands_search').val(),
-                        model: $('#models_search').val(),
+                        name: search,
+                        brand: brand,
+                        model: model
                     }
                 },
                 dom: "<'row'<'col-sm-12'ti>><'row'<'col-sm-12 col-md-5'l><'col-sm-12 col-md-7 dataTables_pager'p>>" +
@@ -147,7 +143,7 @@
         // Search at the press of a button
         $('#search_button').on('click', function(e) {
             e.preventDefault();
-            $('#faqs_datatable').DataTable().destroy();
+            $('#model_years_datatable').DataTable().destroy();
 
             datatable = fill_datatable();
         });
@@ -267,19 +263,8 @@
                 },
                 cache: true
             },
-            placeholder: 'Изберете марка',
-            // minimumInputLength: 2
-            initSelection: function(element, callback) {
-                console.log('TEST' + selectedBrandId + '   -   ' + selectedBrandName);
-                callback({
-                    id: selectedBrandId,
-                    text: selectedBrandName,
-                });
-            }
+            placeholder: 'Изберете марка'
         });
-        $('#brands_search').val(132);
-        console.log('localStore ' + localStorage.getItem('admin_brand') + ' -> ' +  $('#brands_search').val())
-        $('#brands_search').trigger('change');
 
         $('.js-data-brands-ajax').select2({
             ajax: {
@@ -307,7 +292,6 @@
                 cache: true
             },
             placeholder: 'Изберете модел',
-            // minimumInputLength: 2
         });
 
 

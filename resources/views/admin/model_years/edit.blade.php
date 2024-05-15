@@ -56,8 +56,11 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
+                    console.log(data)
                     $('#name').val(data.name);
                     $('#url').val(data.url);
+                    $('.js-data-brands-ajax').append('<option value="' + data.brand_id + '" selected>' + data.brand_name + '</option>');
+                    $('.js-data-models-ajax').append('<option value="' + data.model_id + '" selected>' + data.model_name + '</option>');
                     document.getElementById('modal-title').innerText = 'Редактиране на "' + data.name + '"';
 
                     document.getElementById('edit-form').action = post;

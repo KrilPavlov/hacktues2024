@@ -1153,21 +1153,6 @@
             }
         });
 
-        $('#product_name').change(function(e) {
-            let title = $('#product_name').val();
-            $('#seo_title').val(title);
-            $.ajax({
-                url: "{{ route('admin.getSlug') }}",
-                method: "GET",
-                data: {
-                    title: title
-                },
-                success: function(data) {
-                    $('#url').val(data.slug);
-                }
-            });
-        });
-
         tinyMCE.triggerSave();
 
         $('#description').change(function(e) {

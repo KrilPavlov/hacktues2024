@@ -17,12 +17,18 @@ use App\Models\Seo;
 use App\Models\Warehouse;
 use Carbon\Carbon;
 use DateTime;
+use Illuminate\Support\Str;
 
 class ItemService
 {
 
     public function store(array $data, Item $item)
     {
+        // Generate slug
+        if (blank($data['url'])) {
+            $data['url'] = $this->generateSlug($data['product_name']);
+        }
+
         $item->url = $data['url'];
         $item->status = $data['status'];
         $item->manufacturer = $data['manufacturer'];
@@ -81,6 +87,11 @@ class ItemService
     }
     public function update(array $data, Item $item)
     {
+        // Generate slug
+        if (blank($data['url'])) {
+            $data['url'] = $this->generateSlug($data['product_name']);
+        }
+
         $item->visibility = $data['visibility'];
         $item->status = $data['status'];
         $item->manufacturer = $data['manufacturer'];
@@ -131,6 +142,16 @@ class ItemService
         $this->setCompatibleModels($item, $data);
         $item->setQuantityStatus();
         return $item;
+    }
+
+    private function generateSlug($name)
+    {
+        $slug = 'pr-'.Str::slug($name);
+        $count = Item::where('url', $slug)->count();
+        if ($count > 0) {
+            $slug = $slug . '-' . $count;
+        }
+        return $slug;
     }
 
     public function clone(Item $product)

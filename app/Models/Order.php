@@ -157,6 +157,11 @@ class Order extends Model
         return null;
     }
 
+    public function requiresCardPaymentVerification()
+    {
+        return in_array($this->payment, [3, 4]);
+    }
+
     public function getVat()
     {
         $vatvalue = ($this->amount / 100) * 20;

@@ -241,7 +241,7 @@ class ProductController extends Controller
         if (isset($request->save_and_close)) {
             return redirect()->route('admin.products.index')->with('success',  'Промените бяха запазени.');
         }
-        return redirect()->back()->with('success',  'Промените бяха запазени.');
+        return redirect()->route('admin.products.edit', $product->{$product->getRouteKeyName()})->with('success',  'Промените бяха запазени.');
     }
 
     public function clone(Item $product)

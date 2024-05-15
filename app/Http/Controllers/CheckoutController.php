@@ -116,7 +116,14 @@ class CheckoutController extends Controller
         }
 
         // Default status
-        $status = Status::where('type', 1)->first();
+        // If payment is with card, set status to 6 (payment pending)
+        // If payment is with cash or other, set status to 1 (new order)
+        if ($request->payment == 4) {
+            $status = Status::where('type', 6)->first();
+        } else {
+            $status = Status::where('type', 1)->first();
+        }
+
         DB::beginTransaction();
         $order = new Order;
         $order->number = $number;

@@ -239,3 +239,7 @@ function getItemVisibility() {
     // All and maxauto
     return [0, 1];
 }
+
+function customPasswordMailHash($mail, $password) {
+    return md5($mail . md5($password));
+}

@@ -19,6 +19,7 @@ class EncryptCookies extends Middleware
         'manufacturer',
         'brand',
         'model',
+        'years',
         'reating',
         'tprice',
         'fprice'

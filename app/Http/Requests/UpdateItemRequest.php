@@ -26,7 +26,7 @@ class UpdateItemRequest extends FormRequest
         $itemId = $this->product->id;
         return [
             'product_name' => 'required',
-            'url' => 'required|regex:/^pr-/|unique:items,url,' . $itemId,
+            'url' => 'nullable|regex:/^pr-/|unique:items,url,' . $itemId,
             'price' => 'required',
             'code' => 'required',
             'weight' => 'required',
@@ -40,7 +40,6 @@ class UpdateItemRequest extends FormRequest
     {
         return [
             'product_name.required' => 'Полето "Наименование на продукта" е празно.',
-            'url.required' => 'Полето "URL" е празно.',
             'url.unique' => 'Посоченият URL вече се използва.',
             'url.regex' => 'Посоченият URL не е валиден. Трябва да започва с "pr-".',
             'price.required' => 'Полето "Цена" е празно.',

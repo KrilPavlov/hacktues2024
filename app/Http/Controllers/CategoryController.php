@@ -133,6 +133,7 @@ class CategoryController extends Controller
         $filterManufacturers = $this->itemService->getFilterManufacturers();
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
+        $filterYears = $this->itemService->getFilterYears();
         $filterRating = $this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
@@ -151,11 +152,14 @@ class CategoryController extends Controller
         $manufacturers = $this->itemService->getManufacturers($allItems);
         $brands = $this->itemService->getBrands($allItemIds);
         $models = $this->itemService->getModels($filterBrands);
+        $years = $this->itemService->getYears($filterModels);
+
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
         $filterManufacturers = array_intersect($filterManufacturers, $manufacturers->pluck('id')->toArray());
         $filterBrands = array_intersect($filterBrands, $brands->pluck('id')->toArray());
         $filterModels = array_intersect($filterModels, $models->pluck('id')->toArray());
+        $filterYears = array_intersect($filterYears, $years->pluck('id')->toArray());
 
         $filterAdditional = [];
         $filterAdditionalValues = [];
@@ -175,7 +179,7 @@ class CategoryController extends Controller
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
-        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
+        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
 
         $altCount = 1;
 
@@ -195,7 +199,7 @@ class CategoryController extends Controller
         $routeParams = ['category' => $category->url];
         $page_description = $category->text;
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName", "page_description"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "filterYears", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName", "page_description", "years"));
     }
 
     public function showManufacturerFiltered(Request $request, Category $category, $manufacturerSlug, $page = 1)
@@ -230,6 +234,7 @@ class CategoryController extends Controller
         $filterManufacturers = [$brand->id];
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
+        $filterYears = $this->itemService->getFilterYears();
         $filterRating = $this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
@@ -248,6 +253,7 @@ class CategoryController extends Controller
         $manufacturers = $this->itemService->getManufacturers($allItems);
         $brands = $this->itemService->getBrands($allItemIds);
         $models = $this->itemService->getModels($filterBrands);
+        $years = $this->itemService->getYears($filterModels);
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
         $filterAdditional = [];
@@ -268,7 +274,7 @@ class CategoryController extends Controller
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
-        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
+        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
 
         $altCount = 1;
 
@@ -282,7 +288,7 @@ class CategoryController extends Controller
         $routeParams = ['category' => $category->url, 'manufacturer' => $brand->url];
         $page_description = $category->text;
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "brand", "routeName", "routeParams", "pageRouteName", "page_description"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "years", "filterYears", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "brand", "routeName", "routeParams", "pageRouteName", "page_description"));
     }
 
     public function showBrandFiltered(Request $request, Category $category, Brand $brand, $page = 1)
@@ -315,6 +321,7 @@ class CategoryController extends Controller
         $filterManufacturers = $this->itemService->getFilterManufacturers();
         $filterBrands = [$brand->id];
         $filterModels = $this->itemService->getFilterModels();
+        $filterYears = $this->itemService->getFilterYears();
         $filterRating = $this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
@@ -333,6 +340,7 @@ class CategoryController extends Controller
         $manufacturers = $this->itemService->getManufacturers($allItems);
         $brands = $this->itemService->getBrands($allItemIds);
         $models = $this->itemService->getModels($filterBrands);
+        $years = $this->itemService->getYears($filterModels);
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
         $filterAdditional = [];
@@ -353,7 +361,7 @@ class CategoryController extends Controller
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
-        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
+        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
 
         $altCount = 1;
 
@@ -367,7 +375,7 @@ class CategoryController extends Controller
         $pageRouteName = $routeName;
         $routeParams = ['category' => $category->url, 'brand' => $brand->url];
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "brand", "routeName", "routeParams", "pageRouteName", "page_description"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "years", "filterYears", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "brand", "routeName", "routeParams", "pageRouteName", "page_description"));
     }
 
     public function showSizeFiltered(Request $request, Category $category, $size, $page = 1)
@@ -400,6 +408,7 @@ class CategoryController extends Controller
         $filterManufacturers = $this->itemService->getFilterManufacturers();
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
+        $filterYears = $this->itemService->getFilterYears();
         $filterRating = $this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
@@ -417,6 +426,7 @@ class CategoryController extends Controller
         $manufacturers = $this->itemService->getManufacturers($allItems);
         $brands = $this->itemService->getBrands($allItemIds);
         $models = $this->itemService->getModels($filterBrands);
+        $years = $this->itemService->getYears($filterModels);
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
         $filterAdditional = [];
@@ -443,7 +453,7 @@ class CategoryController extends Controller
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
-        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
+        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
 
         $altCount = 1;
 
@@ -457,7 +467,7 @@ class CategoryController extends Controller
         $routeParams = ['category' => $category->url, 'size' => $size];
         $page_description = $seo['page_description'];
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName", "page_description"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "years", "filterYears", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName", "page_description"));
     }
 
     public function showTypeFiltered(Request $request, Category $category, $type, $page = 1)
@@ -490,6 +500,7 @@ class CategoryController extends Controller
         $filterManufacturers = $this->itemService->getFilterManufacturers();
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
+        $filterYears = $this->itemService->getFilterYears();
         $filterRating = $this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
@@ -508,6 +519,7 @@ class CategoryController extends Controller
         $manufacturers = $this->itemService->getManufacturers($allItems);
         $brands = $this->itemService->getBrands($allItemIds);
         $models = $this->itemService->getModels($filterBrands);
+        $years = $this->itemService->getYears($filterModels);
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
         $filterAdditional = [];
@@ -536,7 +548,7 @@ class CategoryController extends Controller
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
-        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
+        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
 
         $altCount = 1;
 
@@ -550,7 +562,7 @@ class CategoryController extends Controller
         $routeParams = ['category' => $category->url, 'type' => $type];
         $page_description = $seo['page_description'];
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName", "page_description"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "years", "filterYears", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName", "page_description"));
     }
 
     public function showKindFiltered(Request $request, Category $category, $kind, $page = 1)
@@ -583,6 +595,7 @@ class CategoryController extends Controller
         $filterManufacturers = $this->itemService->getFilterManufacturers();
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
+        $filterYears = $this->itemService->getFilterYears();
         $filterRating = $this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
@@ -601,6 +614,7 @@ class CategoryController extends Controller
         $manufacturers = $this->itemService->getManufacturers($allItems);
         $brands = $this->itemService->getBrands($allItemIds);
         $models = $this->itemService->getModels($filterBrands);
+        $years = $this->itemService->getYears($filterModels);
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
         $filterAdditional = [];
@@ -625,7 +639,7 @@ class CategoryController extends Controller
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
-        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
+        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
 
         $altCount = 1;
 
@@ -639,7 +653,7 @@ class CategoryController extends Controller
         $routeParams = ['category' => $category->url, 'kind' => $kind];
         $page_description = $seo['page_description'];
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName", "page_description"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "years", "filterYears", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "pageRouteName", "page_description"));
     }
 
     public function showManufacturerBrandFilter(Request $request, Category $category, $manufacturerSlug, $brandSlug = null, $page = 1)
@@ -708,6 +722,7 @@ class CategoryController extends Controller
             $filterBrands = $this->itemService->getFilterBrands();
         }
         $filterModels = $this->itemService->getFilterModels();
+        $filterYears = $this->itemService->getFilterYears();
         $filterRating = $this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
@@ -726,6 +741,7 @@ class CategoryController extends Controller
         $manufacturers = $this->itemService->getManufacturers($allItems);
         $brands = $this->itemService->getBrands($allItemIds);
         $models = $this->itemService->getModels($filterBrands);
+        $years = $this->itemService->getYears($filterModels);
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
         $filterAdditional = [];
@@ -746,7 +762,7 @@ class CategoryController extends Controller
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
-        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
+        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
 
         $altCount = 1;
 
@@ -775,7 +791,7 @@ class CategoryController extends Controller
             $routeParams['brand'] = $brand->url;
         }
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "viewManufacturer", "brand", "pageRouteName", "page_description"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "years", "filterYears", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "viewManufacturer", "brand", "pageRouteName", "page_description"));
     }
 
     public function showBrandViskoFilter(Request $request, Category $category, $brandSlug, $viskoSlug = null, $page = 1)
@@ -834,6 +850,7 @@ class CategoryController extends Controller
         }
         $filterBrands = $this->itemService->getFilterBrands();
         $filterModels = $this->itemService->getFilterModels();
+        $filterYears = $this->itemService->getFilterYears();
         $filterRating = $this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
@@ -852,6 +869,7 @@ class CategoryController extends Controller
         $manufacturers = $this->itemService->getManufacturers($allItems);
         $brands = $this->itemService->getBrands($allItemIds);
         $models = $this->itemService->getModels($filterBrands);
+        $years = $this->itemService->getYears($filterModels);
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
         $filterAdditional = [];
@@ -889,7 +907,7 @@ class CategoryController extends Controller
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
-        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
+        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
 
         $altCount = 1;
 
@@ -918,7 +936,7 @@ class CategoryController extends Controller
             $routeParams['viskozitet'] = $viskozitet;
         }
 
-        return view('categories.show', compact("category", "items", "manufacturers", "brands", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "viewBrand", "viskozitet", "pageRouteName", "page_description"));
+        return view('categories.show', compact("category", "items", "manufacturers", "brands", "years", "filterYears", "showOptions", "show", "filterManufacturers", "filterBrands", "models", "filterModels", "page", "pages", "allPages", "filterRating", "additionalFilters", "listType", "sortOptions", "sort", "filterAdditional", "altCount", "seo", "h1", "routeName", "routeParams", "viewBrand", "viskozitet", "pageRouteName", "page_description"));
     }
 
     /**
