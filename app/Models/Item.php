@@ -495,6 +495,16 @@ class Item extends Model
     {
         return $this->categories->implode('name', ', ');
     }
+ 
+    public function getSimilarProducts(){
+        $categories_id =  $this->categories->pluck('id');
+        return Item::whereHas('categories', function($query) use ($categories_id) {
+            $query->whereIn('id', $categories_id);
+        })->where('id', '!=', $this->id)
+        ->inRandomOrder()
+        ->take(15)
+        ->get();
+    }
 
     public function getColors()
     {
