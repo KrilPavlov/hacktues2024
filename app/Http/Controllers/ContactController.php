@@ -45,16 +45,11 @@ class ContactController extends Controller
     {
 //        dd($request->all());
 
-        /*$recaptcha = new \App\Libraries\Recaptcha;
-        $response = $recaptcha->verify($request->input('g-recaptcha-response'));
+        $recaptcha = new \App\Libraries\Recaptcha;
+        $response = $recaptcha->verify($request->recaptcha);
         if (!$response->success) {
-            Log::debug('Recaptcha error');
             return redirect()->back()->with('error', 'Възникна грешка');
-        }*/
-        /*if (!$request->input('g-recaptcha-response')) {
-            Log::debug('Recaptcha error');
-            return redirect()->back()->with('error', 'Възникна грешка');
-        }*/
+        }
 
         if($request->theme == 1){
             if($request->subject == 1) $title = 'Продукти | Запитване за продукт';
