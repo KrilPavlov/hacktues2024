@@ -105,11 +105,10 @@
 				@if($brands->count())
                     @include('partials.category.brands-filters')
 				@endif
-				@if($models->count())
+				@if($brands->count() && $models->count())
                     @include('partials.category.models-filters')
 				@endif
-                @if($years->count())
-                @foreach($years as $year) @endforeach
+                @if($brands->count() && $models->count() && $years->count())
                     @include('partials.category.years-filters')
                 @endif
 				@foreach($additionalFilters as $filterName => $additionalFilterValues)

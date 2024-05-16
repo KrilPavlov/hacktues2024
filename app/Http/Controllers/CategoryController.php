@@ -176,7 +176,7 @@ class CategoryController extends Controller
             }
         }
 
-        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
@@ -271,7 +271,7 @@ class CategoryController extends Controller
             }
         }
 
-        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterYears, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
@@ -358,7 +358,7 @@ class CategoryController extends Controller
             }
         }
 
-        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
@@ -450,7 +450,7 @@ class CategoryController extends Controller
         }
         $filterAdditionalValues['Размер'] = $size;
 
-        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
@@ -545,7 +545,7 @@ class CategoryController extends Controller
         }
         $filterAdditionalValues['Тип'] = $type;
 
-        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
@@ -636,7 +636,7 @@ class CategoryController extends Controller
         $filterAdditional[] = $typeFilter->id;
         $filterAdditionalValues['Вид'] = $kind;
 
-        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
@@ -759,7 +759,7 @@ class CategoryController extends Controller
             }
         }
 
-        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
@@ -904,7 +904,7 @@ class CategoryController extends Controller
             $filterAdditionalValues['Вискозитет'] = $viskozitet;
         }
 
-        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterAdditionalValues, $show);
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);

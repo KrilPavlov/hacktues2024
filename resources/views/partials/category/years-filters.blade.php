@@ -3,11 +3,10 @@
     @foreach($years as $year)
         <li class="d-flex">
             <div class="checkbox">
-{{--                <input type="checkbox" {{ in_array($model->id, $filterModels) ? 'checked' : '' }} id="m{{ $model->id }}" name="model" value="{{ $model->id }}">--}}
-                <input type="checkbox" {{ in_array($year->id, $filterYears) ? 'checked' : '' }} id="{{ $year->id }}" name="years" value="{{ $year->id }}">
-                <label id="checkbox" for="{{ $year->id }}"></label>
+                <input type="checkbox" {{ in_array($year->id, $filterYears) ? 'checked' : '' }} id="y{{ $year->id }}" name="years" value="{{ $year->id }}">
+                <label id="checkbox" for="y{{ $year->id }}"></label>
             </div>
-            <label class="txt" for="{{ $year->id }}">{{ $year->year }}</label>
+            <label class="txt" for="y{{ $year->id }}">{{ $year->year }}</label>
         </li>
     @endforeach
 </ul>

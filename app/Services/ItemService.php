@@ -138,7 +138,7 @@ class ItemService
         return $additionalFilters;
     }
 
-    public function getAllPages(array $categoryIds, array $filterManufacturers, array $filterBrands, $filterModels, $filterAdditionalValues, $show)
+    public function getAllPages(array $categoryIds, array $filterManufacturers, array $filterBrands, $filterModels, $filterYears, $filterAdditionalValues, $show)
     {
         $itemsOnPages = Item::select('items.*', 'items_types.value', 'items_types.name')
             ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
@@ -155,6 +155,13 @@ class ItemService
                     ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
                     ->whereIn('items_compatibles.brand', $filterBrands)
                     ->whereIn('items_compatibles.model', $filterModels);
+            })
+            ->when(!empty($filterBrands) && !empty($filterModels) && !empty($filterYears), function ($query) use ($filterModels, $filterBrands, $filterYears) {
+                return $query->addSelect('ic.model')
+                    ->join('items_compatibles as ic', 'ic.item', '=', 'items.id')
+                    ->whereIn('ic.brand', $filterBrands)
+                    ->whereIn('ic.model', $filterModels)
+                    ->whereIn('ic.year', $filterYears);
             })
             ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
                 $values = array_keys($filterAdditionalValues);
