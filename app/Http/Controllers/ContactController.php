@@ -85,11 +85,6 @@ class ContactController extends Controller
             else $title = 'Проблеми | Друго | ' . $request->other;
         }
 
-        // Disable product questions
-        if ($request->theme == 1 && $request->subject == 1) {
-            return redirect()->back();
-        }
-
         // Mail to maxauto
         Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new ContactNotification($title, $request->email, $request->name, $request->all()));
 
