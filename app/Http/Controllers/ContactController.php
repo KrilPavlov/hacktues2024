@@ -48,6 +48,8 @@ class ContactController extends Controller
         $recaptcha = new \App\Libraries\Recaptcha;
         $response = $recaptcha->verify($request->recaptcha);
         if (!$response->success) {
+            Log::debug('Recaptcha error');
+            Log::debug($response);
             return redirect()->back()->with('error', 'Възникна грешка');
         }
 
