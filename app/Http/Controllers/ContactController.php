@@ -45,16 +45,13 @@ class ContactController extends Controller
     {
 //        dd($request->all());
 
-        /*$recaptcha = new \App\Libraries\Recaptcha;
-        $response = $recaptcha->verify($request->input('g-recaptcha-response'));
+        $recaptcha = new \App\Libraries\Recaptcha;
+        $response = $recaptcha->verify($request->recaptcha);
         if (!$response->success) {
             Log::debug('Recaptcha error');
+            Log::debug($response);
             return redirect()->back()->with('error', 'Възникна грешка');
-        }*/
-        /*if (!$request->input('g-recaptcha-response')) {
-            Log::debug('Recaptcha error');
-            return redirect()->back()->with('error', 'Възникна грешка');
-        }*/
+        }
 
         if($request->theme == 1){
             if($request->subject == 1) $title = 'Продукти | Запитване за продукт';
@@ -86,11 +83,6 @@ class ContactController extends Controller
             elseif($request->subject == 3) $title = 'Проблеми | С профила';
             elseif($request->subject == 4) $title = 'Проблеми | Със сайта';
             else $title = 'Проблеми | Друго | ' . $request->other;
-        }
-
-        // Disable product questions
-        if ($request->theme == 1 && $request->subject == 1) {
-            return redirect()->back();
         }
 
         // Mail to maxauto

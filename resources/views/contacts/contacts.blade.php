@@ -257,8 +257,6 @@
                             норми съгласно ЗЗП и GDPR.</label>
                         <div class="clear"></div>
                         <hr>
-                        <strong id="scode">Код за сигурност: </strong>
-                        <div class="g-recaptcha" data-sitekey="{{ config('website.captcha_key') }}"></div>
                         <div class="cleall"></div><br>
                         <div class="btn-cont">
                             <a id="csend" class="button">Изпрати запитването</a><span id="result"></span>
@@ -277,6 +275,7 @@
     </main>
 @endsection
 @push('scripts')
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
     <script src="{{ asset('js/vue.js') }}"></script>
     <script type="text/javascript">
         new Vue({
@@ -292,36 +291,8 @@
         const selectOptionsContainer = document.getElementById('select-options');
         const other = document.getElementById('other');
 
-        // LISTEN FOR SELECT DROPDOWN
-
-        theme.addEventListener('change', () => {
-            // REMOVE VALUES FROM 'Друго' input
-            other.value = '';
-            other.removeAttribute('required');
-            // hide elements if theme value is none
-            if (theme.value == '') {
-                return
-            }
-            // Hide all select inputs and show only the selected one
-            selectOptionsContainer.querySelectorAll('select').forEach(select => {
-                select.value = '';
-            })
-
-            const value = +theme.value;
-            const selected = selectOptionsContainer.querySelector(`[data-trigger-${value}]`);
-
-            // CLEAR VALUES OF 'ДРУГО' if select value is changed
-            selected.addEventListener('change', () => {
-                other.value = '';
-                other.removeAttribute('required');
-            })
-        });
-
-
-
-
         // SEND BUTTON LOGIC
-        document.getElementById('csend').addEventListener('click', () => {
+        document.getElementById('csend').addEventListener('click', (e) => {
             theme.value === '' ? theme.parentElement.classList.add('error') : theme.parentElement.classList.remove(
                 'error');
             document.querySelectorAll('input:invalid').forEach(input => {
@@ -329,11 +300,17 @@
             });
 
             if (theme.value !== '' && document.querySelectorAll('input:invalid').length === 0) {
-                document.getElementById('contactform').submit();
+                if (typeof grecaptcha !== 'undefined' && grecaptcha) {
+                    grecaptcha.ready(function() {
+                        grecaptcha.execute('{{ config('recaptcha.site_key') }}', {action: 'submit'}).then(function(token) {
+                            document.getElementById('contactform').insertAdjacentHTML('beforeend', '<input type="hidden" name="recaptcha" value="' + token + '">');
+                            document.getElementById('contactform').submit()
+                        });
+                    });
+                } else {
+                    document.getElementById('contactform').submit()
+                }
             }
         })
     </script>
 @endpush
-{{-- @push('pre_scripts')
-    <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
-@endpush --}}
