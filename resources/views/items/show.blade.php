@@ -370,7 +370,7 @@
                         <div class="bx-controls"></div>
                     </div>
                 </article>
-                @if (isB2b() && $item->getSimilarProducts()->count())
+                {{--@if (isB2b() && $item->getSimilarProducts()->count())
                 <article style="width: 100%;">
                     <div class="h3">
                         <p></p>Подобни продукти<span>
@@ -396,7 +396,7 @@
                         <div class="bx-controls"></div>
                     </div>
                 </article>
-                @endif
+                @endif--}}
                 @if($relatedItems->count() > 0)
                 <article style="width: 100%;">
                     <div class="h3">
