@@ -162,11 +162,10 @@
                                         @foreach ($item->media->sortBy('sort') as $image)
                                             <li style="float: left; list-style: none; position: relative; width: 597px;"
                                                 aria-hidden="false">
-                                                <img width="700px" height="700px"
-                                                    alt="{{ $image->alt }}"
-                                                    title="{{ $image->alt }} - MaxAuto24.com"
-                                                    itemprop="image" class="lazy"
-                                                    src="{{ asset('Images/Items/Big/' . $image->image) }}" style="">
+                                                <img width="700px" height="700px" alt="{{ $image->alt }}"
+                                                    title="{{ $image->alt }} - MaxAuto24.com" itemprop="image"
+                                                    class="lazy" src="{{ asset('Images/Items/Big/' . $image->image) }}"
+                                                    style="">
                                             </li>
                                             @php $altCount++ @endphp
                                         @endforeach
@@ -183,9 +182,8 @@
                                     <a data-slide-index="{{ $loop->index }}" href="" class="active">
                                         <p></p>
                                         <img width="120px" height="120px" alt="{{ $image->alt }}"
-                                            title="{{$image->alt}} - MaxAuto24.com"
-                                            class="lazy" src="{{ asset('Images/Items/Small/' . $image->image) }}"
-                                            style="">
+                                            title="{{ $image->alt }} - MaxAuto24.com" class="lazy"
+                                            src="{{ asset('Images/Items/Small/' . $image->image) }}" style="">
                                     </a>
                                     @php $altCount++ @endphp
                                 @endforeach
@@ -194,9 +192,8 @@
                                     <a data-slide-index="{{ $loop->index }}" href="" class="active">
                                         <p></p>
                                         <img width="120px" height="120px" alt="{{ $image->alt }}"
-                                            title="{{ $image->alt }} - MaxAuto24.com"
-                                            class="lazy" src="{{ asset('Images/Items/Small/' . $image->image) }}"
-                                            style="">
+                                            title="{{ $image->alt }} - MaxAuto24.com" class="lazy"
+                                            src="{{ asset('Images/Items/Small/' . $image->image) }}" style="">
                                     </a>
                                     @php $altCount++ @endphp
                                 @endforeach
@@ -370,7 +367,7 @@
                         <div class="bx-controls"></div>
                     </div>
                 </article>
-                {{--@if (isB2b() && $item->getSimilarProducts()->count())
+                @if (isB2b() && $item->getSimilarProducts()->count())
                 <article style="width: 100%;">
                     <div class="h3">
                         <p></p>Подобни продукти<span>
@@ -381,7 +378,7 @@
                     <div class="bx-wrapper">
                         <div class="bx-viewport" aria-live="polite"
                             style="width: 100%; overflow: hidden; position: relative; height: auto;">
-                            <ul class="similar"
+                            <ul class="similar-products"
                                 style="width: 6215%; position: relative; transition-duration: 0s; transform: translate3d(-632px, 0px, 0px); display: flex; gap: 20px">
                                 @foreach ($item->getSimilarProducts() as $bestSeller)
                                     <li style="width: 300px; max-width: 316px" aria-hidden="true">
@@ -396,34 +393,33 @@
                         <div class="bx-controls"></div>
                     </div>
                 </article>
-                @endif--}}
-                @if($relatedItems->count() > 0)
-                <article style="width: 100%;">
-                    <div class="h3">
-                        <p></p>Свързани продукти<span>
-                            <div id="nprev" class="prevs"><a class="bx-prev" href="javascript:;"></a></div> / <div
-                                id="nnext" class="nexts"><a class="bx-next" href="javascript:;"></a></div>
-                        </span>
-                    </div>
-                    <div class="bx-wrapper">
-                        <div class="bx-viewport" aria-live="polite"
-                            style="width: 100%; overflow: hidden; position: relative; height: auto;">
-                            <ul class="new"
-                                style="width: 6215%; position: relative; transition-duration: 0s; transform: translate3d(-632px, 0px, 0px); display: flex; gap: 20px">
-                                @foreach ($relatedItems as $relatedItem)
-
-                                    <li style="width: 300px; max-width: 316px" aria-hidden="true">
-                                        @component('components.item', ['alt' => $item->name . ' - ' . $altCount, 'listType' => 1, 'item' => $relatedItem])
-                                        @endcomponent
-                                    </li>
-                                    @php $altCount++ @endphp
-                                @endforeach
-                            </ul>
+                @endif
+                @if ($relatedItems->count() > 0)
+                    <article style="width: 100%;">
+                        <div class="h3">
+                            <p></p>Свързани продукти<span>
+                                <div id="nprev" class="prevs"><a class="bx-prev" href="javascript:;"></a></div> /
+                                <div id="nnext" class="nexts"><a class="bx-next" href="javascript:;"></a></div>
+                            </span>
                         </div>
+                        <div class="bx-wrapper">
+                            <div class="bx-viewport" aria-live="polite"
+                                style="width: 100%; overflow: hidden; position: relative; height: auto;">
+                                <ul class="new"
+                                    style="width: 6215%; position: relative; transition-duration: 0s; transform: translate3d(-632px, 0px, 0px); display: flex; gap: 20px">
+                                    @foreach ($relatedItems as $relatedItem)
+                                        <li style="width: 300px; max-width: 316px" aria-hidden="true">
+                                            @component('components.item', ['alt' => $item->name . ' - ' . $altCount, 'listType' => 1, 'item' => $relatedItem])
+                                            @endcomponent
+                                        </li>
+                                        @php $altCount++ @endphp
+                                    @endforeach
+                                </ul>
+                            </div>
 
-                        <div class="bx-controls"></div>
-                    </div>
-                </article>
+                            <div class="bx-controls"></div>
+                        </div>
+                    </article>
                 @endif
                 <div class="cleall"></div>
             </span>
@@ -445,7 +441,7 @@
                 heightArray.push($(this).height());
             });
             // Return the heighst value
-            const maxHeight = heightArray.sort((a,b)=>a-b)[heightArray.length - 1];
+            const maxHeight = heightArray.sort((a, b) => a - b)[heightArray.length - 1];
             $('section.page article ul.new li a.item').css('height', maxHeight);
 
             /*$(".btn-minus").click(function(){
@@ -563,7 +559,7 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
-            $("#fast_order_form").submit( function(eventObj) {
+            $("#fast_order_form").submit(function(eventObj) {
                 let options = []
 
                 if ($("#color").length > 0) {
@@ -580,6 +576,32 @@
 
                 // return true;
             });
+        })
+    </script>
+    <script type="text/javascript">
+        // SIMILAR PRODUCTS SLIDER LOGIC
+        $(document).ready(function() {
+            if ($("ul.similar-products").length > 0) {
+                var c = $("ul.similar-products").parent().width() / 4;
+                $("ul.similar-products").bxSlider({
+                    pager: !1,
+                    controls: !0,
+                    minSlides: 1,
+                    maxSlides: 4,
+                    moveSlides: 1,
+                    touchEnabled: !0,
+                    moveSlides: c < 250 ? 1 : 2,
+                    slideWidth: c,
+                    prevSelector: "#sprev",
+                    nextSelector: "#snext",
+                    prevText: "\u2039",
+                    nextText: "\u203a",
+                    onSlideBefore: function(a) {
+                        var d = a.find(".lazy");
+                        d.attr("src", d.attr("data-src"))
+                    }
+                })
+            }
         })
     </script>
 @endpush
