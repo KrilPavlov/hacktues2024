@@ -118,8 +118,9 @@ class CheckoutController extends Controller
         // Default status
         // If payment is with card, set status to 6 (payment pending)
         // If payment is with cash or other, set status to 1 (new order)
+        // Because of ticket #810587 is set when card payment to be with status (new order)
         if ($request->payment == 4) {
-            $status = Status::where('type', 6)->first();
+            $status = Status::where('type', 1)->first();
         } else {
             $status = Status::where('type', 1)->first();
         }

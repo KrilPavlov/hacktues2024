@@ -80,7 +80,7 @@ class BoricaController extends Controller
 
         if ($validPayment) {
             // finish the order
-            $status = Status::where('type', 1)->first();
+            $status = Status::where('type', 6)->first();
             $bank = $request->all();
 
             if ($status) {
