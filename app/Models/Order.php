@@ -126,9 +126,9 @@ class Order extends Model
     public function getPromoCodeDiscount(){
         $total = $this->getProductsTotal();
         if ($this->code) {
-            $code = Discount::find($this->code)->first();
+            $code = Discount::find($this->code);
             if ($code) {
-                $code = $code->canUse() ? $code : null;
+                $code = $code->canUse() ? $code : null;        
                 return $code->getDiscountValue($total);
             }
         }
