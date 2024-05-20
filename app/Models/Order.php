@@ -433,14 +433,12 @@ class Order extends Model
 
     public function getPromocodeValue()
     {
-        $data = DB::table('codes')->where('id', $this->code)->first();
+        $data = Discount::where('id', $this->code)->first();
+        $total = $this->getProductsTotal();
         if ($data) {
-            if ($data->type == 2) {
-                return $data->value;
-            }
-            return ($this->amount / 100) * 20;
+            return $data->getDiscountValue($total);
         }
-        return null;
+        return 0;
     }
 
     public function createEventByAdmin($event)
