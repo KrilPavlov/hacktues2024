@@ -330,6 +330,11 @@
                             @if(Cart::total() < $free) <p class="sm-text red-color-text">(Остават {{ priceFormat($free - Cart::total()) }} лв. до безплатна доставка)</p>
                                 @endif
                                 @endif
+                                <div class="form-group">
+                                    <input type="text" id="promocode" v-model="inputted_promo_code" placeholder="Въведете купон за отстъпка" name="promocode">
+                                    <span class="text-danger" v-if="promo_code_message">@{{ promo_code_message }}</span>
+                                </div>
+
                                 <span class="border-line"></span>
                                 <div class="total-price">
                                     <p>Крайно салдо:</p>
@@ -389,6 +394,11 @@
                             <div class="vat">
                                 <p>ДДС 20% (включено):</p>
                                 <span>@{{ tax }} лв.</span>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="promocode" v-model="inputted_promo_code" placeholder="Въведете купон за отстъпка" name="promocode" value="{{ old('promocode') }}">
+                                <span class="text-danger" v-if="promo_code_message">@{{ promo_code_message }}</span>
+
                             </div>
                             <span class="border-line"></span>
                             <div class="total-price">
