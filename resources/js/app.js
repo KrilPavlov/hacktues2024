@@ -191,7 +191,8 @@ if (document.getElementById("checkout-form")) {
             region: null,
             promo_code_value: 0,
             inputted_promo_code: null,
-            promo_code_message : ''
+            promo_code_message : '',
+            promo_code_value_text: ''
         
         },
         computed: {
@@ -837,7 +838,9 @@ if (document.getElementById("checkout-form")) {
                         if (response.success) {
                             app.promo_code_value = response.discount;
                             app.promo_code_message = null;
+                            app.promo_code_value_text = "Отстъпка в размер на: " + parseFloat(response.discount).toFixed(2) + ' лв.';
                         } else {
+                            app.promo_code_value_text = null
                             app.promo_code_message = response.message;
                             app.promo_code_value = 0;
                         }
@@ -845,6 +848,7 @@ if (document.getElementById("checkout-form")) {
                     error: function (xhr, status, error) {
                         console.error("Error:", error);
                         app.promo_code_value = 0;
+                        app.promo_code_value_text = null
                     },
                 });
             },

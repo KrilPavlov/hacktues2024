@@ -334,6 +334,7 @@
                                     <input type="text" id="promocode" v-model="inputted_promo_code" placeholder="Въведете купон за отстъпка" name="promocode">
                                     <span class="text-danger" v-if="promo_code_message">@{{ promo_code_message }}</span>
                                 </div>
+                                <span v-if="promo_code_value_text">@{{ promo_code_value_text }}</span>
 
                                 <span class="border-line"></span>
                                 <div class="total-price">
@@ -398,8 +399,8 @@
                             <div class="form-group">
                                 <input type="text" id="promocode" v-model="inputted_promo_code" placeholder="Въведете купон за отстъпка" name="promocode" value="{{ old('promocode') }}">
                                 <span class="text-danger" v-if="promo_code_message">@{{ promo_code_message }}</span>
-
                             </div>
+                            <span v-if="promo_code_value_text">@{{ promo_code_value_text }}</span>
                             <span class="border-line"></span>
                             <div class="total-price">
                                 <p>Крайно салдо:</p>
