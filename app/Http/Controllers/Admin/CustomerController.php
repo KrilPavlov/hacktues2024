@@ -26,6 +26,40 @@ class CustomerController extends Controller
 
     public function store(Request $request)
     {
+        $validatedData = $request->validate(
+            [
+                'name' => 'required|string|min:3|max:255',
+                'surname' => 'required|string|min:3|max:255',
+                'email' => 'required|email|string|min:3|max:255|unique:users',
+                'phone' => 'required|string|min:9|max:13',
+                'password' => 'required|string|min:8|confirmed'
+
+            ],
+            [
+                'name.required' => 'Полето за име е празно.',
+                'name.min' => 'Името е твърде късо.',
+                'surname.required' => 'Полето за фамилия е празно.',
+                'surname.min' => 'Фамилията е твърде къса.',
+                'email.required' => 'Полето за email е празно.',
+                'email.min' => 'Имейлът е твърде къс.',
+                'phone.required' => 'Полето за тел. номер е празно.',
+                'phone.min' => 'Тел. номер е твърде къс.',
+                'phone.max' => 'Тел. номер е твърде дълъг.',
+                'password.required' => 'Полето за парола е празно.',
+                'password.min' => 'Паролата трябва да бъде от поне 8 символа.',
+                'password.confirmed' => 'Паролите не съвпадат.'
+            ]
+        );
+
+        $customer = new User;
+        $customer->name = $request->name;
+        $customer->surname = $request->surname;
+        $customer->phone = $request->phone;
+        $customer->email = $request->email;
+        $customer->password = bcrypt($request->password);
+        $customer->discount = $request->percentage;
+        $customer->save();
+        return redirect()->route('admin.customers.index');
     }
 
     public function edit(User $customer)
