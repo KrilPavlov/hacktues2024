@@ -277,7 +277,7 @@
         $("#kt_daterangepicker_4").daterangepicker({
             startDate: moment('2020-01-01'),
             endDate: moment(),
-            //autoUpdateInput: false,
+            autoUpdateInput: false,
             ranges: {
                 "Всички": [moment('2020-01-01'), moment()],
                 "Днес": [moment(), moment()],
