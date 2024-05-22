@@ -193,7 +193,7 @@ if (document.getElementById("checkout-form")) {
             inputted_promo_code: null,
             promo_code_message : '',
             promo_code_value_text: ''
-        
+
         },
         computed: {
             total: function () {
@@ -827,12 +827,11 @@ if (document.getElementById("checkout-form")) {
                 let app = this;
 
                 $.ajax({
-                    url: "get/promocode/",
+                    url: "/promocode-get",
                     type: "POST",
                     data: {
                         code: this.inputted_promo_code,
-                        price: this.total,
-                        _token: $('meta[name="csrf-token"]').attr("content"),
+                        price: this.total
                     },
                     success: function (response) {
                         if (response.success) {
