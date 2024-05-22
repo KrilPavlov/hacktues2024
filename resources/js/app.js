@@ -1,15 +1,15 @@
-require('./bootstrap');
-require('bootstrap');
-import Vue from 'vue';
-import Vuex from 'vuex'
+require("./bootstrap");
+require("bootstrap");
+import Vue from "vue";
+import Vuex from "vuex";
 
-Vue.use(Vuex)
+Vue.use(Vuex);
 
-Vue.component('search', require('./components/Search').default);
-Vue.component('search-by-car', require('./components/SearchByCar').default);
-Vue.component('cart', require('./components/Cart').default)
-Vue.component('cart-item', require('./components/CartItem').default)
-Vue.component('checkout-cart', require('./components/CheckoutCart').default)
+Vue.component("search", require("./components/Search").default);
+Vue.component("search-by-car", require("./components/SearchByCar").default);
+Vue.component("cart", require("./components/Cart").default);
+Vue.component("cart-item", require("./components/CartItem").default);
+Vue.component("checkout-cart", require("./components/CheckoutCart").default);
 
 // import plugin
 import VueToastr from "vue-toastr";
@@ -18,7 +18,7 @@ Vue.use(VueToastr, {
     /* OverWrite Plugin Options if you need */
 });
 
-import Swal from 'sweetalert2'
+import Swal from "sweetalert2";
 
 const store = new Vuex.Store({
     state: {
@@ -28,66 +28,65 @@ const store = new Vuex.Store({
         tax: 0,
         weight: 0,
         productsCount: 0,
-        free: 0
+        free: 0,
     },
     mutations: {
         products: function (state, products) {
-            state.products = products
+            state.products = products;
         },
         total: function (state, total) {
-            state.total = total
+            state.total = total;
         },
         original_total: function (state, original_total) {
-            state.original_total = original_total
+            state.original_total = original_total;
         },
         tax: function (state, tax) {
-            state.tax = tax
+            state.tax = tax;
         },
         weight: function (state, weight) {
-            state.weight = weight
+            state.weight = weight;
         },
         productsCount: function (state, productsCount) {
-            state.productsCount = productsCount
+            state.productsCount = productsCount;
         },
         free: function (state, free) {
-            state.free = free
-        }
-    }
-})
+            state.free = free;
+        },
+    },
+});
 
 const header = new Vue({
-    el: '#header',
-    store: store
+    el: "#header",
+    store: store,
 });
 
 /*const searchByCar = new Vue({
     el: '#search-by-car'
 });*/
 
-if (document.getElementById('products-app')) {
+if (document.getElementById("products-app")) {
     const products_app = new Vue({
-        el: '#products-app',
+        el: "#products-app",
         store: store,
         data: {
             quantity: 1,
             types: [],
             color: null,
-            errorTypes: false
+            errorTypes: false,
         },
-        created: function() {
-
-        },
+        created: function () {},
         methods: {
-            setColor: function(color_id) {
-                this.color = color_id
+            setColor: function (color_id) {
+                this.color = color_id;
             },
-            addToCart: function(route) {
+            addToCart: function (route) {
                 // Check if all types are selected
-                let typesCount = document.getElementsByClassName('types').length
+                let typesCount =
+                    document.getElementsByClassName("types").length;
 
                 let types = this.types.filter((type) => {
-                    return type
-                })
+                    return type;
+                });
 
                 if (types.length < typesCount) {
                     this.errorTypes = true;
@@ -95,51 +94,58 @@ if (document.getElementById('products-app')) {
                 }
 
                 // Check if color is selected
-                let colorCount = document.getElementById('color')
+                let colorCount = document.getElementById("color");
 
                 if (colorCount && !this.color) {
                     this.errorTypes = true;
                     return;
                 }
 
-                axios.post(route, {
-                    type: this.types,
-                    color: this.color,
-                    quantity: this.quantity
-                })
-                    .then(res => {
-                        if(res.data.success){
-                        this.$store.commit('products', res.data.products)
-                        this.$store.commit('total', res.data.total)
-                        this.$store.commit('original_total', res.data.original_total)
-                        this.$store.commit('productsCount', res.data.productsCount)
-                        Swal.fire({
-                            title: 'Добавихте към количката продукт:',
-                            text: res.data.addedProductName,
-                            icon: 'success',
-                            showCancelButton: true,
-                            confirmButtonText: '<a href="/porachvane" style="color: white !important;">Към количката</a>',
-                            cancelButtonText: 'Пазарувай още'
-                        })
+                axios
+                    .post(route, {
+                        type: this.types,
+                        color: this.color,
+                        quantity: this.quantity,
+                    })
+                    .then((res) => {
+                        if (res.data.success) {
+                            this.$store.commit("products", res.data.products);
+                            this.$store.commit("total", res.data.total);
+                            this.$store.commit(
+                                "original_total",
+                                res.data.original_total
+                            );
+                            this.$store.commit(
+                                "productsCount",
+                                res.data.productsCount
+                            );
+                            Swal.fire({
+                                title: "Добавихте към количката продукт:",
+                                text: res.data.addedProductName,
+                                icon: "success",
+                                showCancelButton: true,
+                                confirmButtonText:
+                                    '<a href="/porachvane" style="color: white !important;">Към количката</a>',
+                                cancelButtonText: "Пазарувай още",
+                            });
 
-                        fbq('track', 'AddToCart', {
-                            content_name: res.data.addedProductName,
-                            content_category: res.data.addedProductCategory,
-                            content_ids: res.data.addedProductId,
-                            content_type: 'product',
-                            value: res.data.addedProductPrice,
-                            currency: 'BGN'
-                        });
-                    }
-                    else{
-                        this.$toastr.Add({
-                            name: 'add_to_cart_faild',
-                            title: "Този продукт не може да бъде добавен в количката, защото няма зададено тегло.",
-                            msg: '',
-                            position: 'toast-top-center',
-                            type: 'error'
-                        });
-                    }
+                            fbq("track", "AddToCart", {
+                                content_name: res.data.addedProductName,
+                                content_category: res.data.addedProductCategory,
+                                content_ids: res.data.addedProductId,
+                                content_type: "product",
+                                value: res.data.addedProductPrice,
+                                currency: "BGN",
+                            });
+                        } else {
+                            this.$toastr.Add({
+                                name: "add_to_cart_faild",
+                                title: "Този продукт не може да бъде добавен в количката, защото няма зададено тегло.",
+                                msg: "",
+                                position: "toast-top-center",
+                                type: "error",
+                            });
+                        }
                         /*this.$toastr.Add({
                             name: 'add_to_cart_success',
                             title: 'Продуктът беше добавен в количката.',
@@ -150,790 +156,937 @@ if (document.getElementById('products-app')) {
 
                         // this.$store.commit('open', true)
                     })
-                    .catch(err => {
-                        console.log(err)
-                    })
-            }
-        }
-    })
+                    .catch((err) => {
+                        console.log(err);
+                    });
+            },
+        },
+    });
 }
 
-if (document.getElementById('checkout-form')) {
+if (document.getElementById("checkout-form")) {
+    const checkout_cart = new Vue({
+        el: "#checkout-form",
+        store: store,
+        data: {
+            all_delivery_methods: [],
+            delivery_methods: [],
+            selected_delivery_method: null,
+            invoice: null,
+            postCode: "",
+            postCode2: "",
+            addr: "",
+            addr2: "",
+            place: "",
+            place2: "",
+            area: "",
+            eik: "",
+            comp: "",
+            free: 0,
+            office: null,
+            office_code: null,
+            city: null,
+            delivery_price: null,
+            delivery_method_object: null,
+            region: null,
+            promo_code_value: 0,
+            inputted_promo_code: null,
+            promo_code_message : '',
+            promo_code_value_text: ''
+        
+        },
+        computed: {
+            total: function () {
+                return this.$store.state.total;
+            },
+            tax: function () {
+                return this.$store.state.tax;
+            },
+            weight: function () {
+                return this.$store.state.weight;
+            },
+            selected_delivery_method_object: function () {
+                if (this.selected_delivery_method) {
+                    return _.find(this.all_delivery_methods, [
+                        "id",
+                        this.selected_delivery_method,
+                    ]);
+                }
+                return {};
+            },
+            final_price: function () {
+                let total = parseFloat(this.total) - parseFloat(this.promo_code_value);
+                if (this.delivery_price) {
+                    if (
+                        this.delivery_method_object &&
+                        this.delivery_method_object.type == 0
+                    ) {
+                        total += parseFloat(this.delivery_price);
+                        return total;
+                    }
 
-const checkout_cart = new Vue({
-    el: '#checkout-form',
-    store: store,
-    data: {
-        all_delivery_methods: [],
-        delivery_methods: [],
-        selected_delivery_method: null,
-        invoice: null,
-        postCode: '',
-        postCode2: '',
-        addr: '',
-        addr2: '',
-        place: '',
-        place2: '',
-        area: '',
-        eik: '',
-        comp: '',
-        free: 0,
-        office: null,
-        office_code: null,
-        city: null,
-        delivery_price: null,
-        delivery_method_object: null,
-        region: null
-    },
-    computed: {
-        total: function() {
-            return this.$store.state.total
-        },
-        tax: function() {
-            return this.$store.state.tax
-        },
-        weight: function() {
-            return this.$store.state.weight
-        },
-        selected_delivery_method_object: function() {
-            if (this.selected_delivery_method) {
-                return _.find(this.all_delivery_methods, ['id', this.selected_delivery_method])
-            }
-            return {}
-        },
-        final_price: function() {
-            let total = parseFloat(this.total);
-            if (this.delivery_price) {
-                if (this.delivery_method_object && this.delivery_method_object.type == 0) {
-                    total += parseFloat(this.delivery_price);
-                    return total
+                    if (
+                        (this.free > 0 && total < this.free) ||
+                        this.free == 0
+                    ) {
+                        total += parseFloat(this.delivery_price);
+                    }
                 }
 
-                if ((this.free > 0 && total < this.free) || this.free == 0) {
-                    total += parseFloat(this.delivery_price);
+                return total;
+            },
+            is_delivery_to_address: function () {
+                return this.selected_delivery_method_object.type == "0";
+            },
+            is_delivery_speedy_to_office: function () {
+                return (
+                    this.selected_delivery_method_object.type == "1" &&
+                    this.selected_delivery_method_object.courier == "2"
+                );
+            },
+            is_delivery_speedy_to_address: function () {
+                return (
+                    this.is_delivery_to_address &&
+                    this.selected_delivery_method_object.courier == "2"
+                );
+            },
+            is_delivery_econt_to_office: function () {
+                return (
+                    this.selected_delivery_method_object.type == "1" &&
+                    this.selected_delivery_method_object.courier == "1"
+                );
+            },
+            is_delivery_econt_to_address: function () {
+                return (
+                    this.is_delivery_to_address &&
+                    this.selected_delivery_method_object.courier == "1"
+                );
+            },
+            address_filled: function () {
+                if (this.is_delivery_speedy_to_address) {
+                    return this.place != null && this.place != "";
                 }
-            }
 
-            return total
+                return (
+                    this.postCode != null &&
+                    this.postCode != "" &&
+                    this.addr != null &&
+                    this.addr != "" &&
+                    this.place != null &&
+                    this.place != ""
+                );
+            },
+            address_string: function () {
+                return this.postCode + " " + this.addr + " " + this.place;
+            },
         },
-        is_delivery_to_address: function() {
-            return this.selected_delivery_method_object.type == '0'
-        },
-        is_delivery_speedy_to_office: function() {
-            return this.selected_delivery_method_object.type == '1' && this.selected_delivery_method_object.courier == '2'
-        },
-        is_delivery_speedy_to_address: function() { 
-            return this.is_delivery_to_address && this.selected_delivery_method_object.courier == '2'
-        },
-        is_delivery_econt_to_office: function() {
-            return this.selected_delivery_method_object.type == '1' && this.selected_delivery_method_object.courier == '1'
-        },
-        is_delivery_econt_to_address: function() {
-            return this.is_delivery_to_address && this.selected_delivery_method_object.courier == '1'
-        },
-        address_filled: function() {
-            if (this.is_delivery_speedy_to_address) {
-                return (this.place != null && this.place != '')
-            }
-
-            return (this.postCode != null && this.postCode != '') && (this.addr != null && this.addr != '') && (this.place != null && this.place != '')
-        },
-        address_string: function() {
-            return this.postCode + ' ' + this.addr + ' ' + this.place
-        }
-    },
-    watch: {
-        weight: function(newv, oldv) {
-            this.getDeliveryMethods()
-        },
-        office: function(newv, oldv) {
-            if (this.is_delivery_econt_to_office) {
-                this.calculateEcontOfficeDelivery(newv)
-            } else if (this.is_delivery_speedy_to_office) {
-                this.calculateSpeedyOfficeDelivery(newv)
-            }
-        },
-        selected_delivery_method: function(newv, oldv) {
-            this.delivery_price = null
-            this.destroyOfficeSelect()
-            this.destroyCitySelect()
-            this.destroyEcontCitySelect()
-            this.destroySpeedyCitySelect()
-
-            if (this.address_filled) {
-                if (this.is_delivery_econt_to_address) {
-                    this.calculateEcontAddressDelivery()
-                } else if (this.is_delivery_speedy_to_address) {
-                    this.calculateSpeedyAddressDelivery()
+        watch: {
+            weight: function (newv, oldv) {
+                this.getDeliveryMethods();
+            },
+            office: function (newv, oldv) {
+                if (this.is_delivery_econt_to_office) {
+                    this.calculateEcontOfficeDelivery(newv);
+                } else if (this.is_delivery_speedy_to_office) {
+                    this.calculateSpeedyOfficeDelivery(newv);
                 }
-            }
-        },
-        selected_delivery_method_object: function(newv, oldv) {
-            this.delivery_method_object = newv
-            this.office = null
-            this.city = null
+            },
+            selected_delivery_method: function (newv, oldv) {
+                this.delivery_price = null;
+                this.destroyOfficeSelect();
+                this.destroyCitySelect();
+                this.destroyEcontCitySelect();
+                this.destroySpeedyCitySelect();
 
-            this.$nextTick(() => {
-                this.initOfficeSelect(this.city)
+                if (this.address_filled) {
+                    if (this.is_delivery_econt_to_address) {
+                        this.calculateEcontAddressDelivery();
+                    } else if (this.is_delivery_speedy_to_address) {
+                        this.calculateSpeedyAddressDelivery();
+                    }
+                }
+            },
+            selected_delivery_method_object: function (newv, oldv) {
+                this.delivery_method_object = newv;
+                this.office = null;
+                this.city = null;
 
-                if (newv.type == 0 && newv.courier == 1) {
-                    this.initEcontCitySelect()
-                } else if (newv.type == 0 && newv.courier == 2) {
-                    this.initSpeedyCitySelect()
+                this.$nextTick(() => {
+                    this.initOfficeSelect(this.city);
+
+                    if (newv.type == 0 && newv.courier == 1) {
+                        this.initEcontCitySelect();
+                    } else if (newv.type == 0 && newv.courier == 2) {
+                        this.initSpeedyCitySelect();
+                    }
+                });
+            },
+            address_string: _.debounce(function () {
+                if (this.address_filled) {
+                    if (this.is_delivery_econt_to_address) {
+                        this.calculateEcontAddressDelivery();
+                    } else if (this.is_delivery_speedy_to_address) {
+                        this.calculateSpeedyAddressDelivery();
+                    }
                 }
-            })
-        },
-        address_string: _.debounce(function() {
-            if (this.address_filled) {
-                if (this.is_delivery_econt_to_address) {
-                    this.calculateEcontAddressDelivery()
-                } else if (this.is_delivery_speedy_to_address) {
-                    this.calculateSpeedyAddressDelivery()
-                }
-            }
-        }, 500)
-        /*selected_delivery_method_object: function(newv, oldv) {
+            }, 500),
+            /*selected_delivery_method_object: function(newv, oldv) {
             this.loadOffices(newv.courier)
         }*/
-    },
-    created: function() {
-        this.getAllDeliveryMethods()
-        this.setFreeDelivery()
-    },
-    methods: {
-        setFreeDelivery: function() {
-            this.free = document.getElementById('free_delivery').value
+            inputted_promo_code: function (newv, oldv) {
+                if (newv) {
+                    this.getPromoCode();
+                }
+            },
+            // promo_code_value: function (newv, oldv) {
+            //     console.log("In watch " + newv);
+            //     if (newv) {
+            //         this.final_price -= parseFloat(newv);
+            //     }
+            // },
         },
-        getAllDeliveryMethods: function() {
-            axios.get('/deliveries')
-                .then(res => {
-                    this.all_delivery_methods = res.data
-                })
-                .catch(err => {
-                    console.log(err)
-                })
+        created: function () {
+            this.getAllDeliveryMethods();
+            this.setFreeDelivery();
         },
-        getDeliveryMethods: function() {
-            axios.post('/porachvane/deliveries', {
-                weight: this.weight
-            })
-                .then(res => {
-                    this.delivery_methods = res.data
-                })
-                .catch(err => {
-                    console.log(err)
-                })
-        },
-        initOfficeSelect: function() {
-            let app = this
+        methods: {
+            setFreeDelivery: function () {
+                this.free = document.getElementById("free_delivery").value;
+            },
+            getAllDeliveryMethods: function () {
+                axios
+                    .get("/deliveries")
+                    .then((res) => {
+                        this.all_delivery_methods = res.data;
+                    })
+                    .catch((err) => {
+                        console.log(err);
+                    });
+            },
+            getDeliveryMethods: function () {
+                axios
+                    .post("/porachvane/deliveries", {
+                        weight: this.weight,
+                    })
+                    .then((res) => {
+                        this.delivery_methods = res.data;
+                    })
+                    .catch((err) => {
+                        console.log(err);
+                    });
+            },
+            initOfficeSelect: function () {
+                let app = this;
 
-            // this.destroyOfficeSelect()
+                // this.destroyOfficeSelect()
 
-            this.$nextTick(() => {
-                console.log('init')
-                $('select#office').select2({
-                    allowClear: true,
-                    placeholder: 'Избери офис',
-                    language: "bg",
-                    ajax: {
-                        type: "POST",
-                        data: function(params) {
-                            return {
-                                q: params.term
-                            }
+                this.$nextTick(() => {
+                    $("select#office").select2({
+                        allowClear: true,
+                        placeholder: "Избери офис",
+                        language: "bg",
+                        ajax: {
+                            type: "POST",
+                            data: function (params) {
+                                return {
+                                    q: params.term,
+                                };
+                            },
+                            processResults: function (response) {
+                                return {
+                                    results: response.data,
+                                };
+                            },
+                            delay: 500,
                         },
-                        processResults: function (response) {
-                            return {
-                                results: response.data
-                            };
-                        },
-                        delay: 500
-                    },
-                });
+                    });
 
-                $('select#office').on('select2:select', function(e) {
-                    let data = e.params.data
+                    $("select#office").on("select2:select", function (e) {
+                        let data = e.params.data;
 
-                    $('#office-text').val(data.text)
-                    app.office = data.id
-                    if (data.code) {
-                        app.office_code = data.code
-                    }
-                })
-            })
-        },
-        destroyOfficeSelect: function() {
-            if ($('select#office').data('select2')) {
-                this.office = null
-                $('select#office').select2('destroy');
-                $('select#office').val('');
-            }
-        },
-        initCitySelect: function() {
-            let app = this
-
-            this.$nextTick(() => {
-                $('select.city').select2({
-                    allowClear: true,
-                    placeholder: 'Изберете град',
-                    // language: "bg",
-                    minimumInputLength: 2,
-                    ajax: {
-                        type: "POST",
-                        data: function (params) {
-                            let region = null
-                            if ($('#state option:selected').val()) {
-                                region = $('#state option:selected').text()
-                            }
-
-                            var query = {
-                                q: params.term,
-                                region: region
-                            }
-
-                            // Query parameters will be ?search=[term]&type=public
-                            return query;
-                        },
-                        processResults: function (data) {
-                            return {
-                                results: $.map(data.data, function (item) {
-                                    return {
-                                        text: item.text,
-                                        id: item.id,
-                                        post_code: item.post_code
-                                    }
-                                })
-                            };
-                        },
-                        delay: 500
-                    },
-                    language: {
-                        // You can find all of the options in the language files provided in the
-                        // build. They all must be functions that return the string that should be
-                        // displayed.
-                        inputTooShort: function () {
-                            return "Моля въведете 2 или повече символа";
+                        $("#office-text").val(data.text);
+                        app.office = data.id;
+                        if (data.code) {
+                            app.office_code = data.code;
                         }
+                    });
+                });
+            },
+            destroyOfficeSelect: function () {
+                if ($("select#office").data("select2")) {
+                    this.office = null;
+                    $("select#office").select2("destroy");
+                    $("select#office").val("");
+                }
+            },
+            initCitySelect: function () {
+                let app = this;
+
+                this.$nextTick(() => {
+                    $("select.city").select2({
+                        allowClear: true,
+                        placeholder: "Изберете град",
+                        // language: "bg",
+                        minimumInputLength: 2,
+                        ajax: {
+                            type: "POST",
+                            data: function (params) {
+                                let region = null;
+                                if ($("#state option:selected").val()) {
+                                    region = $("#state option:selected").text();
+                                }
+
+                                var query = {
+                                    q: params.term,
+                                    region: region,
+                                };
+
+                                // Query parameters will be ?search=[term]&type=public
+                                return query;
+                            },
+                            processResults: function (data) {
+                                return {
+                                    results: $.map(data.data, function (item) {
+                                        return {
+                                            text: item.text,
+                                            id: item.id,
+                                            post_code: item.post_code,
+                                        };
+                                    }),
+                                };
+                            },
+                            delay: 500,
+                        },
+                        language: {
+                            // You can find all of the options in the language files provided in the
+                            // build. They all must be functions that return the string that should be
+                            // displayed.
+                            inputTooShort: function () {
+                                return "Моля въведете 2 или повече символа";
+                            },
+                        },
+                    });
+                });
+
+                $("select#city").on("select2:select", function (e) {
+                    let data = e.params.data;
+
+                    app.city = data.id;
+                    app.place = data.text;
+                    if (data.hasOwnProperty("region")) {
+                        app.region = data.region;
+                    }
+                    if (data.hasOwnProperty("post_code")) {
+                        app.postCode = data.post_code;
                     }
                 });
-            })
+            },
+            initEcontCitySelect: function () {
+                let app = this;
 
-            $('select#city').on('select2:select', function(e) {
-                let data = e.params.data
+                this.$nextTick(() => {
+                    $("select#econt-city").select2({
+                        allowClear: true,
+                        placeholder: "Изберете град",
+                        // language: "bg",
+                        minimumInputLength: 2,
+                        ajax: {
+                            url: "/econt/cities",
+                            type: "POST",
+                            data: function (params) {
+                                let region = null;
+                                if ($("#state option:selected").val()) {
+                                    region = $("#state option:selected").text();
+                                }
 
-                app.city = data.id
-                app.place = data.text
-                if (data.hasOwnProperty('region')) {
-                    app.region = data.region
-                }
-                if (data.hasOwnProperty('post_code')) {
-                    app.postCode = data.post_code
-                }
-            })
-        },
-        initEcontCitySelect: function() {
-            let app = this
+                                var query = {
+                                    q: params.term,
+                                    region: region,
+                                };
 
-            this.$nextTick(() => {
-                $('select#econt-city').select2({
-                    allowClear: true,
-                    placeholder: 'Изберете град',
-                    // language: "bg",
-                    minimumInputLength: 2,
-                    ajax: {
-                        url: '/econt/cities',
-                        type: "POST",
-                        data: function (params) {
-                            let region = null
-                            if ($('#state option:selected').val()) {
-                                region = $('#state option:selected').text()
-                            }
-
-                            var query = {
-                                q: params.term,
-                                region: region
-                            }
-
-                            // Query parameters will be ?search=[term]&type=public
-                            return query;
+                                // Query parameters will be ?search=[term]&type=public
+                                return query;
+                            },
+                            processResults: function (data) {
+                                return {
+                                    results: $.map(data.data, function (item) {
+                                        return {
+                                            text: item.text,
+                                            id: item.id,
+                                            post_code: item.post_code,
+                                            city_name: item.city_name,
+                                        };
+                                    }),
+                                };
+                            },
+                            delay: 500,
                         },
-                        processResults: function (data) {
-                            return {
-                                results: $.map(data.data, function (item) {
-                                    return {
-                                        text: item.text,
-                                        id: item.id,
-                                        post_code: item.post_code,
-                                        city_name: item.city_name
-                                    }
-                                })
-                            };
+                        language: {
+                            // You can find all of the options in the language files provided in the
+                            // build. They all must be functions that return the string that should be
+                            // displayed.
+                            inputTooShort: function () {
+                                return "Моля въведете 2 или повече символа";
+                            },
                         },
-                        delay: 500
-                    },
-                    language: {
-                        // You can find all of the options in the language files provided in the
-                        // build. They all must be functions that return the string that should be
-                        // displayed.
-                        inputTooShort: function () {
-                            return "Моля въведете 2 или повече символа";
+                    });
+                });
+
+                $("select#econt-city").on("select2:select", function (e) {
+                    let data = e.params.data;
+
+                    app.city = data.id;
+                    app.place = data.city_name;
+                    if (data.hasOwnProperty("region")) {
+                        app.region = data.region;
+                    }
+                    if (data.hasOwnProperty("post_code")) {
+                        app.postCode = data.post_code;
+                    }
+                });
+            },
+            initSpeedyCitySelect: function () {
+                let app = this;
+
+                this.$nextTick(() => {
+                    $("select#speedy-city").select2({
+                        allowClear: true,
+                        placeholder: "Изберете град",
+                        // language: "bg",
+                        minimumInputLength: 2,
+                        ajax: {
+                            url: "/speedy/cities",
+                            type: "POST",
+                            data: function (params) {
+                                let region = null;
+                                if ($("#state option:selected").val()) {
+                                    region = $("#state option:selected").text();
+                                }
+
+                                var query = {
+                                    q: params.term,
+                                    region: region,
+                                };
+
+                                // Query parameters will be ?search=[term]&type=public
+                                return query;
+                            },
+                            processResults: function (data) {
+                                return {
+                                    results: $.map(data.data, function (item) {
+                                        return {
+                                            text: item.text,
+                                            id: item.id,
+                                            post_code: item.post_code,
+                                        };
+                                    }),
+                                };
+                            },
+                            delay: 500,
+                        },
+                        language: {
+                            // You can find all of the options in the language files provided in the
+                            // build. They all must be functions that return the string that should be
+                            // displayed.
+                            inputTooShort: function () {
+                                return "Моля въведете 2 или повече символа";
+                            },
+                        },
+                    });
+                });
+
+                $("select#speedy-city").on("select2:select", function (e) {
+                    let data = e.params.data;
+
+                    app.city = data.id;
+                    app.place = data.text;
+                    if (data.hasOwnProperty("region")) {
+                        app.region = data.region;
+                    }
+                    if (data.hasOwnProperty("post_code")) {
+                        app.postCode = data.post_code;
+                    }
+                });
+            },
+            destroyCitySelect: function () {
+                if ($("select#city").hasClass("select2-hidden-accessible")) {
+                    this.city = null;
+
+                    $("select#city").select2("destroy");
+                    $("select#city").val(null).trigger("change");
+                }
+            },
+            destroyEcontCitySelect: function () {
+                if (
+                    $("select#econt-city").hasClass("select2-hidden-accessible")
+                ) {
+                    this.city = null;
+
+                    $("select#econt-city").val(null).trigger("change");
+                    $("select#econt-city").select2("destroy");
+                }
+            },
+            destroySpeedyCitySelect: function () {
+                if (
+                    $("select#speedy-city").hasClass(
+                        "select2-hidden-accessible"
+                    )
+                ) {
+                    this.city = null;
+
+                    $("select#speedy-city").val(null).trigger("change");
+                    $("select#speedy-city").select2("destroy");
+                }
+            },
+            calculateEcontOfficeDelivery: function (office) {
+                let app = this;
+
+                axios
+                    .post("/econt/delivery", {
+                        weight: this.weight,
+                        office: office,
+                        office_code: this.office_code,
+                        delivery_method: "office",
+                    })
+                    .then(function (response) {
+                        if (response.data.success) {
+                            app.delivery_price = parseFloat(
+                                response.data.price
+                            );
+                            app.$set(
+                                app.delivery_method_object,
+                                "price",
+                                parseFloat(response.data.price)
+                            );
+                        } else {
+                            app.$toastr.Add({
+                                name: "delivery_calc_fail",
+                                title: response.data.message,
+                                msg: "",
+                                position: "toast-top-center",
+                                type: "error",
+                            });
                         }
-                    }
-                });
-            })
+                    })
+                    .catch(function (err) {
+                        console.log(err);
+                    });
+            },
+            calculateSpeedyOfficeDelivery: function (office) {
+                let app = this;
 
-            $('select#econt-city').on('select2:select', function(e) {
-                let data = e.params.data
-
-                app.city = data.id
-                app.place = data.city_name
-                if (data.hasOwnProperty('region')) {
-                    app.region = data.region
-                }
-                if (data.hasOwnProperty('post_code')) {
-                    app.postCode = data.post_code
-                }
-            })
-        },
-        initSpeedyCitySelect: function() {
-            let app = this
-
-            this.$nextTick(() => {
-                $('select#speedy-city').select2({
-                    allowClear: true,
-                    placeholder: 'Изберете град',
-                    // language: "bg",
-                    minimumInputLength: 2,
-                    ajax: {
-                        url: '/speedy/cities',
-                        type: "POST",
-                        data: function (params) {
-                            let region = null
-                            if ($('#state option:selected').val()) {
-                                region = $('#state option:selected').text()
-                            }
-
-                            var query = {
-                                q: params.term,
-                                region: region
-                            }
-
-                            // Query parameters will be ?search=[term]&type=public
-                            return query;
-                        },
-                        processResults: function (data) {
-                            return {
-                                results: $.map(data.data, function (item) {
-                                    return {
-                                        text: item.text,
-                                        id: item.id,
-                                        post_code: item.post_code
-                                    }
-                                })
-                            };
-                        },
-                        delay: 500
-                    },
-                    language: {
-                        // You can find all of the options in the language files provided in the
-                        // build. They all must be functions that return the string that should be
-                        // displayed.
-                        inputTooShort: function () {
-                            return "Моля въведете 2 или повече символа";
+                axios
+                    .post("/speedy/delivery", {
+                        weight: this.weight,
+                        office: office,
+                        amount: this.total,
+                        delivery_method: "office",
+                    })
+                    .then(function (response) {
+                        if (response.data.success) {
+                            app.delivery_price = parseFloat(
+                                response.data.price
+                            );
+                            app.$set(
+                                app.delivery_method_object,
+                                "price",
+                                parseFloat(response.data.price)
+                            );
+                        } else {
+                            app.$toastr.Add({
+                                name: "delivery_calc_fail",
+                                title: response.data.message,
+                                msg: "",
+                                position: "toast-top-center",
+                                type: "error",
+                            });
                         }
-                    }
-                });
-            })
-
-            $('select#speedy-city').on('select2:select', function(e) {
-                let data = e.params.data
-
-                app.city = data.id
-                app.place = data.text
-                if (data.hasOwnProperty('region')) {
-                    app.region = data.region
-                }
-                if (data.hasOwnProperty('post_code')) {
-                    app.postCode = data.post_code
-                }
-            })
-        },
-        destroyCitySelect: function() {
-            if ($('select#city').hasClass("select2-hidden-accessible")) {
-                this.city = null
-
-                $('select#city').select2('destroy');
-                $('select#city').val(null).trigger('change');
-            }
-        },
-        destroyEcontCitySelect: function() {
-            if ($('select#econt-city').hasClass("select2-hidden-accessible")) {
-                this.city = null
-
-                $('select#econt-city').val(null).trigger('change');
-                $('select#econt-city').select2('destroy');
-            }
-        },
-        destroySpeedyCitySelect: function() {
-            if ($('select#speedy-city').hasClass("select2-hidden-accessible")) {
-                this.city = null
-
-                $('select#speedy-city').val(null).trigger('change');
-                $('select#speedy-city').select2('destroy');
-
-            }
-        },
-        calculateEcontOfficeDelivery: function(office) {
-            let app = this
-
-            axios.post('/econt/delivery', {
-                weight: this.weight,
-                office: office,
-                office_code: this.office_code,
-                delivery_method: 'office'
-            }).then(function (response) {
-                if (response.data.success) {
-                    app.delivery_price = parseFloat(response.data.price)
-                    app.$set(app.delivery_method_object, 'price', parseFloat(response.data.price))
-                } else {
-                    app.$toastr.Add({
-                        name: 'delivery_calc_fail',
-                        title: response.data.message,
-                        msg: '',
-                        position: 'toast-top-center',
-                        type: 'error'
+                    })
+                    .catch(function (err) {
+                        console.log(err);
                     });
-                }
-            }).catch(function (err) {
-                console.log(err)
-            })
-        },
-        calculateSpeedyOfficeDelivery: function(office) {
-            let app = this
+            },
+            calculateEcontAddressDelivery: function () {
+                let app = this;
 
-            axios.post('/speedy/delivery', {
-                weight: this.weight,
-                office: office,
-                amount: this.total,
-                delivery_method: 'office'
-            }).then(function (response) {
-                if (response.data.success) {
-                    app.delivery_price = parseFloat(response.data.price)
-                    app.$set(app.delivery_method_object, 'price', parseFloat(response.data.price))
-                } else {
-                    app.$toastr.Add({
-                        name: 'delivery_calc_fail',
-                        title: response.data.message,
-                        msg: '',
-                        position: 'toast-top-center',
-                        type: 'error'
+                axios
+                    .post("/econt/delivery", {
+                        weight: this.weight,
+                        delivery_method: "address",
+                        city: this.place,
+                        post_code: this.postCode,
+                        other: this.addr,
+                    })
+                    .then(function (response) {
+                        if (response.data.success) {
+                            app.delivery_price = parseFloat(
+                                response.data.price
+                            );
+                            app.$set(
+                                app.delivery_method_object,
+                                "price",
+                                parseFloat(response.data.price)
+                            );
+                        } else {
+                            app.$toastr.Add({
+                                name: "delivery_calc_fail",
+                                title: response.data.message,
+                                msg: "",
+                                position: "toast-top-center",
+                                type: "error",
+                            });
+                        }
+                    })
+                    .catch(function (err) {
+                        console.log(err);
                     });
-                }
-            }).catch(function (err) {
-                console.log(err)
-            })
-        },
-        calculateEcontAddressDelivery: function() {
-            let app = this
+            },
+            calculateSpeedyAddressDelivery: function () {
+                let app = this;
 
-            axios.post('/econt/delivery', {
-                weight: this.weight,
-                delivery_method: 'address',
-                city: this.place,
-                post_code: this.postCode,
-                other: this.addr
-            }).then(function (response) {
-                if (response.data.success) {
-                    app.delivery_price = parseFloat(response.data.price)
-                    app.$set(app.delivery_method_object, 'price', parseFloat(response.data.price))
-                } else {
-                    app.$toastr.Add({
-                        name: 'delivery_calc_fail',
-                        title: response.data.message,
-                        msg: '',
-                        position: 'toast-top-center',
-                        type: 'error'
+                axios
+                    .post("/speedy/delivery", {
+                        weight: this.weight,
+                        delivery_method: "address",
+                        site_id: this.city,
+                        post_code: this.postCode,
+                        other: this.addr,
+                        amount: this.total,
+                    })
+                    .then(function (response) {
+                        if (response.data.success) {
+                            app.delivery_price = parseFloat(
+                                response.data.price
+                            );
+                            app.$set(
+                                app.delivery_method_object,
+                                "price",
+                                parseFloat(response.data.price)
+                            );
+                        } else {
+                            app.$toastr.Add({
+                                name: "delivery_calc_fail",
+                                title: response.data.message,
+                                msg: "",
+                                position: "toast-top-center",
+                                type: "error",
+                            });
+                        }
+                    })
+                    .catch(function (err) {
+                        console.log(err);
                     });
-                }
-            }).catch(function (err) {
-                console.log(err)
-            })
-        },
-        calculateSpeedyAddressDelivery: function() {
-            let app = this
-
-            axios.post('/speedy/delivery', {
-                weight: this.weight,
-                delivery_method: 'address',
-                site_id: this.city,
-                post_code: this.postCode,
-                other: this.addr,
-                amount: this.total
-            }).then(function (response) {
-                if (response.data.success) {
-                    app.delivery_price = parseFloat(response.data.price)
-                    app.$set(app.delivery_method_object, 'price', parseFloat(response.data.price))
-                } else {
-                    app.$toastr.Add({
-                        name: 'delivery_calc_fail',
-                        title: response.data.message,
-                        msg: '',
-                        position: 'toast-top-center',
-                        type: 'error'
+            },
+            submitForm: function () {
+                if (!this.delivery_price) {
+                    this.$toastr.Add({
+                        name: "delivery_price_missing",
+                        title: "Моля попълнете валиден адрес, за да се калкулира цена за доставка",
+                        msg: "",
+                        position: "toast-top-center",
+                        type: "error",
                     });
+
+                    return;
                 }
-            }).catch(function (err) {
-                console.log(err)
-            })
-        },
-        submitForm: function() {
-            if (!this.delivery_price) {
-                this.$toastr.Add({
-                    name: 'delivery_price_missing',
-                    title: 'Моля попълнете валиден адрес, за да се калкулира цена за доставка',
-                    msg: '',
-                    position: 'toast-top-center',
-                    type: 'error'
-                });
 
-                return
-            }
-
-            /*if ((this.free > 0 && total < this.free) || this.free == 0) {
+                /*if ((this.free > 0 && total < this.free) || this.free == 0) {
 
             }*/
 
-            if (this.is_delivery_speedy_to_address || this.is_delivery_econt_to_address) {
-                if (!this.address_filled) {
-                    this.$toastr.Add({
-                        name: 'delivery_price_missing',
-                        title: 'Моля попълнете валиден адрес, за да се калкулира цена за доставка',
-                        msg: '',
-                        position: 'toast-top-center',
-                        type: 'error'
-                    });
+                if (
+                    this.is_delivery_speedy_to_address ||
+                    this.is_delivery_econt_to_address
+                ) {
+                    if (!this.address_filled) {
+                        this.$toastr.Add({
+                            name: "delivery_price_missing",
+                            title: "Моля попълнете валиден адрес, за да се калкулира цена за доставка",
+                            msg: "",
+                            position: "toast-top-center",
+                            type: "error",
+                        });
 
-                    return
-                }
-            } else {
-                if (!this.office) {
-                    this.$toastr.Add({
-                        name: 'delivery_price_missing',
-                        title: 'Моля изберете офис, за да се калкулира цена за доставка',
-                        msg: '',
-                        position: 'toast-top-center',
-                        type: 'error'
-                    });
+                        return;
+                    }
+                } else {
+                    if (!this.office) {
+                        this.$toastr.Add({
+                            name: "delivery_price_missing",
+                            title: "Моля изберете офис, за да се калкулира цена за доставка",
+                            msg: "",
+                            position: "toast-top-center",
+                            type: "error",
+                        });
 
-                    return
+                        return;
+                    }
                 }
-            }
-        }
-    }
-})
+            },
+            getPromoCode: function () {
+                let app = this;
+
+                $.ajax({
+                    url: "get/promocode/",
+                    type: "POST",
+                    data: {
+                        code: this.inputted_promo_code,
+                        price: this.total,
+                        _token: $('meta[name="csrf-token"]').attr("content"),
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            app.promo_code_value = response.discount;
+                            app.promo_code_message = null;
+                            app.promo_code_value_text = "Отстъпка в размер на: " + parseFloat(response.discount).toFixed(2) + ' лв.';
+                        } else {
+                            app.promo_code_value_text = null
+                            app.promo_code_message = response.message;
+                            app.promo_code_value = 0;
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error:", error);
+                        app.promo_code_value = 0;
+                        app.promo_code_value_text = null
+                    },
+                });
+            },
+        },
+    });
 }
-if (document.getElementById('checkout-form-b2b-old')) {
-
-const checkout_cart = new Vue({
-    el: '#checkout-form-b2b-old',
-    store: store,
-    data: {
-        all_delivery_methods: [
-            {
-                courier:1,
-                free:0,
-                id:1,
-                name:"До склад Димитровград",
-                price:10,
-                time:"1-2",
-            },
-            {
-                courier:2,
-                free:0,
-                id:2,
-                name:"С куриер на фирма ПАОЛО",
-                price:50,
-                time:"1-2",
-            },
-            {
-                courier:2,
-                free:0,
-                id:2,
-                name:"С куриерска фирма",
-                price:100,
-                time:"1-2",
-            },
-            {
-                courier:4,
-                free:0,
-                id:4,
-                name:"До склад София",
-                price:200,
-                time:"1-2",
-            }
-        ],
-        delivery_methods: [
-            {
-                courier:1,
-                free:0,
-                id:1,
-                name:"До склад Димитровград",
-                price:10,
-                time:"1-2",
-            },
-            {
-                courier:2,
-                free:0,
-                id:2,
-                name:"С куриер на фирма ПАОЛО",
-                price:50,
-                time:"1-2",
-            },
-            {
-                courier:3,
-                free:0,
-                id:3,
-                name:"С куриерска фирма",
-                price:100,
-                time:"1-2",
-            }
-        ],
-        selected_delivery_method: null,
-        invoice: null,
-        wantInvoice: false,
-        postCode: '',
-        postCode2: '',
-        addr: '',
-        addr2: '',
-        place: '',
-        place2: '',
-        area: '',
-        eik: '',
-        comp: '',
-        free: 0,
-        office: null,
-        office_code: null,
-        city: null,
-        delivery_price: null,
-        delivery_method_object: null,
-        region: null
-    },
-    computed: {
-        total: function() {
-            return this.$store.state.total
+if (document.getElementById("checkout-form-b2b-old")) {
+    const checkout_cart = new Vue({
+        el: "#checkout-form-b2b-old",
+        store: store,
+        data: {
+            all_delivery_methods: [
+                {
+                    courier: 1,
+                    free: 0,
+                    id: 1,
+                    name: "До склад Димитровград",
+                    price: 10,
+                    time: "1-2",
+                },
+                {
+                    courier: 2,
+                    free: 0,
+                    id: 2,
+                    name: "С куриер на фирма ПАОЛО",
+                    price: 50,
+                    time: "1-2",
+                },
+                {
+                    courier: 2,
+                    free: 0,
+                    id: 2,
+                    name: "С куриерска фирма",
+                    price: 100,
+                    time: "1-2",
+                },
+                {
+                    courier: 4,
+                    free: 0,
+                    id: 4,
+                    name: "До склад София",
+                    price: 200,
+                    time: "1-2",
+                },
+            ],
+            delivery_methods: [
+                {
+                    courier: 1,
+                    free: 0,
+                    id: 1,
+                    name: "До склад Димитровград",
+                    price: 10,
+                    time: "1-2",
+                },
+                {
+                    courier: 2,
+                    free: 0,
+                    id: 2,
+                    name: "С куриер на фирма ПАОЛО",
+                    price: 50,
+                    time: "1-2",
+                },
+                {
+                    courier: 3,
+                    free: 0,
+                    id: 3,
+                    name: "С куриерска фирма",
+                    price: 100,
+                    time: "1-2",
+                },
+            ],
+            selected_delivery_method: null,
+            invoice: null,
+            wantInvoice: false,
+            postCode: "",
+            postCode2: "",
+            addr: "",
+            addr2: "",
+            place: "",
+            place2: "",
+            area: "",
+            eik: "",
+            comp: "",
+            free: 0,
+            office: null,
+            office_code: null,
+            city: null,
+            delivery_price: null,
+            delivery_method_object: null,
+            region: null,
         },
-        tax: function() {
-            return this.$store.state.tax
-        },
-        // weight: function() {
-        //     return this.$store.state.weight
-        // },
-        selected_delivery_method_object: function() {
-            if (this.selected_delivery_method) {
-                return _.find(this.all_delivery_methods, ['id', this.selected_delivery_method])
-            }
-
-            return {}
-        },
-        final_price: function() {
-            let total = parseFloat(this.total);
-            if (this.delivery_price) {
-                if ((this.free > 0 && total < this.free) || this.free == 0) {
-                    total += parseFloat(this.delivery_price);
+        computed: {
+            total: function () {
+                return this.$store.state.total;
+            },
+            tax: function () {
+                return this.$store.state.tax;
+            },
+            // weight: function() {
+            //     return this.$store.state.weight
+            // },
+            selected_delivery_method_object: function () {
+                if (this.selected_delivery_method) {
+                    return _.find(this.all_delivery_methods, [
+                        "id",
+                        this.selected_delivery_method,
+                    ]);
                 }
-            }
 
-            return total
-        },
-    },
-    watch: {
-        // weight: function(newv, oldv) {
-        //     this.getDeliveryMethods()
-        // },
-        office: function(newv, oldv) {
-            if (this.is_delivery_econt_to_office) {
-                this.calculateEcontOfficeDelivery(newv)
-            } else if (this.is_delivery_speedy_to_office) {
-                this.calculateSpeedyOfficeDelivery(newv)
-            }
-        },
-        selected_delivery_method: function(newv, oldv) {
-            this.delivery_price = null
-
-            if (this.address_filled) {
-                if (this.is_delivery_econt_to_address) {
-                    this.calculateEcontAddressDelivery()
-                } else if (this.is_delivery_speedy_to_address) {
-                    this.calculateSpeedyAddressDelivery()
+                return {};
+            },
+            final_price: function () {
+                let total = parseFloat(this.total);
+                if (this.delivery_price) {
+                    if (
+                        (this.free > 0 && total < this.free) ||
+                        this.free == 0
+                    ) {
+                        total += parseFloat(this.delivery_price);
+                    }
                 }
-            }
-        },
-        selected_delivery_method_object: function(newv, oldv) {
-            this.delivery_method_object = newv
-            this.office = null
-            this.city = null
 
-            this.$nextTick(() => {
-                // this.initOfficeSelect(this.city)
-                // this.initCitySelect()
-            })
+                return total;
+            },
         },
-        address_string: _.debounce(function() {
-            if (this.address_filled) {
-                if (this.is_delivery_econt_to_address) {
-                    this.calculateEcontAddressDelivery()
-                } else if (this.is_delivery_speedy_to_address) {
-                    this.calculateSpeedyAddressDelivery()
+        watch: {
+            // weight: function(newv, oldv) {
+            //     this.getDeliveryMethods()
+            // },
+            office: function (newv, oldv) {
+                if (this.is_delivery_econt_to_office) {
+                    this.calculateEcontOfficeDelivery(newv);
+                } else if (this.is_delivery_speedy_to_office) {
+                    this.calculateSpeedyOfficeDelivery(newv);
                 }
-            }
-        }, 500)
-        /*selected_delivery_method_object: function(newv, oldv) {
+            },
+            selected_delivery_method: function (newv, oldv) {
+                this.delivery_price = null;
+
+                if (this.address_filled) {
+                    if (this.is_delivery_econt_to_address) {
+                        this.calculateEcontAddressDelivery();
+                    } else if (this.is_delivery_speedy_to_address) {
+                        this.calculateSpeedyAddressDelivery();
+                    }
+                }
+            },
+            selected_delivery_method_object: function (newv, oldv) {
+                this.delivery_method_object = newv;
+                this.office = null;
+                this.city = null;
+
+                this.$nextTick(() => {
+                    // this.initOfficeSelect(this.city)
+                    // this.initCitySelect()
+                });
+            },
+            address_string: _.debounce(function () {
+                if (this.address_filled) {
+                    if (this.is_delivery_econt_to_address) {
+                        this.calculateEcontAddressDelivery();
+                    } else if (this.is_delivery_speedy_to_address) {
+                        this.calculateSpeedyAddressDelivery();
+                    }
+                }
+            }, 500),
+            /*selected_delivery_method_object: function(newv, oldv) {
             this.loadOffices(newv.courier)
         }*/
-    },
-    created: function() {
-        // this.getAllDeliveryMethods()
-        // this.setFreeDelivery()
-    },
-    methods: {
-        // setFreeDelivery: function() {
-        //     this.free = document.getElementById('free_delivery').value
-        // },
-        // getAllDeliveryMethods: function() {
-        //     axios.get('/deliveries')
-        //         .then(res => {
-        //             this.all_delivery_methods = res.data
-        //         })
-        //         .catch(err => {
-        //             console.log(err)
-        //         })
-        // },
-        // getDeliveryMethods: function() {
-        //     axios.post('/porachvane/deliveries', {
-        //         weight: this.weight
-        //     })
-        //         .then(res => {
-        //             this.delivery_methods = res.data
-        //         })
-        //         .catch(err => {
-        //             console.log(err)
-        //         })
-        // },
-    }
-})
+        },
+        created: function () {
+            // this.getAllDeliveryMethods()
+            // this.setFreeDelivery()
+        },
+        methods: {
+            // setFreeDelivery: function() {
+            //     this.free = document.getElementById('free_delivery').value
+            // },
+            // getAllDeliveryMethods: function() {
+            //     axios.get('/deliveries')
+            //         .then(res => {
+            //             this.all_delivery_methods = res.data
+            //         })
+            //         .catch(err => {
+            //             console.log(err)
+            //         })
+            // },
+            // getDeliveryMethods: function() {
+            //     axios.post('/porachvane/deliveries', {
+            //         weight: this.weight
+            //     })
+            //         .then(res => {
+            //             this.delivery_methods = res.data
+            //         })
+            //         .catch(err => {
+            //             console.log(err)
+            //         })
+            // },
+        },
+    });
 }
 
-if (document.getElementById('checkout-form-b2b')) {
+if (document.getElementById("checkout-form-b2b")) {
     const checkout_b2b = new Vue({
-        el: '#checkout-form-b2b',
+        el: "#checkout-form-b2b",
         store: store,
         data: {
             delivery_methods: [
-                {id: 2, requires_address: false, name: 'До склад Димитровград', min_price: 50},
-                {id: 3, requires_address: false, name: 'До склад София', min_price: 50},
-                {id: 4, requires_address: true, name: 'С куриерска фирма', min_price: 50},
-                {id: 1, requires_address: true, name: 'С транспорт на фирма ПАОЛО', min_price: 100},
-                {id: 5, requires_address: false, name: 'До склад Пловдив', min_price: 50}
+                {
+                    id: 2,
+                    requires_address: false,
+                    name: "До склад Димитровград",
+                    min_price: 50,
+                },
+                {
+                    id: 3,
+                    requires_address: false,
+                    name: "До склад София",
+                    min_price: 50,
+                },
+                {
+                    id: 4,
+                    requires_address: true,
+                    name: "С куриерска фирма",
+                    min_price: 50,
+                },
+                {
+                    id: 1,
+                    requires_address: true,
+                    name: "С транспорт на фирма ПАОЛО",
+                    min_price: 100,
+                },
+                {
+                    id: 5,
+                    requires_address: false,
+                    name: "До склад Пловдив",
+                    min_price: 50,
+                },
             ],
             selected_delivery_method: null,
             city: null,
@@ -952,51 +1105,54 @@ if (document.getElementById('checkout-form-b2b')) {
             shipping_post_code: null,
             shipping_details: null,
             invoice_details: null,
-            eur_rate: 1.95583
+            eur_rate: 1.95583,
         },
         computed: {
-            total: function() {
-                return this.$store.state.total
+            total: function () {
+                return this.$store.state.total;
             },
-            original_total: function() {
-                return this.$store.state.original_total
+            original_total: function () {
+                return this.$store.state.original_total;
             },
-            original_total_eur: function() {
-                let calc = this.original_total / this.eur_rate
-                calc = _.round(calc, 2)
-                return parseFloat(calc).toFixed(2)
+            original_total_eur: function () {
+                let calc = this.original_total / this.eur_rate;
+                calc = _.round(calc, 2);
+                return parseFloat(calc).toFixed(2);
             },
-            save_total: function() {
-                return parseFloat(this.original_total - this.total).toFixed(2)
+            save_total: function () {
+                return parseFloat(this.original_total - this.total).toFixed(2);
             },
-            save_total_eur: function() {
-                let calc = this.save_total / this.eur_rate
-                calc = _.round(calc, 2)
-                return parseFloat(calc).toFixed(2)
+            save_total_eur: function () {
+                let calc = this.save_total / this.eur_rate;
+                calc = _.round(calc, 2);
+                return parseFloat(calc).toFixed(2);
             },
-            tax: function() {
-                return this.$store.state.tax
+            tax: function () {
+                return this.$store.state.tax;
             },
-            tax_eur: function() {
-                let calc = this.tax / this.eur_rate
-                calc = _.round(calc, 2)
-                return parseFloat(calc).toFixed(2)
+            tax_eur: function () {
+                let calc = this.tax / this.eur_rate;
+                calc = _.round(calc, 2);
+                return parseFloat(calc).toFixed(2);
             },
-            final_price: function() {
-                return parseFloat(this.total)
+            final_price: function () {
+                return parseFloat(this.total);
             },
-            final_price_eur: function() {
-                let calc = this.final_price / this.eur_rate
-                calc = _.round(calc, 2)
-                return parseFloat(calc).toFixed(2)
+            final_price_eur: function () {
+                let calc = this.final_price / this.eur_rate;
+                calc = _.round(calc, 2);
+                return parseFloat(calc).toFixed(2);
             },
-            selected_delivery_method_object: function() {
+            selected_delivery_method_object: function () {
                 if (this.selected_delivery_method) {
-                    return _.find(this.delivery_methods, ['id', this.selected_delivery_method])
+                    return _.find(this.delivery_methods, [
+                        "id",
+                        this.selected_delivery_method,
+                    ]);
                 }
 
-                return {}
-            }
+                return {};
+            },
         },
-    })
+    });
 }

@@ -19,6 +19,7 @@
                         <div class="col-lg-6">
                             <label class="col-form-label col-lg-10 col-sm-12">Имейл:</label>
                             <input type="email" name="email" class="form-control" value="{{ old('email') }}">
+                            <span class="form-text text-muted">В случай, че остане празно ще бъде валидно за всички.</span>
                         </div>
                     </div>
                     <div class="form-group row">

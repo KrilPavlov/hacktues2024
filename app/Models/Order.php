@@ -117,15 +117,29 @@ class Order extends Model
 
     public function getWaybillAmount()
     {
-        if($this->admin_discount){
+        if ($this->admin_discount) {
             return priceFormat($this->getProductsTotal() - $this->admin_discount + $this->delivery_price);
         }
         return priceFormat($this->getProductsTotal() + $this->delivery_price);
     }
 
+    public function getPromoCodeDiscount(){
+        $total = $this->getProductsTotal();
+        if ($this->code) {
+            $code = Discount::find($this->code);
+            if ($code) {
+                $code = $code->canUse() ? $code : null;        
+                return $code->getDiscountValue($total);
+            }
+        }
+        return 0;
+    }
+
     public function updateAmount()
     {
-        $this->amount = $this->getProductsTotal() + $this->delivery_price;
+        $total = $this->getProductsTotal();
+        $this->amount = $total + $this->delivery_price;
+        $this->amount -= $this->getPromoCodeDiscount();
         $this->amount -= $this->getAdminDiscount();
         $this->save();
     }
@@ -419,14 +433,12 @@ class Order extends Model
 
     public function getPromocodeValue()
     {
-        $data = DB::table('codes')->where('id', $this->code)->first();
+        $data = Discount::where('id', $this->code)->first();
+        $total = $this->getProductsTotal();
         if ($data) {
-            if ($data->type == 2) {
-                return $data->value;
-            }
-            return ($this->amount / 100) * 20;
+            return $data->getDiscountValue($total);
         }
-        return null;
+        return 0;
     }
 
     public function createEventByAdmin($event)

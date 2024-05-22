@@ -552,7 +552,7 @@
                                                 <!--begin::VAT-->
                                                 <tr>
                                                     <td colspan="4" class="text-end text-dark">ДДС (20%)</td>
-                                                    <td class="text-end text-dark">{{$order->getVat()}} лв.</td>
+                                                    <td class="text-end text-dark">{{number_format(round($order->amount - ($order->amount/1.2), 2), 2) }} лв.</td>
                                                 </tr>
                                                 <!--end::VAT-->
                                                 <!--begin::Shipping-->
@@ -567,7 +567,7 @@
                                                     <td colspan="4" class="text-end text-dark">Промокод
                                                         <div class="fs-7  text-dark">Промокод: {{$order->getPromocodeName()}}</div>
                                                     </td>
-                                                    <td class="text-end">-{{$order->getPromocodeValue()}} лв.</td>
+                                                    <td class="text-end">-{{number_format($order->getPromocodeValue(), 2)}} лв.</td>
                                                 </tr>
                                                 @endif
                                                 <tr>
