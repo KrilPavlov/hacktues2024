@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\NewUserCreateNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Log;
 use Yajra\DataTables\Facades\DataTables;
 
 class CustomerController extends Controller
@@ -26,6 +29,49 @@ class CustomerController extends Controller
 
     public function store(Request $request)
     {
+        $validatedData = $request->validate(
+            [
+                'name' => 'required|string|min:3|max:255',
+                'surname' => 'required|string|min:3|max:255',
+                'email' => 'required|email|string|min:3|max:255|unique:users',
+                'phone' => 'required|string|min:9|max:13',
+                'password' => 'required|string|min:8|confirmed'
+
+            ],
+            [
+                'name.required' => 'Полето за име е празно.',
+                'name.min' => 'Името е твърде късо.',
+                'surname.required' => 'Полето за фамилия е празно.',
+                'surname.min' => 'Фамилията е твърде къса.',
+                'email.required' => 'Полето за email е празно.',
+                'email.min' => 'Имейлът е твърде къс.',
+                'phone.required' => 'Полето за тел. номер е празно.',
+                'phone.min' => 'Тел. номер е твърде къс.',
+                'phone.max' => 'Тел. номер е твърде дълъг.',
+                'password.required' => 'Полето за парола е празно.',
+                'password.min' => 'Паролата трябва да бъде от поне 8 символа.',
+                'password.confirmed' => 'Паролите не съвпадат.'
+            ]
+        );
+
+        $customer = new User;
+        $customer->name = $request->name;
+        $customer->surname = $request->surname;
+        $customer->phone = $request->phone;
+        $customer->email = $request->email;
+        $customer->password = bcrypt($request->password);
+        $customer->discount = $request->percentage;
+        $customer->save();
+        $data['email'] = $request->email;
+        $data['password'] = $request->password;
+        try {
+            Notification::route('mail', $request->email)->notify(new NewUserCreateNotification($data));
+        } catch (\Exception $e) {
+            Log::error('Грешка при изпращане на email: ' . $e->getMessage(), ['exception' => $e]);
+            return redirect()->route('admin.customers.index')->with('error', 'Успешно създадохте профил на клиент. Поради грешка с изпращането, имейл не е изпратен към клиента.');
+        }
+
+        return redirect()->route('admin.customers.index')->with('success', 'Успешно създадохте профил на клиент. Изпратено е имейл са данните за вход.');
     }
 
     public function edit(User $customer)
