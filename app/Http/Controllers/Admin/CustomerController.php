@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\NewUserCreateNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Log;
 use Yajra\DataTables\Facades\DataTables;
 
 class CustomerController extends Controller
@@ -59,7 +62,16 @@ class CustomerController extends Controller
         $customer->password = bcrypt($request->password);
         $customer->discount = $request->percentage;
         $customer->save();
-        return redirect()->route('admin.customers.index');
+        $data['email'] = $request->email;
+        $data['password'] = $request->password;
+        try {
+            Notification::route('mail', $request->email)->notify(new NewUserCreateNotification($data));
+        } catch (\Exception $e) {
+            Log::error('Грешка при изпращане на email: ' . $e->getMessage(), ['exception' => $e]);
+            return redirect()->route('admin.customers.index')->with('error', 'Успешно създадохте профил на клиент. Поради грешка с изпращането, имейл не е изпратен към клиента.');
+        }
+
+        return redirect()->route('admin.customers.index')->with('success', 'Успешно създадохте профил на клиент. Изпратено е имейл са данните за вход.');
     }
 
     public function edit(User $customer)
