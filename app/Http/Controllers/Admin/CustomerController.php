@@ -8,6 +8,7 @@ use App\Notifications\NewUserCreateNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
 use Yajra\DataTables\Facades\DataTables;
 
 class CustomerController extends Controller
@@ -33,7 +34,15 @@ class CustomerController extends Controller
             [
                 'name' => 'required|string|min:3|max:255',
                 'surname' => 'required|string|min:3|max:255',
-                'email' => 'required|email|string|min:3|max:255|unique:users',
+                'email' => [
+                    'required',
+                    'string',
+                    'email',
+                    'max:150',
+                    Rule::unique('users', 'email')->where(function ($query) {
+                        return $query->whereNull('deleted_at');
+                    })
+                ],
                 'phone' => 'required|string|min:9|max:13',
                 'password' => 'required|string|min:8|confirmed'
 

@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class RegisterController extends Controller
 {
@@ -20,7 +21,15 @@ class RegisterController extends Controller
     public function register(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'mail' => 'required|string|email|unique:users,email|max:250',
+            'mail' => [
+                'required',
+                'string',
+                'email',
+                'max:250',
+                Rule::unique('users', 'email')->where(function ($query) {
+                    return $query->whereNull('deleted_at');
+                })
+            ],
             'password' => 'required|string|max:250',
             'name' => 'required|string|max:250',
             'phone' => 'required|string|max:20'
@@ -32,7 +41,7 @@ class RegisterController extends Controller
 
         $pass = md5($request->mail . md5($request->password));
 
-//        list($name, $surname) = explode(" ", $request->name, 2);
+        //        list($name, $surname) = explode(" ", $request->name, 2);
         $names = explode(' ', $request->name, 2);
 
         $user = new User;
