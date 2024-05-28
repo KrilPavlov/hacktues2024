@@ -161,9 +161,9 @@
                     @endif
                     @if($order->getPromocodeName())
                     <tr>
-                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">Промокод: <div class="fs-7  text-dark">Промокод: {{$order->getPromocodeName()}}</div>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><div class="fs-7  text-dark">Промокод: {{$order->getPromocodeName()}}</div>
                         </td>
-                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>-{{$order->getPromocodeValue()}} лв.</strong></td>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>-{{number_format($order->getPromocodeValue(), 2)}} лв.</strong></td>
                     </tr>
                     @endif
                     <tr>

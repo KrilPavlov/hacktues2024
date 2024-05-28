@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class Discount extends Model
 {
@@ -27,5 +29,16 @@ class Discount extends Model
         }
         $value = ($price * $this->value) / 100;
         return number_format($value);
+    }
+
+    public function canUse()
+    {
+        $currentTimestamp = Carbon::now();
+        if (blank($this->date) || ((!blank($this->date) && $this->date >= $currentTimestamp )) && (blank($this->max) || (!blank($this->max) && $this->use < $this->max ))) {
+            if ($this->mail == null || (Auth::user() && $this->mail == Auth::user()->email)) {
+                return true;
+            }
+        } 
+        return false;
     }
 }

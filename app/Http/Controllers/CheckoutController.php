@@ -6,6 +6,7 @@ use App\Http\Requests\Checkout\StoreCheckoutRequest;
 use App\Libraries\Borica;
 use App\Models\Country;
 use App\Models\Delivery;
+use App\Models\Discount;
 use App\Models\Order;
 use App\Models\OrderBilling;
 use App\Models\OrderShipping;
@@ -91,6 +92,7 @@ class CheckoutController extends Controller
 
     public function store(StoreCheckoutRequest $request)
     {
+        // dd($request->all());
         $number = $this->generateOrderNumber();
         $date = time();
 
@@ -110,7 +112,7 @@ class CheckoutController extends Controller
             // Check if delivery is free
             $free = Setting::where('name', 'free')->first();
 
-            if($delivery->type != 0 && (($free->value > 0 && $total >= $free->value) || ($delivery->free == 1))){
+            if ($delivery->type != 0 && (($free->value > 0 && $total >= $free->value) || ($delivery->free == 1))) {
                 $deliveryPrice = 0.00;
             }
         }
@@ -118,8 +120,9 @@ class CheckoutController extends Controller
         // Default status
         // If payment is with card, set status to 6 (payment pending)
         // If payment is with cash or other, set status to 1 (new order)
+        // Because of ticket #810587 is set when card payment to be with status (new order)
         if ($request->payment == 4) {
-            $status = Status::where('type', 6)->first();
+            $status = Status::where('type', 1)->first();
         } else {
             $status = Status::where('type', 1)->first();
         }
@@ -152,6 +155,16 @@ class CheckoutController extends Controller
         $order->courier = $request->courier == 'econt' ? 1 : 2;
         $order->save();
 
+        if (isset($request->promocode)) {
+            $code = Discount::where('code', $request->promocode)->exists() 
+            ? Discount::where('code', $request->promocode)->first() : null;
+            if ($code && $code->canUse()) {
+                $order->code = $code->id;
+                $order->save();
+                ++$code->use;
+                $code->save();
+            }
+        }
         // Insert in orders_history
         $this->orderService->insertOrderHistory($order);
 
@@ -200,7 +213,7 @@ class CheckoutController extends Controller
         $orderShipping->zip = $request->post_code;
         $orderShipping->address = $request->address;
         $orderShipping->courier = $request->courier;
-        if($request->office) {
+        if ($request->office) {
             $orderShipping->office = serialize(['id' => $request->office, 'name' => $request->address, 'code' => $request->office_code]);
         } else {
             $orderShipping->office = null;
@@ -228,6 +241,7 @@ class CheckoutController extends Controller
         }
 
         DB::commit();
+        $order->updateAmount();
 
         // generate pdfs
         $order->generatePdf($deliveryPrice);
@@ -254,7 +268,7 @@ class CheckoutController extends Controller
             $borica->setEmail('dev@weband.bg');
             $data = $borica->getData(1);
 
-//            return view('checkout.borica_process', compact('data'));
+            //            return view('checkout.borica_process', compact('data'));
             /*return response()->json([
                 'success' => true,
                 'borica_form' => view('shop::boxes.borica-form', compact('data'))->render()
@@ -270,7 +284,7 @@ class CheckoutController extends Controller
 
     public function success(Request $request, Order $order)
     {
-        if (! $request->hasValidSignature()) {
+        if (!$request->hasValidSignature()) {
             abort(401);
         }
 
@@ -282,8 +296,8 @@ class CheckoutController extends Controller
     private function generateOrderNumber()
     {
         $number = '';
-        for($count = 1; $count <= 9; $count++) {
-            $number .= mt_rand(1,9);
+        for ($count = 1; $count <= 9; $count++) {
+            $number .= mt_rand(1, 9);
         }
 
         if (Order::where('number', $number)->exists()) {

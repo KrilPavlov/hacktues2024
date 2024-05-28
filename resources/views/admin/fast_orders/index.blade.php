@@ -17,7 +17,7 @@
                         <!-- <th>Маркирай</th> -->
                         <th>Продукт</th>
                         <th>Кол.</th>
-                        <th>Данни за клинета</th> 
+                        <th>Данни за клинета</th>
                         <th>Дата</th>
                         <th>Статус</th>
                         <th>Бележки</th>
@@ -208,8 +208,8 @@
             }
         }
         $("#kt_daterangepicker_4").daterangepicker({
-            startDate: start,
-            endDate: end,
+            startDate: moment('2020-01-01'),
+            endDate: moment(),
             //autoUpdateInput: false,
             ranges: {
                 "Всички": [moment('2020-01-01'), moment()],

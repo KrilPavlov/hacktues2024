@@ -30,7 +30,7 @@ class DiscountController extends Controller
                 'code' => 'required|string|min:5|max:10|unique:codes',
                 'type' => 'required',
                 'code_value' => 'required',
-                'email' => 'email|required',
+                'email' => 'email|nullable',
             ],
             [
                 'code.required' => 'Полето за кода е празно.',
@@ -39,7 +39,6 @@ class DiscountController extends Controller
                 'code.max' => 'Кодът е твърде дълъг.',
                 'type.reqiured' => 'Моля посочете типа на отстъпката.',
                 'code_value.required' => 'Полето за стойност е празно.',
-                'email.required' => 'Полето за имейл е празно.',
                 'email.email' => 'Въведете правилен имейл.',
             ]
         );
@@ -56,11 +55,13 @@ class DiscountController extends Controller
         $code->max = $request->available_qty;
         $code->save();
 
-        try {
-        Notification::route('mail', $request->email)->notify(new PromocodeNotification($code));
-        } catch (\Exception $e) {
+        if (!blank($request->email)) {
+            try {
+                Notification::route('mail', $request->email)->notify(new PromocodeNotification($code));
+            } catch (\Exception $e) {
 
-            return redirect()->back()->with(['error' => 'Грешка при изпращане на имейл известия.']);
+                return redirect()->back()->with(['error' => 'Грешка при изпращане на имейл известия.']);
+            }
         }
         return redirect()->route('admin.discounts.index')->with('success', "Кодът беше създаден.");
     }
@@ -81,7 +82,7 @@ class DiscountController extends Controller
                 'code' => 'required|string|min:5|max:10|unique:codes,code,' . $discount->id,
                 'type' => 'required',
                 'code_value' => 'required',
-                'email' => 'email|required',
+                'email' => 'email|nullable',
             ],
             [
                 'code.required' => 'Полето за кода е празно.',
@@ -90,7 +91,6 @@ class DiscountController extends Controller
                 'code.max' => 'Кодът е твърде дълъг.',
                 'type.required' => 'Моля посочете типа на отстъпката.',
                 'code_value.required' => 'Полето за стойност е празно.',
-                'email.required' => 'Полето за имейл е празно.',
                 'email.email' => 'Въведете правилен имейл.',
 
             ]
@@ -103,7 +103,7 @@ class DiscountController extends Controller
         $discount->max = $request->available_qty;
         if ($request->date) {
             $discount->date = DateTime::createFromFormat('d.m.Y', $request->date)->getTimestamp();
-        }else{
+        } else {
             $discount->date = null;
         }
         $discount->save();

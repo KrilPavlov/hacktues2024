@@ -67,7 +67,7 @@
                     <span class="sr-only">Loading...</span>
                 </div>
             </div> -->
-            <div id="loading_spinner" style="display: none;">Зареждане...</div> 
+            <div id="loading_spinner" style="display: none;">Зареждане...</div>
 
             <table id="orders_table" class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
                 <thead>
@@ -275,8 +275,8 @@
         }
 
         $("#kt_daterangepicker_4").daterangepicker({
-            startDate: start,
-            endDate: end,
+            startDate: moment('2020-01-01'),
+            endDate: moment(),
             //autoUpdateInput: false,
             ranges: {
                 "Всички": [moment('2020-01-01'), moment()],

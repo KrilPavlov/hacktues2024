@@ -75,6 +75,7 @@ use App\Http\Controllers\Admin\BrandModelController as AdminBrandModelController
 use App\Http\Controllers\Admin\HiddenPageController as AdminHiddenPageController;
 use App\Http\Controllers\Admin\ModelYearController as AdminModelYearController;
 use App\Http\Controllers\Admin\StatisticController as AdminStatisticController;
+use App\Http\Controllers\PromocodeController;
 use App\Models\HiddenPage;
 
 /*
@@ -245,6 +246,7 @@ Route::get('/produkti', [ItemController::class, 'index'])->name('products');
 Route::get('/produkti/stranitsa/{page}', [ItemController::class, 'index'])->name('products.page');
 Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
 Route::get('/produkti/novi-predlozheniya/stranitsa/{page}', [ItemController::class, 'new'])->name('products.new.page');
+Route::post('/promocode-get', [PromocodeController::class, 'getPromoCode']);
 
 // B2B
 Route::get('/produkti-b2b/novi-predlozheniya', [ItemController::class, 'newB2b'])->name('products.new-b2b');

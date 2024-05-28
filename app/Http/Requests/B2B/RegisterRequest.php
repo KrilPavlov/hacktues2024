@@ -3,6 +3,7 @@
 namespace App\Http\Requests\B2B;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class RegisterRequest extends FormRequest
 {
@@ -29,7 +30,15 @@ class RegisterRequest extends FormRequest
             'first_name' => 'required|string|max:150',
             'last_name' => 'required|string|max:150',
             'phone' => 'required|string|max:90',
-            'mail' => 'required|string|email|unique:users,email|max:150',
+            'mail' => [
+                'required',
+                'string',
+                'email',
+                'max:150',
+                Rule::unique('users', 'email')->where(function ($query) {
+                    return $query->whereNull('deleted_at');
+                })
+            ],
             'company' => 'required|string|max:150',
             'vat' => 'required|string|max:150'
         ];
