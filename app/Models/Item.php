@@ -274,7 +274,7 @@ class Item extends Model
 
     public function getPromoDifference()
     {
-        return number_format($this->price - $this->promo, 2);
+        return number_format($this->price - $this->getFinalPrice(), 2);
     }
 
     public function getPromoPercent()
