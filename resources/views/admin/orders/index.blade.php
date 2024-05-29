@@ -402,3 +402,76 @@
     });
 </script>
 @endpush
+
+@if($fast_order)
+@push('head_scripts')
+    <script>
+        fbq('track', 'Purchase', {
+            content_ids: [{{ $fast_order->itemsRelation->implode('item', ',') }}],
+            content_type: 'product',
+            value: {{ $fast_order->amount }},
+            currency: 'BGN'
+        });
+       
+
+        @if(in_array($fast_order->payment, array(1,2,3)))
+            window.dataLayer = window.dataLayer || [];
+        dataLayer.push({
+            'ecommerce': {
+                'currencyCode': 'BGN',
+                'purchase': {
+                    'actionField': {
+                        'id': '{{ $fast_order->id }}',
+                        'revenue': '{{ number_format($fast_order->amount, 2) }}'
+                    },
+                    'products': [
+                            @foreach($fast_order->itemsRelation as $orderItem)
+                            @if($loop->last)
+                        {
+                            'name': '{{ $orderItem->getItemName() }}',
+                            'id': '{{ $orderItem->itemRelation->code ?? $orderItem->item }}',
+                            'price': '{{ number_format($orderItem->price, 2) }}',
+                            'category': '{{ $orderItem->itemRelation->getCategoryNames() }}',
+                            'quantity': {{ $orderItem->quantity }}
+                        }
+                            @else
+                        {
+                            'name': '{{ $orderItem->getItemName() }}',
+                            'id': '{{ $orderItem->itemRelation->code ?? $orderItem->item }}',
+                            'price': '{{ number_format($orderItem->price, 2) }}',
+                            'category': '{{ $orderItem->itemRelation->getCategoryNames() }}',
+                            'quantity': {{ $orderItem->quantity }}
+                        },
+                        @endif
+                        @endforeach
+                    ]
+                }
+            },
+            'event': 'gtm-ee-event',
+            'gtm-ee-event-category': 'Enhanced Ecommerce',
+            'gtm-ee-event-action': 'Purchase',
+            'gtm-ee-event-non-interaction': 'False'
+        });
+        @endif
+
+        gtag('event','purchase', {
+            'value': {{ $fast_order->getProductsTotal() }},
+            'items': [
+                    @foreach($fast_order->itemsRelation as $orderItem)
+                    @if($loop->last)
+                {
+                    'id': {{ $orderItem->item }},
+                    'google_business_vertical': 'custom'
+                }
+                    @else
+                {
+                    'id': {{ $orderItem->item }},
+                    'google_business_vertical': 'custom'
+                },
+                @endif
+                @endforeach
+            ]
+        });
+    </script>
+@endpush
+@endif

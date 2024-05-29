@@ -339,6 +339,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 
 
+        Route::get('orders/index/{fast_order?}', [AdminOrderController::class, "index"])->name('orders.index_all');
         Route::get('/orders/{order}/waybill', [OrderWaybillController::class, 'show'])->name('order-waybills.show');
         Route::post('/orders/{order}/waybill', [OrderWaybillController::class, 'store'])->name('order-waybills.store');
         Route::post('/orders/{order}/waybill-mail', [OrderWaybillController::class, 'sendMail'])->name('order-waybills.send-mail');
@@ -346,7 +347,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('orders/speedy-delivery-price/{order?}', [OrderWaybillController::class, 'getSpeedyDeliveryPrice'])->name('getSpeedyDeliveryPrice');
         Route::post('/orders/{order}/waybill-delete', [OrderWaybillController::class, 'destroy'])->name('label_delete');
         Route::post('/orders/store/{order}', [AdminOrderController::class, 'store'])->name('orders.store');
-        Route::resource('orders', AdminOrderController::class)->except('cancell', 'store');
+        Route::resource('orders', AdminOrderController::class)->except('cancell', 'store', 'index');
 
         Route::get('/profil/porachki/{order}/iztegli/', [ProfileOrderController::class, 'downloadPdf'])->name('orders.pdf');
         Route::get('/profil/porachki/{order}/stock_bill/', [ProfileOrderController::class, 'downloadStockBill'])->name('profile.orders.stock_bill');

@@ -35,10 +35,10 @@ class OrderController extends Controller
     {
         $this->middleware('admin');
     }
-    public function index()
+    public function index(Order $fast_order = null)
     {
         $statuses = Status::orderByDesc('sort')->get();
-        return view('admin.orders.index', compact('statuses'));
+        return view('admin.orders.index', compact('statuses', 'fast_order'));
     }
 
     public function create()
@@ -143,6 +143,7 @@ class OrderController extends Controller
         $order->save();
         $order->updateAmount();
 
+        $fast_order = null;
         if ($request->fast_order) {
             $fast_order = OrderFast::find($request->fast_order);
             $fast_order->finish = 1;
@@ -154,7 +155,8 @@ class OrderController extends Controller
             $order->createEventByAdmin($order_history);
         }
         $order->generatePdf();
-        return redirect()->route('admin.orders.index')->with('success', 'Успешно създадена поръчка');
+        $fast_order = $order;
+        return redirect()->route('admin.orders.index_all', $fast_order)->with('success', 'Успешно създадена поръчка');
     }
 
     public function show(Order $order)

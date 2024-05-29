@@ -86,7 +86,7 @@
                 </div>
 
                 <div class="d-flex align-items-center position-relative">
-                    @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm001.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.orders.index'), 'active' => request()->is('admin/orders*')])
+                    @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm001.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.orders.index_all'), 'active' => request()->is('admin/orders*')])
                     Поръчки @if($new_orders_count)<span class="ms-2 badge badge-danger">{{$new_orders_count}}</span>@endif
                     @endcomponent
                 </div>

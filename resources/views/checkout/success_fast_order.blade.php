@@ -2,83 +2,83 @@
 
 @push('head_scripts')
     <script>
-        fbq('track', 'Purchase', {
-            content_ids: [{{ $item->id}}],
-            content_type: 'product',
-            value: {{ $price }},
-            currency: 'BGN'
-        });
+        // fbq('track', 'Purchase', {
+        //     content_ids: [{{ $item->id}}],
+        //     content_type: 'product',
+        //     value: {{ $price }},
+        //     currency: 'BGN'
+        // });
 
-        window.dataLayer = window.dataLayer || [];
-        dataLayer.push({
-            event: 'purchase',
-            ecommerce: {
-                transaction_id: '{{ $order->id }}',
-                currency: 'BGN',
-                value: {{ $price }},
-                items: [
-                        {
-                            item_id: "{{ $item->id }}",
-                            item_name: "{{ $item->name }}",
-                            index:  1 ,
-                            price: {{ $item->getFinalPrice() }},
-                            quantity: {{ $order->quantity }},
-                            item_category: '{{ $item->getCategoryNames() }}',
-                        },
-                ]
-            }
-        });
+        // window.dataLayer = window.dataLayer || [];
+        // dataLayer.push({
+        //     event: 'purchase',
+        //     ecommerce: {
+        //         transaction_id: '{{ $order->id }}',
+        //         currency: 'BGN',
+        //         value: {{ $price }},
+        //         items: [
+        //                 {
+        //                     item_id: "{{ $item->id }}",
+        //                     item_name: "{{ $item->name }}",
+        //                     index:  1 ,
+        //                     price: {{ $item->getFinalPrice() }},
+        //                     quantity: {{ $order->quantity }},
+        //                     item_category: '{{ $item->getCategoryNames() }}',
+        //                 },
+        //         ]
+        //     }
+        // });
 
-        dataLayer.push({
-            'ecommerce': {
-                'currencyCode': 'BGN',
-                'purchase': {
-                    'actionField': {
-                        'id': '{{ $order->id }}',
-                        'revenue': '{{ $price }}'
-                    },
-                    'products': [
-                                {
-                                    'name': '{{ $item->name }}',
-                                    'id': '{{ $item->id }}',
-                                    'price': '{{ $price }}',
-                                    'category': '{{ $item->getCategoryNames() }}',
-                                    'quantity': {{ $order->quantity }}
-                                }
-                    ]
-                },
-                'event': 'gtm-ee-event',
-                'gtm-ee-event-category': 'Enhanced Ecommerce',
-                'gtm-ee-event-action': 'Purchase_fast',
-                'gtm-ee-event-non-interaction': 'False'
-            }
-        })
+        // dataLayer.push({
+        //     'ecommerce': {
+        //         'currencyCode': 'BGN',
+        //         'purchase': {
+        //             'actionField': {
+        //                 'id': '{{ $order->id }}',
+        //                 'revenue': '{{ $price }}'
+        //             },
+        //             'products': [
+        //                         {
+        //                             'name': '{{ $item->name }}',
+        //                             'id': '{{ $item->id }}',
+        //                             'price': '{{ $price }}',
+        //                             'category': '{{ $item->getCategoryNames() }}',
+        //                             'quantity': {{ $order->quantity }}
+        //                         }
+        //             ]
+        //         },
+        //         'event': 'gtm-ee-event',
+        //         'gtm-ee-event-category': 'Enhanced Ecommerce',
+        //         'gtm-ee-event-action': 'Purchase_fast',
+        //         'gtm-ee-event-non-interaction': 'False'
+        //     }
+        // })
 
-        gtag('event','purchase', {
-            'value': {{ $price }},
-            'items': [
-                        {
-                        'id': {{ $item->id }},
-                        'google_business_vertical': 'custom'
-                        }
-            ]
-        });
+        // gtag('event','purchase', {
+        //     'value': {{ $price }},
+        //     'items': [
+        //                 {
+        //                 'id': {{ $item->id }},
+        //                 'google_business_vertical': 'custom'
+        //                 }
+        //     ]
+        // });
 
-        gtag("event", "purchase", {
-            transaction_id: "{{ $order->id }}",
-            value: {{ $price }},
-            currency: "BGN",
-            items: [
-                {
-                    item_id: "{{ $item->id }}",
-                    item_name: "{{ $item->name }}",
-                    index: 1,
-                    price: {{ $item->getFinalPrice() }},
-                    quantity: {{ $order->quantity }},
-                    item_category: '{{ $item->getCategoryNames() }}',
-                }
-            ]
-        });
+        // gtag("event", "purchase", {
+        //     transaction_id: "{{ $order->id }}",
+        //     value: {{ $price }},
+        //     currency: "BGN",
+        //     items: [
+        //         {
+        //             item_id: "{{ $item->id }}",
+        //             item_name: "{{ $item->name }}",
+        //             index: 1,
+        //             price: {{ $item->getFinalPrice() }},
+        //             quantity: {{ $order->quantity }},
+        //             item_category: '{{ $item->getCategoryNames() }}',
+        //         }
+        //     ]
+        // });
 
     </script>
 @endpush
