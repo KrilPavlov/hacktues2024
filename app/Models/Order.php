@@ -118,29 +118,30 @@ class Order extends Model
     public function getWaybillAmount()
     {
         if ($this->admin_discount) {
-            return priceFormat($this->getProductsTotal() - $this->admin_discount + $this->delivery_price);
+            return priceFormat($this->getProductsTotal() - $this->admin_discount + $this->delivery_price - $this->getPromocodeValue());
         }
-        return priceFormat($this->getProductsTotal() + $this->delivery_price);
+        return priceFormat($this->getProductsTotal() + $this->delivery_price - $this->getPromocodeValue());
     }
 
-    public function getPromoCodeDiscount(){
-        $total = $this->getProductsTotal();
-        if ($this->code) {
-            $code = Discount::find($this->code);
-            if ($code) {
-                $code = $code->canUse() ? $code : null;        
-                return $code->getDiscountValue($total);
-            }
-        }
-        return 0;
-    }
+    // public function getPromoCodeDiscount(){
+    //     $total = $this->getProductsTotal();
+    //     if ($this->code) {
+    //         $code = Discount::find($this->code);
+    //         if ($code) {
+    //             $code = $code->canUse() ? $code : null;        
+    //             return $code->getDiscountValue($total);
+    //         }
+    //     }
+    //     return 0;
+    // }
 
     public function updateAmount()
     {
         $total = $this->getProductsTotal();
-        $this->amount = $total + $this->delivery_price;
-        $this->amount -= $this->getPromoCodeDiscount();
-        $this->amount -= $this->getAdminDiscount();
+        $price = $total + $this->delivery_price;
+        $price -= $this->getPromoCodeValue();
+        $price -= $this->getAdminDiscount();
+        $this->amount = floatval(number_format($price, 2));
         $this->save();
     }
 
@@ -431,12 +432,14 @@ class Order extends Model
         return $data ? $data->code : null;
     }
 
-    public function getPromocodeValue()
+    public function getPromocodeValue(): float
     {
-        $data = Discount::where('id', $this->code)->first();
-        $total = $this->getProductsTotal();
-        if ($data) {
-            return $data->getDiscountValue($total);
+        if ($this->code) {
+            $data = Discount::where('id', $this->code)->first();
+            $total = $this->getProductsTotal();
+            if ($data) {
+                return $data->getDiscountValue($total);
+            }
         }
         return 0;
     }

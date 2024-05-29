@@ -22,13 +22,13 @@ class Discount extends Model
         return '%';
     }
 
-    public function getDiscountValue($price)
+    public function getDiscountValue($price): float
     {
         if ($this->type == 2) {
             return  $this->value;
         }
         $value = ($price * $this->value) / 100;
-        return number_format($value);
+        return($value);
     }
 
     public function canUse()

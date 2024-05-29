@@ -16,7 +16,7 @@ class PromocodeController extends Controller
             $code = Discount::where('code', $request->code)->first();
 
             if ($code && $code->canUse()) {
-                $discount = $code->getDiscountValue(intval($request->price));
+                $discount = $code->getDiscountValue(floatval($request->price));
                 return response()->json(['success' => true, 'discount' => $discount > 0 ? $discount : 0]);
             }
         }
