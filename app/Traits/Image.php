@@ -39,7 +39,7 @@ trait Image
         foreach ($files as $filePath) {
             $fileName = pathinfo($filePath, PATHINFO_FILENAME);
             $fileExtension = pathinfo($filePath, PATHINFO_EXTENSION);
-            $image = $fileName . '.' . $fileExtension;
+            $image = $fileName . '.' . $fileExtension;    
             $new_image = $this->hashDropzoneImage($fileExtension, $item);
             $destinationSmallFilePath = "Images/Items/Small/$new_image";
             $destinationMediumFilePath = "Images/Items/Medium/$new_image";
@@ -94,14 +94,13 @@ trait Image
     {
         $number = ItemMedia::where('item', $item->id)->count();
         $name = substr(Str::slug($item->name), 0, 25);
-
+        
         do {
             ++$number;
             $new_name = $name;
             $new_name .= $is_b2b ? '-b2b-' : '-';
             $new_name .=  $item->id . '-' . $number . '.' . $fileExtension;
-            $is_exists = ItemMedia::where('item', $new_name)->exists();
-
+            $is_exists = ItemMedia::where('image', $new_name)->exists();
             if (!$is_exists) {
                 $name = $new_name;
             }
