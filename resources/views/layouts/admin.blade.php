@@ -33,6 +33,7 @@ License: For each use you must have a valid license purchased only from above li
     <!--end::Global Stylesheets Bundle-->
 
     <script src={{ asset('assets/tinymce/js/tinymce/tinymce.min.js') }} referrerpolicy="origin"></script>
+    @stack('head_scripts')
 
 </head>
 <!--end::Head-->
