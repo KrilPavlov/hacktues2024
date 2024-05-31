@@ -156,7 +156,7 @@ class OrderController extends Controller
         }
         $order->generatePdf();
         $fast_order = $order;
-        return redirect()->route('admin.orders.index_all', $fast_order)->with('success', 'Успешно създадена поръчка');
+        return redirect()->route('admin.orders.index', $fast_order)->with('success', 'Успешно създадена поръчка');
     }
 
     public function show(Order $order)

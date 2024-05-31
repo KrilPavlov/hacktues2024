@@ -46,7 +46,7 @@ class Blog extends Model
     }
 
     public function getImagePath(){
-        return asset('images/blog/' . $this->getImage());
+        return asset('Images/Blog/Small/' . $this->getImage());
     }
 
     public function getDate()

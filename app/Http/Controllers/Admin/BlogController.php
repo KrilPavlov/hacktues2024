@@ -70,9 +70,9 @@ class BlogController extends Controller
             $media->sort = 0;
             $media->image = $this->saveImage('blog', $img, '');
             $media->save();
-            if (Storage::disk('blog')->exists($img)) {
-                Storage::disk('blog')->copy($img, "small/" . $img);
-            }
+            // if (Storage::disk('blog')->exists($img)) {
+            //     Storage::disk('blog')->copy($img, "small/" . $img);
+            // }
         }
         $this->setSeo($request, $blog);
         return redirect()->route("admin.blog-posts.index")->with("success", "Успешно създаден блог-пост.");

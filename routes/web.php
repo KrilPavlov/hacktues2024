@@ -339,7 +339,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 
 
-        Route::get('orders/index/{fast_order?}', [AdminOrderController::class, "index"])->name('orders.index_all');
+        Route::get('orders/index/{fast_order?}', [AdminOrderController::class, "index"])->name('orders.index');
         Route::get('/orders/{order}/waybill', [OrderWaybillController::class, 'show'])->name('order-waybills.show');
         Route::post('/orders/{order}/waybill', [OrderWaybillController::class, 'store'])->name('order-waybills.store');
         Route::post('/orders/{order}/waybill-mail', [OrderWaybillController::class, 'sendMail'])->name('order-waybills.send-mail');

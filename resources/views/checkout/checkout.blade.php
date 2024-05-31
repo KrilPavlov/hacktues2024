@@ -41,7 +41,7 @@
     fbq("track", "InitiateCheckout", {
         content_ids: [{
             {
-                $items - > implode('id', ',')
+                $items->implode('id', ',')
             }
         }]
     });

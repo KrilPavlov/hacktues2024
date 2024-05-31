@@ -28,7 +28,7 @@ class OrderMassUpdateController extends Controller
                 $all_ok = false;
             }
         }
-        return $all_ok ? redirect()->route('admin.orders.index_all')->with('success', 'Статусите бяха променени.') : redirect()->route('admin.orders.index_all')->with('success', 'Не всички статуси бяха променени.');
+        return $all_ok ? redirect()->route('admin.orders.index')->with('success', 'Статусите бяха променени.') : redirect()->route('admin.orders.index')->with('success', 'Не всички статуси бяха променени.');
     }
     public function removeOrder(Request $request)
     {
@@ -72,6 +72,6 @@ class OrderMassUpdateController extends Controller
                 $all_ok = false;
             }
         }
-        return $all_ok ? redirect()->route('admin.orders.index_all')->with('success', 'Поръчките бяха изтрити.') : redirect()->route('admin.orders.index_all')->with('success', 'Не всички поръчки бяха изтрити.');
+        return $all_ok ? redirect()->route('admin.orders.index')->with('success', 'Поръчките бяха изтрити.') : redirect()->route('admin.orders.index')->with('success', 'Не всички поръчки бяха изтрити.');
     }
 }

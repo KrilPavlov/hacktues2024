@@ -93,7 +93,7 @@ class ProductMassUpdateController extends Controller
                 $all_ok = false;
             }
         }
-        return $all_ok ? redirect()->route('admin.products.index')->with('success', 'Продуктите бяха изтрити.') : redirect()->route('admin.orders.index_all')->with('success', 'Не всички продукти бяха изтрити.');
+        return $all_ok ? redirect()->route('admin.products.index')->with('success', 'Продуктите бяха изтрити.') : redirect()->route('admin.orders.index')->with('success', 'Не всички продукти бяха изтрити.');
     }
 
     public function clone(Request $request){
