@@ -125,27 +125,42 @@
             content_css: '//www.tinymce.com/css/codepen.min.css',
             images_upload_url: "{{ route('admin.wysiwyg-media.store') }}",
             images_upload_handler: function(blobInfo, success, failure) {
+                console.log('Uploading image...');
                 var xhr, formData;
 
                 xhr = new XMLHttpRequest();
                 xhr.withCredentials = false;
                 xhr.open('POST', "{{ route('admin.wysiwyg-media.store') }}");
 
-                xhr.setRequestHeader('X-CSRF-Token', csrfToken); // Предаване на CSRF токена в заглавката на заявката
+                xhr.setRequestHeader('X-CSRF-Token', csrfToken); // Sending CSRF token in the request header
 
                 xhr.onload = function() {
+                    console.log('Upload completed with status:', xhr.status);
                     var json;
+                    try {
+                        json = JSON.parse(xhr.responseText);
+                    } catch (e) {
+                        failure('Invalid JSON response: ' + xhr.responseText);
+                        return;
+                    }
+
                     if (xhr.status !== 200) {
                         failure('HTTP Error: ' + xhr.status);
                         return;
                     }
-                    json = JSON.parse(xhr.responseText);
+
+                    console.log('Response JSON:', json);
                     if (!json || typeof json.location !== 'string') {
                         failure('Invalid JSON: ' + xhr.responseText);
                         return;
                     }
                     success(json.location);
                 };
+
+                xhr.onerror = function() {
+                    failure('Network error.');
+                };
+
                 formData = new FormData();
                 formData.append('file', blobInfo.blob(), blobInfo.filename());
                 xhr.send(formData);
