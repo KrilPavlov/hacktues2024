@@ -647,6 +647,7 @@ if (document.getElementById("checkout-form")) {
                         office: office,
                         office_code: this.office_code,
                         delivery_method: "office",
+                        amount: this.total
                     })
                     .then(function (response) {
                         if (response.data.success) {
@@ -716,6 +717,7 @@ if (document.getElementById("checkout-form")) {
                         city: this.place,
                         post_code: this.postCode,
                         other: this.addr,
+                        amount: this.total
                     })
                     .then(function (response) {
                         if (response.data.success) {
