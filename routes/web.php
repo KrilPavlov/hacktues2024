@@ -75,6 +75,7 @@ use App\Http\Controllers\Admin\BrandModelController as AdminBrandModelController
 use App\Http\Controllers\Admin\HiddenPageController as AdminHiddenPageController;
 use App\Http\Controllers\Admin\ModelYearController as AdminModelYearController;
 use App\Http\Controllers\Admin\StatisticController as AdminStatisticController;
+use App\Http\Controllers\Admin\MessageController as AdminMessageController;
 use App\Http\Controllers\PromocodeController;
 use App\Models\HiddenPage;
 
@@ -370,6 +371,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('product-sliders', AdminProductSliderController::class);
         Route::resource('sliders', AdminSliderController::class);
         Route::post('slider-settings/update', [SliderSettingController::class, 'update'])->name('slider-settings.update');
+        Route::resource('messages', AdminMessageController::class);
     });
 
     Route::middleware(['content'])->group(function () {
@@ -463,6 +465,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/statistics/datatable/top-locations', [AdminStatisticController::class, 'getTopLocations'])->name('statistics.top_locations');
     Route::post('/admins/datatable', [AdminUserController::class, 'getDatatable'])->name('admins.datatable');
     Route::post('/customers/datatable', [CustomerController::class, 'getDatatable'])->name('customers.datatable');
+    Route::post('/messages/datatable', [AdminMessageController::class, 'getDatatable'])->name('messages.datatable');
 
 
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
