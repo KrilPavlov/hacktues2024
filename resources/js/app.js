@@ -73,9 +73,15 @@ if (document.getElementById("products-app")) {
             types: [],
             color: null,
             errorTypes: false,
+            trackFbq: true
         },
-        created: function () {},
+        created: function () {
+            this.checkTrack();
+        },
         methods: {
+            checkTrack: function() {
+                this.trackFbq = document.querySelector('meta[name="track-fbq"]').getAttribute("content") == '1';
+            },
             setColor: function (color_id) {
                 this.color = color_id;
             },
@@ -129,14 +135,16 @@ if (document.getElementById("products-app")) {
                                 cancelButtonText: "Пазарувай още",
                             });
 
-                            fbq("track", "AddToCart", {
-                                content_name: res.data.addedProductName,
-                                content_category: res.data.addedProductCategory,
-                                content_ids: res.data.addedProductId,
-                                content_type: "product",
-                                value: res.data.addedProductPrice,
-                                currency: "BGN",
-                            });
+                            if (this.trackFbq) {
+                                fbq("track", "AddToCart", {
+                                    content_name: res.data.addedProductName,
+                                    content_category: res.data.addedProductCategory,
+                                    content_ids: res.data.addedProductId,
+                                    content_type: "product",
+                                    value: res.data.addedProductPrice,
+                                    currency: "BGN",
+                                });
+                            }
                         } else {
                             this.$toastr.Add({
                                 name: "add_to_cart_faild",
