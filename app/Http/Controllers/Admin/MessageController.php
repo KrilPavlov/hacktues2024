@@ -143,9 +143,9 @@ class MessageController extends Controller
             ->addColumn('action', function ($message) {
                 $editRoute = route('admin.messages.edit', $message);
                 $deleteRoute = route('admin.messages.destroy', $message);
-                $showRoute = route('admin.messages.show', $message);
+                $picShowRoute = asset($message->getImagePath());
                 $rowId = 'admin-' . $message->id;
-                return view('components.admin.datatables.actions', compact("editRoute", "rowId", "deleteRoute"));
+                return view('components.admin.datatables.actions', compact("editRoute", "rowId", "deleteRoute", "picShowRoute"));
             })
             ->rawColumns(['action'])
             ->make(true);
