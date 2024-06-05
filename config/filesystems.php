@@ -115,10 +115,10 @@ return [
         ],
         'blog' => [
             'driver' => 'local',
-            'root' => public_path('Images/Blog/Small'),
+            'root' => public_path('Images/Blog/Small/'),
             'visibility' => 'public',
         ],
-        'blog' => [
+        'message' => [
             'driver' => 'local',
             'root' => public_path('Images/Messages/'),
             'visibility' => 'public',

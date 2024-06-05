@@ -74,7 +74,7 @@ class MessageController extends Controller
 
         if (isset($request->thumbnail) && $request->thumbnail != null) {
             $img = $request->thumbnail;
-            $message->image = $this->saveImage('blog', $img);
+            $message->image = $this->saveImage('message', $img);
             $message->save();
         }
         $message->save();
@@ -115,7 +115,7 @@ class MessageController extends Controller
         if (isset($request->thumbnail) && $request->thumbnail != null) {
             $img = $request->thumbnail;
             $this->deleteImage('blog', '', $message->image);
-            $message->image = $this->saveImage('blog', $img);
+            $message->image = $this->saveImage('message', $img);
             $message->save();
         }
         $message->save();

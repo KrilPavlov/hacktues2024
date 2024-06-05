@@ -124,15 +124,11 @@ class BlogController extends Controller
             $media = BlogMedia::where('blog', $blog_post->id)->first();
             if ($media) {
                 $this->deleteImage('blog', '', $media->image);
-                $this->deleteImage('blog', 'small', $media->image);
             }
             $media->blog = $blog_post->id;
             $media->sort = 0;
             $media->image = $this->saveImage('blog', $img, '');
             $media->save();
-            if (Storage::disk('blog')->exists($img)) {
-                Storage::disk('blog')->copy($img, "small/" . $img);
-            }
         }
         $this->setSeo($request, $blog_post);
         return redirect()->route("admin.blog-posts.index")->with("success", "Успешно редактиран блог-пост.");
