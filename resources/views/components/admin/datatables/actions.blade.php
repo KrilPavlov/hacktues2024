@@ -4,7 +4,16 @@
 </a>
 @endif
 @if(isset($showRoute))
-<a href="{{ $showRoute }}" class="btn btn-icon btn-primary btn-sm" data-toggle="tooltip" title="Покажи">
+<a href="{{ $showRoute }}" class="btn btn-icon btn-warning btn-sm" data-toggle="tooltip" title="Покажи">
+    <!--begin::Svg Icon | path: assets/media/icons/duotune/art/art005.svg-->
+    <span class="svg-icon svg-icon-5">
+        <i class="fas fa-eye"></i>
+    </span>
+    <!--end::Svg Icon-->
+</a>
+@endif
+@if(isset($picShowRoute))
+<a href="{{ $picShowRoute }}" class="btn btn-icon btn-warning btn-sm" target="_blank" data-toggle="tooltip" title="Покажи">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/art/art005.svg-->
     <span class="svg-icon svg-icon-5">
         <i class="fas fa-eye"></i>

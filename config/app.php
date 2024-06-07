@@ -231,4 +231,6 @@ return [
         'TypesHelper' => App\Facades\TypesFacade::class
     ],
 
+    'date_format' => 'd.m.Y'
+
 ];

@@ -33,9 +33,7 @@
                         <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" style="font-size: 16px;">Магазин</span>
                     </div>
                 </div>
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/graphs/gra003.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.statistics.index'), 'active' => request()->is('admin/statistics*')])
-                Анализ
-                @endcomponent
+                
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm002.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.products.index'), 'active' => request()->is('admin/products*')])
                 Продукти
                 @endcomponent
@@ -130,6 +128,9 @@
                         <span class="menu-section text-uppercase fs-30 ls-1 font-weight-bold" style="font-size: 16px;">Маркетинг</span>
                     </div>
                 </div>
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/graphs/gra003.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.statistics.index'), 'active' => request()->is('admin/statistics*')])
+                Анализ
+                @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay010.svg', 'svg-icon svg-icon-2 svg-icon-secondary'), 'route' => route('admin.banners.index'), 'active' => request()->is('admin/banners*')])
                 Банери
                 @endcomponent
@@ -141,6 +142,9 @@
                 @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm011.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.discounts.index'), 'active' => request()->is('admin/discounts*')])
                 Отстъпки
+                @endcomponent
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/communication/com012.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.messages.index'), 'active' => request()->is('admin/messages*')])
+                Съобщения
                 @endcomponent
                 <div class="menu-item">
                     <div class="menu-content">
