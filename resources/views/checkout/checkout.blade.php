@@ -39,12 +39,8 @@
 @push('head_scripts')
 <script>
     fbq("track", "InitiateCheckout", {
-        content_ids: [{
-            {
-                $items->implode('id', ',')
-            }
-        }]
-    });
+        content_ids: [{{ $items->implode('id', ',') }}]
+    })
 </script>
 @endpush
 

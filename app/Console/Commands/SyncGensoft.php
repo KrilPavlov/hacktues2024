@@ -45,6 +45,7 @@ class SyncGensoft extends Command
         if (!empty($productIds)) {
             $gensoft = new Gensoft;
             $products = $gensoft->getProductsByCodes($productIds);
+            dd($products);
         } else {
             // In format - 2020-10-18T22:00:00.000
             $dateTime = now()->subHours(4);
