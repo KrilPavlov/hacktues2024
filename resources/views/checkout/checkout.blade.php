@@ -265,7 +265,7 @@
                                 </template>
                                 <h3>Начин на плащане</h3>
                                 <div class='payment-method'>
-                                    <input type="radio" name="payment" value="1" id="in-cash">
+                                    <input type="radio" name="payment" value="1" id="in-cash" v-model="payment">
                                     <label for="in-cash">
                                         <div class="mb-2">
                                             <h5>Плащане при доставка</h5>
@@ -274,13 +274,13 @@
                                             <p>Наложен платеж с пощенски париченпревод</p>
                                         </div>
                                     </label>
-                                    <input type="radio" name="payment" value="4" id="debit-card">
+                                    <input type="radio" name="payment" value="4" id="debit-card" v-model="payment">
                                     <label for="debit-card">
                                         <div>
                                             <h5 class="w-75">Кредитна или дебитна карта</h5>
                                         </div>
                                     </label>
-                                    <input type="radio" name="payment" value="2" id="bank-trans">
+                                    <input type="radio" name="payment" value="2" id="bank-trans" v-model="payment">
                                     <label for="bank-trans" class='center-radio'>
                                         <div>
                                             <h5>Банков превод</h5>

@@ -59,9 +59,8 @@ class SpeedyController extends Controller
 
     public function calculateDelivery(Request $request)
     {
-            try {
+        try {
             $calculations = $this->speedy->calculateDelivery($request->delivery_method, $request->office, $request->site_id, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null, $request->free_delivery);
-
             if (array_key_exists('error', $calculations)) {
                 return response()->json(['success' => false, 'message' => $calculations['error']['message'], 'calculations' => $calculations]);
             }
@@ -73,7 +72,6 @@ class SpeedyController extends Controller
             // calculate based on scheme
             $additionalPrice = $this->speedyCalculationService->calculateAdditionalDeliveryPrice($request->weight);
             $finalPrice = $calculations['calculations'][0]['price']['total'] + $additionalPrice;
-
             return response()->json(['success' => true, 'price' => priceFormat($finalPrice), 'calculations' => $calculations]);
         } catch (\Exception $exception) {
             return response()->json(['success' => false, 'message' => $exception->getMessage()]);

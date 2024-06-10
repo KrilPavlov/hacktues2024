@@ -73,14 +73,17 @@ if (document.getElementById("products-app")) {
             types: [],
             color: null,
             errorTypes: false,
-            trackFbq: true
+            trackFbq: true,
         },
         created: function () {
             this.checkTrack();
         },
         methods: {
-            checkTrack: function() {
-                this.trackFbq = document.querySelector('meta[name="track-fbq"]').getAttribute("content") == '1';
+            checkTrack: function () {
+                this.trackFbq =
+                    document
+                        .querySelector('meta[name="track-fbq"]')
+                        .getAttribute("content") == "1";
             },
             setColor: function (color_id) {
                 this.color = color_id;
@@ -138,7 +141,8 @@ if (document.getElementById("products-app")) {
                             if (this.trackFbq) {
                                 fbq("track", "AddToCart", {
                                     content_name: res.data.addedProductName,
-                                    content_category: res.data.addedProductCategory,
+                                    content_category:
+                                        res.data.addedProductCategory,
                                     content_ids: res.data.addedProductId,
                                     content_type: "product",
                                     value: res.data.addedProductPrice,
@@ -199,9 +203,9 @@ if (document.getElementById("checkout-form")) {
             region: null,
             promo_code_value: 0,
             inputted_promo_code: null,
-            promo_code_message : '',
-            promo_code_value_text: ''
-
+            promo_code_message: "",
+            promo_code_value_text: "",
+            payment: null,
         },
         computed: {
             total: function () {
@@ -223,7 +227,8 @@ if (document.getElementById("checkout-form")) {
                 return {};
             },
             final_price: function () {
-                let total = parseFloat(this.total) - parseFloat(this.promo_code_value);
+                let total =
+                    parseFloat(this.total) - parseFloat(this.promo_code_value);
                 if (this.delivery_price) {
                     if (
                         this.delivery_method_object &&
@@ -289,14 +294,23 @@ if (document.getElementById("checkout-form")) {
             },
         },
         watch: {
+            payment: function (newv, oldv) {
+                this.calculateDelivery();
+            },
+            promo_code_value: function (newv, oldv) {
+                this.calculateDelivery();
+            },
+            total: function (newv, oldv) {
+                this.calculateDelivery();
+            },
             weight: function (newv, oldv) {
                 this.getDeliveryMethods();
             },
             office: function (newv, oldv) {
                 if (this.is_delivery_econt_to_office) {
-                    this.calculateEcontOfficeDelivery(newv);
+                    this.calculateEcontOfficeDelivery();
                 } else if (this.is_delivery_speedy_to_office) {
-                    this.calculateSpeedyOfficeDelivery(newv);
+                    this.calculateSpeedyOfficeDelivery();
                 }
             },
             selected_delivery_method: function (newv, oldv) {
@@ -358,6 +372,28 @@ if (document.getElementById("checkout-form")) {
             this.setFreeDelivery();
         },
         methods: {
+            calculateDelivery: function () {
+                if (this.is_delivery_econt_to_office) {
+                    this.calculateEcontOfficeDelivery();
+                } else if (this.is_delivery_speedy_to_office) {
+                    this.calculateSpeedyOfficeDelivery();
+                } else if (this.is_delivery_speedy_to_address) {
+                    this.calculateSpeedyAddressDelivery();
+                } else if (this.is_delivery_econt_to_address) {
+                    this.calculateEcontAddressDelivery();
+                }
+            },
+            getPaymentAmount: function (){
+                let amount = 0;
+                if (this.payment != 2 && this.payment != 4) {
+                    amount = this.total;
+                }
+                if (this.promo_code_value > 0){
+                    amount -= this.promo_code_value;
+                }
+
+                return amount > 0 ? amount : 0;
+            },
             setFreeDelivery: function () {
                 this.free = document.getElementById("free_delivery").value;
             },
@@ -646,16 +682,17 @@ if (document.getElementById("checkout-form")) {
                     $("select#speedy-city").select2("destroy");
                 }
             },
-            calculateEcontOfficeDelivery: function (office) {
+            calculateEcontOfficeDelivery: function () {
                 let app = this;
+                let amount = this.getPaymentAmount();
 
                 axios
                     .post("/econt/delivery", {
                         weight: this.weight,
-                        office: office,
+                        office: this.office,
                         office_code: this.office_code,
                         delivery_method: "office",
-                        amount: this.total
+                        amount: amount,
                     })
                     .then(function (response) {
                         if (response.data.success) {
@@ -681,14 +718,15 @@ if (document.getElementById("checkout-form")) {
                         console.log(err);
                     });
             },
-            calculateSpeedyOfficeDelivery: function (office) {
+            calculateSpeedyOfficeDelivery: function () {
                 let app = this;
+                let amount = this.getPaymentAmount();
 
                 axios
                     .post("/speedy/delivery", {
                         weight: this.weight,
-                        office: office,
-                        amount: this.total,
+                        office: this.office,
+                        amount: amount,
                         delivery_method: "office",
                     })
                     .then(function (response) {
@@ -717,7 +755,7 @@ if (document.getElementById("checkout-form")) {
             },
             calculateEcontAddressDelivery: function () {
                 let app = this;
-
+                let amount = this.getPaymentAmount();
                 axios
                     .post("/econt/delivery", {
                         weight: this.weight,
@@ -725,7 +763,7 @@ if (document.getElementById("checkout-form")) {
                         city: this.place,
                         post_code: this.postCode,
                         other: this.addr,
-                        amount: this.total
+                        amount: amount,
                     })
                     .then(function (response) {
                         if (response.data.success) {
@@ -753,7 +791,7 @@ if (document.getElementById("checkout-form")) {
             },
             calculateSpeedyAddressDelivery: function () {
                 let app = this;
-
+                let amount = this.getPaymentAmount();
                 axios
                     .post("/speedy/delivery", {
                         weight: this.weight,
@@ -761,7 +799,7 @@ if (document.getElementById("checkout-form")) {
                         site_id: this.city,
                         post_code: this.postCode,
                         other: this.addr,
-                        amount: this.total,
+                        amount: amount,
                     })
                     .then(function (response) {
                         if (response.data.success) {
@@ -841,15 +879,18 @@ if (document.getElementById("checkout-form")) {
                     type: "POST",
                     data: {
                         code: this.inputted_promo_code,
-                        price: this.total
+                        price: this.total,
                     },
                     success: function (response) {
                         if (response.success) {
                             app.promo_code_value = response.discount;
                             app.promo_code_message = null;
-                            app.promo_code_value_text = "Отстъпка в размер на: " + parseFloat(response.discount).toFixed(2) + ' лв.';
+                            app.promo_code_value_text =
+                                "Отстъпка в размер на: " +
+                                parseFloat(response.discount).toFixed(2) +
+                                " лв.";
                         } else {
-                            app.promo_code_value_text = null
+                            app.promo_code_value_text = null;
                             app.promo_code_message = response.message;
                             app.promo_code_value = 0;
                         }
@@ -857,7 +898,7 @@ if (document.getElementById("checkout-form")) {
                     error: function (xhr, status, error) {
                         console.error("Error:", error);
                         app.promo_code_value = 0;
-                        app.promo_code_value_text = null
+                        app.promo_code_value_text = null;
                     },
                 });
             },
@@ -989,9 +1030,9 @@ if (document.getElementById("checkout-form-b2b-old")) {
             // },
             office: function (newv, oldv) {
                 if (this.is_delivery_econt_to_office) {
-                    this.calculateEcontOfficeDelivery(newv);
+                    this.calculateEcontOfficeDelivery();
                 } else if (this.is_delivery_speedy_to_office) {
-                    this.calculateSpeedyOfficeDelivery(newv);
+                    this.calculateSpeedyOfficeDelivery();
                 }
             },
             selected_delivery_method: function (newv, oldv) {
