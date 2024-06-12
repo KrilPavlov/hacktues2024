@@ -158,14 +158,16 @@ new Vue({
     submitUserModal: function () {
       let app = this;
       const url = $('#user_submit_route').val();
-      const names = $('#names').val();
+      const name = $('#name').val();
+      const surname = $('#surname').val();
       const email = $('#email').val();
       const phone = $('#phone').val();
       $.ajax({
         url: url,
         type: 'POST',
         data: {
-          names: names,
+          name: name,
+          surname: surname,
           email: email,
           phone: phone,
           order_number: app.order_number,
@@ -238,7 +240,7 @@ new Vue({
         }
         this.$nextTick(() => {
           axios.post('/econt/delivery', {
-            city_id: app.selected_city,
+            city: app.city_name,
             weight: app.total_weight,
             office: app.office,
             amount: amount,

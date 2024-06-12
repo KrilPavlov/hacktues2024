@@ -70,7 +70,8 @@ class EcontController extends Controller
                 $office = $offices[array_keys($offices)[0]];
                 $label = $this->econt->claculateDeliveryOffice($office['code'], $request->weight, $request->amount, $this->sender_office, $request->free_delivery);
             } else {
-                $city = $request->city;
+                $city_name = explode(' - ', $request->city);
+                $city = $city_name[0];
                 $postCode = $request->post_code;
                 $street = $request->street;
                 $num = $request->building;
