@@ -156,7 +156,7 @@
                     <br />Необходимо е да посочите номера на поръчката като основание на плащането.<br />След като извършите плащането, моля изпратете e-mail на адрес <a href="mailto:{{ $email }}">{{ $email }}</a> с информации за <strong>Вашите имена / Банка / Стойност / Номер на поръчката</strong>
                 @endif
                 <div class="orderinfo">
-                    <img src="https://chart.googleapis.com/chart?cht=qr&amp;chs=90x90&amp;chld=L|0&amp;chl={{ route('profile.orders.show', $order->number) }}&amp;choe=UTF-8" alt="Изпратена поръчка" title="Изпратена поръчкаMaxAuto24.com">
+                    <img src="https://qrcode.tec-it.com/API/QRCode?size=small&data={{ route('profile.orders.show', $order->number) }}&amp;choe=UTF-8" alt="Изпратена поръчка" title="Изпратена поръчкаMaxAuto24.com">
                     <span>Номер на поръчката: <strong>{{ $order->number }}</strong><br>
                         Тотал: <strong>{{ $order->amount }} лв.</strong><br>
                         Метод на плащане: <strong>{{ $order->getPaymentMethodName() }}</strong><br>
