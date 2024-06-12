@@ -22,23 +22,26 @@ class Gensoft
         $this->base_url = config('gensoft.base_url');
     }
 
+    public function getAllProducts()
+    {
+        $url = $this->base_url.'/Articles';
+
+        $response = Http::withHeaders([
+            'Content-Type' => 'application/json',
+            'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
+        ])->post($url);
+
+        return $response->json();
+    }
+
     // $lastSyncDT in format - 2020-10-18T22:00:00.000
-    public function getProducts($lastSyncDT = null)
+    public function getProducts($lastSyncDT)
     {
         $url = $this->base_url.'/Articles';
 
         if ($lastSyncDT) {
             $url .= '?lastSyncDT='.$lastSyncDT;
         }
-
-        /*$response = Http::withHeaders([
-            'Content-Type' => 'application/json',
-            'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
-        ])->post($url, [
-            'database' => $this->db,
-            'username' => $this->user,
-            'password' => $this->password
-        ]);*/
 
         $response = Http::withHeaders([
             'Content-Type' => 'application/json',

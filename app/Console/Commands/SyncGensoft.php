@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Libraries\Gensoft;
 use App\Models\Item;
 use Illuminate\Console\Command;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 
 class SyncGensoft extends Command
@@ -14,7 +15,7 @@ class SyncGensoft extends Command
      *
      * @var string
      */
-    protected $signature = 'sync:gensoft {products?*}';
+    protected $signature = 'sync:gensoft {products?*} {--all}';
 
     /**
      * The console command description.
@@ -40,18 +41,20 @@ class SyncGensoft extends Command
      */
     public function handle()
     {
+        $all = $this->option('all');
         $productIds = $this->argument('products');
 
-        if (!empty($productIds)) {
-            $gensoft = new Gensoft;
+        $gensoft = new Gensoft;
+
+        if ($all) {
+            $products = $gensoft->getAllProducts();
+        } elseif (!empty($productIds)) {
             $products = $gensoft->getProductsByCodes($productIds);
-//            dd($products);
         } else {
             // In format - 2020-10-18T22:00:00.000
             $dateTime = now()->subHours(4);
             $lastSyncDT = $dateTime->format('Y-m-d') . 'T' . $dateTime->format('H:i:s.000');
 
-            $gensoft = new Gensoft;
             $products = $gensoft->getProducts($lastSyncDT);
         }
 
@@ -78,6 +81,7 @@ class SyncGensoft extends Command
                         $product->qty = $quantity;
                         $product->warehouse = serialize($warehouse);
                         $product->save();
+                        $this->info('Product updated: ' . $product->code);
                     }
                 }
             }
