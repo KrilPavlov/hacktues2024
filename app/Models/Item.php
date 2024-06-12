@@ -409,7 +409,7 @@ class Item extends Model
         }
 
         if (isB2b()) {
-            // Warehouse 1 - dimitrovgrad, Warehouse 9 - sofiq
+            // Warehouse 1 - dimitrovgrad, Warehouse 9 - sofia
             if (Auth::user()->operatorRelation) {
                 if (Auth::user()->operatorRelation->warehouse == 1) {
                     if ($this->warehouse_1_status == 1) {
@@ -495,7 +495,7 @@ class Item extends Model
     {
         return $this->categories->implode('name', ', ');
     }
- 
+
     public function getSimilarProducts(){
         $categories_id =  $this->categories->pluck('id');
         return Item::whereHas('categories', function($query) use ($categories_id) {
