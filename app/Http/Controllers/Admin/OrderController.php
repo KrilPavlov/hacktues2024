@@ -6,6 +6,7 @@ use App\Libraries\Gensoft;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use Psy\TabCompletion\Matcher\FunctionDefaultParametersMatcher;
 use Yajra\DataTables\DataTables;
 use Carbon\Carbon;
 use App\Models\Status;
@@ -769,13 +770,14 @@ class OrderController extends Controller
     {
         if (isset($request->order_number)) {
             $order = Order::where('number', $request->order_number)->first();
-            $name = explode(' ', $request->names);
-            $order->orderUser->delete();
+            if ($order->orderUser) {
+                $order->orderUser->delete();
+            }
 
             $new_user_details = new OrderUser;
             $new_user_details->order = $order->id;
-            $new_user_details->name = $name[0] ?? null;
-            $new_user_details->surname = $name[1] ?? null;
+            $new_user_details->name = $request->name ?? 'Непосочено';
+            $new_user_details->surname = $request->surname ?? 'Непосочено';
             $new_user_details->email = $request->email;
             $new_user_details->phone = $request->phone;
             $new_user_details->save();
@@ -795,7 +797,7 @@ class OrderController extends Controller
                 try {
                     Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
                 } catch (\Exception $e) {
-                    return response()->json(['success' => false, 'message' =>'Грешка при изпращане на email: ' . $e->getMessage()]);
+                    return response()->json(['success' => false, 'message' => 'Грешка при изпращане на email: ' . $e->getMessage()]);
                 }
             }
             return response()->json(['success' => true, 'message' => 'Статусът е променен на ' . $order->getHTMLStatus()]);

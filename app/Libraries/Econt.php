@@ -77,10 +77,11 @@ class Econt
 
     public function claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $weight, $amount, $sender_office, $free_delivery = false)
     {
+        $sender_name = env('SENDER_NAME', 'ПАОЛО ЕООД');
         $data = [
             'label' => [
                 'senderClient' => [
-                    'name' => 'ПАОЛО',
+                    'name' => $sender_name,
                     'phones' => ['0888888888']
                 ],
                 'senderOfficeCode' => $sender_office,
@@ -108,6 +109,7 @@ class Econt
                     'payAfterAccept' => 1,
                     'declaredValueAmount' => $amount,
                     'declaredValueCurrency' => 'BGN',
+                    'cdPayOptionsTemplate' => "CD98269"
                 ],
             ],
             'mode' => 'calculate'
@@ -134,10 +136,11 @@ class Econt
 
     public function claculateDeliveryOffice($officeCode, $weight, $amount, $sender_office, $free_delivery = false)
     {
+        $sender_name = env('SENDER_NAME', 'ПАОЛО ЕООД');
         $data = [
             'label' => [
                 'senderClient' => [
-                    'name' => 'ПАОЛО',
+                    'name' => $sender_name,
                     'phones' => ['0888888888']
                 ],
                 'senderOfficeCode' => $sender_office,
@@ -156,6 +159,7 @@ class Econt
                     'payAfterAccept' => 1,
                     'declaredValueAmount' => $amount,
                     'declaredValueCurrency' => 'BGN',
+                    'cdPayOptionsTemplate' => "CD98269"
                 ],
             ],
             'mode' => 'calculate'

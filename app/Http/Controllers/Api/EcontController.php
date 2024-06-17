@@ -70,7 +70,8 @@ class EcontController extends Controller
                 $office = $offices[array_keys($offices)[0]];
                 $label = $this->econt->claculateDeliveryOffice($office['code'], $request->weight, $request->amount, $this->sender_office, $request->free_delivery);
             } else {
-                $city = $request->city;
+                $city_name = explode(' - ', $request->city);
+                $city = $city_name[0];
                 $postCode = $request->post_code;
                 $street = $request->street;
                 $num = $request->building;
@@ -99,6 +100,9 @@ class EcontController extends Controller
 
             if (count($label['label'])) {
                 $price = $label['label']['totalPrice'] ?? 0;
+                if($label['label']['discountAmount']){
+                    $price += abs($label['label']['discountAmount']);
+                }
                 return response()->json(['success' => true, 'price' => priceFormat($price)]);
             }
 

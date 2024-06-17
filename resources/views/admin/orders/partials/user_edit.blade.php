@@ -206,16 +206,19 @@
             <div class="modal-body">
                 <div class="form-group row">
                     <div class="col-lg-6">
-                        <label class="col-form-label col-lg-10 col-sm-12">Име и фамилия*:</label>
-                        <input type="text" id="names" name="names" class="form-control" @if($order->orderUser) value="{{$order->orderUser->getFullName()}}" @endif placeholder="Пр. Иван Иванов" required>
-                        <span class="form-text text-muted">Въведете име и фамилия</span>
+                        <label class="col-form-label col-lg-10 col-sm-12">Име*:</label>
+                        <input type="text" id="name" name="name" class="form-control" @if($order->orderUser) value="{{$order->orderUser->name}}" @endif placeholder="Пр. Доц. Иван или Иван" required>
+                        <span class="form-text text-muted">Въведете първото име на клиента</span>
+                    </div>
+                    <div class="col-lg-6">
+                        <label class="col-form-label col-lg-10 col-sm-12">Фамилия*:</label>
+                        <input type="text" id="surname" name="surname" class="form-control" @if($order->orderUser) value="{{$order->orderUser->surname}}" @endif placeholder="Пр. Иванов" required>
+                        <span class="form-text text-muted">Въведете фамилията на клиента</span>
                     </div>
                     <div class="col-lg-6">
                         <label class="col-form-label col-lg-10 col-sm-12">Имейл:</label>
                         <input type="email" id="email" name="email" class="form-control" @if($order->orderUser) value="{{$order->orderUser->email}}" @endif required>
                     </div>
-                </div>
-                <div class="form-group row">
                     <div class="col-lg-6">
                         <label class="col-form-label col-lg-10 col-sm-12">Тел. номер*:</label>
                         <input type="text" id="phone" name="phone" class="form-control" @if($order->orderUser) value="{{$order->orderUser->phone}}" @endif required>
