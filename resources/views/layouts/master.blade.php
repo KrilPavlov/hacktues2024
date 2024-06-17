@@ -87,6 +87,7 @@
     </script> --}}
 
 
+    @if(! isB2b())
     <!-- Meta Pixel Code -->
     <script>
         ! function(f, b, e, v, n, t, s) {
@@ -111,9 +112,10 @@
         fbq('track', 'PageView');
     </script>
 
-<noscript><img height="1" width="1" style="display:none"
+    <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=872783643158228&ev=PageView&noscript=1" /></noscript>
     <!-- End Meta Pixel Code -->
+    @endif
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="track-fbq" content="{{ isB2b() ? 0 : 1 }}">
