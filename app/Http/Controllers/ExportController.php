@@ -18,10 +18,8 @@ class ExportController extends Controller
 
     public function facebook()
     {
-        $items = Item::all();
-//        $items = Item::published()->where('bazar', 1)->whereIn('visibility', [0, 1])->get();
+        $items = Item::where('quantity', '>', 0)->get();
 
-//        return response()->view('export', compact("items"))->header('Content-Type', 'text/xml');
         $contents = view('exports.facebook', ['items' => $items]);
 
         return response($contents, 200, [
