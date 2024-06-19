@@ -14,7 +14,7 @@ class GoogleAdsExport implements FromQuery, WithHeadings, WithMapping
 
     public function query()
     {
-        return Item::query();
+        return Item::query()->where('quantity', '>', 0);
     }
 
     /**

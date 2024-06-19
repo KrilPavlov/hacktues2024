@@ -38,7 +38,7 @@ class ExportFacebook extends Command
      */
     public function handle()
     {
-        $items = Item::all();
+        $items = Item::where('quantity', '>', 0)->get();
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
         $xml .= '<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">' . PHP_EOL;
