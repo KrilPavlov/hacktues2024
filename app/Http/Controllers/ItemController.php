@@ -21,6 +21,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
@@ -648,7 +649,7 @@ class ItemController extends Controller
         $item->save();
         $relatedItems = $item->getRelatedProducts()->shuffle()->take(6);
         $seo = $this->seoService->getItemSeo($item);
-        
+
         return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers", "userReview", "tbi", "seo", "relatedItems"));
     }
 
@@ -794,6 +795,13 @@ class ItemController extends Controller
     public function sendQuestion(ProductQuestionRequest $request, $item)
     {
         // Add backend recaptcha validation
+        $recaptcha = new \App\Libraries\Recaptcha;
+        $response = $recaptcha->verify($request->recaptcha);
+        if (!$response->success) {
+            Log::debug('Recaptcha error');
+            Log::debug($response);
+            return redirect()->back()->with('error', 'Възникна грешка');
+        }
 
         $item = Item::find($item);
 
@@ -805,9 +813,6 @@ class ItemController extends Controller
 
         Mail::send(new ProductQuestion($data));
 
-        return response()->json([
-            'status' => 1,
-            'message' => 'Запитването е успешно изпратено!',
-        ]);
+        return redirect()->back()->with('success', 'Вашето запитване беше изпратено успешно');
     }
 }

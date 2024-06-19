@@ -550,17 +550,17 @@ $(document).ready(function () {
     // Tabs
     if ($(".tabs").length > 0) {
         var b =
-            $(".content").length > 0 ? $(".content:first").attr("data-id") : "";
+            $(".content:not([data-option='disable-autoactive'])").length > 0 ? $(".content:first").attr("data-id") : "";
         b.length > 0
             ? $("#lastab").length > 0
                 ? actualWidth > 800 && $("#tabtn" + b).addClass("select")
                 : $("#tabtn" + b).addClass("select")
             : $("#lastab").length > 0
-            ? actualWidth > 800 && $(".tabs a:first").addClass("select")
-            : $(".tabs a:first").addClass("select"),
+            ? actualWidth > 800 && $(".tabs:not([data-option='disable-autoactive']) a:first").addClass("select")
+            : $(".tabs:not([data-option='disable-autoactive']) a:first").addClass("select"),
             $("#lastab").length > 0
-                ? actualWidth > 800 && $(".content:first").show()
-                : $(".content:first").show(),
+                ? actualWidth > 800 && $(".content:not([data-option='disable-autoactive']):first").show()
+                : $(".content:not([data-option='disable-autoactive']):first").show(),
             $(".tabs a").click(function () {
                 return (
                     $(".tabs a").removeClass("select"),

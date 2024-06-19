@@ -31,4 +31,15 @@ class ProductQuestionRequest extends FormRequest
             'check' => 'required'
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'name' => 'Име',
+            'emailFrom' => 'Email',
+            'phone' => 'Телефон',
+            'text' => 'Моля посочете вариация',
+            'check' => 'Общи условия'
+        ];
+    }
 }

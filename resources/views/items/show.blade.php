@@ -214,24 +214,24 @@
 
                 <div class="cleall"></div>
                 <div id="details" class="lside full">
-                    <div class="tabs">
-                        <a href="#tab1" id="tabtn1" class="select">Описание</a>
+                    <div class="tabs" data-option="disable-autoactive">
+                        <a href="#tab1" id="tabtn1" @if(! old('send-question')) class="select" @endif>Описание</a>
                         @if ($item->compatibles->count())
                             <a href="#tab2" id="tabtn2">Съвместимост</a>
                         @endif
-                        <a href="#tab4" id="tabtn4">Въпроси за продукта</a>
+                        <a href="#tab4" id="tabtn4" @if(old('send-question')) class="select" @endif>Въпроси за продукта</a>
                         <a href="#tab5" id="tabtn5">Отзиви
                             {{ $item->reviews->count() ? '(' . $item->reviews->count() . ')' : '' }}</a>
                         <div class="clear"></div>
                     </div>
-                    <div id="tab1" data-id="1" class="content witout" style="display: block;">
+                    <div id="tab1" data-id="1" class="content witout" data-option="disable-autoactive" @if(! old('send-question')) style="display: block;" @endif>
                         @if (isB2b() && $item->description_b2b)
                             {!! $item->description_b2b !!}
                         @else
                             {!! $item->description !!}
                         @endif
                     </div>
-                    <div id="tab2" data-id="2" class="content">
+                    <div id="tab2" data-id="2" class="content" data-option="disable-autoactive">
                         @if ($compatibles->count())
                             <table width="100%" border="0px" cellpadding="0px" cellspacing="0px">
                                 @foreach ($compatibles as $brandName => $compatible)
@@ -249,34 +249,51 @@
                             </table>
                         @endif
                     </div>
-                    <div id="tab4" data-id="4" class="content">
+                    <div id="tab4" data-id="4" class="content" data-option="disable-autoactive" @if(old('send-question')) style="display: block;" @endif>
                         <form action="{{ route('items.send-question', $item->id) }}" id="itemsend-form" method="POST">
                             @csrf
-                            <input type="text" name="name" value="{{ old('name') }}" id="name"
-                                placeholder="Вашето име" required>
-                            <input type="email" name="emailFrom" value="{{ old('emailFrom') }}" id="emailFrom"
-                                placeholder="Вашият e-mail адрес" required>
-                            <input type="tel" name="phone" value="{{ old('phone') }}" id="phone"
-                                placeholder="Телефон за връзка" required>
+                            <input type="hidden" name="send-question" value="1">
+
+                            @if($errors->any())
+                                <div class="alert alert-danger">
+                                    <ul>
+                                        @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+
+                            <input type="text" name="name" value="{{ old('name') }}" id="name" placeholder="Вашето име" required>
+                            <input type="email" name="emailFrom" value="{{ old('emailFrom') }}" id="emailFrom" placeholder="Вашият e-mail адрес" required>
+                            <input type="tel" name="phone" value="{{ old('phone') }}" id="phone" placeholder="Телефон за връзка" required>
                             <textarea id="text" name="text" placeholder="Моля посочете вариация">{{ old('text') }}</textarea>
                             <hr>
                             <strong>Общи условия: </strong><br>
-                            <div class="checkbox"><input type="checkbox" id="accept" name="check"><label
-                                    id="checkbox" for="accept"></label></div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="accept" name="check">
+                                <label id="checkbox" for="accept"></label>
+                            </div>
                             <label for="accept" class="txt">Приемам общите условия и разрешавам обработката на
                                 личните ми данни, съдържащи се в тази форма само за вътрешно ползване.<br>Съгласявам се със
                                 законовите норми съгласно ЗЗП и GDPR.</label>
                             <div class="clear"></div>
                             <hr>
-                            <strong id="scode">Код за сигурност: </strong>
-                            <div class="g-recaptcha" data-sitekey="{{ config('website.captcha_key') }}"></div>
-                            {{--                        <div class="g-recaptcha" data-sitekey="6LcLVgQcAAAAAN6U05tD_0ILSpD0ivjfrcTRNQYL"></div> --}}
-                            <div class="cleall"></div><br><br>
-                            <small id="itemresult"></small>
                             <a id="itemsend" rel="{{ $item->id }}" class="button">Изпрати</a>
+
+                            @if (Session::has('success'))
+                                <span id="result" class="success">
+                                    <img data-src="{{ asset('images/success.png') }}"
+                                         width="18px"
+                                         height="16px"
+                                         alt="За връзка с MaxAuto24 - 1"
+                                         title="За връзка с MaxAuto24 - 1 - MaxAuto24.com" class="lazy" />
+                                    Запитването е успешно изпратено!
+                                </span>
+                            @endif
                         </form>
                     </div>
-                    <div id="tab5" data-id="5" class="content">
+                    <div id="tab5" data-id="5" data-option="disable-autoactive" class="content">
                         @auth
                             <div class="add">
                                 <form action="{{ route('reviews.store', $item->url) }}" method="POST" id="review-form">
@@ -429,9 +446,27 @@
 @endsection
 
 @push('scripts')
-    <script src="https://www.google.com/recaptcha/api.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
     <script src="{{ asset('js/sliders.js') }}"></script>
     <script>
+        $(document).ready(function() {
+            document.getElementById('itemsend').addEventListener('click', (e) => {
+                e.preventDefault(); // This should prevent submit
+
+                // Adds the captcha response to the form
+                if (typeof grecaptcha !== 'undefined' && grecaptcha) {
+                    grecaptcha.ready(function() {
+                        grecaptcha.execute('{{ config('recaptcha.site_key') }}', {action: 'submit'}).then(function(token) {
+                            document.getElementById('itemsend-form').insertAdjacentHTML('beforeend', '<input type="hidden" name="recaptcha" value="' + token + '">');
+                            document.getElementById('itemsend-form').submit()
+                        });
+                    });
+                } else {
+                    document.getElementById('itemsend-form').submit()
+                }
+            })
+        })
+
         $(document).ready(function() {
             // search for heights list item element
             let heightArray = [];
@@ -444,117 +479,11 @@
             const maxHeight = heightArray.sort((a, b) => a - b)[heightArray.length - 1];
             $('section.page article ul.new li a.item').css('height', maxHeight);
 
-            /*$(".btn-minus").click(function(){
-                    var currentVal = $("#product-qty").val()
-                    if(currentVal > 0) {
-                        $("#product-qty").val(parseFloat(currentVal) - 1);
-                    }
-                });
-
-                $(".btn-plus").click(function(){
-                    var currentVal =  $("#product-qty").val()
-                        $("#product-qty").val( parseFloat(currentVal) + 1);
-                });*/
-
             $('.toggle-btn').on('click', function() {
                 $('#p1').toggleClass('d-none')
                 $('#p3').toggleClass('d-none')
                 $('.line-t').toggleClass('d-none')
             })
-
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                }
-            });
-
-            $('#itemsend').on('click', function(e) {
-                e.preventDefault();
-
-                let url = $('#itemsend-form').attr('action');
-                let valid = validateProductQuestionForm();
-
-                if (valid) {
-                    $.ajax({
-                        url: `${url}`,
-                        type: 'POST',
-                        data: $('#itemsend-form').serialize(),
-                        success: function(data) {
-                            addSuccessMessage();
-                            $("#itemsend-form").trigger('reset');
-                        },
-                        error: function(error) {
-                            addErrorMessage();
-                        }
-                    });
-                } else {
-                    addErrorMessage();
-                }
-            });
-
-
-            function addSuccessMessage() {
-                let icon = $('<img width="18px" height="16px" alt="Успех: ">');
-                let src = "{{ asset('images/icons/success.png') }}";
-                icon.attr('src', src);
-
-                $('#itemresult').removeClass('error').addClass('success').text(' Запитването е успешно изпратено!')
-                    .prepend(icon);
-            }
-
-            function addErrorMessage() {
-                let icon = $('<img width="18px" height="16px" alt="Грешка: ">');
-                let src = "{{ asset('images/icons/error.png') }}";
-                icon.attr('src', src);
-
-                $('#itemresult').removeClass('success').addClass('error').text(
-                    ' Моля коригирайте възникналите грешки!').prepend(icon);
-            }
-
-            function validateProductQuestionForm() {
-                let errors = 0;
-                let emailRegex = /\S+@\S+\.\S+/;
-
-                let fields = {
-                    itemId: $("#itemsend").attr("rel"),
-                    nameElement: $("#name"),
-                    mailFromElement: $("#emailFrom"),
-
-                    phoneElement: $("#phone"),
-                    textElement: $("#text"),
-                    acceptElement: $("#accept"),
-                };
-
-
-                if (grecaptcha.getResponse() == '') {
-                    $('#scode').addClass('error');
-                    errors++;
-                } else {
-                    $('#scode').removeClass('error');
-                }
-
-                for (let key in fields) {
-                    if (key !== 'itemId' && key !== 'acceptElement' && fields[key].val() !== undefined && fields[
-                            key].val() !== '') {
-                        fields[key].removeClass("error");
-                        if (key === 'mailFromElement' && !emailRegex.test(fields[key].val())) {
-                            fields[key].addClass("error");
-                        }
-                    } else if (key !== 'itemId' && key !== 'acceptElement') {
-                        fields[key].addClass("error");
-                        errors++;
-                    }
-                }
-
-                if ($("#accept").is(":checked")) {
-                    fields['acceptElement'].parent(".checkbox").removeClass("error");
-                } else {
-                    fields['acceptElement'].parent(".checkbox").addClass("error");
-                    errors++;
-                }
-
-                return !!errors;
-            }
         });
     </script>
     <script type="text/javascript">
