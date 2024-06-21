@@ -176,7 +176,7 @@ class Econt
         return $response->json();
     }
 
-    public function createLabel($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $city, $postCode, $street, $weight, $amount, $description, $address_note, $declared, $sender_office, $delivery_payer, $contact_name, $mode = "create")
+    public function createLabel($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $city, $postCode, $street, $weight, $amount, $description, $address_note, $declared, $sender_office, $delivery_payer, $contact_name, $packages_count = 1, $mode = "create")
     {
         $sendDate = Carbon::now();
 
@@ -210,7 +210,7 @@ class Econt
                     ],
                     "other" => $street,
                 ],
-                'packCount' => 1,
+                'packCount' => intval($packages_count),
                 'shipmentType' => 'PACK',
                 'weight' => (float) $weight,
                 'shipmentDescription' => $description,
@@ -248,7 +248,7 @@ class Econt
         return $response->json();
     }
 
-    public function createLabelToOffice($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $office, $weight, $amount, $description, $declared, $delivery_payer, $sender_office, $contact_name, $mode = 'create')
+    public function createLabelToOffice($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $office, $weight, $amount, $description, $declared, $delivery_payer, $sender_office, $contact_name, $packages_count = 1, $mode = 'create')
     {
         $sendDate = Carbon::now();
         $data = [
@@ -270,7 +270,7 @@ class Econt
                     'smsNo' => $clientPhone
                 ],
                 'receiverOfficeCode' => $office,
-                'packCount' => 1,
+                'packCount' => intval($packages_count),
                 'shipmentType' => 'PACK',
                 'weight' => (float) $weight,
                 'shipmentDescription' => $description,

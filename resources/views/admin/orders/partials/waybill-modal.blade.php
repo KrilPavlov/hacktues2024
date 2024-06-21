@@ -168,6 +168,12 @@
                         </div>
                         <div class="form-group col">
                             <div class="mb-10">
+                                <label for="packages_count" class="form-label">Брой пакети&ast;</label>
+                                <input type="number" id="packages_count" class="form-control" name="packages_count" value=1>
+                            </div>
+                        </div>
+                        <div class="form-group col">
+                            <div class="mb-10">
                                 <label for="delivery_price" class="form-label">Доставка (лв.)&ast;</label>
                                 <input type="text" id="delivery_price" class="form-control" name="del_price" disabled value="{{$order->delivery_price}}">
                                 <div id="loadingIndicator" style="display: none;">Изчисляване...</div>

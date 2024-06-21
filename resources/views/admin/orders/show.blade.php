@@ -159,9 +159,9 @@
                                                     {!! $order->getTrackingLink() !!}
                                                 </div>
                                                 @if($order->tracking)
-                                                <!-- <div class="fw-bolder text-end">
+                                                <div class="fw-bolder text-end">
                                                     <button class="btn btn-light-danger btn-sm" id="delete-label" data-route="{{route('admin.label_delete', $order)}}">Изтрий</button>
-                                                </div> -->
+                                                </div>
                                                 <div class="fw-bolder text-end">
                                                     <a href="{{route('admin.order-waybills.show', $order)}}" target="t_blank">Виж товарителницата </а>
                                                 </div>

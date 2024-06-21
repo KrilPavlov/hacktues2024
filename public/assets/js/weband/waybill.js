@@ -102,6 +102,7 @@ $(document).ready(function () {
                 content: $('#content').val(),
                 courier_payer: $('#courier-payer').val(),
                 post_code: $('#controller_post_code').val(),
+                packages_count: $('#packages_count').val(),
             }),
         })
             .then(response => response.json())
@@ -140,6 +141,7 @@ $(document).ready(function () {
                 phone: $('#phone').val(),
                 content: $('#content').val(),
                 courier_payer: $('#courier-payer').val(),
+                packages_count: $('#packages_count').val(),
             }),
         })
             .then(response => response.json())
@@ -149,6 +151,7 @@ $(document).ready(function () {
                     console.log(data);
                     $("#delivery_price").val(data.price);
                 } else {
+                    console.log(data.message)
                     $('#calculatingError').show();
                 }
             })
@@ -256,37 +259,11 @@ $(document).ready(function () {
         address = null;
         if (courier == "econt") {
             $('input#office_code').val(office_code)
-            // calculateEcontDelivery();
         }
-        //getDeliveryPrice();
     });
-    /* $('select#waybill-office').on('select2:select', function (e) {
-         app.office = e.params.data.text
-         app.office_id = e.params.data.id
-     });*/
-    // $('select#waybill-neighborhood').select2({
-    //     ajax: {
-    //         type: "POST",
-    //         delay: 250,
-    //         data: function(params) {
-    //             return {
-    //                 q: params.term,
-    //                 city_id: selectedCity
-    //             }
-    //         },
-    //         processResults: function (response) {
-    //             return {
-    //                 results: response.data
-    //             };
-    //         }
-    //     }
-    // })
 
     $('select#waybill-street').on('select2:select', function (e) {
         const text = e.params.data.text
-        console.log(text);
         $('select#waybill-street').val(text);
-        console.log($('select#waybill-street').val());
-        //getDeliveryPrice();
     });
 })

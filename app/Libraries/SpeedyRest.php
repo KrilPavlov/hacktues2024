@@ -74,7 +74,7 @@ class SpeedyRest
         return $response->json()['offices'];
     }
 
-    public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight, $declared_value, $free_delivery)
+    public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight, $declared_value, $packages_count = 1, $free_delivery)
     {
         if ($deliveryMethod == 'office') {
             $recipient = [
@@ -110,7 +110,7 @@ class SpeedyRest
                 ]
             ],
             'content' => [
-                'parcelsCount' => 1,
+                'parcelsCount' => intval($packages_count),
                 'totalWeight' => $weight
             ]
         ];
