@@ -110,7 +110,7 @@ class SpeedyRest
                 ]
             ],
             'content' => [
-                'parcelsCount' => intval($packages_count),
+                'parcelsCount' => 1, // intval($packages_count),
                 'totalWeight' => $weight
             ]
         ];
