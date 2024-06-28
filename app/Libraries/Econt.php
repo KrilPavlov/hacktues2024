@@ -14,6 +14,8 @@ class Econt
     private $password;
     private $country;
 
+    const SENDER_AGENT = 'MaxAuto24.Com';
+
     public function __construct()
     {
         $this->url = config('econt.url');

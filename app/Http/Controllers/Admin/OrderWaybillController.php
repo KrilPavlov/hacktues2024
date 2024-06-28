@@ -120,7 +120,7 @@ class OrderWaybillController extends Controller
         $sender_office = env('ECONT_SENDER_OFFICE_CODE', '6406');
         $sender_name = env('SENDER_NAME', 'ПАОЛО ЕООД');
         $sender_phone = env('SENDER_PHONE', '0895536988');
-        $sender_agent = 'М. Ауто24';
+        $sender_agent = Econt::SENDER_AGENT;
 
         $juridicalEntity = $request->has('legal_person') ? 1 : null;
         if ($request->delivery_method == 'office') {
@@ -264,7 +264,7 @@ class OrderWaybillController extends Controller
         $sender_office = env('ECONT_SENDER_OFFICE_CODE', '6406');
         $sender_name = env('SENDER_NAME', 'ПАОЛО ЕООД');
         $sender_phone = env('SENDER_PHONE', '0895536988');
-        $sender_agent = 'М. Ауто24';
+        $sender_agent = Econt::SENDER_AGENT;
         $juridicalEntity = $request->legal_person ? $request->legal_person : null;
         $amount = $request->amount;
         if ($request->delivery_method == 'office') {
