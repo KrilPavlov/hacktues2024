@@ -103,8 +103,7 @@ class OrderWaybillController extends Controller
             if (isset($response['error'])) {
                 return response()->json(['success' => false, 'message' => $response['error']['message']]);
             }
-            if ($order->getCourierName() == 'speedy') {
-                $label = new SpeedyRest;
+            if ($order->getCourierName() == 'speedy' || ($order->getCourierName() == 'econt' && $response['results'][0]['error'] == null)) {
                 $text = "Изтриване на товарителница: " . $order->tracking;
                 $order->createEventByAdmin($text);
                 $order->tracking = null;

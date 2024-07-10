@@ -159,11 +159,9 @@
                                                     {!! $order->getTrackingLink() !!}
                                                 </div>
                                                 @if($order->tracking)
-                                                @if($order->getCourierName() == 'speedy')
                                                 <div class="fw-bolder text-end">
                                                     <button class="btn btn-light-danger btn-sm" id="delete-label" data-route="{{route('admin.label_delete', $order)}}">Изтрий</button>
                                                 </div>
-                                                @endif
                                                 <div class="fw-bolder text-end">
                                                     <a href="{{route('admin.order-waybills.show', $order)}}" target="t_blank">Виж товарителницата </а>
                                                 </div>

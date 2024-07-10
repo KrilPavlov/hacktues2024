@@ -129,9 +129,8 @@ class Econt
 
     public function destroy($parcelId)
     {
-        $data = [
-            'shipmentNumbers' => "[$parcelId]"
-        ];
+        $data['shipmentNumbers'] = [$parcelId];
+
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.deleteLabels.json', $data);
         return $response->json();
     }
