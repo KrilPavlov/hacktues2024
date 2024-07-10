@@ -158,7 +158,7 @@
                                                 <div class="fw-bolder text-end">
                                                     {!! $order->getTrackingLink() !!}
                                                 </div>
-                                                @if($order->tracking)
+                                                @if($order->tracking && $order->getCourierName() == 'speedy')
                                                 <div class="fw-bolder text-end">
                                                     <button class="btn btn-light-danger btn-sm" id="delete-label" data-route="{{route('admin.label_delete', $order)}}">Изтрий</button>
                                                 </div>
