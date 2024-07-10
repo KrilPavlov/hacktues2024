@@ -4,7 +4,7 @@
 @section('header_title', 'Поръчка')
 
 @push('styles')
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 @endpush
 
 @section('content')
@@ -15,9 +15,9 @@
         <!--begin::Container-->
         <div id="kt_content_container" class="container-xxl">
             @if($order->requiresCardPaymentVerification() && $order->bank === null)
-                <div class="alert alert-danger">
-                    <p><strong>Поръчката е с карта и не е получен отговор от системата. Възможно е плащането да е неуспешно.</strong></p>
-                </div>
+            <div class="alert alert-danger">
+                <p><strong>Поръчката е с карта и не е получен отговор от системата. Възможно е плащането да е неуспешно.</strong></p>
+            </div>
             @endif
 
             <!--begin::Order details page-->
@@ -158,10 +158,12 @@
                                                 <div class="fw-bolder text-end">
                                                     {!! $order->getTrackingLink() !!}
                                                 </div>
-                                                @if($order->tracking && $order->getCourierName() == 'speedy')
+                                                @if($order->tracking)
+                                                @if($order->getCourierName() == 'speedy')
                                                 <div class="fw-bolder text-end">
                                                     <button class="btn btn-light-danger btn-sm" id="delete-label" data-route="{{route('admin.label_delete', $order)}}">Изтрий</button>
                                                 </div>
+                                                @endif
                                                 <div class="fw-bolder text-end">
                                                     <a href="{{route('admin.order-waybills.show', $order)}}" target="t_blank">Виж товарителницата </а>
                                                 </div>
