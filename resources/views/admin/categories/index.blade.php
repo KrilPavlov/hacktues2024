@@ -19,6 +19,14 @@
                     <option value="2">B2b</option>
                 </select>
             </div>
+            <div class="me-5">
+                <select class="form-select form-select-solid w-250px" id="type" data-control="select2" data-placeholder="Категория...">
+                    <option value="all">Всички категории</option>
+                    @foreach ($types as $type)
+                    <option value="{{$type->id}}">{{$type->name}}</option>
+                    @endforeach
+                </select>
+            </div>
             <a href="#" class="btn btn-icon btn-primary me-5" id="search_button">
                 <span class="svg-icon svg-icon-1">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -150,19 +158,23 @@
             e.preventDefault();
             $('#search_input').val(null);
             $('#visibility').val('all').trigger('change');
+            $('#type').val('all').trigger('change');
             datatable = initDatatable();
         })
 
         const searchInput = document.getElementById('search_input');
         const visibilitySelect = document.getElementById('visibility');
+        const typeSelect = document.getElementById('type');
         const removeFiltersButton = document.getElementById('remove_filters');
 
         searchInput.addEventListener('input', toggleRemoveFiltersButton);
         visibilitySelect.addEventListener('change', toggleRemoveFiltersButton);
+        typeSelect.addEventListener('change', toggleRemoveFiltersButton);
 
         function toggleRemoveFiltersButton() {
             const anyFilterApplied = searchInput.value.trim() !== '' ||
-                visibilitySelect.value !== 'all';
+                visibilitySelect.value !== 'all' ||
+                typeSelect.value !== 'all';
             removeFiltersButton.style.display = anyFilterApplied ? 'inline-block' : 'none';
         }
 
@@ -179,6 +191,7 @@
                     "data": function(d) {
                         d['name'] = $("#search_input").val();
                         d['visibility'] = $('#visibility').val();
+                        d['type'] = $('#type').val();
                     },
                 },
                 // Selecting rows with checkboxes
@@ -213,7 +226,8 @@
                     },
                     {
                         "data": "parent",
-                        "width": "25%"
+                        "width": "25%",
+                        "sortable": true
                     },
                     {
                         "data": "visibility",

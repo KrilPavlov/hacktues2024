@@ -27,7 +27,8 @@ class CategoryController extends Controller
 
     public function index()
     {
-        return view('admin.categories.index');
+        $types = Type::all();
+        return view('admin.categories.index', compact('types'));
     }
 
     public function create()
@@ -198,6 +199,8 @@ class CategoryController extends Controller
                 $query->where('name', 'like', '%' . $request->input('name') . '%');
             })->when($request->filled('visibility') && $request->visibility != 'all', function ($query) use ($request) {
                 $query->where('visibility', $request->visibility);
+            })->when($request->filled('type') && $request->type != 'all', function ($query) use ($request) {
+                $query->where('type', $request->type);
             })
             ->orderBy('id', 'desc');
 
