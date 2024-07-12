@@ -58,10 +58,10 @@ const store = new Vuex.Store({
     },
 });
 
-// const header = new Vue({
-//     el: "#header",
-//     store: store,
-// });
+const header = new Vue({
+    el: "#header",
+    store: store,
+});
 
 /*const searchByCar = new Vue({
     el: '#search-by-car'
