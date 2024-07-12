@@ -279,18 +279,42 @@ class CategoryController extends Controller
         $seo->save();
     }
 
-    public function getCategories($id) {
+    public function getCategories($id)
+    {
         $data = [];
-        $category_type = CategoryType::find($id);
-        $categories = Category::where('type', $id)->get();
+        $category_type = Type::find($id);
+        $categories = $category_type->parentCategories;
         foreach($categories as $category){
             $data[] = ['category_name' => $category->name, 'category_id' => $category->id];
         }
         return response()->json(['success'=>true, 'data'=>$data]);
     }
 
-    public function categoriesSorting(){
-        $types = CategoryType::all();
+    public function getSubcategories($id)
+    {
+        $category = Category::find($id);
+        $data = [];
+        $categories = $category->children;
+        foreach($categories as $category){
+            $data[] = ['category_name' => $category->name, 'category_id' => $category->id];
+        }
+        return response()->json(['success'=>true, 'data'=>$data]);
+    }
+
+     public function categoriesSorting()
+    {
+        $types = Type::all();
         return view('admin.categories.sort', compact('types'));
+    }
+
+    public function updateCategoriesOrder(Request $request)
+    {
+        foreach ($request->categories as $order => $category) {
+            $category = Category::find($category['category_id']);
+            $category->sort = $order;
+            $category->save();
+        }
+
+        return response()->json(['success' => true, 'message' => 'Категориите бяха подредени.']);
     }
 }

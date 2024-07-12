@@ -70,7 +70,7 @@ const store = new Vuex.Store({
 const categories_sort = new Vue({
     el: "#categories_sorting",
     components: {
-        "categories-list": CategoryList,
+        "categories-list": CategoryList
     },
 });
 

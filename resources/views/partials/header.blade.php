@@ -94,7 +94,7 @@
                     </svg>
                     0886105090
                 </a>
-               
+
                 <span>   Склад Пловдив</span>
                 <a href="tel:0879968123">
                     <svg xmlns="http://www.w3.org/2000/svg" width="15.116" height="15.088" viewBox="0 0 15.116 15.088">
