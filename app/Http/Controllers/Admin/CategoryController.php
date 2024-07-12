@@ -8,6 +8,7 @@ use Yajra\DataTables\DataTables;
 use App\Models\Item;
 use App\Models\Category;
 use App\Models\Brand;
+use App\Models\CategoryType;
 use App\Models\ItemType;
 use App\Models\Seo;
 use App\Models\Type;
@@ -276,5 +277,20 @@ class CategoryController extends Controller
         $seo->seot = $data->seo_title;
         $seo->seod = $data->seo_description;
         $seo->save();
+    }
+
+    public function getCategories($id) {
+        $data = [];
+        $category_type = CategoryType::find($id);
+        $categories = Category::where('type', $id)->get();
+        foreach($categories as $category){
+            $data[] = ['category_name' => $category->name, 'category_id' => $category->id];
+        }
+        return response()->json(['success'=>true, 'data'=>$data]);
+    }
+
+    public function categoriesSorting(){
+        $types = CategoryType::all();
+        return view('admin.categories.sort', compact('types'));
     }
 }
