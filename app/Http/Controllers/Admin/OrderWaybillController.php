@@ -36,8 +36,8 @@ class OrderWaybillController extends Controller
                 return redirect()->back()->with('error', 'Message: ' . $shipmentResponse['error']['message'] . ' Context: ' . $shipmentResponse['error']['context']);
             }
 
-            $parcelId = $shipmentResponse['parcels'][0]['id'];
-            $order->tracking = $parcelId;
+//            $parcelId = $shipmentResponse['parcels'][0]['id'];
+            $order->tracking = $shipmentResponse['parcels'];
             // dd($shipmentResponse);
             // $order->delivery_price = 0;
             // if (!$order->free_delivery) {

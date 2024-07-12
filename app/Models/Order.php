@@ -21,6 +21,10 @@ class Order extends Model
     public $timestamps = false;
     protected $dates = ['locked_to'];
 
+    protected $casts = [
+        'tracking' => 'array'
+    ];
+
     public function getRouteKeyName()
     {
         return 'number';
@@ -128,7 +132,7 @@ class Order extends Model
     //     if ($this->code) {
     //         $code = Discount::find($this->code);
     //         if ($code) {
-    //             $code = $code->canUse() ? $code : null;        
+    //             $code = $code->canUse() ? $code : null;
     //             return $code->getDiscountValue($total);
     //         }
     //     }
