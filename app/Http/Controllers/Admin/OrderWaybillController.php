@@ -36,8 +36,11 @@ class OrderWaybillController extends Controller
                 return redirect()->back()->with('error', 'Message: ' . $shipmentResponse['error']['message'] . ' Context: ' . $shipmentResponse['error']['context']);
             }
 
-//            $parcelId = $shipmentResponse['parcels'][0]['id'];
-            $order->tracking = $shipmentResponse['parcels'];
+            $parcelId = $shipmentResponse['id']; //['parcels'][0]['id'];
+            if(array_key_exists('parcels', $shipmentResponse)){
+                $order->speedy_parcels = serialize($shipmentResponse['parcels']);
+            }
+            $order->tracking = $parcelId;
             // dd($shipmentResponse);
             // $order->delivery_price = 0;
             // if (!$order->free_delivery) {
@@ -100,8 +103,7 @@ class OrderWaybillController extends Controller
             if (isset($response['error'])) {
                 return response()->json(['success' => false, 'message' => $response['error']['message']]);
             }
-            if ($order->getCourierName() == 'speedy') {
-                $label = new SpeedyRest;
+            if ($order->getCourierName() == 'speedy' || ($order->getCourierName() == 'econt' && $response['results'][0]['error'] == null)) {
                 $text = "Изтриване на товарителница: " . $order->tracking;
                 $order->createEventByAdmin($text);
                 $order->tracking = null;
@@ -219,12 +221,26 @@ class OrderWaybillController extends Controller
             ]
         ];
 
-        $content = [
-            'parcelsCount' => intval($request->packages_count),
-            'totalWeight' => $request->weight ?? 1,
-            'contents' => $request->waybill_content ?? 'Автоаксесоари',
-            'package' => 'пакет'
-        ];
+        // if (intval($request->packages_count) > 1) {
+        //     for ($i = 1; intval($request->packages_count) >= $i; ++$i) {
+
+        //         $content[] =
+        //             [
+        //                 "seqNo" => $i,
+        //                 "weight" => $request->weight / intval($request->packages_count)
+        //             ];
+        //     }
+        //     $content['contents'] =  $request->waybill_content ?? 'Автоаксесоари';
+        //     $content['package'] = 'пакет';
+
+        // } else {
+            $content = [
+                'parcelsCount' => intval($request->packages_count),
+                'totalWeight' => $request->weight ?? 1,
+                'contents' => $request->waybill_content ?? 'Автоаксесоари',
+                'package' => 'пакет'
+            ];
+        // }
 
         $payment = [
             'courierServicePayer' => $request->courier_payer,
@@ -240,7 +256,11 @@ class OrderWaybillController extends Controller
         //dd($order->getCourierName());
         if ($order->getCourierName() == 'speedy') {
             $speedy = new SpeedyRest;
-            $pdf = $speedy->printRequest($order->tracking);
+            $tracking = $order->tracking;
+            if($order->speedy_parcels){
+                $tracking = unserialize($order->speedy_parcels);
+            }
+            $pdf = $speedy->printRequest($tracking);
             $name = $order->tracking . '.pdf';
             Storage::disk('void')->put('waybills/' . $name, $pdf);
             return response()->file(storage_path('app/void/waybills/' . $name));

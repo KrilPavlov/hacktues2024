@@ -56,7 +56,6 @@ class SpeedyRest
             'shipmentNote' => $comment
         ]);
 
-        //dd($response);
         return $response->json();
     }
 
@@ -132,14 +131,17 @@ class SpeedyRest
             'userName' => $this->user,
             'password' => $this->pass,
             'paperSize' => 'A6',
-            'parcels' => [
-                [
-                    'parcel' => [
-                        'id' => $parcelId
-                    ]
-                ]
-            ]
+            'parcels' => []
         ];
+
+        if(is_array($parcelId)){
+            foreach($parcelId as $parcel){
+                array_push($printRequest['parcels'], ['parcel' => ['id' => $parcel['id']]]);
+            }
+        }
+        else{
+            $printRequest['parcels'][] = ['parcel' => ['id' => $parcelId]];
+        }
         $response = Http::post($this->base_url . '/print', $printRequest);
         return $response->body();
     }
