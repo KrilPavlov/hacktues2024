@@ -2,6 +2,8 @@ require("./bootstrap");
 require("bootstrap");
 import Vue from "vue";
 import Vuex from "vuex";
+import draggable from "vuedraggable";
+import CategoryList from './components/CategoryList.vue';
 
 Vue.use(Vuex);
 
@@ -10,6 +12,7 @@ Vue.component("search-by-car", require("./components/SearchByCar").default);
 Vue.component("cart", require("./components/Cart").default);
 Vue.component("cart-item", require("./components/CartItem").default);
 Vue.component("checkout-cart", require("./components/CheckoutCart").default);
+Vue.component("categories-list", require("./components/CategoryList").default);
 
 // import plugin
 import VueToastr from "vue-toastr";
@@ -55,14 +58,21 @@ const store = new Vuex.Store({
     },
 });
 
-const header = new Vue({
-    el: "#header",
-    store: store,
-});
+// const header = new Vue({
+//     el: "#header",
+//     store: store,
+// });
 
 /*const searchByCar = new Vue({
     el: '#search-by-car'
 });*/
+
+const categories_sort = new Vue({
+    el: "#categories_sorting",
+    components: {
+        "categories-list": CategoryList,
+    },
+});
 
 if (document.getElementById("products-app")) {
     const products_app = new Vue({
@@ -383,12 +393,12 @@ if (document.getElementById("checkout-form")) {
                     this.calculateEcontAddressDelivery();
                 }
             },
-            getPaymentAmount: function (){
+            getPaymentAmount: function () {
                 let amount = 0;
                 if (this.payment != 2 && this.payment != 4) {
                     amount = this.total;
                 }
-                if (this.promo_code_value > 0){
+                if (this.promo_code_value > 0) {
                     amount -= this.promo_code_value;
                 }
 
