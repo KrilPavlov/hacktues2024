@@ -102,7 +102,7 @@
                 <form action="{{ route('orders.fast') }}" method="POST" id="fast_order_form" onsubmit="return validateForm()">
                     @csrf
                     <input type="hidden" name="id" value="{{ $item->id }}">
-                    <input type="hidden" name="options" value="[]">
+                    <input type="hidden" name="options" v-model="types">
                     <input type="text" name="name" id="person" placeholder="Вашите имена" required>
                     <input type="text" name="phone" id="sms" placeholder="Телефон за връзка" required>
                     <input type="email" name="email" id="fast_email" placeholder="Имейл" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" required>

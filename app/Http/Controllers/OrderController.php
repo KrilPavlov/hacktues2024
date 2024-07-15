@@ -16,19 +16,17 @@ class OrderController extends Controller
 
     public function fast(Request $request)
     {
-        // TODO extract mail logic and body in the notification class
         if (!empty($request->id) && !empty($request->name) && !empty($request->phone) && $request->quantity > 0) {
             $names = explode(' ', $request->name);
             if(count($names) < 2){
                 return redirect()->back()->with('error', 'Моля въведете поне 2 имена.');
             }
-            $options = json_decode($request->options, true);
             $item = Item::findOrFail($request->id);
-
-            $body = '<h3 style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:24px; color:#c30027; text-decoration:none; text-align:left; vertical-align:top; line-height:33px; padding:0px; margin:0px;">Бърза поръчка</h3><br /><br /><strong style="color:#000000; text-decoration:none;">' . $request->person . '</strong> с телефонен номер <strong style="color:#000000; text-decoration:none;">' . $request->number . '</strong> желае да закупи продукт: <br /><br /><a href="' . route('items.show', $item->url) . '" style="color:#c30027; text-decoration:none;">' . $item->name . '</a>' . ((!empty($item->code)) ? '<strong> [' . $item->code . ']</strong>' : '') . '<br />';
+            $body = '<h3 style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:24px; color:#c30027; text-decoration:none; text-align:left; vertical-align:top; line-height:33px; padding:0px; margin:0px;">Бърза поръчка</h3><br /><br /><strong style="color:#000000; text-decoration:none;">' . $request->name . '</strong> с телефонен номер <strong style="color:#000000; text-decoration:none;">' . $request->phone . '</strong> желае да закупи продукт: <br /><br /><a href="' . route('items.show', $item->url) . '" style="color:#c30027; text-decoration:none;">' . $item->name . '</a>' . ((!empty($item->code)) ? '<strong> [' . $item->code . ']</strong>' : '') . '<br />';
 
             $optionsSql = null;
             if (!empty($request->options) && $request->options != '[]') {
+                $options = explode(',', $request->options);
                 $optionsSql = serialize($options);
                 foreach ($options as $get) {
                     $type = ItemType::find($get);
