@@ -25,7 +25,7 @@ class OrderController extends Controller
             $body = '<h3 style="display:block; font-family:Arial, Helvetica, sans-serif; font-size:24px; color:#c30027; text-decoration:none; text-align:left; vertical-align:top; line-height:33px; padding:0px; margin:0px;">Бърза поръчка</h3><br /><br /><strong style="color:#000000; text-decoration:none;">' . $request->name . '</strong> с телефонен номер <strong style="color:#000000; text-decoration:none;">' . $request->phone . '</strong> желае да закупи продукт: <br /><br /><a href="' . route('items.show', $item->url) . '" style="color:#c30027; text-decoration:none;">' . $item->name . '</a>' . ((!empty($item->code)) ? '<strong> [' . $item->code . ']</strong>' : '') . '<br />';
 
             $optionsSql = null;
-            if (!empty($request->options) && $request->options != '[]') {
+            if ((!empty($request->options) && $request->options != '[]') || !empty($request->colors) ) {
                 $options = explode(',', $request->options);
                 if (isset($request->colors)) {
                     array_push($options, $request->colors);
