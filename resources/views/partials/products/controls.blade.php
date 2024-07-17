@@ -209,7 +209,7 @@
         <a href="tel:0887092850" class="telephone">0887 092 850</a>
         <p></p>или<p></p>
         <a href="//www.facebook.com/MaxAuto24/" target="_blank" class="facebook">Facebook</a>
-        <a href="javascript:FB.CustomerChat.showDialog();" target="_blank" class="massenger">Massenger</a>
+        <a href="https://m.me/1079397702104446?text={{ urlencode('Здравейте, имам въпрос за продукт, ' . $item->name) }}" target="_blank" class="massenger">Massenger</a>
     </div>
 </div>
 

@@ -439,7 +439,7 @@
         else window.addEventListener("load", loadDeferredStyles);
     </script>
 
-    @if (!isB2b())
+    {{-- @if (!isB2b())
         <!-- Messenger Chat Plugin Code -->
         <div id="fb-root"></div>
 
@@ -478,7 +478,7 @@
             })
         </script>
     @endif
-
+        --}}
     @if (isB2b())
         <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
         </script>
