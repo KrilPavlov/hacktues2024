@@ -18,7 +18,7 @@ class OrderController extends Controller
     {
         if (!empty($request->id) && !empty($request->name) && !empty($request->phone) && $request->quantity > 0) {
             $names = explode(' ', $request->name);
-            if(count($names) < 2){
+            if (count($names) < 2) {
                 return redirect()->back()->with('error', 'Моля въведете поне 2 имена.');
             }
             $item = Item::findOrFail($request->id);
@@ -27,7 +27,11 @@ class OrderController extends Controller
             $optionsSql = null;
             if (!empty($request->options) && $request->options != '[]') {
                 $options = explode(',', $request->options);
+                if (isset($request->colors)) {
+                    array_push($options, $request->colors);
+                }
                 $optionsSql = serialize($options);
+
                 foreach ($options as $get) {
                     $type = ItemType::find($get);
                     if ($type) {

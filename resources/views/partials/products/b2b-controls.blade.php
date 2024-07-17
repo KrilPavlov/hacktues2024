@@ -75,7 +75,7 @@
                             <option value="{{ $subType->id }}" rel="0">{{ $subType->name }}{!! $subType->price > 0 ? ' (+'.$subType->price.getCurrencySymbol().')' : '' !!}</option>
                         @endforeach
                     </select>
-                    <span class="label">Моля посочете вариация</span>
+                    <span class="label">Моля посочете вариация!</span>
                 </div>
             </div>
         @endforeach
@@ -83,7 +83,7 @@
     <span id="result" :class="{error: errorTypes}">
         <template v-if="errorTypes">
             <img src="{{ asset('images/error.png') }}" width="18px" height="16px" alt="Грешка: ">
-            Моля, отстранете възникналите грешки!
+            Моля, отстранете възникналите грешки! Изберете разновидност.
         </template>
     </span>
     <div class="action">

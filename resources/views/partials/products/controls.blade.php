@@ -71,7 +71,7 @@
                 </option>
                 @endforeach
             </select>
-            <span class="label">Моля посочете вариация</span>
+            <span class="label">Моля посочете вариация!</span>
         </div>
     </div>
     @endforeach
@@ -79,14 +79,14 @@
     <span id="result" :class="{ error: errorTypes }">
         <template v-if="errorTypes">
             <img src="{{ asset('images/error.png') }}" width="18px" height="16px" alt="Грешка: ">
-            Моля, отстранете възникналите грешки!
+            Моля, отстранете възникналите грешки! Изберете разновидност.
         </template>
     </span>
     <div class="action">
         @if ($item->quantity > 0)
-        <a id="call" dir="{{ $item->id }}" data-route="{{ route('orders.fast_success', $item->id) }}" data-name="{{ $item->name }}" class="btn" @if($itemTypes->count()>0) :disabled="types.length === 0" title="Моля изберете вариация." @endif
+        <a id="call" dir="{{ $item->id }}" data-route="{{ route('orders.fast_success', $item->id) }}" data-name="{{ $item->name }}" class="btn" @if($itemTypes->count()>0 ) :disabled="types.length === 0" title="Моля изберете вариация." @endif @if($itemColors->count() > 0 ) :disabled="!color" title="Моля изберете цвят." @endif
             onclick="document.getElementById('fast-order__modal').showModal()">Бърза поръчка</a>
-        <dialog id="fast-order__modal" class="modal" style='min-width: 300px' @if($itemTypes->count()>0) v-if="types.length !== 0" @endif>
+        <dialog id="fast-order__modal" class="modal" style='min-width: 300px' @if($itemTypes->count()>0) v-if="types.length !== 0" @endif @if($itemColors->count() > 0 ) v-if="color" @endif>
             <div class="modal__content fancybox-content sms">
                 <div class='d-flex align-items-center justify-content-between mb-4'>
                     <span class="title" style="margin-bottom: 0px;">Бърза поръчка</span>
@@ -102,6 +102,7 @@
                 <form action="{{ route('orders.fast') }}" method="POST" id="fast_order_form" onsubmit="return validateForm()">
                     @csrf
                     <input type="hidden" name="id" value="{{ $item->id }}">
+                    <input type="hidden" name="colors" v-model="color">
                     <input type="hidden" name="options" v-model="types">
                     <input type="text" name="name" id="person" placeholder="Вашите имена" required>
                     <input type="text" name="phone" id="sms" placeholder="Телефон за връзка" required>
