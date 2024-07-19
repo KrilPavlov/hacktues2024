@@ -348,14 +348,31 @@
                 <div class="cleall"></div>
                 <div class="help">
                     <article class="one">
-                        <p></p><span><strong>Сигурна и бърза доставка</strong>От 24 до 48 часа с куриерска фирма
-                            Еконт</span>
+                    <div class="col-md-2">
+                        <p></p>
+                        </div>
+                        <div class="col-md-10">
+                            <span><strong>Сигурна и бърза доставка</strong>От 24 до 48 часа с куриерска фирма
+                            Еконт и Спиди</span>
+                        </div>
                     </article>
                     <article class="two">
-                        <p></p><span><strong>Индивидуална консултация</strong>обадинисе за допълнителна информация</span>
+                        <div class="row">
+                            <div class="col-md-1">
+                            <p></p>
+                            </div>
+                            <div class="col-md-10">
+                                <span><strong>Индивидуална консултация</strong>обади ни се за допълнителна информация</span>
+                            </div>
+                        </div>
                     </article>
                     <article class="three">
-                        <p></p><span><strong>Качествени продукти</strong>Гарантирано качество и изпълнение</span>
+                    <div class="col-md-1">
+                        <p></p>
+                        </div>
+                        <div class="col-md-10">
+                            <span><strong>Качествени продукти</strong>Гарантирано качество и изпълнение</span>
+                        </div>
                     </article>
                     <div class="cleall"></div>
                 </div>
