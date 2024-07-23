@@ -4,6 +4,7 @@ import Vue from "vue";
 import Vuex from "vuex";
 import draggable from "vuedraggable";
 import CategoryList from './components/CategoryList.vue';
+import ProductCategories from './components/ProductCategories.vue';
 
 Vue.use(Vuex);
 
@@ -13,6 +14,7 @@ Vue.component("cart", require("./components/Cart").default);
 Vue.component("cart-item", require("./components/CartItem").default);
 Vue.component("checkout-cart", require("./components/CheckoutCart").default);
 Vue.component("categories-list", require("./components/CategoryList").default);
+Vue.component("product-category", require("./components/ProductCategories").default);
 
 // import plugin
 import VueToastr from "vue-toastr";
@@ -71,6 +73,12 @@ const categories_sort = new Vue({
     el: "#categories_sorting",
     components: {
         "categories-list": CategoryList
+    },
+});
+const product_sort = new Vue({
+    el: "#products_sorting",
+    components: {
+        "product-category": ProductCategories
     },
 });
 

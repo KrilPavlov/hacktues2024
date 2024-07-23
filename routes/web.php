@@ -317,6 +317,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('products/clone/{product}', [AdminProductController::class, 'clone'])->name('item_clone');
         Route::post('product/mark-as-new/{item}', [AdminProductController::class, 'markAsNew'])->name('mark_as_new');
         Route::post('product/unmark-as-new/{item}', [AdminProductController::class, 'unmarkAsNew'])->name('unmark_as_new');
+        Route::get('products-sorting',[AdminProductController::class, 'productsSorting'])->name('products.sorting');
+        Route::get('get-categories-products/{id}', [AdminProductController::class, 'getCategoriesProducts'])->name('get-categories-products');
+        Route::put('/save-products-order',[AdminProductController::class, 'updateProductsOrder'])->name('products.update-order');
+
         Route::resource('products', AdminProductController::class);
 
         Route::resource('categories', AdminCategoryController::class);

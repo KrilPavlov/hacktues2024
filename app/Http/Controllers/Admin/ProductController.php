@@ -64,11 +64,11 @@ class ProductController extends Controller
             ->when(filled($request->visibility) && $request->visibility != 'all', function ($query) use ($request) {
                 return $query->where('visibility', $request->visibility);
             })
-            ->when(filled($request->weight) && $request->weight != 'all' && $request->weight == 0, function ($query){
+            ->when(filled($request->weight) && $request->weight != 'all' && $request->weight == 0, function ($query) {
                 return $query->where('delivery', 0)->orWhereNull('delivery');
             })
             ->when(filled($request->weight) && $request->weight != 'all' && $request->weight == 1, function ($query) {
-                return $query->where('delivery','!=', 0)->WhereNotNull('delivery');
+                return $query->where('delivery', '!=', 0)->WhereNotNull('delivery');
             })
             ->when($request->outofstock === 'true', function ($query) {
                 return $query->where('quantity', 0);
@@ -564,28 +564,58 @@ class ProductController extends Controller
         return redirect()->back()->with('error', 'Неуспешно вписване на бележка.');
     }
 
-    public function markAsNew(Request $request, Item $item){
-        if($item){
+    public function markAsNew(Request $request, Item $item)
+    {
+        if ($item) {
             $new = Carbon::now()->addMonth()->timestamp;
 
-            if($request->is_b2b == 1){
+            if ($request->is_b2b == 1) {
                 $item->up = $new;
-            }else{
+            } else {
                 $item->new = $new;
             }
             $item->save();
             return response()->json(['success' => true, 'message' => "Успешно маркирахте продукта като нов"]);
         }
     }
-    public function unmarkAsNew(Request $request, Item $item){
-        if($item){
-            if($request->is_b2b == 1){
+    public function unmarkAsNew(Request $request, Item $item)
+    {
+        if ($item) {
+            if ($request->is_b2b == 1) {
                 $item->up = null;
-            }else{
+            } else {
                 $item->new = null;
             }
             $item->save();
             return response()->json(['success' => true, 'message' => "Успешно отмаркирахте продукта като нов"]);
         }
+    }
+
+    public function productsSorting()
+    {
+        $categories = Category::whereHas('items')->get();
+        return view('admin.items.sort', compact('categories'));
+    }
+
+    public function getCategoriesProducts($id)
+    {
+        $data = [];
+        $category = Category::find($id);
+        $products = $category->items;
+        foreach ($products as $product) {
+            $data[] = ['product_name' => $product->name, 'product_id' => $product->id];
+        }
+        return response()->json(['success' => true, 'data' => $data]);
+    }
+
+    public function updateProductsOrder(Request $request)
+    {
+        foreach ($request->products as $order => $product) {
+            $product = Item::find($product['product_id']);
+            $product->sort = $order;
+            $product->save();
+        }
+
+        return response()->json(['success' => true, 'message' => 'Продуктите бяха подредени.']);
     }
 }
