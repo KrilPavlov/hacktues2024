@@ -194,8 +194,8 @@ class Order extends Model
 
     public function getDeliveryPrice()
     {
-        if ($this->delivery_price !== null) {
-            return $this->delivery_price;
+        if ($this->delivery_price != null) {
+            return number_format($this->delivery_price, 2);
         }
 
         return $this->deliveryRelation ? $this->deliveryRelation->price : 0;

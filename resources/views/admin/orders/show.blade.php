@@ -547,7 +547,7 @@
                                                 <!--end::Subtotal-->
                                                 <tr>
                                                     <td colspan="4" class="text-end text-dark">Доставка</td>
-                                                    <td class="text-end text-dark">{{$order->getDeliveryPrice()}} лв.</td>
+                                                    <td class="text-end text-dark">@if($order->free_delivery) Безплатна доставка @else{{$order->getDeliveryPrice()}} лв. @endif</td>
                                                 </tr>
                                                 <!--begin::VAT-->
                                                 <tr>

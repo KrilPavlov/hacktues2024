@@ -147,7 +147,7 @@
                     </tr>
                     <tr>
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">Доставка:</td>
-                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>{{ number_format($deliveryPrice, 2) }} лв.</strong></td>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>@if($order->free_delivery) Безплатна @else{{ number_format($deliveryPrice, 2) }} лв. @endif</strong></td>
                     </tr>
                     <tr>
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">ДДС 20% (включено):</td>
@@ -161,7 +161,8 @@
                     @endif
                     @if($order->getPromocodeName())
                     <tr>
-                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><div class="fs-7  text-dark">Промокод: {{$order->getPromocodeName()}}</div>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">
+                            <div class="fs-7  text-dark">Промокод: {{$order->getPromocodeName()}}</div>
                         </td>
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>-{{number_format($order->getPromocodeValue(), 2)}} лв.</strong></td>
                     </tr>

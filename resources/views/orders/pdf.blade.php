@@ -126,7 +126,7 @@
                     </tr>
                     <tr>
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">Доставка:</td>
-                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>{{ number_format($deliveryPrice, 2) }} лв.</strong></td>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>@if($order->free_delivery) Безплатна @else{{ number_format($deliveryPrice, 2) }} лв. @endif</strong></td>
                     </tr>
                     <tr>
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">ДДС 20% (включено):</td>

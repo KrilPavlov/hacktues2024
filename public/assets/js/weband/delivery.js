@@ -787,8 +787,9 @@ new Vue({
       this.payment = $('#controller_payment_method').val();
       this.delivery_method = $('#controller_delivery_method').val();
       this.admin_discount = $('#controller_admin_discount').val() ?? 0;
-      if ($('#controller_free_delivery').val() == '0') {
-        this.free_delivery = 0;
+      console.log($('#controller_free_delivery').val())
+      if ($('#controller_free_delivery').val() == 1) {
+        this.free_delivery = 1;
       }
       let app = this
       this.$nextTick(() => {
