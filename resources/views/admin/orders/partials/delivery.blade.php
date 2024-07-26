@@ -30,7 +30,9 @@
                 <label class="required form-label">Начин на плащане</label>
                 <select class="form-select mb-2" name="payment_method" v-model="payment">
                     @foreach($order->getPaymentMethodList() as $key=>$method)
+                    @if($key != 3 && $key != 5)
                     <option value="{{$key}}">{{$method}}</option>
+                    @endif
                     @endforeach
                 </select>
             </div>
