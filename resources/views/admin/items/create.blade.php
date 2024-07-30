@@ -130,7 +130,7 @@
                     <label for="delivery_on_request" class="form-check-label">Доставка по заявка</label>
                 </div>
                 <div class="form-check form-check-custom form-check-solid mb-2">
-                    <input name="new_product" class="form-check-input" type="checkbox" id="new_product" checked="checked"/>
+                    <input name="new_product" class="form-check-input" type="checkbox" id="new_product" checked="checked" />
                     <label for="new_product" class="form-check-label">Маркирай като нов продукт</label>
                 </div>
             </div>
@@ -190,7 +190,9 @@
                                 <label class="required form-label">URL</label>
                                 <!--end::Label-->
                                 <!--begin::Input-->
-                                <input type="text" name="url" id="url" class="form-control mb-2" placeholder="Въведете наименованието на продукта." required />
+                                <input type="text" name="url" id="url" class="form-control" placeholder="Въведете URL на продукта." required />
+                                <div id="url-error" class="text-danger  mb-4"></div>
+
                                 <!--end::Input-->
                                 <div class="d-flex flex-wrap gap-5">
                                     <!--begin::Input group-->
@@ -507,7 +509,7 @@
                                 <!--end::Input group-->
                             </div>
                             <div class="form-check form-check-custom form-check-solid mb-2">
-                                <input name="b2b_new_product" class="form-check-input" type="checkbox" id="b2b_new_product" checked="checked"/>
+                                <input name="b2b_new_product" class="form-check-input" type="checkbox" id="b2b_new_product" checked="checked" />
                                 <label for="b2b_new_product" class="form-check-label">Маркирай като нов продукт</label>
                             </div>
                             <!--end:Tax-->
@@ -948,6 +950,25 @@
                 },
                 success: function(data) {
                     $('#url').val(data.slug);
+                }
+            });
+        });
+        $('#url').change(function(e) {
+            console.log('Url was changed')
+            let url = $('#url').val();
+            $.ajax({
+                url: "{{ route('admin.product.is-valid') }}",
+                method: "GET",
+                data: {
+                    url: url
+                },
+                success: function(data) {
+                    if (!data['success']) {
+                        toastr.error(data.message, {
+                            positionClass: "toastr-top-center"
+                        });
+                        $('#url-error').text(data.message);
+                    }
                 }
             });
         });

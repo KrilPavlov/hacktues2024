@@ -321,6 +321,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('get-categories-products/{id}', [AdminProductController::class, 'getCategoriesProducts'])->name('get-categories-products');
         Route::put('/save-products-order',[AdminProductController::class, 'updateProductsOrder'])->name('products.update-order');
 
+        Route::get('/product-url/validation', [AdminProductController::class, 'isValidUrl'])->name('product.is-valid');
         Route::resource('products', AdminProductController::class);
 
         Route::resource('categories', AdminCategoryController::class);

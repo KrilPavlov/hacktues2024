@@ -73,6 +73,9 @@ class ProductController extends Controller
             ->when($request->outofstock === 'true', function ($query) {
                 return $query->where('quantity', 0);
             })
+            ->when($request->wrongUrl === 'true', function ($query) {
+                return $query->whereRaw('url NOT REGEXP "^pr-"');
+            })
             ->orderBy('id', 'desc');
 
         return DataTables::of($items)
@@ -124,9 +127,10 @@ class ProductController extends Controller
 
     public function index()
     {
+        $wrongUrl = $this->cntWrongURL();
         $categories = Category::withoutGlobalScopes()->orderBy('id', 'desc')->get();
         $manufacturers = Brand::orderBy('id', 'desc')->get();
-        return view('admin.items.index', compact("categories", "manufacturers"));
+        return view('admin.items.index', compact("categories", "manufacturers", "wrongUrl"));
     }
 
     public function create()
@@ -617,5 +621,27 @@ class ProductController extends Controller
         }
 
         return response()->json(['success' => true, 'message' => 'Продуктите бяха подредени.']);
+    }
+
+    private function urlChecker($url)
+    {
+        if ($url && preg_match('/^pr-/', $url)) {
+            return true;
+        }
+        return false;
+    }
+
+    public function isValidUrl(Request $request)
+    {
+        if ($this->urlChecker($request->url)) {
+            return response()->json(['success' => true]);
+        }
+        return response()->json(['success' => false, 'message' => 'URL-ът на продукта трябва да започва с "pr-"']);
+    }
+
+    private function cntWrongURL()
+    {
+        $wrongUrl = Item::withoutGlobalScopes()->whereRaw('url NOT REGEXP "^pr-"')->count();
+        return $wrongUrl;
     }
 }

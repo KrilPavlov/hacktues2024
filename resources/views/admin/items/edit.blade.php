@@ -208,7 +208,9 @@
                                     <label class="required form-label">URL</label>
                                     <!--end::Label-->
                                     <!--begin::Input-->
-                                    <input type="text" name="url" id="url" class="form-control mb-4" placeholder="Въведете уникален URL на продукта." value="{{ $item->url }}" />
+                                    <input type="text" name="url" id="url" class="form-control" placeholder="Въведете уникален URL на продукта." value="{{ $item->url }}" />
+                                    <div id="url-error" class="text-danger  mb-4"></div>
+
                                     <!--end::Input-->
                                     <div class="d-flex flex-wrap gap-5">
                                         <!--begin::Input group-->
@@ -1404,6 +1406,28 @@
         });
 
         tinyMCE.triggerSave();
+
+        $('#url').change(function(e) {
+            console.log('Url was changed')
+            let url = $('#url').val();
+            $.ajax({
+                url: "{{ route('admin.product.is-valid') }}",
+                method: "GET",
+                data: {
+                    url: url
+                },
+                success: function(data) {
+                    if (!data['success']) {
+                        toastr.error(data.message, {
+                            positionClass: "toastr-top-center"
+                        });
+                        $('#url-error').text(data.message);
+
+                    }
+                }
+            });
+        });
+
 
         $('#description').change(function(e) {
             let description = $('#description').val();
