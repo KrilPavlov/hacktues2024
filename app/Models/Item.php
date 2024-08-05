@@ -909,4 +909,9 @@ class Item extends Model
 
         return $warehouseQty - $waitingOrdersQty;
     }
+
+    public function hasVariants()
+    {
+        return $this->hasColors() || $this->hasTypes();
+    }
 }
