@@ -124,6 +124,9 @@ class BlogController extends Controller
             $media = BlogMedia::where('blog', $blog_post->id)->first();
             if ($media) {
                 $this->deleteImage('blog', '', $media->image);
+            }else
+            {
+                $media = new BlogMedia;
             }
             $media->blog = $blog_post->id;
             $media->sort = 0;
