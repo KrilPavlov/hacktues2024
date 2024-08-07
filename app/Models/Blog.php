@@ -37,7 +37,8 @@ class Blog extends Model
     // Helpers
     public function getImage()
     {
-        return $this->media->sortBy('sort')->first()->image;
+        $media = $this->media->sortBy('sort')->first();
+        return $media ? $media->image : null;
     }
 
     public function getTextCutted()
