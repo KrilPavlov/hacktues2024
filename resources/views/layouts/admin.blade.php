@@ -72,13 +72,13 @@ License: For each use you must have a valid license purchased only from above li
                             @endif
 
                             @if($errors->any())
-                            @foreach($errors->all() as $error)
-                            <div class="alert alert-danger">
-                                <div class="d-flex flex-column">
-                                    <h4 class="mb-1 text-dark">{{ $error }}</h4>
+                                @foreach($errors->all() as $error)
+                                <div class="alert alert-danger">
+                                    <div class="d-flex flex-column">
+                                        <h4 class="mb-1 text-dark">{{ $error }}</h4>
+                                    </div>
                                 </div>
-                            </div>
-                            @endforeach
+                                @endforeach
                             @endif
 
                             @yield('content')

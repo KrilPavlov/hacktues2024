@@ -86,12 +86,12 @@
             </span>
         </div>
         <span class="count">
-        <h1><strong>{{ $h1 }}</strong></h1>
+            <h1><strong>{{ $h1 }}</strong></h1>
 		</span>
     </section>
     @endif
 
-	<section class="page">
+	<section class="page" id="product-listing">
 		<span class="count">
 			<a class="filters">Филтри</a>
 			<aside id="filters">

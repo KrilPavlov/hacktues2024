@@ -29,7 +29,7 @@
             </span>
         </section>
 
-        <section class="page">
+        <section class="page" id="product-listing">
 		<span class="count">
 			<a class="filters">Филтри</a>
 			<aside id="filters">
@@ -211,7 +211,7 @@
 
                 <!-- Normal customers -->
                 <!-- @include('partials.products.sorting') -->
-                
+
 				<!-- B2B customers -->
 				@include('partials.products.sorting-b2b-products')
 

@@ -26,7 +26,7 @@
             </span>
         </section>
 
-        <section class="page">
+        <section class="page" id="product-listing">
 		<span class="count">
 			<a class="filters">Филтри</a>
 			<aside id="filters">

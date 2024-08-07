@@ -1,5 +1,4 @@
 require("./bootstrap");
-require("bootstrap");
 import Vue from "vue";
 import Vuex from "vuex";
 import draggable from "vuedraggable";
@@ -98,10 +97,7 @@ if (document.getElementById("products-app")) {
         },
         methods: {
             checkTrack: function () {
-                this.trackFbq =
-                    document
-                        .querySelector('meta[name="track-fbq"]')
-                        .getAttribute("content") == "1";
+                this.trackFbq = document.querySelector('meta[name="track-fbq"]').getAttribute("content") == "1";
             },
             setColor: function (color_id) {
                 this.color = color_id;
@@ -192,6 +188,61 @@ if (document.getElementById("products-app")) {
             },
         },
     });
+}
+
+if (document.getElementById('product-listing')) {
+    const products_listing = new Vue({
+        el: "#product-listing",
+        store: store,
+        data: {
+            types: [],
+            color: null
+        },
+        methods: {
+            addToCart: function (route) {
+                axios
+                    .post(route, {
+                        type: this.types,
+                        color: this.color,
+                        quantity: this.quantity,
+                    })
+                    .then((res) => {
+                        if (res.data.success) {
+                            this.$store.commit("products", res.data.products);
+                            this.$store.commit("total", res.data.total);
+                            this.$store.commit(
+                                "original_total",
+                                res.data.original_total
+                            );
+                            this.$store.commit(
+                                "productsCount",
+                                res.data.productsCount
+                            );
+                            Swal.fire({
+                                title: "Добавихте към количката продукт:",
+                                text: res.data.addedProductName,
+                                icon: "success",
+                                showCancelButton: true,
+                                confirmButtonText:
+                                    '<a href="/porachvane" style="color: white !important;">Към количката</a>',
+                                cancelButtonText: "Пазарувай още",
+                            });
+                        } else {
+                            this.$toastr.Add({
+                                name: "add_to_cart_faild",
+                                title: "Този продукт не може да бъде добавен в количката, защото няма зададено тегло.",
+                                msg: "",
+                                position: "toast-top-center",
+                                type: "error",
+                            });
+                        }
+                    })
+                    .catch((err) => {
+                        console.log(err);
+                    });
+            }
+        }
+    })
 }
 
 if (document.getElementById("checkout-form")) {
