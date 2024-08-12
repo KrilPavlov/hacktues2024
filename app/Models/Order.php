@@ -625,8 +625,9 @@ class Order extends Model
             }
         } else if ($courier == 'econt') {
             $econt = new Econt;
-            $tracking = $econt->getTracking($this->tracking)['shipmentStatuses'][0];
-            if ($tracking['status']) {
+            $tracking = $econt->getTracking($this->tracking);
+            $tracking = isset($tracking['shipmentStatuses']) ? $tracking['shipmentStatuses'][0] : null;
+            if (isset($tracking) && $tracking['status']) {
                 $tracking = collect($tracking['status']['trackingEvents'])->map(function ($track) {
                     $timeInSeconds = $track['time'] / 1000;
                     $dateTime = (new DateTime())->setTimestamp($timeInSeconds);
@@ -637,11 +638,11 @@ class Order extends Model
                         'description' => ($track['destinationType'] == 'client') ? 'Доставена' : $track['destinationDetails']
                     ];
                 });
-            } else {
+            } elseif(isset($tracking['error'])) {
                 $tracking['error'] = $tracking['error']['message'];
             }
         }
-        return $tracking ?? "Възникна грешка при проследяването!";
+        return $tracking ?? [];
     }
 
     // It use Speedy and Econt delivery status to tell if the product was delivered

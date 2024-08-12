@@ -46,7 +46,11 @@ class Econt
             'cityID' => $cityId
         ];
 
-        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
+        $response = null;
+        do{
+            $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
+        }while(!isset($response->json()['offices']));
+        
 
         // array_values is used to reset the keys of the array
         return array_values(Arr::where($response->json()['offices'], function ($value, $key) use ($id) {
@@ -302,7 +306,11 @@ class Econt
             $data['label']['paymentReceiverMethod'] = "cash";
         }
 
-        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
+
+        do{
+            $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
+        }while(!$response->json());
+
         return $response->json();
     }
 

@@ -52,9 +52,12 @@ class OrderWaybillController extends Controller
             $order->shipping->save();
             $order->createEventByAdmin('Създаване на товарителница: <strong style="color:#ff00ff; text-decoration:none;">' . $parcelId . '</strong>');
         } else if ($request->courier == 'econt') {
-            $labelResponse = $this->generateEcontWaybill($request, $order);
+            $labelResponse = null;
+            do{
+                $labelResponse = $this->generateEcontWaybill($request, $order);
+            }while(!$labelResponse);
 
-            if (!array_key_exists('label', $labelResponse)) {
+            if ($labelResponse && !array_key_exists('label', $labelResponse)) {
                 $errorMsg = '';
                 while (!empty($labelResponse)) {
                     if (array_key_exists('message', $labelResponse)) {
@@ -69,7 +72,7 @@ class OrderWaybillController extends Controller
                 return redirect()->back()->with('error', 'Възникнаха грешки при издаване на товарителница с Еконт - ' . $errorMsg);
             }
 
-            $order->tracking = $labelResponse['label']['shipmentNumber'];
+            $order->tracking = isset($labelResponse['label']) ? $labelResponse['label']['shipmentNumber'] : null;
             $order->shipping->waybill = $labelResponse;
             $order->shipping->courier = 'econt';
             $order->shipping->save();
