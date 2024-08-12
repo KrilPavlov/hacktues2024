@@ -251,6 +251,11 @@ ul li {
     padding: 0;
     margin: 0;
 }
+
+.blog-content article :is(ol, ul){
+    padding-left: 20px;
+}
+
 .blog-content article ol li{
     list-style: decimal !important;
 }
