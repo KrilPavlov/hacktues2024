@@ -1170,7 +1170,6 @@
             if (inputText.trim() !== '') {
                 // Задаване на въведения текст като стойност в Select2
                 select2Input.val(inputText).trigger('change');
-                console.log(select2Input.val());
             }
         });
 

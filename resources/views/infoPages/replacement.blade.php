@@ -1,4 +1,9 @@
 @extends('layouts.master')
+
+@push('head_scripts')
+<script src="https://www.google.com/recaptcha/api.js"></script>
+@endpush
+
 @section('content')
 
 <!-- Custom CSS  -->
@@ -128,7 +133,8 @@
         <strong>Общи условия: </strong>
         <div class="checkbox"><input type="checkbox" id="accept" name="check"><label id="checkbox" for="accept"></label></div>
         <p>Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за вътрешно ползване.<br>Съгласявам се със законовите норми съгласно ЗЗП и GDPR.</p><div class="clear"></div><hr>
-        <strong id="captcha">Код за сигурност: </strong><div class="g-recaptcha" data-sitekey="6Lddt9AUAAAAAA0ZtXJEG2FxmFBa4Flqu9k8nHfV"><div style="width: 304px; height: 78px;"><div><iframe title="reCAPTCHA" src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6Lddt9AUAAAAAA0ZtXJEG2FxmFBa4Flqu9k8nHfV&amp;co=aHR0cHM6Ly9tYXhhdXRvMjQuY29tOjQ0Mw..&amp;hl=en&amp;v=eKRIyK-9MtX6JxeZcNZIkfUq&amp;size=normal&amp;cb=ybprl7hhzyc" width="304" height="78" role="presentation" name="a-yypdpb9lvcm2" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox"></iframe></div><textarea id="g-recaptcha-response" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div><iframe style="display: none;"></iframe></div><div class="cleall"></div><br><br>
+        <strong id="captcha">Код за сигурност: </strong>
+        <div class="g-recaptcha mt-3" data-sitekey="{{ config('website.captcha_key') }}"></div><br><br><br><br>
         <a id="gsend" class="button">Изпрати</a>
         <small id="result"></small>
         <div class="cleall"></div>
