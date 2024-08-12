@@ -68,7 +68,9 @@ class EcontController extends Controller
                     return $value['id'] == $request->office;
                 });
                 $office = $offices[array_keys($offices)[0]];
-                $label = $this->econt->claculateDeliveryOffice($office['code'], $request->weight, $request->amount, $this->sender_office, $request->free_delivery);
+                do {
+                    $label = $this->econt->claculateDeliveryOffice($office['code'], $request->weight, $request->amount, $this->sender_office, $request->free_delivery);
+                } while (!$label);
             } else {
                 $city_name = explode(' - ', $request->city);
                 $city = $city_name[0];
@@ -78,7 +80,9 @@ class EcontController extends Controller
                 $quarter = $request->quarter;
                 $other = $request->other;
 
-                $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $request->weight, $request->amount, $this->sender_office, $request->free_delivery);
+                do {
+                    $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $request->weight, $request->amount, $this->sender_office, $request->free_delivery);
+                } while (!$label);
             }
 
             if (!array_key_exists('label', $label)) {
@@ -100,7 +104,7 @@ class EcontController extends Controller
 
             if (count($label['label'])) {
                 $price = $label['label']['totalPrice'] ?? 0;
-                if($label['label']['discountAmount']){
+                if ($label['label']['discountAmount']) {
                     $price += abs($label['label']['discountAmount']);
                 }
                 return response()->json(['success' => true, 'price' => priceFormat($price)]);

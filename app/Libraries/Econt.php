@@ -65,8 +65,9 @@ class Econt
             'cityID' => $cityId
         ];
 
-        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
-
+        do{
+            $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
+        }while(!$response->json());
         return $response->json()['offices'];
     }
 
