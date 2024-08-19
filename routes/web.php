@@ -76,7 +76,9 @@ use App\Http\Controllers\Admin\HiddenPageController as AdminHiddenPageController
 use App\Http\Controllers\Admin\ModelYearController as AdminModelYearController;
 use App\Http\Controllers\Admin\StatisticController as AdminStatisticController;
 use App\Http\Controllers\Admin\MessageController as AdminMessageController;
+use App\Http\Controllers\GuarantyController;
 use App\Http\Controllers\PromocodeController;
+use App\Http\Controllers\Admin\GuarantyController as AdminGuarantyController;
 use App\Models\HiddenPage;
 
 /*
@@ -264,6 +266,7 @@ Route::get('/orders/fast/success/{item_id}', [OrderController::class, 'success']
 Route::post('/items/question/{item}', [ItemController::class, 'sendQuestion'])->name('items.send-question');
 
 Route::get('/items-xml', [ItemXmlController::class, 'index']);
+Route::post('/guaranty-store', [GuarantyController::class, 'store'])->name('guaranty.store');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminLoginController::class, 'showLoginForm'])->name('login');
@@ -372,6 +375,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('printOrderDocument/{order}', [AdminOrderController::class, 'printOrderDocument'])->name('print-order');
         Route::resource('brand-model', AdminBrandModelController::class);
         Route::resource('model-year', AdminModelYearController::class);
+        Route::resource('returns', AdminGuarantyController::class);
     });
 
     Route::middleware(['marketing'])->group(function () {
@@ -475,6 +479,8 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/admins/datatable', [AdminUserController::class, 'getDatatable'])->name('admins.datatable');
     Route::post('/customers/datatable', [CustomerController::class, 'getDatatable'])->name('customers.datatable');
     Route::post('/messages/datatable', [AdminMessageController::class, 'getDatatable'])->name('messages.datatable');
+    Route::post('returns/datatable', [AdminGuarantyController::class, 'getDatatable'])->name('returns.datatable');
+
 
 
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');

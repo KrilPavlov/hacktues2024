@@ -325,12 +325,20 @@ class Item extends Model
         return priceFormat($this->price);
     }
 
+    // public function getPercentage()
+    // {
+    //     $category_discount = $this->categories->where('b2b_discount', '>', '0')->max('b2b_discount');
+    //     return Auth::user()->percentage + ($category_discount ?? 0);
+    // }
+
     public function getFinalPriceB2b($convert = false)
     {
         $currency = getCurrency();
-
+        $category_discount = $this->categories->where('b2b_discount', '>', '0')->max('b2b_discount');
+        $discount = Auth::user()->percentage;
+        // $discount = Auth::user()->percentage + ($category_discount ?? 0);
         if (isB2b()) {
-            $discountedB2bPrice = removePercent($this->value, Auth::user()->percentage);
+            $discountedB2bPrice = removePercent($this->value, $discount);
 
             if ($convert) {
                 return priceFormat(convertCurrency($discountedB2bPrice, $currency));
