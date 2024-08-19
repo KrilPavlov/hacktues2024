@@ -98,7 +98,7 @@
 
                 </div>
                 <div class="d-flex align-items-center position-relative">
-                    @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm001.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.returns.index'), 'active' => request()->is('admin/returns*')])
+                    @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/communication/com010.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.returns.index'), 'active' => request()->is('admin/returns*')])
                     Заявки за връщане
                     @endcomponent
                 </div>
