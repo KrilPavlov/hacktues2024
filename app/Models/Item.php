@@ -909,4 +909,9 @@ class Item extends Model
 
         return $warehouseQty - $waitingOrdersQty;
     }
+
+    public function priceForEmag() {
+        $increasedPrice = $this->price * 1.20;
+        return $increasedPrice;
+    }
 }

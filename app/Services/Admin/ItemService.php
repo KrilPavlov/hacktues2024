@@ -18,9 +18,15 @@ use App\Models\Warehouse;
 use Carbon\Carbon;
 use DateTime;
 use Illuminate\Support\Str;
+use App\Services\Admin\EmagService;
 
 class ItemService
 {
+    protected $emagService;
+    public function __construct(EmagService $emagService)
+    {
+        $this->emagService = $emagService;
+    }
 
     public function store(array $data, Item $item)
     {
@@ -83,6 +89,9 @@ class ItemService
         $this->setCompatibleModels($item, $data);
         $this->setVariations($item, $data);
         $item->setQuantityStatus();
+        //$this->emagService->uploadProduct($item);
+        //$this->emagService->readCategory(3950);
+        //$this->emagService->readVat();
         return $item;
     }
     public function update(array $data, Item $item)
@@ -141,6 +150,10 @@ class ItemService
         $this->setVariations($item, $data);
         $this->setCompatibleModels($item, $data);
         $item->setQuantityStatus();
+        //$this->emagService->uploadProduct($item);
+        //$this->emagService->readCategory(3950);
+        //$this->emagService->readVat();
+
         return $item;
     }
 
