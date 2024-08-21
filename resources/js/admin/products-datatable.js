@@ -286,6 +286,13 @@ $(document).ready(function () {
                 $("#product-clone-form").submit();
             });
     });
+    $("#emag-send-mass-btn").click(function (e) {
+        fill_ids(".product-list")
+            .promise()
+            .done(function () {
+                $("#emag-send-form").submit();
+            });
+    });
 
     datatable.on("keyup", ".price-input", function () {
         var route = $(this).data("route");

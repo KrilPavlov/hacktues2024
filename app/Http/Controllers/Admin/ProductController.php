@@ -21,6 +21,7 @@ use App\Models\ItemVariationType;
 use App\Models\Status;
 use App\Models\Type;
 use App\Models\Warehouse;
+use App\Services\Admin\EmagService;
 use App\Services\Admin\ItemService;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
@@ -203,9 +204,12 @@ class ProductController extends Controller
     public function store(StoreItemRequest $request)
     {
         $item = new Item;
-        $this->itemService->store($request->all(), $item);
+        $emag_sync = $this->itemService->store($request->all(), $item);
         $this->storeProductImages($item);
         $this->storeProductB2bImages($item);
+        if (isset($emag_sync['isError']) && $emag_sync['isError'] == true) {
+            return redirect()->back()->with('error', 'EMAG error: ' . $emag_sync['messages'][0]);
+        }
         return redirect()->route('admin.products.index')->with('success',  'Продуктът беше успешно създаден.');
     }
 
@@ -231,6 +235,10 @@ class ProductController extends Controller
                     $this->deleteMediaB2b($image);
                 }
             }
+            if ($product->emag) {
+                $emag = new EmagService();
+                $emag->makeInactive($product);
+            }
             $product->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтри продукта.']);
         }
@@ -241,8 +249,10 @@ class ProductController extends Controller
     {
         $this->storeProductImages($product);
         $this->storeProductB2bImages($product);
-        $this->itemService->update($request->all(), $product);
-        if (isset($request->save_and_close)) {
+        $emag_sync = $this->itemService->update($request->all(), $product);
+        if (isset($emag_sync['isError']) && $emag_sync['isError'] == true) {
+            return redirect()->back()->with('error', 'EMAG error: ' . $emag_sync['messages'][0]);
+        } else if (isset($request->save_and_close)) {
             return redirect()->route('admin.products.index')->with('success',  'Промените бяха запазени.');
         }
         return redirect()->route('admin.products.edit', $product->{$product->getRouteKeyName()})->with('success',  'Промените бяха запазени.');
@@ -261,6 +271,17 @@ class ProductController extends Controller
     {
         $item = Item::withoutGLobalScopes()->find($item);
         $item->price = $request->price;
+        if ($item->emag) {
+            $emag = new EmagService();
+            try {
+                $response = $emag->updateProductPrice($item);
+                if (isset($response) && $response['isError'] == true) {
+                    return response()->json(['success' => false, 'message' => $response['messages'][0]]);
+                }
+            } catch (\Exception $e) {
+                $item->emag = 0;
+            }
+        }
         $item->save();
         return response()->json(['success' => true, 'message' => 'Цената беше редактирана']);
     }
@@ -280,6 +301,19 @@ class ProductController extends Controller
         if (!ItemType::where('item', $item->id)->where('is_filter_only', 0)->get()->isEmpty()) {
             return response()->json(['success' => false, 'message' => 'Продуктът съдържа няколко разновидности. Моля редактирайте ги поотделно.']);
         }
+        if ($item->emag) {
+            $emag = new EmagService();
+
+            try {
+                $response = $emag->updateStock($item);
+                if (isset($response) && $response['isError'] == true) {
+                    return response()->json(['success' => false, 'message' => $response['messages'][0]]);
+                }
+            } catch (\Exception $e) {
+                $item->emag = 0;
+            }
+        }
+
         $item->save();
         $item->setQuantityStatus();
         return response()->json(['success' => true, 'message' => 'Количеството беше редактирано']);

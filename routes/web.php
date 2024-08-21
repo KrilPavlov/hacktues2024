@@ -297,6 +297,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
         Route::put('/products-mass/remove', [AdminProductMassUpdateController::class, 'remove'])->name('products-mass.remove');
         Route::post('/products-mass/clone', [AdminProductMassUpdateController::class, 'clone'])->name('products-mass.clone');
+        Route::post('/products-mass/emag-send', [AdminProductMassUpdateController::class, 'emagSend'])->name('products-mass.emag.send');
         Route::post('/products/create/color', [AdminProductController::class, 'storeColor'])->name('store.color');
         Route::post('/products/media', [DropzoneImageController::class, 'store'])->name('store.dropzone');
         Route::post('/products/b2b/media', [DropzoneImageController::class, 'storeB2b'])->name('store.dropzone_b2b');

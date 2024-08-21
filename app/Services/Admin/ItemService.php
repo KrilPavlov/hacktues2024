@@ -71,11 +71,11 @@ class ItemService
         if (isset($data['edate']) && $data['b2b_promo']) {
             $item->edate = DateTime::createFromFormat('d.m.Y', $data['edate'])->getTimestamp();
         }
-        if(isset($data['new_product'])){
+        if (isset($data['new_product'])) {
             $new = Carbon::now()->addMonth()->timestamp;
             $item->new = $new;
         }
-        if(isset($data['b2b_new_product'])){
+        if (isset($data['b2b_new_product'])) {
             $new = Carbon::now()->addMonth()->timestamp;
             $item->new = $new;
         }
@@ -89,10 +89,13 @@ class ItemService
         $this->setCompatibleModels($item, $data);
         $this->setVariations($item, $data);
         $item->setQuantityStatus();
-        //$this->emagService->uploadProduct($item);
+        $response = [];
+        if ($item->emag && $item->published) {
+            $response = $this->emagService->uploadProduct($item);
+        }
         //$this->emagService->readCategory(3950);
         //$this->emagService->readVat();
-        return $item;
+        return $response;
     }
     public function update(array $data, Item $item)
     {
@@ -150,16 +153,22 @@ class ItemService
         $this->setVariations($item, $data);
         $this->setCompatibleModels($item, $data);
         $item->setQuantityStatus();
-        //$this->emagService->uploadProduct($item);
+        $response = [];
+        $this->emagService->makeInactive($item);
+        if ($item->emag && $item->published) {
+            $response = $this->emagService->updateProduct($item);
+        }else{
+            $this->emagService->makeInactive($item);
+        }
         //$this->emagService->readCategory(3950);
         //$this->emagService->readVat();
 
-        return $item;
+        return $response;
     }
 
     private function generateSlug($name)
     {
-        $slug = 'pr-'.Str::slug($name);
+        $slug = 'pr-' . Str::slug($name);
         $count = Item::where('url', $slug)->count();
         if ($count > 0) {
             $slug = $slug . '-' . $count;
