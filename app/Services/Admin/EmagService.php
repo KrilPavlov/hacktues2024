@@ -14,9 +14,9 @@ class EmagService
     public function __construct()
     {
         $this->client = new Client();
-        $this->baseUrl = 'https://marketplace-api.emag.bg/api-3';
-        $username = 'contact@maxauto24.com';
-        $password = '1S5Ocbx';
+        $this->baseUrl = config('emag.baseUrl');
+        $username = config('emag.username');
+        $password = config('emag.password');
         $this->hash = base64_encode($username . ':' . $password);
     }
 
