@@ -227,7 +227,7 @@ if (document.getElementById('product-listing')) {
                         } else {
                             this.$toastr.Add({
                                 name: "add_to_cart_faild",
-                                title: "Този продукт не може да бъде добавен в количката, защото няма зададено тегло.",
+                                title: res.data.message,
                                 msg: "",
                                 position: "toast-top-center",
                                 type: "error",
@@ -238,7 +238,7 @@ if (document.getElementById('product-listing')) {
                         console.log(err);
                     });
             },
-            fireModal: function (route, itemName) {
+            fireModal: function (route, itemName, qtyCheckRoute) {
                 Swal.fire({
                     title: `Изберете количество за продукт: ${itemName}`,
                     input: "number",
@@ -256,6 +256,13 @@ if (document.getElementById('product-listing')) {
                             Swal.showValidationMessage("Моля въведете валидно количество.");
                             return false;
                         }
+                        // Validate b2b quantity
+                        let qty = this.getItemB2bQuantity(qtyCheckRoute);
+                        if (quantity > qty) {
+                            Swal.showValidationMessage("Недостатъчно количество.");
+                            return false;
+                        }
+
                         return quantity;
                     }
                 }).then((result) => {
@@ -263,6 +270,10 @@ if (document.getElementById('product-listing')) {
                         this.addToCart(route, result.value);
                     }
                 })
+            },
+            getItemB2bQuantity: function(qtyCheckRoute) {
+                // TODO make axios request to get the getQty() of the product
+                return 0;
             }
         }
     })
