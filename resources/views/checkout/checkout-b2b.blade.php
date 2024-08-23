@@ -309,7 +309,7 @@
                             </div>
                             @endif
                             <div class="disc">
-                                <p>{{ Auth::user()->percentage }}% Отстъпка:</p>
+                                Отстъпка:</p>
                                 <span>@{{ save_total }} лв.</span>
                             </div>
                             <span class="border-line"></span>
