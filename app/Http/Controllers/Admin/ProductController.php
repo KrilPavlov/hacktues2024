@@ -76,7 +76,7 @@ class ProductController extends Controller
             ->when($request->wrongUrl === 'true', function ($query) {
                 return $query->whereRaw('url NOT REGEXP "^pr-"');
             })
-            ->orderBy('id', 'desc');
+            ->orderBy('updated_at', 'desc');
 
         return DataTables::of($items)
             ->setRowId(function ($item) {

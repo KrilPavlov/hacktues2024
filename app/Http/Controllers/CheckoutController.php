@@ -92,6 +92,9 @@ class CheckoutController extends Controller
 
     public function store(StoreCheckoutRequest $request)
     {
+        if(!Cart::content()->count()){
+            return redirect('/checkout');
+        }
         $number = $this->generateOrderNumber();
         $date = time();
 

@@ -14,8 +14,6 @@ class Item extends Model
 {
     use HasFactory;
 
-    public $timestamps = false;
-
     /**
      * The "booted" method of the model.
      *
