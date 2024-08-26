@@ -493,3 +493,6 @@ Route::name('data.')->prefix('data')->group(function () {
     // Route::post('/econt/offices', [EcontController::class, 'offices'])->name('econt.offices');
     // Route::post('/econt/delivery', [EcontController::class, 'calculateDelivery'])->name('econt.delivery');
 });
+
+//API Routes
+require __DIR__.'/api.php';

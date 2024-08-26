@@ -251,13 +251,18 @@ if (document.getElementById('product-listing')) {
                     showCancelButton: true,
                     confirmButtonText: "Добави в количката",
                     cancelButtonText: "Отказ",
-                    preConfirm: (quantity) => {
+                    preConfirm: async (quantity) => {
                         if (quantity <= 0) {
                             Swal.showValidationMessage("Моля въведете валидно количество.");
                             return false;
                         }
                         // Validate b2b quantity
-                        let qty = this.getItemB2bQuantity(qtyCheckRoute);
+
+                        let qty = await this.getItemB2bQuantity(qtyCheckRoute);
+
+                        //console.log(qty);
+
+                         //console.log(qty)
                         if (quantity > qty) {
                             Swal.showValidationMessage("Недостатъчно количество.");
                             return false;
@@ -272,8 +277,18 @@ if (document.getElementById('product-listing')) {
                 })
             },
             getItemB2bQuantity: function(qtyCheckRoute) {
-                // TODO make axios request to get the getQty() of the product
-                return 0;
+                console.log(qtyCheckRoute);
+                return new Promise((resolve, reject) => {
+                    axios.post(qtyCheckRoute, {})
+                        .then(function (response) {
+                            //console.log(response.data);
+                            resolve(response.data);
+                        })
+                        .catch(function (error) {
+                            console.log(error);
+                            reject(error);
+                        });
+                });
             }
         }
     })
