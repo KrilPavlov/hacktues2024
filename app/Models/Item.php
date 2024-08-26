@@ -329,15 +329,39 @@ class Item extends Model
     //     return Auth::user()->percentage + ($category_discount ?? 0);
     // }
 
+
+    // Get the highest category discount for this product in B2b
+    public function getB2bCategoriesDiscount()
+    {
+        return $this->categories()->where('b2b_discount', '>', 0)->max('b2b_discount');
+    }
+
+    public function getB2bBrandDiscount()
+    {
+        if($this->brand && $this->brand->b2b_discount){
+            return $this->brand->b2b_discount;
+        }
+        return 0;
+    }
+
+    public function getB2bAdditionalDiscount(){
+        $category_discount = $this->getB2bCategoriesDiscount();
+        $brand_discount = $this->getB2bBrandDiscount();
+
+        return $category_discount > $brand_discount ? $category_discount : $brand_discount;
+    }
+
     public function getFinalPriceB2b($convert = false)
     {
         $currency = getCurrency();
-        $category_discount = $this->categories->where('b2b_discount', '>', '0')->max('b2b_discount');
         $discount = Auth::user()->percentage;
         // $discount = Auth::user()->percentage + ($category_discount ?? 0);
         if (isB2b()) {
             $discountedB2bPrice = removePercent($this->value, $discount);
-
+            $additional_discount = $this->getB2bAdditionalDiscount();
+            if ($additional_discount) {
+                $discountedB2bPrice = removePercent($discountedB2bPrice, $additional_discount);
+            }
             if ($convert) {
                 return priceFormat(convertCurrency($discountedB2bPrice, $currency));
             }
@@ -502,14 +526,15 @@ class Item extends Model
         return $this->categories->implode('name', ', ');
     }
 
-    public function getSimilarProducts(){
+    public function getSimilarProducts()
+    {
         $categories_id =  $this->categories->pluck('id');
-        return Item::whereHas('categories', function($query) use ($categories_id) {
+        return Item::whereHas('categories', function ($query) use ($categories_id) {
             $query->whereIn('id', $categories_id);
         })->where('id', '!=', $this->id)
-        ->inRandomOrder()
-        ->take(15)
-        ->get();
+            ->inRandomOrder()
+            ->take(15)
+            ->get();
     }
 
     public function getColors()

@@ -32,7 +32,9 @@
                 </svg>
             </a>
             <span id="p1" class="actual d-none">{{ $item->getFinalPriceB2b(true) }} {!! getCurrencySymbol() !!}</span>
-            <span id="p3" class="discount d-none">Отстъпка: <strong>{{ Auth::user()->percentage }}%</strong><br>Спестявате: <strong>{{ $item->getDifferenceB2b(true) }} {!! getCurrencySymbol() !!}</strong></span>
+            <span id="p3" class="discount d-none">Отстъпка: <strong>{{ Auth::user()->percentage }}%</strong><br>
+            @if($item->getB2bAdditionalDiscount())Доп. отстъпка: <strong>{{ $item->getB2bAdditionalDiscount() }}% </strong><br> @endif
+            Спестявате: <strong>{{ $item->getDifferenceB2b(true) }} {!! getCurrencySymbol() !!}</strong></span>
         @else
             <meta itemprop="price" content="{{ $item->getFinalValue(true) }}" />
             <span id="p1" class="actual">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol() !!}</span>
