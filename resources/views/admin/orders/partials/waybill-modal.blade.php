@@ -163,7 +163,7 @@
                         <div class="form-group col">
                             <div class="mb-10">
                                 <label for="content" class="form-label">Съдържание &ast;</label>
-                                <input type="text" id="content" class="form-control" name="waybill_content" value="Поръчка: {{$order->number}}">
+                                <input type="text" id="content" class="form-control" name="waybill_content" value="{{$order->number}}">
                             </div>
                         </div>
                         <div class="form-group col">
