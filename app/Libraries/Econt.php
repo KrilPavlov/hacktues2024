@@ -47,10 +47,10 @@ class Econt
         ];
 
         $response = null;
-        do{
+        do {
             $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
-        }while(!isset($response->json()['offices']));
-        
+        } while (!isset($response->json()['offices']));
+
 
         // array_values is used to reset the keys of the array
         return array_values(Arr::where($response->json()['offices'], function ($value, $key) use ($id) {
@@ -65,9 +65,9 @@ class Econt
             'cityID' => $cityId
         ];
 
-        do{
+        do {
             $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
-        }while(!$response->json());
+        } while (!$response->json());
         return $response->json()['offices'];
     }
 
@@ -116,7 +116,7 @@ class Econt
                     'payAfterAccept' => 1,
                     'declaredValueAmount' => $amount,
                     'declaredValueCurrency' => 'BGN',
-                    'cdPayOptionsTemplate' => "CD98269"
+                    'cdPayOptionsTemplate' => "CD206040"
                 ],
             ],
             'mode' => 'calculate'
@@ -165,7 +165,7 @@ class Econt
                     'payAfterAccept' => 1,
                     'declaredValueAmount' => $amount,
                     'declaredValueCurrency' => 'BGN',
-                    'cdPayOptionsTemplate' => "CD98269"
+                    'cdPayOptionsTemplate' => "CD206040"
                 ],
             ],
             'mode' => 'calculate'
@@ -225,7 +225,7 @@ class Econt
                     'smsNotification' => true,
                     'declaredValueAmount' => $declared,
                     'declaredValueCurrency' => 'BGN',
-                    'cdPayOptionsTemplate' => "CD98269"
+                    'cdPayOptionsTemplate' => "CD206040"
                 ],
                 'payment' => [
                     'side' => 'SENDER',
@@ -243,11 +243,10 @@ class Econt
         } else {
             $data['label']['juridicalEntity'] = false;
         }
-        if($delivery_payer == "SENDER"){
+        if ($delivery_payer == "SENDER") {
             $data['label']['paymentSenderMethod'] = "credit";
             $data['label']['method'] = 'ДГ0068';
-        }
-        else{
+        } else {
             $data['label']['paymentReceiverMethod'] = "cash";
         }
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
@@ -285,9 +284,19 @@ class Econt
                     'smsNotification' => true,
                     'declaredValueAmount' => $declared,
                     'declaredValueCurrency' => 'BGN',
-                    'cdPayOptionsTemplate' => "CD98269"
+                    'cdPayOptionsTemplate' => "CD206040"
                 ],
-                'payAfterAccept' => 1
+                'payAfterAccept' => 1,
+                'packingListType' => 'digital',
+                'packingList' => [
+                    [
+                        'inventoryNum' => $description,
+                        'description' => 'Автоаксесоари',
+                        'weight' => (float) $weight,
+                        'count' => 1,
+                        'price' => $amount
+                    ]
+                ]
             ],
             'mode' => $mode
         ];
@@ -299,23 +308,21 @@ class Econt
         } else {
             $data['label']['juridicalEntity'] = false;
         }
-        if($delivery_payer == "SENDER"){
+        if ($delivery_payer == "SENDER") {
             $data['label']['paymentSenderMethod'] = "credit";
             $data['label']['method'] = 'ДГ0068';
-        }
-        else{
+        } else {
             $data['label']['paymentReceiverMethod'] = "cash";
         }
-
-
-        do{
+        do {
             $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
-        }while(!$response->json());
+        } while (!$response->json());
 
         return $response->json();
     }
 
-    public function getTracking($tracking_number){
+    public function getTracking($tracking_number)
+    {
         $data['shipmentNumbers'] = ["$tracking_number"];
         $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/ShipmentService.getShipmentStatuses.json', $data);
         return $response->json();
