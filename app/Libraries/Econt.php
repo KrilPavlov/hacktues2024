@@ -233,6 +233,16 @@ class Econt
                     'key_word' => 'ДГ0068',
                 ],
                 'payAfterAccept' => 1,
+                'packingListType' => 'digital',
+                'packingList' => [
+                    [
+                        'inventoryNum' => $description,
+                        'description' => 'Автоаксесоари',
+                        'weight' => (float) $weight,
+                        'count' => 1,
+                        'price' => $amount
+                    ]
+                ]
             ],
             'mode' => $mode
         ];
