@@ -330,7 +330,7 @@
 }
 </script>
 
-{{--    @include('partials.header')--}}
+    @include('partials.header')
 
 
     @yield('content')
