@@ -4,6 +4,7 @@
     <!-- Header css -->
     <link rel="stylesheet" href="{{ asset('css/category.css') }}">
     <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
+
     <main class="cookie">
         <section class="headline">
             <div class="breadcrumbs">

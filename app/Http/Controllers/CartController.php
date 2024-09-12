@@ -89,36 +89,51 @@ class CartController extends Controller
 
     public function add(Request $request, Item $item)
     {
-        /*if(!$item->delivery || $item->delivery == 0){
-            return ['success' => false];
+        try {
+            $quantity = 1;
+            if ($request->quantity) {
+                $quantity = $request->quantity;
+            }
 
-        }*/
-        $itemTypes = DB::table('items_types')->whereIn('id', $request->type)->get();
-        $itemColor = DB::table('items_types')->where('id', $request->color)->first();
+            if (isB2b()) {
+                if (!$item->canOrder() || $quantity > $item->getQty()) {
+                    return response()->json(['success' => false, 'message' => 'Недостатъчно количество']);
+                }
+            }
 
-        $typesSum = $itemTypes->sum('price');
-        if (isB2b()) {
-            $price = $item->getFinalPriceB2b() + $typesSum;
-        } else {
-            $price = $item->getFinalPrice() + $typesSum;
-        }
-        $price = priceFormat($price);
+            $itemTypes = DB::table('items_types')->whereIn('id', $request->type)->get();
+            $itemColor = DB::table('items_types')->where('id', $request->color)->first();
 
-        $quantity = 1;
-        if ($request->quantity) {
-            $quantity = $request->quantity;
-        }
+            $typesSum = $itemTypes->sum('price');
+            if (isB2b()) {
+                $price = $item->getFinalPriceB2b() + $typesSum;
+            } else {
+                $price = $item->getFinalPrice() + $typesSum;
+            }
+            $price = priceFormat($price);
 
-        if ($item->delivery) {
-            $delivery = $item->delivery;
-        } else {
-            $delivery = 0;
-        }
+            if ($item->delivery) {
+                $delivery = $item->delivery;
+            } else {
+                $delivery = 0;
+            }
 
-        if (isB2b()) {
-            $cart = $this->getB2bCart();
+            if (isB2b()) {
+                $cart = $this->getB2bCart();
 
-            $cart->add($item->id, $item->name, $quantity, $price, $delivery, [
+                $cart->add($item->id, $item->name, $quantity, $price, $delivery, [
+                    'image' => $item->getImagePath('Small'),
+                    'weight' => $delivery,
+                    'types' => $itemTypes,
+                    'color' => $itemColor,
+                    'original_price' => $item->value,
+                    'code' => $item->code
+                ]);
+
+                return $this->b2bCartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
+            }
+
+            Cart::add($item->id, $item->name, $quantity, $price, $delivery, [
                 'image' => $item->getImagePath('Small'),
                 'weight' => $delivery,
                 'types' => $itemTypes,
@@ -127,19 +142,10 @@ class CartController extends Controller
                 'code' => $item->code
             ]);
 
-            return $this->b2bCartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
+            return $this->cartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Продуктът не може да бъде добавен в количката']);
         }
-
-        Cart::add($item->id, $item->name, $quantity, $price, $delivery, [
-            'image' => $item->getImagePath('Small'),
-            'weight' => $delivery,
-            'types' => $itemTypes,
-            'color' => $itemColor,
-            'original_price' => $item->value,
-            'code' => $item->code
-        ]);
-
-        return $this->cartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
     }
 
     public function remove(Request $request)
