@@ -332,6 +332,7 @@
 
     @include('partials.header')
 
+
     @yield('content')
 
     <div class="lang-popup">

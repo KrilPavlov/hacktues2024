@@ -199,12 +199,12 @@ if (document.getElementById('product-listing')) {
             color: null
         },
         methods: {
-            addToCart: function (route) {
+            addToCart: function (route, quantity) {
                 axios
                     .post(route, {
                         type: this.types,
                         color: this.color,
-                        quantity: this.quantity,
+                        quantity: quantity,
                     })
                     .then((res) => {
                         if (res.data.success) {
@@ -222,15 +222,12 @@ if (document.getElementById('product-listing')) {
                                 title: "Добавихте към количката продукт:",
                                 text: res.data.addedProductName,
                                 icon: "success",
-                                showCancelButton: true,
-                                confirmButtonText:
-                                    '<a href="/porachvane" style="color: white !important;">Към количката</a>',
-                                cancelButtonText: "Пазарувай още",
+                                showCancelButton: false,
                             });
                         } else {
                             this.$toastr.Add({
                                 name: "add_to_cart_faild",
-                                title: "Този продукт не може да бъде добавен в количката, защото няма зададено тегло.",
+                                title: res.data.message,
                                 msg: "",
                                 position: "toast-top-center",
                                 type: "error",
@@ -240,6 +237,58 @@ if (document.getElementById('product-listing')) {
                     .catch((err) => {
                         console.log(err);
                     });
+            },
+            fireModal: function (route, itemName, qtyCheckRoute) {
+                Swal.fire({
+                    title: `Изберете количество за продукт: ${itemName}`,
+                    input: "number",
+                    inputValue: 1,
+                    inputPlaceholder: "Количество",
+                    inputAttributes: {
+                        style: 'margin:1em 2em 3px !important;'
+                    },
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "Добави в количката",
+                    cancelButtonText: "Отказ",
+                    preConfirm: async (quantity) => {
+                        if (quantity <= 0) {
+                            Swal.showValidationMessage("Моля въведете валидно количество.");
+                            return false;
+                        }
+                        // Validate b2b quantity
+
+                        let qty = await this.getItemB2bQuantity(qtyCheckRoute);
+
+                        //console.log(qty);
+
+                         //console.log(qty)
+                        if (quantity > qty) {
+                            Swal.showValidationMessage("Недостатъчно количество.");
+                            return false;
+                        }
+
+                        return quantity;
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed && result.value) {
+                        this.addToCart(route, result.value);
+                    }
+                })
+            },
+            getItemB2bQuantity: function(qtyCheckRoute) {
+                console.log(qtyCheckRoute);
+                return new Promise((resolve, reject) => {
+                    axios.post(qtyCheckRoute, {})
+                        .then(function (response) {
+                            //console.log(response.data);
+                            resolve(response.data);
+                        })
+                        .catch(function (error) {
+                            console.log(error);
+                            reject(error);
+                        });
+                });
             }
         }
     })
