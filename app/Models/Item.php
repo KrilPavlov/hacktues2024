@@ -328,7 +328,7 @@ class Item extends Model
     private function getProductPromoPrice()
     {
         $brand_discount = $this->price;
-        $brand = Brand::find($this->manufacturer);
+        $brand = $this->manufacturer ? Brand::find($this->manufacturer) : null;
         if ($brand && $brand->discount) {
             $brand_discount = removePercent($this->price, $brand->discount);
         }
