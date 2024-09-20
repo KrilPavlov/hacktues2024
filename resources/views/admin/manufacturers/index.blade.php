@@ -83,7 +83,7 @@
                                 <div class="modal-dialog">
                                     <div class="modal-content">
                                         <div class="modal-header">
-                                            <h5 class="modal-title">Добави отстъпка</h5>
+                                            <h5 class="modal-title">Добави отстъпка в %</h5>
 
                                             <!--begin::Close-->
                                             <div class="btn btn-icon btn-sm btn-active-light-primary ms-2"
