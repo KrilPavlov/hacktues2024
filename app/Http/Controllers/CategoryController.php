@@ -127,7 +127,7 @@ class CategoryController extends Controller
             $sortOptions[6] = 'Намалени продукти';
         }
 
-        $sort = Cookie::get('order') ?? 0;
+        $sort = Cookie::get('order') ?? 5;
 
         // Filter data
         $filterManufacturers = $this->itemService->getFilterManufacturers();

@@ -124,8 +124,9 @@ class Item extends Model
             case 4:
                 return $query->addSelect('items.*')->selectRaw('coalesce(promo, items.price) as total')->orderBy('total', 'desc')->orderBy('status');
                 break;
+            case 0:
             case 5:
-                return $query->orderBy('name')->orderBy('status');
+                return $query->orderBy('id', 'desc')->orderBy('status');
                 break;
             default:
                 return $query;
@@ -278,12 +279,13 @@ class Item extends Model
     public function getPromoPercent()
     {
         $promoPercent = round(100 - (($this->promo / $this->price) * 100));
-        if($this->brand && $this->brand->discount){
-            $promoPercent = $promoPercent > $this->brand->discount ? $promoPercent : $this->brand->discount;
+        $brand = $this->manufacturer ? Brand::find($this->manufacturer) : null;
+        if ($brand && $brand->discount) {
+            $promoPercent = $promoPercent > $brand->discount ? $promoPercent : $brand->discount;
         }
 
         if (Auth::check() && Auth::user()->discount > 0) {
-            if ($this->hasProductPromo() || ($this->brand && $this->brand->discount)) {
+            if ($this->hasProductPromo() || ($brand && $brand->discount)) {
                 // compare the promos
                 if ($promoPercent > Auth::user()->discount) {
                     return $promoPercent;
@@ -323,12 +325,14 @@ class Item extends Model
         return priceFormat($this->price);
     }
 
-    private function getProductPromoPrice(){
+    private function getProductPromoPrice()
+    {
         $brand_discount = $this->price;
-        if($this->brand && $this->brand->discount){
-            $brand_discount = removePercent($this->price, $this->brand->discount);
+        $brand = $this->manufacturer ? Brand::find($this->manufacturer) : null;
+        if ($brand && $brand->discount) {
+            $brand_discount = removePercent($this->price, $brand->discount);
         }
-        if ($this->promo < $brand_discount){
+        if ($this->promo < $brand_discount) {
             return $this->promo;
         }
         return $brand_discount;
@@ -349,13 +353,14 @@ class Item extends Model
 
     public function getB2bBrandDiscount()
     {
-        if($this->brand && $this->brand->b2b_discount){
+        if ($this->brand && $this->brand->b2b_discount) {
             return $this->brand->b2b_discount;
         }
         return 0;
     }
 
-    public function getB2bAdditionalDiscount(){
+    public function getB2bAdditionalDiscount()
+    {
         $category_discount = $this->getB2bCategoriesDiscount();
         $brand_discount = $this->getB2bBrandDiscount();
 
