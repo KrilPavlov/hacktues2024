@@ -181,4 +181,16 @@ class ManufacturerController extends Controller
         $seo->seod = $data->seo_description;
         $seo->save();
     }
+
+    public function addPromocode(Request $request)
+    {
+        if($request->has('promo_value')){
+            foreach($request->categories as $brand_id){
+                $brand = Brand::find($brand_id);
+                $brand->discount = $request->promo_value;
+                $brand->save();
+            }
+            return redirect()->back()->with('success', 'Успешно добавихте намаление');
+        }
+    }
 }

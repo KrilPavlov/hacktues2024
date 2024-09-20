@@ -278,17 +278,17 @@ class Item extends Model
     public function getPromoPercent()
     {
         $promoPercent = round(100 - (($this->promo / $this->price) * 100));
+        if($this->brand && $this->brand->discount){
+            $promoPercent = $promoPercent > $this->brand->discount ? $promoPercent : $this->brand->discount;
+        }
 
         if (Auth::check() && Auth::user()->discount > 0) {
-            if ($this->hasProductPromo()) {
+            if ($this->hasProductPromo() || ($this->brand && $this->brand->discount)) {
                 // compare the promos
                 if ($promoPercent > Auth::user()->discount) {
                     return $promoPercent;
-                } else {
-                    return Auth::user()->discount;
                 }
             }
-
             return Auth::user()->discount;
         }
 
@@ -318,9 +318,20 @@ class Item extends Model
         }
 
         if ($this->hasProductPromo()) {
-            return priceFormat($this->promo);
+            return priceFormat($this->getProductPromoPrice());
         }
         return priceFormat($this->price);
+    }
+
+    private function getProductPromoPrice(){
+        $brand_discount = $this->price;
+        if($this->brand && $this->brand->discount){
+            $brand_discount = removePercent($this->price, $this->brand->discount);
+        }
+        if ($this->promo < $brand_discount){
+            return $this->promo;
+        }
+        return $brand_discount;
     }
 
     // public function getPercentage()

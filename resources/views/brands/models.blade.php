@@ -8,10 +8,6 @@
 @endif
 @section('description', 'Открийте търсените автомобилни аксесоари за '.$brand->name.' в 【MaxAuto24】 Поръчайте на ✆ 0895 536 988 с ✈ доставка до 48 часа.')
 
-@section('meta_robots')
-    <meta name="robots" content="index, follow" />
-@endsection
-
 @section('content')
 <!-- Custom css  -->
 <link rel="stylesheet" href="{{ asset('css/headline.css') }}">
