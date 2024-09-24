@@ -140,7 +140,7 @@ class ManufacturerController extends Controller
                 return $manufacturer->getBrandType()->name;
             })
             ->addColumn('discount', function ($manufacturer) {
-                return $manufacturer->discount . ' %';
+                return ($manufacturer->discount ? $manufacturer->discount : 0) . ' %';
             })
             ->addColumn('action', function ($manufacturer) {
                 $editRoute = route('admin.manufacturers.edit', $manufacturer->url);
