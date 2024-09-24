@@ -122,6 +122,7 @@
                             <th>#</th>
                             <th>Наименование</th>
                             <th>Тип</th>
+                            <th>Отстъпка</th>
                             <th>Действия</th>
                         </tr>
                     </thead>
@@ -226,6 +227,11 @@
                         },
                         {
                             "data": "type",
+                            "width": "25%",
+                            "text-align": "center",
+                        },
+                        {
+                            "data": "discount",
                             "width": "25%",
                             "text-align": "center",
                         },

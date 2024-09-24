@@ -139,6 +139,9 @@ class ManufacturerController extends Controller
             ->addColumn('type', function ($manufacturer) {
                 return $manufacturer->getBrandType()->name;
             })
+            ->addColumn('discount', function ($manufacturer) {
+                return $manufacturer->discount . ' %';
+            })
             ->addColumn('action', function ($manufacturer) {
                 $editRoute = route('admin.manufacturers.edit', $manufacturer->url);
                 $deleteRoute = route('admin.manufacturers.destroy', $manufacturer->url);
