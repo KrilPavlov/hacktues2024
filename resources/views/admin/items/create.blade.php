@@ -575,20 +575,6 @@
                                     <div class="form-group">
                                         <div data-repeater-list="kt_ecommerce_add_product_color" class="d-flex flex-column gap-3">
                                             <div data-repeater-item="color" class="form-group d-flex flex-wrap gap-5">
-                                                <!--begin::Select2-->
-                                                {{-- <div class="w-80 w-md-120px" style="width: 200px;">
-                                            <select class="form-select" name="color_id[]" data-control="select2" data-placeholder="Изберете цвят" data-kt-ecommerce-catalog-add-product="product_option">
-                                                <option></option>
-                                                @foreach(App\Models\ItemVariationType::where('type', 'color')->get() as $color)
-                                                <option value="{{$color->id}}">{{$color->name}}</option>
-                                                @endforeach
-                                                </select>
-                                            </div>
-                                            <input type="number" step='1' class="form-control mw-100 w-150px" name="color_quantity[]" placeholder="Количество" />
-                                            <input type="number" step='0.01' class="form-control mw-100 w-150px" name="color_price[]" placeholder="Оскъпяване (лв.)" />
-                                            <input type="color" id="favcolor" name="color_code[]"><br><br>
-                                            --}}
-
                                         </div>
                                     </div>
                                 </div>
