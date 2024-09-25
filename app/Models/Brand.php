@@ -26,6 +26,10 @@ class Brand extends Model
         return $this->hasMany(Item::class, 'manufacturer');
     }
 
+    public function userDiscount(){
+        return $this->belongsToMany(User::class, 'brand_user_discount')->withPivot('discount');;
+    }
+
     // Helper functions
     public function getTextCutted()
     {
@@ -39,4 +43,6 @@ class Brand extends Model
     public function getImagePath(){
         return asset('Images/Brands/'.$this->image);
     }
+
+    
 }

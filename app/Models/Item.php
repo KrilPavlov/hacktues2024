@@ -244,6 +244,15 @@ class Item extends Model
             return true;
         }
 
+        if ($this->manufacturer) {
+            $brand = Brand::find($this->manufacturer);
+            if ($brand && $brand->discount) {
+                return true;
+            }
+            if (Auth::check() && Auth::user()->hasDiscountToSpecificManufacturer($this->manufacturer) > 0) {
+                return true;
+            }
+        }
         return $this->hasProductPromo();
     }
 
@@ -278,28 +287,35 @@ class Item extends Model
 
     public function getPromoPercent()
     {
-        $promoPercent = round(100 - (($this->promo / $this->price) * 100));
+        $promoPercent = 0;
+
+        // Check if this product has brand discount
         $brand = $this->manufacturer ? Brand::find($this->manufacturer) : null;
         if ($brand && $brand->discount) {
-            $promoPercent = $promoPercent > $brand->discount ? $promoPercent : $brand->discount;
+            $promoPercent = $brand->discount;
         }
 
+        //Check if user has brand discount
+        if (Auth::check() && $brand && Auth::user()->hasDiscountToSpecificManufacturer($this->manufacturer)) {
+            $user_brand_discount = Auth::user()->hasDiscountToSpecificManufacturer($this->manufacturer);
+            $promoPercent = ($promoPercent > $user_brand_discount) ? $promoPercent : $user_brand_discount;
+        }
+
+        //Check if user has all products discount
         if (Auth::check() && Auth::user()->discount > 0) {
             if ($this->hasProductPromo() || ($brand && $brand->discount)) {
                 // compare the promos
-                if ($promoPercent > Auth::user()->discount) {
-                    return $promoPercent;
-                }
+                $promoPercent = $promoPercent > Auth::user()->discount ? $promoPercent : Auth::user()->discount;
             }
-            return Auth::user()->discount;
         }
-
-        return $promoPercent;
+        // Check if product has own discount
+        return $this->getProductPromoPercent() > $promoPercent ? $this->getProductPromoPercent() : $promoPercent;
     }
 
     private function getProductPromoPercent()
     {
-        return round(100 - (($this->promo / $this->price) * 100));
+        return $this->promo ? round(100 - (($this->promo / $this->price) * 100)) : 0;
+
     }
 
     public function getDifferenceB2b($convert = false)
@@ -309,28 +325,42 @@ class Item extends Model
 
     public function getFinalPrice()
     {
-        if (Auth::check() && Auth::user()->discount > 0) {
-            $priceWithUserDiscount = removePercent($this->price, Auth::user()->discount);
+        // if (Auth::check() && Auth::user()->discount > 0) {
+        //     $priceWithUserDiscount = removePercent($this->price, Auth::user()->discount);
 
-            if ($this->hasProductPromo() && $this->promo < $priceWithUserDiscount) {
-                return priceFormat($this->promo);
-            }
+        //     if ($this->hasProductPromo() && $this->promo < $priceWithUserDiscount) {
+        //         return priceFormat($this->promo);
+        //     }
 
-            return priceFormat($priceWithUserDiscount);
+        //     return priceFormat($priceWithUserDiscount);
+        // }
+
+        // if ($this->hasPromo()) {
+        //     return priceFormat($this->getProductPromoPrice());
+        // }
+        // return priceFormat($this->price);
+        $discounted_price = removePercent($this->price, $this->getPromoPercent());
+        if ($this->promo) {
+            return $this->promo < $discounted_price ? $this->promo : $discounted_price;
         }
-
-        if ($this->hasProductPromo()) {
-            return priceFormat($this->getProductPromoPrice());
-        }
-        return priceFormat($this->price);
+        return $discounted_price;
     }
 
     private function getProductPromoPrice()
     {
         $brand_discount = $this->price;
         $brand = $this->manufacturer ? Brand::find($this->manufacturer) : null;
+
+        // Check if this product manufacturer has discount
         if ($brand && $brand->discount) {
             $brand_discount = removePercent($this->price, $brand->discount);
+        }
+
+        // Check if logged user has brand(manufacturer discount) of this product
+        if (Auth::check() && $this->manufacturer) {
+            $user_brand_discount = Auth::user()->hasDiscountToSpecificManufacturer($this->manufacturer);
+            $user_brand_discount = removePercent($this->price, $user_brand_discount);
+            $brand_discount = $user_brand_discount < $brand_discount ? $user_brand_discount : $brand_discount;
         }
         if ($this->promo < $brand_discount) {
             return $this->promo;

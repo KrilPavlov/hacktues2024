@@ -93,9 +93,23 @@ class CustomerController extends Controller
         if ($customer) {
             $customer->discount = $request->percentage;
             $customer->save();
+            
+            $customer->brandDiscount()->detach();
+            if ($request->filled('brands')) {
+                $brands = $request->brands;
+                $this->attachBrandDiscount($brands, $customer);
+            }
             return redirect()->route('admin.customers.index')->with('success', 'Промените бяха запазени.');
         }
         return redirect()->route('admin.customers.index')->with('error', 'Потребителят не е открит!');
+    }
+    private function attachBrandDiscount($brands, $customer)
+    {
+        foreach ($brands as $brand) {
+            if (isset($brand['brand_id']) && isset($brand['discount'])) {
+                $customer->brandDiscount()->attach($brand['brand_id'], ['discount' => $brand['discount']]);
+            }
+        }
     }
 
     public function destroy(User $customer)
