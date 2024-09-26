@@ -266,7 +266,7 @@ class Item extends Model
                         return true;
                     }
                 } elseif (!filled($this->fdate) && filled($this->tdate)) {
-                    if ($now <= $this->fdate) {
+                    if ($now <= $this->tdate) {
                         return true;
                     }
                 } elseif ($now >= $this->fdate && $now <= $this->tdate) {
@@ -314,8 +314,10 @@ class Item extends Model
 
     private function getProductPromoPercent()
     {
-        return $this->promo ? round(100 - (($this->promo / $this->price) * 100)) : 0;
-
+        if($this->hasProductPromo()){
+            return $this->promo ? round(100 - (($this->promo / $this->price) * 100)) : 0;
+        }
+        return 0;
     }
 
     public function getDifferenceB2b($convert = false)
@@ -339,11 +341,8 @@ class Item extends Model
         //     return priceFormat($this->getProductPromoPrice());
         // }
         // return priceFormat($this->price);
-        $discounted_price = removePercent($this->price, $this->getPromoPercent());
-        if ($this->promo) {
-            return $this->promo < $discounted_price ? $this->promo : $discounted_price;
-        }
-        return $discounted_price;
+        return removePercent($this->price, $this->getPromoPercent());
+        
     }
 
     private function getProductPromoPrice()
