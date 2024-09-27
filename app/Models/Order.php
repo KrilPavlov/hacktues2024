@@ -150,7 +150,7 @@ class Order extends Model
         }
         $price -= $this->getPromoCodeValue();
         $price -= $this->getAdminDiscount();
-        $this->amount = floatval(number_format($price, 2));
+        $this->amount = floatval($price);
         $this->save();
     }
 
