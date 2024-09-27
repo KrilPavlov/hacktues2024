@@ -144,4 +144,8 @@ class User extends Authenticatable
         }
         return 0;
     }
+
+    public function isAdmin(){
+        return $this->admin;
+    }
 }
