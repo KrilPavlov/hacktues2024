@@ -158,8 +158,7 @@ class CheckoutController extends Controller
         $order->save();
 
         if (isset($request->promocode)) {
-            $code = Discount::where('code', $request->promocode)->exists() 
-            ? Discount::where('code', $request->promocode)->first() : null;
+            $code = Discount::where('code', $request->promocode)->first();
             if ($code && $code->canUse()) {
                 $order->code = $code->id;
                 $order->save();
@@ -243,7 +242,7 @@ class CheckoutController extends Controller
         }
 
         DB::commit();
-        $order->updateAmount();
+        $order->updateAmount($order->amount);
 
         // generate pdfs
         $order->generatePdf($deliveryPrice);
