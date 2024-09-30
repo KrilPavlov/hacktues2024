@@ -341,6 +341,9 @@ class Item extends Model
         //     return priceFormat($this->getProductPromoPrice());
         // }
         // return priceFormat($this->price);
+        if($this->hasProductPromo() && $this->getPromoPercent() == $this->getProductPromoPercent()){
+            return $this->promo;
+        }
         return removePercent($this->price, $this->getPromoPercent());
         
     }
