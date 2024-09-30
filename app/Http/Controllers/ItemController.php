@@ -72,7 +72,7 @@ class ItemController extends Controller
             5 => 'Нови продукти',
             6 => 'Намалени продукти'
         ];
-        $sort = Cookie::get('order') ?? 0;
+        $sort = Cookie::get('order') ?? 5;
 
         $itemsOnPages = Item::count();
         $allPages = ceil($itemsOnPages / $show);
@@ -240,8 +240,8 @@ class ItemController extends Controller
             })
             ->offset($offset)
             ->limit($show)
-            ->orderBy('new', 'desc')
             ->customOrder($sort)
+            ->orderBy('new', 'desc')
             ->get();
 
         $altCount = 1;
@@ -393,8 +393,8 @@ class ItemController extends Controller
             })
             ->offset($offset)
             ->limit($show)
-            ->orderBy('up', 'desc')
             ->customOrder($sort)
+            ->orderBy('up', 'desc')
             ->get();
 
         $altCount = 1;
@@ -528,7 +528,7 @@ class ItemController extends Controller
             5 => 'Нови продукти',
             6 => 'Намалени продукти'
         ];
-        $sort = Cookie::get('order') ?? 0;
+        $sort = Cookie::get('order') ?? 5;
 
         $itemsOnPages = Item::published()->fromType($type)->count();
         $allPages = ceil($itemsOnPages / $show);
@@ -676,7 +676,7 @@ class ItemController extends Controller
             5 => 'Нови продукти',
             6 => 'Намалени продукти'
         ];
-        $sort = Cookie::get('order') ?? 0;
+        $sort = Cookie::get('order') ?? 5;
 
         $itemsOnPages = Item::search($query)->count();
         $allPages = ceil($itemsOnPages / $show);
