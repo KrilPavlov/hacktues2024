@@ -124,7 +124,6 @@ class Item extends Model
             case 4:
                 return $query->addSelect('items.*')->selectRaw('coalesce(promo, items.price) as total')->orderBy('total', 'desc')->orderBy('status');
                 break;
-            case 0:
             case 5:
                 return $query->orderBy('id', 'desc')->orderBy('status');
                 break;
