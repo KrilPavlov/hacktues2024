@@ -24,7 +24,7 @@ class DropzoneImageController extends Controller
             if ($request->hasFile('file') && $request->file->isValid()) {
                 $file = $request->file;
                 $file_name = $this->hashFileName($file);
-                Storage::disk('dropzone_images')->putFileAs($request->dropzone_images_folder, $file, $file_name);
+                Storage::disk('dropzone_images')->putFileAs('', $file, $file_name);
                 return $file_name;
             }
 
@@ -39,7 +39,7 @@ class DropzoneImageController extends Controller
             if ($request->hasFile('file') && $request->file->isValid()) {
                 $file = $request->file;
                 $file_name = $this->hashFileName($file);
-                Storage::disk('dropzone_images')->putFileAs($request->dropzone_images_folder, $file, 'b2b/' . $file_name);
+                Storage::disk('dropzone_images')->putFileAs('', $file, 'b2b/' . $file_name);
                 return $file_name;
             }
 

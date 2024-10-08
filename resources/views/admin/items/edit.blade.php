@@ -15,7 +15,6 @@
     @csrf
     @method('PUT')
     <!--begin::Aside column-->
-    <input type="hidden" name="dropzone_images_folder" value="{{$dropzone_images_folder}}">
     <div class="d-flex justify-content-end col">
         <a href="{{ url()->previous() }}" id="kt_ecommerce_add_product_cancel" class="btn btn-light me-5">Назад</a>
         <a href="{{route('admin.item_clone', $item)}}" id="clone" class="btn btn-primary me-5">
