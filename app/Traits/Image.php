@@ -33,63 +33,59 @@ trait Image
         return md5($image->getClientOriginalName() . uniqid('weband')) . '.' . $image->getClientOriginalExtension();
     }
 
-    private function storeProductImages(Item $item, $folderName = '')
+    private function storeProductImages(Item $item)
     {
-        if (Storage::disk('dropzone_images')->exists($folderName)) {
-            $files = Storage::disk('dropzone_images')->files($folderName);
-            foreach ($files as $filePath) {
-                $fileName = pathinfo($filePath, PATHINFO_FILENAME);
-                $fileExtension = pathinfo($filePath, PATHINFO_EXTENSION);
-                $image = $fileName . '.' . $fileExtension;
-                $new_image = $this->hashDropzoneImage($fileExtension, $item);
-                $destinationSmallFilePath = "Images/Items/Small/$new_image";
-                $destinationMediumFilePath = "Images/Items/Medium/$new_image";
-                $destinationBigFilePath = "Images/Items/Big/$new_image";
-                if (Storage::disk('dropzone_images')->exists($filePath)) {
-                    $this->deleteImage('my_public', null, $destinationSmallFilePath);
-                    $this->deleteImage('my_public', null, $destinationMediumFilePath);
-                    $this->deleteImage('my_public', null, $destinationBigFilePath);
+        $files = Storage::disk('dropzone_images')->files();
+        foreach ($files as $filePath) {
+            $fileName = pathinfo($filePath, PATHINFO_FILENAME);
+            $fileExtension = pathinfo($filePath, PATHINFO_EXTENSION);
+            $image = $fileName . '.' . $fileExtension;    
+            $new_image = $this->hashDropzoneImage($fileExtension, $item);
+            $destinationSmallFilePath = "Images/Items/Small/$new_image";
+            $destinationMediumFilePath = "Images/Items/Medium/$new_image";
+            $destinationBigFilePath = "Images/Items/Big/$new_image";
+            if (Storage::disk('dropzone_images')->exists($filePath)) {
+                $this->deleteImage('my_public', null, $destinationSmallFilePath);
+                $this->deleteImage('my_public', null, $destinationMediumFilePath);
+                $this->deleteImage('my_public', null, $destinationBigFilePath);
 
-                    Storage::disk('my_public')->copy("Images/void/{$filePath}", $destinationSmallFilePath);
-                    Storage::disk('my_public')->copy("Images/void/{$filePath}", $destinationMediumFilePath);
-                    Storage::disk('my_public')->move("Images/void/{$filePath}", $destinationBigFilePath);
+                Storage::disk('my_public')->copy("Images/void/{$filePath}", $destinationSmallFilePath);
+                Storage::disk('my_public')->copy("Images/void/{$filePath}", $destinationMediumFilePath);
+                Storage::disk('my_public')->move("Images/void/{$filePath}", $destinationBigFilePath);
 
 
-                    $item_media = new ItemMedia;
-                    $item_media->item = $item->id;
-                    $item_media->image = $new_image;
-                    $item_media->alt = str_replace('.' . $fileExtension, '', $new_image);
-                    $item_media->sort = 1;
-                    $item_media->save();
-                }
+                $item_media = new ItemMedia;
+                $item_media->item = $item->id;
+                $item_media->image = $new_image;
+                $item_media->alt = str_replace('.' . $fileExtension, '', $new_image);
+                $item_media->sort = 1;
+                $item_media->save();
             }
         }
     }
-    private function storeProductB2bImages(Item $item, $folderName = '')
+    private function storeProductB2bImages(Item $item)
     {
-        if (Storage::disk('dropzone_images')->exists($folderName)) {
-            $files = Storage::disk('dropzone_images')->files($folderName . '\b2b');
-            foreach ($files as $filePath) {
-                $fileName = pathinfo($filePath, PATHINFO_FILENAME);
-                $fileExtension = pathinfo($filePath, PATHINFO_EXTENSION);
-                $image = $fileName . '.' . $fileExtension;
-                $new_image = $this->hashDropzoneImage($fileExtension, $item, true);
-                $destinationFilePath = "Images/Items/$new_image";
-                $destinationBigFilePath = "Images/Items/Big/$new_image";
-                if (Storage::disk('dropzone_images')->exists($filePath)) {
-                    $this->deleteImage('my_public', null, $destinationFilePath);
-                    $this->deleteImage('my_public', null, $destinationBigFilePath);
+        $files = Storage::disk('dropzone_images')->files('b2b');
+        foreach ($files as $filePath) {
+            $fileName = pathinfo($filePath, PATHINFO_FILENAME);
+            $fileExtension = pathinfo($filePath, PATHINFO_EXTENSION);
+            $image = $fileName . '.' . $fileExtension;
+            $new_image = $this->hashDropzoneImage($fileExtension, $item, true);
+            $destinationFilePath = "Images/Items/$new_image";
+            $destinationBigFilePath = "Images/Items/Big/$new_image";
+            if (Storage::disk('dropzone_images')->exists($filePath)) {
+                $this->deleteImage('my_public', null, $destinationFilePath);
+                $this->deleteImage('my_public', null, $destinationBigFilePath);
 
-                    Storage::disk('my_public')->copy("Images/void/{$filePath}", $destinationFilePath);
-                    Storage::disk('my_public')->move("Images/void/{$filePath}", $destinationBigFilePath);
+                Storage::disk('my_public')->copy("Images/void/{$filePath}", $destinationFilePath);
+                Storage::disk('my_public')->move("Images/void/{$filePath}", $destinationBigFilePath);
 
-                    $item_media = new ItemMediaB2b;
-                    $item_media->item = $item->id;
-                    $item_media->image = $new_image;
-                    $item_media->alt = str_replace('.' . $fileExtension, '', $new_image);
-                    $item_media->sort = 1;
-                    $item_media->save();
-                }
+                $item_media = new ItemMediaB2b;
+                $item_media->item = $item->id;
+                $item_media->image = $new_image;
+                $item_media->alt = str_replace('.' . $fileExtension, '', $new_image);
+                $item_media->sort = 1;
+                $item_media->save();
             }
         }
     }
@@ -98,7 +94,7 @@ trait Image
     {
         $number = ItemMedia::where('item', $item->id)->count();
         $name = substr(Str::slug($item->name), 0, 25);
-
+        
         do {
             ++$number;
             $new_name = $name;
@@ -114,9 +110,9 @@ trait Image
 
     private function deleteStorageImages($storage)
     {
-        $directories = Storage::disk($storage)->directories();
-        foreach ($directories as $directory) {
-            Storage::disk($storage)->deleteDirectory($directory);
+        $files = Storage::disk($storage)->files();
+        foreach ($files as $file) {
+            Storage::disk($storage)->delete($file);
         }
     }
 }

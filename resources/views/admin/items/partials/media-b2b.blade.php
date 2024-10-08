@@ -12,7 +12,6 @@
         <div class="fv-row mb-2">
             <!--begin::Dropzone-->
             <div class="dropzone" id="kt_ecommerce_add_product_media" data-route="{{ route('admin.store.dropzone_b2b') }}">
-                <input type="hidden" name="dropzone_images_folder" value="{{ $dropzone_images_folder }}">
                 <!--begin::Message-->
                 <div class="dz-message needsclick">
                     <!--begin::Icon-->
@@ -91,13 +90,7 @@
         addRemoveLinks: true,
         headers: {
             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-        },
-            init: function() {
-                this.on("sending", function(file, xhr, formData) {
-                    let folder = document.querySelector('input[name="dropzone_images_folder"]').value;
-                    formData.append("dropzone_images_folder", folder);
-                });
-            }
+        }
     });
 </script>
 @endpush
