@@ -573,6 +573,7 @@ class ProductController extends Controller
 
     public function markAsNew(Request $request, Item $item)
     {
+        $category = Category::where('url', 'novi-predlozheniya')->first();
         if ($item) {
             $new = Carbon::now()->addMonth()->timestamp;
 
@@ -581,17 +582,24 @@ class ProductController extends Controller
             } else {
                 $item->new = $new;
             }
+            if($category && !$item->categories->contains($category)){
+                $item->categories()->attach($category->id);
+            }
             $item->save();
             return response()->json(['success' => true, 'message' => "Успешно маркирахте продукта като нов"]);
         }
     }
     public function unmarkAsNew(Request $request, Item $item)
     {
+        $category = Category::where('url', 'novi-predlozheniya')->first();
         if ($item) {
             if ($request->is_b2b == 1) {
                 $item->up = null;
             } else {
                 $item->new = null;
+            }
+            if($category && $item->categories->contains($category)){
+                $item->categories()->detach($category->id);
             }
             $item->save();
             return response()->json(['success' => true, 'message' => "Успешно отмаркирахте продукта като нов"]);
