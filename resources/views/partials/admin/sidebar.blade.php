@@ -37,9 +37,6 @@
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm002.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.products.index'), 'active' => request()->is('admin/products*')])
                 Продукти
                 @endcomponent
-                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.category_types.index'), 'active' => request()->is('admin/category_types*')])
-                Тип категории
-                @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.categories.index'), 'active' => request()->is('admin/categories*')])
                 Категории
                 @endcomponent

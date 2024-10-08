@@ -136,10 +136,6 @@ class Item extends Model
     {
         return $query->where('quantity', '>', 0);
     }
-    public function scopeB2bAvailable($query)
-    {
-        return $query->where('qty', '>', 0);
-    }
 
     // Relations
     public function categories()

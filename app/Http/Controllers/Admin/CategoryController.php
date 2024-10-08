@@ -14,7 +14,6 @@ use App\Models\Seo;
 use App\Models\Type;
 use App\Traits\Image;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\DB;
 
 
 
@@ -320,19 +319,5 @@ class CategoryController extends Controller
         }
 
         return response()->json(['success' => true, 'message' => 'Категориите бяха подредени.']);
-    }
-
-    public function syncNewProducts(Category $category)
-    {
-        $allItems = DB::table('items')
-            ->where('new', '>', time())
-            ->where('up', '>', time())
-            ->where('published', 1)
-            ->whereIn('status', [1, 2, 3])
-            ->get(['id'])
-            ->pluck('id');
-
-        $category->items()->sync($allItems);
-        return redirect()->back()->with('success', 'Успешно синхронизирано.');
     }
 }
