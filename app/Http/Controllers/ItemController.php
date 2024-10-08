@@ -175,10 +175,8 @@ class ItemController extends Controller
 
         $categories = Category::published()->doesntHave('parent')->orderBy('sort')->get();
 
-        $new_items_category = Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->first();
-        $allItems = $new_items_category->items()
-            ->new()
-            ->available()
+        $allItems = DB::table('items')
+            ->where('new', '>', time())
             ->where('published', 1)
             ->whereIn('visibility', [0, 1])
             ->get(['manufacturer', 'id']);
@@ -204,10 +202,9 @@ class ItemController extends Controller
         $filterBrands = array_intersect($filterBrands, $brands->pluck('id')->toArray());
         $filterModels = array_intersect($filterModels, $models->pluck('id')->toArray());
 
-        $items = $new_items_category->items()
+        $items = Item::select('items.*')
             ->published()
             ->new()
-            ->available()
             ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
                 return $query->whereIn('manufacturer', $filterManufacturers);
             })
@@ -249,45 +246,43 @@ class ItemController extends Controller
 
         $altCount = 1;
 
-        $itemsOnPages = $items->count();
-        // $new_items_category->items()
-        //     ->published()
-        //     ->new()
-        //     ->available()
-        //     ->when(!empty($filterManufacturers), function ($query) use ($filterManufacturers) {
-        //         return $query->whereIn('manufacturer', $filterManufacturers);
-        //     })
-        //     ->when(!empty($filterBrands), function ($query) use ($filterBrands) {
-        //         return $query->whereHas('brandCompatibles', function ($query) use ($filterBrands) {
-        //             $query->whereIn('brands.id', $filterBrands);
-        //         });
-        //     })
-        //     ->when(!empty($filterModels), function ($query) use ($filterModels) {
-        //         return $query->whereHas('modelCompatibles', function ($query) use ($filterModels) {
-        //             $query->whereIn('brands_models.id', $filterModels);
-        //         });
-        //     })
-        //     ->when(!empty($filterRating), function ($query) use ($filterRating) {
-        //         return $query->whereIn('reating', $filterRating);
-        //     })
-        //     ->when(!empty($filterAdditionalValues), function ($query) use ($filterAdditionalValues) {
-        //         return $query->whereHas('itemTypes', function ($query) use ($filterAdditionalValues) {
-        //             $values = array_keys($filterAdditionalValues);
+        $itemsOnPages = Item::select('items.*')
+            ->published()
+            ->new()
+            ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
+                return $query->whereIn('manufacturer', $filterManufacturers);
+            })
+            ->when(!empty($filterBrands), function($query) use ($filterBrands) {
+                return $query->whereHas('brandCompatibles', function($query) use ($filterBrands) {
+                    $query->whereIn('brands.id', $filterBrands);
+                });
+            })
+            ->when(!empty($filterModels), function ($query) use ($filterModels) {
+                return $query->whereHas('modelCompatibles', function($query) use ($filterModels) {
+                    $query->whereIn('brands_models.id', $filterModels);
+                });
+            })
+            ->when(!empty($filterRating), function($query) use ($filterRating) {
+                return $query->whereIn('reating', $filterRating);
+            })
+            ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
+                return $query->whereHas('itemTypes', function($query) use ($filterAdditionalValues) {
+                    $values = array_keys($filterAdditionalValues);
 
-        //             $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
-        //         });
-        //     })
-        //     ->when(Cookie::has('fprice'), function ($query) {
-        //         return $query->where(function ($query) {
-        //             $query->selectRaw('COALESCE(promo,price)');
-        //         }, '>=', Cookie::get('fprice'));
-        //     })
-        //     ->when(Cookie::has('tprice'), function ($query) {
-        //         return $query->where(function ($query) {
-        //             $query->selectRaw('COALESCE(promo,price)');
-        //         }, '<=', Cookie::get('tprice'));
-        //     })
-        //     ->count();
+                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
+                });
+            })
+            ->when(Cookie::has('fprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '>=', Cookie::get('fprice'));
+            })
+            ->when(Cookie::has('tprice'), function($query) {
+                return $query->where(function($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '<=', Cookie::get('tprice'));
+            })
+            ->count();
 
         $allPages = ceil($itemsOnPages / $show);
         $pages = $this->paginationService->getPages($page, $allPages);
@@ -327,22 +322,19 @@ class ItemController extends Controller
 
         $categories = Category::published()->doesntHave('parent')->orderBy('sort')->get();
 
-        $new_items_category = Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->first();
-        $allItems = $new_items_category->items()
-            ->up()
-            ->b2bAvailable()
-            ->published()
+        $allItems = DB::table('items')
+            ->where('up', '>=', time())
+            ->where('published', 1)
             ->whereIn('visibility', [0, 2])
             ->get(['manufacturer', 'id']);
         $allItemIds = $allItems->pluck('id')->toArray();
-        $allItemsManufacturersIds = $allItems->pluck('manufacturer')->toArray();
-        $manufacturers = Brand::whereIn('id', $allItemsManufacturersIds)->get();
-        // $manufacturers = Brand::whereIn('id', function ($query) {
-        //     $query->select('manufacturer')->from('items')->whereNotNull('manufacturer')->where('published', 1);
-        // })
-        //     ->where('class', 0)
-        //     ->orderBy('name')
-        //     ->get();
+
+        $manufacturers = Brand::whereIn('id', function($query) {
+            $query->select('manufacturer')->from('items')->whereNotNull('manufacturer')->where('published', 1);
+        })
+            ->where('class', 0)
+            ->orderBy('name')
+            ->get();
 
         $brands = $this->itemService->getBrands($allItemIds);
         $models = $this->itemService->getModels($filterBrands);
@@ -363,10 +355,9 @@ class ItemController extends Controller
             }
         }
 
-        $items = $new_items_category->items()
+        $items = Item::select('items.*')
             ->published()
             ->up()
-            ->b2bAvailable()
             ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
                 return $query->whereIn('manufacturer', $filterManufacturers);
             })

@@ -291,7 +291,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('get-subcategories/{id}', [AdminCategoryController::class, 'getSubcategories']);
         Route::get('categories-sorting',[AdminCategoryController::class, 'categoriesSorting'])->name('categories.sorting');
         Route::put('/save-categories-order',[AdminCategoryController::class, 'updateCategoriesOrder'])->name('categories.update-order');
-        Route::get('/categories-new-products-sync/{category}',[AdminCategoryController::class, 'syncNewProducts'])->name('categories.sync-new-products');
         Route::get('products/seod', [AdminProductController::class, 'generateSeoDescription'])->name('generateSeoDescription');
         Route::get('categories/seod', [AdminCategoryController::class, 'generateSeoDescription'])->name('generateCategorySeoDescription');
         Route::put('products/{item:id}/price', [AdminProductController::class, 'updatePrice'])->name('products.update-price');
