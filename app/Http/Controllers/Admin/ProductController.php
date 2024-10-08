@@ -151,7 +151,8 @@ class ProductController extends Controller
         $brands = Brand::all();
         $categories = Category::published()->get();
         $warehouses = Warehouse::all();
-        return view('admin.items.create', compact('categories', 'manufacturers', 'items', 'statuses', 'types', 'categories', 'warehouses', 'brands', 'colors_options', 'sizes_options'));
+        $dropzone_images_folder = time() . Str::random(5);
+        return view('admin.items.create', compact('categories', 'manufacturers', 'items', 'statuses', 'types', 'categories', 'warehouses', 'brands', 'colors_options', 'sizes_options', 'dropzone_images_folder'));
     }
 
     public function edit(Item $product)
@@ -197,15 +198,17 @@ class ProductController extends Controller
         $item_variations = ItemType::where('item', $product->id)->where('class', 2)->where('value', '!=', 'Размер')->get();
         $media = $product->media->sortBy('sort');
 
-        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo", "item_colors", "item_sizes", "item_variations", "media", "compatible_brands", "compatible_models", "compatible_years"));
+        $dropzone_images_folder = time() . Str::random(5);
+
+        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo", "item_colors", "item_sizes", "item_variations", "media", "compatible_brands", "compatible_models", "compatible_years", "dropzone_images_folder"));
     }
 
     public function store(StoreItemRequest $request)
     {
         $item = new Item;
         $this->itemService->store($request->all(), $item);
-        $this->storeProductImages($item);
-        $this->storeProductB2bImages($item);
+        $this->storeProductImages($item, $request->dropzone_images_folder);
+        $this->storeProductB2bImages($item, $request->dropzone_images_folder);
         return redirect()->route('admin.products.index')->with('success',  'Продуктът беше успешно създаден.');
     }
 
@@ -239,8 +242,8 @@ class ProductController extends Controller
 
     public function update(UpdateItemRequest $request, Item $product)
     {
-        $this->storeProductImages($product);
-        $this->storeProductB2bImages($product);
+        $this->storeProductImages($product, $request->dropzone_images_folder);
+        $this->storeProductB2bImages($product, $request->dropzone_images_folder);
         $this->itemService->update($request->all(), $product);
         if (isset($request->save_and_close)) {
             return redirect()->route('admin.products.index')->with('success',  'Промените бяха запазени.');
