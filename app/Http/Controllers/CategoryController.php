@@ -87,6 +87,9 @@ class CategoryController extends Controller
      */
     public function show(Request $request, Category $category, $page = 1)
     {
+        if($category->url == 'novi-predlozheniya'){
+            return isB2b() ? redirect('https://maxauto24.com/produkti-b2b/novi-predlozheniya') : redirect('https://maxauto24.com/produkti/novi-predlozheniya');
+        }
         if ($category->typeRelation) {
             $type = $request->segment(1);
 
