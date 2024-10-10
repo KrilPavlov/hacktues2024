@@ -84,15 +84,19 @@ class ProductController extends Controller
             })->editColumn('name', function (Item $item) {
                 $addItem = $item;
                 $visibility = $item->getVisibilityName();
+                $warehouses = unserialize($item->warehouse);
 
-                $warehouse[] = "Склад Д-град : ";
-                $warehouse[] = unserialize($item->warehouse)["СКЛАД 1"] ?? 0;
+                $warehouse[0] = "Склад Д-град : ";
+                $warehouse[1] = isset($warehouses["СКЛАД 1"]) ? $warehouses["СКЛАД 1"] : 0;
 
-                $warehouse[] = "Склад Пловдив : ";
-                $warehouse[] = unserialize($item->warehouse)["СКЛАД ПЛОВДИВ"] ?? 0;
+                $warehouse[2] = "Склад Пловдив : ";
+                $warehouse[3] = isset($warehouses["СКЛАД ПЛОВДИВ"]) ? $warehouses["СКЛАД ПЛОВДИВ"] : 0;
 
-                $warehouse[] = "Магазин Д-град: ";
-                $warehouse[] =  unserialize($item->warehouse)["СКЛАД 10 МАГАЗИН"] ?? 0;
+                $warehouse[4] = "Склад София : ";
+                $warehouse[5] = isset($warehouses["СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ"]) ? $warehouses["СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ"] : 0;
+
+                $warehouse[6] = "Магазин Д-град: ";
+                $warehouse[7] =  isset($warehouses["СКЛАД 10 МАГАЗИН"]) ? $warehouses["СКЛАД 10 МАГАЗИН"] : 0;
 
                 return view('components.admin.datatables.items_list_to_add', compact('addItem', 'visibility', 'warehouse'));
             })->editColumn('promo', function (Item $item) {

@@ -80,6 +80,7 @@ use App\Http\Controllers\GuarantyController;
 use App\Http\Controllers\PromocodeController;
 use App\Http\Controllers\Admin\GuarantyController as AdminGuarantyController;
 use App\Models\HiddenPage;
+use App\Models\Item;
 
 /*
 |--------------------------------------------------------------------------
@@ -91,6 +92,10 @@ use App\Models\HiddenPage;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::get('/test', function(){
+    $product = Item::where('id', 13047)->first();
+    $product->isAvailableInWarehouse(1);
+});
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 

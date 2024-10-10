@@ -46,6 +46,10 @@
                             <div class="fw-bold fs-7">{{$warehouse[4]}}
                                 <span data-kt-ecommerce-edit-order-filter="price"><b>{{$warehouse[5]}}</b></span>
                             </div>
+
+                            <div class="fw-bold fs-7">{{$warehouse[6]}}
+                                <span data-kt-ecommerce-edit-order-filter="price"><b>{{$warehouse[7]}}</b></span>
+                            </div>
                             @endif
                         </div>
                     </td>
