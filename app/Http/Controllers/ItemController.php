@@ -249,45 +249,44 @@ class ItemController extends Controller
 
         $altCount = 1;
 
-        $itemsOnPages = $items->count();
-        // $new_items_category->items()
-        //     ->published()
-        //     ->new()
-        //     ->available()
-        //     ->when(!empty($filterManufacturers), function ($query) use ($filterManufacturers) {
-        //         return $query->whereIn('manufacturer', $filterManufacturers);
-        //     })
-        //     ->when(!empty($filterBrands), function ($query) use ($filterBrands) {
-        //         return $query->whereHas('brandCompatibles', function ($query) use ($filterBrands) {
-        //             $query->whereIn('brands.id', $filterBrands);
-        //         });
-        //     })
-        //     ->when(!empty($filterModels), function ($query) use ($filterModels) {
-        //         return $query->whereHas('modelCompatibles', function ($query) use ($filterModels) {
-        //             $query->whereIn('brands_models.id', $filterModels);
-        //         });
-        //     })
-        //     ->when(!empty($filterRating), function ($query) use ($filterRating) {
-        //         return $query->whereIn('reating', $filterRating);
-        //     })
-        //     ->when(!empty($filterAdditionalValues), function ($query) use ($filterAdditionalValues) {
-        //         return $query->whereHas('itemTypes', function ($query) use ($filterAdditionalValues) {
-        //             $values = array_keys($filterAdditionalValues);
+        $itemsOnPages =  $new_items_category->items()
+            ->published()
+            ->new()
+            ->available()
+            ->when(!empty($filterManufacturers), function ($query) use ($filterManufacturers) {
+                return $query->whereIn('manufacturer', $filterManufacturers);
+            })
+            ->when(!empty($filterBrands), function ($query) use ($filterBrands) {
+                return $query->whereHas('brandCompatibles', function ($query) use ($filterBrands) {
+                    $query->whereIn('brands.id', $filterBrands);
+                });
+            })
+            ->when(!empty($filterModels), function ($query) use ($filterModels) {
+                return $query->whereHas('modelCompatibles', function ($query) use ($filterModels) {
+                    $query->whereIn('brands_models.id', $filterModels);
+                });
+            })
+            ->when(!empty($filterRating), function ($query) use ($filterRating) {
+                return $query->whereIn('reating', $filterRating);
+            })
+            ->when(!empty($filterAdditionalValues), function ($query) use ($filterAdditionalValues) {
+                return $query->whereHas('itemTypes', function ($query) use ($filterAdditionalValues) {
+                    $values = array_keys($filterAdditionalValues);
 
-        //             $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
-        //         });
-        //     })
-        //     ->when(Cookie::has('fprice'), function ($query) {
-        //         return $query->where(function ($query) {
-        //             $query->selectRaw('COALESCE(promo,price)');
-        //         }, '>=', Cookie::get('fprice'));
-        //     })
-        //     ->when(Cookie::has('tprice'), function ($query) {
-        //         return $query->where(function ($query) {
-        //             $query->selectRaw('COALESCE(promo,price)');
-        //         }, '<=', Cookie::get('tprice'));
-        //     })
-        //     ->count();
+                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
+                });
+            })
+            ->when(Cookie::has('fprice'), function ($query) {
+                return $query->where(function ($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '>=', Cookie::get('fprice'));
+            })
+            ->when(Cookie::has('tprice'), function ($query) {
+                return $query->where(function ($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '<=', Cookie::get('tprice'));
+            })
+            ->count();
 
         $allPages = ceil($itemsOnPages / $show);
         $pages = $this->paginationService->getPages($page, $allPages);
@@ -315,7 +314,7 @@ class ItemController extends Controller
         ];
         $sort = Cookie::get('order') ?? 0;
 
-        $itemsOnPages = Item::published()->up()->count();
+        $itemsOnPages = Item::published()->up()->b2bAvailable()->whereIn('visibility', [0, 2])->count();
         $allPages = ceil($itemsOnPages / $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
