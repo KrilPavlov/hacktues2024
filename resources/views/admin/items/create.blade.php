@@ -439,7 +439,7 @@
                                     </div>
                                 </div>
                                 <div class="d-flex gap-10">
-                                    <input type="text" class="form-control mb-2" disabled value="СКЛАД 9  СОФИЯ">
+                                    <input type="text" class="form-control mb-2" disabled value="СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ">
                                     <div class="form-check form-switch form-check-custom form-check-solid">
                                         <input class="form-check-input" name="warehouse-2" type="checkbox" id="flexSwitchDefault" />
                                         <label class="form-check-label" for="warehouse-2">
