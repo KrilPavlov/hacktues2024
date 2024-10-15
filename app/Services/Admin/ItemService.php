@@ -6,6 +6,7 @@ namespace App\Services\Admin;
 use App\Models\Brand;
 use App\Models\BrandModel;
 use App\Models\BrandModelYear;
+use App\Models\Category;
 use App\Models\Item;
 use App\Models\ItemCompatible;
 use App\Models\ItemMedia;
@@ -430,14 +431,16 @@ class ItemService
     private function setCategories($data, $item)
     {
         // dd($item->categories());
-        $new_products_offer = null;
+        $new_products_offer = Category::where('url', 'novi-predlozheniya')->first();
         if ($item->categories()->exists()) {
-            $new_products_offer = $item->categories()->where('url', 'novi-predlozheniya')->first();
             $item->categories()->detach();
         }
         $item->categories()->attach($data['category']);
-        if($new_products_offer){
+
+        if(($item->isNew() ||  $item->isUp()) && !$item->categories()->where('url', 'novi-predlozheniya')->exists()){
             $item->categories()->attach($new_products_offer->id);
+        } else if(!($item->isNew() &&  $item->isUp()) && $item->categories()->where('url', 'novi-predlozheniya')->exists()){
+            $item->categories()->detach($new_products_offer->id);
         }
     }
 
