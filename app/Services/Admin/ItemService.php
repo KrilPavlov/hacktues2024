@@ -431,16 +431,13 @@ class ItemService
     private function setCategories($data, $item)
     {
         // dd($item->categories());
-        $new_products_offer = Category::where('url', 'novi-predlozheniya')->first();
+        $new_products_category = Category::where('url', 'novi-predlozheniya')->first();
         if ($item->categories()->exists()) {
             $item->categories()->detach();
         }
         $item->categories()->attach($data['category']);
-
-        if(($item->isNew() ||  $item->isUp()) && !$item->categories()->where('url', 'novi-predlozheniya')->exists()){
-            $item->categories()->attach($new_products_offer->id);
-        } else if(!($item->isNew() &&  $item->isUp()) && $item->categories()->where('url', 'novi-predlozheniya')->exists()){
-            $item->categories()->detach($new_products_offer->id);
+        if(($item->isNew() ||  $item->isUp()) && !$item->categories()->where('url', 'novi-predlozheniya')){
+            $item->categories()->attach($new_products_category->id);
         }
     }
 
