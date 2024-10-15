@@ -430,10 +430,15 @@ class ItemService
     private function setCategories($data, $item)
     {
         // dd($item->categories());
+        $new_products_offer = null;
         if ($item->categories()->exists()) {
+            $new_products_offer = $item->categories()->where('url', 'novi-predlozheniya')->first();
             $item->categories()->detach();
         }
         $item->categories()->attach($data['category']);
+        if($new_products_offer){
+            $item->categories()->attach($new_products_offer->id);
+        }
     }
 
     private function setItemRelated($data, $item)
