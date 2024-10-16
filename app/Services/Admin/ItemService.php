@@ -66,15 +66,17 @@ class ItemService
         if (isset($data['edate']) && $data['b2b_promo']) {
             $item->edate = DateTime::createFromFormat('d.m.Y', $data['edate'])->getTimestamp();
         }
-        if(isset($data['new_product'])){
-            $new = Carbon::now()->addMonth()->timestamp;
+        $new = Carbon::now()->addMonth()->timestamp;
+        if (isset($data['new_product'])) {
             $item->new = $new;
         }
-        if(isset($data['b2b_new_product'])){
-            $new = Carbon::now()->addMonth()->timestamp;
-            $item->new = $new;
+        if (isset($data['b2b_new_product'])) {
+            $item->up = $new;
         }
         $item->save();
+        
+
+
 
         $this->setWarehouseStatus($data, $item);
         $this->setMarketplace($data, $item);
@@ -147,7 +149,7 @@ class ItemService
 
     private function generateSlug($name)
     {
-        $slug = 'pr-'.Str::slug($name);
+        $slug = 'pr-' . Str::slug($name);
         $count = Item::where('url', $slug)->count();
         if ($count > 0) {
             $slug = $slug . '-' . $count;
@@ -161,7 +163,8 @@ class ItemService
         if ($product) {
             $new_product = $product->replicate();
             $new_product->published = 0;
-            $new_product->new = now()->getTimestamp();
+            $new_product->new = Carbon::now()->addMonth()->timestamp;
+            $new_product->up = Carbon::now()->addMonth()->timestamp;
             $new_name = $product->name;
             $new_url = $product->url;
             do {
@@ -225,6 +228,8 @@ class ItemService
                     $new_item_image->save();
                 }
             }
+            $new_products_category = Category::where('url', 'novi-predlozheniya')->first();
+            $new_product->categories()->attach($new_products_category->id);
             return $new_product;
         }
         return null;
@@ -438,7 +443,7 @@ class ItemService
             $item->categories()->detach();
         }
         $item->categories()->attach($data['category']);
-        if($is_new_product && !$is_in_new_category){
+        if ($is_new_product && !$is_in_new_category) {
             $item->categories()->attach($new_products_category->id);
         }
     }
