@@ -40,8 +40,10 @@ class NewProductsSync extends Command
     {
         $new_items_category = Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->first();
         $allItems = $new_items_category->items()
-            ->where('new', '>', time())
-            ->where('up', '>', time())
+            ->where(function ($query) {
+                $query->where('new', '>', time())
+                    ->orWhere('up', '>', time());
+            })
             ->where('published', 1)
             ->whereIn('status', [1, 2, 3])
             ->get(['id'])
