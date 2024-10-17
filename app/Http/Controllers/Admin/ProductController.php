@@ -624,7 +624,7 @@ class ProductController extends Controller
                 $item->categories()->attach($category->id);
             }
             $item->save();
-            return response()->json(['success' => true, 'message' => "Успешно маркирахте продукта като нов"]);
+            return response()->json(['success' => true, 'message' => "Успешно маркирахте продукта като нов", "link" => route('admin.products.index')]);
         }
     }
     public function unmarkAsNew(Request $request, Item $item)
@@ -640,7 +640,7 @@ class ProductController extends Controller
                 $item->categories()->detach($category->id);
             }
             $item->save();
-            return response()->json(['success' => true, 'message' => "Успешно отмаркирахте продукта като нов"]);
+            return response()->json(['success' => true, 'message' => "Успешно отмаркирахте продукта като нов","link" => route('admin.products.index')]);
         }
     }
 
