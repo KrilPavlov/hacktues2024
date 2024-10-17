@@ -996,4 +996,9 @@ class Item extends Model
     {
         return $this->hasColors() || $this->hasTypes();
     }
+
+    public function priceForEmag() {
+        $increasedPrice = $this->price * 1.20;
+        return $increasedPrice;
+    }
 }

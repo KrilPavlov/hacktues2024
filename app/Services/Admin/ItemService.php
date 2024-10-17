@@ -19,9 +19,15 @@ use App\Models\Warehouse;
 use Carbon\Carbon;
 use DateTime;
 use Illuminate\Support\Str;
+use App\Services\Admin\EmagService;
 
 class ItemService
 {
+    protected $emagService;
+    public function __construct(EmagService $emagService)
+    {
+        $this->emagService = $emagService;
+    }
 
     public function store(array $data, Item $item)
     {
@@ -86,7 +92,13 @@ class ItemService
         $this->setCompatibleModels($item, $data);
         $this->setVariations($item, $data);
         $item->setQuantityStatus();
-        return $item;
+        $response = [];
+        if ($item->emag && $item->published) {
+            $response = $this->emagService->uploadProduct($item);
+        }
+        //$this->emagService->readCategory(3950);
+        //$this->emagService->readVat();
+        return $response;
     }
     public function update(array $data, Item $item)
     {
@@ -144,11 +156,22 @@ class ItemService
         $this->setVariations($item, $data);
         $this->setCompatibleModels($item, $data);
         $item->setQuantityStatus();
-        return $item;
+        $response = [];
+        $this->emagService->makeInactive($item);
+        if ($item->emag && $item->published) {
+            $response = $this->emagService->updateProduct($item);
+        }else{
+            $this->emagService->makeInactive($item);
+        }
+        //$this->emagService->readCategory(3950);
+        //$this->emagService->readVat();
+
+        return $response;
     }
 
     private function generateSlug($name)
     {
+        $slug = 'pr-' . Str::slug($name);
         $slug = 'pr-' . Str::slug($name);
         $count = Item::where('url', $slug)->count();
         if ($count > 0) {

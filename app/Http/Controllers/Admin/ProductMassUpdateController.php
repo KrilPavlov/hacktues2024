@@ -5,15 +5,22 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Item;
 use App\Models\Order;
+use App\Services\Admin\EmagService;
 use App\Services\Admin\ItemService;
+use App\Services\ItemService as ServicesItemService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class ProductMassUpdateController extends Controller
 {
+    protected $emagService;
+    public function __construct(EmagService $emagService)
+    {
+        $this->emagService = $emagService;
+    }
+
     public function update(Request $request)
     {
-            
 
         $products = Item::withoutGlobalScopes()->whereIn('id', $request->products)->get();
 
@@ -57,7 +64,7 @@ class ProductMassUpdateController extends Controller
                 }
             }
 
-            if($request->visibility != null){
+            if ($request->visibility != null) {
                 $product->visibility = $request->visibility;
             }
             $product->save();
@@ -88,7 +95,8 @@ class ProductMassUpdateController extends Controller
         foreach ($products_ids as $product) {
             $product = Item::withoutGlobalScopes()->findOrFail($product);
             if ($product) {
-               $product->delete();
+                $product_controller = new ProductController(new ItemService($this->emagService));
+                $product_controller->destroy($product);
             } else {
                 $all_ok = false;
             }
@@ -96,17 +104,42 @@ class ProductMassUpdateController extends Controller
         return $all_ok ? redirect()->route('admin.products.index')->with('success', 'Продуктите бяха изтрити.') : redirect()->route('admin.orders.index')->with('success', 'Не всички продукти бяха изтрити.');
     }
 
-    public function clone(Request $request){
-        if($request->products){
-            foreach($request->products as $item){
+    public function clone(Request $request)
+    {
+        if ($request->products) {
+            foreach ($request->products as $item) {
                 $item = Item::withoutGlobalScopes()->find($item);
-                if($item){
-                    $itemService = new ItemService();
+                if ($item) {
+                    $itemService = new ItemService($this->emagService);
                     $item_controller = new ProductController($itemService);
                     $item_controller->clone($item);
                 }
             }
         }
         return redirect()->back();
+    }
+
+    public function emagSend(Request $request)
+    {
+        if ($request->products) {
+            $error_list = '';
+            foreach ($request->products as $item) {
+                $item = Item::withoutGlobalScopes()->find($item);
+                if ($item) {
+                    $response = $this->emagService->uploadProduct($item);
+                    if (isset($response) && $response['isError'] == true) {
+                        $error_list .= $item->name . ' - ' . $response['messages'][0] . '/\n';
+                    }
+                    else{
+                        $item->emag = 1;
+                        $item->save();
+                    }
+                }
+            }
+        }
+        if (!blank($error_list)) {
+            return redirect()->back()->with('error', $error_list);
+        }
+        return redirect()->back()->with('success', 'Продуктите са успешно подадени към EMAG');
     }
 }
