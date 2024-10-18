@@ -306,9 +306,8 @@ class Item extends Model
 
         //Check if user has all products discount
         if (Auth::check() && !Auth::user()->isAdmin() && Auth::user()->discount > 0) {
-            if ($this->hasProductPromo() || ($brand && $brand->discount)) {
-                // compare the promos
-                $promoPercent = $promoPercent > Auth::user()->discount ? $promoPercent : Auth::user()->discount;
+            if(Auth::user()->discount > $promoPercent){
+                $promoPercent = Auth::user()->discount;
             }
         }
         // Check if product has own discount
