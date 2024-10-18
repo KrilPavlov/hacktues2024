@@ -79,6 +79,7 @@ use App\Http\Controllers\Admin\MessageController as AdminMessageController;
 use App\Http\Controllers\GuarantyController;
 use App\Http\Controllers\PromocodeController;
 use App\Http\Controllers\Admin\GuarantyController as AdminGuarantyController;
+use App\Http\Controllers\CarmediaController;
 use App\Models\HiddenPage;
 use App\Models\Item;
 
@@ -272,6 +273,7 @@ Route::post('/items/question/{item}', [ItemController::class, 'sendQuestion'])->
 
 Route::get('/items-xml', [ItemXmlController::class, 'index']);
 Route::post('/guaranty-store', [GuarantyController::class, 'store'])->name('guaranty.store');
+Route::get('/carmedia-data', [CarmediaController::class, 'index'])->name('carmedia.data');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminLoginController::class, 'showLoginForm'])->name('login');
