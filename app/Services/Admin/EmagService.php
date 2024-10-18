@@ -131,12 +131,21 @@ class EmagService
 
         $payload = [
             [
-                'id' => $item->id,
+               'id' => $item->id,
+                'category_id' => 3950,
+                'vendor_category_id' => $item->getFirstCategory()->name,
                 'name' => $item->name,
                 'stock' => [
                     [
                         'warehouse_id' => 1,
                         'value' => $item->getQty()
+                    ]
+                ],
+
+                'characteristics' => [
+                    [
+                        'id' => 5704,
+                        'value' => 'Аксесоар',
                     ]
                 ],
                 'sale_price' => $item->priceForEmag(),
@@ -147,6 +156,12 @@ class EmagService
                 'description' => $item->description,
                 'images' => $images,
                 'source_language' => 'bg_BG',
+                'handling_time' => [
+                    [
+                        'warehouse_id' => 1,
+                        'value' => 3
+                    ]
+                ],
                 'status' => 1
             ]
         ];
@@ -155,6 +170,7 @@ class EmagService
                 'data' => $payload
             ]
         ];
+        // dd($options);
         $response = $this->makeApiRequest('POST', $endpoint, $options);
         return $response;
     }
