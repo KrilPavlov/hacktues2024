@@ -845,7 +845,6 @@ class Item extends Model
     public function isAvailableInWarehouse($warehouse)
     {
         $warehouseInfo = unserialize($this->warehouse);
-
         if ($warehouse == 1) {
             if ($this->warehouse_1_status == 1) {
                 return false;
@@ -853,7 +852,7 @@ class Item extends Model
 
             if (!empty($warehouseInfo)) {
                 if (array_key_exists('СКЛАД 1', $warehouseInfo)) {
-                    return $warehouseInfo['СКЛАД 1'] > 0;
+                    return $warehouseInfo['СКЛАД 1'];
                 }
             }
         } else if ($warehouse == 9) {
@@ -863,7 +862,7 @@ class Item extends Model
 
             if (!empty($warehouseInfo)) {
                 if (array_key_exists('СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ', $warehouseInfo)) {
-                    return $warehouseInfo['СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ'] > 0;
+                    return $warehouseInfo['СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ'];
                 }
             }
         } else if ($warehouse == 3) {
@@ -872,7 +871,7 @@ class Item extends Model
             }
             if (!empty($warehouseInfo)) {
                 if (array_key_exists('СКЛАД ПЛОВДИВ', $warehouseInfo)) {
-                    return $warehouseInfo['СКЛАД ПЛОВДИВ'] > 0;
+                    return $warehouseInfo['СКЛАД ПЛОВДИВ'];
                 }
             }
         }

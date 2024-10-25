@@ -43,9 +43,18 @@ class ExportProductsB2bXml extends Command
         $items = Item::withoutGlobalScopes()->published()->whereIn('visibility', [0,2])->where('qty', '>', 0)->get();
 
         if ($warehouse) {
-            $items = $items->filter(function (Item $item) use ($warehouse) {
-                    return $item->isAvailableInWarehouse($warehouse);
-                });
+            // $items = $items->filter(function (Item $item) use ($warehouse) {
+            //         return $item->isAvailableInWarehouse($warehouse);
+            //     });
+            $items = $items->map(function (Item $item) use ($warehouse) {
+                $quantity = $item->isAvailableInWarehouse($warehouse);
+            
+                if ($quantity !== false && $quantity > 0 && $item->published) {
+                    $item->available_quantity = $quantity;
+                    return $item;
+                }            
+                return null;
+            })->filter();
         }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
@@ -69,6 +78,7 @@ class ExportProductsB2bXml extends Command
             $xml .= '<Description>'.$item->getDescriptionForExport().'</Description>';
             $xml .= '<Delivery_Time>'.$item->getDeliveryTime().'</Delivery_Time>';
             $xml .= '<Delivery_Cost>3.95</Delivery_Cost>';
+            $xml .= '<Quantity>' . $item->available_quantity . '</Quantity>';
 
             foreach ($item->media()->limit(3)->get() as $key => $media) {
                 $xml .= '<Image_'.($key+1).'>'.$media->getBig().'</Image_'.($key+1).'>';
