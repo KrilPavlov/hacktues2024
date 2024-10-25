@@ -460,14 +460,16 @@ class ItemService
     {
         // dd($item->categories());
         $new_products_category = Category::where('url', 'novi-predlozheniya')->first();
-        $is_in_new_category = $item->categories()->where('url', 'novi-predlozheniya')->exists();
         $is_new_product = $item->isNew() ||  $item->isUp();
         if ($item->categories()->exists()) {
             $item->categories()->detach();
         }
         $item->categories()->attach($data['category']);
+        $is_in_new_category = $item->categories()->where('url', 'novi-predlozheniya')->exists();
         if ($is_new_product && !$is_in_new_category) {
             $item->categories()->attach($new_products_category->id);
+        }else if(!$is_new_product && $is_in_new_category){
+            $item->categories()->detach($new_products_category->id);
         }
     }
 

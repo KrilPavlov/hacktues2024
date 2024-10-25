@@ -922,10 +922,6 @@
                     is_b2b: isB2b
                 },
                 success: function(response) {
-                    if (response.link) {
-                    // Пренасочване към линка, върнат от контролера
-                    window.location.href = response.link;
-                    }
                     // Обновление на UI в зависимост от това кой бутон е натиснат
                     if (button.id === 'b2b-new-mark-button') {
                         $('#b2b-new-mark-button').hide();
