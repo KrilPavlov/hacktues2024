@@ -45,7 +45,7 @@ class LoginController extends Controller
                 return 'success';
             }
             if ($user->hasRole('admin')) {
-                return redirect()->intended('/admin/statistics');
+                return redirect()->intended('/admin/products');
             }
             return redirect()->intended('profile');
         }
