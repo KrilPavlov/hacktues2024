@@ -21,6 +21,7 @@ use App\Models\ItemVariationType;
 use App\Models\Status;
 use App\Models\Type;
 use App\Models\Warehouse;
+use App\Services\Admin\EmagService;
 use App\Services\Admin\ItemService;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
@@ -84,15 +85,19 @@ class ProductController extends Controller
             })->editColumn('name', function (Item $item) {
                 $addItem = $item;
                 $visibility = $item->getVisibilityName();
+                $warehouses = unserialize($item->warehouse);
 
-                $warehouse[] = "Склад Д-град : ";
-                $warehouse[] = unserialize($item->warehouse)["СКЛАД 1"] ?? 0;
+                $warehouse[0] = "Склад Д-град : ";
+                $warehouse[1] = isset($warehouses["СКЛАД 1"]) ? $warehouses["СКЛАД 1"] : 0;
 
-                $warehouse[] = "Склад Пловдив : ";
-                $warehouse[] = unserialize($item->warehouse)["СКЛАД ПЛОВДИВ"] ?? 0;
+                $warehouse[2] = "Склад Пловдив : ";
+                $warehouse[3] = isset($warehouses["СКЛАД ПЛОВДИВ"]) ? $warehouses["СКЛАД ПЛОВДИВ"] : 0;
 
-                $warehouse[] = "Магазин Д-град: ";
-                $warehouse[] =  unserialize($item->warehouse)["СКЛАД 10 МАГАЗИН"] ?? 0;
+                $warehouse[4] = "Склад София : ";
+                $warehouse[5] = isset($warehouses["СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ"]) ? $warehouses["СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ"] : 0;
+
+                $warehouse[6] = "Магазин Д-град: ";
+                $warehouse[7] =  isset($warehouses["СКЛАД 10 МАГАЗИН"]) ? $warehouses["СКЛАД 10 МАГАЗИН"] : 0;
 
                 return view('components.admin.datatables.items_list_to_add', compact('addItem', 'visibility', 'warehouse'));
             })->editColumn('promo', function (Item $item) {
@@ -151,7 +156,8 @@ class ProductController extends Controller
         $brands = Brand::all();
         $categories = Category::published()->get();
         $warehouses = Warehouse::all();
-        return view('admin.items.create', compact('categories', 'manufacturers', 'items', 'statuses', 'types', 'categories', 'warehouses', 'brands', 'colors_options', 'sizes_options'));
+        $dropzone_images_folder = time() . Str::random(5);
+        return view('admin.items.create', compact('categories', 'manufacturers', 'items', 'statuses', 'types', 'categories', 'warehouses', 'brands', 'colors_options', 'sizes_options', 'dropzone_images_folder'));
     }
 
     public function edit(Item $product)
@@ -197,15 +203,20 @@ class ProductController extends Controller
         $item_variations = ItemType::where('item', $product->id)->where('class', 2)->where('value', '!=', 'Размер')->get();
         $media = $product->media->sortBy('sort');
 
-        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo", "item_colors", "item_sizes", "item_variations", "media", "compatible_brands", "compatible_models", "compatible_years"));
+        $dropzone_images_folder = time() . Str::random(5);
+
+        return view('admin.items.edit', compact("item", "statuses", "brands", "types", "categories", "item_categories_id", "item_related", "label", "warehouses", "item_warehouses", "items", "seo", "item_colors", "item_sizes", "item_variations", "media", "compatible_brands", "compatible_models", "compatible_years", "dropzone_images_folder"));
     }
 
     public function store(StoreItemRequest $request)
     {
         $item = new Item;
-        $this->itemService->store($request->all(), $item);
-        $this->storeProductImages($item);
-        $this->storeProductB2bImages($item);
+        $emag_sync = $this->itemService->store($request->all(), $item);
+        $this->storeProductImages($item, $request->dropzone_images_folder);
+        $this->storeProductB2bImages($item, $request->dropzone_images_folder);
+        if (isset($emag_sync['isError']) && $emag_sync['isError'] == true) {
+            return redirect()->back()->with('error', 'EMAG error: ' . $emag_sync['messages'][0]);
+        }
         return redirect()->route('admin.products.index')->with('success',  'Продуктът беше успешно създаден.');
     }
 
@@ -231,6 +242,10 @@ class ProductController extends Controller
                     $this->deleteMediaB2b($image);
                 }
             }
+            if ($product->emag) {
+                $emag = new EmagService();
+                $emag->makeInactive($product);
+            }
             $product->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтри продукта.']);
         }
@@ -239,10 +254,12 @@ class ProductController extends Controller
 
     public function update(UpdateItemRequest $request, Item $product)
     {
-        $this->storeProductImages($product);
-        $this->storeProductB2bImages($product);
-        $this->itemService->update($request->all(), $product);
-        if (isset($request->save_and_close)) {
+        $this->storeProductImages($product, $request->dropzone_images_folder);
+        $this->storeProductB2bImages($product, $request->dropzone_images_folder);
+        $emag_sync = $this->itemService->update($request->all(), $product);
+        if (isset($emag_sync['isError']) && $emag_sync['isError'] == true) {
+            return redirect()->back()->with('error', 'EMAG error: ' . $emag_sync['messages'][0]);
+        } else if (isset($request->save_and_close)) {
             return redirect()->route('admin.products.index')->with('success',  'Промените бяха запазени.');
         }
         return redirect()->route('admin.products.edit', $product->{$product->getRouteKeyName()})->with('success',  'Промените бяха запазени.');
@@ -261,6 +278,17 @@ class ProductController extends Controller
     {
         $item = Item::withoutGLobalScopes()->find($item);
         $item->price = $request->price;
+        if ($item->emag) {
+            $emag = new EmagService();
+            try {
+                $response = $emag->updateProductPrice($item);
+                if (isset($response) && $response['isError'] == true) {
+                    return response()->json(['success' => false, 'message' => $response['messages'][0]]);
+                }
+            } catch (\Exception $e) {
+                $item->emag = 0;
+            }
+        }
         $item->save();
         return response()->json(['success' => true, 'message' => 'Цената беше редактирана']);
     }
@@ -280,6 +308,19 @@ class ProductController extends Controller
         if (!ItemType::where('item', $item->id)->where('is_filter_only', 0)->get()->isEmpty()) {
             return response()->json(['success' => false, 'message' => 'Продуктът съдържа няколко разновидности. Моля редактирайте ги поотделно.']);
         }
+        if ($item->emag) {
+            $emag = new EmagService();
+
+            try {
+                $response = $emag->updateStock($item);
+                if (isset($response) && $response['isError'] == true) {
+                    return response()->json(['success' => false, 'message' => $response['messages'][0]]);
+                }
+            } catch (\Exception $e) {
+                $item->emag = 0;
+            }
+        }
+
         $item->save();
         $item->setQuantityStatus();
         return response()->json(['success' => true, 'message' => 'Количеството беше редактирано']);
@@ -570,6 +611,7 @@ class ProductController extends Controller
 
     public function markAsNew(Request $request, Item $item)
     {
+        $category = Category::where('url', 'novi-predlozheniya')->first();
         if ($item) {
             $new = Carbon::now()->addMonth()->timestamp;
 
@@ -578,20 +620,27 @@ class ProductController extends Controller
             } else {
                 $item->new = $new;
             }
+            if($category && !$item->categories->contains($category)){
+                $item->categories()->attach($category->id);
+            }
             $item->save();
-            return response()->json(['success' => true, 'message' => "Успешно маркирахте продукта като нов"]);
+            return response()->json(['success' => true, 'message' => "Успешно маркирахте продукта като нов", "link" => route('admin.products.index')]);
         }
     }
     public function unmarkAsNew(Request $request, Item $item)
     {
+        $category = Category::where('url', 'novi-predlozheniya')->first();
         if ($item) {
             if ($request->is_b2b == 1) {
                 $item->up = null;
             } else {
                 $item->new = null;
             }
+            if($category && $item->categories->contains($category)){
+                $item->categories()->detach($category->id);
+            }
             $item->save();
-            return response()->json(['success' => true, 'message' => "Успешно отмаркирахте продукта като нов"]);
+            return response()->json(['success' => true, 'message' => "Успешно отмаркирахте продукта като нов","link" => route('admin.products.index')]);
         }
     }
 

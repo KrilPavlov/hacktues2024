@@ -139,13 +139,18 @@ class Order extends Model
     //     return 0;
     // }
 
-    public function updateAmount()
+    public function updateAmount($amount = null)
     {
-        $total = $this->getProductsTotal();
-        $price = $total + $this->delivery_price;
+        $price = $amount;
+        if (!$price) {
+            $total = $this->getProductsTotal();
+            $price = $total + $this->delivery_price;
+        } else {
+            $price = $amount;
+        }
         $price -= $this->getPromoCodeValue();
         $price -= $this->getAdminDiscount();
-        $this->amount = floatval(number_format($price, 2));
+        $this->amount = floatval($price);
         $this->save();
     }
 

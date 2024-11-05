@@ -74,6 +74,10 @@ class User extends Authenticatable
         return $this->belongsTo(User::class, 'responsible');
     }
 
+    public function brandDiscount(){
+        return $this->belongsToMany(Brand::class, 'brand_user_discount')->withPivot('discount');
+    }
+
     // Helper functions
     public function getFullName()
     {
@@ -128,5 +132,20 @@ class User extends Authenticatable
         }
 
         return null;
+    }
+
+    public function hasDiscountToSpecificManufacturer($manufacturer_id)
+    {
+        if($manufacturer_id){
+            $manufacturer_discount =  $this->brandDiscount()->where('brands.id', $manufacturer_id)->first();
+            if($manufacturer_discount){
+                return $manufacturer_discount->pivot->discount;
+            }
+        }
+        return 0;
+    }
+
+    public function isAdmin(){
+        return $this->admin;
     }
 }

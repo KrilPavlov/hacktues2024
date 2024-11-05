@@ -7,7 +7,7 @@
     <div class="card shadow-sm">
         <div class="card-header">
             <h3 class="card-title align-items-start flex-column">
-                <span class="card-label fw-bolder fs-3 mb-1">Създай нова слайдър</span>
+                <span class="card-label fw-bolder fs-3 mb-1">Създай нов слайдър</span>
             </h3>
         </div>
         <form method="POST" action="{{ route('admin.product-sliders.store') }}" enctype="multipart/form-data">

@@ -6,6 +6,7 @@ namespace App\Services\Admin;
 use App\Models\Brand;
 use App\Models\BrandModel;
 use App\Models\BrandModelYear;
+use App\Models\Category;
 use App\Models\Item;
 use App\Models\ItemCompatible;
 use App\Models\ItemMedia;
@@ -18,9 +19,15 @@ use App\Models\Warehouse;
 use Carbon\Carbon;
 use DateTime;
 use Illuminate\Support\Str;
+use App\Services\Admin\EmagService;
 
 class ItemService
 {
+    protected $emagService;
+    public function __construct(EmagService $emagService)
+    {
+        $this->emagService = $emagService;
+    }
 
     public function store(array $data, Item $item)
     {
@@ -65,15 +72,17 @@ class ItemService
         if (isset($data['edate']) && $data['b2b_promo']) {
             $item->edate = DateTime::createFromFormat('d.m.Y', $data['edate'])->getTimestamp();
         }
-        if(isset($data['new_product'])){
-            $new = Carbon::now()->addMonth()->timestamp;
+        $new = Carbon::now()->addMonth()->timestamp;
+        if (isset($data['new_product'])) {
             $item->new = $new;
         }
-        if(isset($data['b2b_new_product'])){
-            $new = Carbon::now()->addMonth()->timestamp;
-            $item->new = $new;
+        if (isset($data['b2b_new_product'])) {
+            $item->up = $new;
         }
         $item->save();
+        
+
+
 
         $this->setWarehouseStatus($data, $item);
         $this->setMarketplace($data, $item);
@@ -83,7 +92,13 @@ class ItemService
         $this->setCompatibleModels($item, $data);
         $this->setVariations($item, $data);
         $item->setQuantityStatus();
-        return $item;
+        $response = [];
+        if ($item->emag && $item->published) {
+            $response = $this->emagService->uploadProduct($item);
+        }
+        //$this->emagService->readCategory(3950);
+        //$this->emagService->readVat();
+        return $response;
     }
     public function update(array $data, Item $item)
     {
@@ -141,12 +156,23 @@ class ItemService
         $this->setVariations($item, $data);
         $this->setCompatibleModels($item, $data);
         $item->setQuantityStatus();
-        return $item;
+        $response = [];
+        $this->emagService->makeInactive($item);
+        if ($item->emag && $item->published) {
+            $response = $this->emagService->updateProduct($item);
+        }else{
+            $this->emagService->makeInactive($item);
+        }
+        //$this->emagService->readCategory(3950);
+        //$this->emagService->readVat();
+
+        return $response;
     }
 
     private function generateSlug($name)
     {
-        $slug = 'pr-'.Str::slug($name);
+        $slug = 'pr-' . Str::slug($name);
+        $slug = 'pr-' . Str::slug($name);
         $count = Item::where('url', $slug)->count();
         if ($count > 0) {
             $slug = $slug . '-' . $count;
@@ -160,7 +186,8 @@ class ItemService
         if ($product) {
             $new_product = $product->replicate();
             $new_product->published = 0;
-            $new_product->new = now()->getTimestamp();
+            $new_product->new = Carbon::now()->addMonth()->timestamp;
+            $new_product->up = Carbon::now()->addMonth()->timestamp;
             $new_name = $product->name;
             $new_url = $product->url;
             do {
@@ -224,6 +251,8 @@ class ItemService
                     $new_item_image->save();
                 }
             }
+            $new_products_category = Category::where('url', 'novi-predlozheniya')->first();
+            $new_product->categories()->attach($new_products_category->id);
             return $new_product;
         }
         return null;
@@ -430,10 +459,18 @@ class ItemService
     private function setCategories($data, $item)
     {
         // dd($item->categories());
+        $new_products_category = Category::where('url', 'novi-predlozheniya')->first();
+        $is_new_product = $item->isNew() ||  $item->isUp();
         if ($item->categories()->exists()) {
             $item->categories()->detach();
         }
         $item->categories()->attach($data['category']);
+        $is_in_new_category = $item->categories()->where('url', 'novi-predlozheniya')->exists();
+        if ($is_new_product && !$is_in_new_category) {
+            $item->categories()->attach($new_products_category->id);
+        }else if(!$is_new_product && $is_in_new_category){
+            $item->categories()->detach($new_products_category->id);
+        }
     }
 
     private function setItemRelated($data, $item)

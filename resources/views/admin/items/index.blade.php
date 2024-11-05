@@ -122,6 +122,9 @@
                             <div class="col-md-2">
                                 <button class="btn btn-primary" type="button" id="clone-mass-btn">Клонирай</button>
                             </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-primary" type="button" id="emag-send-mass-btn">Изпрати към eMag</button>
+                            </div>
                         </div>
                         <div class="row">
                             <!--                                <div class="col-md-2">
@@ -168,6 +171,14 @@
             </div>
         </form>
         <form action="{{ route('admin.products-mass.clone') }}" method="POST" id="product-clone-form">
+            @csrf
+            @method('POST')
+
+            <div class="product-list">
+
+            </div>
+        </form>
+        <form action="{{ route('admin.products-mass.emag.send') }}" method="POST" id="emag-send-form">
             @csrf
             @method('POST')
 

@@ -15,6 +15,7 @@
     @csrf
     @method('PUT')
     <!--begin::Aside column-->
+    <input type="hidden" name="dropzone_images_folder" value="{{$dropzone_images_folder}}">
     <div class="d-flex justify-content-end col">
         <a href="{{ url()->previous() }}" id="kt_ecommerce_add_product_cancel" class="btn btn-light me-5">Назад</a>
         <a href="{{route('admin.item_clone', $item)}}" id="clone" class="btn btn-primary me-5">
@@ -461,7 +462,7 @@
                                         </div>
                                     </div>
                                     <div class="d-flex gap-10">
-                                        <input type="text" class="form-control mb-2" disabled value="СКЛАД 9  СОФИЯ">
+                                        <input type="text" class="form-control mb-2" disabled value="СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ">
                                         <div class="form-check form-switch form-check-custom form-check-solid">
                                             <input class="form-check-input" name="warehouse-2" type="checkbox" {{($item->warehouse_9_status == 1)  ? 'checked' : ''}} id="flexSwitchDefault" />
                                             <label class="form-check-label" for="warehouse-2">
@@ -921,7 +922,6 @@
                     is_b2b: isB2b
                 },
                 success: function(response) {
-                    console.log('Операцията е успешна:', response);
                     // Обновление на UI в зависимост от това кой бутон е натиснат
                     if (button.id === 'b2b-new-mark-button') {
                         $('#b2b-new-mark-button').hide();

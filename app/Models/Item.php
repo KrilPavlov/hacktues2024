@@ -124,7 +124,6 @@ class Item extends Model
             case 4:
                 return $query->addSelect('items.*')->selectRaw('coalesce(promo, items.price) as total')->orderBy('total', 'desc')->orderBy('status');
                 break;
-            case 0:
             case 5:
                 return $query->orderBy('id', 'desc')->orderBy('status');
                 break;
@@ -136,6 +135,10 @@ class Item extends Model
     public function scopeAvailable($query)
     {
         return $query->where('quantity', '>', 0);
+    }
+    public function scopeB2bAvailable($query)
+    {
+        return $query->where('qty', '>', 0);
     }
 
     // Relations
@@ -240,10 +243,19 @@ class Item extends Model
 
     public function hasPromo()
     {
-        if (Auth::check() && Auth::user()->discount > 0) {
+        if (Auth::check() && Auth::user()->discount > 0 && !Auth::user()->isAdmin()) {
             return true;
         }
 
+        if ($this->manufacturer) {
+            $brand = Brand::find($this->manufacturer);
+            if ($brand && $brand->discount) {
+                return true;
+            }
+            if (Auth::check() && !Auth::user()->isAdmin() && (Auth::user()->hasDiscountToSpecificManufacturer($this->manufacturer) > 0)) {
+                return true;
+            }
+        }
         return $this->hasProductPromo();
     }
 
@@ -257,7 +269,7 @@ class Item extends Model
                         return true;
                     }
                 } elseif (!filled($this->fdate) && filled($this->tdate)) {
-                    if ($now <= $this->fdate) {
+                    if ($now <= $this->tdate) {
                         return true;
                     }
                 } elseif ($now >= $this->fdate && $now <= $this->tdate) {
@@ -278,28 +290,36 @@ class Item extends Model
 
     public function getPromoPercent()
     {
-        $promoPercent = round(100 - (($this->promo / $this->price) * 100));
+        $promoPercent = 0;
+
+        // Check if this product has brand discount
         $brand = $this->manufacturer ? Brand::find($this->manufacturer) : null;
         if ($brand && $brand->discount) {
-            $promoPercent = $promoPercent > $brand->discount ? $promoPercent : $brand->discount;
+            $promoPercent = $brand->discount;
         }
 
-        if (Auth::check() && Auth::user()->discount > 0) {
-            if ($this->hasProductPromo() || ($brand && $brand->discount)) {
-                // compare the promos
-                if ($promoPercent > Auth::user()->discount) {
-                    return $promoPercent;
-                }
+        //Check if user has brand discount
+        if (Auth::check() && !Auth::user()->isAdmin() && $brand && Auth::user()->hasDiscountToSpecificManufacturer($this->manufacturer)) {
+            $user_brand_discount = Auth::user()->hasDiscountToSpecificManufacturer($this->manufacturer);
+            $promoPercent = ($promoPercent > $user_brand_discount) ? $promoPercent : $user_brand_discount;
+        }
+
+        //Check if user has all products discount
+        if (Auth::check() && !Auth::user()->isAdmin() && Auth::user()->discount > 0) {
+            if(Auth::user()->discount > $promoPercent){
+                $promoPercent = Auth::user()->discount;
             }
-            return Auth::user()->discount;
         }
-
-        return $promoPercent;
+        // Check if product has own discount
+        return $this->getProductPromoPercent() > $promoPercent ? $this->getProductPromoPercent() : $promoPercent;
     }
 
     private function getProductPromoPercent()
     {
-        return round(100 - (($this->promo / $this->price) * 100));
+        if($this->hasProductPromo()){
+            return $this->promo ? round(100 - (($this->promo / $this->price) * 100)) : 0;
+        }
+        return 0;
     }
 
     public function getDifferenceB2b($convert = false)
@@ -309,28 +329,42 @@ class Item extends Model
 
     public function getFinalPrice()
     {
-        if (Auth::check() && Auth::user()->discount > 0) {
-            $priceWithUserDiscount = removePercent($this->price, Auth::user()->discount);
+        // if (Auth::check() && Auth::user()->discount > 0) {
+        //     $priceWithUserDiscount = removePercent($this->price, Auth::user()->discount);
 
-            if ($this->hasProductPromo() && $this->promo < $priceWithUserDiscount) {
-                return priceFormat($this->promo);
-            }
+        //     if ($this->hasProductPromo() && $this->promo < $priceWithUserDiscount) {
+        //         return priceFormat($this->promo);
+        //     }
 
-            return priceFormat($priceWithUserDiscount);
+        //     return priceFormat($priceWithUserDiscount);
+        // }
+
+        // if ($this->hasPromo()) {
+        //     return priceFormat($this->getProductPromoPrice());
+        // }
+        // return priceFormat($this->price);
+        if($this->hasProductPromo() && $this->getPromoPercent() == $this->getProductPromoPercent()){
+            return $this->promo;
         }
-
-        if ($this->hasProductPromo()) {
-            return priceFormat($this->getProductPromoPrice());
-        }
-        return priceFormat($this->price);
+        return removePercent($this->price, $this->getPromoPercent());
+        
     }
 
     private function getProductPromoPrice()
     {
         $brand_discount = $this->price;
-        $brand = Brand::find($this->manufacturer);
+        $brand = $this->manufacturer ? Brand::find($this->manufacturer) : null;
+
+        // Check if this product manufacturer has discount
         if ($brand && $brand->discount) {
             $brand_discount = removePercent($this->price, $brand->discount);
+        }
+
+        // Check if logged user has brand(manufacturer discount) of this product
+        if (Auth::check() && !Auth::user()->isAdmin() && $this->manufacturer) {
+            $user_brand_discount = Auth::user()->hasDiscountToSpecificManufacturer($this->manufacturer);
+            $user_brand_discount = removePercent($this->price, $user_brand_discount);
+            $brand_discount = $user_brand_discount < $brand_discount ? $user_brand_discount : $brand_discount;
         }
         if ($this->promo < $brand_discount) {
             return $this->promo;
@@ -811,7 +845,6 @@ class Item extends Model
     public function isAvailableInWarehouse($warehouse)
     {
         $warehouseInfo = unserialize($this->warehouse);
-
         if ($warehouse == 1) {
             if ($this->warehouse_1_status == 1) {
                 return false;
@@ -819,7 +852,7 @@ class Item extends Model
 
             if (!empty($warehouseInfo)) {
                 if (array_key_exists('СКЛАД 1', $warehouseInfo)) {
-                    return $warehouseInfo['СКЛАД 1'] > 0;
+                    return $warehouseInfo['СКЛАД 1'];
                 }
             }
         } else if ($warehouse == 9) {
@@ -828,8 +861,8 @@ class Item extends Model
             }
 
             if (!empty($warehouseInfo)) {
-                if (array_key_exists('СКЛАД 9  СОФИЯ', $warehouseInfo)) {
-                    return $warehouseInfo['СКЛАД 9  СОФИЯ'] > 0;
+                if (array_key_exists('СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ', $warehouseInfo)) {
+                    return $warehouseInfo['СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ'];
                 }
             }
         } else if ($warehouse == 3) {
@@ -838,7 +871,7 @@ class Item extends Model
             }
             if (!empty($warehouseInfo)) {
                 if (array_key_exists('СКЛАД ПЛОВДИВ', $warehouseInfo)) {
-                    return $warehouseInfo['СКЛАД ПЛОВДИВ'] > 0;
+                    return $warehouseInfo['СКЛАД ПЛОВДИВ'];
                 }
             }
         }
@@ -960,5 +993,10 @@ class Item extends Model
     public function hasVariants()
     {
         return $this->hasColors() || $this->hasTypes();
+    }
+
+    public function priceForEmag() {
+        $increasedPrice = $this->price * 1.20;
+        return $increasedPrice;
     }
 }

@@ -79,7 +79,9 @@ use App\Http\Controllers\Admin\MessageController as AdminMessageController;
 use App\Http\Controllers\GuarantyController;
 use App\Http\Controllers\PromocodeController;
 use App\Http\Controllers\Admin\GuarantyController as AdminGuarantyController;
+use App\Http\Controllers\CarmediaController;
 use App\Models\HiddenPage;
+use App\Models\Item;
 
 /*
 |--------------------------------------------------------------------------
@@ -91,6 +93,10 @@ use App\Models\HiddenPage;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::get('/test', function(){
+    $product = Item::where('id', 13047)->first();
+    $product->isAvailableInWarehouse(1);
+});
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -267,6 +273,7 @@ Route::post('/items/question/{item}', [ItemController::class, 'sendQuestion'])->
 
 Route::get('/items-xml', [ItemXmlController::class, 'index']);
 Route::post('/guaranty-store', [GuarantyController::class, 'store'])->name('guaranty.store');
+Route::get('/carmedia-data', [CarmediaController::class, 'index'])->name('carmedia.data');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminLoginController::class, 'showLoginForm'])->name('login');
@@ -291,6 +298,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('get-subcategories/{id}', [AdminCategoryController::class, 'getSubcategories']);
         Route::get('categories-sorting',[AdminCategoryController::class, 'categoriesSorting'])->name('categories.sorting');
         Route::put('/save-categories-order',[AdminCategoryController::class, 'updateCategoriesOrder'])->name('categories.update-order');
+        Route::get('/categories-new-products-sync/{category}',[AdminCategoryController::class, 'syncNewProducts'])->name('categories.sync-new-products');
         Route::get('products/seod', [AdminProductController::class, 'generateSeoDescription'])->name('generateSeoDescription');
         Route::get('categories/seod', [AdminCategoryController::class, 'generateSeoDescription'])->name('generateCategorySeoDescription');
         Route::put('products/{item:id}/price', [AdminProductController::class, 'updatePrice'])->name('products.update-price');
@@ -300,6 +308,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/products-mass/remove-promo', [AdminProductMassUpdateController::class, 'removePromo'])->name('products-mass.remove-promo');
         Route::put('/products-mass/remove', [AdminProductMassUpdateController::class, 'remove'])->name('products-mass.remove');
         Route::post('/products-mass/clone', [AdminProductMassUpdateController::class, 'clone'])->name('products-mass.clone');
+        Route::post('/products-mass/emag-send', [AdminProductMassUpdateController::class, 'emagSend'])->name('products-mass.emag.send');
         Route::post('/products/create/color', [AdminProductController::class, 'storeColor'])->name('store.color');
         Route::post('/products/media', [DropzoneImageController::class, 'store'])->name('store.dropzone');
         Route::post('/products/b2b/media', [DropzoneImageController::class, 'storeB2b'])->name('store.dropzone_b2b');
