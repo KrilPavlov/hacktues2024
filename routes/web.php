@@ -14,6 +14,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\B2B\DocumentController;
 use App\Http\Controllers\BlackFridayController;
+use App\Http\Controllers\Admin\BlackFridayController as AdminBlackFridayController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BoricaController;
 use App\Http\Controllers\CartController;
@@ -386,6 +387,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('brand-model', AdminBrandModelController::class);
         Route::resource('model-year', AdminModelYearController::class);
         Route::resource('returns', AdminGuarantyController::class);
+
+        Route::get('/black-friday/edit', [AdminBlackFridayController::class, 'edit'])->name('black-friday.edit');
+        Route::put('/black-friday/{black_friday}', [AdminBlackFridayController::class, 'update'])->name('black-friday.update');
     });
 
     Route::middleware(['marketing'])->group(function () {

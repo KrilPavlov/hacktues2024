@@ -121,9 +121,9 @@ class Category extends Model
         return $this->getParents()->implode('name', ' > ');
     }
 
-    public function getPromoProducts()
+    public function getPromoProducts($limit = 8)
     {
-        return $this->items()->inRandomOrder()->limit(8)->get();
+        return $this->items()->inRandomOrder()->limit($limit)->get();
     }
     public function gatNameSpanned()
     {

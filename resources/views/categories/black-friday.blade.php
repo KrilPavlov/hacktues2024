@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'MaxAuto24 - Black Friday')
+@section('title', $blackFriday->title)
 @section('meta_robots')
     <meta name="robots" content="noindex" />
 @endsection
@@ -62,7 +62,7 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="products-container">
-                                @foreach($category->getPromoProducts() as $item)
+                                @foreach($category->getPromoProducts($blackFriday->limit) as $item)
                                     @component('components.item', ['listType' => 1, 'item' => $item])@endcomponent
                                 @endforeach
                             </div>
