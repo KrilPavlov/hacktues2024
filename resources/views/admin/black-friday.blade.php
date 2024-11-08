@@ -58,7 +58,7 @@
                     <select class="form-select mb-2" id="categories" name="categories[]" data-control="select2" data-placeholder="Изберете категории" multiple="multiple" required>
                         <option></option>
                         @foreach($categories as $category)
-                            <option value="{{ $category->id }}" {{ in_array($category->id, $blackFridayCategories->pluck('id')->toArray()) ? 'selected' : '' }}>{{$category->typeRelation->name}} -> {{ $category->name }}</option>
+                            <option value="{{ $category->id }}" {{ in_array($category->id, $blackFridayCategories->pluck('category_id')->toArray()) ? 'selected' : '' }}>{{$category->typeRelation->name}} -> {{ $category->name }}</option>
                         @endforeach
                     </select>
                     @error('limit') <span class="form-text text-danger">{{ $message }}</span> @enderror
