@@ -14,6 +14,10 @@ class Item extends Model
 {
     use HasFactory;
 
+    protected $casts = [
+        'is_in_black_friday' => 'boolean'
+    ];
+
     /**
      * The "booted" method of the model.
      *
@@ -347,7 +351,7 @@ class Item extends Model
             return $this->promo;
         }
         return removePercent($this->price, $this->getPromoPercent());
-        
+
     }
 
     private function getProductPromoPrice()

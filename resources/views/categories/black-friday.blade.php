@@ -62,7 +62,7 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="products-container">
-                                @foreach($category->getPromoProducts($blackFriday->limit) as $item)
+                                @foreach($category->getBlackFridayProducts($blackFriday->limit) as $item)
                                     @component('components.item', ['listType' => 1, 'item' => $item])@endcomponent
                                 @endforeach
                             </div>

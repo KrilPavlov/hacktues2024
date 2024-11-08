@@ -125,6 +125,11 @@ class Category extends Model
     {
         return $this->items()->inRandomOrder()->limit($limit)->get();
     }
+
+    public function getBlackFridayProducts($limit = 8)
+    {
+        return $this->items()->where('is_in_black_friday', true)->inRandomOrder()->limit($limit)->get();
+    }
     public function gatNameSpanned()
     {
         $name = null;

@@ -130,6 +130,10 @@
                     <label for="delivery_on_request" class="form-check-label">Доставка по заявка</label>
                 </div>
                 <div class="form-check form-check-custom form-check-solid mb-2">
+                    <input name="is_in_black_friday" class="form-check-input" type="checkbox" id="is_in_black_friday" />
+                    <label for="is_in_black_friday" class="form-check-label">Участва в черен петък</label>
+                </div>
+                <div class="form-check form-check-custom form-check-solid mb-2">
                     <input name="new_product" class="form-check-input" type="checkbox" id="new_product" checked="checked" />
                     <label for="new_product" class="form-check-label">Маркирай като нов продукт</label>
                 </div>
