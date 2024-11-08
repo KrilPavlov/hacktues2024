@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\BlackFriday;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Item;
@@ -55,7 +56,7 @@ class ViewServiceProvider extends ServiceProvider
             $view->with('messageDate', $messageDate);
         });
 
-        $blackFridayBtn = Category::where('id', 293)->where('published', 1)->first();
+        $blackFridayBtn = BlackFriday::active()->first();
         $christmas = Category::where('id', 318)->where('published', 1)->first();
 
         View::composer('partials.header', function ($view) use ($blackFridayBtn) {
