@@ -43,6 +43,7 @@ class ItemService
         $item->published = isset($data['published']) ? 1 : 0;
         $item->hide_price_when_out_of_stock = isset($data['stock_hide']) ? 1 : 0;
         $item->status_delivery_on_request = isset($data['delivery_on_request']) ? 1 : 0;
+        $item->is_in_black_friday = isset($data['is_in_black_friday']) ? 1 : 0;
         $item->name = $data['product_name'];
         $item->url = $data['url'];
         $item->code = $data['code'];
@@ -80,7 +81,7 @@ class ItemService
             $item->up = $new;
         }
         $item->save();
-        
+
 
 
 
@@ -113,6 +114,7 @@ class ItemService
         $item->published = isset($data['published']) ? 1 : 0;
         $item->hide_price_when_out_of_stock = isset($data['stock_hide']) ? 1 : 0;
         $item->status_delivery_on_request = isset($data['delivery_on_request']) ? 1 : 0;
+        $item->is_in_black_friday = isset($data['is_in_black_friday']) ? 1 : 0;
         $item->name = $data['product_name'];
         $item->url = $data['url'];
         $item->code = $data['code'];

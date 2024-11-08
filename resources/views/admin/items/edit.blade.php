@@ -149,6 +149,10 @@
                         <input id="delivery_on_request" name="delivery_on_request" class="form-check-input" type="checkbox" @if($item->status_delivery_on_request) checked @endif value="{{$item->status_delivery_on_request}}" />
                         <label for="delivery_on_request" class="form-check-label">Доставка по заявка</label>
                     </div>
+                    <div class="form-check form-check-custom form-check-solid mb-2">
+                        <input id="is_in_black_friday" name="is_in_black_friday" class="form-check-input" type="checkbox" @if($item->is_in_black_friday) checked @endif value="1" />
+                        <label for="is_in_black_friday" class="form-check-label">Участва в черен петък</label>
+                    </div>
 
                     <div class="form-check form-check-custom form-check-solid mb-2">
                         <button class="btn btn-warning" id="new-mark-button" @if($item->isNew()) style="display: none;" @endif data-route="{{route('admin.mark_as_new', $item)}}" data-is-b2b="">Маркирай като нов продукт </button>
