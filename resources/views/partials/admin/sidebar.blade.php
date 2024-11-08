@@ -155,6 +155,9 @@
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/communication/com012.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.messages.index'), 'active' => request()->is('admin/messages*')])
                 Съобщения
                 @endcomponent
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/ecommerce/ecm011.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.black-friday.edit'), 'active' => request()->is('admin/black-friday*')])
+                    Черен петък
+                @endcomponent
                 <div class="menu-item">
                     <div class="menu-content">
                         <div class="separator mx-1 my-4"></div>
