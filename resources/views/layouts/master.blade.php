@@ -183,10 +183,15 @@
 
     @stack('head_styles')
 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.remove('page-load');
+        });
+    </script>
     @stack('head_scripts')
 </head>
 
-<body>
+<body class="page-load">
 
     @if (session()->has('success'))
         <div class="alert-message">
@@ -194,6 +199,13 @@
         </div>
     @endif
     <style>
+        body {
+            opacity: 1;
+            transition: opacity 250ms ease-in-out;
+        }
+        body.page-load{
+            opacity: 0;
+        }
         .alert-message {
             position: fixed;
             z-index: 9999;
