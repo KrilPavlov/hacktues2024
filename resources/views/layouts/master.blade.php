@@ -201,7 +201,7 @@
     <style>
         body {
             opacity: 1;
-            transition: opacity 250ms ease-in-out;
+            transition: opacity 150ms ease-in-out;
         }
         body.page-load{
             opacity: 0;
