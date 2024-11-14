@@ -15,7 +15,9 @@ class BlackFridayController extends Controller
         $blackFriday = BlackFriday::first();
         $blackFridayCategories = BlackFridayCategory::orderBy('order')->get();
 
-        $categories = Category::published()->get();
+        //This is made because of order
+        $ids = BlackFridayCategory::orderBy('order')->get()->pluck('category_id')->toArray();
+        $categories = Category::published()->orderByRaw(\DB::raw('FIELD(id, ' . implode(',', $ids) . ')'))->get();
 
         return view('admin.black-friday', compact('blackFriday', 'categories', 'blackFridayCategories'));
     }
@@ -31,13 +33,11 @@ class BlackFridayController extends Controller
 
         BlackFridayCategory::truncate();
 
-        $order = 1;
-        foreach ($request->categories as $category) {
+        foreach ($request->categories as $index => $category) {
             BlackFridayCategory::create([
                 'category_id' => $category,
-                'order' => $order
+                'order' => $index
             ]);
-            $order++;
         }
 
         return redirect()->route('admin.black-friday.edit')->with('success', 'Редактирано успешно!');
