@@ -307,6 +307,31 @@
         }
     </style>
 
+{{--    START: Black friday styles--}}
+    <style>
+        .item.black-friday-offer {
+            position: relative;
+            &:has(.promotion)::before{
+                top: 25px;
+            }
+            &::before{
+                content: "";
+                position: absolute;
+                inset: 0 auto auto 5px;
+                z-index: 1;
+                background: url({{ asset('images/black-friday-badge.svg') }});
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+                display: block;
+                width: 50px;
+                min-width: 50px;
+                aspect-ratio: 1;
+            }
+        }
+    </style>
+{{--    END: Black friday styles--}}
+
     @if (isB2b())
         <script>
             document.documentElement.style.setProperty('--primary', '#fe7804')

@@ -145,7 +145,7 @@ $black-friday: url('data:image/svg+xml,<%3Fxml version="1.0" encoding="UTF-8"%3F
                 }
                 .cleall{display: none;}
 
-            } 
+            }
         }
         .col-lg-4 > .primary-btn{
             margin-top: 40px;
@@ -177,7 +177,7 @@ $black-friday: url('data:image/svg+xml,<%3Fxml version="1.0" encoding="UTF-8"%3F
         display: flex;
         background-color: #055F08;
         gap: 10px;
-        padding-inline: 0; 
+        padding-inline: 0;
         transition: background .4s ease;
         @include media-md{
             overflow: visible;
@@ -192,23 +192,3 @@ $black-friday: url('data:image/svg+xml,<%3Fxml version="1.0" encoding="UTF-8"%3F
 
 //style="background-color: green; display: flex; flex-direction: row; gap: 10px;"
 
-.item.black-friday-offer {
-    position: relative;
-    &:has(.promotion)::before{
-        top: 25px;
-    }
-    &::before{
-        content: "";
-        position: absolute;
-        inset: 0 auto auto 5px;
-        z-index: 1;
-        background: $black-friday;
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-        display: block;
-        width: 50px;
-        min-width: 50px;
-        aspect-ratio: 1;
-    }
-}
