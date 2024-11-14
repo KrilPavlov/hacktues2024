@@ -309,7 +309,7 @@
 
 {{--    START: Black friday styles--}}
     <style>
-        .item.black-friday-offer {
+        .black-friday-offer {
             position: relative;
             &:has(.promotion)::before{
                 top: 25px;
@@ -317,7 +317,7 @@
             &::before{
                 content: "";
                 position: absolute;
-                inset: 0 auto auto 5px;
+                inset: 205px auto auto 5px;
                 z-index: 1;
                 background: url({{ asset('images/black-friday-badge.svg') }});
                 background-size: contain;
@@ -328,6 +328,10 @@
                 min-width: 50px;
                 aspect-ratio: 1;
             }
+        }
+        .lside.black-friday-offer::before {
+            inset: 20px auto 20px auto;
+            right: 20px;
         }
     </style>
 {{--    END: Black friday styles--}}
