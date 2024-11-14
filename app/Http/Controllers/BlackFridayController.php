@@ -21,7 +21,10 @@ class BlackFridayController extends Controller
 
         $blackFriday = BlackFriday::active()->first();
         $blackFridayCategory = Category::withoutGlobalScopes()->find(293);
-        $blackFridayProducts = $blackFridayCategory->items()->inRandomOrder()->limit($blackFriday->limit)->get();
+        $blackFridayProducts = Item::where('is_in_black_friday', true)
+            ->inRandomOrder()
+            ->limit($blackFriday->limit)
+            ->get();
 //        $blackFridayProducts = BlackFridayProduct::orderBy('order')->limit($blackFriday->limit)->get();
 
         $ids = BlackFridayCategory::orderBy('order')->get()->pluck('category_id')->toArray();

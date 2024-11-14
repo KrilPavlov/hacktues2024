@@ -55,7 +55,7 @@
 
                 <div class="form-group mb-2">
                     <label for="categories" class="form-label">Категории</label>
-                    <select class="form-select mb-2" id="categories" name="categories[]" data-control="select2" data-placeholder="Изберете категории" multiple="multiple" required>
+                    <select id="categories" name="categories[]" data-placeholder="Изберете категории" multiple="multiple" required>
                         <option></option>
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}" {{ in_array($category->id, $blackFridayCategories->pluck('category_id')->toArray()) ? 'selected' : '' }}>{{$category->typeRelation->name}} -> {{ $category->name }}</option>
@@ -69,4 +69,19 @@
             </div>
         </form>
     </div>
+
+    <script>
+        $("#categories").selectize({
+            plugins: ['drag_drop', 'remove_button'],
+            searchField: ['text'],
+            searchPlaceholder: "Търсене...",
+            removeButton: true,
+            hideSelected: true,
+            respect_word_boundaries: false,
+        });
+    </script>
 @endsection
+
+{{--@push('scripts')--}}
+{{--    <script src="{{ asset('assets/js/weband/black-friday-sort-categories.js') }}"></script>--}}
+{{--@endpush--}}
