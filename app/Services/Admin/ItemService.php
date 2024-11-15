@@ -96,6 +96,10 @@ class ItemService
         $response = [];
         if ($item->emag && $item->published) {
             $response = $this->emagService->uploadProduct($item);
+            if (isset($response['isError']) && $response['isError']) {
+                $item->emag = false;
+                $item->save();
+            }
         }
         //$this->emagService->readCategory(3950);
         //$this->emagService->readVat();
@@ -159,10 +163,14 @@ class ItemService
         $this->setCompatibleModels($item, $data);
         $item->setQuantityStatus();
         $response = [];
-        $this->emagService->makeInactive($item);
+
         if ($item->emag && $item->published) {
             $response = $this->emagService->updateProduct($item);
-        }else{
+            if (isset($response['isError']) && $response['isError']) {
+                $item->emag = false;
+                $item->save();
+            }
+        } else {
             $this->emagService->makeInactive($item);
         }
         //$this->emagService->readCategory(3950);
@@ -470,7 +478,7 @@ class ItemService
         $is_in_new_category = $item->categories()->where('url', 'novi-predlozheniya')->exists();
         if ($is_new_product && !$is_in_new_category) {
             $item->categories()->attach($new_products_category->id);
-        }else if(!$is_new_product && $is_in_new_category){
+        } else if (!$is_new_product && $is_in_new_category) {
             $item->categories()->detach($new_products_category->id);
         }
     }
