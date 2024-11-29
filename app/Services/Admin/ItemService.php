@@ -171,9 +171,9 @@ class ItemService
         return $response;
     }
 
+    // TODO extract to a helper
     private function generateSlug($name)
     {
-        $slug = 'pr-' . Str::slug($name);
         $slug = 'pr-' . Str::slug($name);
         $count = Item::where('url', $slug)->count();
         if ($count > 0) {
