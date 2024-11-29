@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 class BlackFriday extends Model
 {
@@ -28,4 +29,25 @@ class BlackFriday extends Model
     {
         return $query->where('start_date', '<=', now())->where('end_date', '>=', now());
     }
+
+    //Methods
+    public function getFormattedDateRange()
+    {
+        Carbon::setLocale('bg');
+
+        $startDate = Carbon::parse($this->start_date);
+        $endDate = Carbon::parse($this->end_date);
+
+        $formattedStartDate = $startDate->translatedFormat('d F Y');
+        $formattedEndDate = $endDate->translatedFormat('d F Y');
+
+        if ($startDate->format('F Y') === $endDate->format('F Y')) {
+            $formattedDateRange = "от {$startDate->day} до {$endDate->day} {$startDate->translatedFormat('F Y')}";
+        } else {
+            $formattedDateRange = "от {$formattedStartDate} до {$formattedEndDate}";
+        }
+
+        return $formattedDateRange;
+    }
+
 }

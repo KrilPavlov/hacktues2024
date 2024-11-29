@@ -111,7 +111,7 @@
                         {{ session('success') }}
                     </div>
                 @endif
-                <div class="lside">
+                <div class="lside {{ $item->is_in_black_friday ? 'black-friday-offer' : '' }}">
                     <div class="box">
                         <div class="label">
                             {!! $item->getLabelsHtml() !!}

@@ -1,4 +1,4 @@
-<a href="{{ route('items.show', $item->url) }}" id="item{{ $item->id }}" class="item {{ $listType == 1 ? 'list' : '' }}">
+<a href="{{ route('items.show', $item->url) }}" id="item{{ $item->id }}" class="item {{ $item->is_in_black_friday ? 'black-friday-offer' : '' }} {{ $listType == 1 ? 'list' : '' }}">
     @if(isset($count))
     <meta itemprop="position" content="{{ $count }}">
     @endif
@@ -91,3 +91,4 @@
     </div>
     <div class="cleall"></div>
 </a>
+

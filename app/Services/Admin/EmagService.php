@@ -3,6 +3,8 @@
 namespace App\Services\Admin;
 
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\ClientException;
+
 
 class EmagService
 {
@@ -30,7 +32,15 @@ class EmagService
             ],
         ];
         $options = array_merge($defaultOptions, $options);
-        $response = $this->client->request($method, $url, $options);
+        try {
+            $response = $this->client->request($method, $url, $options);
+        } catch (ClientException $e) {
+            if ($e->getResponse()->getStatusCode() === 403) {
+                return ['isError' => true, 'messages' => ['Нямате достъп до услъгите на eMAG: ' . $e->getResponse()->getBody()]];
+            } else {
+                return ['isError' => true, 'messages' => ['Грешка с eMAG: ' . $e->getResponse()]];
+            }
+        }
         return json_decode($response->getBody(), true);
     }
 
@@ -131,7 +141,7 @@ class EmagService
 
         $payload = [
             [
-               'id' => $item->id,
+                'id' => $item->id,
                 'category_id' => 3950,
                 'vendor_category_id' => $item->getFirstCategory()->name,
                 'name' => $item->name,
@@ -171,7 +181,15 @@ class EmagService
             ]
         ];
         // dd($options);
-        $response = $this->makeApiRequest('POST', $endpoint, $options);
+        try {
+            $response = $this->makeApiRequest('POST', $endpoint, $options);
+        } catch (ClientException $e) {
+            if ($e->getResponse()->getStatusCode() === 403) {
+                return ['isError' => true, 'messages' => ['Нямате достъп до услъгите на eMAG: ' . $e->getResponse()->getBody()]];
+            } else {
+                return ['isError' => true, 'messages' => ['Грешка с eMAG: ' . $e->getResponse()]];
+            }
+        }
         return $response;
     }
 
@@ -213,7 +231,16 @@ class EmagService
                 'data' => $payload
             ]
         ];
-        $response = $this->makeApiRequest('POST', $endpoint, $options);
+
+        try {
+            $response = $this->makeApiRequest('POST', $endpoint, $options);
+        } catch (ClientException $e) {
+            if ($e->getResponse()->getStatusCode() === 403) {
+                return ['isError' => true, 'messages' => ['Нямате достъп до услъгите на eMAG: ' . $e->getResponse()->getBody()]];
+            } else {
+                return ['isError' => true, 'messages' => ['Грешка с eMAG: ' . $e->getResponse()]];
+            }
+        }
         return $response;
     }
 
@@ -235,5 +262,4 @@ class EmagService
         $response = $this->makeApiRequest('POST', $endpoint, $options);
         return $response;
     }
-
 }

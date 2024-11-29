@@ -1,11 +1,11 @@
-
 RewriteOptions inherit
-<IfModule mod_fcgid.c>
-AddHandler fcgid-script .php
-FcgidWrapper /home/qyn828xa/max0184/public/php.fcgi .php
-</IfModule>
 
 RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www.maxauto24.com [NC]
+RewriteRule ^(.*)$ https://maxauto24.com/$1 [L,R=301]
+
 RewriteBase /
 
 RewriteCond %{REQUEST_URI} ^/lebedki/$
@@ -17,16 +17,10 @@ RewriteRule ^.*$ https://maxauto24.com/pr-elektricheska-lebedka-5500lbs? [R=301,
 RewriteCond %{REQUEST_URI} ^/kamioni/topki-za-volan-111$
 RewriteRule ^.*$ https://maxauto24.com/kamioni? [R=301,L]
 
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
 RewriteCond %{THE_REQUEST} ^.*/index\.php 
 RewriteRule ^(.*)index.php$ /$1 [R=301,L] 
 
 RewriteRule ^(.*)/$ /$1 [L,R=301]
-
-RewriteCond %{HTTP_HOST} ^www.maxauto24.com [NC]
-RewriteRule ^(.*)$ https://maxauto24.com/$1 [L,R=301]
 
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
@@ -155,8 +149,6 @@ order allow,deny
 allow from all
 </Files>
 
-deny from 162.55.85.217
-
 RewriteCond %{HTTP_HOST} ^bicycles.maxauto24.com$ [OR]
 RewriteCond %{HTTP_HOST} ^www.bicycles.maxauto24.com$
 RewriteRule ^(.*)$ https://maxauto24.com/$1 [R=301,L]
@@ -169,6 +161,18 @@ RewriteRule ^(.*)$ https://maxauto24.com/$1 [R=301,L]
 RewriteCond %{HTTP_HOST} ^truck.maxauto24.com$ [OR]
 RewriteCond %{HTTP_HOST} ^www.truck.maxauto24.com$
 RewriteRule ^(.*)$ https://maxauto24.com/$1 [R=301,L]
+
+deny from 182.1.0.0/16
+deny from 27.124.95.0/24
+deny from 114.122.0.0/17
+deny from 36.71.136.0/24
+deny from 114.5.245.0/24
+deny from 182.3.0.0/16
+deny from 157.15.44.204
+
+RewriteRule "\.css\.gz$" "-" [T=text/css,E=no-gzip:1,E=no-brotli:1]
+RewriteRule "\.js\.gz$" "-" [T=text/javascript,E=no-gzip:1,E=no-brotli:1]
+deny from 14.137.157.0/24
 
 # php -- BEGIN cPanel-generated handler, do not edit
 # Set the “ea-php74” package as the default “PHP” programming language.

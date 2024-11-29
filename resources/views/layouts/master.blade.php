@@ -183,10 +183,15 @@
 
     @stack('head_styles')
 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.remove('page-load');
+        });
+    </script>
     @stack('head_scripts')
 </head>
 
-<body>
+<body class="page-load">
 
     @if (session()->has('success'))
         <div class="alert-message">
@@ -194,6 +199,13 @@
         </div>
     @endif
     <style>
+        body {
+            opacity: 1;
+            transition: opacity 150ms ease-in-out;
+        }
+        body.page-load{
+            opacity: 0;
+        }
         .alert-message {
             position: fixed;
             z-index: 9999;
@@ -294,6 +306,35 @@
             border-radius: 0 !important;
         }
     </style>
+
+{{--    START: Black friday styles--}}
+    <style>
+        .black-friday-offer {
+            position: relative;
+            &:has(.promotion)::before{
+                top: 25px;
+            }
+            &::before{
+                content: "";
+                position: absolute;
+                inset: 205px auto auto 5px;
+                z-index: 1;
+                background: url({{ asset('images/black-friday-badge.svg') }});
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+                display: block;
+                width: 50px;
+                min-width: 50px;
+                aspect-ratio: 1;
+            }
+        }
+        .lside.black-friday-offer::before {
+            inset: 20px auto 20px auto;
+            right: 20px;
+        }
+    </style>
+{{--    END: Black friday styles--}}
 
     @if (isB2b())
         <script>

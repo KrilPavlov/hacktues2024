@@ -67,7 +67,7 @@
 						<label class="accept" for="accept">Прочетох и приемам <a href="{{ route('terms') }}">Общи условия</a>, <a href="{{ route('cookies') }}">Бисквитки</a> и <a href="{{ route('privacy_policy') }}">Политика на поверителност</a></label>
 						<div class="clear"></div><br>
 						<strong id="code">Код за сигурност: </strong>
-						<div class="g-recaptcha mt-3" data-sitekey="{{ config('website.captcha_key') }}"></div>
+						{{-- <div class="g-recaptcha mt-3" data-sitekey="{{ config('website.captcha_key') }}"></div> --}}
 					</div>
 					<span id="sresult"></span>
 					<a class="button regist ">Регистриране</a>
@@ -110,7 +110,7 @@
 								@if($errors->b2b->has('vat')) <span class="error">{{ $errors->b2b->first('vat') }}</span> @endif
 							<div class="clear"></div>
 							<strong id="code">Код за сигурност: </strong>
-							<div class="g-recaptcha mt-3" data-sitekey="{{ config('website.captcha_key') }}"></div>
+							{{-- <div class="g-recaptcha mt-3" data-sitekey="{{ config('website.captcha_key') }}"></div> --}}
 					</form>
 					</div>
 					<span id="sresult-b2b"></span>
