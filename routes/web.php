@@ -83,6 +83,7 @@ use App\Http\Controllers\Admin\GuarantyController as AdminGuarantyController;
 use App\Http\Controllers\CarmediaController;
 use App\Models\HiddenPage;
 use App\Models\Item;
+use App\Services\Admin\EmagService;
 
 /*
 |--------------------------------------------------------------------------
@@ -94,9 +95,26 @@ use App\Models\Item;
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('/test', function(){
-    $product = Item::where('id', 13047)->first();
-    $product->isAvailableInWarehouse(1);
+
+Route::get('/get-emag-categories', function () {
+    // set_time_limit(500);
+    $emag = new EmagService();
+    $page = 13;
+    while (true) {
+        $response = $emag->readAllCategories($page);
+        dd($response);
+        if (isset($response['results'])) {
+            foreach ($response['results'] as $category) {
+                if (strpos($category['name'], 'принтер') !== false) {
+                    dd($category);
+                }
+            }
+        } else {
+            break;
+        }
+        ++$page;
+    }
+
 });
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -297,9 +315,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
         Route::get('get-categories/{id}', [AdminCategoryController::class, 'getCategories'])->name('getCategories');
         Route::get('get-subcategories/{id}', [AdminCategoryController::class, 'getSubcategories']);
-        Route::get('categories-sorting',[AdminCategoryController::class, 'categoriesSorting'])->name('categories.sorting');
-        Route::put('/save-categories-order',[AdminCategoryController::class, 'updateCategoriesOrder'])->name('categories.update-order');
-        Route::get('/categories-new-products-sync/{category}',[AdminCategoryController::class, 'syncNewProducts'])->name('categories.sync-new-products');
+        Route::get('categories-sorting', [AdminCategoryController::class, 'categoriesSorting'])->name('categories.sorting');
+        Route::put('/save-categories-order', [AdminCategoryController::class, 'updateCategoriesOrder'])->name('categories.update-order');
+        Route::get('/categories-new-products-sync/{category}', [AdminCategoryController::class, 'syncNewProducts'])->name('categories.sync-new-products');
         Route::get('products/seod', [AdminProductController::class, 'generateSeoDescription'])->name('generateSeoDescription');
         Route::get('categories/seod', [AdminCategoryController::class, 'generateSeoDescription'])->name('generateCategorySeoDescription');
         Route::put('products/{item:id}/price', [AdminProductController::class, 'updatePrice'])->name('products.update-price');
@@ -330,9 +348,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('products/clone/{product}', [AdminProductController::class, 'clone'])->name('item_clone');
         Route::post('product/mark-as-new/{item}', [AdminProductController::class, 'markAsNew'])->name('mark_as_new');
         Route::post('product/unmark-as-new/{item}', [AdminProductController::class, 'unmarkAsNew'])->name('unmark_as_new');
-        Route::get('products-sorting',[AdminProductController::class, 'productsSorting'])->name('products.sorting');
+        Route::get('products-sorting', [AdminProductController::class, 'productsSorting'])->name('products.sorting');
         Route::get('get-categories-products/{id}', [AdminProductController::class, 'getCategoriesProducts'])->name('get-categories-products');
-        Route::put('/save-products-order',[AdminProductController::class, 'updateProductsOrder'])->name('products.update-order');
+        Route::put('/save-products-order', [AdminProductController::class, 'updateProductsOrder'])->name('products.update-order');
 
         Route::get('/product-url/validation', [AdminProductController::class, 'isValidUrl'])->name('product.is-valid');
         Route::resource('products', AdminProductController::class);
@@ -506,7 +524,9 @@ Route::name('data.')->prefix('data')->group(function () {
     // Route::post('/econt/streets', [EcontController::class, 'streets'])->name('econt.streets');
     // Route::post('/econt/offices', [EcontController::class, 'offices'])->name('econt.offices');
     // Route::post('/econt/delivery', [EcontController::class, 'calculateDelivery'])->name('econt.delivery');
+
+    //API
 });
 
 //API Routes
-require __DIR__.'/api.php';
+require __DIR__ . '/api.php';
