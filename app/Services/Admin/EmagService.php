@@ -262,4 +262,17 @@ class EmagService
         $response = $this->makeApiRequest('POST', $endpoint, $options);
         return $response;
     }
+
+    public function readAllCategories($page)
+    {
+        $options = [
+            'json' => [
+                'data' => [
+					'currentPage' => $page,
+                ],
+            ],
+        ];
+        $response = $this->makeApiRequest('POST', "/category/read", $options);
+        return $response;
+    }
 }

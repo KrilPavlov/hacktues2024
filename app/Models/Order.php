@@ -614,7 +614,10 @@ class Order extends Model
         $tracking = null;
         if ($courier == 'speedy') {
             $speedy = new SpeedyRest;
-            $tracking = $speedy->getTracking($this->tracking)['parcels']; //[0]['operations'];
+            $tracking = $speedy->getTracking($this->tracking);
+            if (is_array($tracking) && isset($tracking['parcels'])) {
+                $tracking = $tracking['parcels']; //[0]['operations'];
+            }
             if ($tracking && !isset($tracking[0]['error'])) {
                 $tracking = collect($tracking[0]['operations'])->map(function ($track) {
                     $time = new DateTime($track['dateTime']);

@@ -276,6 +276,9 @@ class ProductController extends Controller
 
     public function updatePrice(Request $request, $item)
     {
+        if(!$request->price){
+            return response()->json(['success' => false, 'message' => 'Не може да зададете празна стойност като цена!']);
+        }
         $item = Item::withoutGLobalScopes()->find($item);
         $item->price = $request->price;
         if ($item->emag) {
