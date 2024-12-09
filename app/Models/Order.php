@@ -144,7 +144,7 @@ class Order extends Model
         $price = $amount;
         if (!$price) {
             $total = $this->getProductsTotal();
-            $price = $total + $this->delivery_price;
+            $price = $this->free_delivery ? $total : $total + $this->delivery_price;
         } else {
             $price = $amount;
         }

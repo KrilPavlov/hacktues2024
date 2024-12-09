@@ -43,6 +43,9 @@
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.categories.index'), 'active' => request()->is('admin/categories*')])
                 Категории
                 @endcomponent
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.free-delivery.index'), 'active' => request()->is('admin/free-delivery*')])
+                Безплатна доставка
+                @endcomponent
 
                 <div data-kt-menu-trigger="click" class="menu-item {{ (request()->is('admin/manufacturers*') || request()->is('admin/brand-model*') || request()->is('admin/model-year*') )? 'show' : '' }} menu-accordion">
                     <span class="menu-link {{ (request()->is('admin/manufacturers*') || request()->is('admin/brand-model*') || request()->is('admin/model-year*') )? 'active' : '' }}">

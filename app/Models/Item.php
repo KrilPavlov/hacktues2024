@@ -207,6 +207,11 @@ class Item extends Model
         return $this->hasMany(ItemReview::class, 'item');
     }
 
+    public function freeDelivery()
+    {
+        return $this->hasOne(FreeDelivery::class, 'product_id')->where('type', 1);
+    }
+
     public function getRelatedProducts()
     {
         $relatedItems = ItemRelated::where('item', $this->id)->get()->pluck('product')->toArray();
@@ -310,7 +315,7 @@ class Item extends Model
 
         //Check if user has all products discount
         if (Auth::check() && !Auth::user()->isAdmin() && Auth::user()->discount > 0) {
-            if(Auth::user()->discount > $promoPercent){
+            if (Auth::user()->discount > $promoPercent) {
                 $promoPercent = Auth::user()->discount;
             }
         }
@@ -320,7 +325,7 @@ class Item extends Model
 
     private function getProductPromoPercent()
     {
-        if($this->hasProductPromo()){
+        if ($this->hasProductPromo()) {
             return $this->promo ? round(100 - (($this->promo / $this->price) * 100)) : 0;
         }
         return 0;
@@ -347,11 +352,10 @@ class Item extends Model
         //     return priceFormat($this->getProductPromoPrice());
         // }
         // return priceFormat($this->price);
-        if($this->hasProductPromo() && $this->getPromoPercent() == $this->getProductPromoPercent()){
+        if ($this->hasProductPromo() && $this->getPromoPercent() == $this->getProductPromoPercent()) {
             return $this->promo;
         }
         return removePercent($this->price, $this->getPromoPercent());
-
     }
 
     private function getProductPromoPrice()
@@ -578,6 +582,24 @@ class Item extends Model
     public function getCategoryNames()
     {
         return $this->categories->implode('name', ', ');
+    }
+    public function getCategoryIds()
+    {
+        return $this->categories->pluck('id');
+    }
+
+    public function hasFreeDelivery(){
+        if(FreeDelivery::where('type', 1)->where('product_id', $this->id)->exists()){
+            return true;
+        }
+        $categories_ids = $this->getCategoryIds();
+        if(FreeDelivery::where('type', 2)->whereIn('product_id', $categories_ids)->exists()){
+            return true;
+        }
+        if($this->brand && FreeDelivery::where('type', 3)->where('product_id', $this->brand->id)->exists()){
+            return true;
+        }
+        return false;
     }
 
     public function getSimilarProducts()
@@ -999,7 +1021,8 @@ class Item extends Model
         return $this->hasColors() || $this->hasTypes();
     }
 
-    public function priceForEmag() {
+    public function priceForEmag()
+    {
         $increasedPrice = $this->price * 1.20;
         return $increasedPrice;
     }

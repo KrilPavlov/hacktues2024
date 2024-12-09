@@ -75,7 +75,7 @@
 </a>
 @endif
 @if(isset($deleteRoute))
-<a href="javascript:;" class="btn btn-icon btn-sm btn-danger delete-resource" data-delete-route="{{ $deleteRoute }}" data-row-id="{{ $rowId }}" data-toggle="tooltip" title="Изчисти">
+<a href="javascript:;" class="btn btn-icon btn-sm btn-danger delete-resource" data-delete-route="{{ $deleteRoute }}" data-row-id="{{ $rowId }}" data-toggle="tooltip" title="Премахни">
     <!--begin::Svg Icon | path: assets/media/icons/duotune/general/gen027.svg-->
     <span class="svg-icon svg-icon-5">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">

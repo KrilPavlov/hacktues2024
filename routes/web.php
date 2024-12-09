@@ -81,6 +81,7 @@ use App\Http\Controllers\GuarantyController;
 use App\Http\Controllers\PromocodeController;
 use App\Http\Controllers\Admin\GuarantyController as AdminGuarantyController;
 use App\Http\Controllers\CarmediaController;
+use App\Http\Controllers\Admin\FreeDeliveryController as AdminFreeDeliveryController;
 use App\Models\HiddenPage;
 use App\Models\Item;
 use App\Services\Admin\EmagService;
@@ -114,7 +115,6 @@ Route::get('/get-emag-categories', function () {
         }
         ++$page;
     }
-
 });
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -408,6 +408,21 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/black-friday/edit', [AdminBlackFridayController::class, 'edit'])->name('black-friday.edit');
         Route::put('/black-friday/{black_friday}', [AdminBlackFridayController::class, 'update'])->name('black-friday.update');
+
+        Route::get('free-delivery/products', [AdminFreeDeliveryController::class, 'productsIndex'])->name('free-delivery.products');
+        Route::post('free-delivery/search', [AdminFreeDeliveryController::class, 'productSearch'])->name('free-delivery.product-search');
+        Route::post('free-delivery/product-add', [AdminFreeDeliveryController::class, 'productAdd'])->name('free-delivery.product-add');
+        Route::delete('free-delivery/product-remove/{free_delivery}', [AdminFreeDeliveryController::class, 'destroy'])->name('free-delivery.remove');
+
+        Route::get('free-delivery/categories', [AdminFreeDeliveryController::class, 'categoriesIndex'])->name('free-delivery.categories');
+        Route::post('free-delivery/category-search', [AdminFreeDeliveryController::class, 'categorySearch'])->name('free-delivery.category-search');
+        Route::post('free-delivery/category-add', [AdminFreeDeliveryController::class, 'categoryAdd'])->name('free-delivery.category-add');
+
+        Route::get('free-delivery/manufacturers', [AdminFreeDeliveryController::class, 'manufacturerIndex'])->name('free-delivery.manufacturers');
+        Route::post('free-delivery/manufacturer-search', [AdminFreeDeliveryController::class, 'manufacturerSearch'])->name('free-delivery.manufacturer-search');
+        Route::post('free-delivery/manufacturer-add', [AdminFreeDeliveryController::class, 'manufacturerAdd'])->name('free-delivery.manufacturer-add');
+
+        Route::resource('free-delivery', AdminFreeDeliveryController::class)->except('destroy');
     });
 
     Route::middleware(['marketing'])->group(function () {
@@ -512,6 +527,10 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/customers/datatable', [CustomerController::class, 'getDatatable'])->name('customers.datatable');
     Route::post('/messages/datatable', [AdminMessageController::class, 'getDatatable'])->name('messages.datatable');
     Route::post('returns/datatable', [AdminGuarantyController::class, 'getDatatable'])->name('returns.datatable');
+
+    Route::post('free-delivery/products', [AdminFreeDeliveryController::class, 'getProductsDatatable'])->name('free-delivery.products');
+    Route::post('free-delivery/categories', [AdminFreeDeliveryController::class, 'getCategoriesDatatable'])->name('free-delivery.categories');
+    Route::post('free-delivery/manufacturers', [AdminFreeDeliveryController::class, 'getManufacturersDatatable'])->name('free-delivery.manufacturers');
 
 
 
