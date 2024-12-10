@@ -732,6 +732,7 @@ class Item extends Model
     {
         if (isB2b()) {
             // Warehouse 1 - dimitrovgrad, Warehouse 9 - sofiq
+            // TODO remove Auth dependency
             if (Auth::user()->operatorRelation) {
                 if (Auth::user()->operatorRelation->warehouse == 1) {
                     if ($this->warehouse_1_status == 1) {

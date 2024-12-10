@@ -496,15 +496,15 @@
 
 
     <script>
-        fbq('track', 'Purchase', {
+        /*fbq('track', 'Purchase', {
             content_ids: [{{ $fast_order->itemsRelation->implode('item', ',') }}],
             content_type: 'product',
             value: {{ $fast_order->amount }},
             currency: 'BGN'
-        });
-       
+        });*/
 
-        @if(in_array($fast_order->payment, array(1,2,3)))
+
+        {{--@if(in_array($fast_order->payment, array(1,2,3)))
             window.dataLayer = window.dataLayer || [];
         dataLayer.push({
             'ecommerce': {
@@ -561,7 +561,7 @@
                 @endif
                 @endforeach
             ]
-        });
+        });--}}
     </script>
 @endpush
 @endif
