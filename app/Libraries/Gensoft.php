@@ -6,6 +6,7 @@ namespace App\Libraries;
 
 use App\Models\Order;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class Gensoft
 {
@@ -92,10 +93,7 @@ class Gensoft
             }
         }
 
-        $response = Http::withHeaders([
-            'Content-Type' => 'application/json',
-            'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
-        ])->post($url, [
+        $data = [
             "PaymentType" => '1',
             "OrderNumber" => $order->number,
             "OrderDate" => strftime("%d-%m-%Y", $order->date),
@@ -112,7 +110,14 @@ class Gensoft
                 "VATNumber" => $order->getCompanyVat()
             ],
             'OrderItems' => $order->getItemsForGensoft()
-        ]);
+        ];
+
+        Log::channel('gensoft')->debug('Order data: '.print_r($data, true));
+
+        $response = Http::withHeaders([
+            'Content-Type' => 'application/json',
+            'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
+        ])->post($url, $data);
 
         return $response->json();
     }

@@ -47,6 +47,13 @@ return [
             'level' => env('LOG_LEVEL', 'debug'),
         ],
 
+        'gensoft' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/gensoft/laravel.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'days' => 14,
+        ],
+
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),
