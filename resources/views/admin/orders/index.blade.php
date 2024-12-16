@@ -416,7 +416,8 @@
     </script>
 @endpush
 
-@if ($fast_order)
+{{-- @if ($fast_order)
+
     @push('head_scripts')
         <!--Consent Preferences -->
         <script>
@@ -583,7 +584,7 @@
                 @endif
                 @endforeach
             ]
-        }); --}}
+        });
         </script>
     @endpush
-@endif
+@endif --}} 
