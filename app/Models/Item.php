@@ -391,7 +391,7 @@ class Item extends Model
 
     public function getB2bBrandDiscount()
     {
-        if ($this->brand && $this->brand->b2b_discount) {
+        if (is_object($this->brand) && $this->brand->b2b_discount) {
             return $this->brand->b2b_discount;
         }
         return 0;
