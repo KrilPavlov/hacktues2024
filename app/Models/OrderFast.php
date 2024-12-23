@@ -23,4 +23,10 @@ class OrderFast extends Model
     {
         return $this->itemRelation->getFinalPrice();
     }
+
+    public function getFinalPrice()
+    {
+        return (float) ($this->itemRelation->getFinalPrice() * $this->quantity);
+
+    }
 }
