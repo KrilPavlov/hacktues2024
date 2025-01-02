@@ -8,7 +8,7 @@
             <div class="js-slider-products">
                 @foreach ($homeProductSlider->getItems() as $item)
                     <div>
-                        <a href="{{ route('items.show', $item->url) }}" class="item">
+                        <a href="{{ route('items.show', $item->url) }}" class="item {{$item->hasFreeDelivery() ? 'free-shipping' : ''}}">
                             <img width="244px" height="244px" alt="{{ $item->name }}"
                                  title="{{ $item->name }} - MaxAuto24.com" itemprop="image"
                                  class="lazy" src="{{ $item->getImagePath() }}" style="">
