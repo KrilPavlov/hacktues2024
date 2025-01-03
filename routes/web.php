@@ -306,7 +306,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('statistics/get-sells', [AdminStatisticController::class, 'getSells'])->name('getSellsData');
     Route::post('statistics/old-vs-new', [AdminStatisticController::class, 'oldVsNewUsers'])->name('old_vs_new_users');
     Route::post('statistics/setDates', [AdminStatisticController::class, 'setDates'])->name('statistics.setDates');
-    Route::resource('statistics', AdminStatisticController::class);
+    Route::resource('statistics', AdminStatisticController::class)->middleware(['admin', 'marketing']);
 
     Route::post('/orders/{order}/send', [AdminOrderController::class, 'send'])->name('orders.send');
 

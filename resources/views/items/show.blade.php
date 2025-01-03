@@ -525,4 +525,19 @@
             }
         })
     </script>
+    @if(session('fast_order'))
+    {{--  Datalayer --}}
+    <script>
+        window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                'event': 'formSubmission',
+                'formType': 'fastOrder',
+                'productUrl': "{{ route('items.show', session('fast_order')->itemRelation) }}",
+                'productName': "{{ session('fast_order')->itemRelation->name }}",
+                'productPrice': "{{ number_format(session('fast_order')->getPrice(), 2) }}",
+                'finalPrice': "{{session('fast_order')->getFinalPrice()}}",
+                'quantity': "{{session('fast_order')->quantity}}"
+            })
+    </script>
+@endif
 @endpush

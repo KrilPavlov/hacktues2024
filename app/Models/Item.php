@@ -395,7 +395,7 @@ class Item extends Model
 
     public function getB2bBrandDiscount()
     {
-        if ($this->brand && $this->brand->b2b_discount) {
+        if (is_object($this->brand) && $this->brand->b2b_discount) {
             return $this->brand->b2b_discount;
         }
         return 0;
@@ -754,6 +754,7 @@ class Item extends Model
     {
         if (isB2b()) {
             // Warehouse 1 - dimitrovgrad, Warehouse 9 - sofiq
+            // TODO remove Auth dependency
             if (Auth::user()->operatorRelation) {
                 if (Auth::user()->operatorRelation->warehouse == 1) {
                     if ($this->warehouse_1_status == 1) {

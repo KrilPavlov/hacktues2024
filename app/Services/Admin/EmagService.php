@@ -36,9 +36,9 @@ class EmagService
             $response = $this->client->request($method, $url, $options);
         } catch (ClientException $e) {
             if ($e->getResponse()->getStatusCode() === 403) {
-                return ['isError' => true, 'messages' => ['Нямате достъп до услъгите на eMAG: ' . $e->getResponse()->getBody()]];
+                return ['isError' => true, 'messages' => ['Нямате достъп до услугите на eMAG: ' . $e->getResponse()->getBody()]];
             } else {
-                return ['isError' => true, 'messages' => ['Грешка с eMAG: ' . $e->getResponse()]];
+                return ['isError' => true, 'messages' => ['Грешка с eMAG: ' . $e->getResponse()->getBody()->getContents()]];
             }
         }
         return json_decode($response->getBody(), true);

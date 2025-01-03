@@ -44,7 +44,13 @@ class LoginController extends Controller
             if ($request->ajax()) {
                 return 'success';
             }
-            if ($user->hasRole('admin')) {
+            if (
+                (Auth::user()->hasRole('admin') || Auth::user()->admin) ||
+                Auth::user()->hasPermission('shop') ||
+                Auth::user()->hasPermission('marketing') ||
+                Auth::user()->hasPermission('content') ||
+                Auth::user()->hasPermission('user')
+            ) {
                 return redirect()->intended('/admin/products');
             }
             return redirect()->intended('profile');

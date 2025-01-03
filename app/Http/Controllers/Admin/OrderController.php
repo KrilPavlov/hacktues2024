@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Discount;
 use App\Models\Order;
+use Illuminate\Support\Facades\Log;
 use Psy\TabCompletion\Matcher\FunctionDefaultParametersMatcher;
 use Yajra\DataTables\DataTables;
 use Carbon\Carbon;
@@ -894,6 +895,8 @@ class OrderController extends Controller
         if (array_key_exists('Message', $response)) {
             $message = $response['Message'];
         }
+
+        Log::channel('gensoft')->error('Order: ' . $order->number . ' - ' . $message);
         return redirect()->back()->with('error', 'Възникна грешка с изпращането към gensoft: ' . $message);
     }
 

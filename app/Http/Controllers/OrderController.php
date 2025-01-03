@@ -53,7 +53,8 @@ class OrderController extends Controller
 
             // Mail to maxauto
             Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewFastOrderNotification($request->number, $body));
-            return redirect()->back()->with('success', 'Вашата поръчка беше изпратена успешно. Ще се свържем с Вас в най-кратък срок.');
+            return redirect()->back()->with(['success' => 'Вашата поръчка беше изпратена успешно. Ще се свържем с Вас в най-кратък срок.', 
+        'fast_order' => $orderFast]);
         }
 
         return redirect()->back()->with('error', 'Възникна грешка. Моля опитайте по-късно.');
