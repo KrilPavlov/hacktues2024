@@ -387,7 +387,8 @@ section.page article ul.similar-products a.item.list div.img
   svg, path
     fill: $primary
 
-.item.free-shipping::after
+.item.free-shipping::after,
+.box.free-shipping::after
   content: ""
   position: absolute
   top: 10px
@@ -397,3 +398,8 @@ section.page article ul.similar-products a.item.list div.img
   background-image: $free-shipping
   background-size: contain
   background-repeat: no-repeat
+.box.free-shipping::after
+  right: unset
+  top: 20px
+  left: 20px
+  width: 120px

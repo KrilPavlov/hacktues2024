@@ -53,10 +53,8 @@ class CheckoutController extends Controller
         $states = State::where('country', 1)->orderBy('name')->get();
         $free = getFree();
         $items = Cart::content();
-        $has_free_delivery_product = false;
-        if (!$free) {
-            $free = $this->hasFreeDelivery($items);
-        }
+        $has_free_delivery_product = $this->hasFreeDelivery($items);
+
         if (isB2b()) {
             $billings = Auth::user()->billings;
             $shippings = Auth::user()->shippings;
@@ -64,7 +62,7 @@ class CheckoutController extends Controller
             return view('checkout.checkout-b2b', compact("states", "free", "billings", "shippings", "countries", "items"));
         }
 
-        return view('checkout.checkout', compact("states", "free", "items"));
+        return view('checkout.checkout', compact("states", "free", "items", "has_free_delivery_product"));
     }
 
     public function deliveries(Request $request)
@@ -110,11 +108,17 @@ class CheckoutController extends Controller
 
         $deliveryId = 0;
         $deliveryPrice = 0;
-
+        $has_free_delivery = false;
+        foreach (Cart::content() as $cartProduct) {
+            $product = Item::find($cartProduct->id);
+            if ($product->hasFreeDelivery()) {
+                $has_free_delivery = true;
+            }
+        }
         if ($delivery) {
             $deliveryId = $delivery->id;
             // TODO take the price from back-end
-            if ($request->free_delivery) {
+            if ($request->free_delivery || $has_free_delivery) {
                 $deliveryPrice = 0.00;
             } else {
                 $deliveryPrice = $request->delivery_price;
