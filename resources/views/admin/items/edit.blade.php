@@ -1038,6 +1038,7 @@
         tinymce.init({
             // Warning: the selector must match with the id attribute
             selector: 'textarea.wysiwyg',
+            license_key: 'gpl',
             height: 300,
             plugins: [
                 'advlist autolink lists link charmap print preview anchor',
