@@ -317,7 +317,7 @@ $(document).ready(function () {
                               $(
                                   "#person,#sms,#fast_email,#fast_address,#fast_quantity"
                               ).val(""),
-                                  fbq(
+                                  /*fbq(
                                       "track",
                                       "Purchase",
                                       {
@@ -331,7 +331,7 @@ $(document).ready(function () {
                                           .removeClass("success")
                                           .removeClass("loading")
                                           .addClass("success")
-                                  );
+                                  );*/
 
                     toastMsg('success', successIcon, 'Вашата поръка беше успешно приета!');
                 } else {
