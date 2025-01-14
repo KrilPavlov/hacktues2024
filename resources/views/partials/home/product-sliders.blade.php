@@ -8,14 +8,16 @@
             <div class="js-slider-products">
                 @foreach ($homeProductSlider->getItems() as $item)
                     <div>
-                        <a href="{{ route('items.show', $item->url) }}" class="item {{$item->hasFreeDelivery() ? 'free-shipping' : ''}}">
+                        <div class="item {{$item->hasFreeDelivery() ? 'free-shipping' : ''}}">
+                            <a href="{{ route('items.show', $item->url) }}" >
                             <img width="244px" height="244px" alt="{{ $item->name }}"
                                  title="{{ $item->name }} - MaxAuto24.com" itemprop="image"
                                  class="lazy" src="{{ $item->getImagePath() }}" style="">
-                            <div class="info">
+                            </a>
+                            <a href="{{ route('items.show', $item->url) }}" class="info">
                                 <div class="name" itemprop="name">{!! $item->name !!}</div>
                                 <p>Номер на артикул: <strong>{{ $item->code }}</strong></p>
-                            </div>
+                            </a>
                             @if($homeProductSlider->show_price)
                                 <div class="price">
                                     @if($item->hasPromo())
@@ -39,7 +41,7 @@
                                 </div>
                                 <div class="cleall"></div>
                             @endif
-                        </a>
+                        </div>
                     </div>
                 @endforeach
             </div>

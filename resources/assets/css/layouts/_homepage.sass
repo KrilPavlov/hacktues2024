@@ -1,6 +1,7 @@
 #products-slider
   padding: 5rem 0
-  a.item
+  .item
+    position: relative
     div.price
       height: 3rem
       span.price
@@ -428,7 +429,8 @@
                 object-fit: cover
 
 
-a.item
+.item
+  position: relative
   width: auto
   max-width: auto
 
@@ -436,7 +438,7 @@ ul li
     list-style-image: unset !important
 
 // @media only screen and (max-width: 550px)
-//     a.item:nth-of-type(2n + 1)
+//     .item:nth-of-type(2n + 1)
 //         position: relative
 //         left: 50%
 //         transform: translateX(-50%)
