@@ -412,7 +412,7 @@
                                 <input type="checkbox" name="privacy_policy_accept" id="privacy-policy">
                                 <label for="privacy-policy">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
                             </div>
-                            <button class="primary-btn" type="submit" id="submit-form-btn" @click.prevent="submitForm()">Поръчайю
+                            <button class="primary-btn" type="submit" id="submit-form-btn" @click.prevent="submitForm()">Поръчай
                                 <div id="loadingSpinner" class="d-none">
                                     &nbsp;
                                     <div class="spinner-border text-dark" role="status">
