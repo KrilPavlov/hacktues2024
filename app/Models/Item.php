@@ -596,7 +596,7 @@ class Item extends Model
         if(FreeDelivery::where('type', 2)->whereIn('product_id', $categories_ids)->exists()){
             return true;
         }
-        if($this->brand && FreeDelivery::where('type', 3)->where('product_id', $this->brand->id)->exists()){
+        if($this->brand && is_object($this->brand) && FreeDelivery::where('type', 3)->where('product_id', $this->brand->id)->exists()){
             return true;
         }
         return false;
