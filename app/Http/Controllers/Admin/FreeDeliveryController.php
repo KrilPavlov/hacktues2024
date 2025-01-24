@@ -76,6 +76,7 @@ class FreeDeliveryController extends Controller
     {
         $products = Item::whereDoesntHave('freeDelivery')
             ->where('name', 'like', '%' . $request->search . '%')
+            ->orWhere('code', 'like', '%' . $request->search . '%')
             ->take(5)->get();
 
         $products = $products->map(function ($product) {
