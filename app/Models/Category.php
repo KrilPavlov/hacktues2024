@@ -80,6 +80,11 @@ class Category extends Model
         return $this->belongsToMany(Item::class, 'items_categories', 'category', 'item');
     }
 
+    public function freeDelivery()
+    {
+        return $this->hasOne(FreeDelivery::class, 'product_id')->where('type', 2);
+    }
+
     // Helper functions
     public function getImagePath()
     {

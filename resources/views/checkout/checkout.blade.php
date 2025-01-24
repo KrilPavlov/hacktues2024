@@ -67,6 +67,7 @@
         <form action="{{ route('checkout.store') }}" method="POST" id="ch-form">
             @csrf
             <input type="hidden" name="delivery_price" id="delivery-price-input" v-model="delivery_price">
+            <input type="hidden" name="has_free_delivery" value="{{$has_free_delivery_product}}" id="has_free_delivery" v-model="has_free_delivery">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-8">
@@ -83,7 +84,12 @@
                                         <div>
                                             <p>Ще се достави в рамките на @{{ delivery_method.time }} работни дни</p>
                                         </div>
-                                        <div v-if="selected_delivery_method == delivery_method.id">
+                                        <div v-if="has_free_delivery">
+                                            <template>
+                                                <span>Безплатна</span>
+                                            </template>
+                                        </div>
+                                        <div v-else-if="selected_delivery_method == delivery_method.id">
                                             <p>Цена:</p>
                                             @if($free > 0)
                                             <template v-if="total < {{ $free }} || delivery_method.type == 0">
@@ -300,7 +306,16 @@
                                 <p>Обща сума:</p>
                                 <span>@{{ total }} лв.</span>
                             </div>
-                            <div v-if="selected_delivery_method_object.hasOwnProperty('price')" class="delivery-price">
+                            <div v-if="has_free_delivery" class="delivery-price">
+                                <div>
+                                    <p>Доставка:</p>   
+                                    <template>
+                                        <span>Безплатна</span>
+                                    </template>
+                                </div>
+                                <p class="sm-text">@{{ selected_delivery_method_object.name }} </p>
+                            </div>
+                            <div v-else-if="selected_delivery_method_object.hasOwnProperty('price')" class="delivery-price">
                                 <div>
                                     <p>Доставка:</p>
                                     @if($free > 0)
@@ -369,7 +384,11 @@
                             <div class="delivery-price">
                                 <div>
                                     <p>Доставка:</p>
-                                    @if($free > 0)
+                                    @if($has_free_delivery_product)
+                                    <template>
+                                        <span>Безплатна</span>
+                                    </template>
+                                    @elseif($free > 0)
                                     <template v-if="total < {{ $free }} || (delivery_method_object && delivery_method_object.type == 0)">
                                         <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв.</span>
                                         <span v-else>Попълни адрес за доставка</span>

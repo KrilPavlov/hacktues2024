@@ -7,6 +7,8 @@ use App\Libraries\Borica;
 use App\Models\Country;
 use App\Models\Delivery;
 use App\Models\Discount;
+use App\Models\FreeDelivery;
+use App\Models\Item;
 use App\Models\Order;
 use App\Models\OrderBilling;
 use App\Models\OrderShipping;
@@ -51,6 +53,7 @@ class CheckoutController extends Controller
         $states = State::where('country', 1)->orderBy('name')->get();
         $free = getFree();
         $items = Cart::content();
+        $has_free_delivery_product = $this->hasFreeDelivery($items);
 
         if (isB2b()) {
             $billings = Auth::user()->billings;
@@ -59,7 +62,7 @@ class CheckoutController extends Controller
             return view('checkout.checkout-b2b', compact("states", "free", "billings", "shippings", "countries", "items"));
         }
 
-        return view('checkout.checkout', compact("states", "free", "items"));
+        return view('checkout.checkout', compact("states", "free", "items", "has_free_delivery_product"));
     }
 
     public function deliveries(Request $request)
@@ -92,7 +95,7 @@ class CheckoutController extends Controller
 
     public function store(StoreCheckoutRequest $request)
     {
-        if(!Cart::content()->count()){
+        if (!Cart::content()->count()) {
             return redirect('/checkout');
         }
         $number = $this->generateOrderNumber();
@@ -105,17 +108,27 @@ class CheckoutController extends Controller
 
         $deliveryId = 0;
         $deliveryPrice = 0;
-
+        $has_free_delivery = false;
+        foreach (Cart::content() as $cartProduct) {
+            $product = Item::find($cartProduct->id);
+            if ($product->hasFreeDelivery()) {
+                $has_free_delivery = true;
+            }
+        }
         if ($delivery) {
             $deliveryId = $delivery->id;
             // TODO take the price from back-end
-            $deliveryPrice = $request->delivery_price;
-
-            // Check if delivery is free
-            $free = Setting::where('name', 'free')->first();
-
-            if ($delivery->type != 0 && (($free->value > 0 && $total >= $free->value) || ($delivery->free == 1))) {
+            if ($request->free_delivery || $has_free_delivery) {
                 $deliveryPrice = 0.00;
+            } else {
+                $deliveryPrice = $request->delivery_price;
+
+                // Check if delivery is free
+                $free = Setting::where('name', 'free')->first();
+
+                if ($delivery->type != 0 && (($free->value > 0 && $total >= $free->value) || ($delivery->free == 1))) {
+                    $deliveryPrice = 0.00;
+                }
             }
         }
 
@@ -232,6 +245,10 @@ class CheckoutController extends Controller
 
         // Insert order items
         foreach (Cart::content() as $cartProduct) {
+            if (!$order->free_delivery) {
+                $product = Item::find($cartProduct->id);
+                $order->free_delivery = $product->hasFreeDelivery();
+            }
             $this->orderService->insertOrderItem($cartProduct, $order);
 
             // Update item quantities
@@ -281,6 +298,14 @@ class CheckoutController extends Controller
         }
 
         return redirect(URL::signedRoute('success', ['order' => $order->number]));
+    }
+
+    public function hasFreeDelivery($products)
+    {
+        foreach ($products as $cart_product) {
+            $product = Item::find($cart_product->id);
+            return $product->hasFreeDelivery();
+        }
     }
 
     public function success(Request $request, Order $order)

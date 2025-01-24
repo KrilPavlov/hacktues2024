@@ -324,6 +324,7 @@ if (document.getElementById("checkout-form")) {
             promo_code_message: "",
             promo_code_value_text: "",
             payment: null,
+            has_free_delivery: $('#has_free_delivery').val()
         },
         computed: {
             total: function () {
@@ -347,7 +348,7 @@ if (document.getElementById("checkout-form")) {
             final_price: function () {
                 let total =
                     parseFloat(this.total) - parseFloat(this.promo_code_value);
-                if (this.delivery_price) {
+                if (this.delivery_price && !this.free && !has_free_delivery) {
                     if (
                         this.delivery_method_object &&
                         this.delivery_method_object.type == 0

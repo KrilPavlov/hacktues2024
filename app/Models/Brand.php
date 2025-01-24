@@ -44,5 +44,10 @@ class Brand extends Model
         return asset('Images/Brands/'.$this->image);
     }
 
+    public function freeDelivery()
+    {
+        return $this->hasOne(FreeDelivery::class, 'product_id')->where('type', 2);
+    }
+
     
 }

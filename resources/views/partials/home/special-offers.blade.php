@@ -7,7 +7,7 @@
         <div class="row row-col-padding">
             @foreach($items as $item)
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="item-container">
+                    <div class="item-container {{$item->hasFreeDelivery() ? 'free-shipping' : ''}}">
                         <div class="img-cont">
                         <a href="{{ route('items.show', ['item' => $item->url]) }}">
                             <img src="{{ $item->getImagePath() }}" alt="{!! $item->name !!}">
