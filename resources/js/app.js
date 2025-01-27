@@ -348,7 +348,8 @@ if (document.getElementById("checkout-form")) {
             final_price: function () {
                 let total =
                     parseFloat(this.total) - parseFloat(this.promo_code_value);
-                if (this.delivery_price && !this.free && !has_free_delivery) {
+                    console.log(this.free != 1 && this.has_free_delivery != 1)
+                if (this.delivery_price && (this.free != 1 && this.has_free_delivery != 1)) {
                     if (
                         this.delivery_method_object &&
                         this.delivery_method_object.type == 0
@@ -413,6 +414,11 @@ if (document.getElementById("checkout-form")) {
             },
         },
         watch: {
+            has_free_delivery: function (newv, oldv) {
+                if(newv != 1){
+                    this.calculateDelivery();
+                }
+            },
             payment: function (newv, oldv) {
                 this.calculateDelivery();
             },
@@ -424,6 +430,8 @@ if (document.getElementById("checkout-form")) {
             },
             weight: function (newv, oldv) {
                 this.getDeliveryMethods();
+                this.hasProductWithFreeDelivery();
+
             },
             office: function (newv, oldv) {
                 if (this.is_delivery_econt_to_office) {
@@ -515,6 +523,22 @@ if (document.getElementById("checkout-form")) {
             },
             setFreeDelivery: function () {
                 this.free = document.getElementById("free_delivery").value;
+            },
+            hasProductWithFreeDelivery: function () {
+                let app = this;
+                $.ajax({
+                    url: "/has-free-delivery-product",
+                    type: "GET",
+                    success: function (response) {
+                        if (response.success) {
+                            console.log(response.data);
+                            app.has_free_delivery = response.data;
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error:", error);
+                    },
+                });
             },
             getAllDeliveryMethods: function () {
                 axios

@@ -304,8 +304,11 @@ class CheckoutController extends Controller
     {
         foreach ($products as $cart_product) {
             $product = Item::find($cart_product->id);
-            return $product->hasFreeDelivery();
+            if ($product->hasFreeDelivery()) {
+                return $product->hasFreeDelivery();
+            }
         }
+        return false;
     }
 
     public function success(Request $request, Order $order)
@@ -331,5 +334,11 @@ class CheckoutController extends Controller
         }
 
         return $number;
+    }
+
+    public function hasFreeDeliveryProduct(){
+        $items = Cart::content();
+        $has_free_delivery =  $this->hasFreeDelivery($items);
+        return response()->json(['success' => true, 'data' => $has_free_delivery]);
     }
 }

@@ -251,6 +251,7 @@ Route::put('/cart/update-quantity', [CartController::class, 'updateQty'])->name(
 
 Route::get('/porachvane', [CheckoutController::class, 'index'])->name('checkout');
 Route::post('/porachvane', [CheckoutController::class, 'store'])->name('checkout.store');
+Route::get('/has-free-delivery-product', [CheckoutController::class, 'hasFreeDeliveryProduct']);
 Route::post('/b2b/porachvane', [B2bCheckoutController::class, 'store'])->name('checkout.store-b2b');
 Route::get('/deliveries', [DeliveryController::class, 'getDeliveries'])->name('deliveries');
 Route::get('/deliveries/speedy-offices', [DeliveryController::class, 'getSpeedyOffices'])->name('deliveries.speedy-offices');
