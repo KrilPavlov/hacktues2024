@@ -30,11 +30,11 @@ class Kernel extends ConsoleKernel
         $schedule->command('sync-new-products')->daily();
         //        $schedule->command('sync:deliveries')->daily();
         $schedule->command('generate:sitemap-items-images')->dailyAt('01:00');
-        $schedule->command('generate:products-export-xml')->dailyAt('02:00');
-        $schedule->command('generate:products-export-b2b-xml')->dailyAt('03:00');
-        $schedule->command('generate:products-export-b2b-xml --warehouse=1')->dailyAt('04:00');
-        $schedule->command('generate:products-export-b2b-xml --warehouse=9')->dailyAt('05:00');
-        $schedule->command('generate:products-export-b2b-xml --warehouse=3')->dailyAt('06:00');
+        $schedule->command('generate:products-export-xml')->everyFourHours();
+        $schedule->command('generate:products-export-b2b-xml')->everyFourHours();
+        $schedule->command('generate:products-export-b2b-xml --warehouse=1')->everyFourHours();
+        $schedule->command('generate:products-export-b2b-xml --warehouse=9')->everyFourHours();
+        $schedule->command('generate:products-export-b2b-xml --warehouse=3')->everyFourHours();
         $schedule->command('queue:work --tries=3 --stop-when-empty --timeout=200')->everyMinute()->withoutOverlapping();
         $schedule->command('orders:check-delivery')->hourly();
         $schedule->command('sync:emag')->hourly();
