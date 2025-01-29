@@ -39,7 +39,7 @@ class CheckOrdersDelivery extends Command
      */
     public function handle()
     {
-        $orders = Order::where('tracking', '!=', null)->where('status', '!=', 2)->orderByDesc('id')->take(100)->get();
+        $orders = Order::where('tracking', '!=', null)->where('status', 4)->orderByDesc('id')->take(100)->get();
         $cnt = 0;
 
         foreach ($orders as $order) {
