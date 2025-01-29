@@ -18,6 +18,11 @@
                                 <div class="name" itemprop="name">{!! $item->name !!}</div>
                                 <p>Номер на артикул: <strong>{{ $item->code }}</strong></p>
                             </a>
+                            @if($homeProductSlider->show_quantity)
+                            <div class="status">
+                                {!! $item->getStatusBadgeHtml() !!}
+                            </div>
+                            @endif
                             @if($homeProductSlider->show_price)
                                 <div class="price">
                                     @if($item->hasPromo())
@@ -28,11 +33,6 @@
                                         <span class="price" style="font-size: 20px; font-weight: bold">{{ number_format($item->price, 2) }} лв.</span>
                                     @endif
                                 </div>
-                            @endif
-                            @if($homeProductSlider->show_quantity)
-                            <div class="status">
-                                {!! $item->getStatusBadgeHtml() !!}
-                            </div>
                             @endif
                             <div class="cleall"></div>
                             @if($homeProductSlider->show_view_btn)
