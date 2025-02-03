@@ -97,26 +97,6 @@ use App\Services\Admin\EmagService;
 |
 */
 
-Route::get('/get-emag-categories', function () {
-    // set_time_limit(500);
-    $emag = new EmagService();
-    $page = 13;
-    while (true) {
-        $response = $emag->readAllCategories($page);
-        dd($response);
-        if (isset($response['results'])) {
-            foreach ($response['results'] as $category) {
-                if (strpos($category['name'], 'принтер') !== false) {
-                    dd($category);
-                }
-            }
-        } else {
-            break;
-        }
-        ++$page;
-    }
-});
-
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('joomla-export', [JoomlaExportController::class, 'index']);

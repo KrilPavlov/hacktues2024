@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Product\ProductQuestionRequest;
-use App\Libraries\TBI;
+use App\Libraries\TBI\TBI;
 use App\Mail\ProductQuestion;
 use App\Models\Brand;
 use App\Models\BrandModel;
