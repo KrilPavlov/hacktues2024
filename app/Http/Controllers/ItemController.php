@@ -39,7 +39,6 @@ class ItemController extends Controller
      * @var SeoService
      */
     private $seoService;
-
     public function __construct(PaginationService $paginationService, ItemService $itemService, SeoService $seoService)
     {
         $this->paginationService = $paginationService;
@@ -649,7 +648,6 @@ class ItemController extends Controller
             $userReview = ItemReview::where('user', Auth::user()->id)->where('item', $item->id)->first();
         }
 
-        $tbi = null;
         if ($item->getFinalPrice() > 150 && !in_array($item->status, [3,4])) {
             $tbi = new TBI($item);
         }
@@ -660,6 +658,15 @@ class ItemController extends Controller
         $seo = $this->seoService->getItemSeo($item);
 
         return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers", "userReview", "tbi", "seo", "relatedItems"));
+    }
+
+    public function getTbiCalculations(Request $request)
+    {
+        $item = Item::find($request->item_id);
+        if($item){
+            $tbi = new TBI($item);
+            return response()->json(['success' => true, 'data' => $tbi->getCalculation($request->price)]);
+        }
     }
 
     public function search(Request $request, $query, $page = 1)

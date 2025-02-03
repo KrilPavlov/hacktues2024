@@ -252,6 +252,7 @@ Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufactu
 Route::get('/proizvoditeli/{brand}', [BrandController::class, 'show'])->name('manufacturers.show');
 Route::get('/proizvoditeli/{brand}/stranitsa/{page}', [BrandController::class, 'show'])->name('manufacturers.show.page');
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');
+Route::post('/product/tbi-calculation', [ItemController::class, 'getTbiCalculations'])->name('products.tbi-calculation');
 Route::get('/produkti/stranitsa/{page}', [ItemController::class, 'index'])->name('products.page');
 Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
 Route::get('/produkti/novi-predlozheniya/stranitsa/{page}', [ItemController::class, 'new'])->name('products.new.page');

@@ -57,7 +57,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://tbibank.support/calculators/assets/css/{{ $tbi->getTheme() }}">
     <div id="tbi_box" class="modal">
-        <div class="modal-content">
+        <div class="modal-content" id="tbi-calculator">
+            <input type="hidden" value="{{$item->id}}" id="item_id">
             <div id="tbi_body" class="modal-body">
                 <div class="tbi_PopUp_Detailed_v1">
                     <div class="tbi_Mask">
@@ -67,27 +68,17 @@
                           <div class="tbi_body_panel_left">
                              <div class="tbi_txt_left">Цена на стоките /лв./</div>
                           </div>
-                          <div class="tbi_body_panel_right"><input type="text" class="tbi_txt_right" id="price_input" name="price_input" readonly="readonly" v-model="itemPrice"></div>
+                          <div class="tbi_body_panel_right"><input type="text" class="tbi_txt_right" name="price_input" readonly="readonly" value="{{$item->getFinalPrice()}}" id="item_price"></div>
                        </div>
                        <div class="tbi_body_panel">
                           <div class="tbi_body_panel_left">
                              <div class="tbi_txt_left">Срок на кредита /м./</div>
                           </div>
                           <div class="tbi_body_panel_right">
-                             <select onchange="document.getElementById('parva_input').value='0.00';preizcisli_tbi(this, document.getElementById('zastrahovka_input'), document.getElementById('parva_input'));" name="pogasitelni_vnoski_input" id="pogasitelni_vnoski_input" class="tbi_txt_right" >
-                                <option value="3">3 месеца</option>
-                                <option value="4">4 месеца</option>
-                                <option value="6">6 месеца</option>
-                                <option value="9">9 месеца</option>
-                                <option value="12" selected>12 месеца</option>
-                                <option value="15">15 месеца</option>
-                                <option value="18">18 месеца</option>
-                                <option value="24">24 месеца</option>
-                                <option value="30">30 месеца</option>
-                                <option value="36">36 месеца</option>
-                                <option value="42">42 месеца</option>
-                                <option value="48">48 месеца</option>
-                             </select>
+                            <select v-model="selectedMonth" class="tbi_txt_right">
+                                <option v-for="(item, index) in schemes" :key="index" :value="item.months" v-text="item.months + ' месеца'">
+                                </option>
+                            </select>
                           </div>
                        </div>
                        <div class="tbi_body_panel">
@@ -320,7 +311,6 @@
 @endpush
 
 @push('vue-scripts')
-<script src="{{ asset('js/tbi-calculator.js') }}"></script>
 
     <script>
         var cid = '{{ config('website.unicid') }}';

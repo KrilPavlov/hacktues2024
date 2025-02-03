@@ -1349,3 +1349,50 @@ if (document.getElementById("checkout-form-b2b")) {
         },
     });
 }
+
+// if(document.getElementById("tbi_box")) {
+//     const tbi_calculator = new Vue({
+//         el: "#tbi_box",
+//         data: {
+//             finalePrice: 0,
+//             months: 0,
+//             vnoska: 0,
+//             schemes: [],
+//         },
+//         computed: {
+//             downPayment: function () {
+//                 return this.downPayment;
+//             },
+//         },
+//         watch: {
+//             payment: function (newv, oldv) {
+//                 this.calculateDelivery();
+//             },
+//         },
+//         created: function () {
+//             this.initData();
+//         },
+//         methods: {
+//             async initData() {
+//                 let dataToSend = {
+//                     item_id: this.itemId,
+//                     price: this.finalePrice
+//                 };
+//                 try {
+//                     let response = await axios.post("/product/tbi-calculation", dataToSend);
+//                     this.responseMessage = response.data;
+//                     console.log(this.responseMessage)
+//                 } catch (error) {
+//                     console.error("Грешка при изпращането:", error);
+//                     this.responseMessage = "Грешка!";
+//                 }
+//             },
+//             getPaymentAmount: function () {
+                
+//             },
+//             initData: function () {
+    
+//             },
+//         },
+//     });
+// }

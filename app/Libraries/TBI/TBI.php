@@ -333,4 +333,9 @@ class TBI
     {
         return $this->item->name;
     }
+
+    public function getCalculation($price)
+    {
+        return $this->GetReadyTable($price);
+    }
 }
