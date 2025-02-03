@@ -1,11 +1,23 @@
 #products-slider
   padding: 5rem 0
-  .item
-    position: relative
-    div.price
-      height: 3rem
-      span.price
-        margin: unset
+  .slick-track
+    display: flex
+    .slick-slide
+        height: auto
+        flex-grow: 1
+        .item
+            min-height: 100%
+            position: relative
+            display: flex
+            flex-direction: column
+            div.price
+                margin-top: auto
+                height: auto
+                span.price
+                    margin: unset
+    .info > p
+        font-size: 12px 
+        margin-top: 5px
 #hero
     .slider
         cursor: pointer
