@@ -40,7 +40,7 @@ class ExportProductsB2bXml extends Command
     {
         $warehouse = $this->option('warehouse');
 
-        $items = Item::withoutGlobalScopes()->published()->whereIn('visibility', [0,2])->where('qty', '>', 0)->get();
+        $items = Item::withoutGlobalScopes()->published()->whereIn('visibility', [0, 2])->where('qty', '>', 0)->get();
 
         if ($warehouse) {
             // $items = $items->filter(function (Item $item) use ($warehouse) {
@@ -48,11 +48,12 @@ class ExportProductsB2bXml extends Command
             //     });
             $items = $items->map(function (Item $item) use ($warehouse) {
                 $quantity = $item->isAvailableInWarehouse($warehouse);
-            
-                if ($quantity !== false && $quantity > 0 && $item->published) {
-                    $item->available_quantity = $quantity;
-                    return $item;
-                }            
+                if ($quantity !== false && (($warehouse == 9 && $quantity > 10)) || $warehouse != 9 && $quantity > 0) {
+                    if ($item->published) {
+                        $item->available_quantity = $quantity;
+                        return $item;
+                    }
+                }
                 return null;
             })->filter();
         }
@@ -65,23 +66,23 @@ class ExportProductsB2bXml extends Command
             $xml .= '<Identifier>' . $item->id . '</Identifier>' . PHP_EOL;
 
             if ($item->brand) {
-                $xml .= '<Manufacturer>'.decode_string($item->brand->name).'</Manufacturer>';
+                $xml .= '<Manufacturer>' . decode_string($item->brand->name) . '</Manufacturer>';
             } else {
                 $xml .= '<Manufacturer></Manufacturer>';
             }
 
-            $xml .= '<Name>'.decode_string($item->name).'</Name>';
-            $xml .= '<Code>'.$item->code.'</Code>';
-            $xml .= '<Product_url>'.route('items.show', $item->url).'</Product_url>';
-            $xml .= '<Price>'.$item->getFinalPrice().'</Price>';
-            $xml .= '<Category>'.$item->getCategoryForExport().'</Category>';
-            $xml .= '<Description>'.$item->getDescriptionForExport().'</Description>';
-            $xml .= '<Delivery_Time>'.$item->getDeliveryTime().'</Delivery_Time>';
+            $xml .= '<Name>' . decode_string($item->name) . '</Name>';
+            $xml .= '<Code>' . $item->code . '</Code>';
+            $xml .= '<Product_url>' . route('items.show', $item->url) . '</Product_url>';
+            $xml .= '<Price>' . $item->getFinalPrice() . '</Price>';
+            $xml .= '<Category>' . $item->getCategoryForExport() . '</Category>';
+            $xml .= '<Description>' . $item->getDescriptionForExport() . '</Description>';
+            $xml .= '<Delivery_Time>' . $item->getDeliveryTime() . '</Delivery_Time>';
             $xml .= '<Delivery_Cost>3.95</Delivery_Cost>';
             $xml .= '<Quantity>' . $item->available_quantity . '</Quantity>';
 
             foreach ($item->media()->limit(3)->get() as $key => $media) {
-                $xml .= '<Image_'.($key+1).'>'.$media->getBig().'</Image_'.($key+1).'>';
+                $xml .= '<Image_' . ($key + 1) . '>' . $media->getBig() . '</Image_' . ($key + 1) . '>';
             }
 
             $xml .= '</Product>' . PHP_EOL;
@@ -90,7 +91,7 @@ class ExportProductsB2bXml extends Command
         $xml .= '</Products>';
 
         if ($warehouse) {
-            file_put_contents(public_path('b2b-export-warehouse-'.$warehouse.'.xml'), $xml);
+            file_put_contents(public_path('b2b-export-warehouse-' . $warehouse . '.xml'), $xml);
         } else {
             file_put_contents(public_path('b2b-export.xml'), $xml);
         }
