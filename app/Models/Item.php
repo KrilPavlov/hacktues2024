@@ -1008,7 +1008,7 @@ class Item extends Model
         $waitingOrdersQty = $this->getWaitingOrdersQty($warehouse);
         // get the qty for the warehouse
         $whInfo = unserialize($this->warehouse);
-        if (array_key_exists($warehouseModel->name, $whInfo)) {
+        if (is_array($whInfo) && array_key_exists($warehouseModel->name, $whInfo)) {
             $warehouseQty = (int)unserialize($this->warehouse)[$warehouseModel->name] ?? 0;
         } else {
             $warehouseQty = 0;
