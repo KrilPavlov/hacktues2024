@@ -235,7 +235,7 @@ class ItemService
 
     public function updateQuantities($cartProduct)
     {
-        if ($cartProduct->options->types->count()) {
+        if ($cartProduct->options->types) {
             foreach ($cartProduct->options->types as $type) {
                 $itemType = ItemType::find($type->id);
                 if ($itemType) {

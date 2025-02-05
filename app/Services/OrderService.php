@@ -24,7 +24,7 @@ class OrderService
         $orderItem->order = $order->id;
         $orderItem->item = $cartProduct->id;
         $orderItem->quantity = $cartProduct->qty;
-        if ($cartProduct->options->types->count() || $cartProduct->options->color) {
+        if ($cartProduct->options->types || $cartProduct->options->color) {
             $type = [];
             if ($cartProduct->options->types->count()) {
                 $type = array_merge($cartProduct->options->types->pluck('id')->toArray(), $type);

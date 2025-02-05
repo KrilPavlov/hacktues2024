@@ -269,6 +269,10 @@
                                         </div>
                                     </div>
                                 </template>
+                                <input type="hidden" id="payment-method" value="{{(isset($leasing_payment) && $leasing_payment) ? $leasing_payment['payment'] : null}}">
+                                <input type="hidden" id="down-payment" value="{{(isset($leasing_payment) && $leasing_payment) ? $leasing_payment['down_payment'] : 0}}">
+                                <input type="hidden" id="leasing-scheme" value="{{(isset($leasing_payment) && $leasing_payment) ? $leasing_payment['leasing_scheme'] : 0}}">
+
                                 <h3>Начин на плащане</h3>
                                 <div class='payment-method'>
                                     <input type="radio" name="payment" value="1" id="in-cash" v-model="payment">
@@ -277,7 +281,7 @@
                                             <h5>Плащане при доставка</h5>
                                         </div>
                                         <div>
-                                            <p>Наложен платеж с пощенски париченпревод</p>
+                                            <p>Наложен платеж с пощенски паричен превод</p>
                                         </div>
                                     </label>
                                     <input type="radio" name="payment" value="4" id="debit-card" v-model="payment">
@@ -292,7 +296,20 @@
                                             <h5>Банков превод</h5>
                                         </div>
                                     </label>
+                                    <input type="radio" name="payment" value="3" id="tbi-leasing" v-model="payment">
+                                    <label for="tbi-leasing" class='center-radio'>
+                                        <div>
+                                            <h5>На изплащане с tbi bank</h5>
+                                        </div>
+                                    </label>
                                 </div>
+                                <tbi-calculator 
+                                    v-if="showTbiCalculator"
+                                    :final-price="final_price.toFixed(2)"
+                                    :selected-month="{{$leasing_payment['leasing_scheme'] ?? 12}}"
+                                    :is-form="false"
+                                    :tbi-class="''"
+                                />
                                 <h3>Коментар към поръчката</h3>
                                 <div class="form-group">
                                     <textarea name="text" id="comment" autocomplete="off">{{ old('text') }}</textarea>
@@ -447,3 +464,100 @@
     </section>
 </main>
 @endsection
+
+@push('head_styles')
+    <style>
+        *{padding:0;margin:0;}
+
+        /* fontawesom */
+        @font-face {
+            font-family: 'FontAwesome';
+            src: url('../fonts/fontawesome-webfont.eot?v=5');
+            src: url('../fonts/fontawesome-webfont.eot?#iefix&v=4.4.0') format('embedded-opentype'), url('../fonts/fontawesome-webfont.woff2?v=5') format('woff2'), url('../fonts/fontawesome-webfont.woff?v=5') format('woff'), url('../fonts/fontawesome-webfont.ttf?v=5') format('truetype'), url('../fonts/fontawesome-webfont.svg?v=5#fontawesomeregular') format('svg');
+            font-weight: normal;
+            font-style: normal;
+        }
+        .fa {
+            display: inline-block;
+            font: normal normal normal 14px/1 FontAwesome;
+            font-size: inherit;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .fa-square:before {
+            content: "\f0c8";
+        }
+        .fa-play:before {
+            content: "\f04b";
+        }
+        .fa-rotate-180 {
+            filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=2);
+            -webkit-transform: rotate(180deg);
+            -ms-transform: rotate(180deg);
+            transform: rotate(180deg);
+        }
+        :root .fa-rotate-180 {
+            filter: none;
+        }
+        /* fontawesom */
+
+        /* tbi float */
+        .tbi-label-container{
+            z-index:999;
+            position:fixed;
+            top:calc(100% / 2 - 130px);
+            left:67px;
+            display:table;
+            visibility: hidden;
+        }
+        .tbi-label-text{
+            width:410px;
+            height:260px;
+            color:#696969;
+            background:#f5f5f5;
+            display:table-cell;
+            vertical-align:top;
+            padding-left:5px;
+            border:1px solid #f18900;
+            border-radius:3px;
+        }
+        .tbi-label-text-a{
+            text-align:center;
+        }
+        .tbi-label-text-a a{
+            color:#b73607;
+        }
+        .tbi-label-text-a a:hover{
+            color:#672207;
+            text-decoration:underline;
+        }
+        .tbi-label-arrow{
+            display:table-cell;
+            vertical-align:middle;
+            color:#f5f5f5;
+            opacity:1;
+        }
+        .tbi_float{
+            z-index:999;
+            position:fixed;
+            width:60px;
+            height:60px;
+            top:calc(100% / 2 - 30px);
+            left:0px;
+            background-color:#ffffff;
+            border-top:1px solid #f18900;
+            border-right:1px solid #f18900;
+            border-bottom:1px solid #f18900;
+            color:#FFF;
+            border-top-right-radius:8px;
+            border-bottom-right-radius:8px;
+            text-align:center;
+            box-shadow: 2px 2px 3px #999;
+            cursor:pointer;
+        }
+        .tbi-my-float{
+            margin-top:12px;
+        }
+    </style>
+@endpush

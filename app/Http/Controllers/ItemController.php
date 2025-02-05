@@ -660,14 +660,7 @@ class ItemController extends Controller
         return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers", "userReview", "tbi", "seo", "relatedItems"));
     }
 
-    public function getTbiCalculations(Request $request)
-    {
-        $item = Item::find($request->item_id);
-        if($item){
-            $tbi = new TBI($item);
-            return response()->json(['success' => true, 'data' => $tbi->getCalculation($request->price)]);
-        }
-    }
+    
 
     public function search(Request $request, $query, $page = 1)
     {

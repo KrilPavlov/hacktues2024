@@ -50,12 +50,14 @@ class TBI
     protected $cryptor;
     protected $item;
 
-    public function __construct(Item $item, $downpayment = 0, $category_id = "")
+    public function __construct(Item $item = null, $downpayment = 0, $category_id = "")
     {
-        $this->amount = $item->getFinalPrice();
-        $this->downpayment = $downpayment;
-        $this->category_id = $item->getFirstCategory()->id;
-        $this->item = $item;
+        if ($item) {
+            $this->amount = $item->getFinalPrice();
+            $this->downpayment = $downpayment;
+            $this->category_id = $item->getFirstCategory()->id;
+            $this->item = $item;
+        }
 
         $this->cryptor = new Cryptor();
         $this->reseller_code = config('tbi.reseller_code');
@@ -105,7 +107,6 @@ class TBI
             throw new \Exception("Could not get schemes. " . $e->getMessage());
         }
     }
-
     public function registerApplication($data)
     {
         $encryptedData = $this->cryptor->encryptString(json_encode($data), $this->encryption_key);
@@ -129,9 +130,7 @@ class TBI
         } catch (\Exception $e) {
             throw new \Exception("Could not get schemes. " . $e->getMessage());
         }
-    }
-
-    public function getApplicationStatus($orderId, $token)
+    }    public function getApplicationStatus($orderId, $token)
     {
         $queryData = [
             'reseller_code' => $this->reseller_code,
@@ -146,7 +145,6 @@ class TBI
 
         return json_decode($response->getBody(), true);
     }
-
     public function UpdateSchemes()
     {
         try {
@@ -160,7 +158,6 @@ class TBI
             throw new \Exception("Could not update schemes. " . $e->getMessage());
         }
     }
-
     public function ListSchemes()
     {
         try {
@@ -192,53 +189,28 @@ class TBI
         return $months;
         // return view('schemes.table', compact('amount', 'downpayment', 'category_id', 'schemes', 'loan_amount'));
     }
-
     public function getTbiData($order, $period, $downPayment = 0)
     {
-        $tbiClient = new TBI;
-        $agent = new Agent();
-
-        $products = $this->getItemData($order->products);
+        $products = $this->getItemData($order->itemsRelation);
         if ($downPayment > 0) {
             $products[] = ['name' => 'Самоучастие', 'qty' => 1, 'price' => -abs($downPayment), 'category' => 0];
         }
 
         $data = [
             'orderid' => strval($order->number),
-            'firstname' => strval($order->first_name),
-            'lastname' => strval($order->last_name),
-            'email' => strval($order->email),
-            'phone' => strval($order->phone),
+            'firstname' => strval($order->orderUser->name),
+            'lastname' => strval($order->orderUser->surname),
+            'email' => strval($order->orderUser->email),
+            'phone' => strval($order->orderUser->phone),
             'items' => $products,
             'period' => $period,
-            'successRedirectURL' => URL::signedRoute('checkout.success', ['order' => $order->number]),
+            'successRedirectURL' => URL::signedRoute('success',  $order),
             'failRedirectURL' => redirect()->back(),
             'statusURL' => 'https://tbi.buybest.bg/tbi-status'
         ];
 
         return $data;
     }
-
-    private function getItemData($products)
-    {
-        $result = [];
-        foreach ($products as $product) {
-            $result[] = $this->constructTbiProduct($product);
-        }
-        return $result;
-    }
-
-    private function constructTbiProduct($product)
-    {
-        return [
-            'name' => $product->name,
-            'qty' => $product->quantity,
-            'price' => $product->price,
-            'category' => $product->product->categories()->first()->id,
-            'imageLink' => $product->product->getFirstImage()
-        ];
-    }
-
     public function showTbi()
     {
         return true;
@@ -248,7 +220,6 @@ class TBI
     {
         return true;
     }
-
     public function showSpanTitle()
     {
         return false;
@@ -263,12 +234,10 @@ class TBI
     {
         return 3;
     }
-
     public function getBtnColor()
     {
         return '#2b7953;';
     }
-
     public function getParams()
     {
         return [
@@ -288,7 +257,6 @@ class TBI
     {
         return "style1.css";
     }
-
     public function getTpurcent()
     {
         return 12;
@@ -299,7 +267,7 @@ class TBI
         return 1;
     }
 
-    public function getPrice() 
+    public function getPrice()
     {
         return $this->item->getFinalPrice();
     }
@@ -325,11 +293,11 @@ class TBI
         return 0;
     }
 
-    public function getItemId() 
+    public function getItemId()
     {
         return $this->item->id;
     }
-    public function getItemName() 
+    public function getItemName()
     {
         return $this->item->name;
     }
@@ -338,4 +306,37 @@ class TBI
     {
         return $this->GetReadyTable($price);
     }
+    private function getItemData($items)
+    {
+        $result = [];
+        foreach ($items as $item) {
+            $result[] = $this->constructTbiOrderProduct($item);
+        }
+        return $result;
+    }
+
+    // This method is for OrderItem
+    private function constructTbiOrderProduct($order_item)
+    {
+        return [
+            'name' => $order_item->itemRelation->name,
+            'qty' => $order_item->quantity,
+            'price' => $order_item->price,
+            'category' => $order_item->itemRelation->getFirstCategory()->id,
+            'imageLink' => $order_item->itemRelation->getImagePath()
+        ];
+    }
+
+    //This method is for Item
+    public function  constructTbiProduct(Item $item, $price, $quantity)
+    {
+        return [
+            'name' => $item->name,
+            'qty' => $quantity,
+            'price' => $price,
+            'category' => $item->getFirstCategory()->id,
+            'imageLink' => $item->getImagePath()
+        ];
+    }
+
 }
