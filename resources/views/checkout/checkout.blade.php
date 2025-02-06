@@ -296,8 +296,8 @@
                                             <h5>Банков превод</h5>
                                         </div>
                                     </label>
-                                    <input type="radio" name="payment" value="3" id="tbi-leasing" v-model="payment">
-                                    <label for="tbi-leasing" class='center-radio'>
+                                    <input type="radio" name="payment" value="5" id="tbi-leasing" v-model="payment" v-if="final_price > 150">
+                                    <label for="tbi-leasing" class='center-radio' v-if="final_price > 150">
                                         <div>
                                             <h5>На изплащане с tbi bank</h5>
                                         </div>

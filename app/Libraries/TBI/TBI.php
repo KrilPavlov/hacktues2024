@@ -195,6 +195,9 @@ class TBI
         if ($downPayment > 0) {
             $products[] = ['name' => 'Самоучастие', 'qty' => 1, 'price' => -abs($downPayment), 'category' => 0];
         }
+        if(!$order->free_delivery && $order->delivery_price){
+            $products[] = ['name' => 'Доставка', 'qty' => 1, 'price' => $order->delivery_price, 'category' => 0];
+        }
 
         $data = [
             'orderid' => strval($order->number),
@@ -204,7 +207,7 @@ class TBI
             'phone' => strval($order->orderUser->phone),
             'items' => $products,
             'period' => $period,
-            'successRedirectURL' => URL::signedRoute('success',  $order),
+            'successRedirectURL' => URL::signedRoute('success',  $order->number),
             'failRedirectURL' => redirect()->back(),
             'statusURL' => 'https://tbi.buybest.bg/tbi-status'
         ];

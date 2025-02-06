@@ -648,6 +648,7 @@ class ItemController extends Controller
             $userReview = ItemReview::where('user', Auth::user()->id)->where('item', $item->id)->first();
         }
 
+        $tbi = null;
         if ($item->getFinalPrice() > 150 && !in_array($item->status, [3,4])) {
             $tbi = new TBI($item);
         }

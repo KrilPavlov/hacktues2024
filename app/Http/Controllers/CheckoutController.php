@@ -271,7 +271,7 @@ class CheckoutController extends Controller
         $order->updateAmount($order->amount);
 
         // If the order is by bank leasing - TBI
-        if($request->payment == 3){
+        if($request->payment == 5){
             $tbi = new TBI;
             $tbi_data = $tbi->getTbiData($order, $request->leasing_month, $request->parva_input);
             $response = $tbi->registerApplication($tbi_data);
@@ -280,7 +280,6 @@ class CheckoutController extends Controller
                 Log::error('Error response tbi registerApplication ' . $response->error);
                 return redirect()->back()->withErrors($response->message);
             }
-            dd($response);
             $order->leasing_id = $response['order_id'];
             $order->leasing_token = $response['token'];
             $order->save();
