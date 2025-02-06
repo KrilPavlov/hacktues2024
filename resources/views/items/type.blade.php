@@ -8,6 +8,9 @@
     @section('description', $seo['description'])
 @endif
 
+@php
+    $selectedManufacturers = json_decode(Cookie::get('manufacturer'), true) ?? [];
+@endphp
 @section('content')
     <!-- Header css -->
     <link rel="stylesheet" href="{{ asset('css/category.css') }}">
@@ -52,7 +55,8 @@
 					@foreach($manufacturers as $manufacturer)
                         <li>
 						<div class="checkbox">
-							<input type="checkbox" id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}">
+							<input type="checkbox" id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}" 
+                            @if(in_array($manufacturer->id, $selectedManufacturers)) checked @endif>
 							<label id="checkbox" for="m{{ $manufacturer->id }}"></label>
 						</div>
 						<label class="txt" for="m{{ $manufacturer->id }}">{{ $manufacturer->name }}</label>
