@@ -439,7 +439,7 @@ if (document.getElementById("checkout-form")) {
             },
             payment: function (newv, oldv) {
                 this.calculateDelivery();
-                this.showTbiCalculator = newv == 3 ? true : false;
+                this.showTbiCalculator = newv == 5 ? true : false;
             },
             promo_code_value: function (newv, oldv) {
                 this.calculateDelivery();
@@ -1073,7 +1073,7 @@ if (document.getElementById("checkout-form")) {
             initPayment: function () {
                 let initPayment = $('#payment-method').val();
                 if(initPayment && initPayment == 'tbi'){
-                    this.payment = 3
+                    this.payment = 5
                     this.downPayment = $('#down-payment').val();
                     this.selectedMonth = $('#leasing-scheme').val();
                     this.showTbiCalculator = true;
