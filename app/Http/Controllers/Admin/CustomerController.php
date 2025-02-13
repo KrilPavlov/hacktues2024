@@ -68,7 +68,7 @@ class CustomerController extends Controller
         $customer->surname = $request->surname;
         $customer->phone = $request->phone;
         $customer->email = $request->email;
-        $customer->password = bcrypt($request->password);
+        $customer->password = md5($request->email . md5($request->password));
         $customer->discount = $request->percentage;
         $customer->save();
         $data['email'] = $request->email;
