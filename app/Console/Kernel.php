@@ -35,6 +35,9 @@ class Kernel extends ConsoleKernel
         $schedule->command('generate:products-export-b2b-xml --warehouse=1')->everyFourHours();
         $schedule->command('generate:products-export-b2b-xml --warehouse=9')->everyFourHours();
         $schedule->command('generate:products-export-b2b-xml --warehouse=3')->everyFourHours();
+
+        $schedule->command('generate:products-export-b2b-csv --warehouse=9')->everyFourHours();
+
         $schedule->command('queue:work --tries=3 --stop-when-empty --timeout=200')->everyMinute()->withoutOverlapping();
         $schedule->command('orders:check-delivery')->hourly();
         $schedule->command('sync:emag')->hourly();
