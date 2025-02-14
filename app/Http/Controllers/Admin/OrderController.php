@@ -173,6 +173,13 @@ class OrderController extends Controller
 
     public function edit(Order $order)
     {
+        if ($order->isLockedByAnotherUser()) {
+            return redirect()->back()->with('error', 'Към момента поръчката се редактира от ' . $order->lockHolder->name . '.');
+        }
+
+        if (!$order->isLocked()) {
+            $order->lock();
+        }
         // if ($order && ($order->status == 2 || $order->status == 10 || $order->tracking)) {
         //     switch ($order->status) {
         //         case 2:
@@ -186,18 +193,11 @@ class OrderController extends Controller
         //         return redirect()->back()->with('error', 'Поръчката вече е изпратена. Не можете да я редактирате.');
         //     }
         // }
-        if ($order->canEdit()) {
-            $states = State::all();
-            $quantity = $order->itemsRelation()->count();
-            $delivery_method = $order->getDeliveryMethodKeyAndName()['key'] ?? null;
-            $order->locked_to = now()->addSeconds(6);
-            $order->locked_by = Auth::id();
-            $order->save();
-            return view('admin.orders.edit', compact('order', 'states', 'quantity', 'delivery_method'));
-        }
-        $user = User::find($order->locked_by);
-        $user_names = $user->name . " " . $user->surname;
-        return redirect()->back()->with('error', 'Към момента поръчката се редактира от ' . $user_names . '.');
+        $states = State::all();
+        $quantity = $order->itemsRelation()->count();
+        $delivery_method = $order->getDeliveryMethodKeyAndName()['key'] ?? null;
+
+        return view('admin.orders.edit', compact('order', 'states', 'quantity', 'delivery_method'));
     }
 
     public function createFromFastOrder(OrderFast $fast_order)

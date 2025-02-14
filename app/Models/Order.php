@@ -71,6 +71,11 @@ class Order extends Model
         return $this->hasMany(OrderHistory::class, 'orders');
     }
 
+    public function lockHolder()
+    {
+        return $this->belongsTo(User::class, 'locked_by');
+    }
+
     // Helper functions
     public function getClientNameHtml()
     {
@@ -684,4 +689,33 @@ class Order extends Model
 
         return $this->courier;
     }
+
+    public function lock(): void
+    {
+        $this->locked_by = auth()->user()->id;
+        $this->locked_at = now();
+
+        $this->save();
+    }
+
+    public function unlock(): void
+    {
+        $this->locked_by = null;
+        $this->locked_at = null;
+
+        $this->save();
+    }
+
+    public function isLocked(): bool
+    {
+        return isset($this->locked_by, $this->locked_at);
+    }
+
+    public function isLockedByAnotherUser(): bool
+    {
+        return $this->isLocked() && $this->lockHolder->id !== auth()->user()->id;
+    }
+
+
+
 }
