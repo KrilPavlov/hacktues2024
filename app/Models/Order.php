@@ -419,7 +419,7 @@ class Order extends Model
 
                 return "<a href='" . $link . "' target='_blank'>" . $this->tracking . "</a>";
             }
-            return  '<a type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#waybill_modal">Генерирай</a>';
+            return  '<a type="button" class="btn btn-primary btn-sm locked-status" data-bs-toggle="modal" data-bs-target="#waybill_modal">Генерирай</a>';
         }
     }
 

@@ -163,6 +163,9 @@ class OrderController extends Controller
 
     public function show(Order $order)
     {
+        if (!$order->isLocked()) {
+            $order->lock();
+        }
         $weight = $order->getWeight();
         $packages = $order->getPackages();
         $statuses = Status::orderByDesc('sort')->get();

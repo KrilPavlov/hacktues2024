@@ -27,10 +27,10 @@
                     <form action="{{ route('admin.print-order', $order) }}" method="POST" target="_blank" style="margin-bottom: 0; margin-right: 1rem;">
                         @csrf
                         <input type="hidden" id="send_notification" value="{{ true }}" name="send_notification" />
-                        <button type="submit" class="btn btn-primary btn-sm col">Разпечатай</button>
+                        <button type="submit" class="btn btn-primary btn-sm col locked-status">Разпечатай</button>
                     </form>
                     <!-- Връзка за редактиране на поръчката -->
-                    <a href="{{ route('admin.orders.edit', $order->number) }}" class="btn btn-primary btn-sm">Редактирай поръчката</a>
+                    <a href="{{ route('admin.orders.edit', $order->number) }}" class="btn btn-primary btn-sm locked-status">Редактирай поръчката</a>
                 </div>
                 <!--begin::Order summary-->
                 <div class="d-flex flex-column flex-xl-row gap-7 gap-lg-10">
@@ -39,7 +39,7 @@
                         <!--begin::Card header-->
                         <div class="card-header">
                             <div class="card-title">
-                                <h2>Поръчка #{{$order->number}}
+                                <h2 id="order_number" data-order-number="{{$order->number}}">Поръчка #{{$order->number}}
                                 </h2>
                             </div>
                         </div>
@@ -111,7 +111,7 @@
 
                                             </td>
                                             <td class="fw-bolder text-end">
-                                                <select name="status" id="status_select" class="form-select" data-control="select2" data-placeholder="Изберете статус" data-url="{{route('admin.changeStatus', $order)}}">
+                                                <select name="status" id="status_select" class="form-select locked-status" data-control="select2" data-placeholder="Изберете статус" data-url="{{route('admin.changeStatus', $order)}}">
                                                     @foreach($statuses as $status)
                                                     <option @if($order->status == $status->id) selected @endif value="{{$status->id}}">{{$status->name}}</option>
                                                     @endforeach
@@ -134,7 +134,7 @@
                                             </td>
                                             <td>
                                                 <div class="fw-bolder text-end">
-                                                    <a href="{{route('admin.orders.pdf', $order)}}" class="btn btn-primary btn-sm">Изтегли</a>
+                                                    <a href="{{route('admin.orders.pdf', $order)}}" class="btn btn-primary btn-sm locked-status">Изтегли</a>
 
                                                 </div>
                                             </td>
@@ -179,7 +179,7 @@
                                                 <div class="fw-bolder text-end">
                                                     <form action="{{ route('admin.orders.send', $order->number) }}" method="POST">
                                                         @csrf
-                                                        <button class="btn btn-primary btn-sm" id="gensoft" data-route="{{route('admin.orders.send', $order)}}">Изпрати към Gensoft</button>
+                                                        <button class="btn btn-primary btn-sm locked-status" id="gensoft" data-route="{{route('admin.orders.send', $order)}}">Изпрати към Gensoft</button>
                                                     </form>
                                                 </div>
                                                 @endif
@@ -460,7 +460,7 @@
                                     <div class="card-body pt-0" id="admin_note_preview">{{$order->admin_note}}
                                     </div>
                                     <div class="card-footer pt-0">
-                                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#kt_modal_1">
+                                        <button type="button" class="btn btn-primary btn-sm locked-status" data-bs-toggle="modal" data-bs-target="#kt_modal_1">
                                             Добави/Редактирай
                                         </button>
                                     </div>
@@ -679,6 +679,7 @@
 @endsection
 
 @push('scripts')
+    <script src="{{ asset('assets/js/weband/unlock-order-events-show-page.js') }}"></script>
 <script>
     $(document).ready(function() {
         // Скриване на контейнера

@@ -274,7 +274,7 @@
 <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script src="{{ asset('assets/js/weband/delivery.js') }}"></script>
-<script src="{{ asset('assets/js/weband/unlock-order-events.js') }}"></script>
+<script src="{{ asset('assets/js/weband/unlock-order-events-edit-page.js') }}"></script>
 
 {{--<script>--}}
 {{--    function updateLockTime() {--}}

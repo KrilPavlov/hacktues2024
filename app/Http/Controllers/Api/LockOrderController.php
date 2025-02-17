@@ -16,7 +16,9 @@ class LockOrderController extends Controller
      */
     public function __invoke(Order $order)
     {
-        $order->lock();
+        if (!$order->isLocked()) {
+            $order->lock();
+        }
         return response()->json(['success' => true]);
     }
 }

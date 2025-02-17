@@ -12,7 +12,7 @@ class CheckLockedOrderStatus extends Controller
     {
         return response()->json([
            'orderIsLocked' => $order->isLocked(),
-           'lockedByAuth' => $order->lockHolder->id === auth()->id()
+           'lockedByAuth' => $order->lockHolder?->id === auth()->id()
         ]);
     }
 }
