@@ -324,6 +324,7 @@ class OrderController extends Controller
         $order->updateAmount();
         $order->generatePdf($request->delivery_price);
         $order->save();
+        $order->unlock();
         return redirect()->route('admin.orders.show', $order)->with('success', 'Промените бяха запазени.');
     }
 

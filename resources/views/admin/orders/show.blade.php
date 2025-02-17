@@ -679,7 +679,6 @@
 @endsection
 
 @push('scripts')
-
 <script>
     $(document).ready(function() {
         // Скриване на контейнера

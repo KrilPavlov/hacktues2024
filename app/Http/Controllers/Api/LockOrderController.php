@@ -16,6 +16,7 @@ class LockOrderController extends Controller
      */
     public function __invoke(Order $order)
     {
+        //logger('back pressed from lock controller');
         dd('lock', $order->id);
     }
 }

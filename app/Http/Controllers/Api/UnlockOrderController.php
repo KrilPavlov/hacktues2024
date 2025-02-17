@@ -8,14 +8,9 @@ use Illuminate\Http\Request;
 
 class UnlockOrderController extends Controller
 {
-    /**
-     * Handle the incoming request.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function __invoke(Order $order)
     {
-        dd('unlock', $order->id);
+        logger('back pressed from unlock controller');
+        return response()->json('order is unlocked from the controller' . $order->number);
     }
 }
