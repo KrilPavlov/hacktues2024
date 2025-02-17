@@ -11,7 +11,8 @@ class CheckLockedOrderStatus extends Controller
     public function __invoke(Order $order)
     {
         return response()->json([
-           'hi' => 'asd'
+           'orderIsLocked' => $order->isLocked(),
+           'lockedByAuth' => $order->lockHolder->id === auth()->id()
         ]);
     }
 }

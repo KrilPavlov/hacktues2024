@@ -10,7 +10,6 @@ function unlockOrder() {
         }
     })
         .then(response => response.json())
-        .then(data => console.log(data))
         .catch(error => console.error('Error:', error));
 }
 
@@ -23,22 +22,23 @@ function lockOrder() {
         }
     })
         .then(response => response.json())
-        .then(data => console.log(data))
         .catch(error => console.error('Error:', error));
 }
 
 function checkLockedOrderStatus() {
-    fetch(`/api/admin/orders/${orderNumber}/lock`, {
-        method: 'POST',
-        keepalive: true,
-        headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-        }
+    fetch(`/api/admin/orders/${orderNumber}/check-locked-status`, {
+        method: 'GET',
     })
         .then(response => response.json())
-        .then(data => console.log(data))
+        .then(data => {
+            if (data.orderIsLocked && !data.lockedByAuth) {
+                window.location.href = `/admin/orders/${orderNumber}`;
+            }
+        })
         .catch(error => console.error('Error:', error));
 }
+
+setInterval(checkLockedOrderStatus, 1000);
 
 //Handle leaving page with a href event -- work
 document.addEventListener('click', (event) => {
@@ -53,5 +53,3 @@ window.addEventListener('visibilitychange', () => {
         lockOrder();
     }
 });
-
-//console.log('order unlocked');
