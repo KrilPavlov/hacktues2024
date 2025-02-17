@@ -10,7 +10,8 @@ class UnlockOrderController extends Controller
 {
     public function __invoke(Order $order)
     {
-        logger('back pressed from unlock controller');
+        $order->unlock();
+        logger('Unlock order from front-end');
         return response()->json('order is unlocked from the controller' . $order->number);
     }
 }

@@ -32,11 +32,11 @@ class ReleaseStaleLockedOrders implements ShouldQueue
      */
     public function handle()
     {
-        $threshold = Carbon::now()->subMinutes(30);
+        //$threshold = Carbon::now()->addMinutes(5);
 
         $staleOrders = Order::query()
             ->whereNotNull('locked_at')
-            ->where('locked_at', '<=', $threshold)
+            //->where('locked_at', '<=', $threshold)
             ->get();
 
         foreach ($staleOrders as $order) {

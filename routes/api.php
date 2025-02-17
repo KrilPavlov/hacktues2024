@@ -25,4 +25,5 @@ Route::group([
     Route::post('/get-qty/{item}', ItemController::class)->name('get-qty');
     Route::post('admin/orders/{order}/lock', LockOrderController::class)->name('admin.orders.lock');
     Route::post('admin/orders/{order}/unlock', UnlockOrderController::class)->name('admin.orders.unlock');
+    Route::get('admin/orders/{order}/check-locked-status', UnlockOrderController::class)->name('admin.orders.check-locked-status');
 });

@@ -16,7 +16,8 @@ class LockOrderController extends Controller
      */
     public function __invoke(Order $order)
     {
-        //logger('back pressed from lock controller');
-        dd('lock', $order->id);
+        $order->lock();
+        logger('Lock order from front-end');
+        return response()->json('order is locked from the controller' . $order->number);
     }
 }
