@@ -73,6 +73,9 @@ window.addEventListener('beforeunload', () => {
     unlockOrder();
 });
 
+window.addEventListener('unload', () => {
+    unlockOrder();
+});
 
 function checkVisibility() {
     if (document.visibilityState === 'visible') {
