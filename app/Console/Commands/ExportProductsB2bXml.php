@@ -48,7 +48,8 @@ class ExportProductsB2bXml extends Command
             //     });
             $items = $items->map(function (Item $item) use ($warehouse) {
                 $quantity = $item->isAvailableInWarehouse($warehouse);
-                if ($quantity !== false && (($warehouse == 9 && $quantity > 10) || ($warehouse == 3 && $quantity > 5) || ($warehouse != 9 && $warehouse != 3 && $quantity > 0))) {
+                if ($quantity !== false && (($warehouse == 9 && $quantity > 10) || ($warehouse == 3 && $quantity > 5) || ($warehouse == 1 && $quantity > 3) 
+                || ($warehouse != 9 && $warehouse != 3 && $warehouse != 1 && $quantity > 0))) {
                     if ($item->published) {
                         $item->available_quantity = $quantity;
                         return $item;
