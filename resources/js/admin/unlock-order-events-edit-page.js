@@ -48,8 +48,23 @@ document.addEventListener('click', (event) => {
     }
 });
 
-window.addEventListener('visibilitychange', () => {
+window.addEventListener('beforeunload', () => {
+    unlockOrder();
+});
+
+
+function checkVisibility() {
     if (document.visibilityState === 'visible') {
         lockOrder();
     }
-});
+}
+
+setInterval(checkVisibility, 15000);
+
+
+function initializePage() {
+    checkLockedOrderStatus();
+    checkVisibility();
+}
+
+document.addEventListener('DOMContentLoaded', initializePage);

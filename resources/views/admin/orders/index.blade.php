@@ -502,7 +502,7 @@
             value: {{ $fast_order->amount }},
             currency: 'BGN'
         });
-       
+
 
         @if(in_array($fast_order->payment, array(1,2,3)))
             window.dataLayer = window.dataLayer || [];

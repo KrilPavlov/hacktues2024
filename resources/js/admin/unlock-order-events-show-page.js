@@ -31,7 +31,13 @@ function checkLockedOrderStatus() {
     })
         .then(response => response.json())
         .then(data => {
+            console.log(data)
             if (data.orderIsLocked && !data.lockedByAuth) {
+                document.getElementById('lock-order-notification').style.display = 'block';
+                const holderName = data.lockedBy;
+                document.querySelector('#lock-order-notification h4').textContent =
+                    `Към момента поръчката се редактира от ${holderName}`;
+
                 document.querySelectorAll('.locked-status').forEach(element => {
                     element.classList.add('disabled');
 
@@ -40,6 +46,8 @@ function checkLockedOrderStatus() {
                     }
                 });
             } else {
+                document.getElementById('lock-order-notification').style.display = 'none';
+
                 document.querySelectorAll('.locked-status').forEach(element => {
                     element.classList.remove('disabled');
                     if (element.tagName === 'SELECT') {
@@ -61,6 +69,10 @@ document.addEventListener('click', (event) => {
     }
 });
 
+window.addEventListener('beforeunload', () => {
+    unlockOrder();
+});
+
 
 function checkVisibility() {
     if (document.visibilityState === 'visible') {
@@ -68,4 +80,12 @@ function checkVisibility() {
     }
 }
 
-setInterval(checkVisibility, 1000);
+setInterval(checkVisibility, 15000);
+
+
+function initializePage() {
+    checkLockedOrderStatus();
+    checkVisibility();
+}
+
+document.addEventListener('DOMContentLoaded', initializePage);

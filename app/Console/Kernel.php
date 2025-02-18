@@ -39,7 +39,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('queue:work --tries=3 --stop-when-empty --timeout=200')->everyMinute()->withoutOverlapping();
         $schedule->command('orders:check-delivery')->hourly();
         $schedule->command('sync:emag')->hourly();
-        $schedule->job(new ReleaseStaleLockedOrders())->everyMinute();
+        $schedule->job(new ReleaseStaleLockedOrders())->everyFiveMinutes();
     }
 
     /**

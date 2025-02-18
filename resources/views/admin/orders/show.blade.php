@@ -32,6 +32,11 @@
                     <!-- Връзка за редактиране на поръчката -->
                     <a href="{{ route('admin.orders.edit', $order->number) }}" class="btn btn-primary btn-sm locked-status">Редактирай поръчката</a>
                 </div>
+                <div id="lock-order-notification" class="alert alert-danger" style="display:none;">
+                    <div class="d-flex flex-column">
+                        <h4 class="mb-1 text-dark">Към момента поръчката се редактира от {{ $order->lockHolder?->getFullName() }}</h4>
+                    </div>
+                </div>
                 <!--begin::Order summary-->
                 <div class="d-flex flex-column flex-xl-row gap-7 gap-lg-10">
                     <!--begin::Order details-->
