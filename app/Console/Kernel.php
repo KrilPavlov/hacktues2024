@@ -41,7 +41,6 @@ class Kernel extends ConsoleKernel
         $schedule->command('orders:check-delivery')->hourly();
         $schedule->command('sync:emag')->hourly();
         $schedule->job(new ReleaseStaleLockedOrders())->everyFiveMinutes();
-        $schedule->job(new TestJob())->everyMinute();
     }
 
     /**
