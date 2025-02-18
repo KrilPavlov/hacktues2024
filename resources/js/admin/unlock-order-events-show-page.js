@@ -31,7 +31,6 @@ function checkLockedOrderStatus() {
     })
         .then(response => response.json())
         .then(data => {
-            console.log(data)
             if (data.orderIsLocked && !data.lockedByAuth) {
                 document.getElementById('lock-order-notification').style.display = 'block';
                 const holderName = data.lockedBy;

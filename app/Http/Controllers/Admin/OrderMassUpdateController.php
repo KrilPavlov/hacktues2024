@@ -17,26 +17,42 @@ class OrderMassUpdateController extends Controller
     {
         $orders_ids = $request->orders;
         $all_ok = true;
+        $notUpdatedOrders = [];
         foreach ($orders_ids as $order) {
             $order = Order::findOrFail($order);
             if ($order) {
-                $order->status = $request->status;
-                $order->save();
+                if ($order->isLockedByAnotherUser()) {
+                    $all_ok = false;
+                    $notUpdatedOrders[] = $order;
+                } else {
+                    $order->status = $request->status;
+                    $order->save();
+                }
                 $order_history = 'Промяна на статуса на поръчката: ' . $order->getHTMLStatus();
                 $order->createEventByAdmin($order_history);
             } else {
                 $all_ok = false;
             }
         }
+
+        if (!empty($notUpdatedOrders)) {
+            session()->flash('notUpdatedOrders', $notUpdatedOrders);
+        }
+
         return $all_ok ? redirect()->route('admin.orders.index')->with('success', 'Статусите бяха променени.') : redirect()->route('admin.orders.index')->with('success', 'Не всички статуси бяха променени.');
     }
     public function removeOrder(Request $request)
     {
         $orders_ids = $request->orders;
         $all_ok = true;
+        $notUpdatedOrders = [];
         foreach ($orders_ids as $order) {
             $order = Order::findOrFail($order);
             if ($order) {
+                if ($order->isLockedByAnotherUser()) {
+                    $all_ok = false;
+                    $notUpdatedOrders[] = $order;
+                } else {
                 $orders_items = $order->itemsRelation;
                 foreach ($orders_items as $item) {
                     if ($item->type) {
@@ -68,10 +84,16 @@ class OrderMassUpdateController extends Controller
                     $order->shipping->delete();
                 }
                 $order->delete();
+                }
             } else {
                 $all_ok = false;
             }
         }
+
+        if (!empty($notUpdatedOrders)) {
+            session()->flash('notUpdatedOrders', $notUpdatedOrders);
+        }
+
         return $all_ok ? redirect()->route('admin.orders.index')->with('success', 'Поръчките бяха изтрити.') : redirect()->route('admin.orders.index')->with('success', 'Не всички поръчки бяха изтрити.');
     }
 }

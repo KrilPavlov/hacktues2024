@@ -570,6 +570,9 @@ class OrderController extends Controller
     public function destroy(Order $order)
     {
         if ($order) {
+            if ($order->isLockedByAnotherUser()) {
+                return response()->json(['error' => true, 'message' => 'Проъчката не може да бъде изтрита, понеже е заключена от ' . $order->lockHolder->getFullName()]);
+            } else {
             $orders_items = $order->itemsRelation;
             foreach ($orders_items as $item) {
                 if ($item->type) {
@@ -602,6 +605,7 @@ class OrderController extends Controller
             }
             $order->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтри поръчката.']);
+         }
         }
         return response()->json(['success' => false, 'message' => 'Поръчката не е открита'], 404);
     }
