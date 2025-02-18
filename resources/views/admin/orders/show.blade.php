@@ -34,7 +34,7 @@
                 </div>
                 <div id="lock-order-notification" class="alert alert-danger" style="display:none;">
                     <div class="d-flex flex-column">
-                        <h4 class="mb-1 text-dark">Към момента поръчката се редактира от {{ $order->lockHolder?->getFullName() }}</h4>
+                        <h4 class="mb-1 text-dark">Към момента поръчката се редактира от</h4>
                     </div>
                 </div>
                 <!--begin::Order summary-->
