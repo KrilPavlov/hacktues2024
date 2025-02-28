@@ -2,6 +2,8 @@
 
 namespace App\Console;
 
+use App\Jobs\ReleaseStaleLockedOrders;
+use App\Jobs\TestJob;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -41,6 +43,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('queue:work --tries=3 --stop-when-empty --timeout=200')->everyMinute()->withoutOverlapping();
         $schedule->command('orders:check-delivery')->hourly();
         $schedule->command('sync:emag')->hourly();
+        $schedule->job(new ReleaseStaleLockedOrders())->everyFiveMinutes();
     }
 
     /**

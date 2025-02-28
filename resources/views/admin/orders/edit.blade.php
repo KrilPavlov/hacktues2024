@@ -23,7 +23,7 @@
                         <div class="card-header">
                             <div class="card-title">
                                 <h2>Продукти в поръчка {{$order->number}}</h2>
-                                <input type="hidden" value="{{$order->number}}" id="order_number" data-getRoute="{{route('admin.orders.jsonItems', $order->number)}}">
+                                <input type="hidden" value="{{$order->number}}" id="order_number" data-order-number="{{$order->number}}" data-getRoute="{{route('admin.orders.jsonItems', $order->number)}}">
                                 <input type="hidden" value="{{route('admin.update-lock-time', $order)}}" id="lock_time_url">
                                 <input type="hidden" id="items_quantity" v-model="items_quantity">
                             </div>
@@ -274,36 +274,37 @@
 <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script src="{{ asset('assets/js/weband/delivery.js') }}"></script>
+<script src="{{ asset('assets/js/weband/unlock-order-events-edit-page.js') }}"></script>
 
-<script>
-    function updateLockTime() {
-        $.ajax({
-            url: $('#lock_time_url').val(),
-            type: 'POST',
-            dataType: 'json',
-            success: function(response) {
-                console.log('The editing was locked for 5 more sec.')
-            },
-            error: function(error) {
+{{--<script>--}}
+{{--    function updateLockTime() {--}}
+{{--        $.ajax({--}}
+{{--            url: $('#lock_time_url').val(),--}}
+{{--            type: 'POST',--}}
+{{--            dataType: 'json',--}}
+{{--            success: function(response) {--}}
+{{--                console.log('The editing was locked for 5 more sec.')--}}
+{{--            },--}}
+{{--            error: function(error) {--}}
 
-            }
-        });
-    }
-    var intervalId = setInterval(updateLockTime, 5000);
+{{--            }--}}
+{{--        });--}}
+{{--    }--}}
+{{--    var intervalId = setInterval(updateLockTime, 5000);--}}
 
-    $(document).ready(function() {
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
+{{--    $(document).ready(function() {--}}
+{{--        $.ajaxSetup({--}}
+{{--            headers: {--}}
+{{--                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')--}}
+{{--            }--}}
+{{--        });--}}
 
-        $('#kt_ecommerce_edit_order_cancel').on('click', function(e) {
-            e.preventDefault();
-            window.history.back();
-        });
-    });
-</script>
+{{--        $('#kt_ecommerce_edit_order_cancel').on('click', function(e) {--}}
+{{--            e.preventDefault();--}}
+{{--            window.history.back();--}}
+{{--        });--}}
+{{--    });--}}
+{{--</script>--}}
 
 @endpush
 
