@@ -508,7 +508,6 @@
                 src="https://www.facebook.com/tr?id=872783643158228&ev=PageView&noscript=1" /></noscript>
         <!-- End Meta Pixel Code -->
 
-
         <script>
             /*fbq('track', 'Purchase', {
                     content_ids: [{{ $fast_order->itemsRelation->implode('item', ',') }}],
@@ -587,4 +586,4 @@
         });
         </script>
     @endpush
-@endif --}} 
+@endif --}}

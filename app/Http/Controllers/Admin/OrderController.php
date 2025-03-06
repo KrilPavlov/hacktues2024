@@ -164,6 +164,9 @@ class OrderController extends Controller
 
     public function show(Order $order)
     {
+        if (!$order->isLocked()) {
+            $order->lock();
+        }
         $weight = $order->getWeight();
         $packages = $order->getPackages();
         $statuses = Status::orderByDesc('sort')->get();
@@ -174,18 +177,31 @@ class OrderController extends Controller
 
     public function edit(Order $order)
     {
-        if ($order->canEdit()) {
-            $states = State::all();
-            $quantity = $order->itemsRelation()->count();
-            $delivery_method = $order->getDeliveryMethodKeyAndName()['key'] ?? null;
-            $order->locked_to = now()->addSeconds(6);
-            $order->locked_by = Auth::id();
-            $order->save();
-            return view('admin.orders.edit', compact('order', 'states', 'quantity', 'delivery_method'));
+        if ($order->isLockedByAnotherUser()) {
+            return redirect()->back()->with('error', 'Към момента поръчката се редактира от ' . $order->lockHolder->name . '.');
         }
-        $user = User::find($order->locked_by);
-        $user_names = $user->name . " " . $user->surname;
-        return redirect()->back()->with('error', 'Към момента поръчката се редактира от ' . $user_names . '.');
+
+        if (!$order->isLocked()) {
+            $order->lock();
+        }
+        // if ($order && ($order->status == 2 || $order->status == 10 || $order->tracking)) {
+        //     switch ($order->status) {
+        //         case 2:
+        //             return redirect()->back()->with('error', 'Поръчката вече е доставена. Не можете да я редактирате.');
+        //             break;
+        //         case 10:
+        //             return redirect()->back()->with('error', 'Поръчката вече е изпратена. Не можете да я редактирате.');
+        //             break;
+        //     }
+        //     if ($order->tracking) {
+        //         return redirect()->back()->with('error', 'Поръчката вече е изпратена. Не можете да я редактирате.');
+        //     }
+        // }
+        $states = State::all();
+        $quantity = $order->itemsRelation()->count();
+        $delivery_method = $order->getDeliveryMethodKeyAndName()['key'] ?? null;
+
+        return view('admin.orders.edit', compact('order', 'states', 'quantity', 'delivery_method'));
     }
 
     public function createFromFastOrder(OrderFast $fast_order)
@@ -312,6 +328,7 @@ class OrderController extends Controller
         $order->updateAmount();
         $order->generatePdf($request->delivery_price);
         $order->save();
+        $order->unlock();
         return redirect()->route('admin.orders.show', $order)->with('success', 'Промените бяха запазени.');
     }
 
@@ -554,6 +571,9 @@ class OrderController extends Controller
     public function destroy(Order $order)
     {
         if ($order) {
+            if ($order->isLockedByAnotherUser()) {
+                return response()->json(['error' => true, 'message' => 'Проъчката не може да бъде изтрита, понеже е заключена от ' . $order->lockHolder->getFullName()]);
+            } else {
             $orders_items = $order->itemsRelation;
             foreach ($orders_items as $item) {
                 if ($item->type) {
@@ -586,6 +606,7 @@ class OrderController extends Controller
             }
             $order->delete();
             return response()->json(['success' => true, 'message' => 'Успешно изтри поръчката.']);
+         }
         }
         return response()->json(['success' => false, 'message' => 'Поръчката не е открита'], 404);
     }

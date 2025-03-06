@@ -81,6 +81,16 @@ License: For each use you must have a valid license purchased only from above li
                             </div>
                             @endif
 
+                            @if(session('notUpdatedOrders'))
+                                <div class="alert alert-danger">
+                                    <div class="d-flex flex-column">
+                                        @foreach(session('notUpdatedOrders') as $order)
+                                            <h4 class="mb-1 text-dark">Поръчка с номер: {{ $order->number }} не е променена, понеже е заключена от потребител: {{ $order->lockHolder->getFullName() }}</h4>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endif
+
                             @if($errors->any())
                                 @foreach($errors->all() as $error)
                                 <div class="alert alert-danger">
