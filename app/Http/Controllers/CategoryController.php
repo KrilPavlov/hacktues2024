@@ -87,7 +87,7 @@ class CategoryController extends Controller
      */
     public function show(Request $request, Category $category, $page = 1)
     {
-        if($category->url == 'novi-predlozheniya'){
+        if ($category->url == 'novi-predlozheniya') {
             return isB2b() ? redirect('https://maxauto24.com/produkti-b2b/novi-predlozheniya') : redirect('https://maxauto24.com/produkti/novi-predlozheniya');
         }
         if ($category->typeRelation) {
@@ -133,11 +133,11 @@ class CategoryController extends Controller
         $sort = Cookie::get('order') ?? 5;
 
         // Filter data
-        $filterManufacturers = $this->itemService->getFilterManufacturers();
-        $filterBrands = $this->itemService->getFilterBrands();
-        $filterModels = $this->itemService->getFilterModels();
-        $filterYears = $this->itemService->getFilterYears();
-        $filterRating = $this->itemService->getFilterRating();
+        $filterManufacturers = $request->manufacturer ?? []; // $this->itemService->getFilterManufacturers();
+        $filterBrands = $request->brand ?? [];  //$this->itemService->getFilterBrands();
+        $filterModels = $request->model ?? []; //$this->itemService->getFilterModels();
+        $filterYears = $request->years ?? []; //$this->itemService->getFilterYears();
+        $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
@@ -168,7 +168,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if (Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
+                if ($request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -207,6 +207,7 @@ class CategoryController extends Controller
 
     public function showManufacturerFiltered(Request $request, Category $category, $manufacturerSlug, $page = 1)
     {
+
         if (session('find') != $category->id) {
             cleanFilters($category->id);
         }
@@ -321,11 +322,11 @@ class CategoryController extends Controller
         $sort = Cookie::get('order') ?? 0;
 
         // Filter data
-        $filterManufacturers = $this->itemService->getFilterManufacturers();
-        $filterBrands = [$brand->id];
-        $filterModels = $this->itemService->getFilterModels();
-        $filterYears = $this->itemService->getFilterYears();
-        $filterRating = $this->itemService->getFilterRating();
+        $filterManufacturers = $request->manufacturer ?? []; // $this->itemService->getFilterManufacturers();
+        $filterBrands = $request->brand ?? [];  //$this->itemService->getFilterBrands();
+        $filterModels = $request->model ?? []; //$this->itemService->getFilterModels();
+        $filterYears = $request->years ?? []; //$this->itemService->getFilterYears();
+        $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
@@ -408,11 +409,11 @@ class CategoryController extends Controller
         $sort = Cookie::get('order') ?? 0;
 
         // Filter data
-        $filterManufacturers = $this->itemService->getFilterManufacturers();
-        $filterBrands = $this->itemService->getFilterBrands();
-        $filterModels = $this->itemService->getFilterModels();
-        $filterYears = $this->itemService->getFilterYears();
-        $filterRating = $this->itemService->getFilterRating();
+        $filterManufacturers = $request->manufacturer ?? []; // $this->itemService->getFilterManufacturers();
+        $filterBrands = $request->brand ?? [];  //$this->itemService->getFilterBrands();
+        $filterModels = $request->model ?? []; //$this->itemService->getFilterModels();
+        $filterYears = $request->years ?? []; //$this->itemService->getFilterYears();
+        $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
@@ -500,11 +501,11 @@ class CategoryController extends Controller
         $sort = Cookie::get('order') ?? 0;
 
         // Filter data
-        $filterManufacturers = $this->itemService->getFilterManufacturers();
-        $filterBrands = $this->itemService->getFilterBrands();
-        $filterModels = $this->itemService->getFilterModels();
-        $filterYears = $this->itemService->getFilterYears();
-        $filterRating = $this->itemService->getFilterRating();
+        $filterManufacturers = $request->manufacturer ?? []; // $this->itemService->getFilterManufacturers();
+        $filterBrands = $request->brand ?? [];  //$this->itemService->getFilterBrands();
+        $filterModels = $request->model ?? []; //$this->itemService->getFilterModels();
+        $filterYears = $request->years ?? []; //$this->itemService->getFilterYears();
+        $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
@@ -595,11 +596,11 @@ class CategoryController extends Controller
         $sort = Cookie::get('order') ?? 0;
 
         // Filter data
-        $filterManufacturers = $this->itemService->getFilterManufacturers();
-        $filterBrands = $this->itemService->getFilterBrands();
-        $filterModels = $this->itemService->getFilterModels();
-        $filterYears = $this->itemService->getFilterYears();
-        $filterRating = $this->itemService->getFilterRating();
+        $filterManufacturers = $request->manufacturer ?? []; // $this->itemService->getFilterManufacturers();
+        $filterBrands = $request->brand ?? [];  //$this->itemService->getFilterBrands();
+        $filterModels = $request->model ?? []; //$this->itemService->getFilterModels();
+        $filterYears = $request->years ?? []; //$this->itemService->getFilterYears();
+        $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
@@ -717,16 +718,16 @@ class CategoryController extends Controller
         if ($manufacturer instanceof Brand) {
             $filterManufacturers = [$manufacturer->id];
         } else {
-            $filterManufacturers = $this->itemService->getFilterManufacturers();
+            $filterManufacturers = $request->manufacturer ?? []; //$this->itemService->getFilterManufacturers();
         }
         if ($brand instanceof Brand) {
             $filterBrands = [$brand->id];
         } else {
-            $filterBrands = $this->itemService->getFilterBrands();
+            $filterBrands = $request->brand ?? []; //$this->itemService->getFilterBrands();
         }
-        $filterModels = $this->itemService->getFilterModels();
-        $filterYears = $this->itemService->getFilterYears();
-        $filterRating = $this->itemService->getFilterRating();
+        $filterModels = $request->model ?? []; //$this->itemService->getFilterModels();
+        $filterYears = $request->years ?? []; //$this->itemService->getFilterYears();
+        $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
@@ -849,12 +850,11 @@ class CategoryController extends Controller
         if ($brand instanceof Brand) {
             $filterManufacturers = [$brand->id];
         } else {
-            $filterManufacturers = $this->itemService->getFilterManufacturers();
+            $filterManufacturers = $request->manufacturer ?? []; //$this->itemService->getFilterManufacturers();
         }
-        $filterBrands = $this->itemService->getFilterBrands();
-        $filterModels = $this->itemService->getFilterModels();
-        $filterYears = $this->itemService->getFilterYears();
-        $filterRating = $this->itemService->getFilterRating();
+        $filterModels = $request->model ?? []; //$this->itemService->getFilterModels();
+        $filterYears = $request->years ?? []; //$this->itemService->getFilterYears();
+        $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
