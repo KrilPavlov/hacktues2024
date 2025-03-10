@@ -236,10 +236,10 @@ class CategoryController extends Controller
 
         // Filter data
         $filterManufacturers = [$brand->id];
-        $filterBrands = $this->itemService->getFilterBrands();
-        $filterModels = $this->itemService->getFilterModels();
-        $filterYears = $this->itemService->getFilterYears();
-        $filterRating = $this->itemService->getFilterRating();
+        $filterBrands = $request->brand ?? [];  //$this->itemService->getFilterBrands();
+        $filterModels = $request->model ?? []; //$this->itemService->getFilterModels();
+        $filterYears = $request->years ?? []; //$this->itemService->getFilterYears();
+        $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
         //        $filterAdditional = $this->itemService->getFilterAdditional();
 
         // Get all categories ids in order to fetch the products when the category has children
@@ -264,7 +264,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if (Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
+                if ($request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -323,7 +323,7 @@ class CategoryController extends Controller
 
         // Filter data
         $filterManufacturers = $request->manufacturer ?? []; // $this->itemService->getFilterManufacturers();
-        $filterBrands = $request->brand ?? [];  //$this->itemService->getFilterBrands();
+        $filterBrands = [$brand->id] ?? [];  //$this->itemService->getFilterBrands();
         $filterModels = $request->model ?? []; //$this->itemService->getFilterModels();
         $filterYears = $request->years ?? []; //$this->itemService->getFilterYears();
         $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
@@ -351,7 +351,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if (Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
+                if ($request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -437,7 +437,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if ($filterValue->value != 'Размер' && Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
+                if ($filterValue->value != 'Размер' && $request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -530,7 +530,8 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if ($filterValue->value != 'Тип' && Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
+
+                if ($filterValue->value != 'Тип' && $request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -625,7 +626,7 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if ($filterValue->value != 'Вид' && Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
+                if ($filterValue->value != 'Вид' && $request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -752,7 +753,8 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
-                if ($filterValue->value != 'Размер' && Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
+
+                if ($filterValue->value != 'Размер' && $request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
                     $filterAdditional[] = $filterValue->id;
                     if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                         $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -852,6 +854,7 @@ class CategoryController extends Controller
         } else {
             $filterManufacturers = $request->manufacturer ?? []; //$this->itemService->getFilterManufacturers();
         }
+        $filterBrands = $request->brand ?? []; //$this->itemService->getFilterBrands();
         $filterModels = $request->model ?? []; //$this->itemService->getFilterModels();
         $filterYears = $request->years ?? []; //$this->itemService->getFilterYears();
         $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
@@ -879,8 +882,10 @@ class CategoryController extends Controller
         $filterAdditionalValues = [];
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
+
+                
                 if ($viskozitet) {
-                    if ($filterValue->value != 'Вискозитет' && Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
+                    if ($filterValue->value != 'Вискозитет' && $request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
                         $filterAdditional[] = $filterValue->id;
                         if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                             $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
@@ -888,8 +893,9 @@ class CategoryController extends Controller
                             $filterAdditionalValues[$filterValue->value] = [$filterValue->name];
                         }
                     }
+
                 } else {
-                    if (Cookie::has('f' . $filterValue->id) && Cookie::get('f' . $filterValue->id) != "[]") {
+                    if ($request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
                         $filterAdditional[] = $filterValue->id;
                         if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
                             $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
