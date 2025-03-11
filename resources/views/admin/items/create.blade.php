@@ -400,6 +400,17 @@
                             <div class="text-muted fs-7">Тук опишете продукта.</div>
                             <!--end::Description-->
                         </div>
+                        <div class="card-body pt-0">
+                            <!--begin::Label-->
+                            <label class="form-label">B2b кратък текст (до 150 символа)</label>
+                            <!--end::Label-->
+                            <!--begin::Editor-->
+                            <textarea name="b2b_short_text" class="form-control wysiwyg"></textarea>
+                            <!--end::Editor-->
+                            <!--begin::Description-->
+                            <div class="text-muted fs-7">Тук можете да оставите кратък текст.</div>
+                            <!--end::Description-->
+                        </div>
 
                         <!--begin::Card body-->
                     </div>

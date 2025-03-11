@@ -49,8 +49,8 @@
             <div class="clear"></div>
         </div>
     @endif
-    @if($item->text)
-        <div class="description">{!! $item->text !!}</div>
+    @if($item->b2b_text)
+        <div class="description">{!! $item->b2b_text !!}</div>
     @endif
     @if($itemColors->count())
         <div class="color">

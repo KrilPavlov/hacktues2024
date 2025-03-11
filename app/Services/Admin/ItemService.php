@@ -54,6 +54,7 @@ class ItemService
         $item->text = $data['short_text'];
         $item->description = $data['description'];
         $item->description_b2b = $data['description_b2b'];
+        $item->b2b_text = $data['b2b_short_text'];
         $item->guaranty = $data['guaranty'];
         $item->price = $data['price'];
         $item->value = $data['b2b_price'];
@@ -129,6 +130,7 @@ class ItemService
         $item->text = $data['short_text'];
         $item->description = $data['description'];
         $item->description_b2b = $data['description_b2b'];
+        $item->b2b_text = $data['b2b_short_text'];
         $item->guaranty = $data['guaranty'];
         $item->price = $data['price'];
         $item->value = $data['b2b_price'];
