@@ -326,5 +326,5 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/category.js') }}"></script>
+<script src="{{ mix('js/category.js') }}"></script>
 @endpush

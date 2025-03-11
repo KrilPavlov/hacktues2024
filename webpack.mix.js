@@ -53,3 +53,7 @@ mix.js('resources/js/app.js', 'public/js')
 mix.postCss('resources/css/app.css', 'public/css', [
 
 ]);
+
+if (mix.inProduction()) {
+    mix.version();
+}
