@@ -207,7 +207,6 @@ class CategoryController extends Controller
 
     public function showManufacturerFiltered(Request $request, Category $category, $manufacturerSlug, $page = 1)
     {
-
         if (session('find') != $category->id) {
             cleanFilters($category->id);
         }
@@ -667,7 +666,6 @@ class CategoryController extends Controller
             ['url', $manufacturerSlug],
             ['class', 0]
         ])->first();
-
         // If brand is not set, the filter is only one. example: /niken
         if ($brandSlug === null) {
             // If the first filter does not match any manufacturer, then it is a brand. example: /audi
@@ -684,12 +682,14 @@ class CategoryController extends Controller
             $page = intval($brandSlug);
             $brand = null;
         } else {
+
             // If brand is set, then both manufacturer and brand filters are set. example: /niken/audi
             $brand = Brand::where([
                 ['url', $brandSlug],
                 ['class', 1]
             ])->firstOrFail();
         }
+
 
         if (session('find') != $category->id) {
             cleanFilters($category->id);
@@ -718,8 +718,8 @@ class CategoryController extends Controller
         // Filter data
         if ($manufacturer instanceof Brand) {
             $filterManufacturers = [$manufacturer->id];
-        } else {
-            $filterManufacturers = $request->manufacturer ?? []; //$this->itemService->getFilterManufacturers();
+        } else{
+            $filterManufacturers = $request->has('manufacturer') ? $request->manufacturer : []; //$this->itemService->getFilterManufacturers();
         }
         if ($brand instanceof Brand) {
             $filterBrands = [$brand->id];
@@ -883,7 +883,7 @@ class CategoryController extends Controller
         foreach ($additionalFilters as $additionalFilter) {
             foreach ($additionalFilter as $filterValue) {
 
-                
+
                 if ($viskozitet) {
                     if ($filterValue->value != 'Вискозитет' && $request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
                         $filterAdditional[] = $filterValue->id;
@@ -893,7 +893,6 @@ class CategoryController extends Controller
                             $filterAdditionalValues[$filterValue->value] = [$filterValue->name];
                         }
                     }
-
                 } else {
                     if ($request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
                         $filterAdditional[] = $filterValue->id;
