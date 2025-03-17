@@ -33,6 +33,7 @@ const store = new Vuex.Store({
         weight: 0,
         productsCount: 0,
         free: 0,
+        quantityDiscount: 0
     },
     mutations: {
         products: function (state, products) {
@@ -56,6 +57,9 @@ const store = new Vuex.Store({
         free: function (state, free) {
             state.free = free;
         },
+        quantityDiscount: function (state, quantityDiscount) {
+            state.quantityDiscount = quantityDiscount;
+        }
     },
 });
 
@@ -324,11 +328,14 @@ if (document.getElementById("checkout-form")) {
             promo_code_message: "",
             promo_code_value_text: "",
             payment: null,
-            has_free_delivery: $('#has_free_delivery').val()
+            has_free_delivery: $('#has_free_delivery').val(),
         },
         computed: {
             total: function () {
                 return this.$store.state.total;
+            },
+            quantity_discount: function () {
+                return this.$store.state.quantityDiscount;
             },
             tax: function () {
                 return this.$store.state.tax;
@@ -348,7 +355,6 @@ if (document.getElementById("checkout-form")) {
             final_price: function () {
                 let total =
                     parseFloat(this.total) - parseFloat(this.promo_code_value);
-                    console.log(this.free != 1 && this.has_free_delivery != 1)
                 if (this.delivery_price && (this.free != 1 && this.has_free_delivery != 1)) {
                     if (
                         this.delivery_method_object &&

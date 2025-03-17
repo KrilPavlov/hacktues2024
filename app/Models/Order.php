@@ -144,7 +144,7 @@ class Order extends Model
     //     return 0;
     // }
 
-    public function updateAmount($amount = null)
+    public function updateAmount($amount = null, $quantity_discount = 0)
     {
         $price = $amount;
         if (!$price) {
@@ -153,8 +153,31 @@ class Order extends Model
         } else {
             $price = $amount;
         }
-        $price -= $this->getPromoCodeValue();
-        $price -= $this->getAdminDiscount();
+
+        if($quantity_discount){
+            $price -= $quantity_discount;
+            $this->discount = serialize([
+                'text' => 'Количествена отстъпка',
+                'value' => $quantity_discount
+            ]);
+        }
+        $promo_code = $this->getPromoCodeValue();
+        if($promo_code){
+            $this->discount = serialize([
+                'text' => 'Използван промокод -' . $this->code,
+                'value' => $promo_code
+            ]);
+            $price -= $promo_code;
+        }
+        $admin_discount = $this->getAdminDiscount();
+        if($admin_discount){
+            $this->discount = serialize([
+                'text' => 'Отстъпка от админ',
+                'value' => $admin_discount
+            ]);
+            $price -= $promo_code;
+            $price -= $admin_discount;
+        }
         $this->amount = floatval($price);
         $this->save();
     }

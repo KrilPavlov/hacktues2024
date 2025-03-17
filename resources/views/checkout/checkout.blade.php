@@ -306,6 +306,11 @@
                                 <p>Обща сума:</p>
                                 <span>@{{ total }} лв.</span>
                             </div>
+                            <div class="sum" v-if="quantity_discount > 0">
+                                <p>Количествена отстъпка:</p>
+                                <span>@{{ quantity_discount }} лв.</span>
+                            </div>
+
                             <div v-if="has_free_delivery" class="delivery-price">
                                 <div>
                                     <p>Доставка:</p>   
@@ -380,6 +385,10 @@
                             <div class="sum">
                                 <p>Обща сума:</p>
                                 <span>@{{ total }} лв.</span>
+                            </div>
+                            <div class="sum" v-if="quantity_discount > 0">
+                                <p>Кол. отстъпка:</p>
+                                <span>@{{quantity_discount }} лв.</span>
                             </div>
                             <div class="delivery-price">
                                 <div>
