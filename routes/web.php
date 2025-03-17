@@ -85,6 +85,7 @@ use App\Http\Controllers\Admin\FreeDeliveryController as AdminFreeDeliveryContro
 use App\Models\HiddenPage;
 use App\Models\Item;
 use App\Services\Admin\EmagService;
+use App\Http\Controllers\Admin\QuantityDiscountController as AdminQuantityDiscountController;
 
 /*
 |--------------------------------------------------------------------------
@@ -428,6 +429,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware(['marketing'])->group(function () {
         Route::resource('discounts', AdminDiscountController::class);
+        Route::resource('quantity-discounts', AdminQuantityDiscountController::class);
         Route::resource('banners', AdminBannerController::class);
         Route::resource('product-sliders', AdminProductSliderController::class);
         Route::resource('sliders', AdminSliderController::class);
@@ -515,6 +517,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/product-sliders', [AdminProductSliderController::class, 'getDatatable'])->name('product-sliders.datatable');
     Route::post('/products', [AdminProductController::class, 'getSelectData'])->name('products.select-data');
     Route::post('/discounts', [AdminDiscountController::class, 'getDatatable'])->name('discounts.datatable');
+    Route::post('/quantity-discounts', [AdminQuantityDiscountController::class, 'getDatatable'])->name('quantity-discounts.datatable');
     Route::post('/manufacturers', [AdminManufacturerController::class, 'getDatatable'])->name('manufacturers.datatable');
     Route::post('/blogs', [AdminBlogController::class, 'getDatatable'])->name('blog-posts.datatable');
     Route::post('/pages/datatble', [AdminPageController::class, 'getDatatable'])->name('pages.datatable');
