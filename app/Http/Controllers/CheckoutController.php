@@ -102,15 +102,18 @@ class CheckoutController extends Controller
             ->first();
     }
 
-    public function getQuantityDiscountValue($cartItem): float 
+    public function getQuantityDiscountValue($cartItem): float
     {
-        $discount = $this->getQuantityDiscountModel($cartItem);
-        if($discount){
-            if($discount->is_percent){
-                $total = $cartItem->price * $cartItem->qty;
-                return $total * ($discount->value / 100);
+        $item = Item::find($cartItem->id);
+        if ($item && !$item->hasPromo()) {
+            $discount = $this->getQuantityDiscountModel($cartItem);
+            if ($discount) {
+                if ($discount->is_percent) {
+                    $total = $cartItem->price * $cartItem->qty;
+                    return $total * ($discount->value / 100);
+                }
+                return $cartItem->qty * $discount->value;
             }
-            return $cartItem->qty * $discount->value;
         }
         return 0;
     }
@@ -360,7 +363,8 @@ class CheckoutController extends Controller
         return $number;
     }
 
-    public function hasFreeDeliveryProduct(){
+    public function hasFreeDeliveryProduct()
+    {
         $items = Cart::content();
         $has_free_delivery =  $this->hasFreeDelivery($items);
         return response()->json(['success' => true, 'data' => $has_free_delivery]);

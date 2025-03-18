@@ -220,7 +220,7 @@ class CartController extends Controller
     public function addFavorites(Request $request)
     {
         $items = Auth::user()->favoriteItems;
-        $items = $items->filter(function($item, $key) {
+        $items = $items->filter(function ($item, $key) {
             return $item->canOrder();
         });
 
@@ -271,7 +271,7 @@ class CartController extends Controller
 
         $contentProducts = [];
         foreach (Cart::content() as $rowId => $cartProduct) {
-            $originalTotal += $cartProduct->options->original_price*$cartProduct->qty;
+            $originalTotal += $cartProduct->options->original_price * $cartProduct->qty;
             $quantityDiscount = $this->getQuantityDiscountValue($cartProduct);
             $contentProducts[$rowId] = ['id' => $cartProduct->id, 'qty' => $cartProduct->qty, 'color' => $cartProduct->options->color, 'types' => $cartProduct->options->types];
         }
@@ -322,15 +322,18 @@ class CartController extends Controller
             ->first();
     }
 
-    public function getQuantityDiscountValue($cartItem): float 
+    public function getQuantityDiscountValue($cartItem): float
     {
-        $discount = $this->getQuantityDiscountModel($cartItem);
-        if($discount){
-            if($discount->is_percent){
-                $total = $cartItem->price * $cartItem->qty;
-                return $total * ($discount->value / 100);
+        $item = Item::find($cartItem->id);
+        if ($item && !$item->hasPromo()) {
+            $discount = $this->getQuantityDiscountModel($cartItem);
+            if ($discount) {
+                if ($discount->is_percent) {
+                    $total = $cartItem->price * $cartItem->qty;
+                    return $total * ($discount->value / 100);
+                }
+                return $cartItem->qty * $discount->value;
             }
-            return $cartItem->qty * $discount->value;
         }
         return 0;
     }
