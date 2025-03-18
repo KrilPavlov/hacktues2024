@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Checkout\StoreCheckoutRequest;
 use App\Libraries\Borica;
+use App\Libraries\TBI\TBI;
 use App\Models\Country;
 use App\Models\Delivery;
 use App\Models\Discount;
@@ -24,6 +25,7 @@ use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Constraint\Count;
@@ -47,13 +49,19 @@ class CheckoutController extends Controller
         $this->orderService = $orderService;
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $countries = Country::all();
         $states = State::where('country', 1)->orderBy('name')->get();
         $free = getFree();
         $items = Cart::content();
         $has_free_delivery_product = $this->hasFreeDelivery($items);
+        $leasing_payment = [
+            'payment' => $request->bank_leasing,
+            'down_payment' => $request->down_payment,
+            'leasing_scheme' => $request->leasing_scheme
+        ];
+        
 
         if (isB2b()) {
             $billings = Auth::user()->billings;
@@ -62,7 +70,7 @@ class CheckoutController extends Controller
             return view('checkout.checkout-b2b', compact("states", "free", "billings", "shippings", "countries", "items"));
         }
 
-        return view('checkout.checkout', compact("states", "free", "items", "has_free_delivery_product"));
+        return view('checkout.checkout', compact("states", "free", "items", "has_free_delivery_product", "leasing_payment"));
     }
 
     public function deliveries(Request $request)
@@ -170,6 +178,7 @@ class CheckoutController extends Controller
         $order->courier = $request->courier == 'econt' ? 1 : 2;
         $order->save();
 
+        
         if (isset($request->promocode)) {
             $code = Discount::where('code', $request->promocode)->first();
             if ($code && $code->canUse()) {
@@ -261,6 +270,24 @@ class CheckoutController extends Controller
         DB::commit();
         $order->updateAmount($order->amount);
 
+        // If the order is by bank leasing - TBI
+        if($request->payment == 5){
+            $tbi = new TBI;
+            $tbi_data = $tbi->getTbiData($order, $request->leasing_month, $request->parva_input);
+            $response = $tbi->registerApplication($tbi_data);
+            if (isset($response->error)) {
+                $order->delete();
+                Log::error('Error response tbi registerApplication ' . $response->error);
+                return redirect()->back()->withErrors($response->message);
+            }
+            $order->leasing_id = $response['order_id'];
+            $order->leasing_token = $response['token'];
+            $order->save();
+            $url = $response['url'];
+            Cart::destroy();
+            return redirect($url);
+
+        }
         // generate pdfs
         $order->generatePdf($deliveryPrice);
 
@@ -316,7 +343,6 @@ class CheckoutController extends Controller
         if (!$request->hasValidSignature()) {
             abort(401);
         }
-
         $email = $this->getEmail();
         $data = [];
         return view('checkout.success', compact("order", "email", "data"));

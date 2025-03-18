@@ -269,15 +269,19 @@
                                         </div>
                                     </div>
                                 </template>
+                                <input type="hidden" id="payment-method" value="{{(isset($leasing_payment) && $leasing_payment) ? $leasing_payment['payment'] : null}}">
+                                <input type="hidden" id="down-payment" value="{{(isset($leasing_payment) && $leasing_payment) ? $leasing_payment['down_payment'] : 0}}">
+                                <input type="hidden" id="leasing-scheme" value="{{(isset($leasing_payment) && $leasing_payment) ? $leasing_payment['leasing_scheme'] : 0}}">
+
                                 <h3>Начин на плащане</h3>
-                                <div class='payment-method'>
+                                <div class='payment-method mb-5'>
                                     <input type="radio" name="payment" value="1" id="in-cash" v-model="payment">
                                     <label for="in-cash">
                                         <div class="mb-2">
                                             <h5>Плащане при доставка</h5>
                                         </div>
                                         <div>
-                                            <p>Наложен платеж с пощенски париченпревод</p>
+                                            <p>Наложен платеж с пощенски паричен превод</p>
                                         </div>
                                     </label>
                                     <input type="radio" name="payment" value="4" id="debit-card" v-model="payment">
@@ -292,7 +296,20 @@
                                             <h5>Банков превод</h5>
                                         </div>
                                     </label>
+                                    <input type="radio" name="payment" value="5" id="tbi-leasing" v-model="payment" v-if="final_price > 150">
+                                    <label for="tbi-leasing" class='center-radio' v-if="final_price > 150">
+                                        <div>
+                                            <h5>На изплащане с tbi bank</h5>
+                                        </div>
+                                    </label>
                                 </div>
+                                <tbi-calculator 
+                                    v-if="showTbiCalculator"
+                                    :final-price="final_price.toFixed(2)"
+                                    :selected-month="{{$leasing_payment['leasing_scheme'] ?? 12}}"
+                                    :is-form="false"
+                                    :tbi-class="''"
+                                />
                                 <h3>Коментар към поръчката</h3>
                                 <div class="form-group">
                                     <textarea name="text" id="comment" autocomplete="off">{{ old('text') }}</textarea>
@@ -447,3 +464,10 @@
     </section>
 </main>
 @endsection
+
+
+@push("head_styles")
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,100,300,500">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://tbibank.support/calculators/assets/css/style1.css">
+@endPush

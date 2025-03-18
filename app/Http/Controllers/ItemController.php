@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Product\ProductQuestionRequest;
-use App\Libraries\TBI;
+use App\Libraries\TBI\TBI;
 use App\Mail\ProductQuestion;
 use App\Models\Brand;
 use App\Models\BrandModel;
@@ -39,7 +39,6 @@ class ItemController extends Controller
      * @var SeoService
      */
     private $seoService;
-
     public function __construct(PaginationService $paginationService, ItemService $itemService, SeoService $seoService)
     {
         $this->paginationService = $paginationService;
@@ -661,6 +660,8 @@ class ItemController extends Controller
 
         return view('items.show', compact("item", "altCount", "compatibles", "itemColors", "itemTypes", "bestSellers", "userReview", "tbi", "seo", "relatedItems"));
     }
+
+    
 
     public function search(Request $request, $query, $page = 1)
     {

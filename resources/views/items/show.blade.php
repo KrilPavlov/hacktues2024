@@ -440,6 +440,8 @@
 @push('scripts')
     <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
     <script src="{{ asset('js/sliders.js') }}"></script>
+    {{-- <script src="{{ asset('js/tbi-calculator.js') }}"></script> --}}
+
     <script>
         $(document).ready(function() {
             document.getElementById('itemsend').addEventListener('click', (e) => {

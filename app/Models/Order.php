@@ -188,7 +188,7 @@ class Order extends Model
 
     public function requiresCardPaymentVerification()
     {
-        return in_array($this->payment, [3, 4]);
+        return in_array($this->payment, [4]);
     }
 
     public function getVat()

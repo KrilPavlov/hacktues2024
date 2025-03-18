@@ -37,6 +37,7 @@ use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Data\ItemController as DataItemController;
 use App\Http\Controllers\ItemXmlController;
 use App\Http\Controllers\JoomlaExportController;
+use App\Http\Controllers\LeasingController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderEditRequestController;
@@ -96,26 +97,6 @@ use App\Services\Admin\EmagService;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-Route::get('/get-emag-categories', function () {
-    // set_time_limit(500);
-    $emag = new EmagService();
-    $page = 13;
-    while (true) {
-        $response = $emag->readAllCategories($page);
-        dd($response);
-        if (isset($response['results'])) {
-            foreach ($response['results'] as $category) {
-                if (strpos($category['name'], 'принтер') !== false) {
-                    dd($category);
-                }
-            }
-        } else {
-            break;
-        }
-        ++$page;
-    }
-});
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -272,6 +253,8 @@ Route::get('/proizvoditeli', [BrandController::class, 'index'])->name('manufactu
 Route::get('/proizvoditeli/{brand}', [BrandController::class, 'show'])->name('manufacturers.show');
 Route::get('/proizvoditeli/{brand}/stranitsa/{page}', [BrandController::class, 'show'])->name('manufacturers.show.page');
 Route::get('/produkti', [ItemController::class, 'index'])->name('products');
+Route::post('/product/tbi-schemes', [LeasingController::class, 'getTbiVariants'])->name('products.tbi-calculation');
+Route::post('/product//tbi/form-submit', [LeasingController::class, 'tbiFormSubmit'])->name('products.tbi-form-submit');
 Route::get('/produkti/stranitsa/{page}', [ItemController::class, 'index'])->name('products.page');
 Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
 Route::get('/produkti/novi-predlozheniya/stranitsa/{page}', [ItemController::class, 'new'])->name('products.new.page');
