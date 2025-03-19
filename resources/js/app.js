@@ -2,10 +2,9 @@ require("./bootstrap");
 import Vue from "vue";
 import Vuex from "vuex";
 import draggable from "vuedraggable";
-import CategoryList from './components/CategoryList.vue';
-import ProductCategories from './components/ProductCategories.vue';
+import CategoryList from "./components/CategoryList.vue";
+import ProductCategories from "./components/ProductCategories.vue";
 import TBICalculator from "./components/TBICalculator.vue";
-
 
 Vue.use(Vuex);
 
@@ -15,7 +14,10 @@ Vue.component("cart", require("./components/Cart").default);
 Vue.component("cart-item", require("./components/CartItem").default);
 Vue.component("checkout-cart", require("./components/CheckoutCart").default);
 Vue.component("categories-list", require("./components/CategoryList").default);
-Vue.component("product-category", require("./components/ProductCategories").default);
+Vue.component(
+    "product-category",
+    require("./components/ProductCategories").default
+);
 Vue.component("tbi-calculator", require("./components/TBICalculator").default);
 
 // import plugin
@@ -74,13 +76,13 @@ const header = new Vue({
 const categories_sort = new Vue({
     el: "#categories_sorting",
     components: {
-        "categories-list": CategoryList
+        "categories-list": CategoryList,
     },
 });
 const product_sort = new Vue({
     el: "#products_sorting",
     components: {
-        "product-category": ProductCategories
+        "product-category": ProductCategories,
     },
 });
 
@@ -89,7 +91,7 @@ if (document.getElementById("products-app")) {
         el: "#products-app",
         store: store,
         components: {
-            TBICalculator
+            TBICalculator,
         },
         data: {
             quantity: 1,
@@ -97,7 +99,7 @@ if (document.getElementById("products-app")) {
             color: null,
             errorTypes: false,
             trackFbq: true,
-            showTbiCalculator: true
+            showTbiCalculator: true,
         },
         created: function () {
             this.checkTrack();
@@ -105,11 +107,14 @@ if (document.getElementById("products-app")) {
         methods: {
             openTbiBox: function () {
                 this.showTbiCalculator = true;
-                let tbiBox = document.getElementById('tbi_box');
+                let tbiBox = document.getElementById("tbi_box");
                 tbiBox.style.display = "block";
             },
             checkTrack: function () {
-                this.trackFbq = document.querySelector('meta[name="track-fbq"]').getAttribute("content") == "1";
+                this.trackFbq =
+                    document
+                        .querySelector('meta[name="track-fbq"]')
+                        .getAttribute("content") == "1";
             },
             setColor: function (color_id) {
                 this.color = color_id;
@@ -202,13 +207,13 @@ if (document.getElementById("products-app")) {
     });
 }
 
-if (document.getElementById('product-listing')) {
+if (document.getElementById("product-listing")) {
     const products_listing = new Vue({
         el: "#product-listing",
         store: store,
         data: {
             types: [],
-            color: null
+            color: null,
         },
         methods: {
             addToCart: function (route, quantity) {
@@ -257,7 +262,7 @@ if (document.getElementById('product-listing')) {
                     inputValue: 1,
                     inputPlaceholder: "Количество",
                     inputAttributes: {
-                        style: 'margin:1em 2em 3px !important;'
+                        style: "margin:1em 2em 3px !important;",
                     },
                     icon: "warning",
                     showCancelButton: true,
@@ -265,7 +270,9 @@ if (document.getElementById('product-listing')) {
                     cancelButtonText: "Отказ",
                     preConfirm: async (quantity) => {
                         if (quantity <= 0) {
-                            Swal.showValidationMessage("Моля въведете валидно количество.");
+                            Swal.showValidationMessage(
+                                "Моля въведете валидно количество."
+                            );
                             return false;
                         }
                         // Validate b2b quantity
@@ -274,26 +281,28 @@ if (document.getElementById('product-listing')) {
 
                         //console.log(qty);
 
-                         //console.log(qty)
+                        //console.log(qty)
                         if (quantity > qty) {
-                            Swal.showValidationMessage("Недостатъчно количество.");
+                            Swal.showValidationMessage(
+                                "Недостатъчно количество."
+                            );
                             return false;
                         }
 
                         return quantity;
-                    }
+                    },
                 }).then((result) => {
                     if (result.isConfirmed && result.value) {
                         this.addToCart(route, result.value);
                     }
-                })
+                });
             },
-            getItemB2bQuantity: function(qtyCheckRoute) {
-                console.log(qtyCheckRoute);
+            getItemB2bQuantity: function (qtyCheckRoute) {
+
                 return new Promise((resolve, reject) => {
-                    axios.post(qtyCheckRoute, {})
+                    axios
+                        .post(qtyCheckRoute, {})
                         .then(function (response) {
-                            //console.log(response.data);
                             resolve(response.data);
                         })
                         .catch(function (error) {
@@ -301,9 +310,9 @@ if (document.getElementById('product-listing')) {
                             reject(error);
                         });
                 });
-            }
-        }
-    })
+            },
+        },
+    });
 }
 
 if (document.getElementById("checkout-form")) {
@@ -336,13 +345,13 @@ if (document.getElementById("checkout-form")) {
             promo_code_message: "",
             promo_code_value_text: "",
             payment: null,
-            has_free_delivery: $('#has_free_delivery').val(),
-            downPayment: 0.00,
+            has_free_delivery: $("#has_free_delivery").val(),
+            downPayment: 0.0,
             selectedMonth: 0,
-            showTbiCalculator: false
+            showTbiCalculator: false,
         },
         components: {
-            TBICalculator
+            TBICalculator,
         },
         computed: {
             total: function () {
@@ -366,8 +375,11 @@ if (document.getElementById("checkout-form")) {
             final_price: function () {
                 let total =
                     parseFloat(this.total) - parseFloat(this.promo_code_value);
-                    console.log(this.free != 1 && this.has_free_delivery != 1)
-                if (this.delivery_price && (this.free != 1 && this.has_free_delivery != 1)) {
+                if (
+                    this.delivery_price &&
+                    this.free != 1 &&
+                    this.has_free_delivery != 1
+                ) {
                     if (
                         this.delivery_method_object &&
                         this.delivery_method_object.type == 0
@@ -432,8 +444,16 @@ if (document.getElementById("checkout-form")) {
             },
         },
         watch: {
+            final_price: function (newv, oldv) {
+                if (newv < 100 || newv > 30000) {
+                    this.showTbiCalculator = false;
+                    let tbiBox = document.getElementById("tbi_box");
+                    tbiBox.style.display = "none";
+                }
+            },
+            
             has_free_delivery: function (newv, oldv) {
-                if(newv != 1){
+                if (newv != 1) {
                     this.calculateDelivery();
                 }
             },
@@ -450,7 +470,6 @@ if (document.getElementById("checkout-form")) {
             weight: function (newv, oldv) {
                 this.getDeliveryMethods();
                 this.hasProductWithFreeDelivery();
-
             },
             office: function (newv, oldv) {
                 if (this.is_delivery_econt_to_office) {
@@ -498,20 +517,13 @@ if (document.getElementById("checkout-form")) {
                     }
                 }
             }, 500),
-            /*selected_delivery_method_object: function(newv, oldv) {
-            this.loadOffices(newv.courier)
-        }*/
+            
             inputted_promo_code: function (newv, oldv) {
                 if (newv) {
                     this.getPromoCode();
                 }
             },
-            // promo_code_value: function (newv, oldv) {
-            //     console.log("In watch " + newv);
-            //     if (newv) {
-            //         this.final_price -= parseFloat(newv);
-            //     }
-            // },
+            
         },
         created: function () {
             this.getAllDeliveryMethods();
@@ -521,7 +533,7 @@ if (document.getElementById("checkout-form")) {
         methods: {
             openTbiBox: function () {
                 this.showTbiCalculator = true;
-                let tbiBox = document.getElementById('tbi_box');
+                let tbiBox = document.getElementById("tbi_box");
                 tbiBox.style.display = "block";
             },
             calculateDelivery: function () {
@@ -1071,14 +1083,14 @@ if (document.getElementById("checkout-form")) {
                 });
             },
             initPayment: function () {
-                let initPayment = $('#payment-method').val();
-                if(initPayment && initPayment == 'tbi'){
-                    this.payment = 5
-                    this.downPayment = $('#down-payment').val();
-                    this.selectedMonth = $('#leasing-scheme').val();
+                let initPayment = $("#payment-method").val();
+                if (initPayment && initPayment == "tbi") {
+                    this.payment = 5;
+                    this.downPayment = $("#down-payment").val();
+                    this.selectedMonth = $("#leasing-scheme").val();
                     this.showTbiCalculator = true;
                 }
-            }
+            },
         },
     });
 }
@@ -1422,10 +1434,10 @@ if (document.getElementById("checkout-form-b2b")) {
 //                 }
 //             },
 //             getPaymentAmount: function () {
-                
+
 //             },
 //             initData: function () {
-    
+
 //             },
 //         },
 //     });

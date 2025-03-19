@@ -302,7 +302,7 @@ export default {
             required: false,
         },
         finalPrice: {
-            type: String,
+            type: Number,
             required: true,
         },
         monthlyPayment: {
