@@ -87,6 +87,7 @@ class CategoryController extends Controller
      */
     public function show(Request $request, Category $category, $page = 1)
     {
+        $page = $request->page ?? 1;
         if ($category->url == 'novi-predlozheniya') {
             return isB2b() ? redirect('https://maxauto24.com/produkti-b2b/novi-predlozheniya') : redirect('https://maxauto24.com/produkti/novi-predlozheniya');
         }
@@ -207,6 +208,7 @@ class CategoryController extends Controller
 
     public function showManufacturerFiltered(Request $request, Category $category, $manufacturerSlug, $page = 1)
     {
+        $page = $request->page ?? 1;
         if (session('find') != $category->id) {
             cleanFilters($category->id);
         }
@@ -296,6 +298,7 @@ class CategoryController extends Controller
 
     public function showBrandFiltered(Request $request, Category $category, Brand $brand, $page = 1)
     {
+        $page = $request->page ?? 1;
         if (session('find') != $category->id) {
             cleanFilters($category->id);
         }
@@ -383,6 +386,7 @@ class CategoryController extends Controller
 
     public function showSizeFiltered(Request $request, Category $category, $size, $page = 1)
     {
+        $page = $request->page ?? 1;
         if (session('find') != $category->id) {
             cleanFilters($category->id);
         }
@@ -475,6 +479,7 @@ class CategoryController extends Controller
 
     public function showTypeFiltered(Request $request, Category $category, $type, $page = 1)
     {
+        $page = $request->page ?? 1;
         if (session('find') != $category->id) {
             cleanFilters($category->id);
         }
@@ -571,6 +576,7 @@ class CategoryController extends Controller
 
     public function showKindFiltered(Request $request, Category $category, $kind, $page = 1)
     {
+        $page = $request->page ?? 1;
         if (session('find') != $category->id) {
             cleanFilters($category->id);
         }
@@ -662,6 +668,7 @@ class CategoryController extends Controller
 
     public function showManufacturerBrandFilter(Request $request, Category $category, $manufacturerSlug, $brandSlug = null, $page = 1)
     {
+        $page = $request->page ?? 1;
         $manufacturer = Brand::where([
             ['url', $manufacturerSlug],
             ['class', 0]
@@ -802,6 +809,7 @@ class CategoryController extends Controller
 
     public function showBrandViskoFilter(Request $request, Category $category, $brandSlug, $viskoSlug = null, $page = 1)
     {
+        $page = $request->page ?? 1;
         $brand = Brand::where([
             ['url', $brandSlug],
             ['class', 0]

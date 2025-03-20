@@ -49,6 +49,7 @@ function deleteCookie(a) {
 }
 
 $(document).ready(function () {
+
     $("a.shows").click(function (event) {
         event.preventDefault();
 
@@ -76,16 +77,18 @@ $(document).ready(function () {
 
     $("#filters input[type=checkbox]:not(.smart-filter):not(.no-filter)").click(
         function () {
-            if (!filters.hasOwnProperty(this.name + '[]')) {
-                filters[this.name + '[]'] = [];
+            if (!filters.hasOwnProperty(this.name + "[]")) {
+                filters[this.name + "[]"] = [];
             }
 
             if (this.checked) {
-                if (!filters[this.name + '[]'].includes(this.value)) {
-                    filters[this.name + '[]'].push(this.value);
+                if (!filters[this.name + "[]"].includes(this.value)) {
+                    filters[this.name + "[]"].push(this.value);
                 }
             } else {
-                filters[this.name + '[]'] = filters[this.name + '[]'].filter(val => val !== this.value);
+                filters[this.name + "[]"] = filters[this.name + "[]"].filter(
+                    (val) => val !== this.value
+                );
             }
 
             params = new URLSearchParams();
