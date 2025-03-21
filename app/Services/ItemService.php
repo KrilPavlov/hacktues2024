@@ -18,7 +18,7 @@ class ItemService
 {
     public function getFilterManufacturers($request = null)
     {
-        if($request){
+        if($request && isset($request['manufacturer'])){
             return $request['manufacturer'];
         }
         $filterManufacturers = [];
