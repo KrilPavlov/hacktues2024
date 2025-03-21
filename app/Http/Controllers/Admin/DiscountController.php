@@ -24,7 +24,6 @@ class DiscountController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
         $request->validate(
             [
                 'code' => 'required|string|min:5|max:10|unique:codes',

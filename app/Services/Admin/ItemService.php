@@ -194,7 +194,6 @@ class ItemService
 
     public function clone(Item $product)
     {
-        // dd($product->categories());
         if ($product) {
             $new_product = $product->replicate();
             $new_product->published = 0;
@@ -470,7 +469,6 @@ class ItemService
 
     private function setCategories($data, $item)
     {
-        // dd($item->categories());
         $new_products_category = Category::where('url', 'novi-predlozheniya')->first();
         $is_new_product = $item->isNew() ||  $item->isUp();
         if ($item->categories()->exists()) {

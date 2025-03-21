@@ -81,7 +81,6 @@ class SpeedyController extends Controller
     public function tracking($tracking_number)
     {
         // $tracking = $this->speedy->getTracking($tracking_number)['parcels'][0]['operations'];
-        // // dd($tracking);
         // $tracking = collect($tracking)->map(function ($track) {
         //     $time = new DateTime($track['dateTime']);
         //     $time = $time->format('d.m.Y H:i');

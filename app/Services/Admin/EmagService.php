@@ -54,7 +54,6 @@ class EmagService
             ],
         ];
         $response = $this->makeApiRequest('POST', "/category/read", $options);
-        //dd($response);
         return $response;
     }
 
@@ -66,7 +65,6 @@ class EmagService
             ],
         ];
         $response = $this->makeApiRequest('POST', "/vat/read", $options);
-        //dd($response);
         return $response;
     }
 
@@ -180,7 +178,6 @@ class EmagService
                 'data' => $payload
             ]
         ];
-        // dd($options);
         try {
             $response = $this->makeApiRequest('POST', $endpoint, $options);
         } catch (ClientException $e) {

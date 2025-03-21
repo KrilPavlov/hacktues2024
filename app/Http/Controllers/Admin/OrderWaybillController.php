@@ -41,7 +41,6 @@ class OrderWaybillController extends Controller
                 $order->speedy_parcels = serialize($shipmentResponse['parcels']);
             }
             $order->tracking = $parcelId;
-            // dd($shipmentResponse);
             // $order->delivery_price = 0;
             // if (!$order->free_delivery) {
             //     $order->delivery_price = $shipmentResponse['price']['total'];
@@ -94,7 +93,6 @@ class OrderWaybillController extends Controller
 
     public function destroy(Order $order)
     {
-        //dd($order);
         if ($order->tracking) {
             $label = null;
             if ($order->getCourierName() == 'speedy') {
@@ -256,7 +254,6 @@ class OrderWaybillController extends Controller
 
     public function show(Order $order)
     {
-        //dd($order->getCourierName());
         if ($order->getCourierName() == 'speedy') {
             $speedy = new SpeedyRest;
             $tracking = $order->tracking;
@@ -268,7 +265,6 @@ class OrderWaybillController extends Controller
             Storage::disk('void')->put('waybills/' . $name, $pdf);
             return response()->file(storage_path('app/void/waybills/' . $name));
         } else if ($order->getCourierName() == 'econt') {
-            // dd($order->shipping->waybill);
             return redirect(json_decode($order->shipping->waybill, true)['label']['pdfURL']);
         }
         return null;

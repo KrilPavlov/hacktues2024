@@ -38,7 +38,6 @@ class StatisticController extends Controller
         $endDate = session('endDate', Carbon::now());
 
         $daterange = session('daterange', Carbon::now()->subMonth()->format('d/m/Y') . ' - ' . Carbon::now()->format('d/m/Y'));
-        // dd($daterange);
         $sells = Order::select(DB::raw('DATE_FORMAT(FROM_UNIXTIME(date), "%d-%m-%Y") as order_date'), DB::raw('SUM(amount) as total_amount'), DB::raw('COUNT(*) as order_count'))
             ->where('type', 0)
             ->where('status', 2)

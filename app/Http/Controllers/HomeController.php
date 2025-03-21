@@ -49,6 +49,5 @@ class HomeController extends Controller
         $gensoft = new Gensoft;
         $products = $gensoft->getProducts($lastSyncDT);
 
-        dd($products[5]);
     }
 }

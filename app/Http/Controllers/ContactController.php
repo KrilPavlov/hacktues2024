@@ -43,8 +43,6 @@ class ContactController extends Controller
 
     public function store(Request $request)
     {
-//        dd($request->all());
-
         $recaptcha = new \App\Libraries\Recaptcha;
         $response = $recaptcha->verify($request->recaptcha);
         if (!$response->success) {

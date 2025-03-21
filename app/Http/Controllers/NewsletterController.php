@@ -63,7 +63,6 @@ class NewsletterController extends Controller
 
     public function update(Request $request)
     {
-//        dd($request->all());
         $value = 0;
 
         if ($request->check1 && $request->check2 && $request->check3) {

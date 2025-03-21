@@ -101,8 +101,6 @@ class CheckoutControllerb2b extends Controller
 
     public function store(StoreCheckoutRequest $request)
     {
-//        dd($request->all());
-
         $number = $this->generateOrderNumber();
         $date = time();
 

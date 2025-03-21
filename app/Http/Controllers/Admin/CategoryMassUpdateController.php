@@ -26,7 +26,6 @@ class CategoryMassUpdateController extends Controller
 
     public function remove(Request $request)
     {
-        //dd($request->all());
         if ($request->categories) {
             foreach ($request->categories as $category_id) {
                 $category = Category::withoutGlobalScopes()->find($category_id);

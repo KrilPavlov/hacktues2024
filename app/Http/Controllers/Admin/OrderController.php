@@ -71,7 +71,6 @@ class OrderController extends Controller
 
     public function store(Request $request, Order $order)
     {
-        // dd($request->all());
         $validatedData = $request->validate(
             [
                 'names' => 'required|string|max:255',
