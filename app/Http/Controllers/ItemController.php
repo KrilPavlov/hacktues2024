@@ -694,6 +694,10 @@ class ItemController extends Controller
         ];
         $sort = Cookie::get('order') ?? 5;
 
+        $itemsOnPages = Item::search($query)->count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
         // Filter data
         $filterManufacturers = $this->itemService->getFilterManufacturers($request->all());
         $filterBrands = $this->itemService->getFilterBrands($request->all());
@@ -762,9 +766,6 @@ class ItemController extends Controller
             ->limit($show)
             ->customOrder($sort)
             ->get();
-
-        $allPages = ceil($items->count / $show);
-        $pages = $this->paginationService->getPages($page, $allPages);
 
         $altCount = 1;
 
