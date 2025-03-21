@@ -16,8 +16,11 @@ use Illuminate\Support\Facades\DB;
 
 class ItemService
 {
-    public function getFilterManufacturers()
+    public function getFilterManufacturers($request = null)
     {
+        if($request){
+            return $request['manufacturer'];
+        }
         $filterManufacturers = [];
         if (Cookie::has('manufacturer')) {
             $filterManufacturers = json_decode(Cookie::get('manufacturer'), true);
@@ -26,18 +29,24 @@ class ItemService
         return $filterManufacturers;
     }
 
-    public function getFilterBrands()
+    public function getFilterBrands($request = null)
     {
+        if($request && isset($request['brand'])){
+            return $request['brand'];
+        }
         $filterBrands = [];
         if (Cookie::has('brand')) {
             $filterBrands = json_decode(Cookie::get('brand'), true);
         }
-
+        
         return $filterBrands;
     }
 
-    public function getFilterModels()
+    public function getFilterModels($request = null)
     {
+        if($request && isset($request['model'])){
+            return $request['model'];
+        }
         $filterModels = [];
         if (Cookie::has('model')) {
             $filterModels = json_decode(Cookie::get('model'), true);
@@ -46,8 +55,11 @@ class ItemService
         return $filterModels;
     }
 
-    public function getFilterYears()
+    public function getFilterYears($request = null)
     {
+        if($request && isset($request['years'])){
+            return $request['years'];
+        }
         $filterYears = [];
         if (Cookie::has('years')) {
             $rawCookie = Cookie::get('years');
@@ -57,8 +69,11 @@ class ItemService
         return $filterYears;
     }
 
-    public function getFilterRating()
+    public function getFilterRating($request = null)
     {
+        if($request && isset($request['reating'])){
+            return $request['reating'];
+        }
         $filterRating = [];
         if (Cookie::has('reating')) {
             $filterRating = json_decode(Cookie::get('reating'), true);
@@ -67,7 +82,7 @@ class ItemService
         return $filterRating;
     }
 
-    public function getFilterAdditional()
+    public function getFilterAdditional($request = null)
     {
         $filterAdditional = [];
 

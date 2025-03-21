@@ -51,7 +51,7 @@
 					@foreach($manufacturers as $manufacturer)
                         <li>
 						<div class="checkbox">
-							<input type="checkbox" id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}">
+							<input type="checkbox" {{ in_array($manufacturer->id, $filterManufacturers) ? 'checked' : '' }} id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}">
 							<label id="checkbox" for="m{{ $manufacturer->id }}"></label>
 						</div>
 						<label class="txt" for="m{{ $manufacturer->id }}">{{ $manufacturer->name }}</label>
@@ -230,25 +230,7 @@
                 @endforeach
 				<div class="cleall"></div>
 				@if($allPages > 1)
-                    <div class="pagination">
-                        @if($page > 1)
-                            @if($page - 1 == 1)
-                                <a href="{{ route('items.search', ['query' => $query]) }}" class="prev">Предишна</a>
-                            @else
-                                <a href="{{ route('items.search.page', ['query' => $query, 'page' => $page-1]) }}" class="prev">Предишна</a>
-                            @endif
-                        @endif
-                        @for($i = $pages[0]; $i <= $pages[1]; $i++)
-                            @if($i == 1)
-                                <a href="{{ route('items.search', ['query' => $query]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
-                            @else
-                                <a href="{{ route('items.search.page', ['query' => $query, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
-                            @endif
-                        @endfor
-                        @if($page < $allPages)
-                            <a href="{{ route('items.search.page', ['query' => $query, 'page' => $page+1]) }}" class="next">Следваща</a>
-                        @endif
-                    </div>
+                @include('partials.pagination')
                 @endif
 			</article>
 			<div class="cleall"></div>

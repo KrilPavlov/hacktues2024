@@ -222,25 +222,7 @@
                 @endforeach
 				<div class="cleall"></div>
 				@if($allPages > 1)
-                    <div class="pagination">
-                        @if($page > 1)
-                            @if($page - 1 == 1)
-                                <a href="{{ route('products.special-b2b') }}" class="prev">Предишна</a>
-                            @else
-                                <a href="{{ route('products.special-b2b.page', ['page' => $page-1]) }}" class="prev">Предишна</a>
-                            @endif
-                        @endif
-                        @for($i = $pages[0]; $i <= $pages[1]; $i++)
-                            @if($i == 1)
-                                <a href="{{ route('products.special-b2b') }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
-                            @else
-                                <a href="{{ route('products.special-b2b.page', ['page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
-                            @endif
-                        @endfor
-                        @if($page < $allPages)
-                            <a href="{{ route('products.special-b2b.page', ['page' => $page+1]) }}" class="next">Следваща</a>
-                        @endif
-                    </div>
+                @include('partials.pagination')
                 @endif
 			</article>
 			<div class="cleall"></div>

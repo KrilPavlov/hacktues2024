@@ -56,7 +56,7 @@
                         <li>
 						<div class="checkbox">
 							<input type="checkbox" id="m{{ $manufacturer->id }}" name="manufacturer" value="{{ $manufacturer->id }}" 
-                            @if(in_array($manufacturer->id, $selectedManufacturers)) checked @endif>
+                            @if(in_array($manufacturer->id, $filterManufacturers)) checked @endif>
 							<label id="checkbox" for="m{{ $manufacturer->id }}"></label>
 						</div>
 						<label class="txt" for="m{{ $manufacturer->id }}">{{ $manufacturer->name }}</label>
@@ -178,27 +178,9 @@
                     @component('components.item', ['alt' => $alt, 'listType' => $listType, 'item' => $item])@endcomponent
                 @endforeach
 				<div class="cleall"></div>
-				@if($allPages > 1)
-                    <div class="pagination">
-                        @if($page > 1)
-                            @if($page - 1 == 1)
-                                <a href="{{ route('types.show', ['type' => $type->url]) }}" class="prev">Предишна</a>
-                            @else
-                                <a href="{{ route('types.show.page', ['type' => $type->url, 'page' => $page-1]) }}" class="prev">Предишна</a>
-                            @endif
-                        @endif
-                        @for($i = $pages[0]; $i <= $pages[1]; $i++)
-                            @if($i == 1)
-                                <a href="{{ route('types.show', ['type' => $type->url]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
-                            @else
-                                <a href="{{ route('types.show.page', ['type' => $type->url, 'page' => $i]) }}" class="{{ $i == $page ? 'current' : 'page' }}">{{ $i }}</a>
-                            @endif
-                        @endfor
-                        @if($page < $allPages)
-                            <a href="{{ route('types.show.page', ['type' => $type->url, 'page' => $page+1]) }}" class="next">Следваща</a>
-                        @endif
-                    </div>
-                @endif
+				@if ($allPages > 1)
+                        @include('partials.pagination')
+                    @endif
 			</article>
 			<div class="cleall"></div>
 		</span>
