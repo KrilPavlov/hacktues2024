@@ -180,10 +180,12 @@ class TBI
 
         $schemes = $this->getSchemes();
         $months = [];
-        foreach ($schemes as $scheme) {
-            $monthly_installment = number_format($scheme->installment_factor * $loan_amount, 2, ".", "");
-            $total_due = number_format($monthly_installment * $scheme->period, 2, ".", "");
-            $months[$scheme->period] = ['months' => $scheme->period, 'installmentAmount' => $monthly_installment, 'totalCreditAmount' => $this->amount, 'totalRepaymentAmount' => $total_due, 'APR' => $scheme->apr, 'glp' => $scheme->nir];
+        if (is_array($schemes)) {
+            foreach ($schemes as $scheme) {
+                $monthly_installment = number_format($scheme->installment_factor * $loan_amount, 2, ".", "");
+                $total_due = number_format($monthly_installment * $scheme->period, 2, ".", "");
+                $months[$scheme->period] = ['months' => $scheme->period, 'installmentAmount' => $monthly_installment, 'totalCreditAmount' => $this->amount, 'totalRepaymentAmount' => $total_due, 'APR' => $scheme->apr, 'glp' => $scheme->nir];
+            }
         }
 
         return $months;
@@ -215,7 +217,8 @@ class TBI
     }
     public function showTbi()
     {
-        return true;
+        // TODO this is temp
+        return false;
     }
 
     public function showTable()
