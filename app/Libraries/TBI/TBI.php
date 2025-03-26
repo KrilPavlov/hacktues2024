@@ -209,7 +209,6 @@ class TBI
             'period' => $period,
             'successRedirectURL' => URL::signedRoute('success',  $order->number),
             'failRedirectURL' => redirect()->back(),
-            'statusURL' => 'https://tbi.buybest.bg/tbi-status'
         ];
 
         return $data;
