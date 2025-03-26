@@ -25,7 +25,6 @@
     </div>
 
     @include('admin.quantity-discounts.create-form')
-    @include('admin.quantity-discounts.edit-form')
     <div class="card-body py-3">
         <div class="collapse" id="mass-action-wrapper">
             <span class="mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> продукта</span>
@@ -102,10 +101,7 @@
                     <tr class="fw-bolder text-muted">
                         <!-- <th>Маркирай</th> -->
                         <th>Продукт</th>
-                        <th>От (бр.)</th>
-                        <th>До (бр.)</th>
-                        <th>Стойност</th>
-                        <th>Цена след отстъпката</th>
+                        <th>Количество</th>
                         <th>Действия</th>
                     </tr>
                 </thead>
@@ -130,33 +126,6 @@
 
         $('.modal_close').on('click', function() {
             $('#exampleModal').modal('hide')
-        })
-
-        $(document).on('click', '.edit_modal_form_btn', function() {
-            var route = $(this).data('route');
-            var post = $(this).data('post');
-            $.ajax({
-                url: route,
-                type: 'GET',
-                dataType: 'json',
-                success: function(data) {
-                    console.log()
-                    $('#edit_type').val(data.discount.is_percent);
-                    $('#edit_value').val(data.discount.value);
-                    $('#edit_from').val(data.discount.from);
-                    $('#edit_to').val(data.discount.to);
-                    document.getElementById('edit-form').action = post;
-
-                },
-                error: function(xhr, status, error) {
-                    console.error(xhr.responseText);
-                }
-            });
-            $('#edit_modal_form').modal('show');
-        });
-
-        $('.modal_close').on('click', function() {
-            $('#edit_modal_form').modal('hide')
         })
 
 
@@ -202,16 +171,7 @@
                         "width": "40%",
                     },
                     {
-                        "data": "from",
-                    },
-                    {
-                        "data": "to",
-                    },
-                    {
-                        "data": "value",
-                    },
-                    {
-                        "data": "final_price",
+                        "data": "range",
                     },
 
                     {

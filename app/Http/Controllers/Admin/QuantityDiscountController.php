@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Item;
 use App\Models\QuantityDiscount;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
@@ -21,7 +22,11 @@ class QuantityDiscountController extends Controller
             $query->whereHas('item', function ($q) use ($request) {
                 $q->where('name', 'like', '%' . $request->input('name') . '%');
             });
-        })->orderBy('id', 'desc');
+        })
+            ->select('item_id') // Избираме само type_id
+            ->distinct() // Вземаме само уникални type_id
+            ->orderBy('id', 'desc')
+            ->get();
 
         return DataTables::of($discounts)
             ->addColumn('select', function ($discount) {
@@ -32,52 +37,51 @@ class QuantityDiscountController extends Controller
                 $visibility = $addItem->getVisibilityName();
                 return view('components.admin.datatables.items_list_to_add', compact('addItem', 'visibility'));
             })
-            ->addColumn('from', function ($discount) {
-                return $discount->from;
-            })
-            ->addColumn('to', function ($discount) {
-                return $discount->to;
-            })
-            ->addColumn('value', function ($discount) {
-                return $discount->value . ($discount->is_percent ? ' %' : ' лв.');
-            })
-            ->addColumn('final_price', function ($discount) {
-                $item = $discount->item;
-                $item_price = $item->getFinalPrice();
-                $final_price = $discount->is_percent ? $item_price - ($item_price * ($discount->value / 100)) : $item_price - $discount->value;
-                return priceFormat($final_price) . ' лв.';
+            ->addColumn('range', function ($discount) {
+                $discounts = QuantityDiscount::where('item_id', $discount->item_id)->get();
+                $ranges = '';
+                foreach ($discounts as $discount) {
+                    $ranges .= $discount->from . ' - ' . $discount->to . ' -> ' . $discount->value . ($discount->is_percent ? ' %' : ' лв.') . '<br>';
+                }
+                return $ranges;
             })
             ->addColumn('action', function ($discount) {
-                $deleteRoute = route('admin.quantity-discounts.destroy', $discount);
-                $editModal = route('admin.quantity-discounts.edit', $discount->id);
-                $editModalRoute = route('admin.quantity-discounts.update', $discount);
-                $rowId = 'discount-' . $discount->id;
-                return  view('components.admin.datatables.actions', compact("rowId", "deleteRoute", "editModal", "editModalRoute"));
+                $deleteRoute = route('admin.quantity-discounts.destroy', $discount->item);
+                $editRoute = route('admin.quantity-discounts.edit', $discount->item);
+                $rowId = 'discount-' . $discount->item->id;
+                return  view('components.admin.datatables.actions', compact("rowId", "deleteRoute", "editRoute"));
             })
-            ->rawColumns(['action'])
+            ->rawColumns(['action', 'range'])
             ->make(true);
     }
 
-    public function edit($id)
+    public function edit(Item $item)
     {
-        $discount = QuantityDiscount::findOrFail($id);
-        if ($discount) {
-            return response()->json(['discount' => $discount, 'date' => $discount->date ? date('d.m.Y', $discount->date) : null]);
-        }
-        return redirect()->back()->with('error', "Има грешка.");
+        $discounts = QuantityDiscount::where('item_id', $item->id)->get();
+        return view('admin.quantity-discounts.edit-form', compact('item', 'discounts'));
     }
 
-    public function update(Request $request, QuantityDiscount $quantity_discount)
+    public function update(Request $request, Item $item)
     {
-        $validated = $request->validate(
-            [
-                'is_percent' => 'required|integer',
-                'value' => 'required|numeric',
-                'from' => 'required|integer',
-                'to' => 'required|integer',
-            ]
-        );
-        $quantity_discount->update($request->all());
+        $deleteDiscounts = json_decode($request->input('delete_discount'), true);
+        if ($deleteDiscounts) {
+            QuantityDiscount::whereIn('id', $deleteDiscounts)->delete();
+        }
+        if ($request->items) {
+            foreach ($request->items as $discount) {
+                if ($discount['value'] && $discount['from'] && $discount['to']) {
+                    QuantityDiscount::create(
+                        [
+                            'item_id' => $item->id,
+                            'is_percent' => $discount['is_percent'],
+                            'value' => $discount['value'],
+                            'from' => $discount['from'],
+                            'to' => $discount['to']
+                        ]
+                    );
+                }
+            }
+        }
         return redirect()->back()->with('success', 'Успешно редактирахте отстъпката.');
     }
 
@@ -86,20 +90,30 @@ class QuantityDiscountController extends Controller
         $validated = $request->validate(
             [
                 'item_id' => 'required|integer',
-                'is_percent' => 'required|integer',
-                'value' => 'required|numeric',
-                'from' => 'required|integer',
-                'to' => 'required|integer',
+                'is_percent.*' => 'required|integer',
+                'value.*' => 'required|numeric',
+                'from.*' => 'required|integer',
+                'to.*' => 'required|integer',
             ]
         );
-        QuantityDiscount::create($request->all());
+        foreach ($request->items as $item) {
+            QuantityDiscount::create(
+                [
+                    'item_id' => $request->item_id,
+                    'is_percent' => $item['is_percent'],
+                    'value' => $item['value'],
+                    'from' => $item['from'],
+                    'to' => $item['to']
+                ]
+            );
+        }
 
         return redirect()->back()->with('success', 'Успешно създадохте отстъпка.');
     }
 
-    public function destroy(QuantityDiscount $quantityDiscount)
+    public function destroy(Item $item)
     {
-        $quantityDiscount->delete();
+        $quantity_discount = QuantityDiscount::where('item_id', $item->id)->delete();
         return response()->json(['success' => true, 'message' => 'Успешно изтрихте отстъпката!']);
     }
 }

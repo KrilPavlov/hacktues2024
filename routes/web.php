@@ -86,6 +86,7 @@ use App\Models\HiddenPage;
 use App\Models\Item;
 use App\Services\Admin\EmagService;
 use App\Http\Controllers\Admin\QuantityDiscountController as AdminQuantityDiscountController;
+use App\Models\QuantityDiscount;
 
 /*
 |--------------------------------------------------------------------------
@@ -429,7 +430,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware(['marketing'])->group(function () {
         Route::resource('discounts', AdminDiscountController::class);
-        Route::resource('quantity-discounts', AdminQuantityDiscountController::class);
+        Route::delete('quantity-discounts-delete/{item}', [AdminQuantityDiscountController::class, 'destroy'])->name('quantity-discounts.destroy');
+        Route::get('quantity-discounts-edit/{item}', [AdminQuantityDiscountController::class, 'edit'])->name('quantity-discounts.edit');
+        Route::put('quantity-discounts-update/{item}', [AdminQuantityDiscountController::class, 'update'])->name('quantity-discounts.update');
+        Route::resource('quantity-discounts', AdminQuantityDiscountController::class)->except(['destroy', 'edit', 'update']);
         Route::resource('banners', AdminBannerController::class);
         Route::resource('product-sliders', AdminProductSliderController::class);
         Route::resource('sliders', AdminSliderController::class);
