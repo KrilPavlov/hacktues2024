@@ -218,7 +218,7 @@ class TBI
     public function showTbi()
     {
         // TODO this is temp
-        return false;
+        return true;
     }
 
     public function showTable()

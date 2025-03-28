@@ -61,7 +61,9 @@ class CheckoutController extends Controller
             'down_payment' => $request->down_payment,
             'leasing_scheme' => $request->leasing_scheme
         ];
-        
+
+        //TODO remove after approve the integration from TBI
+        $show_tbi = $request->has('bank_leasing') && $request->bank_leasing == 'tbi';
 
         if (isB2b()) {
             $billings = Auth::user()->billings;
@@ -70,7 +72,7 @@ class CheckoutController extends Controller
             return view('checkout.checkout-b2b', compact("states", "free", "billings", "shippings", "countries", "items"));
         }
 
-        return view('checkout.checkout', compact("states", "free", "items", "has_free_delivery_product", "leasing_payment"));
+        return view('checkout.checkout', compact("states", "free", "items", "has_free_delivery_product", "leasing_payment", "show_tbi"));
     }
 
     public function deliveries(Request $request)

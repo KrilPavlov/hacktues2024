@@ -59,10 +59,12 @@
     
     <tbi-calculator 
         v-show="showTbiCalculator"
-        :final-price="{{($item->getFinalPrice())}}"
+        :final-price="{{(number_format($item->getFinalPrice()))}}"
         :item-id="{{($item->id)}}"
         :monthly-payment="{{($tbi->getVnoska())}}"
         :selected-month="12"
+        :add-to-cart-link="'{{ route('cart.add', $item->url) }}'"
+        @add-to-cart="addToCart"
         @close="showTbiCalculator = false"
     />
 
