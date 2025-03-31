@@ -181,6 +181,30 @@
         .tbi-my-float{
             margin-top:12px;
         }
+        .tbi_Mask{
+            position: relative;
+            height: 100%;
+        }
+        .tbi-close-btn{
+            font-size: 50px;
+            position: absolute;
+            top: 0;
+            right:10px;
+            color:black;
+            background: none;
+            border: none;
+            &:hover{
+                    color: #ff6600;
+                }
+        }
+        .tbi-continue-btn{
+            position: absolute;
+            color: white;
+            bottom: 0;
+            right: 0;
+            margin: 10px;
+            background-color: #ff6600;
+        }
     </style>
 @endpush
 

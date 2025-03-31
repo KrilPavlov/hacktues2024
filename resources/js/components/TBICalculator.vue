@@ -2,33 +2,36 @@
     <div id="tbi_box" :class="tbiClass">
         <div class="modal-content">
             <div id="tbi_body" class="modal-body">
-                <div class="tbi_PopUp_Detailed_v1">
+                <div class="tbi_PopUp_Detailed_v1" :style="addToCartLink && 'height: 75dvh'">
                     <div class="tbi_Mask">
+                        <div v-if="addToCartLink">
+                            <button
+                                type="button"
+                                class="btn tbi-close-btn"
+                                @click="closeTbiBox"
+                            >
+                            &#x00D7;
+                            </button>
+                            <button
+                                type="button"
+                                class="btn tbi-continue-btn"
+                                @click="triggerAddToCart"
+                            >
+                                Продължи
+                            </button>
+                        </div>
                         <iframe
                             id="tbiFrame"
                             :src="tbiIframeSrc"
                             ref="tbiFrame"
-                            style="width: 100%; height: 500px; border: none"
+                            :style="{
+                                width: '100%',
+                                height: addToCartLink ? '100%' : '500px',
+                                border: 'none'
+                              }"
                         ></iframe>
-                        =
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer" v-if="addToCartLink">
-                <button
-                    type="button"
-                    class="btn btn-secondary"
-                    @click="closeTbiBox"
-                >
-                    Затвори
-                </button>
-                <button
-                    type="button"
-                    class="btn btn-primary"
-                    @click="triggerAddToCart"
-                >
-                    Продължи
-                </button>
             </div>
         </div>
     </div>
