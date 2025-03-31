@@ -119,7 +119,7 @@ if (document.getElementById("products-app")) {
             setColor: function (color_id) {
                 this.color = color_id;
             },
-            addToCart: function (route) {
+            addToCart: function (route, redirectUrl = null) {
                 // Check if all types are selected
                 let typesCount =
                     document.getElementsByClassName("types").length;
@@ -179,6 +179,10 @@ if (document.getElementById("products-app")) {
                                     value: res.data.addedProductPrice,
                                     currency: "BGN",
                                 });
+                            }
+
+                            if (redirectUrl !== null) {
+                                window.location.href = redirectUrl;
                             }
                         } else {
                             this.$toastr.Add({
@@ -451,7 +455,7 @@ if (document.getElementById("checkout-form")) {
                     tbiBox.style.display = "none";
                 }
             },
-            
+
             has_free_delivery: function (newv, oldv) {
                 if (newv != 1) {
                     this.calculateDelivery();
@@ -517,13 +521,13 @@ if (document.getElementById("checkout-form")) {
                     }
                 }
             }, 500),
-            
+
             inputted_promo_code: function (newv, oldv) {
                 if (newv) {
                     this.getPromoCode();
                 }
             },
-            
+
         },
         created: function () {
             this.getAllDeliveryMethods();

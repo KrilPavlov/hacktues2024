@@ -83,8 +83,6 @@ export default {
     },
     methods: {
         triggerAddToCart() {
-            this.$emit("add-to-cart", this.addToCartLink);
-
             const currentDomain = window.location.origin;
             const route = "/porachvane";
             const params = new URLSearchParams();
@@ -93,7 +91,7 @@ export default {
             params.append("leasing_scheme", 12);
             const fullUrl = `${currentDomain}${route}?${params.toString()}`;
 
-            window.location.href = fullUrl;
+            this.$emit("add-to-cart", this.addToCartLink, fullUrl);
         },
         closeTbiBox() {
             this.$emit("close");
