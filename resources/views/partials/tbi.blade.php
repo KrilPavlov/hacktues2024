@@ -12,7 +12,7 @@
                 </tr>
             @endif
             <tr>
-                @if($tbi->getButtonPosition() == 1)
+                {{-- @if($tbi->getButtonPosition() == 1)
                     <td>
                         <p style="color:{{ $tbi->getBtnColor() }}font-size:11pt;font-weight:bold;">Само за {{ $tbi->getVnoska() }} лв. на месец</p>
                     </td>
@@ -34,16 +34,16 @@
                     <td style="vertical-align:middle;text-align:center; padding:15px 5px;border:none;">
                         <p style="color:{{ $tbi->getBtnColor() }}font-size:11pt;font-weight:bold;">Само за {{ $tbi->getVnoska() }} лв. на месец</p>
                     </td>
-                @elseif($tbi->getButtonPosition() == 3)
+                @elseif($tbi->getButtonPosition() == 3) --}}
                     <td style="text-align:center; padding:15px 5px;border:none;">
                         @if($tbi->getParams()['tbi_custom_button_status'] == 'Yes')
                             <img id="btn_tbi" @click="openTbiBox" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}_hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png'">
                         @else
                             <img id="btn_tbi" @click="openTbiBox" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}-hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png'">
                         @endif
-                        <p style="color:{{ $tbi->getBtnColor() }}font-size:11pt;font-weight:bold;">Само за {{ $tbi->getVnoska() }} лв. на месец</p>
+                        <p style="color:{{ $tbi->getBtnColor() }}font-size:11pt;font-weight:bold;">Само за @{{ tbiMinPrice}} лв. на месец</p>
                     </td>
-                @endif
+                {{-- @endif --}}
             </tr>
         </table>
     @else
@@ -59,7 +59,7 @@
     
     <tbi-calculator 
         v-show="showTbiCalculator"
-        :final-price="{{(number_format($item->getFinalPrice()))}}"
+        :final-price="finalPrice"
         :item-id="{{($item->id)}}"
         :monthly-payment="{{($tbi->getVnoska())}}"
         :selected-month="12"

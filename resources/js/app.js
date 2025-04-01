@@ -100,11 +100,55 @@ if (document.getElementById("products-app")) {
             errorTypes: false,
             trackFbq: true,
             showTbiCalculator: true,
+            colorPrice: 0,
+            typePrice: 0,
+            itemFinalPrice: 0,
+            finalPrice: 0,
+            tbiMinPrice: 0,
         },
         created: function () {
             this.checkTrack();
         },
+        mounted() {
+            this.itemFinalPrice = $("#item_final_price").val();
+            this.finalPrice = this.itemFinalPrice;
+        },
+        watch: {
+            finalPrice: function (newv, oldv) {
+                if (parseFloat(newv) > 150 && parseFloat(newv) <= 30000) {
+                    this.getTbiPrice(newv);
+                }
+            },
+            typePrice: function (newv, oldv) {
+                this.finalPrice =
+                    parseFloat(newv) +
+                    parseFloat(this.colorPrice) +
+                    parseFloat(this.itemFinalPrice);
+            },
+            colorPrice: function (newv, oldv) {
+                this.finalPrice =
+                    parseFloat(newv) +
+                    parseFloat(this.typePrice) +
+                    parseFloat(this.itemFinalPrice);
+            },
+        },
         methods: {
+            getTbiPrice(finalPrice) {
+                axios
+                    .get(`/get-tbi-price/${finalPrice}`)
+                    .then((response) => {
+                        if (response.data.success) {
+                            console.log(
+                                "Минимална вноска:",
+                                response.data.price
+                            );
+                            this.tbiMinPrice = response.data.price;
+                        }
+                    })
+                    .catch((error) => {
+                        console.error("Грешка при заявката:", error);
+                    });
+            },
             openTbiBox: function () {
                 this.showTbiCalculator = true;
                 let tbiBox = document.getElementById("tbi_box");
@@ -116,17 +160,27 @@ if (document.getElementById("products-app")) {
                         .querySelector('meta[name="track-fbq"]')
                         .getAttribute("content") == "1";
             },
-            setColor: function (color_id) {
+            setColor: function (color_id, color_price = 0) {
                 this.color = color_id;
+                this.colorPrice = parseFloat(color_price);
             },
+            setType(event, index) {
+                let selected = JSON.parse(event.target.value);
+                this.typePrice = parseFloat(selected.price);
+            },
+
             addToCart: function (route, redirectUrl = null) {
                 // Check if all types are selected
                 let typesCount =
                     document.getElementsByClassName("types").length;
 
-                let types = this.types.filter((type) => {
-                    return type;
-                });
+                let types = this.types
+                    .map((type) => {
+                        return JSON.parse(type);
+                    })
+                    .map((type) => {
+                        return type.id;
+                    });
 
                 if (types.length < typesCount) {
                     this.errorTypes = true;
@@ -141,9 +195,10 @@ if (document.getElementById("products-app")) {
                     return;
                 }
 
+                console.log(this.color)
                 axios
                     .post(route, {
-                        type: this.types,
+                        type: types,
                         color: this.color,
                         quantity: this.quantity,
                     })
@@ -302,7 +357,6 @@ if (document.getElementById("product-listing")) {
                 });
             },
             getItemB2bQuantity: function (qtyCheckRoute) {
-
                 return new Promise((resolve, reject) => {
                     axios
                         .post(qtyCheckRoute, {})
@@ -527,7 +581,6 @@ if (document.getElementById("checkout-form")) {
                     this.getPromoCode();
                 }
             },
-
         },
         created: function () {
             this.getAllDeliveryMethods();

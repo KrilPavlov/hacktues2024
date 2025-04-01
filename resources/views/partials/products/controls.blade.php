@@ -13,6 +13,7 @@
     <div class="cleall"></div>
     <div class="price">
         <input type="hidden" id="price" value="{{ $item->price }}">
+        <input type="hidden" id="item_final_price" value="{{ priceFormat($item->getFinalPrice()) }}">
         @if ($item->quantity < 1) <span id="p1" class="actual">Изчерпан</span>
             @else
             @if ($item->hasPromo())
@@ -50,7 +51,7 @@
         <strong id="cresult">Цвят: </strong><span id="setcolor"></span><br>
         @foreach ($itemColors as $color)
         <meta itemprop="color" content="{{ $color->name }}">
-        <a dir="{{ $color->id }}" @click="setColor({{ $color->id }})" rel="{{ $color->name }}" rev="{{ $color->price }}" style="background-color:{{ $color->value }};"></a>
+        <a dir="{{ $color->id }}" @click="setColor({{ $color->id }}, {{$color->price}})" rel="{{ $color->name }}" rev="{{ $color->price }}" style="background-color:{{ $color->value }};"></a>
         @endforeach
         <div class="clear"></div>
     </div>
@@ -64,9 +65,9 @@
         <input type="hidden" data-id="#{{ $setid }}" data-name="{{ $itemType->value }}" class="types" :value="types[{{ $loop->index }}]">
         <strong id="name{{ $setid }}">{{ $itemType->value }}:</strong>
         <div class="slct">
-            <select id="{{ $setid }}" v-model="types[{{ $loop->index }}]">
+            <select id="{{ $setid }}" v-model="types[{{ $loop->index }}]" @change="setType($event, {{ $loop->index }})">
                 @foreach ($itemType->getSubTypes($item->id, false) as $subType)
-                <option value="{{ $subType->id }}" rel="0">
+                <option value="{{ json_encode(['id' => $subType->id, 'price' => $subType->price]) }}">
                     {{ $subType->name }}{{ $subType->price > 0 ? ' (+' . $subType->price . 'лв.)' : '' }}
                 </option>
                 @endforeach

@@ -49,7 +49,6 @@ export default {
             required: false,
         },
         finalPrice: {
-            type: String,
             required: true,
         },
         monthlyPayment: {

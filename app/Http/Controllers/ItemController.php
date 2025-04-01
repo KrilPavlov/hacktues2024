@@ -836,4 +836,10 @@ class ItemController extends Controller
 
         return redirect()->back()->with('success', 'Вашето запитване беше изпратено успешно');
     }
+
+    public function getTbiMinPrice($final_price)
+    {
+        $tbi = new TBI;
+        return response()->json(['success' => true, 'price' => $tbi->getVnoska($final_price)]);
+    }
 }

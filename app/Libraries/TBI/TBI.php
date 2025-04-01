@@ -253,10 +253,10 @@ class TBI
         ];
     }
 
-    public function getVnoska()
+    public function getVnoska($amount = 0)
     {
-        $scheme = $this->GetReadyTable($this->amount);
-        return isset($scheme[12]) ? $scheme[12]['installmentAmount'] : 0;
+        $scheme = $this->GetReadyTable($amount ?? $this->amount);
+        return isset($scheme[48]) ? $scheme[48]['installmentAmount'] : (isset($scheme[12]) ? $scheme[12]['installmentAmount'] : 0);
     }
     public function getTheme()
     {
