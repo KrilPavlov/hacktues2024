@@ -282,6 +282,12 @@ class CategoryController extends Controller
 
         $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
 
+        Debugbar::info($items);
+        Debugbar::info($filterManufacturers);
+        Debugbar::info($filterBrands);
+        Debugbar::info($filterModels);
+        Debugbar::info($filterAdditionalValues);
+
         $altCount = 1;
 
         $min = $allItems->min('total');
