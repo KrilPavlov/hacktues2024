@@ -13,6 +13,7 @@ use App\Scopes\ItemSortScope;
 use App\Services\ItemService;
 use App\Services\PaginationService;
 use App\Services\SeoService;
+use Barryvdh\Debugbar\Facades\Debugbar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
@@ -368,6 +369,12 @@ class CategoryController extends Controller
         $pages = $this->paginationService->getPages($page, $allPages);
 
         $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
+
+        Debugbar::info($items);
+        Debugbar::info($filterManufacturers);
+        Debugbar::info($filterBrands);
+        Debugbar::info($filterModels);
+        Debugbar::info($filterAdditionalValues);
 
         $altCount = 1;
 
