@@ -21,7 +21,7 @@ class LoginController extends Controller
             ['wholesale', 1]
         ])->first();
 
-        if ($user) {
+        if ($user && !$user->is_restricted) {
             Auth::login($user);
             Cart::destroy();
             Session::put('b2b-login', true);
