@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\B2bCart;
 use App\Models\DbCart;
 use App\Models\Item;
+use App\Models\QuantityDiscount;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -219,7 +220,7 @@ class CartController extends Controller
     public function addFavorites(Request $request)
     {
         $items = Auth::user()->favoriteItems;
-        $items = $items->filter(function($item, $key) {
+        $items = $items->filter(function ($item, $key) {
             return $item->canOrder();
         });
 
@@ -260,23 +261,26 @@ class CartController extends Controller
 
     private function cartResponse($productName = null, $productId = null, $productPrice = null, $productCategory = null)
     {
-        // Calculate VAT
         $cartTotal = Cart::total(2, '.', '');
-        $vat = number_format(round($cartTotal / 120, 2), 2, '.', '');
-        $vat *= 20;
-        $vat = number_format(round($vat, 2), 2, '.', '');
 
-        // Delivery prices
+        // Delivery pricess
         $weight = round($this->getTotalWeight(), 2);
 
         $originalTotal = 0;
+        $quantityDiscount = 0;
 
         $contentProducts = [];
         foreach (Cart::content() as $rowId => $cartProduct) {
-            $originalTotal += $cartProduct->options->original_price*$cartProduct->qty;
+            $originalTotal += $cartProduct->options->original_price * $cartProduct->qty;
+            $quantityDiscount = $this->getQuantityDiscountValue($cartProduct);
             $contentProducts[$rowId] = ['id' => $cartProduct->id, 'qty' => $cartProduct->qty, 'color' => $cartProduct->options->color, 'types' => $cartProduct->options->types];
         }
+        $cartTotal -= $quantityDiscount;
 
+        // Calculate VAT
+        $vat = number_format(round($cartTotal / 120, 2), 2, '.', '');
+        $vat *= 20;
+        $vat = number_format(round($vat, 2), 2, '.', '');
         // Update the cart
         if (isB2b()) {
             $cart = DbCart::where('user', Auth::id())->first();
@@ -299,6 +303,7 @@ class CartController extends Controller
             'products' => Cart::content(),
             'total' => $cartTotal,
             'original_total' => priceFormat($originalTotal),
+            'quantityDiscount' => priceFormat($quantityDiscount),
             'tax' => $vat,
             'weight' => $weight,
             'addedProductName' => $productName,
@@ -307,6 +312,30 @@ class CartController extends Controller
             'addedProductCategory' => $productCategory,
             'free' => $free
         ];
+    }
+
+    public function getQuantityDiscountModel($cartItem)
+    {
+        return QuantityDiscount::where('item_id', $cartItem->id)
+            ->where('from', '<=', $cartItem->qty)
+            ->where('to', '>=', $cartItem->qty)
+            ->first();
+    }
+
+    public function getQuantityDiscountValue($cartItem): float
+    {
+        $item = Item::find($cartItem->id);
+        if ($item && !$item->hasPromo()) {
+            $discount = $this->getQuantityDiscountModel($cartItem);
+            if ($discount) {
+                if ($discount->is_percent) {
+                    $total = $cartItem->price * $cartItem->qty;
+                    return $total * ($discount->value / 100);
+                }
+                return $cartItem->qty * $discount->value;
+            }
+        }
+        return 0;
     }
 
     private function b2bCartResponse($productName = null, $productId = null, $productPrice = null, $productCategory = null)

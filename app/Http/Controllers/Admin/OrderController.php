@@ -172,9 +172,10 @@ class OrderController extends Controller
         $statuses = Status::orderByDesc('sort')->get();
         $delivery_method = $order->getDeliveryMethodKeyAndName()['key'] ?? null;
         $city_name = $order->getDeliveryCityName();
+        $discount = $order->discount ? unserialize($order->discount) : null;
 
         $this->checkDownPayment($order);
-        return view('admin.orders.show', compact('order', 'statuses', 'weight', 'packages', 'city_name', 'delivery_method'));
+        return view('admin.orders.show', compact('order', 'statuses', 'weight', 'packages', 'city_name', 'delivery_method', 'discount'));
     }
 
     private function checkDownPayment($order)

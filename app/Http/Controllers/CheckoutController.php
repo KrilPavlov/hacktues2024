@@ -14,6 +14,7 @@ use App\Models\Order;
 use App\Models\OrderBilling;
 use App\Models\OrderShipping;
 use App\Models\OrderUser;
+use App\Models\QuantityDiscount;
 use App\Models\Setting;
 use App\Models\State;
 use App\Models\Status;
@@ -100,6 +101,30 @@ class CheckoutController extends Controller
         return response()->json($deliveries);
     }
 
+    public function getQuantityDiscountModel($cartItem)
+    {
+        return QuantityDiscount::where('item_id', $cartItem->id)
+            ->where('from', '<=', $cartItem->qty)
+            ->where('to', '>=', $cartItem->qty)
+            ->first();
+    }
+
+    public function getQuantityDiscountValue($cartItem): float
+    {
+        $item = Item::find($cartItem->id);
+        if ($item && !$item->hasPromo()) {
+            $discount = $this->getQuantityDiscountModel($cartItem);
+            if ($discount) {
+                if ($discount->is_percent) {
+                    $total = $cartItem->price * $cartItem->qty;
+                    return $total * ($discount->value / 100);
+                }
+                return $cartItem->qty * $discount->value;
+            }
+        }
+        return 0;
+    }
+
     public function store(StoreCheckoutRequest $request)
     {
         if (!Cart::content()->count()) {
@@ -116,8 +141,10 @@ class CheckoutController extends Controller
         $deliveryId = 0;
         $deliveryPrice = 0;
         $has_free_delivery = false;
+        $quantity_discount = 0;
         foreach (Cart::content() as $cartProduct) {
             $product = Item::find($cartProduct->id);
+            $quantity_discount = $this->getQuantityDiscountValue($cartProduct);
             if ($product->hasFreeDelivery()) {
                 $has_free_delivery = true;
             }
@@ -267,7 +294,7 @@ class CheckoutController extends Controller
         }
 
         DB::commit();
-        $order->updateAmount($order->amount);
+        $order->updateAmount($order->amount, $quantity_discount);
 
         // If the order is by bank leasing - TBI
         if ($request->payment == 5) {

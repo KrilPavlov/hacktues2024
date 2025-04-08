@@ -561,19 +561,14 @@
                                                 </tr>
                                                 <!--end::VAT-->
                                                 <!--begin::Shipping-->
-                                                @if($order->admin_discount)
-                                                <tr>
-                                                    <td colspan="4" class="text-end text-dark">Ръчно въведена отстъпка</td>
-                                                    <td class="text-end">-{{$order->admin_discount}} лв.</td>
-                                                </tr>
-                                                @endif
-                                                @if($order->getPromocodeName())
-                                                <tr>
-                                                    <td colspan="4" class="text-end text-dark">Промокод
-                                                        <div class="fs-7  text-dark">Промокод: {{$order->getPromocodeName()}}</div>
-                                                    </td>
-                                                    <td class="text-end">-{{number_format($order->getPromocodeValue(), 2)}} лв.</td>
-                                                </tr>
+                                                @if($discount && is_array($discount) && count($discount) == 2){
+                                                    <tr>
+                                                        <td colspan="4" class="text-end text-dark">Отстъпка
+                                                            <div class="fs-7  text-dark">{{$discount['text']}}</div>
+                                                        </td>
+                                                        <td class="text-end">-{{priceFormat($discount['value'])}} лв.</td>
+                                                    </tr>
+                                                }
                                                 @endif
                                                 <tr>
                                                     <td colspan="4" class="fs-3 text-dark text-end">Общо (вкл. ДДС)</td>

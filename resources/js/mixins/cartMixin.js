@@ -14,6 +14,9 @@ export default {
         },
         free: function() {
             return this.$store.state.free
+        },
+        quantityDiscount: function() {
+            return this.$store.state.quantityDiscount
         }
     },
     /*watch: {
@@ -96,6 +99,7 @@ export default {
             this.$store.commit('weight', res.data.weight)
             this.$store.commit('productsCount', res.data.productsCount)
             this.$store.commit('free', res.data.free)
+            this.$store.commit('quantityDiscount', res.data.quantityDiscount)
         }
     }
 }

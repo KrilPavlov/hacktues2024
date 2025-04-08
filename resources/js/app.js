@@ -38,6 +38,7 @@ const store = new Vuex.Store({
         weight: 0,
         productsCount: 0,
         free: 0,
+        quantityDiscount: 0
     },
     mutations: {
         products: function (state, products) {
@@ -61,6 +62,9 @@ const store = new Vuex.Store({
         free: function (state, free) {
             state.free = free;
         },
+        quantityDiscount: function (state, quantityDiscount) {
+            state.quantityDiscount = quantityDiscount;
+        }
     },
 });
 
@@ -403,6 +407,7 @@ if (document.getElementById("checkout-form")) {
             promo_code_message: "",
             promo_code_value_text: "",
             payment: null,
+<<<<<<< HEAD
             has_free_delivery: $("#has_free_delivery").val(),
             downPayment: 0.0,
             selectedMonth: 0,
@@ -410,10 +415,16 @@ if (document.getElementById("checkout-form")) {
         },
         components: {
             TBICalculator,
+=======
+            has_free_delivery: $('#has_free_delivery').val(),
+>>>>>>> quantity-discount
         },
         computed: {
             total: function () {
                 return this.$store.state.total;
+            },
+            quantity_discount: function () {
+                return this.$store.state.quantityDiscount;
             },
             tax: function () {
                 return this.$store.state.tax;
@@ -433,11 +444,15 @@ if (document.getElementById("checkout-form")) {
             final_price: function () {
                 let total =
                     parseFloat(this.total) - parseFloat(this.promo_code_value);
+<<<<<<< HEAD
                 if (
                     this.delivery_price &&
                     this.free != 1 &&
                     this.has_free_delivery != 1
                 ) {
+=======
+                if (this.delivery_price && (this.free != 1 && this.has_free_delivery != 1)) {
+>>>>>>> quantity-discount
                     if (
                         this.delivery_method_object &&
                         this.delivery_method_object.type == 0

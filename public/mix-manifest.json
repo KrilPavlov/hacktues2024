@@ -17,7 +17,11 @@
     "/assets/js/weband/compatability.js": "/assets/js/weband/compatability.js?id=d9550ead2c214e4cf539ea74004b5983",
     "/assets/js/weband/black-friday-sort-categories.js": "/assets/js/weband/black-friday-sort-categories.js?id=50bd99e03e6cfe2bb644ee867613fe2e",
     "/js/vue.js": "/js/vue.js?id=dbc01ed3c2755e7d938e16ceb05384b6",
+<<<<<<< HEAD
     "/js/app.js": "/js/app.js?id=0f6aa6fa2f8f8feaedf68548d16c8ace",
+=======
+    "/js/app.js": "/js/app.js?id=54ab80287e920bbd4d9c9597214adba1",
+>>>>>>> quantity-discount
     "/css/header.css": "/css/header.css?id=62a31b7f22dcea2d443939686d594950",
     "/css/maxauto.css": "/css/maxauto.css?id=bc451fe7c1f6788ba7a1e637a6ec53a3",
     "/css/product.css": "/css/product.css?id=00fe7bc8ea3c86b5080333269d35737d",

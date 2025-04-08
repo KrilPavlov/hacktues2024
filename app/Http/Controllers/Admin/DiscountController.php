@@ -41,8 +41,6 @@ class DiscountController extends Controller
                 'email.email' => 'Въведете правилен имейл.',
             ]
         );
-
-
         $code = new Discount;
         $code->code = $request->code;
         $code->type = $request->type;
