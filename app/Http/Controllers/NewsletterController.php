@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\NewSubscriberToNewsletter;
 use App\Models\Newsletter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -42,9 +43,9 @@ class NewsletterController extends Controller
         $newsletter->active = 1;
         $newsletter->save();
 
+        NewSubscriberToNewsletter::dispatch($newsletter);
+
         return 'success';
-
-
     }
 
     public function edit()
@@ -56,6 +57,8 @@ class NewsletterController extends Controller
             $newsletter->email = Auth::user()->email;
             $newsletter->active = 0;
             $newsletter->save();
+
+            NewSubscriberToNewsletter::dispatch($newsletter);
         }
 
         return view('auth.bulletin', compact("newsletter"));
@@ -86,6 +89,7 @@ class NewsletterController extends Controller
         if (!$newsletter) {
             $newsletter = new Newsletter;
             $newsletter->email = Auth::user()->email;
+            NewSubscriberToNewsletter::dispatch($newsletter);
         }
 
         $newsletter->active = $value;
