@@ -47,7 +47,7 @@
                 Безплатна доставка
                 @endcomponent
 
-                <div data-kt-menu-trigger="click" class="menu-item {{ (request()->is('admin/manufacturers*') || request()->is('admin/brand-model*') || request()->is('admin/model-year*') )? 'show' : '' }} menu-accordion">
+                <div data-kt-menu-trigger="click" class="menu-item {{ (request()->is('admin/manufacturers*') || request()->is('admin/brand-model*') || request()->is('admin/model-year*') || request()->is('admin/brands*'))? 'show' : '' }} menu-accordion">
                     <span class="menu-link {{ (request()->is('admin/manufacturers*') || request()->is('admin/brand-model*') || request()->is('admin/model-year*') )? 'active' : '' }}">
                         <span class="menu-icon">
                             <!--begin::Svg Icon | path: icons/duotune/general/gen025.svg-->
@@ -63,6 +63,14 @@
                     <div class="menu-sub menu-sub-accordion menu-active-bg">
                         <div class="menu-item">
                             <a class="menu-link {{request()->is('admin/manufacturers*') ? 'active' : ''}}" href="{{route('admin.manufacturers.index')}}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Производители</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a class="menu-link {{request()->is('admin/brands*') ? 'active' : ''}}" href="{{route('admin.brands.index')}}">
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>

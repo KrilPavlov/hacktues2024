@@ -88,6 +88,7 @@ use App\Models\Item;
 use App\Services\Admin\EmagService;
 use App\Http\Controllers\Admin\QuantityDiscountController as AdminQuantityDiscountController;
 use App\Models\QuantityDiscount;
+use App\Http\Controllers\Admin\BrandController as AdminBrandController;
 
 /*
 |--------------------------------------------------------------------------
@@ -300,6 +301,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware(['shop'])->group(function () {
         Route::get('products/url', [AdminProductController::class, 'getUrl'])->name('getSlug');
         Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
+        Route::get('manufacturer/url', [AdminManufacturerController::class, 'getUrl'])->name('getManufacturerUrl');
         Route::get('get-categories/{id}', [AdminCategoryController::class, 'getCategories'])->name('getCategories');
         Route::get('get-subcategories/{id}', [AdminCategoryController::class, 'getSubcategories']);
         Route::get('categories-sorting', [AdminCategoryController::class, 'categoriesSorting'])->name('categories.sorting');
@@ -363,7 +365,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/categories-mass/remove', [AdminCategoryMassUpdateController::class, 'remove'])->name('categories-mass.remove');
         Route::put('/categories-mass/update', [AdminCategoryMassUpdateController::class, 'update'])->name('categories-mass.update');
         Route::put('/categories-mass/remove-promo', [AdminCategoryMassUpdateController::class, 'promoRemove'])->name('categories-mass.promo-remove');
-        Route::get('categories/url', [AdminCategoryController::class, 'getUrl'])->name('getCategoryUrl');
 
 
 
@@ -389,6 +390,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/manufacturers-mass/promocode', [AdminManufacturerController::class, 'addPromocode'])->name('manufacturers-mass.promocode');
         Route::post('update-lock-time/{order}', [AdminOrderController::class, 'updateLockTime'])->name('update-lock-time');
         Route::post('printOrderDocument/{order}', [AdminOrderController::class, 'printOrderDocument'])->name('print-order');
+        Route::resource('brands', AdminBrandController::class);
         Route::resource('brand-model', AdminBrandModelController::class);
         Route::resource('model-year', AdminModelYearController::class);
         Route::resource('returns', AdminGuarantyController::class);
@@ -507,6 +509,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('/discounts', [AdminDiscountController::class, 'getDatatable'])->name('discounts.datatable');
     Route::post('/quantity-discounts', [AdminQuantityDiscountController::class, 'getDatatable'])->name('quantity-discounts.datatable');
     Route::post('/manufacturers', [AdminManufacturerController::class, 'getDatatable'])->name('manufacturers.datatable');
+    Route::post('/brands', [AdminBrandController::class, 'getDatatable'])->name('brands.datatable');
     Route::post('/blogs', [AdminBlogController::class, 'getDatatable'])->name('blog-posts.datatable');
     Route::post('/pages/datatble', [AdminPageController::class, 'getDatatable'])->name('pages.datatable');
     Route::post('/hidden-pages/datatble', [AdminHiddenPageController::class, 'getDatatable'])->name('hidden_pages.datatable');

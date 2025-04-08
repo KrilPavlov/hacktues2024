@@ -52,12 +52,21 @@
             </div>
         </div>
         <div class="card-body py-3">
+            @if ($duplicate_url)
+                <div class="alert alert-danger">
+                    <h4><a href="#" id="show-duplicated-url" class="mb-1 text-dark">Има {{ $duplicate_url * 2 }} марки с еднакви url-и. Това може
+                            да
+                            доведе
+                            до бъгове. Моля променете ги. </a></h4>
+                </div>
+            @endif
             <div class="collapse" id="mass-action-wrapper">
                 <span class="mt-2 fw-bold fs-6">Избрани <span id="products-selected-count">0</span> производители</span>
 
                 <div class="row mt-5">
                     <div class="col-md-10">
-                        <form action="{{ route('admin.manufacturers-mass.remove') }}" method="POST" id="categories-remove" class="mb-2">
+                        <form action="{{ route('admin.manufacturers-mass.remove') }}" method="POST" id="categories-remove"
+                            class="mb-2">
                             @csrf
                             @method('PUT')
 
@@ -68,7 +77,8 @@
                                 </div>
                             </div>
                         </form>
-                        <form action="{{ route('admin.manufacturers-mass.promocode') }}" method="POST" id="categories-promocode-form">
+                        <form action="{{ route('admin.manufacturers-mass.promocode') }}" method="POST"
+                            id="categories-promocode-form">
                             @csrf
                             @method('PUT')
 
@@ -94,7 +104,7 @@
                                         </div>
 
                                         <div class="modal-body">
-                                            <input type="text" class="form-control" name="promo_value"/>
+                                            <input type="text" class="form-control" name="promo_value" />
                                         </div>
 
                                         <div class="modal-footer">
@@ -137,6 +147,7 @@
     <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
     <script>
         $(document).ready(function() {
+            let showDuplicatedUrls = false;
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -144,10 +155,17 @@
             });
 
             let datatable = initDatatable();
+            
 
             $('#search_button').on('click', function(e) {
                 e.preventDefault();
                 toggleRemoveFiltersButton()
+                datatable.draw();
+            });
+            $('#show-duplicated-url').on('click', function(e) {
+                e.preventDefault();
+                toggleRemoveFiltersButton()
+                showDuplicatedUrls = true;
                 datatable.draw();
             });
 
@@ -189,6 +207,7 @@
                         "data": function(d) {
                             d['name'] = $("#search_input").val();
                             d['type'] = $('#visibility').val();
+                            d['show_duplicated_urls'] = showDuplicatedUrls;
                         },
                     },
                     // Selecting rows with checkboxes

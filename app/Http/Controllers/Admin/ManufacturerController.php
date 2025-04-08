@@ -8,8 +8,10 @@ use Illuminate\Http\Request;
 use App\Models\Brand;
 use App\Models\Seo;
 use App\Models\Type;
-use GrahamCampbell\ResultType\Success;
+use Illuminate\Support\Str;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\DB;
+
 
 class ManufacturerController extends Controller
 {
@@ -19,10 +21,16 @@ class ManufacturerController extends Controller
         $this->middleware('admin');
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $types = Type::all();
-        return view('admin.manufacturers.index', compact('types'));
+        $duplicate_url = Brand::withoutGlobalScopes()
+            ->select('url', DB::raw('COUNT(*) as count'))
+            ->groupBy('url')
+            ->having('count', '>', 1)
+            ->count();
+
+        return view('admin.manufacturers.index', compact('types', 'duplicate_url'));
     }
 
     public function create()
@@ -120,12 +128,23 @@ class ManufacturerController extends Controller
 
     public function getDatatable(Request $request)
     {
+        $show_duplicated_urls = $request->show_duplicated_urls == "true" ? true : false;
         $manufacturers = Brand::withoutGlobalScopes()
             ->when($request->filled('name'), function ($query) use ($request) {
                 $query->where('name', 'like', '%' . $request->input('name') . '%');
             })->when($request->filled('type') && $request->type != 'all', function ($query) use ($request) {
                 $query->where('type', $request->type);
             })
+            ->when($show_duplicated_urls, function ($query) {
+                $duplicateUrls = Brand::withoutGlobalScopes()
+                    ->select('url')
+                    ->groupBy('url')
+                    ->havingRaw('COUNT(*) > 1')
+                    ->pluck('url');
+
+                $query->whereIn('url', $duplicateUrls);
+            })
+            ->where('class', 0)
             ->orderBy('id', 'desc');
 
         return DataTables::of($manufacturers)
@@ -152,19 +171,19 @@ class ManufacturerController extends Controller
             ->make(true);
     }
 
-    public function remove( Request $request)
+    public function remove(Request $request)
     {
         $cnt = count($request->categories);
-        if($cnt > 0) {
+        if ($cnt > 0) {
             foreach ($request->categories as $category) {
                 $category = Brand::findOrFail($category);
-                if($category){
+                if ($category) {
                     $category->delete();
                 }
             }
-            return redirect()->back()->with('success',$cnt . ' производителя бяха изтрити.');
+            return redirect()->back()->with('success', $cnt . ' производителя бяха изтрити.');
         }
-        return redirect()->back()->with('error','Възникна грешка!');
+        return redirect()->back()->with('error', 'Възникна грешка!');
     }
 
     private function setSeo($data, $manufactury)
@@ -187,13 +206,20 @@ class ManufacturerController extends Controller
 
     public function addPromocode(Request $request)
     {
-        if($request->has('promo_value')){
-            foreach($request->categories as $brand_id){
+        if ($request->has('promo_value')) {
+            foreach ($request->categories as $brand_id) {
                 $brand = Brand::find($brand_id);
                 $brand->discount = $request->promo_value;
                 $brand->save();
             }
             return redirect()->back()->with('success', 'Успешно добавихте намаление');
+        }
+    }
+
+    public function getUrl(Request $request)
+    {
+        if ($request->title) {
+            return response()->json(['slug' => Str::slug($request->title)]);
         }
     }
 }
