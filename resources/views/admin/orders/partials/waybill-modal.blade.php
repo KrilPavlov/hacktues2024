@@ -144,7 +144,7 @@
                         <div class="form-group col">
                             <div class="mb-2">
                                 <label for="amount" class="form-label">Наложен платеж &ast;</label>
-                                <input type="number" step="0.01" id="amount" class="form-control" name="amount" @if($order->payment == 1) value="{{ $order->getWaybillAmount() }}" @else value="0" @endif>
+                                <input type="number" step="0.01" id="amount" class="form-control" name="amount" @if($order->payment == 1) value="{{ $order->getWaybillAmount() }}" @elseif($order->leasing_down_payment) value="{{$order->leasing_down_payment}}" @else value="0" @endif>
                             </div>
                         </div>
                         <div class="form-group col">

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Libraries\Gensoft;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Libraries\TBI\TBI;
 use App\Models\Discount;
 use App\Models\Order;
 use Illuminate\Support\Facades\Log;
@@ -171,7 +172,22 @@ class OrderController extends Controller
         $statuses = Status::orderByDesc('sort')->get();
         $delivery_method = $order->getDeliveryMethodKeyAndName()['key'] ?? null;
         $city_name = $order->getDeliveryCityName();
+
+        $this->checkDownPayment($order);
         return view('admin.orders.show', compact('order', 'statuses', 'weight', 'packages', 'city_name', 'delivery_method'));
+    }
+
+    private function checkDownPayment($order)
+    {
+        if ($order->payment == 5 && $order->leasing_id && !$order->leasing_down_payment) {
+            $tbi = new TBI;
+            $leasing_data = $tbi->getApplicationData($order);
+            if (!$leasing_data['error'] && isset($leasing_data['downpayment']) && !blank($leasing_data['downpayment'])) {
+                $order->leasing_down_payment = floatval($leasing_data['downpayment']);
+                $order->admin_note = 'Лизингът е с първоначална вноска: ' . priceFormat($leasing_data['downpayment']) . ' лв.';
+                $order->save();
+            }
+        }
     }
 
     public function edit(Order $order)
@@ -573,39 +589,39 @@ class OrderController extends Controller
             if ($order->isLockedByAnotherUser()) {
                 return response()->json(['error' => true, 'message' => 'Проъчката не може да бъде изтрита, понеже е заключена от ' . $order->lockHolder->getFullName()]);
             } else {
-            $orders_items = $order->itemsRelation;
-            foreach ($orders_items as $item) {
-                if ($item->type) {
-                    $item_types = unserialize($item->type);
-                    foreach ($item_types as $item_type) {
-                        $item_type = ItemType::find($item_type);
-                        if ($item_type) {
-                            $item_type->quantity += $item->quantity;
-                            $item_type->save();
+                $orders_items = $order->itemsRelation;
+                foreach ($orders_items as $item) {
+                    if ($item->type) {
+                        $item_types = unserialize($item->type);
+                        foreach ($item_types as $item_type) {
+                            $item_type = ItemType::find($item_type);
+                            if ($item_type) {
+                                $item_type->quantity += $item->quantity;
+                                $item_type->save();
+                            }
                         }
+                        $item->itemRelation->quantity = $item->itemRelation->types->sum('quantity');
+                    } else {
+                        $item->itemRelation->quantity += $item->quantity;
                     }
-                    $item->itemRelation->quantity = $item->itemRelation->types->sum('quantity');
-                } else {
-                    $item->itemRelation->quantity += $item->quantity;
+                    $item->itemRelation->save();
+                    $item->itemRelation->setQuantityStatus();
+                    $item->delete();
                 }
-                $item->itemRelation->save();
-                $item->itemRelation->setQuantityStatus();
-                $item->delete();
-            }
-            if ($order->orderUser) {
-                $order->orderUser->delete();
-            }
-            if ($order->history) {
-                foreach ($order->history as $history) {
-                    $history->delete();
+                if ($order->orderUser) {
+                    $order->orderUser->delete();
                 }
+                if ($order->history) {
+                    foreach ($order->history as $history) {
+                        $history->delete();
+                    }
+                }
+                if ($order->shipping) {
+                    $order->shipping->delete();
+                }
+                $order->delete();
+                return response()->json(['success' => true, 'message' => 'Успешно изтри поръчката.']);
             }
-            if ($order->shipping) {
-                $order->shipping->delete();
-            }
-            $order->delete();
-            return response()->json(['success' => true, 'message' => 'Успешно изтри поръчката.']);
-         }
         }
         return response()->json(['success' => false, 'message' => 'Поръчката не е открита'], 404);
     }

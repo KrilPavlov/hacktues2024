@@ -324,16 +324,14 @@
                                                 <h5>Банков превод</h5>
                                             </div>
                                         </label>
-                                        @if (isset($show_tbi) && $show_tbi)
-                                            <input type="radio" name="payment" value="5" id="tbi-leasing"
-                                                v-model="payment" v-if="final_price > 100 && final_price < 30000">
-                                            <label for="tbi-leasing" class='center-radio'
-                                                v-if="final_price > 100 && final_price < 30000">
-                                                <div>
-                                                    <h5>На изплащане с tbi bank</h5>
-                                                </div>
-                                            </label>
-                                        @endif
+                                        <input type="radio" name="payment" value="5" id="tbi-leasing"
+                                            v-model="payment" v-if="final_price > 100 && final_price < 30000">
+                                        <label for="tbi-leasing" class='center-radio'
+                                            v-if="final_price > 100 && final_price < 30000">
+                                            <div>
+                                                <h5>На изплащане с tbi bank</h5>
+                                            </div>
+                                        </label>
                                     </div>
                                     <tbi-calculator v-if="showTbiCalculator" :final-price="final_price.toFixed(2)"
                                         :selected-month="{{ $leasing_payment['leasing_scheme'] ?? 12 }}"

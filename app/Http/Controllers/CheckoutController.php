@@ -62,9 +62,6 @@ class CheckoutController extends Controller
             'leasing_scheme' => $request->leasing_scheme
         ];
 
-        //TODO remove after approve the integration from TBI
-        $show_tbi = $request->has('bank_leasing') && $request->bank_leasing == 'tbi';
-
         if (isB2b()) {
             $billings = Auth::user()->billings;
             $shippings = Auth::user()->shippings;
@@ -72,7 +69,7 @@ class CheckoutController extends Controller
             return view('checkout.checkout-b2b', compact("states", "free", "billings", "shippings", "countries", "items"));
         }
 
-        return view('checkout.checkout', compact("states", "free", "items", "has_free_delivery_product", "leasing_payment", "show_tbi"));
+        return view('checkout.checkout', compact("states", "free", "items", "has_free_delivery_product", "leasing_payment"));
     }
 
     public function deliveries(Request $request)
@@ -180,7 +177,7 @@ class CheckoutController extends Controller
         $order->courier = $request->courier == 'econt' ? 1 : 2;
         $order->save();
 
-        
+
         if (isset($request->promocode)) {
             $code = Discount::where('code', $request->promocode)->first();
             if ($code && $code->canUse()) {
@@ -273,7 +270,7 @@ class CheckoutController extends Controller
         $order->updateAmount($order->amount);
 
         // If the order is by bank leasing - TBI
-        if($request->payment == 5){
+        if ($request->payment == 5) {
             $tbi = new TBI;
             $tbi_data = $tbi->getTbiData($order, $request->leasing_month, $request->parva_input);
             $response = $tbi->registerApplication($tbi_data);
@@ -288,7 +285,6 @@ class CheckoutController extends Controller
             $url = $response['url'];
             Cart::destroy();
             return redirect($url);
-
         }
         // generate pdfs
         $order->generatePdf($deliveryPrice);
@@ -347,6 +343,16 @@ class CheckoutController extends Controller
         }
         $email = $this->getEmail();
         $data = [];
+        if ($order->payment == 5 && $order->leasing_id) {
+            $tbi = new TBI;
+            $leasing_data = $tbi->getApplicationData($order);
+            if (!$leasing_data['error'] && isset($leasing_data['downpayment']) && !blank($leasing_data['downpayment'])) {
+                $order->leasing_down_payment = floatval($leasing_data['downpayment']);
+                $order->admin_note = 'Лизингът е с първоначална вноска: ' . priceFormat($leasing_data['downpayment']) . ' лв.';
+                $order->save();
+            }
+        }
+
         return view('checkout.success', compact("order", "email", "data"));
     }
 
@@ -364,7 +370,8 @@ class CheckoutController extends Controller
         return $number;
     }
 
-    public function hasFreeDeliveryProduct(){
+    public function hasFreeDeliveryProduct()
+    {
         $items = Cart::content();
         $has_free_delivery =  $this->hasFreeDelivery($items);
         return response()->json(['success' => true, 'data' => $has_free_delivery]);

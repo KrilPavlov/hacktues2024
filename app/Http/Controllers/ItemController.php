@@ -655,7 +655,7 @@ class ItemController extends Controller
         }
 
         $tbi = null;
-        if ($request->test && $request->test == 'tbi' && $item->getFinalPrice() >= 100 && !in_array($item->status, [3, 4])) {
+        if ($item->getFinalPrice() >= 150 && !in_array($item->status, [3, 4])) {
             $tbi = new TBI($item);
         }
 

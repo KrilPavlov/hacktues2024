@@ -5,6 +5,7 @@ namespace App\Libraries\TBI;
 use GuzzleHttp\Client;
 use App\Libraries\TBI\Cryptor;
 use App\Models\Item;
+use App\Models\Order;
 use Illuminate\Support\Facades\Storage;
 use Jenssegers\Agent\Agent;
 use Illuminate\Support\Facades\URL;
@@ -342,6 +343,30 @@ class TBI
             'category' => $item->getFirstCategory()->id,
             'imageLink' => $item->getImagePath()
         ];
+    }
+
+    public function getApplicationData(Order $order)
+    {
+        $queryData = [
+            'reseller_code' => $this->reseller_code,
+            'reseller_key' => $this->reseller_key,
+            'order_id' => $order->leasing_id,
+            'token' =>  $order->leasing_token
+        ];
+
+        try {
+            $response = $this->client->request('POST', $this->basic_url . "GetApplicationData", [
+                'query' => $queryData,
+            ]);
+
+            if ($response->getStatusCode() >= 200) {
+                return json_decode($response->getBody(), true);
+            } else {
+                throw new \Exception("Error in fetching data from server");
+            }
+        } catch (\Exception $e) {
+            throw new \Exception("Could not get schemes. " . $e->getMessage());
+        }
     }
 
 }
