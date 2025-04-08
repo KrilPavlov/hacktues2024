@@ -31,6 +31,5 @@ class SendSubscriberToKlaviyo
     public function handle(NewSubscriberToNewsletter $event)
     {
         $this->klaviyoService->addSubscriber($event->newsletter);
-        //dd('hi', $event->newsletter->id);
     }
 }
