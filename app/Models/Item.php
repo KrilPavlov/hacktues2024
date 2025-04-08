@@ -1027,4 +1027,8 @@ class Item extends Model
         $increasedPrice = $this->price * 1.20;
         return $increasedPrice;
     }
+
+    public function quantityDiscount(){
+        return $this->hasMany(QuantityDiscount::class);
+    }
 }

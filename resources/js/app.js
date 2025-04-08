@@ -135,6 +135,29 @@ if (document.getElementById("products-app")) {
                     parseFloat(this.typePrice) +
                     parseFloat(this.itemFinalPrice);
             },
+            quantity(newValue) {
+                let currentPrice = this.itemPrice;
+                let biggestDiscount = null;
+
+                for (const discount of window.itemQuantityDiscounts) {
+                    if (newValue >= discount.from && newValue <= discount.to) {
+                        biggestDiscount = discount;
+                        break;
+                    }
+                }
+                if (biggestDiscount) {
+                    if (biggestDiscount.is_percent) {
+                        currentPrice =
+                            this.itemPrice -
+                            (this.itemPrice * biggestDiscount.value) / 100;
+                    } else {
+                        currentPrice = this.itemPrice - biggestDiscount.value;
+                    }
+                }
+                document.getElementById(
+                    "p1"
+                ).textContent = `${currentPrice.toFixed(2)} лв.`;
+            },
         },
         methods: {
             getTbiPrice(finalPrice) {
@@ -407,7 +430,6 @@ if (document.getElementById("checkout-form")) {
             promo_code_message: "",
             promo_code_value_text: "",
             payment: null,
-<<<<<<< HEAD
             has_free_delivery: $("#has_free_delivery").val(),
             downPayment: 0.0,
             selectedMonth: 0,
@@ -415,9 +437,6 @@ if (document.getElementById("checkout-form")) {
         },
         components: {
             TBICalculator,
-=======
-            has_free_delivery: $('#has_free_delivery').val(),
->>>>>>> quantity-discount
         },
         computed: {
             total: function () {
@@ -444,15 +463,7 @@ if (document.getElementById("checkout-form")) {
             final_price: function () {
                 let total =
                     parseFloat(this.total) - parseFloat(this.promo_code_value);
-<<<<<<< HEAD
-                if (
-                    this.delivery_price &&
-                    this.free != 1 &&
-                    this.has_free_delivery != 1
-                ) {
-=======
                 if (this.delivery_price && (this.free != 1 && this.has_free_delivery != 1)) {
->>>>>>> quantity-discount
                     if (
                         this.delivery_method_object &&
                         this.delivery_method_object.type == 0

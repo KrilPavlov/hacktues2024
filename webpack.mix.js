@@ -11,6 +11,7 @@ const mix = require('laravel-mix');
  |
  */
 mix.sass('resources/assets/css/maxauto.sass', 'public/css')
+mix.sass('resources/assets/css/quantity-discount.scss', 'public/css')
 mix.sass('resources/assets/css/components/header.sass', 'public/css')
 mix.sass('resources/assets/css/layouts/pages/category.scss', 'public/css')
 mix.sass('resources/assets/css/layouts/pages/product.scss', 'public/css')
