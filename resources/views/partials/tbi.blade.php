@@ -200,6 +200,8 @@
                 font-size: 12px
             }
             span:first-of-type {
+                display: flex;
+                align-items: center;
                 font-size: 14px;
                 text-align: center;
                 margin-bottom: 5px;
