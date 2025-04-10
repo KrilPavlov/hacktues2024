@@ -3,49 +3,19 @@
         @if($tbi->showSpanTitle())
             <span style="font-size:22px;font-weight:bold;">{{ $paramstbi['tbi_zaglavie'] }}</span> <span style="font-size:18px;">{{ $paramstbi['tbi_opisanie'] }}</span> {{ $paramstbi['tbi_product'] }}
         @endif
-        <table width="100%" border="0" align="center" style="border:none;">
-            @if($tbi->isZeroInterest())
-                <tr>
-                    <td colspan="2" valign="bottom" style="padding-bottom:0px;border:none;">
-                        <span style="color:<?php echo $tbi_btn_color; ?>;font-size:11pt;font-weight:bold;">Можете да закупите продукта с 0% лихва!</span>
-                    </td>
-                </tr>
-            @endif
-            <tr>
-                {{-- @if($tbi->getButtonPosition() == 1)
-                    <td>
-                        <p style="color:{{ $tbi->getBtnColor() }}font-size:11pt;font-weight:bold;">Само за {{ $tbi->getVnoska() }} лв. на месец</p>
-                    </td>
-                    <td>
-                        @if($tbi->getParams()['tbi_custom_button_status'] == 'Yes')
-                            <img id="btn_tbi" @click="openTbiBox" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}_hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png'">
-                        @else
-                            <img id="btn_tbi" @click="openTbiBox" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}-hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png'">
-                        @endif
-                    </td>
-                @elseif($tbi->getButtonPosition() == 2)
-                    <td style="text-align:center; padding:15px 5px;border:none;">
-                        @if($tbi->getParams()['tbi_custom_button_status'] == 'Yes')
-                            <img id="btn_tbi" @click="openTbiBox" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}_hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png'">
-                        @else
-                            <img id="btn_tbi" @click="openTbiBox" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}-hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png'">
-                        @endif
-                    </td>
-                    <td style="vertical-align:middle;text-align:center; padding:15px 5px;border:none;">
-                        <p style="color:{{ $tbi->getBtnColor() }}font-size:11pt;font-weight:bold;">Само за {{ $tbi->getVnoska() }} лв. на месец</p>
-                    </td>
-                @elseif($tbi->getButtonPosition() == 3) --}}
-                    <td style="text-align:center; padding:15px 5px;border:none;">
-                        @if($tbi->getParams()['tbi_custom_button_status'] == 'Yes')
-                            <img id="btn_tbi" @click="openTbiBox" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}_hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png'">
-                        @else
-                            <img id="btn_tbi" @click="openTbiBox" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}-hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png'">
-                        @endif
-                        <p style="color:{{ $tbi->getBtnColor() }}font-size:11pt;font-weight:bold;">Само за @{{ tbiMinPrice}} лв. на месец</p>
-                    </td>
-                {{-- @endif --}}
-            </tr>
-        </table>
+        @if($tbi->isZeroInterest())
+            <span style="color:<?php echo $tbi_btn_color; ?>;font-size:11pt;font-weight:bold;">Можете да закупите продукта с 0% лихва!</span>
+        @endif
+        @if($tbi->getParams()['tbi_custom_button_status'] == 'Yes')
+            <img id="btn_tbi" @click="openTbiBox" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}_hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png'">
+            <button class="button--tbi" type="button" @click="openTbiBox" value="Open TBI Calculator">
+        @else
+            {{-- <img id="btn_tbi" @click="openTbiBox" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}-hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png'"> --}}
+            <button class="button--tbi" type="button" @click="openTbiBox" value="Open TBI Calculator">
+                <span>Купи с <img src="{{asset('images/tbi-orange-logo.png')}}" alt="TBI Logo"></span>
+                <span>На вноски започващи от: @{{ tbiMinPrice}} лв.</span>
+            </button>
+        @endif
     @else
         @if($tbi->showDescription())
             {{ $tbi->getDescription() }}
@@ -200,10 +170,40 @@
         .tbi-continue-btn{
             position: absolute;
             color: white;
-            bottom: 0;
-            right: 0;
+            bottom: 5%;
+            right: 5%;
             margin: 10px;
             background-color: #ff6600;
+        }
+        .button--tbi{
+            background-color: #0d0d0d;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            border: unset;
+            justify-content: center;
+            padding: 5px 15px;
+            border-radius: 12px;
+            transition: 200ms linear;
+            margin-top: 10px;
+            img {
+                width: 70px;
+                object-fit: contain;
+                margin-left: 5px;
+            }
+            span {
+                display: block;
+                color: white;
+                font-size: 12px
+            }
+            span:first-of-type {
+                font-size: 14px;
+                text-align: center;
+                margin-bottom: 5px;
+            }
+        }
+        .button--tbi:hover {
+                background-color: #252525;
         }
     </style>
 @endpush

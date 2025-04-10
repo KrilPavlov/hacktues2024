@@ -86,6 +86,7 @@
             </div>
         @endforeach
     @endif
+
     <span id="result" :class="{ error: errorTypes }">
         <template v-if="errorTypes">
             <img src="{{ asset('images/error.png') }}" width="18px" height="16px" alt="Грешка: ">
@@ -235,8 +236,6 @@
 
     <div class="clear"></div>
     @if ($tbi)
-        <br>
-
         @include('partials.tbi')
     @endif
     <div class="support">
