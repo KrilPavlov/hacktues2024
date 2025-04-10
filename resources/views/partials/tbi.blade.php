@@ -9,10 +9,13 @@
         @if($tbi->getParams()['tbi_custom_button_status'] == 'Yes')
             <img id="btn_tbi" @click="openTbiBox" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}_hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/custom_buttons/{{ config('website.unicid') }}.png'">
             <button class="button--tbi" type="button" @click="openTbiBox" value="Open TBI Calculator">
+                <span>Купи с <img src="{{asset('assets/tbi-orange-logo.png')}}" alt="TBI Logo"></span>
+                <span>На вноски започващи от: @{{ tbiMinPrice}} лв.</span>
+            </button>
         @else
             {{-- <img id="btn_tbi" @click="openTbiBox" style="padding-bottom: 5px;cursor:pointer;" src="https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png" alt="Кредитен модул TBI Bank 19.68" onmouseover="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}-hover.png'" onmouseout="this.src='https://tbibank.support/calculators/assets/img/buttons/{{ $tbi->getParams()['tbi_btn_theme'] }}.png'"> --}}
             <button class="button--tbi" type="button" @click="openTbiBox" value="Open TBI Calculator">
-                <span>Купи с <img src="{{asset('images/tbi-orange-logo.png')}}" alt="TBI Logo"></span>
+                <span>Купи с <img src="{{asset('assets/tbi-orange-logo.png')}}" alt="TBI Logo"></span>
                 <span>На вноски започващи от: @{{ tbiMinPrice}} лв.</span>
             </button>
         @endif
