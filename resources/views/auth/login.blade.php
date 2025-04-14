@@ -73,6 +73,7 @@
 					<a class="button regist ">Регистриране</a>
 					<a class="button acc">Създай акаунт</a>
 				</div>
+{{-- 
 				<div class="b2b-login">
 				<div class="login b2b">
 					<div class="h3">Вход за Търговци</div>Имате регистриран акаунт в нашия сайт, моля влезте в него.<br><br>
@@ -111,14 +112,23 @@
 							<div class="clear"></div>
 							<strong id="code">Код за сигурност: </strong>
 							{{-- <div class="g-recaptcha mt-3" data-sitekey="{{ config('website.captcha_key') }}"></div> --}}
-					</form>
+					{{-- </form>
 					</div>
 					<span id="sresult-b2b"></span>
 					<a class="button regist-b2b ">ЗАЯВИ</a>
 					<a class="button acc-b2b" onclick="event.preventDefault(); document.getElementById('b2b-reg-form').submit();">ЗАЯВИ</a>
 				</div>
 				</div>
+				 --}}
 				<div class="clear"></div>
+				<hr style="border-color:#D8D8D8">
+				<div class="b2b-banner">
+					<div class="b2b-banner-logo-holder">
+						<img src="{{asset('assets/media/logos/paolo-logo.webp')}}" alt="paolo-car-accessories-logo">
+					</div>
+					<h2 class="b2b-banner-heading">СТАНИ ЧАСТ ОТ НАШАТА ТЪРГОВСКА МРЕЖА</h2>
+					<a class="b2b-banner-btn" href="https://paolo.ltd/">ВХОД B2B</a>
+				</div>
 			</span>
 		</section>
 </main>
