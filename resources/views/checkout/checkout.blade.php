@@ -336,11 +336,10 @@
                                     <tbi-calculator v-if="showTbiCalculator" :final-price="final_price.toFixed(2)"
                                         :selected-month="{{ $leasing_payment['leasing_scheme'] ?? 12 }}"
                                         :is-form="false" :tbi-class="''" />
-                                    <h3>Коментар към поръчката</h3>
-                                    <div class="form-group">
-                                        <textarea name="text" id="comment" autocomplete="off">{{ old('text') }}</textarea>
-                                        <label for="comment">Вашият Коментар</label>
                                     </div>
+                                    <div class="form-group">
+                                    <h3>Коментар към поръчката</h3>
+                                    <textarea name="text" id="comment" autocomplete="off">{{ old('text') }}</textarea>
                                 </div>
                             </div>
 
