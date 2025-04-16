@@ -40,16 +40,14 @@ class SuppressKlaviyoProfiles extends Command
      */
     public function handle()
     {
-        $now = Carbon::now();
-        $aprilFirst2024 = Carbon::create(2024, 4, 1);
-
-        $newsletters = Newsletter::where('date', '<', $aprilFirst2024)
-            ->orWhere('date', '>', $now)
-            ->get();
-
-        dd($newsletters->count());
-        $klaviyoService = new KlaviyoService();
-
-        $klaviyoService->suppressProfile('apavlov@weband.bg');
+//        $now = Carbon::now();
+//        $aprilFirst2024 = Carbon::create(2024, 4, 1);
+//
+//        $newsletters = Newsletter::whereNull('date')->get();
+//
+//        dd($newsletters->count());
+//        $klaviyoService = new KlaviyoService();
+//
+//        $klaviyoService->suppressProfile('apavlov@weband.bg');
     }
 }
