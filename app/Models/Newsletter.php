@@ -12,4 +12,8 @@ class Newsletter extends Model
     protected $table = 'newsletter';
 
     public $timestamps = false;
+
+    protected $casts = [
+        'date' => 'datetime',
+    ];
 }
