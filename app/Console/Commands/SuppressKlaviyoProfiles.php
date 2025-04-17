@@ -40,12 +40,12 @@ class SuppressKlaviyoProfiles extends Command
      */
     public function handle()
     {
-        $newsletters = Newsletter::where('active', 0)->get();
-
-        foreach ($newsletters as $newsletter) {
-            $klaviyoService = new KlaviyoService();
-            $klaviyoService->suppressProfile($newsletter->email);
-        }
+//        $newsletters = Newsletter::where('active', 0)->get();
+//
+//        foreach ($newsletters as $newsletter) {
+//            $klaviyoService = new KlaviyoService();
+//            $klaviyoService->suppressProfile($newsletter->email);
+//        }
 
     }
 }
