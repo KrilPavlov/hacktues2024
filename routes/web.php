@@ -173,6 +173,9 @@ Route::get('pages/{url}', [AdminHiddenPageController::class, 'show'])->name('pag
 Route::get('/profil-b2b', function () {
     return view('auth.profile-b2b');
 })->name('profile-b2b');
+Route::get('/login-b2b', function () {
+    return view('auth.login-b2b');
+})->name('login-b2b');
 
 Route::get('/lyubimi-b2b', [FavoriteControllerb2b::class, 'index'])->name('favorite-b2b');
 
