@@ -6,9 +6,6 @@
         <div class="container">
             <div class="social-m d-flex align-items-center">
                 @if(isB2b())
-                @if(Auth::user()->email == 'info@weband.bg')
-                <div id="google_translate_element" class="translate-wrapper"></div>
-                @endif
                 @if(!Auth::user()->currency)
                 <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('currency-form').submit();" style="color:#fff!important;">EUR/BGN</a>
                 <form action="{{ route('change-currency') }}" method="POST" id="currency-form" style="display: none;">
@@ -234,7 +231,9 @@
             </div>
         </div>
     </div>
-
+    @if(Auth::check() && Auth::user()->email == 'info@weband.bg')
+        <div id="google_translate_element" class="translate-wrapper"></div>
+    @endif
     <nav>
         <div class="container">
             @foreach($types as $type)
