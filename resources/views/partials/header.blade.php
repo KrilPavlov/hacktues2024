@@ -526,24 +526,12 @@
 </header>
 
 <style>
-.goog-logo-link, .goog-te-gadget span {
-    display: none !important;
-}
-
-/* Стил за падащото меню */
-.goog-te-combo {
-    background-color: #f0f0f0;
+.custom-translate select {
+    padding: 6px 12px;
+    font-size: 16px;
+    border-radius: 6px;
     border: 1px solid #ccc;
-    font-size: 14px;
-    padding: 6px 10px;
-    border-radius: 8px;
+    background-color: #fff;
     color: #333;
-}
-
-/* Центрира елемента */
-.translate-wrapper {
-    display: flex;
-    justify-content: flex-end;
-    margin: 20px;
 }
 </style>
