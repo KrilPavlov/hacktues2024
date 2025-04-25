@@ -526,10 +526,10 @@
     @if(Auth::user()->email == 'info@weband.bg')
     <script type="text/javascript">
         console.log('in the function')
-        console.log('googleTranslateElementInit() беше извикана ✅');
+        console.log('Test за info@weband.bg');
         function googleTranslateElementInit() {
+            console.log('googleTranslateElementInit() беше извикана ✅');
             new google.translate.TranslateElement({
-                console.log('Test за info@weband.bg');
                 pageLanguage: 'bg',
                 includedLanguages: 'en,el,ro,sr,mk,bg',
                 layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
