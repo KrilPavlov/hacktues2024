@@ -500,6 +500,9 @@
                             </i>Изход</a>
                     </div>
                 </div>
+                @if(Auth::user()->email == 'info@weband.bg')
+                <div id="google_translate_element"></div>
+                @endif
                 @endauth
             </div>
         </div>
