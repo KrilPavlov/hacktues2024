@@ -524,14 +524,3 @@
         <search class="d-flex d-lg-none" search="{{ $search }}" currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}"></search>
     </div>
 </header>
-
-<style>
-.custom-translate select {
-    padding: 6px 12px;
-    font-size: 16px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    background-color: #fff;
-    color: #333;
-}
-</style>
