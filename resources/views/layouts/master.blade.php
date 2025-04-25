@@ -524,30 +524,31 @@
         
     @if (isB2b())
     @if(Auth::user()->email == 'info@weband.bg')
-    <script type="text/javascript">
+    <script>
+        function waitForTranslateDropdown(callback) {
+            const interval = setInterval(() => {
+                const googleSelect = document.querySelector('.goog-te-combo');
+                if (googleSelect) {
+                    clearInterval(interval);
+                    callback(googleSelect);
+                }
+            }, 100);
+        }
 
-    function waitForTranslateDropdown(callback) {
-        const interval = setInterval(() => {
-            const googleSelect = document.querySelector('.goog-te-combo');
-            if (googleSelect) {
-                clearInterval(interval);
-                callback(googleSelect);
-            }
-        }, 100);
-    }
+        document.addEventListener('DOMContentLoaded', function () {
+            const customSelect = document.getElementById('languageSwitcher');
 
-    document.addEventListener('DOMContentLoaded', function () {
-        const customSelect = document.getElementById('languageSwitcher');
-        customSelect.addEventListener('change', function () {
-            const lang = this.value;
-            if (!lang) return;
+            customSelect.addEventListener('change', function () {
+                const lang = this.value;
+                if (!lang) return;
 
-            waitForTranslateDropdown(function (googleSelect) {
-                googleSelect.value = lang;
-                googleSelect.dispatchEvent(new Event('change'));
+                waitForTranslateDropdown(function (googleSelect) {
+                    googleSelect.value = lang;
+                    googleSelect.dispatchEvent(new Event('change'));
+                });
             });
         });
-    });
+
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
                 pageLanguage: 'bg',
@@ -556,7 +557,7 @@
             }, 'google_translate_element');
         }
     </script>
-    
+
     <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
     
