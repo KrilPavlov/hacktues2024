@@ -6,6 +6,9 @@
         <div class="container">
             <div class="social-m d-flex align-items-center">
                 @if(isB2b())
+                @if(Auth::user()->email == 'info@weband.bg')
+                <div id="google_translate_element"></div>
+                @endif
                 @if(!Auth::user()->currency)
                 <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('currency-form').submit();" style="color:#fff!important;">EUR/BGN</a>
                 <form action="{{ route('change-currency') }}" method="POST" id="currency-form" style="display: none;">
@@ -500,9 +503,7 @@
                             </i>Изход</a>
                     </div>
                 </div>
-                @if(Auth::user()->email == 'info@weband.bg')
-                <div id="google_translate_element"></div>
-                @endif
+                
                 @endauth
             </div>
         </div>
