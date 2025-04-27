@@ -69,6 +69,7 @@
                 background-color: var(--dark-primary) !important;
                 translate: 0 1px;
             }
+
             &:focus-visible {
                 box-shadow: 0 0 0.25rem var(--focus-color);
             }
@@ -107,20 +108,39 @@
         section:last-of-type {
             margin-bottom: 80px;
         }
-        .form-control:focus{
+
+        .form-control:focus {
             box-shadow: 0 0 0 .25rem var(--focus-color);
             border-color: var(--primary);
         }
+
         @media screen and (max-width: 992px) {
             .hero-img {
                 mask-image: linear-gradient(to bottom, black 50%, transparent);
                 margin-bottom: -50px;
             }
         }
+        #toast {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
     </style>
 </head>
 
 <body>
+    @if(Session::has('success'))
+        <div id="toast" class="toast fade align-items-center text-bg-success border-0" role="alert"
+            data-bs-animation="true" data-bs-autohide="true" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    {{Session::get('success')}}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    @endif
     <div class="container-fluid">
         <div class="row flex-wrap-reverse">
             <div class="col-12 col-lg-5 offset-lg-1 d-flex flex-column justify-content-center">
@@ -134,6 +154,13 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous">
+    </script>
+    <script>
+        const toast = document.getElementById('toast');
+        if (toast) {
+            const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toast)
+            toastBootstrap.show()
+        }
     </script>
 </body>
 
