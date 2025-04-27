@@ -126,15 +126,42 @@
             right: 20px;
         }
     </style>
+    <style>
+        .hero-img,
+        .b2b-logo,
+        section {
+            opacity: 0;
+            translate: -25px 0;
+            animation: fadeIn 550ms ease-out forwards;
+        }
+
+        .hero-img {
+            translate: 25px 0;
+        }
+        @media screen and (max-width: 992px) {
+            .hero-img {
+                translate: 0;
+            }
+            .b2b-logo, section {
+                translate: 0 25px;
+            }
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                translate: 0 0;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    @if(Session::has('success'))
+    @if (Session::has('success'))
         <div id="toast" class="toast fade align-items-center text-bg-success border-0" role="alert"
             data-bs-animation="true" data-bs-autohide="true" aria-live="assertive" aria-atomic="true">
             <div class="d-flex">
                 <div class="toast-body">
-                    {{Session::get('success')}}
+                    {{ Session::get('success') }}
                 </div>
                 <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
                     aria-label="Close"></button>

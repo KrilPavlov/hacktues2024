@@ -1,14 +1,14 @@
 @extends('layouts.paolo')
 @section('content')
     <div class="sigin b2b">
-        <hgroup class="text-center">
-            <h1>СЪЗДАЙ ПЕРСОНАЛЕН АКАУНТ</h1>
-            <p class="text--info">
-                Въведените данни ще бъдат запазени във Вашия акаунт, за да улеснят
-                бъдещите Ви покупки в нашия сайт.
-            </p>
-        </hgroup>
         <section>
+            <hgroup class="text-center">
+                <h1>СЪЗДАЙ ПЕРСОНАЛЕН АКАУНТ</h1>
+                <p class="text--info">
+                    Въведените данни ще бъдат запазени във Вашия акаунт, за да улеснят
+                    бъдещите Ви покупки в нашия сайт.
+                </p>
+            </hgroup>
             <form action="{{ route('b2b.register') }}" method="POST" class="form-floating">
                 @csrf
                 @include('partials.input', [
