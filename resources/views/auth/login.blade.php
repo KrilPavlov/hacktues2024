@@ -81,7 +81,7 @@
 						<img src="{{asset('assets/media/logos/paolo-logo.webp')}}" alt="paolo-car-accessories-logo">
 					</div>
 					<h2 class="b2b-banner-heading">СТАНИ ЧАСТ ОТ НАШАТА ТЪРГОВСКА МРЕЖА</h2>
-					<a class="b2b-banner-btn" href="{{route('login-b2b')}}">ВХОД B2B</a>
+					<a class="b2b-banner-btn" href="{{route('b2b.login')}}">ВХОД B2B</a>
 				</div>
 			</span>
 		</section>
