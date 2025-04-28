@@ -173,10 +173,24 @@
         .tbi-continue-btn{
             position: absolute;
             color: white;
-            bottom: 5%;
+            bottom: 120px;
             right: 5%;
             margin: 10px;
             background-color: #ff6600;
+        }
+        @media screen and (max-width: 678px) {
+            .tbi-action-container {
+                position: absolute;
+                inset: auto 0 0;
+                background-color: white;
+                height: 120px;
+                mask-image: linear-gradient(to top, black 80%, transparent);
+            }
+            .tbi-continue-btn{
+                bottom: 50%;
+                translate: 0 50%;
+            }
+
         }
         .button--tbi{
             background-color: #0d0d0d;
