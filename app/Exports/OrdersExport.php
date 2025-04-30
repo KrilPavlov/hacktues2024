@@ -21,13 +21,18 @@ class OrdersExport implements FromCollection, WithHeadings, WithChunkReading
             ->groupBy(fn($user) => $user->email)
             ->map(function ($group, $email) {
                 $first = $group->first();
-                $total = $group->sum(fn($user) => $user->relatedOrder->amount);
+                //$ordersCount = $group->count();
+                $total = $group->sum(function ($user) {
+                    return $user->relatedOrder
+                        ? $user->relatedOrder->amount
+                        : 0;
+                });
 
                 return [
                     'name'         => "{$first->name} {$first->surname}",
                     'email'        => $email,
                     'phone'        => $first->phone,
-                    'total_amount' => number_format($total, 2),
+                    'total_amount' => number_format($total, 2)
                 ];
             })
             ->values();
