@@ -2,12 +2,10 @@
 
 namespace App\Exports;
 
-use App\Models\Order;
-use App\Models\OrderUser;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
-use Illuminate\Support\Collection;
+use App\Models\User;
 
 class OrdersExport implements FromCollection, WithHeadings, WithChunkReading
 {
@@ -16,26 +14,23 @@ class OrdersExport implements FromCollection, WithHeadings, WithChunkReading
     */
     public function collection()
     {
-        return OrderUser::with('relatedOrder')
-            ->get()
-            ->groupBy(fn($user) => $user->email)
-            ->map(function ($group, $email) {
-                $first = $group->first();
-                //$ordersCount = $group->count();
-                $total = $group->sum(function ($user) {
-                    return $user->relatedOrder
-                        ? $user->relatedOrder->amount
-                        : 0;
-                });
+        // eager-load orders to avoid N+1
+        $users = User::whereHas('orders')->get();
 
-                return [
-                    'name'         => "{$first->name} {$first->surname}",
-                    'email'        => $email,
-                    'phone'        => $first->phone,
-                    'total_amount' => number_format($total, 2)
-                ];
-            })
-            ->values();
+        $rows = [];
+
+        foreach ($users as $user) {
+            $total = $user->orders->sum('amount');
+
+            $rows[] = [
+                'name'         => "{$user->name} {$user->surname}",
+                'email'        => $user->email,
+                'phone'        => $user->phone,
+                'total_amount' => number_format($total, 2),
+            ];
+        }
+
+        return collect($rows);
     }
 
     public function headings(): array

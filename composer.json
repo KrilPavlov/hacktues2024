@@ -20,7 +20,8 @@
         "maatwebsite/excel": "^3.0.1",
         "michaloravec/laravel-paginateroute": "^1.0",
         "spatie/laravel-sitemap": "^5.9",
-        "yajra/laravel-datatables-oracle": "~9.0"
+        "yajra/laravel-datatables-oracle": "~9.0",
+        "ext-http": "*"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.6",
