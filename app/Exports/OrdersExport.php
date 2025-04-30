@@ -16,20 +16,21 @@ class OrdersExport implements FromCollection, WithHeadings, WithChunkReading
     */
     public function collection()
     {
-        return OrderUser::select('orders_users.email', 'orders_users.name', 'orders_users.surname', 'orders_users.phone')
-            ->selectRaw('SUM(orders.amount) as total_amount')
-            ->join('orders', 'orders.id', '=', 'orders_users.order')
-            ->groupBy('orders_users.email', 'orders_users.name', 'orders_users.surname', 'orders_users.phone')
-            ->orderBy('orders_users.email')
+        return OrderUser::with('relatedOrder')
             ->get()
-            ->map(function ($user) {
+            ->groupBy(fn($user) => $user->email)
+            ->map(function ($group, $email) {
+                $first = $group->first();
+                $total = $group->sum(fn($user) => $user->relatedOrder->amount);
+
                 return [
-                    'name' => $user->name . ' ' . $user->surname,
-                    'email' => $user->email,
-                    'phone' => $user->phone,
-                    'total_amount' => number_format($user->total_amount, 2)
+                    'name'         => "{$first->name} {$first->surname}",
+                    'email'        => $email,
+                    'phone'        => $first->phone,
+                    'total_amount' => number_format($total, 2),
                 ];
-            });
+            })
+            ->values();
     }
 
     public function headings(): array

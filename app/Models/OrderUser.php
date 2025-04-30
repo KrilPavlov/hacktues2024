@@ -12,6 +12,10 @@ class OrderUser extends Model
     protected $table = 'orders_users';
     public $timestamps = false;
 
+    public function relatedOrder()
+    {
+        return $this->belongsTo(Order::class, 'order');
+    }
 
     // Helper functions
     public function getFullName()
