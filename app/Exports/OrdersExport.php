@@ -38,7 +38,7 @@ class OrdersExport implements FromCollection, WithHeadings, WithChunkReading
             'Name',
             'Email',
             'Phone',
-            'Total Order Value'
+            'Total Orders Value'
         ];
     }
 
