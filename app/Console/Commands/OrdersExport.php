@@ -3,7 +3,6 @@
 namespace App\Console\Commands;
 
 use App\Exports\OrdersExport as OrdersExportCommand;
-use App\Models\User;
 use Illuminate\Console\Command;
 use Maatwebsite\Excel\Facades\Excel;
 use Carbon\Carbon;
@@ -41,8 +40,6 @@ class OrdersExport extends Command
      */
     public function handle()
     {
-//        $user = User::find(5);
-//        dd($user->orders->count());
         $filename = 'orders_export_' . Carbon::now()->format('Y_m_d_His') . '.csv';
 
         Excel::store(new OrdersExportCommand(), $filename, 'public');
