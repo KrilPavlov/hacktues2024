@@ -521,22 +521,76 @@
         </script>
     @endif
         --}}
+        
     @if (isB2b())
-        <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
-        </script>
+    @if(Auth::user()->email == 'info@weband.bg')
+    {{-- JS за Google Translate --}}
+    <script type="text/javascript">
+        // Зарежда Google Translate елемента
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'bg',
+                includedLanguages: 'en,el,ro,sr,mk,bg',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
 
-        <script type="text/javascript">
-            function googleTranslateElementInit() {
-                new google.translate.TranslateElement({
-                        pageLanguage: 'bg',
-                        includedLanguages: 'en,el,ro,sr,mk,bg',
-                        autoDisplay: false,
-                        gaTrack: true,
-                        gaId: 'UA-23386526-23'
-                    },
-                    'google_translate_element')
-            }
-        </script>
+        // Изчаква Google да създаде своя <select>
+        function waitForTranslateDropdown(callback) {
+            const interval = setInterval(() => {
+                const googleSelect = document.querySelector('.goog-te-combo');
+                if (googleSelect) {
+                    clearInterval(interval);
+                    callback(googleSelect);
+                }
+            }, 100);
+        }
+
+        // След като DOM е зареден
+        document.addEventListener('DOMContentLoaded', function () {
+            const customSelect = document.getElementById('languageSwitcher');
+
+            customSelect.addEventListener('change', function () {
+                const lang = this.value;
+                if (!lang) return;
+
+                waitForTranslateDropdown(function (googleSelect) {
+                    googleSelect.value = lang;
+
+                    // ВАЖНО: Задействане на промяната
+                    googleSelect.dispatchEvent(new Event('change'));
+                    if (typeof googleSelect.onchange === 'function') {
+                        googleSelect.onchange();
+                    }
+
+                    console.log(`Езикът е сменен на: ${lang}`);
+                });
+            });
+        });
+    </script>
+
+    {{-- Зарежда Google Translate скрипта --}}
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    
+    @else
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+    </script>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                    pageLanguage: 'bg',
+                    includedLanguages: 'en,el,ro,sr,mk,bg',
+                    autoDisplay: false,
+                    gaTrack: true,
+                    gaId: 'UA-23386526-23'
+                },
+                'google_translate_element')
+        }
+    </script>        
+    @endif
     @endif
         {{-- Google Tag Manager (noscript) --}}
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none; :hidden"></iframe></noscript>

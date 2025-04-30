@@ -2,7 +2,7 @@
     <div id="tbi_box" :class="tbiClass">
         <div class="modal-content">
             <div id="tbi_body" class="modal-body">
-                <div class="tbi_PopUp_Detailed_v1" :style="addToCartLink && 'height: 75dvh'">
+                <div class="tbi_PopUp_Detailed_v1" :style="addToCartLink">
                     <div class="tbi_Mask">
                         <div v-if="addToCartLink">
                             <button
@@ -12,13 +12,15 @@
                             >
                             &#x00D7;
                             </button>
-                            <button
-                                type="button"
-                                class="btn tbi-continue-btn"
-                                @click="triggerAddToCart"
-                            >
-                                Продължи
-                            </button>
+                            <div class="tbi-action-container">
+                                <button
+                                    type="button"
+                                    class="btn tbi-continue-btn"
+                                    @click="triggerAddToCart"
+                                >
+                                    Продължи
+                                </button>
+                            </div>
                         </div>
                         <iframe
                             id="tbiFrame"
@@ -120,3 +122,13 @@ export default {
     mounted() {},
 };
 </script>
+
+<style>
+#tbi_box .modal-content {
+    max-width: 780px;
+}
+.tbi_PopUp_Detailed_v1 {
+    height: 100vh;
+    height: 100svh;
+}
+</style>

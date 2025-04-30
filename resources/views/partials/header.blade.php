@@ -231,7 +231,24 @@
             </div>
         </div>
     </div>
+    @if(Auth::check() && Auth::user()->email == 'info@weband.bg')
+    <div class="custom-translate">
+        <select id="languageSwitcher">
+            <option value="">Избери език</option>
+            <option value="bg">Български</option>
+            <option value="en">English</option>
+            <option value="el">Ελληνικά</option>
+            <option value="ro">Română</option>
+            <option value="sr">Српски</option>
+            <option value="mk">Македонски</option>
+        </select>
+    </div>
+    <div id="google_translate_element" style="display: none;"></div>
 
+    
+    <!-- Google Translate контейнер (може да се скрие) -->
+    <div id="google_translate_element" style="display: none;"></div>
+    @endif
     <nav>
         <div class="container">
             @foreach($types as $type)
@@ -500,6 +517,7 @@
                             </i>Изход</a>
                     </div>
                 </div>
+                
                 @endauth
             </div>
         </div>
