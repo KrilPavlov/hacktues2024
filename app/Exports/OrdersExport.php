@@ -14,7 +14,6 @@ class OrdersExport implements FromCollection, WithHeadings, WithChunkReading
     */
     public function collection()
     {
-        // eager-load orders to avoid N+1
         $users = User::whereHas('orders')->get();
 
         $rows = [];
