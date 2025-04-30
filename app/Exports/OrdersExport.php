@@ -22,7 +22,7 @@ class OrdersExport implements FromCollection, WithHeadings, WithChunkReading
                 DB::raw("CONCAT(orders_users.name, ' ', orders_users.surname) as name"),
                 'orders_users.email',
                 'orders_users.phone',
-                DB::raw('SUM(orders.amount) as total_amount')
+                DB::raw('ROUND(SUM(orders.amount), 2) as total_amount')
             )
             ->groupBy('orders_users.email', 'orders_users.name', 'orders_users.phone')
             ->get();
