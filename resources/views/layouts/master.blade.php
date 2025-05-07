@@ -29,7 +29,7 @@
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-803551334"></script>
     <script>
-            (function(w, d, s, l, i) {
+        (function(w, d, s, l, i) {
 
             w[l] = w[l] || [];
 
@@ -87,34 +87,34 @@
     </script> --}}
 
 
-    @if(! isB2b())
-    <!-- Meta Pixel Code -->
-    <script>
-        ! function(f, b, e, v, n, t, s) {
-            if (f.fbq) return;
-            n = f.fbq = function() {
-                n.callMethod ?
-                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-            };
-            if (!f._fbq) f._fbq = n;
-            n.push = n;
-            n.loaded = !0;
-            n.version = '2.0';
-            n.queue = [];
-            t = b.createElement(e);
-            t.async = !0;
-            t.src = v;
-            s = b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t, s)
-        }(window, document, 'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '872783643158228');
-        fbq('track', 'PageView');
-    </script>
+    @if (!isB2b())
+        <!-- Meta Pixel Code -->
+        <script>
+            ! function(f, b, e, v, n, t, s) {
+                if (f.fbq) return;
+                n = f.fbq = function() {
+                    n.callMethod ?
+                        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                };
+                if (!f._fbq) f._fbq = n;
+                n.push = n;
+                n.loaded = !0;
+                n.version = '2.0';
+                n.queue = [];
+                t = b.createElement(e);
+                t.async = !0;
+                t.src = v;
+                s = b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t, s)
+            }(window, document, 'script',
+                'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '872783643158228');
+            fbq('track', 'PageView');
+        </script>
 
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=872783643158228&ev=PageView&noscript=1" /></noscript>
-    <!-- End Meta Pixel Code -->
+        <noscript><img height="1" width="1" style="display:none"
+                src="https://www.facebook.com/tr?id=872783643158228&ev=PageView&noscript=1" /></noscript>
+        <!-- End Meta Pixel Code -->
     @endif
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -146,7 +146,7 @@
     <meta name="twitter:image:alt" content="@yield('title', $title)" />
     <meta name="twitter:image" content="@yield('og_image', asset('Images/Others/social.jpg'))" />
     <meta property="fb:app_id" content="{{ config('website.fb_app_id') }}" />
-	<meta property="og:type" content="website" />
+    <meta property="og:type" content="website" />
     <meta property="og:locale" content="bg_BG" />
     <meta property="og:title" content="@yield('title', $title)" />
     <meta property="og:description" content="@yield('description', config('website.description'))" />
@@ -165,7 +165,8 @@
     <link rel="SHORTCUT ICON" href="{{ asset('Images/Icons/favicon.ico') }}" />
 
     <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
+        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
     <!-- Slick -->
     <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css" />
     <!-- FancyBox -->
@@ -173,7 +174,7 @@
         integrity="sha512-nNlU0WK2QfKsuEmdcTwkeh+lhGs6uyOxuUs+n+0oXSYDok5qy0EI0lt01ZynHq6+p/tbgpZ7P+yUb+r71wqdXg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <link rel="preload" as="style" onload="this.rel='stylesheet'"  href="{{ asset('css/sweetalert.css') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
     <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.7') }}">
     <!-- Footer css -->
@@ -203,9 +204,11 @@
             opacity: 1;
             transition: opacity 150ms ease-in-out;
         }
-        body.page-load{
+
+        body.page-load {
             opacity: 0;
         }
+
         .alert-message {
             position: fixed;
             z-index: 9999;
@@ -307,14 +310,16 @@
         }
     </style>
 
-{{--    START: Black friday styles--}}
+    {{--    START: Black friday styles --}}
     <style>
         .black-friday-offer {
             position: relative;
-            &:has(.promotion)::before{
+
+            &:has(.promotion)::before {
                 top: 25px;
             }
-            &::before{
+
+            &::before {
                 content: "";
                 position: absolute;
                 inset: 205px auto auto 5px;
@@ -329,12 +334,13 @@
                 aspect-ratio: 1;
             }
         }
+
         .lside.black-friday-offer::before {
             inset: 20px auto 20px auto;
             right: 20px;
         }
     </style>
-{{--    END: Black friday styles--}}
+    {{--    END: Black friday styles --}}
 
     @if (isB2b())
         <script>
@@ -425,7 +431,9 @@
             </svg>
             <h3>Преведете страницата</h3>
         </div>
-        <div id="google_translate_element"></div>
+        @if (Auth::check() && Auth::user()->email != 'info@weband.bg')
+            <div id="google_translate_element"></div>
+        @endif
     </div>
 
     @include('partials.footer')
@@ -435,7 +443,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
         integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous">
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.min.js" integrity="sha384-w1Q4orYjBQndcko6MimVbzY0tgp4pWB4lZ7lr30WKz0vr/aWKhXdBNmNb5D92v7s" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.min.js"
+        integrity="sha384-w1Q4orYjBQndcko6MimVbzY0tgp4pWB4lZ7lr30WKz0vr/aWKhXdBNmNb5D92v7s" crossorigin="anonymous">
+    </script>
 
     <!-- FancyBox -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"
@@ -521,79 +531,78 @@
         </script>
     @endif
         --}}
-        
+
     @if (isB2b())
-    @if(Auth::user()->email == 'info@weband.bg')
-    {{-- JS за Google Translate --}}
-    <script type="text/javascript">
-        // Зарежда Google Translate елемента
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'bg',
-                includedLanguages: 'en,el,ro,sr,mk,bg',
-                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
-
-        // Изчаква Google да създаде своя <select>
-        function waitForTranslateDropdown(callback) {
-            const interval = setInterval(() => {
-                const googleSelect = document.querySelector('.goog-te-combo');
-                if (googleSelect) {
-                    clearInterval(interval);
-                    callback(googleSelect);
+        @if (Auth::user()->email == 'info@weband.bg')
+            {{-- JS за Google Translate --}}
+            <script type="text/javascript">
+                // Зарежда Google Translate елемента
+                function googleTranslateElementInit() {
+                    new google.translate.TranslateElement({
+                        pageLanguage: 'bg',
+                        includedLanguages: 'en,el,ro,sr,mk,bg',
+                        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                        autoDisplay: false
+                    }, 'google_translate_element');
                 }
-            }, 100);
-        }
 
-        // След като DOM е зареден
-        document.addEventListener('DOMContentLoaded', function () {
-            const customSelect = document.getElementById('languageSwitcher');
+                // Изчаква Google да създаде своя <select>
+                function waitForTranslateDropdown(callback) {
+                    const interval = setInterval(() => {
+                        const googleSelect = document.querySelector('.goog-te-combo');
+                        if (googleSelect) {
+                            clearInterval(interval);
+                            callback(googleSelect);
+                        }
+                    }, 100);
+                }
 
-            customSelect.addEventListener('change', function () {
-                const lang = this.value;
-                if (!lang) return;
+                // След като DOM е зареден
+                document.addEventListener('DOMContentLoaded', function() {
+                    const customSelect = document.getElementById('languageSwitcher');
 
-                waitForTranslateDropdown(function (googleSelect) {
-                    googleSelect.value = lang;
+                    customSelect.addEventListener('change', function() {
+                        const lang = this.value;
+                        if (!lang) return;
 
-                    // ВАЖНО: Задействане на промяната
-                    googleSelect.dispatchEvent(new Event('change'));
-                    if (typeof googleSelect.onchange === 'function') {
-                        googleSelect.onchange();
-                    }
+                        waitForTranslateDropdown(function(googleSelect) {
+                            googleSelect.value = lang;
 
-                    console.log(`Езикът е сменен на: ${lang}`);
+                            // ВАЖНО: Задействане на промяната
+                            googleSelect.dispatchEvent(new Event('change'));
+                            if (typeof googleSelect.onchange === 'function') {
+                                googleSelect.onchange();
+                            }
+
+                            console.log(`Езикът е сменен на: ${lang}`);
+                        });
+                    });
                 });
-            });
-        });
-    </script>
+            </script>
 
-    {{-- Зарежда Google Translate скрипта --}}
-    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+            {{-- Зарежда Google Translate скрипта --}}
+            <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+        @else
+            <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+            </script>
 
-    
-    @else
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
-    </script>
-
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                    pageLanguage: 'bg',
-                    includedLanguages: 'en,el,ro,sr,mk,bg',
-                    autoDisplay: false,
-                    gaTrack: true,
-                    gaId: 'UA-23386526-23'
-                },
-                'google_translate_element')
-        }
-    </script>        
+            <script type="text/javascript">
+                function googleTranslateElementInit() {
+                    new google.translate.TranslateElement({
+                            pageLanguage: 'bg',
+                            includedLanguages: 'en,el,ro,sr,mk,bg',
+                            autoDisplay: false,
+                            gaTrack: true,
+                            gaId: 'UA-23386526-23'
+                        },
+                        'google_translate_element')
+                }
+            </script>
+        @endif
     @endif
-    @endif
-        {{-- Google Tag Manager (noscript) --}}
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none; :hidden"></iframe></noscript>
+    {{-- Google Tag Manager (noscript) --}}
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0"
+            style="display:none; :hidden"></iframe></noscript>
     {{-- End of google tag manager (noscript) --}}
 
 </body>

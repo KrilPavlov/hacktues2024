@@ -244,10 +244,6 @@
         </select>
     </div>
     <div id="google_translate_element" style="display: none;"></div>
-
-    
-    <!-- Google Translate контейнер (може да се скрие) -->
-    <div id="google_translate_element" style="display: none;"></div>
     @endif
     <nav>
         <div class="container">
