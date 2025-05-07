@@ -232,7 +232,7 @@
         </div>
     </div>
     @if(Auth::check() && Auth::user()->email == 'info@weband.bg')
-    <div class="custom-translate">
+    {{-- <div class="custom-translate">
         <select id="languageSwitcher">
             <option value="">Избери език</option>
             <option value="bg">Български</option>
@@ -242,7 +242,7 @@
             <option value="sr">Српски</option>
             <option value="mk">Македонски</option>
         </select>
-    </div>
+    </div> --}}
     <div id="google_translate_element"></div>
     @endif
     <nav>
