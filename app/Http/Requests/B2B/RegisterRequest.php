@@ -7,7 +7,6 @@ use Illuminate\Validation\Rule;
 
 class RegisterRequest extends FormRequest
 {
-    protected $errorBag = 'b2b';
 
     /**
      * Determine if the user is authorized to make this request.
