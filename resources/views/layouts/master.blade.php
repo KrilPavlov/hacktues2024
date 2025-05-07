@@ -537,47 +537,33 @@
             <script type="text/javascript">
                 function googleTranslateElementInit() {
                     new google.translate.TranslateElement({
-                        pageLanguage: 'bg',
-                        includedLanguages: 'en,el,ro,sr,mk,bg',
-                        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-                        autoDisplay: false
+                        pageLanguage: 'bg', // език по подразбиране
+                        includedLanguages: 'en,bg,fr,de,ru', // езиците, които искаш да поддържаш
+                        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
                     }, 'google_translate_element');
                 }
+            </script>
 
-                function waitForTranslateDropdown(callback) {
-                    const interval = setInterval(() => {
-                        const googleSelect = document.querySelector('.goog-te-combo');
-                        if (googleSelect) {
-                            clearInterval(interval);
-                            callback(googleSelect);
+            <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+            </script>
+            <script>
+                document.getElementById('languageSwitcher').addEventListener('change', function() {
+                    var lang = this.value;
+                    if (!lang) return;
+
+                    var gtFrame = document.querySelector('iframe.goog-te-menu-frame');
+                    if (!gtFrame) return alert("Google Translate още не е зареден");
+
+                    var innerDoc = gtFrame.contentDocument || gtFrame.contentWindow.document;
+                    var langElements = innerDoc.querySelectorAll('.goog-te-menu2-item span.text');
+
+                    langElements.forEach(function(el) {
+                        if (el.innerText.toLowerCase().includes(lang.toLowerCase())) {
+                            el.click();
                         }
-                    }, 100);
-                }
-
-                document.addEventListener('DOMContentLoaded', function() {
-                    const customSelect = document.getElementById('languageSwitcher');
-                    console.log(customSelect)
-                    waitForTranslateDropdown(function(googleSelect) {
-                        customSelect.addEventListener('change', function() {
-                            console.log(this.value)
-                            const lang = this.value;
-                            if (!lang) return;
-
-                            googleSelect.value = lang;
-
-                            // Това задейства Google Translate да преведе цялата страница
-                            googleSelect.dispatchEvent(new Event('change'));
-
-                            if (typeof googleSelect.onchange === 'function') {
-                                googleSelect.onchange();
-                            }
-
-                            console.log('Смяна на език:', lang);
-                        });
                     });
                 });
             </script>
-            <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
         @else
             <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
             </script>
