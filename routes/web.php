@@ -48,8 +48,6 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\B2B\LoginController as B2bLoginController;
-use App\Http\Controllers\B2B\RegisterController as B2bRegisterController;
 use App\Http\Controllers\B2B\ProfileController as B2bProfileController;
 use App\Http\Controllers\B2B\PriceController as B2bPriceController;
 
@@ -180,15 +178,9 @@ Route::get('/obshti-usloviya-b2b', function () {
     return view('infoPages.terms-b2b');
 })->name('terms-b2b');
 
+
 Route::get('/documenti', [DocumentController::class, 'index'])->name('documenti');
-Route::middleware('guest')->get('/b2b/login', function () {
-    return view('auth.b2b.login');
-})->name('b2b.login');
-Route::get('/b2b/register', function () {
-    return view('auth.b2b.register');
-})->name('b2b.register');
-Route::post('/b2b/login', [B2bLoginController::class, 'login'])->name('b2b.login');
-Route::post('/b2b/register', [B2bRegisterController::class, 'register'])->name('b2b.register');
+require __DIR__ . '/b2b-auth.php';
 Route::get('/za-turgovci', [B2bProfileController::class, 'profile'])->name('b2b.profile');
 
 Route::post('/b2b/prices-cookie', [B2bPriceController::class, 'setPricesCookie'])->name('b2b.set-prices-cookie');
