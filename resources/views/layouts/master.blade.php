@@ -540,7 +540,6 @@
 
             customSelect.addEventListener('change', function () {
                 const lang = this.value;
-                console.log(lang)
                 if (!lang) return;
 
                 waitForTranslateDropdown(function (googleSelect) {
