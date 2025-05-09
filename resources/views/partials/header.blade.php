@@ -7,7 +7,7 @@
             <div class="social-m d-flex align-items-center">
                 @if(isB2b())
                 @if(Auth::user()->email == 'info@weband.bg')
-                <div id="google_translate_element" class="translate-wrapper"></div>
+                <div id="google_translate_element"></div>
                 @endif
                 @if(!Auth::user()->currency)
                 <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('currency-form').submit();" style="color:#fff!important;">EUR/BGN</a>
@@ -512,26 +512,3 @@
         <search class="d-flex d-lg-none" search="{{ $search }}" currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}"></search>
     </div>
 </header>
-
-<style>
-.goog-logo-link, .goog-te-gadget span {
-    display: none !important;
-}
-
-/* Стил за падащото меню */
-.goog-te-combo {
-    background-color: #f0f0f0;
-    border: 1px solid #ccc;
-    font-size: 14px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    color: #333;
-}
-
-/* Центрира елемента */
-.translate-wrapper {
-    display: flex;
-    justify-content: flex-end;
-    margin: 20px;
-}
-</style>
