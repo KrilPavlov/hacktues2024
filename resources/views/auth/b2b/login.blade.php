@@ -8,7 +8,7 @@
         <form action="{{ route('b2b.login') }}" method="POST" class="form needs-validation" novalidate>
             @csrf
             @include('partials.input', [
-                'name' => 'email',
+                'name' => 'mail',
                 'type' => 'email',
                 'placeholder' => 'E-mail',
                 'id' => 'email',
