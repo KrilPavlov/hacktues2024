@@ -525,28 +525,22 @@
     @if (isB2b())
     @if(Auth::user()->email == 'info@weband.bg')
     <script type="text/javascript">
-    document.addEventListener('DOMContentLoaded', function () {
-        document.getElementById('languageSwitcher').addEventListener('change', function () {
-            const lang = this.value;
-            const googleSelect = document.querySelector('.goog-te-combo');
-            if (googleSelect && lang) {
-                googleSelect.value = lang;
-                googleSelect.dispatchEvent(new Event('change'));
-            }
-        });
-    });
+        console.log('in the function')
+        console.log('Test за info@weband.bg');
         function googleTranslateElementInit() {
+            console.log('googleTranslateElementInit() беше извикана ✅');
             new google.translate.TranslateElement({
                 pageLanguage: 'bg',
                 includedLanguages: 'en,el,ro,sr,mk,bg',
-                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false,
+                gaTrack: true,
+                gaId: 'UA-23386526-23'
             }, 'google_translate_element');
         }
     </script>
-    
-    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-    
+     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+        </script>
     @else
     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
     </script>
