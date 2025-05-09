@@ -15,7 +15,7 @@
                 'required' => true,
             ])
             @include('partials.input', [
-                'name' => 'password',
+                'name' => 'pass',
                 'type' => 'password',
                 'placeholder' => 'Парола',
                 'id' => 'password',
