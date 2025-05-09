@@ -524,19 +524,7 @@
         
     @if (isB2b())
     @if(Auth::user()->email == 'info@weband.bg')
-    {{-- JS за Google Translate --}}
-    <script type="text/javascript">
-        // Зарежда Google Translate елемента
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'bg',
-                includedLanguages: 'en,el,ro,sr,mk,bg',
-                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
-
-        // Изчаква Google да създаде своя <select>
+    <script>
         function waitForTranslateDropdown(callback) {
             const interval = setInterval(() => {
                 const googleSelect = document.querySelector('.goog-te-combo');
@@ -547,30 +535,30 @@
             }, 100);
         }
 
-        // След като DOM е зареден
         document.addEventListener('DOMContentLoaded', function () {
             const customSelect = document.getElementById('languageSwitcher');
 
             customSelect.addEventListener('change', function () {
                 const lang = this.value;
+                console.log(lang)
                 if (!lang) return;
 
                 waitForTranslateDropdown(function (googleSelect) {
                     googleSelect.value = lang;
-
-                    // ВАЖНО: Задействане на промяната
                     googleSelect.dispatchEvent(new Event('change'));
-                    if (typeof googleSelect.onchange === 'function') {
-                        googleSelect.onchange();
-                    }
-
-                    console.log(`Езикът е сменен на: ${lang}`);
                 });
             });
         });
+
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'bg',
+                includedLanguages: 'en,el,ro,sr,mk,bg',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
     </script>
 
-    {{-- Зарежда Google Translate скрипта --}}
     <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
     
