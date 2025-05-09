@@ -525,27 +525,14 @@
     @if (isB2b())
     @if(Auth::user()->email == 'info@weband.bg')
     <script type="text/javascript">
-
-    function waitForTranslateDropdown(callback) {
-        const interval = setInterval(() => {
-            const googleSelect = document.querySelector('.goog-te-combo');
-            if (googleSelect) {
-                clearInterval(interval);
-                callback(googleSelect);
-            }
-        }, 100);
-    }
-
     document.addEventListener('DOMContentLoaded', function () {
-        const customSelect = document.getElementById('languageSwitcher');
-        customSelect.addEventListener('change', function () {
+        document.getElementById('languageSwitcher').addEventListener('change', function () {
             const lang = this.value;
-            if (!lang) return;
-
-            waitForTranslateDropdown(function (googleSelect) {
+            const googleSelect = document.querySelector('.goog-te-combo');
+            if (googleSelect && lang) {
                 googleSelect.value = lang;
                 googleSelect.dispatchEvent(new Event('change'));
-            });
+            }
         });
     });
         function googleTranslateElementInit() {
