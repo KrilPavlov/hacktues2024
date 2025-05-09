@@ -521,12 +521,11 @@
         </script>
     @endif
         --}}
-        
+
     @if (isB2b())
     @if(Auth::user()->email == 'info@weband.bg')
     <script type="text/javascript">
         console.log('in the function')
-        console.log('Test за info@weband.bg');
         function googleTranslateElementInit() {
             console.log('googleTranslateElementInit() беше извикана ✅');
             new google.translate.TranslateElement({
@@ -556,7 +555,7 @@
                 },
                 'google_translate_element')
         }
-    </script>        
+    </script>
     @endif
     @endif
         {{-- Google Tag Manager (noscript) --}}
