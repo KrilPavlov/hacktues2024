@@ -243,7 +243,7 @@
             <option value="mk">Македонски</option>
         </select>
     </div>
-    <div id="google_translate_element"></div>
+    <div id="google_translate_element" style="display: none;"></div>
     @endif
     <nav>
         <div class="container">

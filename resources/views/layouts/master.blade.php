@@ -537,8 +537,8 @@
             <script type="text/javascript">
                 function googleTranslateElementInit() {
                     new google.translate.TranslateElement({
-                        pageLanguage: 'bg',
-                        includedLanguages: 'en,bg,fr,de,ru',
+                        pageLanguage: 'bg', // език по подразбиране
+                        includedLanguages: 'en,bg,fr,de,ru', // езиците, които искаш да поддържаш
                         layout: google.translate.TranslateElement.InlineLayout.SIMPLE
                     }, 'google_translate_element');
                 }
@@ -546,26 +546,22 @@
 
             <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
             </script>
-
             <script>
                 document.getElementById('languageSwitcher').addEventListener('change', function() {
                     var lang = this.value;
                     if (!lang) return;
 
-                    var interval = setInterval(function() {
-                        var gtFrame = document.querySelector('iframe.goog-te-menu-frame');
-                        if (!gtFrame) return;
+                    var gtFrame = document.querySelector('iframe.goog-te-menu-frame');
+                    if (!gtFrame) return alert("Google Translate още не е зареден");
 
-                        var innerDoc = gtFrame.contentDocument || gtFrame.contentWindow.document;
-                        var langElements = innerDoc.querySelectorAll('.goog-te-menu2-item span.text');
+                    var innerDoc = gtFrame.contentDocument || gtFrame.contentWindow.document;
+                    var langElements = innerDoc.querySelectorAll('.goog-te-menu2-item span.text');
 
-                        langElements.forEach(function(el) {
-                            if (el.innerText.toLowerCase().includes(lang.toLowerCase())) {
-                                el.click();
-                                clearInterval(interval);
-                            }
-                        });
-                    }, 500);
+                    langElements.forEach(function(el) {
+                        if (el.innerText.toLowerCase().includes(lang.toLowerCase())) {
+                            el.click();
+                        }
+                    });
                 });
             </script>
         @else
