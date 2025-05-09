@@ -181,7 +181,7 @@ Route::get('/obshti-usloviya-b2b', function () {
 })->name('terms-b2b');
 
 Route::get('/documenti', [DocumentController::class, 'index'])->name('documenti');
-Route::get('/b2b/login', function () {
+Route::middleware('guest')->get('/b2b/login', function () {
     return view('auth.b2b.login');
 })->name('b2b.login');
 Route::get('/b2b/register', function () {
