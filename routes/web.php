@@ -181,7 +181,12 @@ Route::get('/obshti-usloviya-b2b', function () {
 })->name('terms-b2b');
 
 Route::get('/documenti', [DocumentController::class, 'index'])->name('documenti');
-
+Route::get('/b2b/login', function () {
+    return view('auth.b2b.login');
+})->name('b2b.login');
+Route::get('/b2b/register', function () {
+    return view('auth.b2b.register');
+})->name('b2b.register');
 Route::post('/b2b/login', [B2bLoginController::class, 'login'])->name('b2b.login');
 Route::post('/b2b/register', [B2bRegisterController::class, 'register'])->name('b2b.register');
 Route::get('/za-turgovci', [B2bProfileController::class, 'profile'])->name('b2b.profile');
