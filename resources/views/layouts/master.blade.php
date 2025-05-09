@@ -521,42 +521,21 @@
         </script>
     @endif
         --}}
-
     @if (isB2b())
-    @if(Auth::user()->email == 'info@weband.bg')
-    <script type="text/javascript">
-        console.log('in the function')
-        function googleTranslateElementInit() {
-            console.log('googleTranslateElementInit() беше извикана ✅');
-            new google.translate.TranslateElement({
-                pageLanguage: 'bg',
-                includedLanguages: 'en,el,ro,sr,mk,bg',
-                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-                autoDisplay: false,
-                gaTrack: true,
-                gaId: 'UA-23386526-23'
-            }, 'google_translate_element');
-        }
-    </script>
-     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+        <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
         </script>
-    @else
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
-    </script>
-
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                    pageLanguage: 'bg',
-                    includedLanguages: 'en,el,ro,sr,mk,bg',
-                    autoDisplay: false,
-                    gaTrack: true,
-                    gaId: 'UA-23386526-23'
-                },
-                'google_translate_element')
-        }
-    </script>
-    @endif
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({
+                        pageLanguage: 'bg',
+                        includedLanguages: 'en,el,ro,sr,mk,bg',
+                        autoDisplay: false,
+                        gaTrack: true,
+                        gaId: 'UA-23386526-23'
+                    },
+                    'google_translate_element')
+            }
+        </script>
     @endif
         {{-- Google Tag Manager (noscript) --}}
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none; :hidden"></iframe></noscript>
