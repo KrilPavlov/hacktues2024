@@ -33,7 +33,7 @@ class LoginController extends Controller
                 return 'success';
             }
 
-            return redirect()->intended('home');
+            return redirect()->intended('/');
         }
 
         if ($request->ajax()) {
