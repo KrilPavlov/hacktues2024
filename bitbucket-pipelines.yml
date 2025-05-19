@@ -25,3 +25,4 @@ pipelines:
             - ssh $SSH_USER@$SSH_HOST "
               cd $PROJECT_PATH &&
               git pull origin prod --rebase
+              "
