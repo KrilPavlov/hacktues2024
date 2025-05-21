@@ -200,7 +200,10 @@ class ProductController extends Controller
         $item_warehouses = unserialize($item->warehouse);
         $item_colors = ItemType::where('item', $product->id)->where('class', 1)->get();
         $item_sizes = ItemType::where('item', $product->id)->where('class', 2)->where('value', 'Размер')->get();
-        $item_variations = ItemType::where('item', $product->id)->where('class', 2)->where('value', '!=', 'Размер')->get();
+        $item_variations = ItemType::where('item', $product->id)->where('class', 2)->where(function ($q) {
+            $q->where('value', '!=', 'Размер')
+                ->orWhereNull('value');
+        })->get();
         $media = $product->media->sortBy('sort');
 
         $dropzone_images_folder = time() . Str::random(5);
@@ -276,7 +279,7 @@ class ProductController extends Controller
 
     public function updatePrice(Request $request, $item)
     {
-        if(!$request->price){
+        if (!$request->price) {
             return response()->json(['success' => false, 'message' => 'Не може да зададете празна стойност като цена!']);
         }
         $item = Item::withoutGLobalScopes()->find($item);
@@ -623,7 +626,7 @@ class ProductController extends Controller
             } else {
                 $item->new = $new;
             }
-            if($category && !$item->categories->contains($category)){
+            if ($category && !$item->categories->contains($category)) {
                 $item->categories()->attach($category->id);
             }
             $item->save();
@@ -639,11 +642,11 @@ class ProductController extends Controller
             } else {
                 $item->new = null;
             }
-            if($category && $item->categories->contains($category)){
+            if ($category && $item->categories->contains($category)) {
                 $item->categories()->detach($category->id);
             }
             $item->save();
-            return response()->json(['success' => true, 'message' => "Успешно отмаркирахте продукта като нов","link" => route('admin.products.index')]);
+            return response()->json(['success' => true, 'message' => "Успешно отмаркирахте продукта като нов", "link" => route('admin.products.index')]);
         }
     }
 
