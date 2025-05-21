@@ -3,16 +3,27 @@
 namespace App\Http\Controllers\B2B;
 
 use App\Http\Controllers\Controller;
+use App\Libraries\Recaptcha;
 use App\Models\RegisterRequest;
 use App\Http\Requests\B2B\RegisterRequest as B2bRegisterRequest;
 use App\Notifications\B2B\RegisterNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 
 class RegisterController extends Controller
 {
     public function register(B2bRegisterRequest $request)
     {
+        $recaptcha = new Recaptcha;
+        $response = $recaptcha->verify($request->recaptcha);
+
+        if (!$response->success) {
+            Log::debug('Recaptcha error');
+            Log::debug($response);
+            return redirect()->back()->with('error', 'Възникна грешка при валидацията. Моля, опитайте отново.');
+        }
+
         $regRequest = new RegisterRequest;
         $regRequest->name = $request->first_name;
         $regRequest->surname = $request->last_name;

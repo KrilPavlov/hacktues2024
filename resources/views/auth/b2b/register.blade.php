@@ -9,7 +9,7 @@
                     бъдещите Ви покупки в нашия сайт.
                 </p>
             </hgroup>
-            <form action="{{ route('b2b.register') }}" method="POST" class="form-floating">
+            <form action="{{ route('b2b.register') }}" method="POST" class="form-floating" id="b2bRegisterForm">
                 @csrf
                 @include('partials.input', [
                     'name' => 'first_name',
@@ -53,8 +53,48 @@
                     'id' => 'vat',
                     'required' => true,
                 ])
-                <button type="submit" class="btn btn-primary w-100 text-center">Заяви</button>
+                <button type="button" id="submitBtn" class="btn btn-primary w-100 text-center">Заяви</button>
             </form>
         </section>
     </div>
 @endsection
+
+@push('scripts')
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
+    <script>
+        document.getElementById('submitBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // Check if all required fields are filled
+            const form = document.getElementById('b2bRegisterForm');
+            const requiredInputs = form.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredInputs.forEach(input => {
+                if (!input.value) {
+                    isValid = false;
+                    input.classList.add('error');
+                } else {
+                    input.classList.remove('error');
+                }
+            });
+
+            if (isValid) {
+                if (typeof grecaptcha !== 'undefined' && grecaptcha) {
+                    grecaptcha.ready(function() {
+                        grecaptcha.execute('{{ config('recaptcha.site_key') }}', {action: 'submit'}).then(function(token) {
+                            const input = document.createElement('input');
+                            input.type = 'hidden';
+                            input.name = 'recaptcha';
+                            input.value = token;
+                            form.appendChild(input);
+                            form.submit();
+                        });
+                    });
+                } else {
+                    form.submit();
+                }
+            }
+        });
+    </script>
+@endpush
