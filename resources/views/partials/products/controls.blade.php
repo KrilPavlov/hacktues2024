@@ -53,13 +53,15 @@
     @if ($itemColors->count())
         <div class="color">
             <input type="hidden" id="color" rel="0" v-model="color">
-            <strong id="cresult">Цвят: </strong><span id="setcolor"></span><br>
-            @foreach ($itemColors as $color)
-                <meta itemprop="color" content="{{ $color->name }}">
-                <a dir="{{ $color->id }}" @click="setColor({{ $color->id }}, {{ $color->price }})"
-                    rel="{{ $color->name }}" rev="{{ $color->price }}"
-                    style="background-color:{{ $color->value }};"></a>
-            @endforeach
+            <h4>Цвят:</h4>
+            <ul class="color-options">
+                @foreach ($itemColors as $color)
+                    <li class="color-option" :class="{selected: {{$color->id}} == color }" @click="setColor({{ $color->id }}, {{ $color->price }})"
+                        style="background-color:{{ $color->value }};">
+                        <meta itemprop="color" content="{{ $color->name }}">
+                    </li>
+                @endforeach
+            </ul>
             <div class="clear"></div>
         </div>
     @endif
@@ -71,7 +73,7 @@
             <div class="type">
                 <input type="hidden" data-id="#{{ $setid }}" data-name="{{ $itemType->value }}" class="types"
                     :value="types[{{ $loop->index }}]">
-                <strong id="name{{ $setid }}">{{ $itemType->value }}:</strong>
+                <h4>{{ $itemType->value }}:</h4>
                 <div class="slct">
                     <select id="{{ $setid }}" v-model="types[{{ $loop->index }}]"
                         @change="setType($event, {{ $loop->index }})">
@@ -94,7 +96,7 @@
         </template>
     </span>
     @if ($item->quantityDiscount()->count())
-       @include('partials.products.quantity-discount')
+        @include('partials.products.quantity-discount')
     @endif
     <div class="action">
         @if ($item->quantity > 0)
