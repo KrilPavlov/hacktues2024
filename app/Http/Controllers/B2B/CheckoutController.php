@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\B2B\StoreOrderRequest;
 use App\Models\B2bCart;
 use App\Models\DbCart;
+use App\Models\Item;
 use App\Models\Order;
 use App\Models\OrderShipping;
 use App\Models\Status;
@@ -44,6 +45,14 @@ class CheckoutController extends Controller
         }
 
         $total = $cart->total(2, '.', '');
+
+        foreach ($cart->getContent() as $cartProduct) {
+            $item = Item::find($cartProduct->id);
+            $item_qty = $item ? $item->getQty() : 0;
+            if($cartProduct->qty > $item_qty){
+                return redirect()->back()->withErrors(['cart' => 'Недостатъчно наличност на ' . $item->name .'.']);
+            }
+        }
 
         // Default status
         $status = Status::where('type', 1)->first();
@@ -104,8 +113,8 @@ class CheckoutController extends Controller
     private function generateOrderNumber()
     {
         $number = '';
-        for($count = 1; $count <= 9; $count++) {
-            $number .= mt_rand(1,9);
+        for ($count = 1; $count <= 9; $count++) {
+            $number .= mt_rand(1, 9);
         }
 
         if (Order::where('number', $number)->exists()) {

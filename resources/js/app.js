@@ -221,8 +221,6 @@ if (document.getElementById("products-app")) {
                     this.errorTypes = true;
                     return;
                 }
-
-                console.log(this.color)
                 axios
                     .post(route, {
                         type: types,
@@ -266,7 +264,16 @@ if (document.getElementById("products-app")) {
                             if (redirectUrl !== null) {
                                 window.location.href = redirectUrl;
                             }
-                        } else {
+                        } 
+                        else if(!res.data.success){
+                            this.$toastr.Add({
+                                name: "add_to_cart_faild",
+                                title: res.data.message,
+                                msg: "",
+                                position: "toast-top-center",
+                                type: "error",
+                            });
+                        }else {
                             this.$toastr.Add({
                                 name: "add_to_cart_faild",
                                 title: "Този продукт не може да бъде добавен в количката, защото няма зададено тегло.",
@@ -651,7 +658,6 @@ if (document.getElementById("checkout-form")) {
                     type: "GET",
                     success: function (response) {
                         if (response.success) {
-                            console.log(response.data);
                             app.has_free_delivery = response.data;
                         }
                     },

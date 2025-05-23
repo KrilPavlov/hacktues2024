@@ -79,17 +79,23 @@ export default {
                     console.log(err)
                 })
         },
-        changeQuantity: function(row_id, quantity) {
-            axios.put('/cart/update-quantity', {
-                row_id: row_id,
-                quantity: quantity
-            })
-                .then(res => {
-                    this.updateStore(res)
-                })
-                .catch(err => {
-                    console.log(err)
-                })
+        changeQuantity: async function(row_id, quantity) {
+            try {
+                const res = await axios.put('/cart/update-quantity', {
+                    row_id: row_id,
+                    quantity: quantity
+                });
+            
+                if (res.data.success) {
+                    this.updateStore(res);
+                    return true;
+                }
+            
+                return false;
+            } catch (err) {
+                console.log(err);
+                return false;
+            }
         },
         updateStore: function(res) {
             this.$store.commit('products', res.data.products)
