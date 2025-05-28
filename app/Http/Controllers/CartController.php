@@ -92,12 +92,29 @@ class CartController extends Controller
     {
         try {
             $quantity = 1;
+            $in_cart = 0;
             if ($request->quantity) {
                 $quantity = $request->quantity;
             }
 
             if (isB2b()) {
-                if (!$item->canOrder() || $quantity > $item->getQty()) {
+                $cart = $this->getB2bCart();
+                $items = $cart->getContent();
+                $cart_item = $items->firstWhere('id', $item->id);
+                if ($cart_item) {
+                    $in_cart = $cart_item->qty;
+                }
+                if (!$item->canOrder() || $quantity > $item->getQty() - $in_cart) {
+                    return response()->json(['success' => false, 'message' => 'Недостатъчно количество']);
+                }
+            } else {
+                $cart_item = Cart::content()->first(function ($cartItem) use ($item) {
+                    return $cartItem->id == $item->id;
+                });
+                if ($cart_item) {
+                    $in_cart = $cart_item->qty;
+                }
+                if ($quantity > $item->quantity - $in_cart) {
                     return response()->json(['success' => false, 'message' => 'Недостатъчно количество']);
                 }
             }
@@ -206,14 +223,22 @@ class CartController extends Controller
     {
         if (isB2b()) {
             $cart = $this->getB2bCart();
+            $items = $cart->getContent();
+            $basket_item = isset($items[$request->row_id]) ? $items[$request->row_id] : null;
+            $curr_item = $basket_item ? Item::find($basket_item->id) : null;
 
+            if (!$curr_item->canOrder() || $request->quantity > $curr_item->getQty()) {
+                return response()->json(['success' => false]);
+            }
             $cart->updateItem($request->row_id, $request->quantity);
-
             return $this->b2bCartResponse();
         }
-
+        $basket_item = Cart::get($request->row_id);
+        $curr_item = $basket_item ? Item::find($basket_item->id) : null;
+        if ($request->quantity > $curr_item->quantity) {
+            return response()->json(['success' => false]);
+        }
         Cart::update($request->row_id, $request->quantity);
-
         return $this->cartResponse();
     }
 
