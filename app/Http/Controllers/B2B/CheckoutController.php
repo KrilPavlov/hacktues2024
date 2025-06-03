@@ -48,9 +48,13 @@ class CheckoutController extends Controller
 
         foreach ($cart->getContent() as $cartProduct) {
             $item = Item::find($cartProduct->id);
-            $item_qty = $item ? $item->getQty() : 0;
-            if($cartProduct->qty > $item_qty){
-                return redirect()->back()->withErrors(['cart' => 'Недостатъчно наличност на ' . $item->name .'.']);
+            $user_related_warehouse = Auth::user()->operatorRelation;
+            $item_qty = 0;
+            if ($user_related_warehouse) {
+                $item_qty = $item ? $item->getWarehouseQuantity($user_related_warehouse->warehouse) : 0;
+            }
+            if ($cartProduct->qty > $item_qty) {
+                return redirect()->back()->withErrors(['cart' => 'Недостатъчно наличност на ' . $item->name . '.']);
             }
         }
 

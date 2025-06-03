@@ -104,7 +104,9 @@ class CartController extends Controller
                 if ($cart_item) {
                     $in_cart = $cart_item->qty;
                 }
-                if (!$item->canOrder() || $quantity > $item->getQty() - $in_cart) {
+
+                $curr_warehouse_quantity = Auth::user()->getRelatedWarehouseItemQuantity($item);
+                if (!$item->canOrder() || $quantity > $curr_warehouse_quantity - $in_cart) {
                     return response()->json(['success' => false, 'message' => 'Недостатъчно количество']);
                 }
             } else {
@@ -207,6 +209,12 @@ class CartController extends Controller
 
             $cartItem = $cart->get($request->row_id);
 
+            $curr_item = $cartItem ? Item::find($cartItem->id) : null;
+            $curr_warehouse_quantity = Auth::user()->getRelatedWarehouseItemQuantity($curr_item);
+
+            if (!$curr_item->canOrder() || $cartItem->qty + 1 > $curr_warehouse_quantity) {
+                return response()->json(['success' => false]);
+            }
             $cart->updateItem($request->row_id, ++$cartItem->qty);
 
             return $this->b2bCartResponse();
@@ -227,7 +235,9 @@ class CartController extends Controller
             $basket_item = isset($items[$request->row_id]) ? $items[$request->row_id] : null;
             $curr_item = $basket_item ? Item::find($basket_item->id) : null;
 
-            if (!$curr_item->canOrder() || $request->quantity > $curr_item->getQty()) {
+            $curr_warehouse_quantity = Auth::user()->getRelatedWarehouseItemQuantity($curr_item);
+
+            if (!$curr_item->canOrder() || $request->quantity > $curr_warehouse_quantity) {
                 return response()->json(['success' => false]);
             }
             $cart->updateItem($request->row_id, $request->quantity);

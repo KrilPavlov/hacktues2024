@@ -68,16 +68,20 @@ export default {
                     console.log(err)
                 })
         },
-        addOne: function(row_id) {
-            axios.put('/cart/add-quantity', {
+        addOne: async function(row_id) {
+            try {
+            const res = await axios.put('/cart/add-quantity', {
                 row_id: row_id
             })
-                .then(res => {
-                    this.updateStore(res)
-                })
-                .catch(err => {
-                    console.log(err)
-                })
+                if (res.data.success) {
+                    this.updateStore(res);
+                    return true;
+                }
+                return false;
+            } catch (err) {
+            console.log(err);
+            return false;
+            }
         },
         changeQuantity: async function(row_id, quantity) {
             try {

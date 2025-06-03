@@ -74,7 +74,8 @@ class User extends Authenticatable
         return $this->belongsTo(User::class, 'responsible');
     }
 
-    public function brandDiscount(){
+    public function brandDiscount()
+    {
         return $this->belongsToMany(Brand::class, 'brand_user_discount')->withPivot('discount');
     }
 
@@ -99,8 +100,9 @@ class User extends Authenticatable
         return $this->roles->contains('alias', $role) || ($role == 'admin' && $this->admin);
     }
 
-    public function setRole($role){
-        if(!$this->hasRole($role)){
+    public function setRole($role)
+    {
+        if (!$this->hasRole($role)) {
             $role_id = Role::where('alias', $role)->first()->id;
             $this->roles()->attach($role_id);
         }
@@ -111,15 +113,17 @@ class User extends Authenticatable
         return $this->permissions->contains('alias', $permission);
     }
 
-    public function setPermission($permission){
-        if(!$this->hasPermission($permission)){
+    public function setPermission($permission)
+    {
+        if (!$this->hasPermission($permission)) {
             $permision_id = Permission::where('alias', $permission)->first()->id;
             $this->permissions()->attach($permision_id);
         }
     }
 
-    public function removePermission($permission){
-        if(!$this->hasPermission($permission)){
+    public function removePermission($permission)
+    {
+        if (!$this->hasPermission($permission)) {
             $permision_id = Permission::where('alias', $permission)->first()->id;
             $this->permissions()->detach($permision_id);
         }
@@ -136,16 +140,31 @@ class User extends Authenticatable
 
     public function hasDiscountToSpecificManufacturer($manufacturer_id)
     {
-        if($manufacturer_id){
+        if ($manufacturer_id) {
             $manufacturer_discount =  $this->brandDiscount()->where('brands.id', $manufacturer_id)->first();
-            if($manufacturer_discount){
+            if ($manufacturer_discount) {
                 return $manufacturer_discount->pivot->discount;
             }
         }
         return 0;
     }
 
-    public function isAdmin(){
+    public function isAdmin()
+    {
         return $this->admin;
+    }
+
+    // Get the quantity of related operator warehouse
+    public function getRelatedWarehouseItemQuantity($item)
+    {
+        $warehouse_quantity = 0;
+        if (!$item) {
+            return $warehouse_quantity;
+        }
+        $user_related_warehouse = $this->operatorRelation;
+        if ($user_related_warehouse) {
+            $warehouse_quantity = $item->getWarehouseQuantity($user_related_warehouse->warehouse);
+        }
+        return $warehouse_quantity;
     }
 }

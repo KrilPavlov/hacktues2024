@@ -588,15 +588,16 @@ class Item extends Model
         return $this->categories->pluck('id');
     }
 
-    public function hasFreeDelivery(){
-        if(FreeDelivery::where('type', 1)->where('product_id', $this->id)->exists()){
+    public function hasFreeDelivery()
+    {
+        if (FreeDelivery::where('type', 1)->where('product_id', $this->id)->exists()) {
             return true;
         }
         $categories_ids = $this->getCategoryIds();
-        if(FreeDelivery::where('type', 2)->whereIn('product_id', $categories_ids)->exists()){
+        if (FreeDelivery::where('type', 2)->whereIn('product_id', $categories_ids)->exists()) {
             return true;
         }
-        if($this->brand && is_object($this->brand) && FreeDelivery::where('type', 3)->where('product_id', $this->brand->id)->exists()){
+        if ($this->brand && is_object($this->brand) && FreeDelivery::where('type', 3)->where('product_id', $this->brand->id)->exists()) {
             return true;
         }
         return false;
@@ -1028,7 +1029,24 @@ class Item extends Model
         return $increasedPrice;
     }
 
-    public function quantityDiscount(){
+    public function quantityDiscount()
+    {
         return $this->hasMany(QuantityDiscount::class);
+    }
+
+    public function getWarehouseQuantity($warehouse_number)
+    {
+        $warehouse_quantity = 0;
+        $warehouses = [
+            1 => 'СКЛАД 1',
+            2 => 'СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ',
+            3 => 'СКЛАД ПЛОВДИВ'
+        ];
+        
+        $db_warehouses = unserialize($this->warehouse);
+        if ($db_warehouses && isset($db_warehouses[$warehouses[$warehouse_number]])) {
+            $warehouse_quantity = $db_warehouses[$warehouses[$warehouse_number]];
+        }
+        return $warehouse_quantity;
     }
 }
