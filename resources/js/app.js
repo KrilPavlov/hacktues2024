@@ -1401,13 +1401,13 @@ if (document.getElementById("checkout-form-b2b")) {
                     id: 4,
                     requires_address: true,
                     name: "С куриерска фирма",
-                    min_price: 50,
+                    min_price: 80,
                 },
                 {
                     id: 1,
                     requires_address: true,
                     name: "С транспорт на фирма ПАОЛО",
-                    min_price: 100,
+                    min_price: 200,
                 },
                 {
                     id: 5,
