@@ -107,12 +107,13 @@ class BrandController extends Controller
         return $brandModel->years;
     }
 
-    public function getSelectBrands()
+    public function getSelectBrands(Request $request)
     {
         $brands = Brand::where([
             ['type', 1],
             ['class', 1]
-        ])->orderBy('name')->get();
+        ])->where('name', 'LIKE', "%$request->term%")
+            ->orderBy('name')->get();
 
         return BrandResource::collection($brands);
     }
@@ -121,7 +122,9 @@ class BrandController extends Controller
     {
         $brands = $request->brands;
 
-        $models = BrandModel::whereIn('brand', $brands)->orderBy('name')->get();
+        $models = BrandModel::whereIn('brand', $brands)
+        ->where('name', 'LIKE', "%$request->search%")
+        ->orderBy('name')->get();
 
         return BrandModelResource::collection($models);
     }
@@ -130,7 +133,9 @@ class BrandController extends Controller
     {
         $models = $request->models;
 
-        $years = BrandModelYear::whereIn('model', $models)->orderBy('year')->get();
+        $years = BrandModelYear::whereIn('model', $models)
+        ->where('year', 'LIKE', "%$request->search%")
+        ->orderBy('year')->get();
 
         return BrandModelYearResource::collection($years);
     }
