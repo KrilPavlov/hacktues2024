@@ -48,6 +48,11 @@ class CheckoutController extends Controller
 
         foreach ($cart->getContent() as $cartProduct) {
             $item = Item::find($cartProduct->id);
+
+            if (! $item) {
+                return redirect()->back()->withErrors(['cart' => 'В количката има продукт, който не съществува.']);
+            }
+
             $user_related_warehouse = Auth::user()->operatorRelation;
             $item_qty = 0;
             if ($user_related_warehouse) {
