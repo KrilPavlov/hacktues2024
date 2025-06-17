@@ -1209,7 +1209,7 @@ if (document.getElementById("checkout-form-b2b-old")) {
                     courier: 2,
                     free: 0,
                     id: 2,
-                    name: "С Еконт / Спиди",
+                    name: "С куриерска фирма",
                     price: 100,
                     time: "1-2",
                 },
@@ -1243,7 +1243,7 @@ if (document.getElementById("checkout-form-b2b-old")) {
                     courier: 3,
                     free: 0,
                     id: 3,
-                    name: "С Еконт / Спиди",
+                    name: "С куриерска фирма",
                     price: 100,
                     time: "1-2",
                 },
@@ -1400,7 +1400,7 @@ if (document.getElementById("checkout-form-b2b")) {
                 {
                     id: 4,
                     requires_address: true,
-                    name: "С Еконт / Спиди",
+                    name: "С куриерска фирма",
                     min_price: 80,
                 },
                 {

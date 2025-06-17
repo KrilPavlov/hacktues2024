@@ -80,7 +80,7 @@
                             <h3>Начин на доставката</h3>
                             <div class="delivery-meth-cont">
                                 <div class="info-msg-cont">
-                                    <p class="info-msg">Минималната цена за доставка с куриер е 80лв.</p>
+                                    <p class="info-msg">Минималната цена за доставка с Еконт / Спиди е 80лв.</p>
                                     <p class="info-msg">Минималната цена за доставка с транспорт на фирма ПАОЛО е 200лв.</p>
                                 </div>
                                 <template v-for="delivery_method in delivery_methods" v-if="total >= delivery_method.min_price">
