@@ -41,7 +41,7 @@
             <div class="col">
                 <label class="required form-label">Начин на доставка</label>
                 <select class="form-select" name="delivery" v-model="delivery_method" id="delivery_method" data-placeholder="Начин на доставка">
-                    <optgroup label="С куриер">
+                    <optgroup label="Еконт / Спиди">
                         <option value="office">Доставка до офис на куриер</option>
                         <option value="address">Доставка до адрес с куриер</option>
                     </optgroup>
