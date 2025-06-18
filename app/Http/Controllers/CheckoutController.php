@@ -296,7 +296,9 @@ class CheckoutController extends Controller
         DB::commit();
         $order->updateAmount($order->amount, $quantity_discount);
 
+        $order->generatePdf($deliveryPrice);
         // If the order is by bank leasing - TBI
+
         if ($request->payment == 5) {
             $tbi = new TBI;
             $tbi_data = $tbi->getTbiData($order, $request->leasing_month, $request->parva_input);
@@ -313,8 +315,6 @@ class CheckoutController extends Controller
             Cart::destroy();
             return redirect($url);
         }
-        // generate pdfs
-        $order->generatePdf($deliveryPrice);
 
         // send emails
         Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewOrderNotification($order, $delivery, $deliveryPrice, true));

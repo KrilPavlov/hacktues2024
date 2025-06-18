@@ -175,6 +175,9 @@ class OrderController extends Controller
         $discount = $order->discount ? unserialize($order->discount) : null;
 
         $this->checkDownPayment($order);
+        if (!$order->file) {
+            $order->generatePdf();
+        }
         return view('admin.orders.show', compact('order', 'statuses', 'weight', 'packages', 'city_name', 'delivery_method', 'discount'));
     }
 
