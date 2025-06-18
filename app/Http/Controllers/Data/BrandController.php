@@ -48,8 +48,9 @@ class BrandController extends Controller
         return view('manufacturers.index', compact("brands"));
     }
 
-    public function show(Brand $brand, $page = 1)
+    public function show(Request $request, Brand $brand, $page = 1)
     {
+        $page = $request->page ?? 1;
         $listType = Cookie::get('types');
 
         $showOptions = [20, 40, 60];
