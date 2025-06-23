@@ -59,7 +59,7 @@ class CheckoutController extends Controller
                 $item_qty = $item ? $item->getWarehouseQuantity($user_related_warehouse->warehouse) : 0;
             }
             if ($cartProduct->qty > $item_qty) {
-                return redirect()->back()->withErrors(['cart' => 'Недостатъчно наличност на ' . $item->name . '.']);
+                return redirect()->back()->withErrors(['cart' => 'Недостатъчно наличност на ' . $item->name . '. Моля смъкнете количеството или премахнете продукта от количката.']);
             }
         }
 
