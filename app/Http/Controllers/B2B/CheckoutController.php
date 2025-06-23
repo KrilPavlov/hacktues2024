@@ -47,7 +47,7 @@ class CheckoutController extends Controller
         $total = $cart->total(2, '.', '');
 
         foreach ($cart->getContent() as $cartProduct) {
-            $item = Item::find($cartProduct->id);
+            $item = Item::withoutGlobalScopes()->find($cartProduct->id);
 
             if (! $item) {
                 return redirect()->back()->withErrors(['cart' => 'В количката има продукт, който не съществува.']);

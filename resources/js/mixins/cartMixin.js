@@ -95,7 +95,7 @@ export default {
                     return true;
                 }
             
-                return false;
+                return res.data;
             } catch (err) {
                 console.log(err);
                 return false;

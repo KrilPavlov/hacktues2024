@@ -238,7 +238,7 @@ class CartController extends Controller
             $curr_warehouse_quantity = Auth::user()->getRelatedWarehouseItemQuantity($curr_item);
 
             if (!$curr_item->canOrder() || $request->quantity > $curr_warehouse_quantity) {
-                return response()->json(['success' => false]);
+                return response()->json(['success' => false, 'max_quantity' => $curr_warehouse_quantity]);
             }
             $cart->updateItem($request->row_id, $request->quantity);
             return $this->b2bCartResponse();
