@@ -50,17 +50,24 @@ class CheckoutController extends Controller
             $item = Item::withoutGlobalScopes()->find($cartProduct->id);
 
             if (! $item) {
-                return redirect()->back()->withErrors(['cart' => 'В количката има продукт, който не съществува.']);
+                $errors[] = 'Продуктът с ID ' . $cartProduct->id . ' не съществува.';
+                continue;
             }
 
             $user_related_warehouse = Auth::user()->operatorRelation;
             $item_qty = 0;
+
             if ($user_related_warehouse) {
-                $item_qty = $item ? $item->getWarehouseQuantity($user_related_warehouse->warehouse) : 0;
+                $item_qty = $item->getWarehouseQuantity($user_related_warehouse->warehouse);
             }
+
             if ($cartProduct->qty > $item_qty) {
-                return redirect()->back()->withErrors(['cart' => 'Недостатъчно наличност на ' . $item->name . '. Моля смъкнете количеството или премахнете продукта от количката.']);
+                $errors[] = 'Недостатъчна наличност на ' . $item->name . '. Налично количество: '. $item_qty .'. Моля смъкнете количеството или премахнете продукта от количката.';
             }
+        }
+
+        if (!empty($errors)) {
+            return redirect()->back()->withErrors(['cart' => $errors]);
         }
 
         // Default status
