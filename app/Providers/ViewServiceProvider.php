@@ -58,7 +58,7 @@ class ViewServiceProvider extends ServiceProvider
 
         $blackFridayBtn = BlackFriday::active()->first();
         $christmas = Category::where('id', 318)->where('published', 1)->first();
-        $kumping_gradina = Category::where('url', 'kumping-i-gradina')->first();
+        $kumping_gradina = Category::where('url', 'kumping-i-gradina')->where('published', 1)->first();
 
         View::composer('partials.header', function ($view) use ($blackFridayBtn, $christmas, $kumping_gradina) {
             $types = Type::published()->orderBy('sort')->with('parentCategories.children')->get();
