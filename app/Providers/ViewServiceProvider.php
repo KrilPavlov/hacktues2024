@@ -58,30 +58,9 @@ class ViewServiceProvider extends ServiceProvider
 
         $blackFridayBtn = BlackFriday::active()->first();
         $christmas = Category::where('id', 318)->where('published', 1)->first();
+        $kumping_gradina = Category::where('url', 'kumping-i-gradina')->first();
 
-        View::composer('partials.header', function ($view) use ($blackFridayBtn) {
-            $types = Type::published()->orderBy('sort')->with('parentCategories.children')->get();
-            $phones = Setting::where('name', 'phone')->first();
-            $phones = unserialize($phones->value);
-            $social = Setting::where('name', 'social')->first();
-            $social = unserialize($social->value);
-
-            if (Route::is('items.search')) {
-                $search = request()->route('query');
-            } else {
-                $search = null;
-            }
-
-            $specialB2b = Category::where('id', 312)->where('published', 1)->first();
-
-            $view->with('types', $types);
-            $view->with('blackFridayBtn', $blackFridayBtn);
-            $view->with('specialB2b', $specialB2b);
-            $view->with('phones', $phones);
-            $view->with('social', $social);
-            $view->with('search', $search);
-        });
-        View::composer('partials.header', function ($view) use ($christmas) {
+        View::composer('partials.header', function ($view) use ($blackFridayBtn, $christmas, $kumping_gradina) {
             $types = Type::published()->orderBy('sort')->with('parentCategories.children')->get();
             $phones = Setting::where('name', 'phone')->first();
             $phones = unserialize($phones->value);
@@ -98,10 +77,12 @@ class ViewServiceProvider extends ServiceProvider
 
             $view->with('types', $types);
             $view->with('christmas', $christmas);
+            $view->with('blackFridayBtn', $blackFridayBtn);
             $view->with('specialB2b', $specialB2b);
             $view->with('phones', $phones);
             $view->with('social', $social);
             $view->with('search', $search);
+            $view->with('kumping_gradina', $kumping_gradina);
         });
 
 

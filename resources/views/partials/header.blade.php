@@ -297,6 +297,19 @@
                 </div>
             </div>
             @endforeach
+            @if(isset($kumping_gradina) && $kumping_gradina)
+            <div id="{{ $type->icon_class }}" class="cat-cont">
+                <img width="42" height="20" src="{{ asset('Images/Categories/Icons/Small/' . $kumping_gradina->header_icon) }}" alt="{{$kumping_gradina->name}}">
+
+                <a href="{{ route('categories.show', $kumping_gradina->url) }}">{{ $kumping_gradina->name }}</a>
+                <div class="hover-con-cat">
+                    {{-- <div class="close-category d-flex d-lg-none">
+                        <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
+                    </div> --}}
+                </div>
+            </div>
+            @endif
+            
             <div class="discounts-wrapper">
                 @if(!$blackFridayBtn || isB2b())
                 <div class="discounts @if($blackFridayBtn && !isB2b()) black @endif">
