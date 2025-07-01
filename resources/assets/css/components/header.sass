@@ -436,19 +436,29 @@ header
     // Dropdown menu
     nav
         background-color: $secondary
-        height: 5rem
         display: flex
         align-items: center
         justify-content: center
+        @media screen and ( min-width:  770px)
+            padding-block: 1rem
+            min-height: 5rem
+        @media screen and ( max-width:  770px)
+            height: 5rem
         .container
             width: fit-content
             height: 100%
             display: flex
             align-items: center
+            margin: unset
+            position: relative
+            @media screen and ( min-width:  770px)
+                flex-wrap: wrap
+                justify-content: center
             @media screen and ( min-width:  1024px)
                 gap: 30px
-            position: relative
-            margin: unset
+            @media screen and ( min-width:  1200px)
+                max-width: 100%
+                width: 100%
             .discounts-wrapper
                 @media screen and ( min-width: 1024px )
                     height: 100%
@@ -1159,6 +1169,9 @@ header
                         svg
                             width: 1.5rem
                             height: 1.5rem
+@media screen and ( min-width:  770px) and (max-width: 990px)                     
+    .contacts-mobile
+        display: none !important
 // reusable css
 // .facebook
 //     width: 2rem
