@@ -2,7 +2,7 @@
     @if(!isB2b())
     @include('partials.messages')
     @endif
-    <div class="top-line d-none d-lg-flex">
+    <div class="top-line d-none d-xl-flex">
         <div class="container">
             <div class="social-m d-flex align-items-center">
                 @if(isB2b())
@@ -112,17 +112,17 @@
             <div class="image-container">
                 <a href="{{ route('home') }}">
                     @if(isB2b())
-                    <img class="d-none d-lg-flex" style="height: 4rem" src="{{ asset('images/paolo.png') }}" alt="Logo">
-                    <img class="d-block d-lg-none" style="height: 3rem" src="{{ asset('images/paolo.png') }}" alt="Logo">
+                    <img class="d-none d-xl-flex" style="height: 4rem" src="{{ asset('images/paolo.png') }}" alt="Logo">
+                    <img class="d-block d-xl-none" style="height: 3rem" src="{{ asset('images/paolo.png') }}" alt="Logo">
                     @else
-                    <img class="d-none d-lg-flex" src="{{ asset('images/maxauto.png') }}" alt="Logo">
-                    <img class="d-block d-lg-none" style="height: 3rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
+                    <img class="d-none d-xl-flex" src="{{ asset('images/maxauto.png') }}" alt="Logo">
+                    <img class="d-block d-xl-none" style="height: 3rem" src="{{ asset('images/logo-mobile.png') }}" alt="Logo">
                     @endif
                 </a>
             </div>
-            <search class="d-none d-lg-block disabled" search="{{ $search }}" currency="{{getCurrency()}}" currency_symbol="{!! getCurrencySymbol() !!}"></search>
+            <search class="d-none d-xl-block disabled" search="{{ $search }}" currency="{{getCurrency()}}" currency_symbol="{!! getCurrencySymbol() !!}"></search>
             <div class="basket-login">
-                <div class="login-con d-none d-lg-flex">
+                <div class="login-con d-none d-xl-flex">
                     <!-- guest -->
                     @guest
                     <a href="{{ route('login') }}" class="login">
@@ -203,7 +203,7 @@
 
                 <!-- guest -->
                 @guest
-                <div class="login-mb d-block d-lg-none">
+                <div class="login-mb d-block d-xl-none">
                     <a href="{{ route('login') }}" class="login">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24.813" height="24.813" viewBox="0 0 20.813 20.813">
                             <path width="20.813" height="20.813" id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#ffffff" />
@@ -213,7 +213,7 @@
                 @endguest
                 <!-- loggedin -->
                 @auth
-                <div class="login-mb d-block d-lg-none">
+                <div class="login-mb d-block d-xl-none">
                     <a href="{{ route('login') }}">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24.813" height="24.813" viewBox="0 0 24.813 24.813">
                             <path style="transform: scale(1.4);" id="Path_33" data-name="Path 33" d="M14.351,10.869a8.374,8.374,0,0,0-3.194-2,4.86,4.86,0,1,0-5.5,0A8.42,8.42,0,0,0,0,16.813H1.313a7.093,7.093,0,0,1,14.186,0h1.314A8.352,8.352,0,0,0,14.351,10.869ZM8.406,8.406A3.546,3.546,0,1,1,11.953,4.86,3.55,3.55,0,0,1,8.406,8.406Z" fill="#ffffff" />
@@ -223,7 +223,7 @@
                 @endauth
 
                 <cart currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}"></cart>
-                <div class="burgur-menu d-flex d-lg-none">
+                <div class="burgur-menu d-flex d-xl-none">
                     <div class="menu-btn">
                         <div class="menu-btn__burger"></div>
                     </div>
@@ -244,7 +244,7 @@
                 @endif
                 <i class="arrow down"></i>
                 <div class="hover-con-cat">
-                    <div class="close-category d-flex d-lg-none">
+                    <div class="close-category d-flex d-xl-none">
                         <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
                     </div>
                     <div class="cat-scroll">
@@ -299,7 +299,7 @@
             @endforeach
             @if(isset($kumping_gradina) && $kumping_gradina)
             <div id="{{ $type->icon_class }}" class="cat-cont">
-                <img width="42" height="20" src="{{ asset('Images/Categories/Icons/Small/' . $kumping_gradina->header_icon) }}" alt="{{$kumping_gradina->name}}">
+                <img class="cat-cont__icon-img" width="42" height="20" src="{{ asset('Images/Categories/Icons/Small/' . $kumping_gradina->header_icon) }}" alt="{{$kumping_gradina->name}}">
 
                 <a href="{{ route('categories.show', $kumping_gradina->url) }}">{{ $kumping_gradina->name }}</a>
                 <div class="hover-con-cat">
@@ -357,7 +357,7 @@
                 </div>
                 @endif
             </div>
-            <div class="contacts-mobile d-flex d-lg-none">
+            <div class="contacts-mobile d-flex d-xl-none">
                 <div class="contacts">
                     <p>Свържете се с нас:</p>
                     @if(!isB2b())
@@ -518,6 +518,6 @@
         </div>
     </nav>
     <div class="search-mobile">
-        <search class="d-flex d-lg-none" search="{{ $search }}" currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}"></search>
+        <search class="d-flex d-xl-none" search="{{ $search }}" currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}"></search>
     </div>
 </header>
