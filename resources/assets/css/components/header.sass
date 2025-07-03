@@ -486,7 +486,8 @@ header
                         @include media-xl 
                             transform: rotate(135deg) !important
                 .cat-cont__icon-img
-                    filter: brightness(0) invert(1)
+                    @include media-xl
+                        filter: brightness(0) invert(1)
             .discounts
                 &.black
                     a
