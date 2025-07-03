@@ -48,9 +48,8 @@ class CheckoutController extends Controller
 
         foreach ($cart->getContent() as $cartProduct) {
             $item = Item::withoutGlobalScopes()->find($cartProduct->id);
-
-            if (! $item) {
-                $errors[] = 'Продуктът с ID ' . $cartProduct->id . ' не съществува.';
+            if (!$item) {
+                $errors[] = 'Продуктът ' . $item->code . ' не съществува. Моля премахнете го от количката.';
                 continue;
             }
 
@@ -62,7 +61,7 @@ class CheckoutController extends Controller
             }
 
             if ($cartProduct->qty > $item_qty) {
-                $errors[] = 'Недостатъчна наличност на ' . $item->name . '. Налично количество: '. $item_qty .'. Моля смъкнете количеството или премахнете продукта от количката.';
+                $errors[] = 'Недостатъчна наличност на ' . $item->code . '. Налично количество: '. $item_qty .'. Моля смъкнете количеството или премахнете продукта от количката.';
             }
         }
 
