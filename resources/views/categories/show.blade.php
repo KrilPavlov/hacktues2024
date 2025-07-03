@@ -32,7 +32,7 @@
                                 <a href="{{ route('home') }}">Начало</a>
                                 <p></p>
                             </li>
-                            @if ($category->type != 1)
+                            @if ($category->type != 1 && $category->typeRelation->url != 'kumping-i-gradina')
                                 <li>
                                     <a
                                         href="{{ route('types.show', $category->typeRelation->url) }}">{{ $category->typeRelation->name }}</a>
@@ -73,7 +73,7 @@
                                 <a href="{{ route('home') }}">Начало</a>
                                 <p></p>
                             </li>
-                            @if ($category->type != 1)
+                            @if ($category->type != 1 && $category->typeRelation->url != 'kumping-i-gradina')
                                 <li>
                                     <a
                                         href="{{ route('types.show', $category->typeRelation->url) }}">{{ $category->typeRelation->name }}</a>

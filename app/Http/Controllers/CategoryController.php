@@ -192,7 +192,7 @@ class CategoryController extends Controller
         $max = $allItems->max('total');
         $seo = $this->seoService->getCategorySeo($category, $page, $min, $max);
         $h1 = $category->name;
-        if ($category->type != 1) {
+        if ($category->type != 1 && $category->typeRelation->url != 'kumping-i-gradina') {
             $h1 .= ' за ' . $category->typeRelation->name;
         }
         if ($page > 1) {
