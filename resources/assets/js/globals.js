@@ -93,7 +93,7 @@ $(document).ready(function () {
         $("body").toggleClass("stop-scrolling");
         $("html").toggleClass("stop-scrolling");
     });
-    $(".cat-cont").on("click", function (e) {
+    $(".cat-cont:not(.cat-cont--link)").on("click", function (e) {
         $(this).toggleClass("active");
     });
     $(".close-category").on("click", function () {

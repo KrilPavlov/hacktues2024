@@ -298,15 +298,15 @@
             </div>
             @endforeach
             @if(isset($kumping_gradina) && $kumping_gradina)
-            <div id="{{ $type->icon_class }}" class="cat-cont">
+            <div id="{{ $type->icon_class }}" class="cat-cont cat-cont--link">
                 <img class="cat-cont__icon-img" width="42" height="20" src="{{ asset('Images/Categories/Icons/Small/' . $kumping_gradina->header_icon) }}" alt="{{$kumping_gradina->name}}">
 
                 <a href="{{ route('categories.show', $kumping_gradina->url) }}">{{ $kumping_gradina->name }}</a>
-                <div class="hover-con-cat">
-                    {{-- <div class="close-category d-flex d-lg-none">
+                {{-- <div class="hover-con-cat">
+                    <div class="close-category d-flex d-lg-none">
                         <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
-                    </div> --}}
-                </div>
+                    </div>
+                </div> --}}
             </div>
             @endif
             
