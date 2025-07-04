@@ -98,7 +98,13 @@
         </div>
         <div class="clear"></div>
     </span>
+        @if(isB2b())
+         <a class="footer__viber-btn footer__viber-btn-mobile" href="https://invite.viber.com/?  g2=AQAlqUtoae%2B8LlBnAxyJisOUPd%2B3C1KEpdVNmI8D7je%2Fg8VlbRqER7qNwtLMo%2BTD" target="_blank"><span><x-icons.viber /></span><span>Paolo във Viber</span></a>
+        @endif
     <div class="socket">
+        @if(isB2b())
+            <a class="footer__viber-btn footer__viber-btn-desktop" href="https://invite.viber.com/?g2=AQAlqUtoae%2B8LlBnAxyJisOUPd%2B3C1KEpdVNmI8D7je%2Fg8VlbRqER7qNwtLMo%2BTD" target="_blank"><span><x-icons.viber /></span><span>Paolo във Viber</span></a>
+        @endif
         <span class="count">
             <div class="apps">
                 <p>Доставяме с:</p><span class="googleplay clever-link" data-link="//www.speedy.bg">Speedy</span><span class="appstore clever-link" data-link="//www.econt.com">EKONT</span>
