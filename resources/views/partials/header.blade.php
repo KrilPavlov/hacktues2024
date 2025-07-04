@@ -121,6 +121,9 @@
                 </a>
             </div>
             <search class="d-none d-xl-block disabled" search="{{ $search }}" currency="{{getCurrency()}}" currency_symbol="{!! getCurrencySymbol() !!}"></search>
+            <div class="viber-wrapper-desktop">
+                <a href="https://invite.viber.com/?g2=AQAlqUtoae%2B8LlBnAxyJisOUPd%2B3C1KEpdVNmI8D7je%2Fg8VlbRqER7qNwtLMo%2BTD" target="_blank"><img src="{{asset('public/icons/viber.svg')}}" alt="viber"><span>Paolo във Viber</span></a>
+            </div>
             <div class="basket-login">
                 <div class="login-con d-none d-xl-flex">
                     <!-- guest -->
