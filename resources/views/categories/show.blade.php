@@ -345,11 +345,15 @@
                 <div class="cleall"></div>
 
                 @if ($page == 1)
+                    @if($page_description)
                     <div class="categorydescription height cut" data-button="morecatdesc" data-height="450">
                         {!! $page_description !!}</div>
+                    @endif
                 @endif
+                @if($page_description)
                 <a id="morecatdesc" class="button max" style="display: block;"><span class="show-mes show">Виж
                         още</span><span class="hide-mes">Скрий</span></a>
+                @endif
             </span>
         </section>
     </main>
