@@ -248,7 +248,8 @@
                         <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
                     </div>
                     <div class="cat-scroll">
-                        @foreach($type->parentCategories->where('id', '!=', 317) as $category)
+                        @foreach($type->parentCategories->where('id', '!=', 317)->sortBy(function ($category) {
+                            return mb_strtolower($category->name);}) as $category)
                         @if($category->id == 293 || $category->id == 312 || $category->id == 318) <!-- remove black friday and b2b special -->
                         @continue
                         @endif
@@ -273,7 +274,8 @@
                             @if($category->children->count())
                             <div class="category-listing">
                                 <ul>
-                                    @foreach($category->children->where('id', '!=', 317) as $child)
+                                    @foreach($category->children->where('id', '!=', 317)->sortBy(function ($category) {
+                                    return mb_strtolower($category->name);}) as $child)
                                     @if(($child->url == 'tubi' || $child->url == 'tubi-za-gorivo-183') && $type->name == 'Камиони')
                                     <li><a href="{{ TypesHelper::getTypeUrl(null, 'tubi-za-gorivo-183') }}">{{ $child->name }}</a> </li>
                                     @else
@@ -285,7 +287,8 @@
                             @else
                             <div class="category-listing hide">
                                 <ul>
-                                    @foreach($category->children as $child)
+                                    @foreach($category->children->sortBy(function ($category) {
+                                    return mb_strtolower($category->name);}) as $child)
                                     <li><a href="{{ TypesHelper::getTypeUrl($type->url, $child->url) }}">{{ $child->name }}</a> </li>
                                     @endforeach
                                 </ul>

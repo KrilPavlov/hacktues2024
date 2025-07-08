@@ -39,7 +39,8 @@
                                     <p></p>
                                 </li>
                             @endif
-                            @foreach ($category->getParents() as $parent)
+                            @foreach ($category->getParents()->sortBy(function ($category) {
+                                    return mb_strtolower($category->name);}) as $parent)
                                 <li>
                                     <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
                                     <p></p>
@@ -51,7 +52,8 @@
                 </div>
                 <span class="count">
                     <h1><strong>{{ $h1 }}</strong></h1>
-                    @foreach ($category->children as $child)
+                    @foreach ($category->children->sortBy(function ($category) {
+                                    return mb_strtolower($category->name);}) as $child)
                         <a href="{{ route('categories.show', $child->url) }}" class="cat">
                             <img width="225px" height="160px"
                                 @if ($child->image_alt) alt="{{ $child->image_alt }}" @else alt="{{ $category->name }} - {{ $altCount }}" @endif
@@ -80,7 +82,8 @@
                                     <p></p>
                                 </li>
                             @endif
-                            @foreach ($category->getParents() as $parent)
+                            @foreach ($category->getParents()->sortBy(function ($category) {
+                                    return mb_strtolower($category->name);}) as $parent)
                                 <li>
                                     <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
                                     <p></p>

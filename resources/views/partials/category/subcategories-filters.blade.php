@@ -1,7 +1,8 @@
 <!-- main category filter -->
 <div class="h3">Категория</div>
 <ul id="cat-h" class="height cut category" data-button="morecategories">
-    @foreach($category->children as $child)
+    @foreach($category->children->sortBy(function ($category) {
+        return mb_strtolower($category->name);}) as $child)
         <li><a href="{{ route('categories.show', $child->url) }}">{{ $child->name }}</a></li>
     @endforeach
 </ul>
