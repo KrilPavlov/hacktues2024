@@ -99,6 +99,7 @@ use App\Http\Controllers\Admin\BrandController as AdminBrandController;
 |
 */
 
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('joomla-export', [JoomlaExportController::class, 'index']);
@@ -541,3 +542,6 @@ Route::name('data.')->prefix('data')->group(function () {
 
 //API Routes
 require __DIR__ . '/api.php';
+
+//Redirects
+require __DIR__ . '/redirects.php';

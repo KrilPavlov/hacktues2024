@@ -122,6 +122,9 @@
             </div>
             <search class="d-none d-xl-block disabled" search="{{ $search }}" currency="{{getCurrency()}}" currency_symbol="{!! getCurrencySymbol() !!}"></search>
             <div class="basket-login">
+                @if(isB2b())
+                  <a class="d-none d-xl-flex header__viber-btn" href="https://invite.viber.com/?g2=AQAlqUtoae%2B8LlBnAxyJisOUPd%2B3C1KEpdVNmI8D7je%2Fg8VlbRqER7qNwtLMo%2BTD" target="_blank"><span><x-icons.viber /></span><span>Paolo във Viber</span></a>
+                @endif
                 <div class="login-con d-none d-xl-flex">
                     <!-- guest -->
                     @guest
@@ -301,15 +304,15 @@
             </div>
             @endforeach
             @if(isset($kumping_gradina) && $kumping_gradina)
-            <div id="{{ $type->icon_class }}" class="cat-cont">
+            <div id="{{ $type->icon_class }}" class="cat-cont cat-cont--link">
                 <img class="cat-cont__icon-img" width="42" height="20" src="{{ asset('Images/Categories/Icons/Small/' . $kumping_gradina->header_icon) }}" alt="{{$kumping_gradina->name}}">
 
                 <a href="{{ route('categories.show', $kumping_gradina->url) }}">{{ $kumping_gradina->name }}</a>
-                <div class="hover-con-cat">
-                    {{-- <div class="close-category d-flex d-lg-none">
+                {{-- <div class="hover-con-cat">
+                    <div class="close-category d-flex d-lg-none">
                         <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
-                    </div> --}}
-                </div>
+                    </div>
+                </div> --}}
             </div>
             @endif
             
@@ -396,7 +399,9 @@
                         </a>
                     </div>
                     @endif
-
+                    @if (isb2b())
+                        <a class="header__viber-btn header__viber-btn-mobile" href="https://invite.viber.com/?g2=AQAlqUtoae%2B8LlBnAxyJisOUPd%2B3C1KEpdVNmI8D7je%2Fg8VlbRqER7qNwtLMo%2BTD" target="_blank"><span><x-icons.viber /></span><span>Paolo във Viber</span></a>
+                    @endif
                 </div>
                 <div class="d-flex flex-column align-items-center mb-5">
 

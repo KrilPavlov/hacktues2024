@@ -327,3 +327,40 @@ body.stop-scrolling
 
 :is(.basket, .purchase-details) input
   background-color: white
+
+
+.footer__viber-btn 
+    position: absolute
+    left: 45%
+    background-color: #6855f0 !important
+    height: 60px
+    border-radius: 15px
+    border: thin solid #7261f1
+    padding: 1rem
+    display: flex
+    justify-content: center
+    align-items: center
+    gap: 5px
+    z-index: 10
+    transition: background-color 0.2s ease
+    span 
+        color: $white !important
+    
+    &:hover
+        background-color: #614eee
+    @media screen and (max-width: 1050px) 
+        left: 40%
+    @media screen and (max-width: 960px) 
+        left: 35%
+.footer__viber-btn-desktop 
+    display: none
+    @media screen and (min-width: 850px) 
+        display: flex
+.footer__viber-btn-mobile 
+    display: none
+    position: static
+    width: 200px
+    height: 40px
+    margin-inline: auto
+    @media screen and (max-width: 850px) 
+        display: flex
