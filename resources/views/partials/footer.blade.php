@@ -37,43 +37,43 @@
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
             <div class="title">Меню</div>
-            <a href="{{ route('home') }}" class="active" itemprop="url"><span itemprop="name">Начало</span></a>
-            <a href="{{ route('about_us') }}" itemprop="url"><span itemprop="name">За нас</span></a>
-            <a href="{{ route('partners') }}" itemprop="url"><span itemprop="name">Партньорство</span></a>
-            <a href="{{ route('blog') }}" itemprop="url"><span itemprop="name">Блог</span></a>
-            <a href="{{ route('contacts') }}" itemprop="url"><span itemprop="name">Контакти</span></a>
+            <a href="{{ route('home') }}" class="{{Route::is('home') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Начало</span></a>
+            <a href="{{ route('about_us') }}" class="{{Route::is('about_us') ? 'active' : ''}}" itemprop="url"><span itemprop="name">За нас</span></a>
+            <a href="{{ route('partners') }}" class="{{Route::is('partners') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Партньорство</span></a>
+            <a href="{{ route('blog') }}" class="{{Route::is('blog') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Блог</span></a>
+            <a href="{{ route('contacts') }}" class="{{Route::is('contacts') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Контакти</span></a>
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
             <div class="title">Пазаруване</div>
             @if(isB2b())
-                <a href="{{ route('categories.show', 'promotsii') }}" itemprop="url"><span itemprop="name">Намалени продукти</span></a>
+                <a href="{{ route('categories.show', 'promotsii') }}" class="{{Route::is('categories.show', 'promotsii') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Намалени продукти</span></a>
             @endif
             <!-- @if($blackFridayBtn)
                 <a href="{{ route('products.new') }}" itemprop="url"><span itemprop="name">Нови предложения</span></a>
             @endif -->
             @if($christmas)
-                <a href="{{ route('categories.show', 'koledno-namalenie') }}" itemprop="url"><span itemprop="name">Коледно намаление</span></a>
+                <a href="{{ route('categories.show', 'koledno-namalenie') }}" class="{{Route::is('categories.show', 'koledno-namalenie') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Коледно намаление</span></a>
             @endif
-            <a href="{{ route('categories.show', 'sezonni-predlojeniq') }}" itemprop="url"><span itemprop="name">Сезонни предложения</span></a>
-            <a href="{{ route('manufacturers.index') }}" itemprop="url"><span itemprop="name">Производители</span></a>
-            <a href="{{ route('compatibility') }}" itemprop="url"><span itemprop="name">Съвместимост</span></a>
-            <a href="{{ route('products') }}" itemprop="url"><span itemprop="name">Всички категории и продукти</span></a>
+            <a href="{{ route('categories.show', 'sezonni-predlojeniq') }}" class="{{Route::is('categories.show', 'sezonni-predlojeniq') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Сезонни предложения</span></a>
+            <a href="{{ route('manufacturers.index') }}" class="{{Route::is('manufacturers.index') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Производители</span></a>
+            <a href="{{ route('compatibility') }}" class="{{Route::is('compatibility') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Съвместимост</span></a>
+            <a href="{{ route('products') }}" class="{{Route::is('products') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Всички категории и продукти</span></a>
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
             <div class="title">Полезно</div>
-            <a href="{{ route('payments') }}" itemprop="url"><span itemprop="name">Методи на плащане</span></a>
-            <a href="{{ route('delivery') }}" itemprop="url"><span itemprop="name">Доставки и срокове</span></a>
-            <a href="{{ route('guarantee') }}" itemprop="url"><span itemprop="name">Гаранции и качество</span></a>
-            <a href="{{ route('return') }}" itemprop="url"><span itemprop="name">Право на отказ</span></a>
-            <a href="{{ route('replacement') }}" itemprop="url"><span itemprop="name">Замяна и връщане</span></a>
-            <a href="{{ route('faq') }}" itemprop="url"><span itemprop="name">Често задавани въпроси</span></a>
+            <a href="{{ route('payments') }}" class="{{Route::is('payments') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Методи на плащане</span></a>
+            <a href="{{ route('delivery') }}" class="{{Route::is('delivery') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Доставки и срокове</span></a>
+            <a href="{{ route('guarantee') }}" class="{{Route::is('guarantee') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Гаранции и качество</span></a>
+            <a href="{{ route('return') }}" class="{{Route::is('return') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Право на отказ</span></a>
+            <a href="{{ route('replacement') }}" class="{{Route::is('replacement') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Замяна и връщане</span></a>
+            <a href="{{ route('faq') }}" class="{{Route::is('faq') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Често задавани въпроси</span></a>
         </div>
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
             <div class="title">Информация</div>
-            <a href="{{ route('sitemap') }}" itemprop="url"><span itemprop="name">Карта на сайта</span></a>
-            <a href="{{ route('terms') }}" itemprop="url"><span itemprop="name">Общи условия</span></a>
-            <a href="{{ route('cookies') }}" itemprop="url"><span itemprop="name">Бисквитки</span></a>
-            <a href="{{ route('privacy_policy') }}" itemprop="url"><span itemprop="name">Политика на поверителност</span></a>
+            <a href="{{ route('sitemap') }}" class="{{Route::is('sitemap') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Карта на сайта</span></a>
+            <a href="{{ route('terms') }}" class="{{Route::is('terms') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Общи условия</span></a>
+            <a href="{{ route('cookies') }}" class="{{Route::is('cookies') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Бисквитки</span></a>
+            <a href="{{ route('privacy_policy') }}" class="{{Route::is('privacy_policy') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Политика на поверителност</span></a>
             <a href="https://ec.europa.eu/consumers/odr/main/index.cfm?event=main.home2.show&amp;lng=BG" rel="noreferrer" target="_blank" itemprop="url"><span itemprop="name">Online решаване на спорове</span></a>
         </div>
         <div class="clear"></div>
