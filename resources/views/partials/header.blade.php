@@ -251,8 +251,7 @@
                         <i class="arrow left"></i> <a href="javascript:;">{{ $type->name }}</a>
                     </div>
                     <div class="cat-scroll">
-                        @foreach($type->parentCategories->where('id', '!=', 317)->sortBy(function ($category) {
-                            return mb_strtolower($category->name);}) as $category)
+                        @foreach($type->parentCategories->where('id', '!=', 317) as $category)
                         @if($category->id == 293 || $category->id == 312 || $category->id == 318) <!-- remove black friday and b2b special -->
                         @continue
                         @endif

@@ -39,8 +39,7 @@
                                     <p></p>
                                 </li>
                             @endif
-                            @foreach ($category->getParents()->sortBy(function ($category) {
-                                    return mb_strtolower($category->name);}) as $parent)
+                            @foreach ($category->getParents() as $parent)
                                 <li>
                                     <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
                                     <p></p>
@@ -82,8 +81,7 @@
                                     <p></p>
                                 </li>
                             @endif
-                            @foreach ($category->getParents()->sortBy(function ($category) {
-                                    return mb_strtolower($category->name);}) as $parent)
+                            @foreach ($category->getParents() as $parent)
                                 <li>
                                     <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
                                     <p></p>
