@@ -553,6 +553,54 @@ class Item extends Model
 
         return null;
     }
+    
+    public function getStatusClassName()
+    {
+        if ($this->status_delivery_on_request) {
+            return 'warning';
+        }
+
+        if (isB2b()) {
+            // Warehouse 1 - dimitrovgrad, Warehouse 9 - sofia
+            if (Auth::user()->operatorRelation) {
+                if (Auth::user()->operatorRelation->warehouse == 1) {
+                    if ($this->warehouse_1_status == 1) {
+                        return 'exhausted';
+                    }
+                } else if (Auth::user()->operatorRelation->warehouse == 2) {
+                    if ($this->warehouse_9_status == 1) {
+                        return 'exhausted';
+                    }
+                } else if (Auth::user()->operatorRelation->warehouse == 3) {
+                    if ($this->warehouse_plovdiv_status == 1) {
+                        return 'exhausted';
+                    }
+                }
+            }
+            $qty = $this->getQty();
+            if ($qty < 1) {
+                return 'exhausted';
+            } else if ($qty >= 1 && $qty <= 10) {
+                return 'warning';
+            } else if ($qty > 10 && $qty <= 20) {
+                return 'warning';
+            } else if ($qty > 20) {
+                return 'available';
+            }
+        }
+
+        if ($this->status == 1) {
+            return 'available';
+        } else if ($this->status == 2) {
+            return 'warning';
+        } else if ($this->status == 3) {
+            return 'exhausted';
+        } else if ($this->status == 4) {
+            return 'exhausted';
+        }
+
+        return null;
+    }
 
     public function getRatingHtml($wrapper = true)
     {
