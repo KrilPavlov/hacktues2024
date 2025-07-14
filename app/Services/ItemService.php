@@ -11,6 +11,7 @@ use App\Models\Item;
 use App\Models\ItemType;
 use App\Models\Status;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 
@@ -18,7 +19,7 @@ class ItemService
 {
     public function getFilterManufacturers($request = null)
     {
-        if($request && isset($request['manufacturer'])){
+        if ($request && isset($request['manufacturer'])) {
             return $request['manufacturer'];
         }
         $filterManufacturers = [];
@@ -31,20 +32,20 @@ class ItemService
 
     public function getFilterBrands($request = null)
     {
-        if($request && isset($request['brand'])){
+        if ($request && isset($request['brand'])) {
             return $request['brand'];
         }
         $filterBrands = [];
         if (Cookie::has('brand')) {
             $filterBrands = json_decode(Cookie::get('brand'), true);
         }
-        
+
         return $filterBrands;
     }
 
     public function getFilterModels($request = null)
     {
-        if($request && isset($request['model'])){
+        if ($request && isset($request['model'])) {
             return $request['model'];
         }
         $filterModels = [];
@@ -57,7 +58,7 @@ class ItemService
 
     public function getFilterYears($request = null)
     {
-        if($request && isset($request['years'])){
+        if ($request && isset($request['years'])) {
             return $request['years'];
         }
         $filterYears = [];
@@ -71,7 +72,7 @@ class ItemService
 
     public function getFilterRating($request = null)
     {
-        if($request && isset($request['reating'])){
+        if ($request && isset($request['reating'])) {
             return $request['reating'];
         }
         $filterRating = [];
@@ -156,16 +157,16 @@ class ItemService
     public function getAllPages(array $categoryIds, array $filterManufacturers, array $filterBrands, $filterModels, $filterYears, $filterAdditionalValues, $show)
     {
         $itemsOnPages = Item::select('items.*', 'items_types.value', 'items_types.name')
-            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
-            ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
+            ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
+            ->when(!empty($filterManufacturers), function ($query) use ($filterManufacturers) {
                 return $query->whereIn('manufacturer', $filterManufacturers);
             })
-            ->when(!empty($filterBrands) && empty($filterModels), function($query) use ($filterBrands) {
+            ->when(!empty($filterBrands) && empty($filterModels), function ($query) use ($filterBrands) {
                 return $query->addSelect('items_compatibles.brand')
                     ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
                     ->whereIn('items_compatibles.brand', $filterBrands);
             })
-            ->when(!empty($filterBrands) &&!empty($filterModels), function ($query) use ($filterModels, $filterBrands) {
+            ->when(!empty($filterBrands) && !empty($filterModels), function ($query) use ($filterModels, $filterBrands) {
                 return $query->addSelect('items_compatibles.model')
                     ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
                     ->whereIn('items_compatibles.brand', $filterBrands)
@@ -178,7 +179,7 @@ class ItemService
                     ->whereIn('ic.model', $filterModels)
                     ->whereIn('ic.year', $filterYears);
             })
-            ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
+            ->when(!empty($filterAdditionalValues), function ($query) use ($filterAdditionalValues) {
                 $values = array_keys($filterAdditionalValues);
                 $names = Arr::flatten($filterAdditionalValues);
                 return $query->addSelect('items_types.value as item_type_value', 'items_types.name')
@@ -195,16 +196,16 @@ class ItemService
     public function getCategoryItems(array $categoryIds, array $filterManufacturers, array $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort)
     {
         $items = Item::select('items.*')
-            ->whereRaw('items.id in (select item from items_categories where category in ('.implode(',', $categoryIds).'))')
-            ->when(!empty($filterManufacturers), function($query) use ($filterManufacturers) {
+            ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
+            ->when(!empty($filterManufacturers), function ($query) use ($filterManufacturers) {
                 return $query->whereIn('manufacturer', $filterManufacturers);
             })
-            ->when(!empty($filterBrands) && empty($filterModels), function($query) use ($filterBrands) {
+            ->when(!empty($filterBrands) && empty($filterModels), function ($query) use ($filterBrands) {
                 return $query->addSelect('items_compatibles.brand')
                     ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
                     ->whereIn('items_compatibles.brand', $filterBrands);
             })
-            ->when(!empty($filterBrands) &&!empty($filterModels), function ($query) use ($filterModels, $filterBrands) {
+            ->when(!empty($filterBrands) && !empty($filterModels), function ($query) use ($filterModels, $filterBrands) {
                 return $query->addSelect('items_compatibles.model')
                     ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
                     ->whereIn('items_compatibles.brand', $filterBrands)
@@ -217,10 +218,10 @@ class ItemService
                     ->whereIn('ic.model', $filterModels)
                     ->whereIn('ic.year', $filterYears);
             })
-            ->when(!empty($filterRating), function($query) use ($filterRating) {
+            ->when(!empty($filterRating), function ($query) use ($filterRating) {
                 return $query->whereIn('reating', $filterRating);
             })
-            ->when(!empty($filterAdditionalValues), function($query) use ($filterAdditionalValues) {
+            ->when(!empty($filterAdditionalValues), function ($query) use ($filterAdditionalValues) {
                 $values = array_keys($filterAdditionalValues);
                 $names = Arr::flatten($filterAdditionalValues);
                 return $query->addSelect('items_types.value as item_type_value', 'items_types.name as item_type_name')
@@ -228,15 +229,18 @@ class ItemService
                     ->whereIn('items_types.value', $values)
                     ->whereIn('items_types.name', $names);
             })
-            ->when(Cookie::has('fprice'), function($query) {
-                return $query->where(function($query) {
+            ->when(Cookie::has('fprice'), function ($query) {
+                return $query->where(function ($query) {
                     $query->selectRaw('COALESCE(promo,items.price)');
                 }, '>=', Cookie::get('fprice'));
             })
-            ->when(Cookie::has('tprice'), function($query) {
-                return $query->where(function($query) {
+            ->when(Cookie::has('tprice'), function ($query) {
+                return $query->where(function ($query) {
                     $query->selectRaw('COALESCE(promo,items.price)');
                 }, '<=', Cookie::get('tprice'));
+            })
+            ->when(isB2b(), function ($query) {
+                return $query->b2bWarehouseOrder();
             })
             ->groupBy('items.id')
             ->offset($offset)
@@ -281,7 +285,7 @@ class ItemService
         $total = (empty($optionQuantities)) ? $item->quantity : $optionQuantities;
 
         if ($total <= 0) {
-            if (in_array($item->status, [3,4])) {
+            if (in_array($item->status, [3, 4])) {
                 $itemStatus = $item->status;
             } else {
                 $itemStatus = 3;

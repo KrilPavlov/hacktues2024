@@ -145,6 +145,22 @@ class Item extends Model
         return $query->where('qty', '>', 0);
     }
 
+    public function scopeB2bWarehouseOrder($query)
+    {
+        $userWarehouse = Auth::user()->operatorRelation->warehouse;
+
+        return $query->orderByRaw("
+        CASE 
+            WHEN status_delivery_on_request = 1 THEN 0
+            WHEN warehouse_1_status = 1 AND {$userWarehouse} = 1 THEN 1
+            WHEN warehouse_9_status = 1 AND {$userWarehouse} = 2 THEN 1
+            WHEN warehouse_plovdiv_status = 1 AND {$userWarehouse} = 3 THEN 1
+            WHEN qty < 1 THEN 1
+            ELSE 0 
+        END
+    ");
+    }
+
     // Relations
     public function categories()
     {

@@ -139,6 +139,9 @@ class ItemController extends Controller
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
             })
+            ->when(isB2b(), function ($query) {
+                return $query->b2bWarehouseOrder();
+            })
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
@@ -243,6 +246,9 @@ class ItemController extends Controller
                 return $query->where(function ($query) {
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
+            })
+            ->when(isB2b(), function ($query) {
+                return $query->b2bWarehouseOrder();
             })
             ->offset($offset)
             ->limit($show)
@@ -403,6 +409,9 @@ class ItemController extends Controller
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
             })
+            ->when(isB2b(), function ($query) {
+                return $query->b2bWarehouseOrder();
+            })
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
@@ -508,6 +517,9 @@ class ItemController extends Controller
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
             })
+            ->when(isB2b(), function ($query) {
+                return $query->b2bWarehouseOrder();
+            })
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
@@ -582,6 +594,9 @@ class ItemController extends Controller
                 return $query->where(function ($query) {
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
+            })
+            ->when(isB2b(), function ($query) {
+                return $query->b2bWarehouseOrder();
             })
             ->offset($offset)
             ->limit($show)
@@ -761,6 +776,9 @@ class ItemController extends Controller
                 return $query->where(function ($query) {
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
+            })
+            ->when(isB2b(), function ($query) {
+                return $query->b2bWarehouseOrder();
             })
             ->offset($offset)
             ->limit($show)
