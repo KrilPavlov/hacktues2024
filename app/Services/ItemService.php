@@ -242,6 +242,9 @@ class ItemService
             ->when(isB2b(), function ($query) {
                 return $query->b2bWarehouseOrder();
             })
+            ->when(!isB2b(), function ($query) {
+                return $query->warehouseOrder();
+            })
             ->groupBy('items.id')
             ->offset($offset)
             ->limit($show)

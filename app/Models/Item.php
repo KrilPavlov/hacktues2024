@@ -159,6 +159,19 @@ class Item extends Model
             ELSE 0 
         END
     ");
+        
+
+    }
+    public function scopeWarehouseOrder($query)
+    {
+        return $query->orderByRaw("
+        CASE 
+            WHEN status > 2 THEN 1
+            ELSE 0
+        END
+    ");
+        
+
     }
 
     // Relations

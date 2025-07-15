@@ -142,6 +142,9 @@ class ItemController extends Controller
             ->when(isB2b(), function ($query) {
                 return $query->b2bWarehouseOrder();
             })
+            ->when(!isB2b(), function ($query) {
+                return $query->warehouseOrder();
+            })
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
@@ -249,6 +252,9 @@ class ItemController extends Controller
             })
             ->when(isB2b(), function ($query) {
                 return $query->b2bWarehouseOrder();
+            })
+            ->when(!isB2b(), function ($query) {
+                return $query->warehouseOrder();
             })
             ->offset($offset)
             ->limit($show)
@@ -412,6 +418,9 @@ class ItemController extends Controller
             ->when(isB2b(), function ($query) {
                 return $query->b2bWarehouseOrder();
             })
+            ->when(!isB2b(), function ($query) {
+                return $query->warehouseOrder();
+            })
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
@@ -520,6 +529,9 @@ class ItemController extends Controller
             ->when(isB2b(), function ($query) {
                 return $query->b2bWarehouseOrder();
             })
+            ->when(!isB2b(), function ($query) {
+                return $query->warehouseOrder();
+            })
             ->offset($offset)
             ->limit($show)
             ->customOrder($sort)
@@ -597,6 +609,9 @@ class ItemController extends Controller
             })
             ->when(isB2b(), function ($query) {
                 return $query->b2bWarehouseOrder();
+            })
+            ->when(!isB2b(), function ($query) {
+                return $query->warehouseOrder();
             })
             ->offset($offset)
             ->limit($show)
@@ -779,6 +794,9 @@ class ItemController extends Controller
             })
             ->when(isB2b(), function ($query) {
                 return $query->b2bWarehouseOrder();
+            })
+            ->when(!isB2b(), function ($query) {
+                return $query->warehouseOrder();
             })
             ->offset($offset)
             ->limit($show)
