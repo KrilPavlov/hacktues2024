@@ -87,6 +87,8 @@ use App\Services\Admin\EmagService;
 use App\Http\Controllers\Admin\QuantityDiscountController as AdminQuantityDiscountController;
 use App\Models\QuantityDiscount;
 use App\Http\Controllers\Admin\BrandController as AdminBrandController;
+use App\Http\Controllers\Admin\LinsonmotoController;
+use App\Models\LinsonmotoProduct;
 
 /*
 |--------------------------------------------------------------------------
@@ -364,6 +366,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/categories-mass/update', [AdminCategoryMassUpdateController::class, 'update'])->name('categories-mass.update');
         Route::put('/categories-mass/remove-promo', [AdminCategoryMassUpdateController::class, 'promoRemove'])->name('categories-mass.promo-remove');
 
+        Route::post('linsonmoto-categories/update', [LinsonmotoController::class, 'update'])->name('linsonmoto-categories.update');
+        Route::resource('linsonmoto-categories', LinsonmotoController::class)->except('update');
 
 
         Route::get('orders/index/{fast_order?}', [AdminOrderController::class, "index"])->name('orders.index');
@@ -525,7 +529,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('free-delivery/categories', [AdminFreeDeliveryController::class, 'getCategoriesDatatable'])->name('free-delivery.categories');
     Route::post('free-delivery/manufacturers', [AdminFreeDeliveryController::class, 'getManufacturersDatatable'])->name('free-delivery.manufacturers');
 
-
+    Route::post('linsonmoto-categories', [LinsonmotoController::class, 'getDatatable'])->name('linsonmoto-categories.datatable');
 
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
     // Route::post('/speedy/streets', [SpeedyController::class, 'streets'])->name('speedy.streets');

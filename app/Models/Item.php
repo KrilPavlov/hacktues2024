@@ -159,8 +159,6 @@ class Item extends Model
             ELSE 0 
         END
     ");
-        
-
     }
     public function scopeWarehouseOrder($query)
     {
@@ -170,8 +168,6 @@ class Item extends Model
             ELSE 0
         END
     ");
-        
-
     }
 
     // Relations
@@ -258,6 +254,9 @@ class Item extends Model
 
     public function getImagePath($size = 'Medium')
     {
+        if ($this->linsonmoto_id) {
+            return $this->getImage();
+        }
         return asset('Images/Items/' . $size . '/' . $this->getImage());
     }
 
@@ -566,7 +565,7 @@ class Item extends Model
 
         return null;
     }
-    
+
     public function getStatusClassName()
     {
         if ($this->status_delivery_on_request) {
@@ -1119,7 +1118,7 @@ class Item extends Model
             2 => 'СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ',
             3 => 'СКЛАД ПЛОВДИВ'
         ];
-        
+
         $db_warehouses = unserialize($this->warehouse);
         if ($db_warehouses && isset($db_warehouses[$warehouses[$warehouse_number]])) {
             $warehouse_quantity = $db_warehouses[$warehouses[$warehouse_number]];
