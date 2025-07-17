@@ -197,8 +197,9 @@ export default {
                 return;
             }
             let $changeQuantityResponse = await this.changeQuantity(this.product.rowId, newv);
-            if ($changeQuantityResponse.success) {
-                this.latest_valid_quantity = newv;
+            console.log($changeQuantityResponse)
+            if ($changeQuantityResponse) {
+                this.quantity = newv;
             } else if($changeQuantityResponse.max_quantity) {
                 this.quantity = $changeQuantityResponse.max_quantity;
             }

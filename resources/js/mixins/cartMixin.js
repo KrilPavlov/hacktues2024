@@ -1,23 +1,23 @@
 export default {
     computed: {
-        products: function() {
-            return this.$store.state.products
+        products: function () {
+            return this.$store.state.products;
         },
-        total: function() {
-            return this.$store.state.total
+        total: function () {
+            return this.$store.state.total;
         },
-        original_total: function() {
-            return this.$store.state.original_total
+        original_total: function () {
+            return this.$store.state.original_total;
         },
-        productsCount: function() {
-            return this.$store.state.productsCount
+        productsCount: function () {
+            return this.$store.state.productsCount;
         },
-        free: function() {
-            return this.$store.state.free
+        free: function () {
+            return this.$store.state.free;
         },
-        quantityDiscount: function() {
-            return this.$store.state.quantityDiscount
-        }
+        quantityDiscount: function () {
+            return this.$store.state.quantityDiscount;
+        },
     },
     /*watch: {
         products: function(newv, oldv) {
@@ -30,86 +30,88 @@ export default {
             this.$emit('productsCount', newv)
         }
     },*/
-    created: function() {
-        this.getCart()
+    created: function () {
+        this.getCart();
     },
     methods: {
-        getCart: function() {
-            axios.get('/cart')
-                .then(res => {
-                    this.updateStore(res)
+        getCart: function () {
+            axios
+                .get("/cart")
+                .then((res) => {
+                    this.updateStore(res);
                 })
-                .catch(err => {
-                    console.log(err)
-
-                })
+                .catch((err) => {
+                    console.log(err);
+                });
         },
-        remove: function(row_id) {
-            axios.delete('/cart/remove', {
-                data: {
-                    row_id: row_id
-                }
-            })
-                .then(res => {
-                    this.updateStore(res)
+        remove: function (row_id) {
+            axios
+                .delete("/cart/remove", {
+                    data: {
+                        row_id: row_id,
+                    },
                 })
-                .catch(err => {
-                    console.log(err)
+                .then((res) => {
+                    this.updateStore(res);
                 })
+                .catch((err) => {
+                    console.log(err);
+                });
         },
-        removeOne: function(row_id) {
-            axios.put('/cart/remove-quantity', {
-                row_id: row_id
-            })
-                .then(res => {
-                    this.updateStore(res)
+        removeOne: function (row_id) {
+            axios
+                .put("/cart/remove-quantity", {
+                    row_id: row_id,
                 })
-                .catch(err => {
-                    console.log(err)
+                .then((res) => {
+                    this.updateStore(res);
                 })
+                .catch((err) => {
+                    console.log(err);
+                });
         },
-        addOne: async function(row_id) {
+        addOne: async function (row_id) {
             try {
-            const res = await axios.put('/cart/add-quantity', {
-                row_id: row_id
-            })
+                const res = await axios.put("/cart/add-quantity", {
+                    row_id: row_id,
+                });
                 if (res.data.success) {
                     this.updateStore(res);
                     return true;
                 }
                 return false;
-            } catch (err) {
-            console.log(err);
-            return false;
-            }
-        },
-        changeQuantity: async function(row_id, quantity) {
-            try {
-                const res = await axios.put('/cart/update-quantity', {
-                    row_id: row_id,
-                    quantity: quantity
-                });
-            
-                if (res.data.success) {
-                    this.updateStore(res);
-                    return true;
-                }
-            
-                return res.data;
             } catch (err) {
                 console.log(err);
                 return false;
             }
         },
-        updateStore: function(res) {
-            this.$store.commit('products', res.data.products)
-            this.$store.commit('total', res.data.total)
-            this.$store.commit('original_total', res.data.original_total)
-            this.$store.commit('tax', res.data.tax)
-            this.$store.commit('weight', res.data.weight)
-            this.$store.commit('productsCount', res.data.productsCount)
-            this.$store.commit('free', res.data.free)
-            this.$store.commit('quantityDiscount', res.data.quantityDiscount)
-        }
-    }
-}
+        changeQuantity: async function (row_id, quantity) {
+            try {
+                const res = await axios.put("/cart/update-quantity", {
+                    row_id: row_id,
+                    quantity: quantity,
+                });
+
+                if (!res.data.success) {
+                    return res.data;
+                }
+
+                this.updateStore(res);
+                return true;
+            } catch (err) {
+                console.log(err);
+                return false;
+            }
+        },
+        updateStore: function (res) {
+            this.$store.commit("products", res.data.products);
+            this.$store.commit("total", res.data.total);
+            this.$store.commit("original_total", res.data.original_total);
+            this.$store.commit("tax", res.data.tax);
+            this.$store.commit("weight", res.data.weight);
+            this.$store.commit("productsCount", res.data.productsCount);
+            this.$store.commit("free", res.data.free);
+            this.$store.commit("quantityDiscount", res.data.quantityDiscount);
+        },
+    },
+};
