@@ -385,7 +385,7 @@
                                 <span>@{{ tax }} лв.</span>
                             </div>
                             @if($free > 0)
-                            @if(Cart::total() < $free) <p class="sm-text red-color-text">(Остават {{ priceFormat($free - Cart::total()) }} лв. до безплатна доставка)</p>
+                            @if(Cart::total() < $free) <p class="sm-text red-color-text">(Остават {{ priceFormat($free - Cart::total()) }} лв. / {{convertInEur($free - Cart::total())}} до безплатна доставка)</p>
                                 @endif
                                 @endif
                                 <div class="form-group">
@@ -458,7 +458,7 @@
                                 </div>
                                 <p class="sm-text">@{{ selected_delivery_method_object.name }}</p>
                                 @if($free > 0)
-                                @if(Cart::total() < $free) <p class="sm-text red-color-text">(Остават {{ priceFormat($free - Cart::total()) }} лв. до безплатна доставка)</p>
+                                @if(Cart::total() < $free) <p class="sm-text red-color-text">(Остават {{ priceFormat($free - Cart::total()) }} лв./ {{convertInEur($free - Cart::total())}} до безплатна доставка)</p>
                                     @endif
                                     @endif
                                 </div>

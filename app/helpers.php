@@ -243,3 +243,10 @@ function getItemVisibility() {
 function customPasswordMailHash($mail, $password) {
     return md5($mail . md5($password));
 }
+
+
+function convertInEur($bgn)
+{
+    $converter = config('app.bgn_to_eur');
+    return priceFormat($bgn / $converter) . ' €';
+}

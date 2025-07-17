@@ -8,10 +8,10 @@
             <br />Закупени продукти: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ $order->itemsRelation->sum('quantity') }}</strong>
             <br />Обща сума: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ $order->getProductsTotal() }} лв.</strong>
 
-            <br />Доставка: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format($deliveryPrice, 2) }} лв.</strong>
-            <br />ДДС 20% (включено): <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format(round($order->amount - ($order->amount/1.2), 2), 2) }} лв.</strong>
-            @if($order->code)<br />Промокод({{$order->getPromocodeName()}}): <strong style="color:#000000; text-decoration:none; font-weight:normal;">-{{ number_format($order->getPromocodeValue(), 2) }} лв.</strong>@endif
-            <br />Крайно салдо: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format($order->amount, 2) }} лв.</strong>
+            <br />Доставка: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format($deliveryPrice, 2) }} лв. / {{convertInEur($deliveryPrice)}}</strong>
+            <br />ДДС 20% (включено): <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format(round($order->amount - ($order->amount/1.2), 2), 2) }} лв. / {{convertInEur(round($order->amount - ($order->amount/1.2)))}}</strong>
+            @if($order->code)<br />Промокод({{$order->getPromocodeName()}}): <strong style="color:#000000; text-decoration:none; font-weight:normal;">-{{ number_format($order->getPromocodeValue(), 2) }} лв./ {{convertInEur($order->getPromocodeValue())}}</strong>@endif
+            <br />Крайно салдо: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format($order->amount, 2) }} лв. / {{convertInEur($order->amount)}}</strong>
 
             @if($order->payment == 1)
             <br /> Метод на плащане: <strong style="color:#000000; text-decoration:none; font-weight:normal;">Плащане при доставка</strong>

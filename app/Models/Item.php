@@ -159,8 +159,6 @@ class Item extends Model
             ELSE 0 
         END
     ");
-        
-
     }
     public function scopeWarehouseOrder($query)
     {
@@ -170,8 +168,6 @@ class Item extends Model
             ELSE 0
         END
     ");
-        
-
     }
 
     // Relations
@@ -321,9 +317,11 @@ class Item extends Model
         return false;
     }
 
-    public function getPromoDifference()
+    public function getPromoDifference($currency = 'BGN')
     {
-        return number_format($this->price - $this->getFinalPrice(), 2);
+        return $currency == 'BGN' 
+        ? number_format($this->price - $this->getFinalPrice(), 2)
+        : convertInEur($this->price - $this->getFinalPrice());
     }
 
     public function getPromoPercent()
@@ -566,7 +564,7 @@ class Item extends Model
 
         return null;
     }
-    
+
     public function getStatusClassName()
     {
         if ($this->status_delivery_on_request) {
@@ -1119,7 +1117,7 @@ class Item extends Model
             2 => 'СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ',
             3 => 'СКЛАД ПЛОВДИВ'
         ];
-        
+
         $db_warehouses = unserialize($this->warehouse);
         if ($db_warehouses && isset($db_warehouses[$warehouses[$warehouse_number]])) {
             $warehouse_quantity = $db_warehouses[$warehouses[$warehouse_number]];
