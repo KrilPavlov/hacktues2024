@@ -39,11 +39,11 @@ class LinsonmotoController extends Controller
 
                 foreach ($maxautoCategories as $curr_category) {
                     $parent = $curr_category->parent;
-                    $name = $curr_category->name;
+                    $name = $curr_category->typeRelation?->name . ' -> ' . $curr_category->name;
                     if ($parent) {
-                        $name = $parent->name . ' -> ' . $curr_category->name;
+                        $name = $parent->typeRelation?->name . ' -> ' . $parent->name . ' -> ' . $curr_category->name;
                         if ($parent->parent) {
-                            $name = $parent->parent->name . ' -> ' . $name;
+                            $name = $parent->parent?->name . ' -> ' . $parent->parent->name . ' -> ' . $name;
                         }
                     }
                     $selected = $category->category_id == $curr_category->id ? 'selected' : '';
