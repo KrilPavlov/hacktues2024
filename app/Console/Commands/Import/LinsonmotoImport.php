@@ -190,6 +190,7 @@ class LinsonmotoImport extends Command
             $item->visibility = 1;
             $item->published = true;
             $item->linsonmoto_id = $data->linsonmoto_id;
+            $item->delivery=1;
             $item->save();
 
             $this->setSeo($item);
