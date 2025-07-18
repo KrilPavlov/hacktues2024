@@ -43,7 +43,7 @@ class LinsonmotoController extends Controller
                     if ($parent) {
                         $name = $parent->typeRelation->name . ' -> ' . $parent->name . ' -> ' . $curr_category->name;
                         if ($parent->parent) {
-                            $name = $parent->typeRelation->name . ' -> ' . $parent->parent?->name . ' -> ' . $parent->parent->name . ' -> ' . $name;
+                            $name = $parent->typeRelation->name . ' -> ' . $parent->parent->name . ' -> ' . $parent->parent->name . ' -> ' . $name;
                         }
                     }
                     $selected = $category->category_id == $curr_category->id ? 'selected' : '';
