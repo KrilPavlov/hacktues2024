@@ -67,10 +67,11 @@
 @push('scripts')
     <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
     <!-- Select2 CSS & JS -->
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    {{-- <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script> --}}
     <script>
         $(document).ready(function() {
+
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -146,11 +147,26 @@
                             "sortable": true
                         },
                     ],
+
                 });
             }
+            // datatable.on('draw', function() {
+            //     toggleRemoveFiltersButton();
+            // });
             datatable.on('draw', function() {
-                toggleRemoveFiltersButton();
+                $('.maxauto-select').each(function(index) {
+                    const mySelect = $(this).select2({
+                        placeholder: "-- Избери --",
+                        allowClear: true,
+                        width: 'resolve',
+                    });
+                    $(this).closest('td').on('click', function(e){
+                        e.stopPropagation();
+                        mySelect.select2('open');
+                    });
+                });
             });
+
 
             function fill_ids(list_id) {
                 // Get the row data of the selected documents

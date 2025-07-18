@@ -130,11 +130,9 @@ class LinsonmotoImport extends Command
                         'name' => $item->brand,
                     ]
                 );
-                $this->info('Марка пеше обновен, създаден.');
             }
 
             // Create/Update Item
-            $this->info('Започва създадване на продукт.');
             $maxauto_item = Item::where('linsonmoto_id', $item->linsonmoto_id)->first();
             if ($maxauto_item) {
                 $maxauto_item->quantity = 25;
