@@ -33,6 +33,10 @@ class ItemMedia extends Model
 
     public function getImagePath($size = 'Medium')
     {
+        $item = Item::find($this->item);
+        if ($item && $item->linsonmoto_id) {
+            return $this->image;
+        }
         return asset('Images/Items/' . $size . '/' . $this->image);
     }
     public function deleteImage()

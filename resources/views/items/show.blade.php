@@ -129,7 +129,7 @@
                                                     alt="{{ $item->name }} - {{ $altCount }}"
                                                     title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com"
                                                     itemprop="image" class="lazy"
-                                                    src="{{ asset('Images/Items/Big/' . $image->image) }}" style="">
+                                                    src="{{ $image->getImagePath('Big')}}" style="">
                                             </li>
                                             @php $altCount++ @endphp
                                         @endforeach
@@ -139,7 +139,7 @@
                                                 aria-hidden="false">
                                                 <img width="700px" height="700px" alt="{{ $image->alt }}"
                                                     title="{{ $image->alt }} - MaxAuto24.com" itemprop="image"
-                                                    class="lazy" src="{{ asset('Images/Items/Big/' . $image->image) }}"
+                                                    class="lazy" src="{{ $image->getImagePath('Big') }}"
                                                     style="">
                                             </li>
                                             @php $altCount++ @endphp
@@ -158,7 +158,7 @@
                                         <p></p>
                                         <img width="120px" height="120px" alt="{{ $image->alt }}"
                                             title="{{ $image->alt }} - MaxAuto24.com" class="lazy"
-                                            src="{{ asset('Images/Items/Small/' . $image->image) }}" style="">
+                                            src="{{ $image->getImagePath('Small') }}" style="">
                                     </a>
                                     @php $altCount++ @endphp
                                 @endforeach
@@ -168,7 +168,7 @@
                                         <p></p>
                                         <img width="120px" height="120px" alt="{{ $image->alt }}"
                                             title="{{ $image->alt }} - MaxAuto24.com" class="lazy"
-                                            src="{{ asset('Images/Items/Small/' . $image->image) }}" style="">
+                                            src="{{ $image->getImagePath('Small') }}" style="">
                                     </a>
                                     @php $altCount++ @endphp
                                 @endforeach

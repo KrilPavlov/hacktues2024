@@ -135,7 +135,7 @@ class LinsonmotoImport extends Command
             // Create/Update Item
             $maxauto_item = Item::where('linsonmoto_id', $item->linsonmoto_id)->first();
             if ($maxauto_item) {
-                $maxauto_item->quantity = 25;
+                $maxauto_item->quantity = 10;
                 $maxauto_item->save();
             } else {
                 $maxauto_item = $this->createItem($item, $brand);
@@ -193,6 +193,7 @@ class LinsonmotoImport extends Command
 
             $this->setSeo($item);
             $this->setImages($item, $data);
+            $item->categories()->attach($linsonmoto_category->category_id);
 
             return $item;
         }
