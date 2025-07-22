@@ -22,10 +22,13 @@
                 @php $finalPrice = $item->getFinalPrice(); @endphp
                 <input type="hidden" id="promo" value="{{ $finalPrice }}">
                 <meta itemprop="price" content="{{ number_format($finalPrice, 2) }}">
-                <span id="p1" class="actual">{{ number_format($finalPrice, 2) }} лв. / {{convertInEur($finalPrice)}}</span>
-                <span id="p2" class="old ml-5">
-                    <p></p>{{ number_format($item->price, 2) }} лв. / {{convertInEur($item->price)}}
-                </span>
+                <div class="price-wrapper">
+                    
+                    <span id="p2" class="old ml-5">
+                        {{ number_format($item->price, 2) }} лв. / {{convertInEur($item->price)}}
+                    </span>
+                    <span id="p1" class="actual">{{ number_format($finalPrice, 2) }} лв. / {{convertInEur($finalPrice)}}</span>
+                </div>
                 <span id="p3" class="discount">Отстъпка:
                     <strong>{{ $item->getPromoPercent() }}%</strong><br>Спестявате:
                     <strong>{{ $item->getPromoDifference() }} лв. / {{$item->getPromoDifference('EUR')}}</strong></span>
