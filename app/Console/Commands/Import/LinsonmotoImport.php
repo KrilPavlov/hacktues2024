@@ -180,7 +180,7 @@ class LinsonmotoImport extends Command
             $item->code = $data->linsonmoto_id;
             $item->manufacturer = $brand->id;
             $item->label = 'a:3:{s:10:"background";s:7:"#000000";s:5:"color";s:7:"#000000";s:4:"text";N;}';
-            $item->url = $this->getSlug($item->name, Item::class);
+            $item->url = $this->getSlug($data->name, Item::class);
             $item->name = $data->name;
             $item->description = $data->description;
             $item->quantity = 25;
@@ -268,6 +268,7 @@ class LinsonmotoImport extends Command
     }
     public function getSlug($name, $model)
     {
+        dd($name);
         $slug = Str::slug($name);
         if ($model === Item::class) {
             $slug = 'pr-' . $slug;
