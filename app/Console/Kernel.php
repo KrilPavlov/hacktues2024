@@ -44,6 +44,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('orders:check-delivery')->hourly();
         $schedule->command('sync:emag')->hourly();
         $schedule->job(new ReleaseStaleLockedOrders())->everyFiveMinutes();
+        $schedule->command('import:linsonmoto --tries=3')->daily();
     }
 
     /**
