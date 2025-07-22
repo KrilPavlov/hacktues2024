@@ -268,7 +268,6 @@ class LinsonmotoImport extends Command
     }
     public function getSlug($name, $model)
     {
-        dd($name);
         $slug = Str::slug($name);
         if ($model === Item::class) {
             $slug = 'pr-' . $slug;
