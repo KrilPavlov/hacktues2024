@@ -182,13 +182,13 @@ class LinsonmotoImport extends Command
             $item->label = 'a:3:{s:10:"background";s:7:"#000000";s:5:"color";s:7:"#000000";s:4:"text";N;}';
             $item->url = $this->getSlug($data->name, Item::class);
             $item->name = $data->name;
-            $item->description = $data->description;
-            $item->quantity = 25;
+            $item->description = $this->fixBrokenListItems($data->description);
+            $item->quantity = 10;
             $item->status = 1;
             $item->visibility = 1;
             $item->published = true;
             $item->linsonmoto_id = $data->linsonmoto_id;
-            $item->delivery=1;
+            $item->delivery = 1;
             $item->save();
 
             $this->setSeo($item);
@@ -263,7 +263,7 @@ class LinsonmotoImport extends Command
             $seo->type = 8;
         }
         $seo->seot = $item->name;
-        $seo->seod = $item->description;
+        $seo->seod = $this->cleanAndExtractSeoText($item->description);
         $seo->save();
     }
     public function getSlug($name, $model)
@@ -295,5 +295,49 @@ class LinsonmotoImport extends Command
             && !(Str::contains($category_name,  'мтв-вело')
                 && Str::contains($category_name,  'стойки'))
             && !Str::contains($category_name,  'карбуратори');
+    }
+
+    private function fixBrokenListItems($html)
+    {
+        $html = html_entity_decode($html);
+
+        $html = preg_replace('/<li>\s*<li>/', '<li>', $html);
+        $html = preg_replace('/<\/li>\s*<\/li>/', '</li>', $html);
+
+        $html = preg_replace('/<p>\s*<\/p>/', '', $html);
+
+        return $html;
+    }
+
+    function cleanAndExtractSeoText($html, $maxLength = 160)
+    {
+        // 1. Поправи грешно вложени <li> тагове (напр. <li><li> -> <li>)
+        $html = preg_replace('/<li>\s*<li>/', '<li>', $html);
+        $html = preg_replace('/<\/li>\s*<\/li>/', '</li>', $html);
+        $html = preg_replace('/<p>\s*<\/p>/', '', $html); // премахни празни параграфи
+
+        // 2. Замени <li>, <p>, <br> и <div> с интервал преди strip
+        $html = str_ireplace(['<li>', '</li>', '<p>', '</p>', '<br>', '<br/>', '<br />', '</div>', '<div>'], ' ', $html);
+
+        // 3. Премахни HTML тагове и декодирай entities
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        // 4. Изчисти множествени интервали и нови редове
+        $text = preg_replace('/\s+/', ' ', $text);
+        $text = trim($text);
+
+        // 5. Ограничаване до $maxLength символа без рязане на думи
+        if (mb_strlen($text) > $maxLength) {
+            $cut = mb_substr($text, 0, $maxLength);
+            $lastSpace = mb_strrpos($cut, ' ');
+            if ($lastSpace !== false) {
+                $text = mb_substr($cut, 0, $lastSpace);
+            } else {
+                $text = $cut;
+            }
+            $text .= '...';
+        }
+
+        return $text;
     }
 }

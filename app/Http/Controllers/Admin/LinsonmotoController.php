@@ -25,7 +25,7 @@ class LinsonmotoController extends Controller
         })
             ->orderBy('id', 'desc');
 
-        $maxautoCategories = Category::orderBy('name', 'asc')
+        $maxautoCategories = Category::withoutGlobalScopes()->orderBy('name', 'asc')
             ->where('published', 1)->get();
 
         return DataTables::of($categories)
@@ -60,7 +60,7 @@ class LinsonmotoController extends Controller
     public function update(Request $request)
     {
         $category = LinsonmotoCategory::find($request->category_id);
-        if($category){
+        if ($category) {
             $category->category_id = $request->maxauto_id;
             $category->save();
             return response()->json(['success' => true]);
