@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Jobs\LinsonmotoImportJob;
 use App\Jobs\ReleaseStaleLockedOrders;
 use App\Jobs\TestJob;
 use Illuminate\Console\Scheduling\Schedule;
@@ -45,6 +46,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('sync:emag')->hourly();
         $schedule->job(new ReleaseStaleLockedOrders())->everyFiveMinutes();
         $schedule->command('import:linsonmoto --tries=3')->daily();
+        $schedule->job(new LinsonmotoImportJob())->dailyAt('08:00');
     }
 
     /**

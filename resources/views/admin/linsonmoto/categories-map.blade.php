@@ -24,6 +24,10 @@
                         </svg>
                     </span>
                 </a>
+                <form method="POST" action="{{route('admin.import-linsonmoto-products')}}">
+                    @csrf
+                    <button class="btn btn-primary me-5" type="submit" onclick="return confirm('Сигурен ли си?')">Синхронизирай продуктите</button>
+                </form>
                 <a href="#" class="btn btn-danger me-5" id="remove_filters">
                     Изчисти филтрациите
                 </a>
@@ -160,7 +164,7 @@
                         allowClear: true,
                         width: 'resolve',
                     });
-                    $(this).closest('td').on('click', function(e){
+                    $(this).closest('td').on('click', function(e) {
                         e.stopPropagation();
                         mySelect.select2('open');
                     });
