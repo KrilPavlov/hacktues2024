@@ -25,8 +25,7 @@ class LinsonmotoController extends Controller
         })
             ->orderBy('id', 'desc');
 
-        $maxautoCategories = Category::withoutGlobalScopes()->orderBy('name', 'asc')
-            ->where('published', 1)->get();
+        $maxautoCategories = Category::orderBy('name', 'asc')->get();
 
         return DataTables::of($categories)
             ->addIndexColumn()
