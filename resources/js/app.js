@@ -646,7 +646,8 @@ if (document.getElementById("checkout-form")) {
         },
         methods: {
                 convertToEur : function(price) {
-                return (price / this.rate).toFixed(2) + ' €'
+                    const converter = 1.95583;
+                return (price / converter).toFixed(2) + ' €'
             },
             openTbiBox: function () {
                 this.showTbiCalculator = true;

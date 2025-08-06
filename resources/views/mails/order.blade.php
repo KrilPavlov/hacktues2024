@@ -6,7 +6,7 @@
             <br />Номер: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ $order->number }}</strong>
             <br />Дата на извършване: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ strftime("%d/%m/%Y - %H:%M", $order->date) }}</strong>
             <br />Закупени продукти: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ $order->itemsRelation->sum('quantity') }}</strong>
-            <br />Обща сума: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ $order->getProductsTotal() }} лв.</strong>
+            <br />Обща сума: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ $order->getProductsTotal() }} лв. / {{convertInEur($order->getProductsTotal())}}</strong>
 
             <br />Доставка: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format($deliveryPrice, 2) }} лв. / {{convertInEur($deliveryPrice)}}</strong>
             <br />ДДС 20% (включено): <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format(round($order->amount - ($order->amount/1.2), 2), 2) }} лв. / {{convertInEur(round($order->amount - ($order->amount/1.2)))}}</strong>
@@ -85,9 +85,9 @@
                         <a href="{{ route('items.show', $orderItem->itemRelation->url) }}" style="font-size:12px; color:#666; text-decoration:none;">
                             <h5 style="font-size:14px; color:#333333; text-decoration:none; font-weight:normal; text-transform:uppercase; padding:0px; margin:0px;">{{ $orderItem->getItemName() }}</h5> {{ $orderItem->itemRelation->code }} {!! $orderItem->getItemOptions() !!}
                     </td>
-                    <td width="15%" align="center" valign="middle"><strong style="color:#333333; text-decoration:none; font-weight:normal;">{{ number_format($orderItem->price, 2) }} лв.</strong></td>
+                    <td width="15%" align="center" valign="middle"><strong style="color:#333333; text-decoration:none; font-weight:normal;">{{ number_format($orderItem->price, 2) }} лв. / {{convertInEur($orderItem->price)}}</strong></td>
                     <td width="10%" align="center" valign="middle">{{ $orderItem->quantity }}</td>
-                    <td width="15%" align="center" valign="middle"><strong style="color:#333333; text-decoration:none; font-weight:normal;">{{ $orderItem->getTotalPrice() }} лв.</strong></td>
+                    <td width="15%" align="center" valign="middle"><strong style="color:#333333; text-decoration:none; font-weight:normal;">{{ $orderItem->getTotalPrice() }} лв. / {{convertInEur($orderItem->getTotalPrice())}}</strong></td>
                 </tr>
                 @endforeach
             </table>
