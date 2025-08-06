@@ -12,12 +12,12 @@
     </a>
     <div class="cleall"></div>
     <div class="price">
-        <input type="hidden" id="price" value="{{ $item->getFinalValue(true) }}">
+        <input type="hidden" id="price" value="{{ $item->getFinalValue(false) }}">
         @if(Auth::user()->percentage)
-            <input type="hidden" id="promo" value="{{ $item->getFinalPriceB2b(true) }}">
-            <meta itemprop="price" content="{{ $item->getFinalPriceB2b(true) }}">
+            <input type="hidden" id="promo" value="{{ $item->getFinalPriceB2b(false) }}">
+            <meta itemprop="price" content="{{ $item->getFinalPriceB2b(false) }}">
             <span id="p2" class="old">
-                <p class="line-t d-none"></p>{{ $item->getFinalValue(true) }} {!! getCurrencySymbol() !!}
+                <p class="line-t d-none"></p>{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}
             </span>
             <a class="toggle-btn" href="javascript:;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
@@ -31,13 +31,13 @@
                     </g>
                 </svg>
             </a>
-            <span id="p1" class="actual d-none">{{ $item->getFinalPriceB2b(true) }} {!! getCurrencySymbol() !!}</span>
+            <span id="p1" class="actual d-none">{{ $item->getFinalPriceB2b(false) }} лв. / {{convertInEur($item->getFinalPriceB2b(false))}}</span>
             <span id="p3" class="discount d-none">Отстъпка: <strong>{{ Auth::user()->percentage }}%</strong><br>
             @if($item->getB2bAdditionalDiscount())Доп. отстъпка: <strong>{{ $item->getB2bAdditionalDiscount() }}% </strong><br> @endif
-            Спестявате: <strong>{{ $item->getDifferenceB2b(true) }} {!! getCurrencySymbol() !!}</strong></span>
+            Спестявате: <strong>{{ $item->getDifferenceB2b(false) }} лв. / {{convertInEur($item->getDifferenceB2b(false))}}</strong></span>
         @else
-            <meta itemprop="price" content="{{ $item->getFinalValue(true) }}" />
-            <span id="p1" class="actual">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol() !!}</span>
+            <meta itemprop="price" content="{{ $item->getFinalValue(false) }}" />
+            <span id="p1" class="actual">{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}</span>
         @endif
         <div class="clear"></div>
     </div>

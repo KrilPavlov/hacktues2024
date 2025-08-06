@@ -147,7 +147,8 @@ class CartController extends Controller
                     'types' => $itemTypes,
                     'color' => $itemColor,
                     'original_price' => $item->value,
-                    'code' => $item->code
+                    'code' => $item->code,
+                    'price_in_eur' => convertInEur($price)
                 ]);
 
                 return $this->b2bCartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
@@ -159,7 +160,8 @@ class CartController extends Controller
                 'types' => $itemTypes,
                 'color' => $itemColor,
                 'original_price' => $item->value,
-                'code' => $item->code
+                'code' => $item->code,
+                'price_in_eur' => convertInEur($price)
             ]);
 
             return $this->cartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
@@ -337,13 +339,18 @@ class CartController extends Controller
             'productsCount' => Cart::count(),
             'products' => Cart::content(),
             'total' => $cartTotal,
+            'total_in_eur' => convertInEur($cartTotal),
             'original_total' => priceFormat($originalTotal),
+            'original_total_in_eur' => convertInEur($originalTotal),
             'quantityDiscount' => priceFormat($quantityDiscount),
+            'quantityDiscount_in_eur' => convertInEur($quantityDiscount),
             'tax' => $vat,
+            'tax_in_eur' => convertInEur($vat),
             'weight' => $weight,
             'addedProductName' => $productName,
             'addedProductId' => $productId,
             'addedProductPrice' => $productPrice,
+            'addedProductPrice_in_eur' => convertInEur($productPrice),
             'addedProductCategory' => $productCategory,
             'free' => $free
         ];

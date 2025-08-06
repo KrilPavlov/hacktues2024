@@ -300,22 +300,22 @@
                         <div class="purchase-details d-block d-md-none mt-5">
                             <div class="sum">
                                 <p>Обща сума:</p>
-                                <span>@{{ total }} лв.</span>
+                                <span>@{{ total }} лв. / @{{convertToEur(total)}}</span>
                             </div>
                             @if(Auth::user()->see_vat)
                             <div class="vat">
                                 <p>ДДС 20% (включено):</p>
-                                <span>@{{ tax }} лв.</span>
+                                <span>@{{ tax }} лв. / @{{convertToEur(tax)}}</span>
                             </div>
                             @endif
                             <div class="disc">
                                 Отстъпка:</p>
-                                <span>@{{ save_total }} лв.</span>
+                                <span>@{{ save_total }} лв. / @{{convertToEur(save_total)}}</span>
                             </div>
                             <span class="border-line"></span>
                             <div class="total-price">
                                 <p>Крайно салдо:</p>
-                                <span>@{{ final_price.toFixed(2) }} лв.</span>
+                                <span>@{{ final_price.toFixed(2) }} лв. / @{{convertToEur(final_price)}}</span>
                             </div>
                             <div class="checkbox-cont">
                                 <input type="checkbox" name="privacy_policy_accept" id="privacy-policy-m">
@@ -337,40 +337,40 @@
                         <div class="purchase-details d-none d-md-block">
                             <div class="sum">
                                 <p>Обща сума:</p>
-                                @if(getCurrency() == 'EUR')
+                                {{-- @if(getCurrency() == 'EUR')
                                     <span>@{{ original_total_eur }} &euro;</span>
-                                @else
-                                    <span>@{{ original_total }} лв.</span>
-                                @endif
+                                @else --}}
+                                    <span>@{{ original_total }} лв. / @{{convertToEur(original_total)}}</span>
+                                {{-- @endif --}}
                             </div>
                             <div class="delivery-price">
                                 @if(Auth::user()->see_vat)
                                 <div class="vat">
                                     <p>ДДС 20% (включено):</p>
-                                    @if(getCurrency() == 'EUR')
+                                    {{-- @if(getCurrency() == 'EUR')
                                         <span>@{{ tax_eur }} &euro;</span>
-                                    @else
-                                        <span>@{{ tax }} лв.</span>
-                                    @endif
+                                    @else --}}
+                                        <span>@{{ tax }} лв. / @{{convertToEur(10)}}</span>
+                                    {{-- @endif --}}
 
                                 </div>
                                 @endif
                                 <div class="disc">
                                     <p>{{ Auth::user()->percentage }}% Отстъпка:</p>
-                                    @if(getCurrency() == 'EUR')
+                                    {{-- @if(getCurrency() == 'EUR')
                                         <span>@{{ save_total_eur }} &euro;</span>
-                                    @else
-                                        <span>@{{ save_total }} лв.</span>
-                                    @endif
+                                    @else --}}
+                                        <span>@{{ save_total }} лв. / @{{convertToEur(save_total)}}</span>
+                                    {{-- @endif --}}
                                 </div>
                                 <span class="border-line"></span>
                                 <div class="total-price">
                                     <p>Крайно салдо:</p>
-                                    @if(getCurrency() == 'EUR')
+                                    {{-- @if(getCurrency() == 'EUR')
                                         <span>@{{ final_price_eur }} &euro;</span>
-                                    @else
-                                        <span>@{{ final_price.toFixed(2) }} лв.</span>
-                                    @endif
+                                    @else --}}
+                                        <span>@{{ final_price.toFixed(2) }} лв. / @{{convertToEur(final_price)}}</span>
+                                    {{-- @endif --}}
                                 </div>
                                 <div class="checkbox-cont">
                                     <input type="checkbox" name="privacy_policy_accept" id="privacy-policy">

@@ -430,7 +430,7 @@
                         <div class="purchase-details d-none d-md-block">
                             <div class="sum">
                                 <p>Обща сума:</p>
-                                <span>@{{ total }} лв.</span>
+                                <span>@{{ total }} лв. / @{{total_in_eur}}</span> 
                             </div>
                             <div class="sum" v-if="quantity_discount > 0">
                                 <p>Кол. отстъпка:</p>
@@ -445,14 +445,14 @@
                                     </template>
                                     @elseif($free > 0)
                                     <template v-if="total < {{ $free }} || (delivery_method_object && delivery_method_object.type == 0)">
-                                        <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв.</span>
+                                        <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв. / @{{delivery_price_in_eur}}</span>
                                         <span v-else>Попълни адрес за доставка</span>
                                     </template>
                                     <template v-else>
                                         <span>Безплатна</span>
                                     </template>
                                     @else
-                                    <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв.</span>
+                                    <span v-if="delivery_price">@{{ delivery_price.toFixed(2) }} лв. / @{{delivery_price_in_eur}}</span>
                                     <span v-else>Попълни адрес за доставка</span>
                                     @endif
                                 </div>
@@ -464,7 +464,7 @@
                                 </div>
                                 <div class="vat">
                                     <p>ДДС 20% (включено):</p>
-                                    <span>@{{ tax }} лв.</span>
+                                    <span>@{{ tax }} лв. / @{{tax_in_eur}}</span>
                                 </div>
                                 <div class="form-group">
                                     <input type="text" id="promocode" v-model="inputted_promo_code"
@@ -476,7 +476,7 @@
                                 <span class="border-line"></span>
                                 <div class="total-price">
                                     <p>Крайно салдо:</p>
-                                    <span>@{{ final_price.toFixed(2) }} лв.</span>
+                                    <span>@{{ final_price.toFixed(2) }} лв. / @{{final_price_in_eur}}</span>
                                 </div>
                                 {{-- <div class="checkbox-cont radio-cont">
                             <input type="radio" value="1" name="phone_conformation" id="phone-confirm-yes">
