@@ -378,7 +378,7 @@
                                                 <span>@{{convertToEur(delivery_price)}}</span> 
                                             </div>
                                             <div v-else class="basket__price-wrapper">
-                                                <span>Попълни адрес за доставка</span>
+                                                <span class="fill-in-address">Попълни адрес за доставка</span>
                                             </div>
                                     </template>
                                     <template v-else>
@@ -390,7 +390,7 @@
                                             <span>@{{convertToEur(delivery_price)}}</span> 
                                         </div>
                                         <div v-else class="basket__price-wrapper">
-                                            <span>Попълни адрес за доставка</span>
+                                            <span class="fill-in-address">Попълни адрес за доставка</span>
                                         </div>
                                     @endif
                                 </div>
@@ -479,7 +479,7 @@
                                                 <span>@{{convertToEur(delivery_price)}}</span> 
                                             </div>
                                             <div v-else class="basket__price-wrapper">
-                                                <span>Попълни адрес за доставка</span>
+                                                <span class="fill-in-address">Попълни адрес за доставка</span>
                                             </div>
                                     </template>
                                     <template v-else>
@@ -491,7 +491,7 @@
                                             <span>@{{convertToEur(delivery_price)}}</span> 
                                         </div>
                                         <div v-else class="basket__price-wrapper">
-                                            <span>Попълни адрес за доставка</span>
+                                            <span class="fill-in-address">Попълни адрес за доставка</span>
                                         </div>
                                     @endif
                                 </div>
