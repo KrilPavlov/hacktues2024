@@ -15,7 +15,8 @@
                 </div>
                 @endforeach
             </div>
-            <div class="cars-carousel">
+            @if(!isB2b())
+                <div class="cars-carousel">
                 @foreach($brandsGrouped as $letter => $brandsGroup)
                     <div>
                         <div class="letter">
@@ -28,7 +29,8 @@
                         </div>
                     </div>
                 @endforeach
-            </div>
+                </div>
+            @endif
         </div>
     </div>
 </section>
