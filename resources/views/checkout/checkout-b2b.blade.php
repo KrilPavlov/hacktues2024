@@ -300,22 +300,34 @@
                         <div class="purchase-details d-block d-md-none mt-5">
                             <div class="sum">
                                 <p>Обща сума:</p>
-                                <span>@{{ total }} лв. / @{{convertToEur(total)}}</span>
+                                <div class="basket__price-wrapper">
+                                    <span>@{{ original_total  + ' лв. / '}}</span>
+                                    <span>@{{convertToEur(original_total)}}</span>
+                                </div>
                             </div>
                             @if(Auth::user()->see_vat)
                             <div class="vat">
                                 <p>ДДС 20% (включено):</p>
-                                <span>@{{ tax }} лв. / @{{convertToEur(tax)}}</span>
+                                 <div class="basket__price-wrapper">
+                                        <span>@{{ tax  + ' лв. / '}}</span>
+                                        <span>@{{convertToEur(tax)}}</span>
+                                </div>
                             </div>
                             @endif
                             <div class="disc">
                                 Отстъпка:</p>
-                                <span>@{{ save_total }} лв. / @{{convertToEur(save_total)}}</span>
+                               <div class="basket__price-wrapper">
+                                        <span>@{{ save_total  + ' лв. / '}}</span>
+                                        <span>@{{convertToEur(save_total)}}</span>
+                                </div>
                             </div>
                             <span class="border-line"></span>
                             <div class="total-price">
                                 <p>Крайно салдо:</p>
-                                <span>@{{ final_price.toFixed(2) }} лв. / @{{convertToEur(final_price)}}</span>
+                                <div class="basket__price-wrapper">
+                                        <span class="total-price">@{{ final_price.toFixed(2)  + ' лв. / '}}</span>
+                                        <span class="total-price">@{{convertToEur(final_price)}}</span>
+                                </div>
                             </div>
                             <div class="checkbox-cont">
                                 <input type="checkbox" name="privacy_policy_accept" id="privacy-policy-m">
@@ -340,7 +352,10 @@
                                 {{-- @if(getCurrency() == 'EUR')
                                     <span>@{{ original_total_eur }} &euro;</span>
                                 @else --}}
-                                    <span>@{{ original_total }} лв. / @{{convertToEur(original_total)}}</span>
+                                <div class="basket__price-wrapper">
+                                    <span>@{{ original_total  + ' лв. / '}}</span>
+                                    <span>@{{convertToEur(original_total)}}</span>
+                                </div>
                                 {{-- @endif --}}
                             </div>
                             <div class="delivery-price">
@@ -350,7 +365,10 @@
                                     {{-- @if(getCurrency() == 'EUR')
                                         <span>@{{ tax_eur }} &euro;</span>
                                     @else --}}
-                                        <span>@{{ tax }} лв. / @{{convertToEur(10)}}</span>
+                                    <div class="basket__price-wrapper">
+                                        <span>@{{ tax  + ' лв. / '}} </span>
+                                        <span>@{{convertToEur(tax)}}</span>
+                                    </div>
                                     {{-- @endif --}}
 
                                 </div>
@@ -360,7 +378,10 @@
                                     {{-- @if(getCurrency() == 'EUR')
                                         <span>@{{ save_total_eur }} &euro;</span>
                                     @else --}}
-                                        <span>@{{ save_total }} лв. / @{{convertToEur(save_total)}}</span>
+                                    <div class="basket__price-wrapper">
+                                        <span>@{{ save_total  + ' лв. / '}} </span>
+                                        <span>@{{convertToEur(save_total)}}</span>
+                                    </div>
                                     {{-- @endif --}}
                                 </div>
                                 <span class="border-line"></span>
@@ -369,7 +390,10 @@
                                     {{-- @if(getCurrency() == 'EUR')
                                         <span>@{{ final_price_eur }} &euro;</span>
                                     @else --}}
-                                        <span>@{{ final_price.toFixed(2) }} лв. / @{{convertToEur(final_price)}}</span>
+                                    <div class="basket__price-wrapper">
+                                        <span class="total-price">@{{ final_price.toFixed(2) + ' лв. / '}}</span>
+                                        <span class="total-price">@{{convertToEur(final_price)}}</span>
+                                    </div>
                                     {{-- @endif --}}
                                 </div>
                                 <div class="checkbox-cont">

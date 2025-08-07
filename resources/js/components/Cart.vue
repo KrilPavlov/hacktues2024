@@ -121,7 +121,10 @@
             <div class="price-details dynamic">
                 <div class="total">
                     <p>Крайно салдо:</p>
-                    <span class="total-sum">{{ total }} лв. / {{ convertToEur(total) }}</span>
+                    <div class="basket__price-wrapper">
+                        <span class="total-sum">{{ total }} лв. /</span>
+                        <span class="total-sum">{{ convertToEur(total) }}</span>
+                    </div>
                 </div>
                 <div v-if="free > 0 && sum_until_free_delivery > 0">
                     <p class="red-color-text">Остават {{ sum_until_free_delivery.toFixed(2) }} лв. / {{ convertToEur(sum_until_free_delivery) }} до безплатна доставка</p>

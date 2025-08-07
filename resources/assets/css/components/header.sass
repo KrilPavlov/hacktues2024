@@ -426,11 +426,18 @@ header
                             align-items: center
                             p
                                 font-size: 1.6rem !important
-                                margin-right: 1rem !important
+                                white-space: nowrap
+                            .basket__price-wrapper
+                                display: flex
+                                flex-wrap: wrap
+                                justify-content: flex-end
+                                @include media-md
+                                    margin-left: 1rem !important
                             .total-sum
-                                font-size: 3rem !important
+                                font-size: 2.4rem !important
                                 font-family: 'OpenSansBold' !important
                                 color: var(--primary)
+
                     .primary-btn
                         width: 100%
     // Dropdown menu

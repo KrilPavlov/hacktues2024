@@ -304,6 +304,7 @@
             display: flex
             align-items: baseline
             margin-bottom: 1.5rem
+            justify-content: space-between
             p
                 margin-right: 0.5rem
             span 
@@ -371,6 +372,18 @@
         button
             border: 1px solid transparent
             width: 100%
+        .basket__price-wrapper
+            display: flex
+            justify-content: flex-end
+            flex-wrap: wrap
+            white-space-collapse: break-spaces
+            gap: 5px
+            span
+                white-space: nowrap
+                font-size: 2rem !important
+            .total-price
+                font-size: 2.4rem !important
+                margin-bottom: 0 !important
 
 @include media-sm 
     #checkout-form, #checkout-form-b2b
@@ -435,6 +448,8 @@
                     font-size: 1.2rem !important
                 span
                     font-size: 1.8rem !important 
+                .basket__price-wrapper span
+                    font-size: 1.5rem !important
                 .total-price
                     span
                         font-size: 2.5rem !important
@@ -515,4 +530,3 @@
         @include media-sm 
             p
                 font-size: 1.4rem !important
-
