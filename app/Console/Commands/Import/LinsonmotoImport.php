@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands\Import;
 
+use App\Jobs\LinsonmotoImportJob;
 use App\Models\Brand;
 use App\Models\Item;
 use App\Models\ItemMedia;
@@ -52,3 +53,4 @@ class LinsonmotoImport extends Command
         dispatch(new LinsonmotoImportJob());
         $this->info('Linsonmoto import job dispatched.');
     }
+}
