@@ -24,8 +24,7 @@
                     </div>
                 </div>
                 <div class="price-container">
-                    <span v-html="item.price + ' ' + currency_symbol"></span>
-                    <a href="#"></a>
+                    <span v-html="item.price + ' ' + currency_symbol + ' / ' + convertToEur(item.price)"></span>
                 </div>
                 <a
                     v-if="!item.has_options && item.can_buy"
@@ -61,7 +60,7 @@
 
 <script>
 export default {
-    props: ["search", "currency", "currency_symbol"],
+    props: ["search", "currency", "currency_symbol", "rate"],
     data: function () {
         return {
             query: this.search,
@@ -114,6 +113,9 @@ export default {
                     console.log(err);
                 });
         },
+        convertToEur : function(price) {
+            return (Number(price) / Number(this.rate)).toFixed(2) + ' €'
+        }
     },
 };
 </script>
