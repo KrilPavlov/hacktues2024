@@ -876,6 +876,7 @@ class ItemController extends Controller
     public function getTbiMinPrice($final_price)
     {
         $tbi = new TBI;
-        return response()->json(['success' => true, 'price' => $tbi->getVnoska($final_price)]);
+        $vnoska = $tbi->getVnoska($final_price);
+        return response()->json(['success' => true, 'price' => $vnoska,  'price_euro' => convertInEur($vnoska)]);
     }
 }

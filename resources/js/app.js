@@ -113,6 +113,7 @@ if (document.getElementById("products-app")) {
             itemFinalPrice: 0,
             finalPrice: 0,
             tbiMinPrice: 0,
+            tbiMinPriceEuro: 0
         },
         created: function () {
             this.checkTrack();
@@ -174,6 +175,7 @@ if (document.getElementById("products-app")) {
                                 response.data.price
                             );
                             this.tbiMinPrice = response.data.price;
+                            this.tbiMinPriceEuro = response.data.price_euro;
                         }
                     })
                     .catch((error) => {
