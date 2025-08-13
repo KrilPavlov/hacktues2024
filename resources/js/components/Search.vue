@@ -60,6 +60,8 @@
 </template>
 
 <script>
+import Swal from "sweetalert2";
+
 export default {
     props: ["search", "currency", "currency_symbol"],
     data: function () {
@@ -106,9 +108,58 @@ export default {
                     color: [],
                 })
                 .then((res) => {
-                    this.$store.commit("products", res.data.products);
-                    this.$store.commit("total", res.data.total);
-                    // this.$store.commit('open', true)
+                    if (res.data.success) {
+                        this.$store.commit("products", res.data.products);
+                        this.$store.commit("total", res.data.total);
+                        this.$store.commit(
+                            "original_total",
+                            res.data.original_total
+                        );
+                        this.$store.commit(
+                            "productsCount",
+                            res.data.productsCount
+                        );
+                        Swal.fire({
+                            title: "Добавихте към количката продукт:",
+                            text: res.data.addedProductName,
+                            icon: "success",
+                            showCancelButton: true,
+                            confirmButtonText:
+                                '<a href="/porachvane" style="color: white !important;">Към количката</a>',
+                            cancelButtonText: "Пазарувай още",
+                        });
+
+                        if (this.trackFbq) {
+                            fbq("track", "AddToCart", {
+                                content_name: res.data.addedProductName,
+                                content_category: res.data.addedProductCategory,
+                                content_ids: res.data.addedProductId,
+                                content_type: "product",
+                                value: res.data.addedProductPrice,
+                                currency: "BGN",
+                            });
+                        }
+
+                        if (redirectUrl !== null) {
+                            window.location.href = redirectUrl;
+                        }
+                    } else if (!res.data.success) {
+                        this.$toastr.Add({
+                            name: "add_to_cart_faild",
+                            title: res.data.message,
+                            msg: "",
+                            position: "toast-top-center",
+                            type: "error",
+                        });
+                    } else {
+                        this.$toastr.Add({
+                            name: "add_to_cart_faild",
+                            title: "Този продукт не може да бъде добавен в количката, защото няма зададено тегло.",
+                            msg: "",
+                            position: "toast-top-center",
+                            type: "error",
+                        });
+                    }
                 })
                 .catch((err) => {
                     console.log(err);
