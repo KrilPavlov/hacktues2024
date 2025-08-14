@@ -25,7 +25,7 @@
     </div>
     {{-- @if($listType == 1)
     <div class="descrition">{!! $item->getTextCutted() !!}</div>
-    @endif --}}
+    @endif --}} 
     <div class="price">
         @if(isB2b())
         
@@ -33,11 +33,11 @@
                 Изчерпан
             @else
                 @if(Cookie::get('show-discounts') && Auth::user()->percentage)
-                    <span class="new-price">{{ $item->getFinalPriceB2b(true) }} {!! getCurrencySymbol() !!}</span>
-                    <span class="old-price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol() !!}</span>
-                    <p class="saving-m">Вие спестявате: <span>{{ $item->getDifferenceB2b(true) }} {!! getCurrencySymbol() !!}</span> </p>
+                    <span class="new-price">{{ $item->getFinalPriceB2b(false) }} лв. / {{convertInEur($item->getFinalPriceB2b(false))}}</span>
+                    <span class="old-price">{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}</span>
+                    <p class="saving-m">Вие спестявате: <span>{{ $item->getDifferenceB2b(false) }} лв. / {{convertInEur($item->getDifferenceB2b(false))}}</span> </p>
                 @else
-                    <span class="price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol() !!}</span>
+                    <span class="price">{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}</span>
                 @endif
             @endif
         @else
@@ -47,11 +47,11 @@
             @else
 
             @if($item->hasPromo())
-                <span class="old-price">{{ number_format($item->price, 2) }} лв. </span>
-                <span class="new-price">{{ number_format($item->getFinalPrice(), 2) }} лв.</span>
-                <p class="saving-m">Вие спестявате: <span>{{ $item->getPromoDifference() }} лв.</span> </p>
+                <span class="old-price">{{ number_format($item->price, 2) }} лв. / {{convertInEur($item->price)}} </span>
+                <span class="new-price">{{ number_format($item->getFinalPrice(), 2) }} лв. / {{convertInEur($item->price)}}</span>
+                <p class="saving-m">Вие спестявате: <span>{{ $item->getPromoDifference() }} лв. / {{convertInEur($item->getPromoDifference())}}</span> </p>
             @else
-                <span class="price">{{ number_format($item->price, 2) }} лв.</span>
+                <span class="price">{{ number_format($item->price, 2) }} лв. / {{convertInEur($item->price)}}</span>
             @endif
 
                 <!-- {{ $item->getFinalPrice() }}<sub> {!! getCurrencySymbol() !!}</sub>

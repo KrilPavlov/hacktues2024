@@ -113,7 +113,7 @@
                             </div>
                         </div>
                         <div class="price">
-                            <p>Цена: </p><span>{{ convertRate(product.price) }} {{ currency_symbol }}</span>
+                            <p>Цена: </p><span>{{ product.price }} лв. / {{ convertToEur(product.price) }}</span>
                         </div>
                     </div>
                 </div>
@@ -121,10 +121,10 @@
             <div class="price-details dynamic">
                 <div class="total">
                     <p>Крайно салдо:</p>
-                    <span class="total-sum">{{ convertRate(total) }} {{ currency_symbol }}</span>
+                    <span class="total-sum">{{ total }} лв. / {{ convertToEur(total) }}</span>
                 </div>
                 <div v-if="free > 0 && sum_until_free_delivery > 0">
-                    <p class="red-color-text">Остават {{ convertRate(sum_until_free_delivery.toFixed(2)) }} {{ currency_symbol }} до безплатна доставка</p>
+                    <p class="red-color-text">Остават {{ sum_until_free_delivery.toFixed(2) }} лв. / {{ convertToEur(sum_until_free_delivery) }} до безплатна доставка</p>
                 </div>
                 <div v-if="free > 0 && sum_until_free_delivery <= 0">
                     <p class="red-color-text">Безплатна доставка</p>
@@ -154,7 +154,11 @@ export default {
             }
 
             return 0
+        },
+        total_in_eur: function() {
+           return this.$store.state.total_in_eur
         }
+
     },
     methods: {
         convertRate: function(price) {
@@ -162,8 +166,10 @@ export default {
                 let priceA = price / this.rate
                 return Math.round(priceA * 100) / 100
             }
-
             return price
+        },
+        convertToEur : function(price) {
+            return (price / this.rate).toFixed(2) + ' €'
         }
     }
 }

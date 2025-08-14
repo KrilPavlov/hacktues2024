@@ -2563,12 +2563,15 @@ div.price {
     }
 
     .price {
-        font-size: 2.5rem !important;
+        font-size: 2.2rem !important;
         font-family: 'OpenSansBold' !important;
         line-height: 1;
         margin-bottom: 3rem;
         display: block;
         color: #111111;
+        @media screen and (min-width: 1400px) {
+            white-space: nowrap;
+        }
     }
 
     .in-stock {

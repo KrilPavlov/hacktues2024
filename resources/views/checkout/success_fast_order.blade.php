@@ -120,7 +120,7 @@
                 <div class="orderinfo">
                     <img src="{{$item->getImagePath()}}" alt="Изпратена поръчка" title="Изпратена поръчкаMaxAuto24.com">
                     <span>Номер на бърза поръчка: <strong>{{ $order->id }}</strong><br>
-                        Тотал: <strong>{{ $price }} лв.</strong> (без доставка).<br>
+                        Тотал: <strong>{{ $price }} лв. / {{convertInEur($price)}}</strong> (без доставка).<br>
                     <p class="clear"></p>
                 </div>
                 <div class="d-flex align-items-center justify-content-center">

@@ -106,6 +106,7 @@ export default {
         updateStore: function (res) {
             this.$store.commit("products", res.data.products);
             this.$store.commit("total", res.data.total);
+            this.$store.commit("total_in_eur", res.data.total_in_eur);
             this.$store.commit("original_total", res.data.original_total);
             this.$store.commit("tax", res.data.tax);
             this.$store.commit("weight", res.data.weight);

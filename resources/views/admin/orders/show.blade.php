@@ -566,13 +566,13 @@
                                                         <td colspan="4" class="text-end text-dark">Отстъпка
                                                             <div class="fs-7  text-dark">{{$discount['text']}}</div>
                                                         </td>
-                                                        <td class="text-end">-{{priceFormat($discount['value'])}} лв.</td>
+                                                        <td class="text-end">-{{priceFormat($discount['value'])}} лв. / {{convertInEur($discount['value'])}}</td>
                                                     </tr>
                                                 }
                                                 @endif
                                                 <tr>
                                                     <td colspan="4" class="fs-3 text-dark text-end">Общо (вкл. ДДС)</td>
-                                                    <td class="text-dark fs-3 fw-boldest text-end">{{number_format($order->amount, 2, '.', '')}} лв.</td>
+                                                    <td class="text-dark fs-3 fw-boldest text-end">{{number_format($order->amount, 2, '.', '')}} лв. / {{convertInEur($order->amount)}}</td>
                                                 </tr>
                                                 <!--end::Grand total-->
                                             </tbody>

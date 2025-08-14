@@ -22,16 +22,19 @@
                 @php $finalPrice = $item->getFinalPrice(); @endphp
                 <input type="hidden" id="promo" value="{{ $finalPrice }}">
                 <meta itemprop="price" content="{{ number_format($finalPrice, 2) }}">
-                <span id="p1" class="actual">{{ number_format($finalPrice, 2) }} лв.</span>
-                <span id="p2" class="old ml-5">
-                    <p></p>{{ number_format($item->price, 2) }} лв.
-                </span>
+                <div class="price-wrapper">
+                    
+                    <span id="p2" class="old ml-5">
+                        {{ number_format($item->price, 2) }} лв. / {{convertInEur($item->price)}}
+                    </span>
+                    <span id="p1" class="actual">{{ number_format($finalPrice, 2) }} лв. / {{convertInEur($finalPrice)}}</span>
+                </div>
                 <span id="p3" class="discount">Отстъпка:
                     <strong>{{ $item->getPromoPercent() }}%</strong><br>Спестявате:
-                    <strong>{{ $item->getPromoDifference() }} лв.</strong></span>
+                    <strong>{{ $item->getPromoDifference() }} лв. / {{$item->getPromoDifference('EUR')}}</strong></span>
             @else
                 <meta itemprop="price" content="{{ number_format($item->price, 2) }}" />
-                <span id="p1" class="actual">{{ number_format($item->price, 2) }} лв.</span>
+                <span id="p1" class="actual">{{ number_format($item->price, 2) }} лв. / {{convertInEur($item->price)}}</span>
             @endif
         @endif
         <div class="clear"></div>
@@ -79,7 +82,7 @@
                         @change="setType($event, {{ $loop->index }})">
                         @foreach ($itemType->getSubTypes($item->id, false) as $subType)
                             <option value="{{ json_encode(['id' => $subType->id, 'price' => $subType->price]) }}">
-                                {{ $subType->name }}{{ $subType->price > 0 ? ' (+' . $subType->price . 'лв.)' : '' }}
+                                {{ $subType->name }}{{ $subType->price > 0 ? ' (+' . $subType->price . 'лв.' . ' / ' . convertInEur($subType->price) . ')': '' }}
                             </option>
                         @endforeach
                     </select>

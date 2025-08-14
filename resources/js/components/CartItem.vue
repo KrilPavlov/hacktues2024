@@ -169,8 +169,7 @@
             <div class="price">
                 <p>Цена:</p>
                 <span
-                    >{{ convertRate(product.price) }}
-                    {{ currency_symbol }}</span
+                    >{{ product.price.toFixed(2) }} лв. / {{ convertToEur(product.price) }}</span
                 >
             </div>
         </div>
@@ -217,6 +216,9 @@ export default {
 
             return price;
         },
+        convertToEur : function(price) {
+            return (price / this.rate).toFixed(2) + ' €'
+        }
     },
 };
 </script>
