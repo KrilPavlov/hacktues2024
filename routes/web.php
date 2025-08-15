@@ -104,7 +104,10 @@ use Illuminate\Support\Facades\Artisan;
 |
 */
 
-
+Route::get('/linson-moto-test/{category}', function($category){
+    $items = LinsonmotoProduct::where('category', 'like', "%{$category}%")->get();
+    dd($items);
+});
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('joomla-export', [JoomlaExportController::class, 'index']);
