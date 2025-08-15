@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\LinsonmotoCategory;
 use App\Models\LinsonmotoProduct;
+use App\Models\Type;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 
@@ -26,33 +27,42 @@ class LinsonmotoController extends Controller
             ->orderBy('id', 'desc');
 
         $maxautoCategories = Category::withoutGlobalScopes()
-        ->orderBy('name', 'asc')
-        ->get();
+            ->with(['typeRelation', 'parent'])
+            ->orderBy('name', 'asc')
+            ->get();
+
+        $optionsHtml = $maxautoCategories->map(function ($currCategory) {
+            $name = $currCategory->typeRelation->name;
+
+            if (!blank($currCategory->getTreeName())) {
+                $name .= ' > ' . $currCategory->getTreeName();
+            }
+
+            return [
+                'id'   => $currCategory->id,
+                'name' => e($name)
+            ];
+        });
 
         return DataTables::of($categories)
             ->addIndexColumn()
             ->addColumn('linsonmoto_category', function ($category) {
                 return $category->category;
             })
-            ->addColumn('maxauto_category', function ($category) use ($maxautoCategories) {
-                $select = '<select class="form-control select2 maxauto-select" data-control="select2" name="maxauto_category[]" data-id="' . $category->id . '">';
-                $select .= '<option value="">-- Избери --</option>';
+            ->addColumn('maxauto_category', function ($category) use ($optionsHtml) {
+                $htmlOptions = $optionsHtml->map(function ($opt) use ($category) {
+                    $selected = $category->category_id == $opt['id'] ? 'selected' : '';
+                    return '<option value="' . $opt['id'] . '" ' . $selected . '>' . $opt['name'] . '</option>';
+                })->implode('');
 
-                foreach ($maxautoCategories as $curr_category) {
-                    $parent = $curr_category->parent;
-                    $name = $curr_category->typeRelation->name . ' -> ' . $curr_category->name;
-                    if ($parent) {
-                        $name = $parent->typeRelation->name . ' -> ' . $parent->name . ' -> ' . $curr_category->name;
-                        if ($parent->parent) {
-                            $name = $parent->typeRelation->name . ' -> ' . $parent->parent->name . ' -> ' . $parent->parent->name . ' -> ' . $name;
-                        }
-                    }
-                    $selected = $category->category_id == $curr_category->id ? 'selected' : '';
-                    $select .= '<option value="' . $curr_category->id . '" ' . $selected . '>' . $name . '</option>';
-                }
-
-                $select .= '</select>';
-                return $select;
+                return sprintf(
+                    '<select class="form-control select2 maxauto-select" data-control="select2" name="maxauto_category[]" data-id="%d">
+                    <option value="">-- Избери --</option>
+                    %s
+                </select>',
+                    $category->id,
+                    $htmlOptions
+                );
             })
             ->rawColumns(['maxauto_category'])
             ->make(true);
