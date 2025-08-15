@@ -373,10 +373,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/categories-mass/remove-promo', [AdminCategoryMassUpdateController::class, 'promoRemove'])->name('categories-mass.promo-remove');
 
         Route::post('linsonmoto-categories/update', [LinsonmotoController::class, 'update'])->name('linsonmoto-categories.update');
+
         Route::post('/run-linsonmoto-import', function () {
             LinsonmotoImportJob::dispatch();
             return redirect()->back()->with('success', 'Командата е стартирана.');
         })->name('import-linsonmoto-products');
+        
         Route::resource('linsonmoto-categories', LinsonmotoController::class)->except('update');
 
 
