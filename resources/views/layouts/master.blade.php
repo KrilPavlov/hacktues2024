@@ -453,12 +453,12 @@
 
     <!-- Custom JS -->
     @stack('pre_scripts')
-    <script src="{{ asset('js/globals.js?v=4.8') }}"></script>
+    <script src="{{ asset('js/globals.js?v=5') }}"></script>
 
     @stack('scripts')
 
     <!-- Main vue -->
-    <script src="{{ asset('js/app.js?v=4.5.6') }}"></script>
+    <script src="{{ asset('js/app.js?v=5') }}"></script>
     @stack('vue-scripts')
 
     <script>
