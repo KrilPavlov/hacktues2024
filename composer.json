@@ -9,6 +9,7 @@
     "license": "MIT",
     "require": {
         "php": "^7.3|^8.0",
+        "ext-http": "*",
         "barryvdh/laravel-dompdf": "^2.0",
         "bumbummen99/shoppingcart": "^4.0",
         "doctrine/dbal": "^3.6",
@@ -19,9 +20,9 @@
         "laravel/tinker": "^2.5",
         "maatwebsite/excel": "^3.0.1",
         "michaloravec/laravel-paginateroute": "^1.0",
+        "sentry/sentry-laravel": "^4.15",
         "spatie/laravel-sitemap": "^5.9",
-        "yajra/laravel-datatables-oracle": "~9.0",
-        "ext-http": "*"
+        "yajra/laravel-datatables-oracle": "~9.0"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.6",
