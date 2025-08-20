@@ -73,7 +73,7 @@
                     id="has_free_delivery" v-model="has_free_delivery">
                 <div class="container">
                     <div class="row">
-                        <div class="col-lg-8">
+                        <div class="col-lg-7">
                             <div class="form-wrapper">
                                 <h3>Начин на доставката</h3>
                                 <input type="hidden" value="{{ $free }}" id="free_delivery">
@@ -450,7 +450,7 @@
                                 </button>
                         </div>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-5">
                         <checkout-cart currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}"></checkout-cart>
                         {{-- @include('partials.checkout.slider_products')--}}
                         <div class="purchase-details d-none d-md-block">

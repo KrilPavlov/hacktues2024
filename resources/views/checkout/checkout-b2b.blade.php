@@ -63,7 +63,7 @@
             @csrf
             <div class="container">
                 <div class="row">
-                    <div class="col-lg-8">
+                    <div class="col-lg-7">
                         @if($errors->any())
                         <div class="error-messages">
                             <ul>
@@ -344,7 +344,7 @@
                             </button>
                         </div>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-5">
                         <checkout-cart currency="{{ getCurrency()}}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}"></checkout-cart>
                         <div class="purchase-details d-none d-md-block">
                             <div class="sum">
