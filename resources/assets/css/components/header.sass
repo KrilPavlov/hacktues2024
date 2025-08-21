@@ -452,6 +452,10 @@ header
             min-height: 5rem
         @media screen and ( max-width:  770px)
             height: 5rem
+        .header-nav__cat-holder
+            display: flex
+            flex-direction: column
+            overflow-y: scroll
         .container
             height: 100%
             display: flex
@@ -459,11 +463,16 @@ header
             margin: unset
             position: relative
             max-width: 100%
+            width: fit-content !important
             @media screen and ( min-width:  770px)
                 // flex-wrap: wrap
                 justify-content: center
             @media screen and ( min-width:  1200px)
                 gap: 30px
+            @media screen and ( min-width:  1200px) and (max-width: 1500px)
+                gap: 10px
+            @media screen and ( max-width:  1200px)
+                overflow-y: scroll
             .discounts-wrapper
                 @media screen and ( min-width: 1200px )
                     height: 100%
@@ -471,6 +480,11 @@ header
                     overflow: hidden
                     .primary-btn
                         white-space: nowrap
+                        @media screen and ( min-width:  1200px) and (max-width: 1500px)
+                            padding: 10px
+                    .discounts
+                        display: flex
+                        gap: 0.5rem
             .cat-cont
                 display: flex
                 align-items: center
@@ -927,7 +941,7 @@ header
                     flex-direction: column
                     align-items: center
                     width: 100vw
-                    padding: 3rem 0 6rem 0
+                    padding-top: 3rem
                     background-color: $dark-gray
                     .contacts
                         p
@@ -966,12 +980,10 @@ header
                     svg
                         margin-right: 1.5rem
             .loggedin-con
-                position: absolute
-                bottom: -16rem
+                position: relative
                 width: 100vw
                 transition: all 0.3s
                 &.show
-                    bottom: 0
                     .arrow
                         margin-top: 0 !important
                         transform: rotate(45deg) !important
@@ -979,6 +991,8 @@ header
                     .account-dropdown
                         padding: 1px 2rem
                         opacity: 1
+                        max-height: 500px
+                        top: -16rem
                 .loggedin
                     display: flex !important
                     align-items: center
@@ -1008,6 +1022,8 @@ header
                     overflow: hidden
                     transition: all 0.3s
                     opacity: 0
+                    max-height: 0
+                    position: absolute
                     a
                         margin: 1em 0
                         display: flex

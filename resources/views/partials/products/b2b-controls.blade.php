@@ -13,31 +13,35 @@
     <div class="cleall"></div>
     <div class="price">
         <input type="hidden" id="price" value="{{ $item->getFinalValue(false) }}">
-        @if(Auth::user()->percentage)
-            <input type="hidden" id="promo" value="{{ $item->getFinalPriceB2b(false) }}">
-            <meta itemprop="price" content="{{ $item->getFinalPriceB2b(false) }}">
-            <span id="p2" class="old">
-                <p class="line-t d-none"></p>{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}
-            </span>
-            <a class="toggle-btn" href="javascript:;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
-                    <g id="Group_359" data-name="Group 359" transform="translate(-899 -341)">
-                        <circle id="Ellipse_15" data-name="Ellipse 15" cx="10" cy="10" r="10" transform="translate(899 341)" fill="#209124"/>
-                        <g id="percentage" transform="translate(904.467 346.466)">
-                            <path id="Path_179" data-name="Path 179" d="M5.191,4.832,8.873,1.151A.664.664,0,1,0,7.934.211L.195,7.951a.664.664,0,0,0,.939.939L4.816,5.208" transform="translate(0 -0.016)" fill="#fff"/>
-                            <path id="Subtraction_1" data-name="Subtraction 1" d="M2.5,5A2.5,2.5,0,1,1,5,2.5,2.5,2.5,0,0,1,2.5,5Zm0-3.828A1.328,1.328,0,1,0,3.828,2.5,1.33,1.33,0,0,0,2.5,1.172Z" transform="translate(-0.467 -0.466)" fill="#fff"/>
-                            <path id="Subtraction_2" data-name="Subtraction 2" d="M2.5,5A2.5,2.5,0,1,1,5,2.5,2.5,2.5,0,0,1,2.5,5Zm0-3.535A1.035,1.035,0,1,0,3.535,2.5,1.036,1.036,0,0,0,2.5,1.465Z" transform="translate(4.533 4.535)" fill="#fff"/>
-                        </g>
-                    </g>
-                </svg>
-            </a>
-            <span id="p1" class="actual d-none">{{ $item->getFinalPriceB2b(false) }} лв. / {{convertInEur($item->getFinalPriceB2b(false))}}</span>
-            <span id="p3" class="discount d-none">Отстъпка: <strong>{{ Auth::user()->percentage }}%</strong><br>
-            @if($item->getB2bAdditionalDiscount())Доп. отстъпка: <strong>{{ $item->getB2bAdditionalDiscount() }}% </strong><br> @endif
-            Спестявате: <strong>{{ $item->getDifferenceB2b(false) }} лв. / {{convertInEur($item->getDifferenceB2b(false))}}</strong></span>
+        @if($item->getStatusClassName() == 'exhausted')
+            Изчерпан
         @else
-            <meta itemprop="price" content="{{ $item->getFinalValue(false) }}" />
-            <span id="p1" class="actual">{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}</span>
+            @if(Auth::user()->percentage)
+                <input type="hidden" id="promo" value="{{ $item->getFinalPriceB2b(false) }}">
+                <meta itemprop="price" content="{{ $item->getFinalPriceB2b(false) }}">
+                <span id="p2" class="old">
+                    <p class="line-t d-none"></p>{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}
+                </span>
+                <a class="toggle-btn" href="javascript:;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+                        <g id="Group_359" data-name="Group 359" transform="translate(-899 -341)">
+                            <circle id="Ellipse_15" data-name="Ellipse 15" cx="10" cy="10" r="10" transform="translate(899 341)" fill="#209124"/>
+                            <g id="percentage" transform="translate(904.467 346.466)">
+                                <path id="Path_179" data-name="Path 179" d="M5.191,4.832,8.873,1.151A.664.664,0,1,0,7.934.211L.195,7.951a.664.664,0,0,0,.939.939L4.816,5.208" transform="translate(0 -0.016)" fill="#fff"/>
+                                <path id="Subtraction_1" data-name="Subtraction 1" d="M2.5,5A2.5,2.5,0,1,1,5,2.5,2.5,2.5,0,0,1,2.5,5Zm0-3.828A1.328,1.328,0,1,0,3.828,2.5,1.33,1.33,0,0,0,2.5,1.172Z" transform="translate(-0.467 -0.466)" fill="#fff"/>
+                                <path id="Subtraction_2" data-name="Subtraction 2" d="M2.5,5A2.5,2.5,0,1,1,5,2.5,2.5,2.5,0,0,1,2.5,5Zm0-3.535A1.035,1.035,0,1,0,3.535,2.5,1.036,1.036,0,0,0,2.5,1.465Z" transform="translate(4.533 4.535)" fill="#fff"/>
+                            </g>
+                        </g>
+                    </svg>
+                </a>
+                <span id="p1" class="actual d-none">{{ $item->getFinalPriceB2b(false) }} лв. / {{convertInEur($item->getFinalPriceB2b(false))}}</span>
+                <span id="p3" class="discount d-none">Отстъпка: <strong>{{ Auth::user()->percentage }}%</strong><br>
+                @if($item->getB2bAdditionalDiscount())Доп. отстъпка: <strong>{{ $item->getB2bAdditionalDiscount() }}% </strong><br> @endif
+                Спестявате: <strong>{{ $item->getDifferenceB2b(false) }} лв. / {{convertInEur($item->getDifferenceB2b(false))}}</strong></span>
+            @else
+                <meta itemprop="price" content="{{ $item->getFinalValue(false) }}" />
+                <span id="p1" class="actual">{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}</span>
+            @endif
         @endif
         <div class="clear"></div>
     </div>

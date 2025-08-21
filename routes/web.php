@@ -46,6 +46,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProfileOrderController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SitemapController;
+use App\Jobs\LinsonmotoImportJob;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\B2B\ProfileController as B2bProfileController;
@@ -87,6 +88,10 @@ use App\Services\Admin\EmagService;
 use App\Http\Controllers\Admin\QuantityDiscountController as AdminQuantityDiscountController;
 use App\Models\QuantityDiscount;
 use App\Http\Controllers\Admin\BrandController as AdminBrandController;
+use App\Http\Controllers\Admin\LinsonmotoController;
+use App\Models\LinsonmotoProduct;
+use Illuminate\Support\Facades\Artisan;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -99,7 +104,10 @@ use App\Http\Controllers\Admin\BrandController as AdminBrandController;
 |
 */
 
-
+Route::get('/linson-moto-test/{category}', function($category){
+    $items = LinsonmotoProduct::where('category', 'like', "%{$category}%")->get();
+    dd($items);
+});
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('joomla-export', [JoomlaExportController::class, 'index']);
@@ -364,6 +372,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/categories-mass/update', [AdminCategoryMassUpdateController::class, 'update'])->name('categories-mass.update');
         Route::put('/categories-mass/remove-promo', [AdminCategoryMassUpdateController::class, 'promoRemove'])->name('categories-mass.promo-remove');
 
+        Route::post('linsonmoto-categories/update', [LinsonmotoController::class, 'update'])->name('linsonmoto-categories.update');
+
+        Route::post('/run-linsonmoto-import', function () {
+            LinsonmotoImportJob::dispatch();
+            return redirect()->back()->with('success', 'Командата е стартирана.');
+        })->name('import-linsonmoto-products');
+        
+        Route::resource('linsonmoto-categories', LinsonmotoController::class)->except('update');
 
 
         Route::get('orders/index/{fast_order?}', [AdminOrderController::class, "index"])->name('orders.index');
@@ -525,7 +541,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('free-delivery/categories', [AdminFreeDeliveryController::class, 'getCategoriesDatatable'])->name('free-delivery.categories');
     Route::post('free-delivery/manufacturers', [AdminFreeDeliveryController::class, 'getManufacturersDatatable'])->name('free-delivery.manufacturers');
 
-
+    Route::post('linsonmoto-categories', [LinsonmotoController::class, 'getDatatable'])->name('linsonmoto-categories.datatable');
 
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
     // Route::post('/speedy/streets', [SpeedyController::class, 'streets'])->name('speedy.streets');

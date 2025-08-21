@@ -214,7 +214,7 @@ class CartController extends Controller
             $curr_item = $cartItem ? Item::find($cartItem->id) : null;
             $curr_warehouse_quantity = Auth::user()->getRelatedWarehouseItemQuantity($curr_item);
 
-            if (!$curr_item->canOrder() || $cartItem->qty + 1 > $curr_warehouse_quantity) {
+            if (!$curr_item || !$curr_item->canOrder() || $cartItem->qty + 1 > $curr_warehouse_quantity) {
                 return response()->json(['success' => false]);
             }
             $cart->updateItem($request->row_id, ++$cartItem->qty);

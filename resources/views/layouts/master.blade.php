@@ -2,6 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" prefix="og: http://ogp.me/ns#">
 
 <head>
+
     @php
         $title = config('app.name') . ' :: ' . config('website.slogan');
     @endphp
@@ -188,6 +189,7 @@
             document.body.classList.remove('page-load');
         });
     </script>
+
     @stack('head_scripts')
 </head>
 
@@ -453,12 +455,12 @@
 
     <!-- Custom JS -->
     @stack('pre_scripts')
-    <script src="{{ asset('js/globals.js?v=4.9') }}"></script>
+    <script src="{{ asset('js/globals.js?v=5') }}"></script>
 
     @stack('scripts')
 
     <!-- Main vue -->
-    <script src="{{ asset('js/app.js?v=4.5.7') }}"></script>
+    <script src="{{ asset('js/app.js?v=5') }}"></script>
     @stack('vue-scripts')
 
     <script>
@@ -541,6 +543,28 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none; :hidden"></iframe></noscript>
     {{-- End of google tag manager (noscript) --}}
 
-</body>
+    <script
+        src="https://js-de.sentry-cdn.com/295da0216f60200844cbb2c925cb9e4d.min.js"
+        crossorigin="anonymous"
+    ></script>
 
+    <script>
+        window.sentryOnLoad = function() {
+            Sentry.init({
+                // add other configuration here
+            });
+
+            Sentry.lazyLoadIntegration("feedbackIntegration")
+                .then((feedbackIntegration) => {
+                    Sentry.addIntegration(feedbackIntegration({
+                        // User Feedback configuration options
+                    }));
+                })
+                .catch(() => {
+                    // this can happen if e.g. a network error occurs,
+                    // in this case User Feedback will not be enabled
+                });
+        };
+    </script>
+</body>
 </html>

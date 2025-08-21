@@ -12,6 +12,13 @@ class ItemMedia extends Model
     protected $table = 'items_media';
     public $timestamps = false;
 
+    protected $fillable = [
+        'item',
+        'image',
+        'alt',
+        'sort'
+    ];
+
     // Relations
     public function item()
     {
@@ -26,7 +33,8 @@ class ItemMedia extends Model
 
     public function getImagePath($size = 'Medium')
     {
-        return asset('Images/Items/'.$size.'/'. $this->image);
+        $image = $this->image;
+        return str_contains($image, 'https://linsonmoto.bg/') ? $image: asset('Images/Items/' . $size . '/' . $image);
     }
     public function deleteImage()
     {

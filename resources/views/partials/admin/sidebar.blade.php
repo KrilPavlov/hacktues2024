@@ -43,6 +43,9 @@
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.categories.index'), 'active' => request()->is('admin/categories*')])
                 Категории
                 @endcomponent
+                @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.linsonmoto-categories.index'), 'active' => request()->is('admin/linsonmoto-categories*')])
+                LinsonMoto категории
+                @endcomponent
                 @component('components.admin.sidebar.link', ['icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'), 'route' => route('admin.free-delivery.index'), 'active' => request()->is('admin/free-delivery*')])
                 Безплатна доставка
                 @endcomponent

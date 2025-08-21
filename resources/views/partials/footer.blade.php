@@ -1,3 +1,4 @@
+@if(!isB2b())
 <section class="newsletter">
     <span class="count">
         <div class="title">Е-бюлетин</div>
@@ -29,6 +30,7 @@
         <div class="clear"></div>
     </span>
 </section>
+@endif
 <footer itemscope="" itemtype="http://schema.org/WPFooter">
     <span class="count">
         <div id="why" class="small">

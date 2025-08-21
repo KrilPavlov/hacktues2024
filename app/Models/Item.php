@@ -254,7 +254,9 @@ class Item extends Model
 
     public function getImagePath($size = 'Medium')
     {
-        return asset('Images/Items/' . $size . '/' . $this->getImage());
+        $image = $this->getImage();
+        
+        return str_contains($image, 'https://linsonmoto.bg/') ? $image : asset('Images/Items/' . $size . '/' . $image);
     }
 
     public function getImagesSeo()

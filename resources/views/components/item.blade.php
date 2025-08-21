@@ -28,12 +28,17 @@
     @endif --}} 
     <div class="price">
         @if(isB2b())
-            @if(Cookie::get('show-discounts') && Auth::user()->percentage)
-                <span class="new-price">{{ $item->getFinalPriceB2b(false) }} лв. / {{convertInEur($item->getFinalPriceB2b(false))}}</span>
-                <span class="old-price">{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}</span>
-                <p class="saving-m">Вие спестявате: <span>{{ $item->getDifferenceB2b(false) }} лв. / {{convertInEur($item->getDifferenceB2b(false))}}</span> </p>
+        
+            @if($item->getStatusClassName() == 'exhausted')
+                Изчерпан
             @else
-                <span class="price">{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}</span>
+                @if(Cookie::get('show-discounts') && Auth::user()->percentage)
+                    <span class="new-price">{{ $item->getFinalPriceB2b(false) }} лв. / {{convertInEur($item->getFinalPriceB2b(false))}}</span>
+                    <span class="old-price">{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}</span>
+                    <p class="saving-m">Вие спестявате: <span>{{ $item->getDifferenceB2b(false) }} лв. / {{convertInEur($item->getDifferenceB2b(false))}}</span> </p>
+                @else
+                    <span class="price">{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}</span>
+                @endif
             @endif
         @else
 

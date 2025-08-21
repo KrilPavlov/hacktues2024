@@ -16,10 +16,17 @@
     "/assets/js/weband/product-slider.js": "/assets/js/weband/product-slider.js?id=3f2ba915843baaf4c2f3ea3d1179585a",
     "/assets/js/weband/compatability.js": "/assets/js/weband/compatability.js?id=d9550ead2c214e4cf539ea74004b5983",
     "/assets/js/weband/black-friday-sort-categories.js": "/assets/js/weband/black-friday-sort-categories.js?id=50bd99e03e6cfe2bb644ee867613fe2e",
+<<<<<<< HEAD
     "/js/vue.js": "/js/vue.js?id=18ba9a79c270143cc2788b8180ad0d42",
     "/js/app.js": "/js/app.js?id=5a649e71f62216246bf7f8c9d41ea1b7",
     "/css/header.css": "/css/header.css?id=dd35e6ee8445b7e7cc535ca1a5c2e0e4",
     "/css/maxauto.css": "/css/maxauto.css?id=bd81292e05d63ab281a626ba8cdcf030",
+=======
+    "/js/vue.js": "/js/vue.js?id=dbc01ed3c2755e7d938e16ceb05384b6",
+    "/js/app.js": "/js/app.js?id=5476d134345b6a5e9ce16061d858116b",
+    "/css/header.css": "/css/header.css?id=f85bcc90dad369e493c3a08733d88e86",
+    "/css/maxauto.css": "/css/maxauto.css?id=5b61f1e9e1a3cc9118a0fc6a04f2719f",
+>>>>>>> origin/prod
     "/css/category.css": "/css/category.css?id=8daa083340cd4702e42de1703d563508",
     "/css/quantity-discount.css": "/css/quantity-discount.css?id=7fddfcfe86ee7a8bc3b05b645c32fd78",
     "/css/app.css": "/css/app.css?id=68b329da9893e34099c7d8ad5cb9c940",
