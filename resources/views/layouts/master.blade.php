@@ -176,11 +176,11 @@
 
     <link rel="preload" as="style" onload="this.rel='stylesheet'"  href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.85') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.8501') }}">
     <!-- Footer css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.85') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.8501') }}">
     <!-- Custom css  -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.85') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.8501') }}">
 
     @stack('head_styles')
 
@@ -455,12 +455,12 @@
 
     <!-- Custom JS -->
     @stack('pre_scripts')
-    <script src="{{ asset('js/globals.js?v=5') }}"></script>
+    <script src="{{ asset('js/globals.js?v=5.0001') }}"></script>
 
     @stack('scripts')
 
     <!-- Main vue -->
-    <script src="{{ asset('js/app.js?v=5') }}"></script>
+    <script src="{{ asset('js/app.js?v=5.0001') }}"></script>
     @stack('vue-scripts')
 
     <script>
