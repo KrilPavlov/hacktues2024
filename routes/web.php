@@ -105,6 +105,10 @@ use Illuminate\Support\Facades\Artisan;
 |
 */
 
+Route::get('/debug-sentry', function () {
+    throw new Exception('This is a test exception from Laravel!');
+});
+
 Route::get('/linson-moto-test/{category}', function($category){
     $items = LinsonmotoProduct::where('category', 'like', "%{$category}%")->get();
     dd($items);
@@ -428,7 +432,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('free-delivery', AdminFreeDeliveryController::class)->except('destroy');
         Route::resource('statuses', AdminStatusController::class);
-    });
+});
 
     Route::middleware(['marketing'])->group(function () {
         Route::resource('discounts', AdminDiscountController::class);

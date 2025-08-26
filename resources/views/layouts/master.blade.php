@@ -554,6 +554,7 @@
                 // add other configuration here
             });
 
+            Sentry.replay?.stop();
             Sentry.lazyLoadIntegration("feedbackIntegration")
                 .then((feedbackIntegration) => {
                     Sentry.addIntegration(feedbackIntegration({
