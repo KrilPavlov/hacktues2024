@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\ProductSliderController as AdminProductSliderController;
 use App\Http\Controllers\Admin\SliderController as AdminSliderController;
 use App\Http\Controllers\Admin\SliderSettingController;
+use App\Http\Controllers\Admin\StatusController as AdminStatusController;
 use App\Http\Controllers\Api\EcontController;
 use App\Http\Controllers\Api\SpeedyController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -425,7 +426,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('free-delivery/manufacturer-search', [AdminFreeDeliveryController::class, 'manufacturerSearch'])->name('free-delivery.manufacturer-search');
         Route::post('free-delivery/manufacturer-add', [AdminFreeDeliveryController::class, 'manufacturerAdd'])->name('free-delivery.manufacturer-add');
 
-        Route::resource('free-delivery', AdminFreeDeliveryController::class)->except('destroy');
+        Route::resource('free-delivery', controller: AdminFreeDeliveryController::class)->except('destroy');
+        Route::resource('statuses', AdminStatusController::class);
     });
 
     Route::middleware(['marketing'])->group(function () {
@@ -542,7 +544,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('free-delivery/manufacturers', [AdminFreeDeliveryController::class, 'getManufacturersDatatable'])->name('free-delivery.manufacturers');
 
     Route::post('linsonmoto-categories', [LinsonmotoController::class, 'getDatatable'])->name('linsonmoto-categories.datatable');
-
+    Route::post('statuses/datatable', [AdminStatusController::class, 'getDatatable'])->name('statuses.datatable');
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
     // Route::post('/speedy/streets', [SpeedyController::class, 'streets'])->name('speedy.streets');
     // Route::post('/speedy/offices', [SpeedyController::class, 'offices'])->name('speedy.offices');

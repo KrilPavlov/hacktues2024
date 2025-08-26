@@ -46,6 +46,7 @@ mix.js('resources/assets/js/globals.js', 'public/js')
     .js('resources/js/admin/product-slider.js', 'public/assets/js/weband/')
     .js('resources/js/admin/products/compatability.js', 'public/assets/js/weband/')
     .js('resources/js/admin/black-friday-sort-categories.js', 'public/assets/js/weband/')
+    .js('resources/js/admin/statuses.js', 'public/assets/js/weband/')
 
 mix.js('resources/js/vue.js', 'public/js')
 
