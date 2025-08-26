@@ -426,7 +426,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('free-delivery/manufacturer-search', [AdminFreeDeliveryController::class, 'manufacturerSearch'])->name('free-delivery.manufacturer-search');
         Route::post('free-delivery/manufacturer-add', [AdminFreeDeliveryController::class, 'manufacturerAdd'])->name('free-delivery.manufacturer-add');
 
-        Route::resource('free-delivery', controller: AdminFreeDeliveryController::class)->except('destroy');
+        Route::resource('free-delivery', AdminFreeDeliveryController::class)->except('destroy');
         Route::resource('statuses', AdminStatusController::class);
     });
 
