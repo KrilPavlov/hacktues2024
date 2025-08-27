@@ -542,30 +542,5 @@
         {{-- Google Tag Manager (noscript) --}}
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none; :hidden"></iframe></noscript>
     {{-- End of google tag manager (noscript) --}}
-
-    <script
-        src="https://js-de.sentry-cdn.com/295da0216f60200844cbb2c925cb9e4d.min.js"
-        crossorigin="anonymous"
-    ></script>
-
-    <script>
-        window.sentryOnLoad = function() {
-            Sentry.init({
-                // add other configuration here
-            });
-
-            Sentry.replay?.stop();
-            Sentry.lazyLoadIntegration("feedbackIntegration")
-                .then((feedbackIntegration) => {
-                    Sentry.addIntegration(feedbackIntegration({
-                        // User Feedback configuration options
-                    }));
-                })
-                .catch(() => {
-                    // this can happen if e.g. a network error occurs,
-                    // in this case User Feedback will not be enabled
-                });
-        };
-    </script>
 </body>
 </html>
