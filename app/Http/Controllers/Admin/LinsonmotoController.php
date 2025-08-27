@@ -31,12 +31,17 @@ class LinsonmotoController extends Controller
             ->orderBy('name', 'asc')
             ->get();
 
-        $optionsHtml = $maxautoCategories->map(function ($currCategory) {
-            $name = $currCategory->typeRelation->name;
 
-            if (!blank($currCategory->getTreeName())) {
-                $name .= ' > ' . $currCategory->getTreeName();
+        $optionsHtml = $maxautoCategories->map(function ($currCategory) {
+
+            $name = $currCategory->typeRelation->name ?? '';
+            if ($currCategory->typeRelation) {
+                $name .= ' > ' . $currCategory->name;
             }
+            else{
+                $name = $currCategory->name;
+            }
+
 
             return [
                 'id'   => $currCategory->id,
