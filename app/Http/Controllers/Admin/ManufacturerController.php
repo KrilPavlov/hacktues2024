@@ -46,6 +46,7 @@ class ManufacturerController extends Controller
                 'name' => 'required|string|max:50',
                 'type' => 'required',
                 'url' => 'required|string|max:50|unique:brands,url',
+                'image_alt' => 'nullable'
             ],
             [
                 'name.required' => 'Полето за име е празно.',
@@ -60,6 +61,7 @@ class ManufacturerController extends Controller
         $manufactury->type = $request->type;
         $manufactury->url = $request->url;
         $manufactury->text = $request->description;
+        $manufactury->image_alt = $request->image_alt;
 
         if ($request->thumbnail && $request->thumbnail != null) {
             $img = $request->thumbnail;
@@ -91,6 +93,7 @@ class ManufacturerController extends Controller
                     'name' => 'required|string|max:50',
                     'type' => 'required',
                     'url' => 'required|string|max:50|unique:brands,url,' . $manufacturer->id,
+                    'image_slug' => 'nullable'
                 ],
                 [
                     'name.required' => 'Полето за име е празно.',
@@ -104,6 +107,7 @@ class ManufacturerController extends Controller
             $manufacturer->type = $request->type;
             $manufacturer->url = $request->url;
             $manufacturer->text = $request->description;
+            $manufacturer->image_alt = $request->image_alt;
             if ($request->thumbnail && $request->thumbnail != null) {
                 if ($manufacturer->image) {
                     $this->deleteImage('brands_images', '', $manufacturer->image);
