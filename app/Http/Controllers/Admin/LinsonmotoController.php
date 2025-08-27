@@ -34,12 +34,14 @@ class LinsonmotoController extends Controller
 
         $optionsHtml = $maxautoCategories->map(function ($currCategory) {
             $name = $currCategory->typeRelation->name ?? '';
-            if ($currCategory->getParents()) {
-                $name .= ' > ';
-                $name .=  $currCategory->getParents()->implode('name', ' > ');
-            }
-            $name .= ' > ' . $currCategory->name;
 
+            $parents = $currCategory->getParents();
+
+            if ($parents && $parents->isNotEmpty()) {
+                $name .= ' > ' . $parents->implode('name', ' > ');
+            }
+
+            $name .= ' > ' . $currCategory->name;
 
             return [
                 'id'   => $currCategory->id,
