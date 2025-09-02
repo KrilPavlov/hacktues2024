@@ -474,7 +474,7 @@
             $('section.page article ul.new li a.item').css('height', maxHeight);
             $('.toggle-btn').on('click', function() {
                 $('#p1').toggleClass('d-none')
-                $('#p2').toggleClass('text--line')
+                $('#p2').toggleClass('text--bold-lg').toggleClass('text--line')
                 $('#p3').toggleClass('d-none')
             })
         });
