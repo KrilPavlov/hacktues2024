@@ -20,10 +20,10 @@
                 <input type="hidden" id="promo" value="{{ $item->getFinalPriceB2b(false) }}">
                 <meta itemprop="price" content="{{ $item->getFinalPriceB2b(false) }}">
                 <div class="price-wrapper">
-                    <span id="p2" class="old d-none">
-                        <p class="line-t" style="background-image: unset"></p>{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}
+                    <span id="p2" class="old" style="text-decoration: unset;">
+                        <p class="line-t" style="background-image: unset;"></p>{{ $item->getFinalValue(false) }} лв. / {{convertInEur($item->getFinalValue(false))}}
                     </span>
-                    <span id="p1" class="actual">{{ $item->getFinalPriceB2b(false) }} лв. / {{convertInEur($item->getFinalPriceB2b(false))}}</span>
+                    <span id="p1" class="actual d-none">{{ $item->getFinalPriceB2b(false) }} лв. / {{convertInEur($item->getFinalPriceB2b(false))}}</span>
                 </div>
                 <a class="toggle-btn" href="javascript:;">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">

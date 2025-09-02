@@ -473,9 +473,9 @@
             const maxHeight = heightArray.sort((a, b) => a - b)[heightArray.length - 1];
             $('section.page article ul.new li a.item').css('height', maxHeight);
             $('.toggle-btn').on('click', function() {
-                $('#p2').toggleClass('d-none')
+                $('#p1').toggleClass('d-none')
+                $('#p2').toggleClass('text--line')
                 $('#p3').toggleClass('d-none')
-                $('.line-t').toggleClass('d-none')
             })
         });
     </script>
