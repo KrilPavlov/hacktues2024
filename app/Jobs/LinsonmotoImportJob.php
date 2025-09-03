@@ -31,6 +31,12 @@ class LinsonmotoImportJob implements ShouldQueue
      *
      * @return void
      */
+
+    public $tries   = 5;      // or set via --tries on the worker
+    public $backoff = 60;     // seconds between retries (single int or [60,120,300])
+    public $timeout = 3600;   // seconds; make this comfortably > worst-case handle() time
+
+
     public function __construct()
     {
         //
