@@ -255,9 +255,9 @@ class LinsonmotoImportJob implements ShouldQueue
 
     public function isOk($item)
     {
-        return true;
-        $name = trim((string) $item->name);
-        $category_name = mb_strtolower($item->category);
+        return $item->stock != "Out of stock";
+        // $name = trim((string) $item->name);
+        // $category_name = mb_strtolower($item->category);
         // return $name && !blank($category_name) && $item->stock != "Out of stock"
         //     && !Str::contains($category_name,  'промоции')
         //     && !Str::contains($category_name,  'разпродажба')
