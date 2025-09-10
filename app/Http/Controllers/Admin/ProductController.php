@@ -72,12 +72,12 @@ class ProductController extends Controller
                 $query->where('manufacturer', $request->manufacturer)
             )
             ->when(
-                $request->published && $request->published !== 'all',
+                $request->has('published') && $request->published !== 'all',
                 fn($query) =>
-                $query->where('published', $request->published)
+                $query->where('published', intval($request->published))
             )
             ->when(
-                $request->visibility && $request->visibility !== 'all',
+                $request->has('visibility') && $request->visibility !== 'all',
                 fn($query) =>
                 $query->where('visibility', $request->visibility)
             )
