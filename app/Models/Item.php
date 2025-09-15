@@ -255,7 +255,7 @@ class Item extends Model
     public function getImagePath($size = 'Medium')
     {
         $image = $this->getImage();
-        
+
         return str_contains($image, 'https://linsonmoto.bg/') ? $image : asset('Images/Items/' . $size . '/' . $image);
     }
 
@@ -321,9 +321,9 @@ class Item extends Model
 
     public function getPromoDifference($currency = 'BGN')
     {
-        return $currency == 'BGN' 
-        ? number_format($this->price - $this->getFinalPrice(), 2)
-        : convertInEur($this->price - $this->getFinalPrice());
+        return $currency == 'BGN'
+            ? number_format($this->price - $this->getFinalPrice(), 2)
+            : convertInEur($this->price - $this->getFinalPrice());
     }
 
     public function getPromoPercent()
@@ -438,29 +438,28 @@ class Item extends Model
         return $category_discount > $brand_discount ? $category_discount : $brand_discount;
     }
 
-    public function getFinalPriceB2b($convert = false)
+    public function getFinalPriceB2bFloat()
     {
-        $currency = getCurrency();
         $discount = Auth::user()->percentage;
-        // $discount = Auth::user()->percentage + ($category_discount ?? 0);
         if (isB2b()) {
             $discountedB2bPrice = removePercent($this->value, $discount);
             $additional_discount = $this->getB2bAdditionalDiscount();
             if ($additional_discount) {
                 $discountedB2bPrice = removePercent($discountedB2bPrice, $additional_discount);
             }
-            if ($convert) {
-                return priceFormat(convertCurrency($discountedB2bPrice, $currency));
-            }
-
-            return priceFormat($discountedB2bPrice);
+            return $discountedB2bPrice;
         }
+        return $this->value;
+    }
+    public function getFinalPriceB2b($convert = false)
+    {
+        $currency = getCurrency();
+        $discountedB2bPrice = $this->getFinalPriceB2bFloat();
 
         if ($convert) {
-            return priceFormat(convertCurrency($this->value, $currency));
+            return priceFormat(convertCurrency($discountedB2bPrice, $currency));
         }
-
-        return priceFormat($this->value);
+        return priceFormat($discountedB2bPrice);
     }
 
     public function getFinalValue($convert = false)
@@ -1125,5 +1124,28 @@ class Item extends Model
             $warehouse_quantity = $db_warehouses[$warehouses[$warehouse_number]];
         }
         return $warehouse_quantity;
+    }
+
+    public function hasCartonDiscount()
+    {
+        $has_carton_quantity = $this->carton_quantity && $this->carton_quantity > 0;
+        $has_carton_discount = $this->carton_product_discount && $this->carton_product_discount > 0;
+
+        return $has_carton_quantity && $has_carton_discount;
+    }
+
+    public function getCartonQuantity()
+    {
+        return $this->carton_quantity ?? 0;
+    }
+
+    // The discount of carton is in %
+    public function getCartonDiscount()
+    {
+        if ($this->hasCartonDiscount()) {
+            return $this->value * (1 - $this->carton_product_discount / 100);
+        }
+        // return $this->getFinalPriceB2bFloat();
+        return $this->value;
     }
 }
