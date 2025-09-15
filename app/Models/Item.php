@@ -1140,12 +1140,16 @@ class Item extends Model
     }
 
     // The discount of carton is in %
-    public function getCartonDiscount()
+    public function getCartonDiscountValue()
     {
         if ($this->hasCartonDiscount()) {
             return $this->value * (1 - $this->carton_product_discount / 100);
         }
         // return $this->getFinalPriceB2bFloat();
         return $this->value;
+    }
+    public function getDiscountPercentage()
+    {
+        $this->carton_product_discount;
     }
 }
