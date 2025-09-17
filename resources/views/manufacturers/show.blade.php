@@ -12,10 +12,17 @@
     @section('keywords', $seo['keywords'])
 @endif
 
-@if(count($items) <= 10)
+@if(count($items) < 1)
     @section('canonical')@endsection
     @section('meta_robots')
         <meta name="robots" content="noindex, follow" />
+    @endsection
+@else
+    @section('meta_robots')
+        <meta name="robots" content="index, follow" />
+    @endsection
+    @section('canonical')
+        <link rel="canonical" href="{{ url()->current() }}" />
     @endsection
 @endif
 
