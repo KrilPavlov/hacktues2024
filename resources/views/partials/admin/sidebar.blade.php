@@ -77,6 +77,15 @@
                     ])
                         LinsonMoto категории
                     @endcomponent
+                    @if(Auth::user()->email == "info@weband.bg")
+                        @component('components.admin.sidebar.link', [
+                            'icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'),
+                            'route' => route('admin.linsonmoto-products.index'),
+                            'active' => request()->is('admin/linsonmoto-products*'),
+                        ])
+                            LinsonMoto продукти
+                        @endcomponent
+                    @endif
                     @component('components.admin.sidebar.link', [
                         'icon' => getSvgIcon('assets/media/icons/duotune/layouts/lay008.svg', 'svg-icon svg-icon-2'),
                         'route' => route('admin.free-delivery.index'),

@@ -4,6 +4,7 @@ use App\Http\Controllers\AddressController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\BannerController as AdminBannerController;
 use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\LinsonmotoProductsController;
 use App\Http\Controllers\Admin\ProductSliderController as AdminProductSliderController;
 use App\Http\Controllers\Admin\SliderController as AdminSliderController;
 use App\Http\Controllers\Admin\SliderSettingController;
@@ -385,6 +386,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('import-linsonmoto-products');
         
         Route::resource('linsonmoto-categories', LinsonmotoController::class)->except('update');
+        Route::resource('linsonmoto-products', LinsonmotoProductsController::class);
 
 
         Route::get('orders/index/{fast_order?}', [AdminOrderController::class, "index"])->name('orders.index');
@@ -548,6 +550,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('free-delivery/manufacturers', [AdminFreeDeliveryController::class, 'getManufacturersDatatable'])->name('free-delivery.manufacturers');
 
     Route::post('linsonmoto-categories', [LinsonmotoController::class, 'getDatatable'])->name('linsonmoto-categories.datatable');
+    Route::post('linsonmoto-products', [LinsonmotoProductsController::class, 'getDatatable'])->name('linsonmoto-products.datatable');
     Route::post('statuses/datatable', [AdminStatusController::class, 'getDatatable'])->name('statuses.datatable');
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
     // Route::post('/speedy/streets', [SpeedyController::class, 'streets'])->name('speedy.streets');

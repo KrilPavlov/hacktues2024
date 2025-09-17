@@ -27,16 +27,21 @@ class LinsonmotoController extends Controller
             ->orderBy('id', 'desc');
 
         $maxautoCategories = Category::withoutGlobalScopes()
-            ->with(['typeRelation', 'parent'])
+            // ->with(['typeRelation', 'parent'])
             ->orderBy('name', 'asc')
             ->get();
 
-        $optionsHtml = $maxautoCategories->map(function ($currCategory) {
-            $name = $currCategory->typeRelation->name;
 
-            if (!blank($currCategory->getTreeName())) {
-                $name .= ' > ' . $currCategory->getTreeName();
+        $optionsHtml = $maxautoCategories->map(function ($currCategory) {
+            $name = $currCategory->typeRelation->name ?? '';
+
+            $parents = $currCategory->getParents();
+
+            if ($parents && $parents->isNotEmpty()) {
+                $name .= ' > ' . $parents->implode('name', ' > ');
             }
+
+            $name .= ' > ' . $currCategory->name;
 
             return [
                 'id'   => $currCategory->id,

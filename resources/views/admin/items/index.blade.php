@@ -11,9 +11,6 @@
 <div class="card card-flush">
     <div class="card-header mt-6">
         @include('partials.admin.datatables.items-search')
-        {{--@component('components.admin.create-button', ['route' => route('admin.blog-posts.create'), 'icon' => getSvgIcon('assets/media/icons/duotune/general/gen035.svg', 'svg-icon svg-icon-3')])
-                Добави блог пост
-            @endcomponent--}}
         <div class="card-toolbar">
             <a href="{{ route('admin.products.create') }}" class="btn btn-sm btn-light btn-active-primary me-2">
                 <span class="svg-icon svg-icon-3">

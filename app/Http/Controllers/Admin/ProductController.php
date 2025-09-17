@@ -46,38 +46,66 @@ class ProductController extends Controller
     }
     public function getDatatable(Request $request)
     {
+        // dd($request->all());
         $items = Item::withoutGlobalScopes()
-            ->when($request->search, function ($query, $search) {
-                return $query->where('name', 'like', '%' . $search . '%')->orWhere('code', 'like', '%' . $search . '%');
+            ->when(
+                $request->search,
+                fn($query, $search) =>
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('code', 'like', "%{$search}%");
+                })
+            )
+            ->when($request->category && $request->category !== 'all', function ($query) use ($request) {
+                $category = Category::withoutGlobalScopes()->findOrFail($request->category);
+                $categoryIds = $category->children->pluck('id')->push($category->id)->toArray();
+
+                return $query->whereIn('id', function ($q) use ($categoryIds) {
+                    $q->select('item')
+                        ->from('items_categories')
+                        ->whereIn('category', $categoryIds);
+                });
             })
-            ->when(filled($request->category) && $request->category != 'all', function ($query) use ($request) {
-                $categoryModel = Category::withoutGlobalScopes()->findOrFail($request->category);
-                $categoryIds = $categoryModel->children->pluck('id')->toArray();
-                $categoryIds[] = $categoryModel->id;
-                return $query->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))');
-            })
-            ->when(filled($request->manufacturer) && $request->manufacturer != 'all', function ($query) use ($request) {
-                return $query->where('manufacturer', $request->manufacturer);
-            })
-            ->when(filled($request->published) && $request->published != 'all', function ($query) use ($request) {
-                return $query->where('published', $request->published);
-            })
-            ->when(filled($request->visibility) && $request->visibility != 'all', function ($query) use ($request) {
-                return $query->where('visibility', $request->visibility);
-            })
-            ->when(filled($request->weight) && $request->weight != 'all' && $request->weight == 0, function ($query) {
-                return $query->where('delivery', 0)->orWhereNull('delivery');
-            })
-            ->when(filled($request->weight) && $request->weight != 'all' && $request->weight == 1, function ($query) {
-                return $query->where('delivery', '!=', 0)->WhereNotNull('delivery');
-            })
-            ->when($request->outofstock === 'true', function ($query) {
-                return $query->where('quantity', 0);
-            })
-            ->when($request->wrongUrl === 'true', function ($query) {
-                return $query->whereRaw('url NOT REGEXP "^pr-"');
-            })
-            ->orderBy('id', 'desc');
+            ->when(
+                $request->manufacturer && $request->manufacturer !== 'all',
+                fn($query) =>
+                $query->where('manufacturer', $request->manufacturer)
+            )
+            ->when(
+                $request->has('published') && $request->published !== 'all',
+                fn($query) =>
+                $query->where('published', intval($request->published))
+            )
+            ->when(
+                $request->has('visibility') && $request->visibility !== 'all',
+                fn($query) =>
+                $query->where('visibility', $request->visibility)
+            )
+            ->when(
+                $request->weight === '0',
+                fn($query) =>
+                $query->where(function ($q) {
+                    $q->where('delivery', 0)
+                        ->orWhereNull('delivery');
+                })
+            )
+            ->when(
+                $request->weight === '1',
+                fn($query) =>
+                $query->whereNotNull('delivery')
+                    ->where('delivery', '!=', 0)
+            )
+            ->when(
+                $request->outofstock === 'true',
+                fn($query) =>
+                $query->where('quantity', 0)
+            )
+            ->when(
+                $request->wrongUrl === 'true',
+                fn($query) =>
+                $query->whereRaw('url NOT REGEXP "^pr-"')
+            )
+            ->orderByDesc('id');
 
         return DataTables::of($items)
             ->setRowId(function ($item) {

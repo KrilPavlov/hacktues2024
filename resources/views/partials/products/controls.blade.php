@@ -41,8 +41,8 @@
     </div>
     @if ($item->brand)
         <div class="brand">
-            <img width="170px" height="95px" alt="{{ $item->name }} - {{ $altCount }}"
-                title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy"
+            <img width="170px" height="95px" alt="{{ $item->brand->image_alt ?? $item->brand->name }} - {{ $altCount }}"
+                title="{{ $item->brand->image_alt ?? $item->brand->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy"
                 src="{{ asset('Images/Brands/' . $item->brand->image) }}" style="">
             @php $altCount++ @endphp
             <p><strong>{{ $item->brand->name }}</strong>{{ $item->brand->getTextCutted() }}<a

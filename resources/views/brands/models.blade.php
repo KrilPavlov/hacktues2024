@@ -56,7 +56,7 @@
             @include('partials.products.sorting')
             @foreach($items as $item)
                 @php
-                    $alt = 'Производител '. $brand->name .' - ';
+                    $alt = 'Производител '. $brand->image_alt ?? $brand->name .' - ';
 
                     if ($page > 1) {
                         $alt .= 'Страница '.$page.' - ';

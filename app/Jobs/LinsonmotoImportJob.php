@@ -31,6 +31,12 @@ class LinsonmotoImportJob implements ShouldQueue
      *
      * @return void
      */
+
+    public $tries   = 5;      // or set via --tries on the worker
+    public $backoff = 60;     // seconds between retries (single int or [60,120,300])
+    public $timeout = 3600;   // seconds; make this comfortably > worst-case handle() time
+
+
     public function __construct()
     {
         //
@@ -249,9 +255,9 @@ class LinsonmotoImportJob implements ShouldQueue
 
     public function isOk($item)
     {
-        return true;
-        $name = trim((string) $item->name);
-        $category_name = mb_strtolower($item->category);
+        return $item->stock != "Out of stock";
+        // $name = trim((string) $item->name);
+        // $category_name = mb_strtolower($item->category);
         // return $name && !blank($category_name) && $item->stock != "Out of stock"
         //     && !Str::contains($category_name,  'промоции')
         //     && !Str::contains($category_name,  'разпродажба')

@@ -126,9 +126,9 @@
             <td width="40%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:14px; color:#000000; text-decoration:none; text-align:left; vertical-align:middle; line-height:14px; padding:10px; margin:0px;">
                 {{ $orderItem->itemRelation->code }} {!! $orderItem->getItemOptions() !!}
             </td>
-            <td width="15%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:14px; color:#000000; text-decoration:none; text-align:center; vertical-align:middle; line-height:14px; padding:10px; margin:0px;">{{ number_format($orderItem->price, 2) }} лв. / {{convertInEur($orderItem->price)}}</td>
+            <td width="15%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:14px; color:#000000; text-decoration:none; text-align:center; vertical-align:middle; line-height:14px; padding:10px; margin:0px; white-space:nowrap">{{ number_format($orderItem->price, 2) }} лв. / {{convertInEur($orderItem->price)}}</td>
             <td width="7%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:14px; color:#000000; text-decoration:none; text-align:center; vertical-align:middle; line-height:14px; padding:10px; margin:0px;">{{ $orderItem->quantity }}</td>
-            <td width="20%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:14px; color:#000000; text-decoration:none; text-align:center; vertical-align:middle; line-height:14px; padding:10px; margin:0px;"><strong>{{ $orderItem->getTotalPrice() }} лв. / {{convertInEur($orderItem->price * $orderItem->quantity)}}</strong></td>
+            <td width="20%" bgcolor="#e9eaeb" style="background-color:#e9eaeb; font-size:14px; color:#000000; text-decoration:none; text-align:center; vertical-align:middle; line-height:14px; padding:10px; margin:0px; white-space:nowrap"><strong>{{ $orderItem->getTotalPrice() }} лв. / {{convertInEur($orderItem->price * $orderItem->quantity)}}</strong></td>
         </tr>
     </table>
     @endforeach
@@ -143,20 +143,20 @@
                 <table width="100%" border="0" cellpadding="0" cellspacing="0">
                     <tr>
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">Обща сума:</td>
-                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>{{ $order->getProductsTotal() }} лв. / {{$order->getProductsTotal('EUR')}}</strong></td>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px; white-space:nowrap"><strong>{{ $order->getProductsTotal() }} лв. / {{$order->getProductsTotal('EUR')}}</strong></td>
                     </tr>
                     <tr>
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">Доставка:</td>
-                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>@if($order->free_delivery) Безплатна @else{{ number_format($deliveryPrice, 2) }} лв. / {{convertInEur($deliveryPrice)}} @endif</strong></td>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px; white-space:nowrap"><strong>@if($order->free_delivery) Безплатна @else{{ number_format($deliveryPrice, 2) }} лв. / {{convertInEur($deliveryPrice)}} @endif</strong></td>
                     </tr>
                     <tr>
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">ДДС 20% (включено):</td>
-                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>{{ number_format(round($order->amount - ($order->amount/1.2), 2), 2) }} лв. / {{convertInEur(round($order->amount - ($order->amount/1.2), 2))}}</strong></td>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px; white-space:nowrap" ><strong>{{ number_format(round($order->amount - ($order->amount/1.2), 2), 2) }} лв. / {{convertInEur(round($order->amount - ($order->amount/1.2), 2))}}</strong></td>
                     </tr>
                     @if($order->admin_discount)
                     <tr>
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">Ръчно въведена отстъпка:</td>
-                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>-{{$order->admin_discount}} лв. / {{convertInEur($order->admin_discount)}}</strong></td>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px; white-space:nowrap"><strong>-{{$order->admin_discount}} лв. / {{convertInEur($order->admin_discount)}}</strong></td>
                     </tr>
                     @endif
                     @if($order->getPromocodeName())
@@ -164,7 +164,7 @@
                         <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">
                             <div class="fs-7  text-dark">Промокод: {{$order->getPromocodeName()}}</div>
                         </td>
-                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>-{{number_format($order->getPromocodeValue(), 2)}} лв. / {{convertInEur($order->getPromocodeValue())}}</strong></td>
+                        <td style="font-size:13px; color:#000000; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px; white-space:nowrap"><strong>-{{number_format($order->getPromocodeValue(), 2)}} лв. / {{convertInEur($order->getPromocodeValue())}}</strong></td>
                     </tr>
                     @endif
                     <tr>
@@ -172,7 +172,7 @@
                     </tr>
                     <tr>
                         <td bgcolor="#858585" style="background-color:#858585; font-size:13px; color:#FFFFFF; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;">Крайно салдо</td>
-                        <td bgcolor="#858585" style="background-color:#858585; font-size:13px; color:#FFFFFF; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px;"><strong>{{ number_format($order->amount, 2) }} лв. / {{convertInEur($order->amount)}}</strong></td>
+                        <td bgcolor="#858585" style="background-color:#858585; font-size:13px; color:#FFFFFF; text-decoration:none; text-align:center; vertical-align:top; line-height:20px; padding:5px; white-space:nowrap"><strong>{{ number_format($order->amount, 2) }} лв. / {{convertInEur($order->amount)}}</strong></td>
                     </tr>
                 </table>
             </td>

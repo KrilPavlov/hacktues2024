@@ -128,7 +128,7 @@ class CustomerController extends Controller
                     ->orWhere('email', 'like', '%' . $request->input('name') . '%')
                     ->orWhere('phone', 'like', '%' . $request->input('name') . '%');
             })
-            ->orderBy('id', 'desc');
+            ->withCount('orders');
 
         return DataTables::of($customers)
             ->addIndexColumn()
@@ -140,6 +140,9 @@ class CustomerController extends Controller
             })
             ->addColumn('email', function ($customer) {
                 return $customer->email;
+            })
+            ->addColumn('orders', function ($customer) {
+                return $customer->orders_count;
             })
             ->addColumn('action', function ($customer) {
                 $editRoute = route('admin.customers.edit', $customer);

@@ -12,10 +12,17 @@
     @section('keywords', $seo['keywords'])
 @endif
 
-@if(count($items) <= 10)
+@if(count($items) < 1)
     @section('canonical')@endsection
     @section('meta_robots')
         <meta name="robots" content="noindex, follow" />
+    @endsection
+@else
+    @section('meta_robots')
+        <meta name="robots" content="index, follow" />
+    @endsection
+    @section('canonical')
+        <link rel="canonical" href="{{ url()->current() }}" />
     @endsection
 @endif
 
@@ -41,7 +48,7 @@
 
 			<span class="count">
 				<div class="info">
-                    <img width="170px" height="95px" alt="Производител {{ $brand->name }} - {{ $altCount }}" title="Производител {{ $brand->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Brands/'.$brand->image) }}" style="">
+                    <img width="170px" height="95px" alt="Производител {{ $brand->image_alt ?? $brand->name }} - {{ $altCount }}" title="Производител {{ $brand->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy" src="{{ asset('Images/Brands/'.$brand->image) }}" style="">
                     <div class="name">{{ $brand->name }}</div>
                     <p>{!! $brand->text !!}</p>
                     <div class="clear"></div>
@@ -49,7 +56,7 @@
                 @include('partials.products.sorting')
                 @foreach($items as $item)
                     @php
-                        $alt = 'Производител '. $brand->name . ' - ';
+                        $alt = 'Производител '. $brand->image_alt ?? $brand->name . ' - ';
 
                         if ($page > 1) {
                             $alt .= 'Страница '.$page.' - ';
