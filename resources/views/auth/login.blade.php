@@ -111,14 +111,14 @@
 				@endenv
 
                 <div class="clear"></div>
-                <hr style="border-color:#D8D8D8">
+                {{-- <hr style="border-color:#D8D8D8">
                 <div class="b2b-banner">
                     <div class="b2b-banner-logo-holder">
                         <img src="{{ asset('assets/media/logos/paolo-logo.webp') }}" alt="paolo-car-accessories-logo">
                     </div>
                     <h2 class="b2b-banner-heading">СТАНИ ЧАСТ ОТ НАШАТА ТЪРГОВСКА МРЕЖА</h2>
                     <a class="b2b-banner-btn" href="https://paolo.ltd/">ВХОД B2B</a>
-                </div>
+                </div> --}}
             </span>
         </section>
     </main>
