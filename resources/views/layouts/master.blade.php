@@ -463,6 +463,31 @@
     <script src="{{ asset('js/app.js?v=5.0005') }}"></script>
     @stack('vue-scripts')
 
+    @if(!app()->isLocal())
+        <script src="https://js-de.sentry-cdn.com/295da0216f60200844cbb2c925cb9e4d.min.js" crossorigin="anonymous"></script>
+        <script>
+            window.sentryOnLoad = function() {
+                Sentry.init({
+                    environment: '{{ app()->environment() }}',
+                    sampleRate: 0,
+                    tracesSampleRate: 0
+                });
+
+                // Only if you want user feedback
+                Sentry.lazyLoadIntegration("feedbackIntegration")
+                    .then((feedbackIntegration) => {
+                        Sentry.addIntegration(feedbackIntegration({
+                            // User Feedback configuration options
+                        }));
+                    })
+                    .catch(() => {
+                        // this can happen if e.g. a network error occurs,
+                        // in this case User Feedback will not be enabled
+                    });
+            };
+        </script>
+    @endif
+
     <script>
         var loadDeferredStyles = function() {
             var addStylesNode = document.getElementById("deferred-styles");
