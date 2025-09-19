@@ -3,8 +3,6 @@
 @if($brandModelYear)
     @section('title', $brand->name.' '.$brandModel->name.' • '.$brandModelYear->year.' ≫ Аксесоари | MaxAuto24')
     @section('description', $brand->name.' '.$brandModel->name.', '.$brandModelYear->year.' - аксесоари и консумативи от 【MaxAuto24】 Вземете на ✆ 0895 536 988 с ✈ доставка до 48 часа.')
-
-    @section('canonical')@endsection
 @else
     @section('title', $brand->name.' '.$brandModel->name.' ≫ Автоаксесоари | '.config('app.name'))
     @section('description', 'Аксесоари и консумативи за '.$brand->name.' '.$brandModel->name.' в 【MaxAuto24】 Купете на цени, започващи от '.priceFormat($items->min('value')).' лв. ' . convertInEur($items->min('value')) . ' ✆ 0895 536 988 с ✈ доставка до 48 часа.')
