@@ -74,6 +74,14 @@ class GenerateSitemap extends Command
         $xml .= $this->generateSitemapRow(route('products.new'));
         $xml .= $this->generateSitemapRow(route('categories.show', 'promotsii'));
         $xml .= $this->generateSitemapRow(route('manufacturers.index'));
+
+        $brands = Brand::where([
+            ['class', 0]
+        ])->orderBy('name')->get();
+
+        foreach($brands as $brand){
+            $xml .= $this->generateSitemapRow(route('manufacturers.show', ['brand' => $brand->url]));
+        }
         $xml .= $this->generateSitemapRow(route('compatibility'));
 
         $brands = Brand::where('class', 1)->get();
@@ -117,7 +125,7 @@ class GenerateSitemap extends Command
             $additionalFilters = $itemService->getAdditionalFilters($allItemIds);
             // $manufacturers = $itemService->getManufacturers($allItems);
             $brands = $itemService->getBrands($allItemIds);
-            
+
             $category_url = TypesHelper::getTypeUrl($category->typeRelation->url, $category->url);
             // foreach ($manufacturers as $manufacturer) {
             //     $xml .= $this->generateSitemapRow($category_url . "?manufacturer[]={$manufacturer->id}");
