@@ -468,7 +468,9 @@
         <script>
             window.sentryOnLoad = function() {
                 Sentry.init({
-                    environment: '{{ app()->environment() }}'
+                    environment: '{{ app()->environment() }}',
+                    sampleRate: 0,
+                    tracesSampleRate: 0
                 });
 
                 // Only if you want user feedback
