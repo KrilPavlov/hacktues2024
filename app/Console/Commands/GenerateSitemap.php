@@ -6,8 +6,10 @@ use App\Models\Blog;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Item;
+use App\Services\ItemService;
 use Illuminate\Console\Command;
 use TypesHelper;
+use Illuminate\Support\Facades\DB;
 
 class GenerateSitemap extends Command
 {
@@ -55,7 +57,7 @@ class GenerateSitemap extends Command
     public function handle()
     {
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
-        $xml.= '<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://www.sitemaps.org/schemas/sitemap/0.9 https://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">'.PHP_EOL;
+        $xml .= '<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://www.sitemaps.org/schemas/sitemap/0.9 https://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">' . PHP_EOL;
         $xml .= $this->generateSitemapRow(route('home'));
         $xml .= $this->generateSitemapRow(route('about_us'));
         $xml .= $this->generateSitemapRow(route('partners'));
@@ -78,6 +80,9 @@ class GenerateSitemap extends Command
 
         foreach ($brands as $brand) {
             foreach ($brand->models as $model) {
+                foreach ($model->years as $year) {
+                    $xml .= $this->generateSitemapRow(route('compatibility.year', ['brand' => $brand->url, 'brand_model' => $model->url, 'brand_model_year' => $year->url]));
+                }
                 $xml .= $this->generateSitemapRow(route('compatibility.model', ['brand' => $brand->url, 'brand_model' => $model->url]));
             }
         }
@@ -94,10 +99,45 @@ class GenerateSitemap extends Command
         $xml .= $this->generateSitemapRow(route('privacy_policy'));
         $xml .= $this->generateSitemapRow(route('sitemap'));
 
-        $categories = Category::published()->whereIn('visibility', [0,1])->get();
+        $categories = Category::published()->whereIn('visibility', [0, 1])->get();
 
         foreach ($categories as $category) {
-            $xml .= $this->generateSitemapRow(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url));
+            $categoryIds = $category->children->pluck('id')->toArray();
+            $categoryIds[] = $category->id;
+
+            $itemService = new ItemService;
+            $allItems = DB::table('items')
+                ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
+                ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
+                ->where('published', 1)
+                ->whereIn('visibility', getItemVisibility())
+                ->get(['manufacturer', 'id', 'total']);
+                
+            $allItemIds = $allItems->pluck('id')->toArray();
+            $additionalFilters = $itemService->getAdditionalFilters($allItemIds);
+            // $manufacturers = $itemService->getManufacturers($allItems);
+            $brands = $itemService->getBrands($allItemIds);
+            
+            $category_url = TypesHelper::getTypeUrl($category->typeRelation->url, $category->url);
+            // foreach ($manufacturers as $manufacturer) {
+            //     $xml .= $this->generateSitemapRow($category_url . "?manufacturer[]={$manufacturer->id}");
+            // }
+
+            foreach ($brands as $brand) {
+                $xml .= $this->generateSitemapRow($category_url . "/{$brand->url}");
+            }
+
+            foreach ($additionalFilters as $key => $additionalFilter) {
+                foreach ($additionalFilter as $filter) {
+                    if ($key == 'Тип') {
+                        $xml .= $this->generateSitemapRow($category_url . "/{$filter->name}");
+                        // } else {
+                        //     $xml .= $this->generateSitemapRow($category_url . "?f{$filter->id}[]={$filter->name}");
+                    }
+                }
+            }
+
+            $xml .= $this->generateSitemapRow($category_url);
         }
 
         /*$items = Item::all();
@@ -115,12 +155,12 @@ class GenerateSitemap extends Command
 
     private function generateSitemapRow($url, $priority = 0.8)
     {
-        $xml = '<url>'.PHP_EOL;
-        $xml .= '<loc>' . $url . '</loc>'.PHP_EOL;
-        $xml .= '<lastmod>' . $this->lastmod . '</lastmod>'.PHP_EOL;
-        $xml .= '<changefreq>' . $this->changefreq . '</changefreq>'.PHP_EOL;
-        $xml .= '<priority>' . $priority . '</priority>'.PHP_EOL;
-        $xml .= '</url>'.PHP_EOL;
+        $xml = '<url>' . PHP_EOL;
+        $xml .= '<loc>' . $url . '</loc>' . PHP_EOL;
+        $xml .= '<lastmod>' . $this->lastmod . '</lastmod>' . PHP_EOL;
+        $xml .= '<changefreq>' . $this->changefreq . '</changefreq>' . PHP_EOL;
+        $xml .= '<priority>' . $priority . '</priority>' . PHP_EOL;
+        $xml .= '</url>' . PHP_EOL;
 
         return $xml;
     }
