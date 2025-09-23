@@ -412,3 +412,125 @@ section.page article ul.similar-products .item.list div.img
     text-decoration: none !important
   .text--line
     text-decoration: line-through !important
+
+.swal2-container
+  .action
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 15px 5px
+    @media screen and ( max-width: 800px )
+      .input-cont
+        order: 1
+        .btn
+          aspect-ratio: 1 / 1
+          width: 5rem
+      #buy
+        order: 2
+      .like_and_share
+        order: 3
+        flex-direction: column
+      #call
+        order: 4
+    #call, #buy
+      transition: background-color .3s ease
+    #call
+      background-color: #048645
+      margin-bottom: unset !important
+      &:hover
+        background-color: #04773D
+    #buy
+      height: unset
+      text-align: center
+      min-height: 5rem
+      padding: 0 5px
+      background-color: #C50026
+      display: flex
+      align-items: center
+      justify-content: center
+      line-height: 1.2
+      &:hover
+        background-color: #92001C
+    .input-cont
+      margin-right: unset
+    > *
+      font-weight: bold
+      width: auto
+      margin: unset
+      > *
+        margin: unset
+    .like_and_share
+      display: flex
+      align-items: start
+      justify-content: space-between
+      @media screen and (min-width: 800px)
+        padding-right: 50px
+        gap: 7px
+      .like
+        width: auto
+      .share
+        width: auto
+    p 
+      color: var(--primary)
+      margin-right: 2.5rem
+      @media screen and ( max-width: 567px )
+        margin-bottom: 1rem !important
+    .txt-gray
+      font-size: 1.6rem
+      font-weight: 400
+      color: #848484 
+    .action-title-wrapper
+      p
+        text-align: start
+  .action-single-price
+    font-weight: 400
+    font-size: 1.2rem
+    color: #848484 !important
+    .percent-red
+      font-size: 1.2rem !important
+      font-weight: 700
+      color: #B5252E !important
+  .input-cont
+      display: grid
+      grid-template-columns: repeat(3, 5rem)
+      place-items: center
+      grid-auto-rows: 1fr
+      margin-right: 1.5rem
+      input
+        width: 5rem
+        height: 5rem
+        text-align: center 
+        font-weight: 700
+        font-size: 1.6rem
+        border-left: 0
+        border-right: 0
+        border-radius: 0
+        border-color: #fff
+        border: 1px solid #707070
+      a 
+        width: 5rem
+        height: 5rem
+        background-color:  #fff
+        border: 1px solid var(--primary)
+        border-radius: 0
+        margin-right: 0
+      .btn-minus
+        background-color: var(--primary)
+        display: flex
+        align-items: center
+        justify-content: center
+        margin-top: 0
+        span 
+          font-size: 1.8rem
+          color: #fff
+          font-weight: 500
+      .btn-plus
+        background-color: var(--primary)
+        display: flex
+        align-items: center
+        justify-content: center
+        margin-top: 0
+        span 
+          font-size: 1.8rem
+          color: #fff
+          font-weight: 500

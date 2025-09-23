@@ -356,19 +356,85 @@ if (document.getElementById("product-listing")) {
                         console.log(err);
                     });
             },
-            fireModal: function (route, itemName, qtyCheckRoute) {
+            fireModal: function (route, itemName, qtyCheckRoute,total,totalEuro,cartonPriceSingleItem,cartonPercent) {
                 Swal.fire({
                     title: `Изберете количество за продукт: ${itemName}`,
-                    input: "number",
-                    inputValue: 1,
-                    inputPlaceholder: "Количество",
-                    inputAttributes: {
-                        style: "margin:1em 2em 3px !important;",
-                    },
                     icon: "warning",
                     showCancelButton: true,
                     confirmButtonText: "Добави в количката",
                     cancelButtonText: "Отказ",
+                    html: `
+                    <!-- Row 1: Единична бройка -->
+                    <div class="action" style="border-bottom: 1px solid #f2f2f2;margin-bottom:8px">
+                        <div class="action-title-wrapper">
+                            <p>К-во <span class="txt-gray">(Единична бройка)</span></p>
+                        </div>
+                        <div class="input-cont">
+                            <a class="btn btn-minus" id="qty1-minus"><span>&#8722;</span></a>
+                            <input class="form-control quantity" id="swal-qty1" min="0" value="1" type="text">
+                            <a class="btn btn-plus" id="qty1-plus"><span>&#43;</span></a>
+                        </div>
+                    </div>
+                    <!-- Row 2: Кашон -->
+                    <div class="action">
+                        <div class="action-title-wrapper">
+                            <p>К-во <span class="txt-gray">(Кашон)</span></p>
+                            <p class="action-single-price">Цена 1 бройка - ${cartonPriceSingleItem} <span class="percent-red">(-${cartonPercent})</span></p>
+                        </div>
+                        <div class="input-cont">
+                            <a class="btn btn-minus" id="qty2-minus"><span>&#8722;</span></a>
+                            <input class="form-control quantity" id="swal-qty2" min="0" value="0" type="text">
+                            <a class="btn btn-plus" id="qty2-plus"><span>&#43;</span></a>
+                        </div>
+                    </div>
+                    <!-- Summary -->
+                    <div style="margin-top:1em; font-weight:bold; padding:10px; background:#f2f2f2; border-radius:4px;">
+                        <div id="price-box" >
+                        ${total} лв. / ${totalEuro} €
+                        </div>
+                        <p class="action-single-price">Цена 1 бройка - ${cartonPriceSingleItem} <span class="percent-red">(-${cartonPercent})</span></p>
+                    </div>
+                    `,
+                    customClass: {
+                    popup: 'custom-modal',
+                    confirmButton: 'custom-confirm',
+                    cancelButton: 'custom-cancel'
+                    },
+                    didOpen: () => {
+                    const qty1 = document.getElementById("swal-qty1");
+                    const qty2 = document.getElementById("swal-qty2");
+                    const priceBox = document.getElementById("price-box");
+
+                    function updateSummary() {
+                        const val1 = parseInt(qty1.value || "0", 10);
+                        const totalPrice = val1 * total;
+                        const totalEurPrice = val1 * totalEuro;
+                        priceBox.innerHTML = `${totalPrice.toFixed(2)} лв. / ${totalEurPrice.toFixed(2)}€`;
+                    }
+
+                    document.getElementById("qty1-minus").addEventListener("click", () => {
+                        if (qty1.value > 0) qty1.value--;
+                        updateSummary();
+                    });
+                    document.getElementById("qty1-plus").addEventListener("click", () => {
+                        qty1.value++;
+                        updateSummary();
+                    });
+                    document.getElementById("qty2-minus").addEventListener("click", () => {
+                        if (qty2.value > 0) qty2.value--;
+                        updateSummary();
+                    });
+                    document.getElementById("qty2-plus").addEventListener("click", () => {
+                        qty2.value++;
+                        updateSummary();
+                    });
+
+                    qty1.addEventListener("input", updateSummary);
+                    qty2.addEventListener("input", updateSummary);
+
+                    updateSummary();
+                    },
+                    
                     preConfirm: async (quantity) => {
                         if (quantity <= 0) {
                             Swal.showValidationMessage(

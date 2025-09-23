@@ -1150,6 +1150,6 @@ class Item extends Model
     }
     public function getDiscountPercentage()
     {
-        $this->carton_product_discount;
+        return $this->carton_product_discount;
     }
 }

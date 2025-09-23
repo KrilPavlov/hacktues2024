@@ -96,7 +96,7 @@
     </span>
     <div class="action">
         @if($item->canOrder())
-            <p>К-во</p>
+            <p>К-во <span class="txt-gray">(Единична бройка)</span></p>
             <div class="input-cont">
                 <a class="btn btn-minus" @click="quantity--">
                     <span>&#8722;</span>
@@ -113,7 +113,7 @@
                 <a id="buy" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button" @click="addToCart('{{ route('cart.add', $item->url) }}')">Закупи</a>
             @endif
         @else
-            <p>К-во</p>
+            <p>К-во <span class="txt-gray">(Единична бройка)</span></p>
             <div class="input-cont">
                 <a class="btn btn-minus" @click="quantity--">
                     <span>&#8722;</span>
@@ -126,6 +126,39 @@
             <a id="buy" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button" disabled>Закупи</a>
         @endif
         <div class="clear"></div>
+    </div>
+    <div class="action">
+        @if($item->canOrder())
+            <div class="action-title-wrapper">
+                <p>К-во <span class="txt-gray">(Кашон)</span></p>
+                <p class="action-single-price">Цена 1 бройка - {{
+priceFormat($item->getCartonDiscountValue())}} лв. / {{convertInEur($item->getCartonDiscountValue())}} <span class="percent-red">({{$item->getDiscountPercentage()}}%)</span></p>
+            </div>
+            <div class="input-cont">
+                <a class="btn btn-minus" @click="quantity--">
+                    <span>&#8722;</span>
+                </a>
+                <input class="form-control quantity" id="product-qty" min="0" v-model="quantity" name="quantity" type="text">
+                <a class="btn btn-plus" @click="quantity++">
+                    <span>&#43;</span>
+                </a>
+            </div>
+        @else
+            <div class="action-title-wrapper">
+                <p>К-во <span class="txt-gray">(Кашон)</span></p>
+                <p class="action-single-price">Цена 1 бройка - {{
+priceFormat($item->getCartonDiscountValue())}} лв. / {{convertInEur($item->getCartonDiscountValue())}} <span class="percent-red">({{$item->getDiscountPercentage()}}%)</span></p>
+            </div>
+            <div class="input-cont">
+                <a class="btn btn-minus" @click="quantity--">
+                    <span>&#8722;</span>
+                </a>
+                <input class="form-control quantity" id="product-qty" min="0" v-model="quantity" name="quantity" type="text">
+                <a class="btn btn-plus" @click="quantity++">
+                    <span>&#43;</span>
+                </a>
+            </div>
+        @endif
     </div>
     @if($item->minimum_quantity)
         <p>Минимално количество за поръчка - {{ $item->minimum_quantity }}</p>
