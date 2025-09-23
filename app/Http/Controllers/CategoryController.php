@@ -90,24 +90,24 @@ class CategoryController extends Controller
     {
         $page = $request->page ?? 1;
         if ($category->url == 'novi-predlozheniya') {
-            return isB2b() ? redirect('https://maxauto24.com/produkti-b2b/novi-predlozheniya') : redirect('https://maxauto24.com/produkti/novi-predlozheniya');
+            return isB2b() ? redirect('https://maxauto24.com/produkti-b2b/novi-predlozheniya', 301) : redirect('https://maxauto24.com/produkti/novi-predlozheniya', 301);
         }
         if ($category->typeRelation) {
             $type = $request->segment(1);
 
             if ($category->typeRelation->url && $type != $category->typeRelation->url) {
-                return redirect(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url));
+                return redirect(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url), 301);
             } else if (is_null($category->typeRelation->url)) {
                 $types = Type::published()->whereNotNull('url')->get()->pluck('url')->toArray();
 
                 if (in_array($type, $types)) {
-                    return redirect(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url));
+                    return redirect(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url), 301);
                 }
             }
         }
 
         if ($category->typeRelation && !$category->typeRelation->url && $request->segment(1) != $category->url) {
-            return redirect(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url));
+            return redirect(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url), 301);
         }
 
         if (session('find') != $category->id) {

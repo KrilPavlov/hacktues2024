@@ -91,6 +91,7 @@ use App\Http\Controllers\Admin\QuantityDiscountController as AdminQuantityDiscou
 use App\Models\QuantityDiscount;
 use App\Http\Controllers\Admin\BrandController as AdminBrandController;
 use App\Http\Controllers\Admin\LinsonmotoController;
+use App\Http\Controllers\Admin\RedirectController as AdminRedirectController;
 use App\Models\LinsonmotoProduct;
 use Illuminate\Support\Facades\Artisan;
 
@@ -455,6 +456,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('pages', AdminPageController::class);
         Route::resource('hidden-pages', AdminHiddenPageController::class);
         Route::resource('faqs', AdminFaqController::class);
+        Route::resource('redirects', AdminRedirectController::class);
     });
 
     Route::middleware(['user'])->group(function () {
@@ -552,6 +554,7 @@ Route::name('data.')->prefix('data')->group(function () {
     Route::post('linsonmoto-categories', [LinsonmotoController::class, 'getDatatable'])->name('linsonmoto-categories.datatable');
     Route::post('linsonmoto-products', [LinsonmotoProductsController::class, 'getDatatable'])->name('linsonmoto-products.datatable');
     Route::post('statuses/datatable', [AdminStatusController::class, 'getDatatable'])->name('statuses.datatable');
+    Route::post('redirects/datatable', [AdminRedirectController::class, 'getDatatable'])->name('redirects.datatable');
     // Route::post('/speedy/cities', [SpeedyController::class, 'cities'])->name('speedy.cities');
     // Route::post('/speedy/streets', [SpeedyController::class, 'streets'])->name('speedy.streets');
     // Route::post('/speedy/offices', [SpeedyController::class, 'offices'])->name('speedy.offices');

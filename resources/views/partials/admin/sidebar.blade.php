@@ -365,6 +365,13 @@
                     ])
                         Полезна информация
                     @endcomponent
+                    @component('components.admin.sidebar.link', [
+                        'icon' => getSvgIcon('assets/media/icons/duotune/arrows/arr034.svg', 'svg-icon svg-icon-2 svg-icon-muted'),
+                        'route' => route('admin.redirects.index'),
+                        'active' => request()->is('admin/redirects*'),
+                    ])
+                        Пренасочвания
+                    @endcomponent
                     <div class="menu-item">
                         <div class="menu-content">
                             <div class="separator mx-1 my-4"></div>
