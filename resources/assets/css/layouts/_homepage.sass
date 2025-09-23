@@ -440,6 +440,56 @@
                 height: 16.2rem
                 object-fit: cover
 
+.info-banner
+  position: relative
+  width: 100%
+  height: 98px
+  display: flex
+  align-items: center
+  justify-content: space-between
+  padding: 20 25px
+  color: #FFFFFF
+  font-weight: 700
+  font-size: 30px
+  overflow: hidden
+
+  background: linear-gradient(
+    110deg,
+    #FE7804 0%,
+    #FE7804 20%,
+    #c65304 34%,
+    #6b3a14 48%,
+    #272727 58%,
+    #272727 100%
+  )
+
+  &::after
+    content: ""
+    position: absolute
+    inset: 0
+
+    // background-image:
+    //   url('/assets/media/svg/shapes/polygon.svg'),
+    //   url('/assets/media/svg/shapes/polygon.svg')
+    background-repeat: repeat, repeat
+    background-size: 120px 100px, 120px 100px
+    background-position: 0 0, 60px 50px
+
+    opacity: 0.25
+    z-index: 0
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0 32%, rgba(0,0,0,1) 40% 100%)
+    mask-image:         linear-gradient(to right, rgba(0,0,0,0) 0 32%, rgba(0,0,0,1) 40% 100%)
+
+  *
+    position: relative
+    z-index: 1
+
+.info-banner__link
+  background: #FE7804
+  padding: 14px
+  color: #FFFFFF
+  text-decoration: none
+  font-size: $size-6
 
 .item
   position: relative

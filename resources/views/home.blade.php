@@ -86,6 +86,10 @@
     <section id="banners">
         <div class="container">
             <div class="row">
+                <div class="col-cont col-lg-12 info-banner">
+                    <p class="info-banner__text">Рекламация и замяна на закупени стока от Paolo</p>
+                    <a class="info-banner__link" href="#" target="_blank" rel="noopener noreferrer">Повече информация</a>
+                </div>
                 @foreach($homeBanners as $homeBanner)
                 @if($loop->last && $loop->odd)
                 <div class="col-cont col-12">
