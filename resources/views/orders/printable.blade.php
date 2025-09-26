@@ -48,30 +48,8 @@
                     <tr> <strong><span style="background-color: #858585; color: #FFFFFF; ">Данни за доставка: </span></strong></tr>
                     <tr> <span style="font-size:14px;"><b>Адрес: </b>{{$order->getOrderDeliveryDetails()}}</span></tr>
                     <tr> <strong><span style="font-size:14px;"><b>Начин на плащане:</b></span></strong><br>
-                        @switch($order->payment)
-                        @case(1)
-                        <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:14px; padding:10px; margin:0px;">Плащане при доставка
-                            @break
+                        <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:14px; padding:10px; margin:0px;">{{$order->getPaymentMethodName()}}
 
-                            @case(2)
-                            <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:14px; padding:10px; margin:0px;">Банков превод
-                                @break
-
-                                @case(3)
-                                <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:14px; padding:10px; margin:0px;">Чрез системата на PayPal
-                                    @break
-
-                                    @case(4)
-                                    <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:14px; padding:10px; margin:0px;">Кредитна или дебитна карта
-                                        @break
-
-                                        @case(5)
-                                        <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:14px; padding:10px; margin:0px;">През офис на EasyPay
-                                            @break
-
-                                            @default
-                                            <span style="font-size:12px; color:#000000; text-decoration:none; text-align:left; line-height:14px; padding:10px; margin:0px;">Плащане при доставка
-                                                @endswitch
                     </tr>
                     @if($order->getInvData())
                     <tr>

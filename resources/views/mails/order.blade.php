@@ -13,17 +13,8 @@
             @if($order->code)<br />Промокод({{$order->getPromocodeName()}}): <strong style="color:#000000; text-decoration:none; font-weight:normal;">-{{ number_format($order->getPromocodeValue(), 2) }} лв./ {{convertInEur($order->getPromocodeValue())}}</strong>@endif
             <br />Крайно салдо: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{ number_format($order->amount, 2) }} лв. / {{convertInEur($order->amount)}}</strong>
 
-            @if($order->payment == 1)
-            <br /> Метод на плащане: <strong style="color:#000000; text-decoration:none; font-weight:normal;">Плащане при доставка</strong>
-            @elseif($order->payment == 2)
-            <br /> Метод на плащане: <strong style="color:#000000; text-decoration:none; font-weight:normal;">Банков превод</strong>
-            @elseif($order->payment == 3)
-            <br /> Метод на плащане: <strong style="color:#000000; text-decoration:none; font-weight:normal;">Чрез системата на PayPal</strong>
-            @elseif($order->payment == 4)
-            <br /> Метод на плащане: <strong style="color:#000000; text-decoration:none; font-weight:normal;">Кредитна или дебитна карта</strong>
-            @elseif($order->payment == 5)
-            <br /> Метод на плащане: <strong style="color:#000000; text-decoration:none; font-weight:normal;">През офис на EasyPay</strong>
-            @endif
+            <br /> Метод на плащане: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{$order->getPaymentMethodName()}}</strong>
+
 
             <br />Статус на поръчката: <strong style="color:{{ $order->statusRelation->color }}; text-decoration:none; font-weight:normal;">{{ $order->statusRelation->name }}</strong>
         </td>

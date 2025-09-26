@@ -117,7 +117,7 @@
                         Моля, осъществете Вашето плащане: <a href="javascript:;">посредством Борика</a>
                     @endif
                 @elseif($order->payment == 5)
-                    През офис на EasyPay <br>
+                    На кредит с tbi <br>
 
                     @if($order->status > 4)
                         Клиентски номер (КИН): {{ config('website.kin') }} <br>

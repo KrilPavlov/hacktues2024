@@ -89,30 +89,7 @@
     <table width="100%" border="0" cellspacing="0" cellpadding="20px">
         <tr>
             <td align="left" valign="middle" style="color:#000000; text-decoration:none; text-align:left; vertical-align:middle; line-height:20px; padding:30px 0px 40px 50px; margin:0px;">
-                @switch($order->payment)
-                @case(1)
-                <strong>* Метод на плащане //</strong><br />Плащане при доставка<br /><br />
-                @break
-
-                @case(2)
-                <strong>* Метод на плащане //</strong><br />Банков превод<br /><br />
-                @break
-
-                @case(3)
-                <strong>* Метод на плащане //</strong><br />Чрез системата на PayPal<br /><br />
-                @break
-
-                @case(4)
-                <strong>* Метод на плащане //</strong><br />Кредитна или дебитна карта<br /><br />
-                @break
-
-                @case(5)
-                <strong>* Метод на плащане //</strong><br />През офис на EasyPay<br /><br />
-                @break
-
-                @default
-                <strong>* Метод на плащане //</strong><br />Плащане при доставка<br /><br />
-                @endswitch
+                <strong>* Метод на плащане //</strong><br />{{$order->getPaymentMethodName()}}<br /><br />
 
                 @if($order->message)
                 <strong>* Съобщение //</strong><br>{{ $order->message }}<br><br>
