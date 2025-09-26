@@ -86,7 +86,10 @@
         <div class="container">
             <div class="col-cont col-lg-12 info-banner">
                 <p class="info-banner__text">Рекламация и замяна на закупени стока от Paolo</p>
-                <a class="info-banner__link" href="{{asset('pdf/А5 Рекламации - от клиенти - търговци - 23.09.2025-2.pdf')}}" target="_blank" rel="noopener noreferrer">Повече информация</a>
+                <div class="info-banner__links-wrapper">
+                    <a class="info-banner__link" href="{{asset('pdf/А5 Рекламации - от клиенти - търговци - 23.09.2025-2.pdf')}}" target="_blank" rel="noopener noreferrer">Правила за рекламация</a>
+                    <a class="info-banner__link info-banner__link--secondary" href="{{asset('pdf/ФОРМУЛЯР ЗА РЕКЛАМАЦИЯ - 23.09.2025-1.pdf')}}" target="_blank" rel="noopener noreferrer">Формуляр за рекламация</a>
+                </div>
             </div>
             <div class="row">
                 @foreach($homeBanners as $homeBanner)
