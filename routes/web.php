@@ -112,7 +112,6 @@ Route::get('/debug-sentry', function () {
 
 Route::get('/linson-moto-test/{category}', function($category){
     $items = LinsonmotoProduct::where('category', 'like', "%{$category}%")->get();
-    dd($items);
 });
 Route::get('/', [HomeController::class, 'index'])->name('home');
 

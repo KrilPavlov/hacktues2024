@@ -438,7 +438,7 @@ class Item extends Model
         return $category_discount > $brand_discount ? $category_discount : $brand_discount;
     }
 
-    public function getFinalPriceB2bFloat()
+    public function getFinalPriceB2bFloat($quantity = 0)
     {
         $discount = Auth::user()->percentage;
         if (isB2b()) {
@@ -447,14 +447,25 @@ class Item extends Model
             if ($additional_discount) {
                 $discountedB2bPrice = removePercent($discountedB2bPrice, $additional_discount);
             }
+            if(!$discount && !$additional_discount){
+                $discountedB2bPrice = removePercent($this->value, $this->getCartonDiscount($quantity));
+            }
             return $discountedB2bPrice;
         }
         return $this->value;
     }
-    public function getFinalPriceB2b($convert = false)
+
+    public function getCartonDiscount($quantity)
+    {
+        if ($this->hasCartonDiscount() && $this->carton_quantity <= $quantity) {
+            return $this->carton_product_discount;
+        }
+        return 0;
+    }
+    public function getFinalPriceB2b($convert = false, $quantity = 0)
     {
         $currency = getCurrency();
-        $discountedB2bPrice = $this->getFinalPriceB2bFloat();
+        $discountedB2bPrice = $this->getFinalPriceB2bFloat($quantity);
 
         if ($convert) {
             return priceFormat(convertCurrency($discountedB2bPrice, $currency));
@@ -1143,7 +1154,7 @@ class Item extends Model
     public function getCartonDiscountValue()
     {
         if ($this->hasCartonDiscount()) {
-            return $this->value * (1 - $this->carton_product_discount / 100);
+            return removePercent($this->value, $this->carton_product_discount);
         }
         // return $this->getFinalPriceB2bFloat();
         return $this->value;

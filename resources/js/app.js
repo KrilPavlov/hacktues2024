@@ -68,7 +68,7 @@ const store = new Vuex.Store({
         },
         quantityDiscount: function (state, quantityDiscount) {
             state.quantityDiscount = quantityDiscount;
-        }
+        },
     },
 });
 
@@ -113,7 +113,7 @@ if (document.getElementById("products-app")) {
             itemFinalPrice: 0,
             finalPrice: 0,
             tbiMinPrice: 0,
-            tbiMinPriceEuro: 0
+            tbiMinPriceEuro: 0,
         },
         created: function () {
             this.checkTrack();
@@ -237,7 +237,10 @@ if (document.getElementById("products-app")) {
                         if (res.data.success) {
                             this.$store.commit("products", res.data.products);
                             this.$store.commit("total", res.data.total);
-                            this.$store.commit("total_in_eur", res.data.total_in_eur);
+                            this.$store.commit(
+                                "total_in_eur",
+                                res.data.total_in_eur
+                            );
                             this.$store.commit(
                                 "original_total",
                                 res.data.original_total
@@ -271,8 +274,7 @@ if (document.getElementById("products-app")) {
                             if (redirectUrl !== null) {
                                 window.location.href = redirectUrl;
                             }
-                        } 
-                        else if(!res.data.success){
+                        } else if (!res.data.success) {
                             this.$toastr.Add({
                                 name: "add_to_cart_faild",
                                 title: res.data.message,
@@ -280,7 +282,7 @@ if (document.getElementById("products-app")) {
                                 position: "toast-top-center",
                                 type: "error",
                             });
-                        }else {
+                        } else {
                             this.$toastr.Add({
                                 name: "add_to_cart_faild",
                                 title: "Този продукт не може да бъде добавен в количката, защото няма зададено тегло.",
@@ -314,20 +316,27 @@ if (document.getElementById("product-listing")) {
         data: {
             types: [],
             color: null,
+            quantity: 1,
+            cartonQuantity: 0
+
         },
         methods: {
-            addToCart: function (route, quantity) {
+            addToCart: function (route, quantity = 1, cartonQuantity = 0) {
                 axios
                     .post(route, {
                         type: this.types,
                         color: this.color,
                         quantity: quantity,
+                        cartonQuantity: cartonQuantity
                     })
                     .then((res) => {
                         if (res.data.success) {
                             this.$store.commit("products", res.data.products);
                             this.$store.commit("total", res.data.total);
-                            this.$store.commit("total_in_eur", res.data.total_in_eur);
+                            this.$store.commit(
+                                "total_in_eur",
+                                res.data.total_in_eur
+                            );
                             this.$store.commit(
                                 "original_total",
                                 res.data.original_total
@@ -356,7 +365,39 @@ if (document.getElementById("product-listing")) {
                         console.log(err);
                     });
             },
-            fireModal: function (route, itemName, qtyCheckRoute,total,totalEuro,cartonPriceSingleItem,cartonPercent) {
+            fireModal: function (
+                route,
+                itemName,
+                qtyCheckRoute,
+                total,
+                totalEuro,
+                cartonPriceSingleItemString,
+                cartonPercent,
+                hasCarton,
+                itemsInCarton,
+                cartonPrice
+            ) {
+                this.quantity = 1;
+                this.cartonQuantity = 0;
+                let cartonRow = "";
+
+                if (hasCarton) {
+                    cartonRow = `
+                    <!-- Row 2: Кашон -->
+                    <div class="action">
+                        <div class="action-title-wrapper">
+                            <p>К-во <span class="txt-gray">(Кашон)</span></p>
+                            <p class="action-single-price">Цена 1 бройка - ${cartonPriceSingleItemString} <span class="percent-red">(-${cartonPercent})</span></p>
+                        </div>
+                        <div class="input-cont">
+                            <a class="btn btn-minus" id="qty2-minus"><span>&#8722;</span></a>
+                            <input class="form-control quantity" id="swal-qty2" min="0" value="0" type="text">
+                            <a class="btn btn-plus" id="qty2-plus"><span>&#43;</span></a>
+                        </div>
+                    </div>
+                    `;
+
+                }
                 Swal.fire({
                     title: `Изберете количество за продукт: ${itemName}`,
                     icon: "warning",
@@ -375,66 +416,85 @@ if (document.getElementById("product-listing")) {
                             <a class="btn btn-plus" id="qty1-plus"><span>&#43;</span></a>
                         </div>
                     </div>
-                    <!-- Row 2: Кашон -->
-                    <div class="action">
-                        <div class="action-title-wrapper">
-                            <p>К-во <span class="txt-gray">(Кашон)</span></p>
-                            <p class="action-single-price">Цена 1 бройка - ${cartonPriceSingleItem} <span class="percent-red">(-${cartonPercent})</span></p>
-                        </div>
-                        <div class="input-cont">
-                            <a class="btn btn-minus" id="qty2-minus"><span>&#8722;</span></a>
-                            <input class="form-control quantity" id="swal-qty2" min="0" value="0" type="text">
-                            <a class="btn btn-plus" id="qty2-plus"><span>&#43;</span></a>
-                        </div>
-                    </div>
+                    ${cartonRow}
                     <!-- Summary -->
                     <div style="margin-top:1em; font-weight:bold; padding:10px; background:#f2f2f2; border-radius:4px;">
                         <div id="price-box" >
                         ${total} лв. / ${totalEuro} €
                         </div>
-                        <p class="action-single-price">Цена 1 бройка - ${cartonPriceSingleItem} <span class="percent-red">(-${cartonPercent})</span></p>
+                ${hasCarton ? `<p class="action-single-price">Цена 1 бройка - ${cartonPriceSingleItemString} <span class="percent-red">(-${cartonPercent})</span></p>`: ""}
                     </div>
                     `,
                     customClass: {
-                    popup: 'custom-modal',
-                    confirmButton: 'custom-confirm',
-                    cancelButton: 'custom-cancel'
+                        popup: "custom-modal",
+                        confirmButton: "custom-confirm",
+                        cancelButton: "custom-cancel",
                     },
                     didOpen: () => {
-                    const qty1 = document.getElementById("swal-qty1");
-                    const qty2 = document.getElementById("swal-qty2");
-                    const priceBox = document.getElementById("price-box");
+                        const qty1 = document.getElementById("swal-qty1");
+                        const qty2 = document.getElementById("swal-qty2");
+                        const priceBox = document.getElementById("price-box");
 
-                    function updateSummary() {
-                        const val1 = parseInt(qty1.value || "0", 10);
-                        const totalPrice = val1 * total;
-                        const totalEurPrice = val1 * totalEuro;
-                        priceBox.innerHTML = `${totalPrice.toFixed(2)} лв. / ${totalEurPrice.toFixed(2)}€`;
-                    }
+                        function updateSummary() {
+                            const val1 = parseInt(qty1.value || "0", 10);
+                            const val2 = parseInt(qty2.value || "0", 10);
+                            const totalQuantity = val1 + (itemsInCarton * val2);
+                            if(itemsInCarton <= totalQuantity ){
+                               const totalPrice = totalQuantity * cartonPrice;
+                               const totalEurPrice = val1 * totalEuro;
+                            } else{
+                                const totalPrice = totalQuantity * total;
+                               const totalEurPrice = val1 * totalEuro;
+                            }
+                            // const totalPrice = val1 * total;
+                            
 
-                    document.getElementById("qty1-minus").addEventListener("click", () => {
-                        if (qty1.value > 0) qty1.value--;
-                        updateSummary();
-                    });
-                    document.getElementById("qty1-plus").addEventListener("click", () => {
-                        qty1.value++;
-                        updateSummary();
-                    });
-                    document.getElementById("qty2-minus").addEventListener("click", () => {
-                        if (qty2.value > 0) qty2.value--;
-                        updateSummary();
-                    });
-                    document.getElementById("qty2-plus").addEventListener("click", () => {
-                        qty2.value++;
-                        updateSummary();
-                    });
+                            // const totalEurPrice = val1 * totalEuro;
+                            priceBox.innerHTML = `${totalPrice.toFixed(
+                                2
+                            )} лв. / ${totalEurPrice.toFixed(2)}€`;
+                        }
 
-                    qty1.addEventListener("input", updateSummary);
-                    qty2.addEventListener("input", updateSummary);
+                        document
+                            .getElementById("qty1-minus")
+                            .addEventListener("click", () => {
+                                if (qty1.value > 0){
+                                    qty1.value--;
+                                    this.quantity--;
+                                } 
 
-                    updateSummary();
+                                updateSummary();
+                            });
+                        document
+                            .getElementById("qty1-plus")
+                            .addEventListener("click", () => {
+                                qty1.value++;
+                                this.quantity++;
+                                updateSummary();
+                            });
+                        document
+                            .getElementById("qty2-minus")
+                            .addEventListener("click", () => {
+                                if (qty2.value > 0){
+                                    this.cartonQuantity--; 
+                                    qty2.value--;
+                                } 
+                                updateSummary();
+                            });
+                        document
+                            .getElementById("qty2-plus")
+                            .addEventListener("click", () => {
+                                qty2.value++;
+                                this.cartonQuantity++;
+                                updateSummary();
+                            });
+
+                        qty1.addEventListener("input", updateSummary);
+                        qty2.addEventListener("input", updateSummary);
+
+                        updateSummary();
                     },
-                    
+
                     preConfirm: async (quantity) => {
                         if (quantity <= 0) {
                             Swal.showValidationMessage(
@@ -460,7 +520,7 @@ if (document.getElementById("product-listing")) {
                     },
                 }).then((result) => {
                     if (result.isConfirmed && result.value) {
-                        this.addToCart(route, result.value);
+                        this.addToCart(route, this.quantity, this.cartonQuantity);
                     }
                 });
             },
@@ -515,9 +575,9 @@ if (document.getElementById("checkout-form")) {
             downPayment: 0.0,
             selectedMonth: 0,
             showTbiCalculator: false,
-            final_price_in_eur: '0.00 €' ,
-            tax_in_eur: '0.00 €', 
-            delivery_price_in_eur: '0.00 €' 
+            final_price_in_eur: "0.00 €",
+            tax_in_eur: "0.00 €",
+            delivery_price_in_eur: "0.00 €",
         },
         components: {
             TBICalculator,
@@ -550,7 +610,11 @@ if (document.getElementById("checkout-form")) {
             final_price: function () {
                 let total =
                     parseFloat(this.total) - parseFloat(this.promo_code_value);
-                if (this.delivery_price && (this.free != 1 && this.has_free_delivery != 1)) {
+                if (
+                    this.delivery_price &&
+                    this.free != 1 &&
+                    this.has_free_delivery != 1
+                ) {
                     if (
                         this.delivery_method_object &&
                         this.delivery_method_object.type == 0
@@ -615,24 +679,24 @@ if (document.getElementById("checkout-form")) {
             },
         },
         watch: {
-            delivery_price: function(newv, oldv){
+            delivery_price: function (newv, oldv) {
                 const converter = 1.95583;
-                this.delivery_price_in_eur = (this.newv / converter).toFixed(2) + ' €';
+                this.delivery_price_in_eur =
+                    (this.newv / converter).toFixed(2) + " €";
             },
             tax: function (newv, oldv) {
                 const converter = 1.95583;
-                this.tax_in_eur = (this.newv / converter).toFixed(2) + ' €';
+                this.tax_in_eur = (this.newv / converter).toFixed(2) + " €";
             },
             final_price: function (newv, oldv) {
                 const converter = 1.95583;
-                this.final_price_in_eur = (newv / converter).toFixed(2) + ' €';
+                this.final_price_in_eur = (newv / converter).toFixed(2) + " €";
 
                 if (newv < 100 || newv > 30000) {
                     this.showTbiCalculator = false;
                     let tbiBox = document.getElementById("tbi_box");
                     tbiBox.style.display = "none";
                 }
-                
             },
 
             has_free_delivery: function (newv, oldv) {
@@ -713,9 +777,9 @@ if (document.getElementById("checkout-form")) {
             this.initPayment();
         },
         methods: {
-                convertToEur : function(price) {
-                    const converter = 1.95583;
-                return (price / converter).toFixed(2) + ' €'
+            convertToEur: function (price) {
+                const converter = 1.95583;
+                return (price / converter).toFixed(2) + " €";
             },
             openTbiBox: function () {
                 this.showTbiCalculator = true;
@@ -1580,10 +1644,10 @@ if (document.getElementById("checkout-form-b2b")) {
         },
 
         methods: {
-            convertToEur : function(price) {
-                return (price / this.eur_rate).toFixed(2) + ' €'
-            }
-        }
+            convertToEur: function (price) {
+                return (price / this.eur_rate).toFixed(2) + " €";
+            },
+        },
     });
 }
 

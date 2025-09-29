@@ -90,71 +90,62 @@ class CartController extends Controller
 
     public function add(Request $request, Item $item)
     {
-        try {
-            $quantity = 1;
-            $in_cart = 0;
-            if ($request->quantity) {
-                $quantity = $request->quantity;
+        // try {
+        $quantity = 0;
+        $in_cart = 0;
+        if ($request->quantity) {
+            $quantity = $request->quantity;
+        }
+
+
+        if (isB2b()) {
+            if ($request->cartonQuantity) {
+                $quantity += $request->cartonQuantity * $item->carton_quantity;
+            }
+            $cart = $this->getB2bCart();
+            $items = $cart->getContent();
+            $cart_item = $items->firstWhere('id', $item->id);
+            if ($cart_item) {
+                $in_cart = $cart_item->qty;
             }
 
-            if (isB2b()) {
-                $cart = $this->getB2bCart();
-                $items = $cart->getContent();
-                $cart_item = $items->firstWhere('id', $item->id);
-                if ($cart_item) {
-                    $in_cart = $cart_item->qty;
-                }
-
-                $curr_warehouse_quantity = Auth::user()->getRelatedWarehouseItemQuantity($item);
-                if (!$item->canOrder() || $quantity > $curr_warehouse_quantity - $in_cart) {
-                    return response()->json(['success' => false, 'message' => 'Недостатъчно количество']);
-                }
-            } else {
-                $cart_item = Cart::content()->first(function ($cartItem) use ($item) {
-                    return $cartItem->id == $item->id;
-                });
-                if ($cart_item) {
-                    $in_cart = $cart_item->qty;
-                }
-                if ($quantity > $item->quantity - $in_cart) {
-                    return response()->json(['success' => false, 'message' => 'Недостатъчно количество']);
-                }
+            $curr_warehouse_quantity = Auth::user()->getRelatedWarehouseItemQuantity($item);
+            if (!$item->canOrder() || $quantity > $curr_warehouse_quantity - $in_cart) {
+                return response()->json(['success' => false, 'message' => 'Недостатъчно количество']);
             }
-
-            $itemTypes = DB::table('items_types')->whereIn('id', $request->type)->get();
-            $itemColor = DB::table('items_types')->where('id', $request->color)->first();
-
-            $typesSum = $itemTypes->sum('price');
-            if (isB2b()) {
-                $price = $item->getFinalPriceB2b() + $typesSum;
-            } else {
-                $price = $item->getFinalPrice() + $typesSum;
+        } else {
+            $cart_item = Cart::content()->first(function ($cartItem) use ($item) {
+                return $cartItem->id == $item->id;
+            });
+            if ($cart_item) {
+                $in_cart = $cart_item->qty;
             }
-            $price = priceFormat($price);
-
-            if ($item->delivery) {
-                $delivery = $item->delivery;
-            } else {
-                $delivery = 0;
+            if ($quantity > $item->quantity - $in_cart) {
+                return response()->json(['success' => false, 'message' => 'Недостатъчно количество']);
             }
+        }
 
-            if (isB2b()) {
-                $cart = $this->getB2bCart();
+        $itemTypes = DB::table('items_types')->whereIn('id', $request->type)->get();
+        $itemColor = DB::table('items_types')->where('id', $request->color)->first();
 
-                $cart->add($item->id, $item->name, $quantity, $price, $delivery, [
-                    'image' => $item->getImagePath('Small'),
-                    'weight' => $delivery,
-                    'types' => $itemTypes,
-                    'color' => $itemColor,
-                    'original_price' => $item->value,
-                    'code' => $item->code,
-                    'price_in_eur' => convertInEur($price)
-                ]);
+        $typesSum = $itemTypes->sum('price');
+        if (isB2b()) {
+            $price = $item->getFinalPriceB2b(false, $quantity) + $typesSum;
+        } else {
+            $price = $item->getFinalPrice() + $typesSum;
+        }
+        $price = priceFormat($price);
 
-                return $this->b2bCartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
-            }
+        if ($item->delivery) {
+            $delivery = $item->delivery;
+        } else {
+            $delivery = 0;
+        }
 
-            Cart::add($item->id, $item->name, $quantity, $price, $delivery, [
+        if (isB2b()) {
+            $cart = $this->getB2bCart();
+
+            $cart->add($item->id, $item->name, $quantity, $price, $delivery, [
                 'image' => $item->getImagePath('Small'),
                 'weight' => $delivery,
                 'types' => $itemTypes,
@@ -164,10 +155,23 @@ class CartController extends Controller
                 'price_in_eur' => convertInEur($price)
             ]);
 
-            return $this->cartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
-        } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => 'Продуктът не може да бъде добавен в количката']);
+            return $this->b2bCartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
         }
+
+        Cart::add($item->id, $item->name, $quantity, $price, $delivery, [
+            'image' => $item->getImagePath('Small'),
+            'weight' => $delivery,
+            'types' => $itemTypes,
+            'color' => $itemColor,
+            'original_price' => $item->value,
+            'code' => $item->code,
+            'price_in_eur' => convertInEur($price)
+        ]);
+
+        return $this->cartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
+        // } catch (\Exception $e) {
+        //     return response()->json(['success' => false, 'message' => 'Продуктът не може да бъде добавен в количката']);
+        // }
     }
 
     public function remove(Request $request)

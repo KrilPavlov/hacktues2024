@@ -250,3 +250,8 @@ function convertInEur($bgn)
     $converter = config('app.bgn_to_eur');
     return priceFormat($bgn / $converter) . ' €';
 }
+function convertInEurFloat($bgn)
+{
+    $converter = config('app.bgn_to_eur');
+    return priceFormat($bgn / $converter);
+}
