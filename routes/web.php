@@ -108,7 +108,8 @@ use Illuminate\Support\Facades\Artisan;
 */
 
 Route::get('/debug-sentry', function () {
-    throw new Exception('This is a test exception from Laravel!');
+    \Sentry\captureMessage('Това е тестово съобщение');
+
 });
 
 Route::get('/linson-moto-test/{category}', function($category){
