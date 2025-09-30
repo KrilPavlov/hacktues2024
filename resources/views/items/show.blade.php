@@ -121,7 +121,7 @@
                                 style="width: 100%; overflow: hidden; position: relative; height: auto;">
                                 <ul id="images"
                                     style="width: 4215%; position: relative; transition-duration: 0s; transform: translate3d(0px, 0px, 0px);">
-                                    @if (isB2b() && $item->mediaB2b->count() > 0)
+                                    {{-- @if (isB2b() && $item->mediaB2b->count() > 0)
                                         @foreach ($item->mediaB2b->sortBy('sort') as $image)
                                             <li style="float: left; list-style: none; position: relative; width: 597px;"
                                                 aria-hidden="false">
@@ -133,7 +133,7 @@
                                             </li>
                                             @php $altCount++ @endphp
                                         @endforeach
-                                    @else
+                                    @else --}}
                                         @foreach ($item->media->sortBy('sort') as $image)
                                             <li style="float: left; list-style: none; position: relative; width: 597px;"
                                                 aria-hidden="false">
@@ -144,7 +144,7 @@
                                             </li>
                                             @php $altCount++ @endphp
                                         @endforeach
-                                    @endif
+                                    {{-- @endif --}}
                                 </ul>
                             </div>
                             <div class="bx-controls"></div>
