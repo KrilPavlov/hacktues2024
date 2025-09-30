@@ -438,12 +438,13 @@ if (document.getElementById("product-listing")) {
                         function updateSummary() {
                             const val1 = parseInt(qty1.value || "0", 10);
                             const val2 = parseInt(qty2.value || "0", 10);
+                            let totalPrice = 0;
                             const totalQuantity = val1 + (itemsInCarton * val2);
                             if(itemsInCarton <= totalQuantity ){
-                               const totalPrice = totalQuantity * cartonPrice;
+                                totalPrice = totalQuantity * cartonPrice;
                                const totalEurPrice = val1 * totalEuro;
                             } else{
-                                const totalPrice = totalQuantity * total;
+                                 totalPrice = totalQuantity * total;
                                const totalEurPrice = val1 * totalEuro;
                             }
                             // const totalPrice = val1 * total;
