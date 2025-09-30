@@ -152,7 +152,7 @@
                     </div>
                     <div id="thumbs" class="thumbs">
                         <span id="theight">
-                            @if (isB2b() && $item->mediaB2b->count() > 0)
+                            {{-- @if (isB2b() && $item->mediaB2b->count() > 0)
                                 @foreach ($item->mediaB2b->sortBy('sort') as $image)
                                     <a data-slide-index="{{ $loop->index }}" href="" class="active">
                                         <p></p>
@@ -162,7 +162,7 @@
                                     </a>
                                     @php $altCount++ @endphp
                                 @endforeach
-                            @else
+                            @else --}}
                                 @foreach ($item->media->sortBy('sort') as $image)
                                     <a data-slide-index="{{ $loop->index }}" href="" class="active">
                                         <p></p>
@@ -172,7 +172,7 @@
                                     </a>
                                     @php $altCount++ @endphp
                                 @endforeach
-                            @endif
+                            {{-- @endif --}}
                         </span>
                         <a class="all" style="display: none;">
                             <p></p>
