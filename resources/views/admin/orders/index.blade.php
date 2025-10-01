@@ -67,10 +67,10 @@
             <div class="table-responsive">
 
                 <!-- <div class="d-flex justify-content-center align-items-center vh-100" style="display: none;" id="loading_spinner">
-                    <div class="spinner-border text-primary" role="status">
-                        <span class="sr-only">Loading...</span>
-                    </div>
-                </div> -->
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only">Loading...</span>
+                        </div>
+                    </div> -->
                 <div id="loading_spinner" style="display: none;">Зареждане...</div>
 
                 <table id="orders_table" class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
@@ -117,10 +117,14 @@
             $('#search_input').on('change', function(e) {
                 datatable.draw();
             });
+            $('#search_product').on('change', function(e) {
+                datatable.draw();
+            });
             $('#remove_filters').on('click', function(e) {
                 datatable.destroy();
                 e.preventDefault();
                 $('#search_input').val(null);
+                $('#search_product').val(null);
                 $('#status').val('all').trigger('change');
                 $('#kt_daterangepicker_4').val(null);
                 datatable = initDatatable();
@@ -137,16 +141,17 @@
                         "type": "POST",
                         "data": function(d) {
                             d['name'] = $("#search_input").val();
+                            d['product'] = $("#search_product").val();
                             d['daterange'] = $("#kt_daterangepicker_4").val();
                             d['status'] = $('#status').val();
                         },
                         "beforeSend": function() {
                             $('#loading_spinner')
-                        .show(); // Показване на индикатора за зареждане преди изпращане на заявката
+                                .show(); // Показване на индикатора за зареждане преди изпращане на заявката
                         },
                         "complete": function() {
                             $('#loading_spinner')
-                        .hide(); // Скриване на индикатора за зареждане след приключване на заявката
+                                .hide(); // Скриване на индикатора за зареждане след приключване на заявката
                         }
                     },
                     // Selecting rows with checkboxes
@@ -217,17 +222,20 @@
             });
 
             const searchInput = document.getElementById('search_input');
+            const searchProduct = document.getElementById('search_product');
             const statusSelect = document.getElementById('status');
             const datepicker = document.getElementById('kt_daterangepicker_4');
             const removeFiltersButton = document.getElementById('remove_filters');
 
             searchInput.addEventListener('input', toggleRemoveFiltersButton);
+            searchProduct.addEventListener('input', toggleRemoveFiltersButton);
             statusSelect.addEventListener('change', toggleRemoveFiltersButton);
             datepicker.addEventListener('change', toggleRemoveFiltersButton);
 
             function toggleRemoveFiltersButton() {
 
                 const anyFilterApplied = searchInput.value.trim() !== '' ||
+                    searchProduct.value.trim() !== '' ||
                     statusSelect.value !== 'all' || datepicker.value.trim() !== '';
                 removeFiltersButton.style.display = anyFilterApplied ? 'inline-block' : 'none';
             }
@@ -279,7 +287,7 @@
             function cb(start, end) {
                 if (start != "") {
                     $("#kt_daterangepicker_4").html(start.format("DD/MM/YYYY") + " - " + end.format(
-                    "MMMM D, YYYY"));
+                        "MMMM D, YYYY"));
                 } else {
                     $("#kt_daterangepicker_4").val(null);
                 }

@@ -378,6 +378,13 @@ class OrderController extends Controller
                         ->orWhere('tracking', 'like', '%' . $request->input('name') . '%');
                 });
             })
+            ->when($request->filled('product'), function ($query) use ($request) {
+                $product = $request->input('product');
+                $query->whereHas('itemsRelation.itemRelation', function ($q) use ($product) {
+                    $q->where('name', 'like', "%{$product}%")
+                        ->orWhere('code', 'like', "%{$product}%");
+                });
+            })
             ->orderByDesc('id');
 
         return DataTables::of($orders)

@@ -4,6 +4,9 @@
             <input type="text" class="form-control form-control-solid w-250px" id="search_input" placeholder="Име/телефон/поръчка">
         </div>
         <div class="me-5">
+            <input type="text" class="form-control form-control-solid w-250px" id="search_product" placeholder="Име/код на продукт">
+        </div>
+        <div class="me-5">
             <select class="form-select form-select-solid w-250px" id="status" data-control="select2" data-placeholder="Изберете статус" name="status">
                 <option value="all">Всички статуси</option>
                 @foreach($statuses as $status)
