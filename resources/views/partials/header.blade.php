@@ -4,6 +4,10 @@
     @endif
     <div class="top-line d-none d-xl-flex">
         <div class="container">
+            @if(isB2b())
+                <a class="top-line__b2b-link" href="{{asset('pdf/А5 Рекламации - от клиенти - търговци - 23.09.2025-2.pdf')}}" target="_blank" rel="noopener noreferrer">Рекламация</a>
+                <a class="top-line__b2b-link top-line__b2b-link--border" href="{{asset('pdf/ФОРМУЛЯР ЗА РЕКЛАМАЦИЯ - 23.09.2025-1.pdf')}}" target="_blank" rel="noopener noreferrer">Формуляр</a>
+            @endif
             <div class="social-m d-flex align-items-center">
                 @if(isB2b())
                 @if(!Auth::user()->currency)
@@ -400,6 +404,8 @@
                     @endif
                     @if (isb2b())
                         <a class="header__viber-btn header__viber-btn-mobile" href="https://invite.viber.com/?g2=AQAlqUtoae%2B8LlBnAxyJisOUPd%2B3C1KEpdVNmI8D7je%2Fg8VlbRqER7qNwtLMo%2BTD" target="_blank"><span><x-icons.viber /></span><span>Paolo във Viber</span></a>
+                        <a class="header__b2b-link mb-3" href="{{asset('pdf/А5 Рекламации - от клиенти - търговци - 23.09.2025-2.pdf')}}" target="_blank" rel="noopener noreferrer">Рекламация</a>
+                        <a class="header__b2b-link mb-3" href="{{asset('pdf/ФОРМУЛЯР ЗА РЕКЛАМАЦИЯ - 23.09.2025-1.pdf')}}" target="_blank" rel="noopener noreferrer">Формуляр</a>
                     @endif
                 </div>
                 <div class="d-flex flex-column align-items-center mb-5">
