@@ -670,9 +670,9 @@ class ProductController extends Controller
             } else {
                 $item->new = null;
             }
-            if ($category && $item->categories->contains($category)) {
-                $item->categories()->detach($category->id);
-            }
+            // if ($category && $item->categories->contains($category)) {
+            //     $item->categories()->detach($category->id);
+            // }
             $item->save();
             return response()->json(['success' => true, 'message' => "Успешно отмаркирахте продукта като нов", "link" => route('admin.products.index')]);
         }
