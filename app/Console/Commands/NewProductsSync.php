@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Category;
+use App\Models\Item;
 use Illuminate\Console\Command;
 
 class NewProductsSync extends Command
@@ -39,16 +40,16 @@ class NewProductsSync extends Command
     public function handle()
     {
         $new_items_category = Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->first();
-        $allItems = $new_items_category->items()
-            ->where(function ($query) {
-                $query->where('new', '>', time())
-                    ->orWhere('up', '>', time());
-            })
+
+        $items = Item::where(function ($query) {
+            $query->where('new', '>', time())
+                ->orWhere('up', '>', time());
+        })
             ->where('published', 1)
             ->whereIn('status', [1, 2, 3])
             ->get(['id'])
             ->pluck('id');
 
-        $new_items_category->items()->sync($allItems);
+        $new_items_category->items()->sync($items);
     }
 }
