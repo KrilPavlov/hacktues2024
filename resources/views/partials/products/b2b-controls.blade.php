@@ -127,19 +127,20 @@
         @endif
         <div class="clear"></div>
     </div>
+    @if($item->hasCartonDiscount())
     <div class="action">
         @if($item->canOrder())
             <div class="action-title-wrapper">
                 <p>К-во <span class="txt-gray">(Кашон)</span></p>
                 <p class="action-single-price">Цена 1 бройка - {{
-priceFormat($item->getCartonDiscountValue())}} лв. / {{convertInEur($item->getCartonDiscountValue())}} <span class="percent-red">({{$item->getDiscountPercentage()}}%)</span></p>
+priceFormat($item->getCartonDiscountValue())}} лв. / {{convertInEur($item->getCartonDiscountValue())}} <span class="percent-red">(-{{$item->getDiscountPercentage()}}%)</span></p>
             </div>
             <div class="input-cont">
-                <a class="btn btn-minus" @click="quantity--">
+                <a class="btn btn-minus" @click="cartonQuantity--">
                     <span>&#8722;</span>
                 </a>
-                <input class="form-control quantity" id="product-qty" min="0" v-model="quantity" name="quantity" type="text">
-                <a class="btn btn-plus" @click="quantity++">
+                <input class="form-control quantity" id="carton-qty" min="0" v-model="cartonQuantity" name="cartonQuantity" type="text">
+                <a class="btn btn-plus" @click="cartonQuantity++">
                     <span>&#43;</span>
                 </a>
             </div>
@@ -160,6 +161,7 @@ priceFormat($item->getCartonDiscountValue())}} лв. / {{convertInEur($item->get
             </div>
         @endif
     </div>
+    @endif
     @if($item->minimum_quantity)
         <p>Минимално количество за поръчка - {{ $item->minimum_quantity }}</p>
     @endif

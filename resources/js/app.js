@@ -103,6 +103,7 @@ if (document.getElementById("products-app")) {
         },
         data: {
             quantity: 1,
+            cartonQuantity: 0,
             types: [],
             color: null,
             errorTypes: false,
@@ -144,12 +145,14 @@ if (document.getElementById("products-app")) {
                 let currentPrice = this.itemPrice;
                 let biggestDiscount = null;
 
+                if(window.itemQuantityDiscounts){
                 for (const discount of window.itemQuantityDiscounts) {
                     if (newValue >= discount.from && newValue <= discount.to) {
                         biggestDiscount = discount;
                         break;
                     }
                 }
+            }
                 if (biggestDiscount) {
                     if (biggestDiscount.is_percent) {
                         currentPrice =
@@ -159,9 +162,11 @@ if (document.getElementById("products-app")) {
                         currentPrice = this.itemPrice - biggestDiscount.value;
                     }
                 }
+                if(currentPrice){
                 document.getElementById(
                     "p1"
                 ).textContent = `${currentPrice.toFixed(2)} лв.`;
+            }
             },
         },
         methods: {
@@ -232,6 +237,7 @@ if (document.getElementById("products-app")) {
                         type: types,
                         color: this.color,
                         quantity: this.quantity,
+                        cartonQuantity: this.cartonQuantity,
                     })
                     .then((res) => {
                         if (res.data.success) {
@@ -317,8 +323,9 @@ if (document.getElementById("product-listing")) {
             types: [],
             color: null,
             quantity: 1,
-            cartonQuantity: 0
-
+            cartonQuantity: 0,
+            singleItemPrice: 0.00,
+            singleItemPriceInEur: 0.00
         },
         methods: {
             addToCart: function (route, quantity = 1, cartonQuantity = 0) {
@@ -327,7 +334,7 @@ if (document.getElementById("product-listing")) {
                         type: this.types,
                         color: this.color,
                         quantity: quantity,
-                        cartonQuantity: cartonQuantity
+                        cartonQuantity: cartonQuantity,
                     })
                     .then((res) => {
                         if (res.data.success) {
@@ -370,8 +377,6 @@ if (document.getElementById("product-listing")) {
                 itemName,
                 qtyCheckRoute,
                 total,
-                totalEuro,
-                cartonPriceSingleItemString,
                 cartonPercent,
                 hasCarton,
                 itemsInCarton,
@@ -380,6 +385,9 @@ if (document.getElementById("product-listing")) {
                 this.quantity = 1;
                 this.cartonQuantity = 0;
                 let cartonRow = "";
+                let totalEuro = (total/1.95583);
+                this.singleItemPrice = total;
+                this.singleItemPriceInEur = (this.singleItemPrice/1.95583);
 
                 if (hasCarton) {
                     cartonRow = `
@@ -387,7 +395,7 @@ if (document.getElementById("product-listing")) {
                     <div class="action">
                         <div class="action-title-wrapper">
                             <p>К-во <span class="txt-gray">(Кашон)</span></p>
-                            <p class="action-single-price">Цена 1 бройка - ${cartonPriceSingleItemString} <span class="percent-red">(-${cartonPercent})</span></p>
+                            <p class="action-single-price">Цена 1 бройка - ${cartonPrice} лв. / ${(cartonPrice/1.95583).toFixed(2)} € <span class="percent-red">(-${cartonPercent})</span></p>
                         </div>
                         <div class="input-cont">
                             <a class="btn btn-minus" id="qty2-minus"><span>&#8722;</span></a>
@@ -396,7 +404,6 @@ if (document.getElementById("product-listing")) {
                         </div>
                     </div>
                     `;
-
                 }
                 Swal.fire({
                     title: `Изберете количество за продукт: ${itemName}`,
@@ -419,10 +426,13 @@ if (document.getElementById("product-listing")) {
                     ${cartonRow}
                     <!-- Summary -->
                     <div style="margin-top:1em; font-weight:bold; padding:10px; background:#f2f2f2; border-radius:4px;">
-                        <div id="price-box" >
-                        ${total} лв. / ${totalEuro} €
+                        <div id="price-box">
+                            ${total} лв. / ${totalEuro.toFixed(2)} €
                         </div>
-                ${hasCarton ? `<p class="action-single-price">Цена 1 бройка - ${cartonPriceSingleItemString} <span class="percent-red">(-${cartonPercent})</span></p>`: ""}
+                        <p id="single-item-price" class="action-single-price">
+                            Цена 1 бройка - ${this.singleItemPrice} лв. / ${this.singleItemPriceInEur.toFixed(2)} €
+                            ${hasCarton ? `<span class="percent-red">(-${cartonPercent})</span>` : ""}
+                        </p>
                     </div>
                     `,
                     customClass: {
@@ -434,23 +444,36 @@ if (document.getElementById("product-listing")) {
                         const qty1 = document.getElementById("swal-qty1");
                         const qty2 = document.getElementById("swal-qty2");
                         const priceBox = document.getElementById("price-box");
+                        let val2 = 0.0;
+                        let totalEurPrice = 0.0;
+                        const self = this;
 
                         function updateSummary() {
                             const val1 = parseInt(qty1.value || "0", 10);
-                            const val2 = parseInt(qty2.value || "0", 10);
-                            let totalPrice = 0;
-                            const totalQuantity = val1 + (itemsInCarton * val2);
-                            if(itemsInCarton <= totalQuantity ){
-                                totalPrice = totalQuantity * cartonPrice;
-                               const totalEurPrice = val1 * totalEuro;
-                            } else{
-                                 totalPrice = totalQuantity * total;
-                               const totalEurPrice = val1 * totalEuro;
-                            }
-                            // const totalPrice = val1 * total;
-                            
+                            let totalQuantity = val1;
 
-                            // const totalEurPrice = val1 * totalEuro;
+                            if (qty2 && itemsInCarton) {
+                                val2 = parseInt(qty2.value || "0", 10);
+                                totalQuantity += itemsInCarton * val2;
+                            }
+                            let totalPrice = 0;
+                            if (itemsInCarton > 0 && (itemsInCarton <= totalQuantity)) {
+                                totalPrice = totalQuantity * cartonPrice;
+                                totalEurPrice = val1 * totalEuro;
+                                self.singleItemPrice = cartonPrice;
+                                self.singleItemPriceInEur = cartonPrice/1.95583
+                                document.getElementById("single-item-price").innerHTML =
+                                `Цена 1 бройка - ${self.singleItemPrice} лв. / ${self.singleItemPriceInEur.toFixed(2)} €
+                                 <span class="percent-red">(-${cartonPercent})</span>`;
+                            } else {
+                                totalPrice = totalQuantity * total;
+                                totalEurPrice = val1 * totalEuro;
+                                self.singleItemPrice = total;
+                                self.singleItemPriceInEur = total/1.95583
+                                document.getElementById("single-item-price").innerHTML =
+                                `Цена 1 бройка - ${self.singleItemPrice} лв. / ${self.singleItemPriceInEur.toFixed(2)} €
+                                 ${hasCarton ? `<span class="percent-red"></span>` : ""}`;
+                            }
                             priceBox.innerHTML = `${totalPrice.toFixed(
                                 2
                             )} лв. / ${totalEurPrice.toFixed(2)}€`;
@@ -459,10 +482,10 @@ if (document.getElementById("product-listing")) {
                         document
                             .getElementById("qty1-minus")
                             .addEventListener("click", () => {
-                                if (qty1.value > 0){
+                                if (qty1.value > 0) {
                                     qty1.value--;
                                     this.quantity--;
-                                } 
+                                }
 
                                 updateSummary();
                             });
@@ -476,10 +499,10 @@ if (document.getElementById("product-listing")) {
                         document
                             .getElementById("qty2-minus")
                             .addEventListener("click", () => {
-                                if (qty2.value > 0){
-                                    this.cartonQuantity--; 
+                                if (qty2.value > 0) {
+                                    this.cartonQuantity--;
                                     qty2.value--;
-                                } 
+                                }
                                 updateSummary();
                             });
                         document
@@ -521,7 +544,11 @@ if (document.getElementById("product-listing")) {
                     },
                 }).then((result) => {
                     if (result.isConfirmed && result.value) {
-                        this.addToCart(route, this.quantity, this.cartonQuantity);
+                        this.addToCart(
+                            route,
+                            this.quantity,
+                            this.cartonQuantity
+                        );
                     }
                 });
             },
@@ -1652,49 +1679,3 @@ if (document.getElementById("checkout-form-b2b")) {
     });
 }
 
-// if(document.getElementById("tbi_box")) {
-//     const tbi_calculator = new Vue({
-//         el: "#tbi_box",
-//         data: {
-//             finalePrice: 0,
-//             months: 0,
-//             vnoska: 0,
-//             schemes: [],
-//         },
-//         computed: {
-//             downPayment: function () {
-//                 return this.downPayment;
-//             },
-//         },
-//         watch: {
-//             payment: function (newv, oldv) {
-//                 this.calculateDelivery();
-//             },
-//         },
-//         created: function () {
-//             this.initData();
-//         },
-//         methods: {
-//             async initData() {
-//                 let dataToSend = {
-//                     item_id: this.itemId,
-//                     price: this.finalePrice
-//                 };
-//                 try {
-//                     let response = await axios.post("/product/tbi-calculation", dataToSend);
-//                     this.responseMessage = response.data;
-//                     console.log(this.responseMessage)
-//                 } catch (error) {
-//                     console.error("Грешка при изпращането:", error);
-//                     this.responseMessage = "Грешка!";
-//                 }
-//             },
-//             getPaymentAmount: function () {
-
-//             },
-//             initData: function () {
-
-//             },
-//         },
-//     });
-// }
