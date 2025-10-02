@@ -118,7 +118,7 @@ class CategoryController extends Controller
         $categories = Category::withoutGlobalScopes()->where('id', '!=', $category->id)->get();
         $curr_category = $category;
         $seo = Seo::where('type', 7)->where('value', $category->id)->first();
-        if(!$seo){
+        if (!$seo) {
             $seo = new Seo;
             $seo->value = $category->id;
             $seo->type = 7;
@@ -288,10 +288,10 @@ class CategoryController extends Controller
         $data = [];
         $category_type = Type::find($id);
         $categories = $category_type->parentCategories;
-        foreach($categories as $category){
+        foreach ($categories as $category) {
             $data[] = ['category_name' => $category->name, 'category_id' => $category->id];
         }
-        return response()->json(['success'=>true, 'data'=>$data]);
+        return response()->json(['success' => true, 'data' => $data]);
     }
 
     public function getSubcategories($id)
@@ -299,13 +299,13 @@ class CategoryController extends Controller
         $category = Category::find($id);
         $data = [];
         $categories = $category->children;
-        foreach($categories as $category){
+        foreach ($categories as $category) {
             $data[] = ['category_name' => $category->name, 'category_id' => $category->id];
         }
-        return response()->json(['success'=>true, 'data'=>$data]);
+        return response()->json(['success' => true, 'data' => $data]);
     }
 
-     public function categoriesSorting()
+    public function categoriesSorting()
     {
         $types = Type::all();
         return view('admin.categories.sort', compact('types'));
@@ -325,11 +325,12 @@ class CategoryController extends Controller
     public function syncNewProducts(Category $category)
     {
         $allItems = DB::table('items')
-            ->where('new', '>', time())
-            ->where('up', '>', time())
+            ->where(function ($q) {
+                $q->where('new', '>', time())
+                    ->orWhere('up', '>', time());
+            })
             ->where('published', 1)
             ->whereIn('status', [1, 2, 3])
-            ->get(['id'])
             ->pluck('id');
 
         $category->items()->sync($allItems);
