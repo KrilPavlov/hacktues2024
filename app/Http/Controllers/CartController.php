@@ -237,6 +237,9 @@ class CartController extends Controller
             $basket_item = isset($items[$request->row_id]) ? $items[$request->row_id] : null;
             $curr_item = $basket_item ? Item::find($basket_item->id) : null;
 
+            if(!$curr_item){
+                return response()->json(['success' => false, 'message' => 'Продуктът не съществува!']);
+            }
             $curr_warehouse_quantity = Auth::user()->getRelatedWarehouseItemQuantity($curr_item);
 
             if (!$curr_item->canOrder() || $request->quantity > $curr_warehouse_quantity) {

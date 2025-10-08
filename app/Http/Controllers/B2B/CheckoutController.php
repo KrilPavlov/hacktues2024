@@ -49,7 +49,7 @@ class CheckoutController extends Controller
         foreach ($cart->getContent() as $cartProduct) {
             $item = Item::withoutGlobalScopes()->find($cartProduct->id);
             if (!$item) {
-                $errors[] = 'Продуктът ' . $item->code . ' не съществува. Моля премахнете го от количката.';
+                $errors[] = 'Продуктът ' . $cartProduct->options['code'] . ' не съществува. Моля премахнете го от количката.';
                 continue;
             }
 
