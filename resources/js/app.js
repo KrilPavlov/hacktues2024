@@ -124,7 +124,7 @@ if (document.getElementById("products-app")) {
         },
         watch: {
             finalPrice: function (newv, oldv) {
-                if (parseFloat(newv) > 150 && parseFloat(newv) <= 30000) {
+                if (parseFloat(newv) > 100 && parseFloat(newv) <= 30000) {
                     this.getTbiPrice(newv);
                 }
             },
