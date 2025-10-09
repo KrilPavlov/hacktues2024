@@ -29,6 +29,7 @@
         }
     }
 </script>
+
 @include('partials.microdata.auto-parts-store')
 <main id="products-app">
     <section id="hero">
