@@ -86,12 +86,12 @@
             <div class="breadcrumbs">
                 <span class="count">
                     <ul>
-                        <li>
+                        <li> 
                             <a href="{{ route('home') }}">Начало</a>
                             <p></p>
                         </li>
                         <li>
-                            <a href="{{ url()->previous() }}">Продукти</a>
+                            <a href="{{ route('items.index') }}">Продукти</a>
                             <p></p>
                         </li>
                         <li>{{ $item->name }}</li>
