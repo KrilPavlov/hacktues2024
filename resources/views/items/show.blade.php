@@ -90,10 +90,20 @@
                             <a href="{{ route('home') }}">Начало</a>
                             <p></p>
                         </li>
-                        <li>
-                            <a href="{{ route('items.index') }}">Продукти</a>
-                            <p></p>
-                        </li>
+                        @if($item->categories)
+                            @php
+                                $breadcrumb_category = $item->categories()->first();
+                            @endphp
+                            <li>
+                                <a href="{{ route('categories.show', $breadcrumb_category) }}">{{$breadcrumb_category->name}}</a>
+                                <p></p>
+                            </li>
+                        @else
+                            <li>
+                                <a href="{{ route('items.index') }}">Продукти</a>
+                                <p></p>
+                            </li>
+                        @endif
                         <li>{{ $item->name }}</li>
                     </ul>
                 </span>

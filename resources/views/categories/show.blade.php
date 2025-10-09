@@ -41,7 +41,7 @@
                             @endif
                             @foreach ($category->getParents() as $parent)
                                 <li>
-                                    <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
+                                <a href="{{ route('categories.show', $parent->url) }}">{{ $parent->name }}</a>
                                     <p></p>
                                 </li>
                             @endforeach
