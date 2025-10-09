@@ -11,14 +11,11 @@ use App\Models\HomeSliderSetting;
 use App\Models\Setting;
 use App\Models\Slider;
 use App\Models\BannerB2b;
-use Debugbar;
-
 
 class HomeController extends Controller
 {
     public function index()
     {
-        Debugbar::startMeasure('sliders', 'Извличане на слайдери');
         $mainTitle = Setting::where('name', 'main_title')->first()->value;
         $sliders = HomeSlider::where('published', 1)->orderBy('position')->get();
 
@@ -28,9 +25,6 @@ class HomeController extends Controller
         foreach ($sliderSettingsDb as $sliderSetting) {
             $sliderSettings[$sliderSetting->key] = $sliderSetting->value;
         }
-        Debugbar::stopMeasure('sliders');
-
-        Debugbar::startMeasure('benners', 'Извличане на банери');
 
         $banners = collect([]);
 
@@ -42,11 +36,6 @@ class HomeController extends Controller
             $homeBanners = HomeBanner::active()->orderBy('position')->get();
             $homeProductSliders = HomeProductSlider::active()->orderBy('order')->get();
         }
-        Debugbar::stopMeasure('benners');
-
-        Debugbar::startMeasure('render', 'Рендиране на изгледа');
-        $view = view('home', compact("banners", "mainTitle", "sliders", "homeBanners", "sliderSettings", "homeProductSliders"))->render();
-        Debugbar::stopMeasure('render');
 
         return view('home', compact("banners", "mainTitle", "sliders", "homeBanners", "sliderSettings", "homeProductSliders"));
     }
@@ -59,5 +48,6 @@ class HomeController extends Controller
 
         $gensoft = new Gensoft;
         $products = $gensoft->getProducts($lastSyncDT);
+
     }
 }
