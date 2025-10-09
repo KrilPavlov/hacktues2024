@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Models\Redirect;
 use Closure;
 use Illuminate\Http\Request;
+use Debugbar;
 
 class RedirectIfMatched
 {
@@ -17,18 +18,23 @@ class RedirectIfMatched
      */
     public function handle($request, Closure $next)
     {
+        Debugbar::startMeasure('redirect_check', 'Проверка за redirect');
+
         $currentPath =  ltrim(urldecode($request->path()));
 
-        $redirect = Redirect::where('old', $currentPath)
-            ->orWhere('old', $currentPath  . '/')->first();
+        $redirect = cache()->remember("redirect_{$currentPath}", 300, function () use ($currentPath) {
+            return Redirect::where('old', $currentPath)
+                ->orWhere('old', $currentPath . '/')->first();
+        });
         if ($redirect) {
-            if(($redirect->code != 403 || $redirect->code != 404)){
+            if (!in_array($redirect->code, [403, 404])) {
                 return redirect($redirect->new, $redirect->code);
-            }
-            else{
+            } else {
                 abort($redirect->code);
             }
         }
+        Debugbar::stopMeasure('redirect_check');
+
         return $next($request);
     }
 }
