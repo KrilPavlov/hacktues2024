@@ -116,7 +116,8 @@
             </div>
         </div>
     </section>
-
+@if(false)
     @include('partials.home.brands-slider')
+    @endif
 </main>
 @endsection
