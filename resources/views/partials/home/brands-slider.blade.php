@@ -3,8 +3,10 @@
         <div class="header-section">
             <h2 class="h1">Потърси <span>по фирма или автомобил</span></h2>
         </div>
+        @if(false)
         <div class=brands>
             <div class="brands-carousel">
+
                 @foreach($brands->chunk(4) as $brandRow)
                 <div class="img-cont">
                     @foreach($brandRow as $brand)
@@ -17,6 +19,7 @@
                 </div>
                 @endforeach
             </div>
+
             @if(!isB2b())
                 <div class="cars-carousel">
                 @foreach($brandsGrouped as $letter => $brandsGroup)
@@ -34,5 +37,6 @@
                 </div>
             @endif
         </div>
+        @endif
     </div>
 </section>
