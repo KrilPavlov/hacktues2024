@@ -78,9 +78,11 @@
         </div>
     </section>
 
+    @if(false)
     <section id="search-by-car">
         <search-by-car></search-by-car>
     </section>
+    @endif
 
     @include('partials.home.product-sliders')
     <section id="banners">
@@ -116,7 +118,7 @@
             </div>
         </div>
     </section>
-@if(false)
+    @if(false)
     @include('partials.home.brands-slider')
     @endif
 </main>
