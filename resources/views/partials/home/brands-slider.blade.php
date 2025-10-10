@@ -3,7 +3,6 @@
         <div class="header-section">
             <h2 class="h1">Потърси <span>по фирма или автомобил</span></h2>
         </div>
-        @if(false)
         <div class=brands>
             <div class="brands-carousel">
 
@@ -37,6 +36,5 @@
                 </div>
             @endif
         </div>
-        @endif
     </div>
 </section>
