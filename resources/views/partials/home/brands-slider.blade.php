@@ -8,9 +8,11 @@
                 @foreach($brands->chunk(4) as $brandRow)
                 <div class="img-cont">
                     @foreach($brandRow as $brand)
-                    <a href="{{ route('manufacturers.show', $brand->url) }}">
-                        <img src="{{ asset('Images/Brands/'.$brand->image) }}" alt="{{ $brand->image_alt }}">
-                    </a>
+                        @if($brand->image)
+                            <a href="{{ route('manufacturers.show', $brand->url) }}">
+                                <img src="{{ asset('Images/Brands/'.$brand->image) }}" alt="{{ $brand->image_alt }}">
+                            </a>
+                        @endif
                     @endforeach
                 </div>
                 @endforeach
