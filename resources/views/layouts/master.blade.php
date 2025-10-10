@@ -28,6 +28,7 @@
     </script>
 
     <!-- Google tag (gtag.js) -->
+    @if(false)
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-803551334"></script>
     <script>
             (function(w, d, s, l, i) {
@@ -71,6 +72,7 @@
 
         gtag('config', 'AW-803551334');
     </script>
+    @endif
 
 
 
@@ -564,8 +566,11 @@
             }
         </script>
     @endif
+
+   @if(false)
         {{-- Google Tag Manager (noscript) --}}
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVZLHD4" height="0" width="0" style="display:none; :hidden"></iframe></noscript>
     {{-- End of google tag manager (noscript) --}}
+   @endif
 </body>
 </html>
