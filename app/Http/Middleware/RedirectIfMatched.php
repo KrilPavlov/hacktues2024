@@ -18,22 +18,22 @@ class RedirectIfMatched
      */
     public function handle($request, Closure $next)
     {
-        Debugbar::startMeasure('redirect_check', 'Проверка за redirect');
-
-        $currentPath =  ltrim(urldecode($request->path()));
-
-        $redirect = cache()->remember("redirect_{$currentPath}", 300, function () use ($currentPath) {
-            return Redirect::where('old', $currentPath)
-                ->orWhere('old', $currentPath . '/')->first();
-        });
-        if ($redirect) {
-            if (!in_array($redirect->code, [403, 404])) {
-                return redirect($redirect->new, $redirect->code);
-            } else {
-                abort($redirect->code);
-            }
-        }
-        Debugbar::stopMeasure('redirect_check');
+//        Debugbar::startMeasure('redirect_check', 'Проверка за redirect');
+//
+//        $currentPath =  ltrim(urldecode($request->path()));
+//
+//        $redirect = cache()->remember("redirect_{$currentPath}", 300, function () use ($currentPath) {
+//            return Redirect::where('old', $currentPath)
+//                ->orWhere('old', $currentPath . '/')->first();
+//        });
+//        if ($redirect) {
+//            if (!in_array($redirect->code, [403, 404])) {
+//                return redirect($redirect->new, $redirect->code);
+//            } else {
+//                abort($redirect->code);
+//            }
+//        }
+//        Debugbar::stopMeasure('redirect_check');
 
         return $next($request);
     }
