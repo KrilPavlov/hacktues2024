@@ -452,15 +452,6 @@
     overflow: hidden
     flex-direction: column
     gap: 15px
-    background: linear-gradient(
-        110deg,
-        #FE7804 0%,
-        #FE7804 2%,
-        #c65304 10%,
-        #6b3a14 20%,
-        #272727 38%,
-        #272727 100%
-    )
     &::after
         --tile-w: 106px
         --tile-h: 68px
@@ -473,22 +464,8 @@
         background-repeat: repeat, repeat
         background-size: var(--tile-w) var(--tile-h), var(--tile-w) var(--tile-h)
         background-position: 0 0, calc(var(--tile-w) / 2) calc(var(--tile-h) / 2)
-        -webkit-mask-image: linear-gradient(
-            110deg,
-            rgba(0,0,0,0) 0%,
-            rgba(0,0,0,0) 36%,
-            rgba(0,0,0,1) 40%,
-            rgba(0,0,0,1) 100%
-        )
         -webkit-mask-repeat: no-repeat
         -webkit-mask-size: cover
-        mask-image: linear-gradient(
-            110deg,
-            rgba(0,0,0,0) 0%,
-            rgba(0,0,0,0) 36%,
-            rgba(0,0,0,1) 40%,
-            rgba(0,0,0,1) 100%
-        )
         mask-repeat: no-repeat
         mask-size: cover
     > *
