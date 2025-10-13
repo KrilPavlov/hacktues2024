@@ -117,49 +117,56 @@
                         <!-- Формата или съдържанието за добавяне на продукта -->
                         <div class="mb-3">
                             <label for="cartValue" class="form-label">Минимална сума в количката</label>
-                            <input type="text" name="cartValue" class="form-control" id="cartValue"
-                                value="{{ old('cartValue', $free_cart_delivery?->value) }}"
-                                placeholder="Сума от която да се активира отстъпката. Пр: 100">
+                            @if ($free_cart_delivery)
+                                <input type="text" name="cartValue" class="form-control" id="cartValue"
+                                    value="{{ old('cartValue', $free_cart_delivery?->value) }}"
+                                    placeholder="Сума от която да се активира отстъпката. Пр: 100">
+                            @else
+                                <input type="text" name="cartValue" class="form-control" id="cartValue"
+                                    value="{{ old('cartValue') }}"
+                                    placeholder="Сума от която да се активира отстъпката. Пр: 100">
                         </div>
-                        <div class="row">
-                            <div class="fv-row flex-md-root">
-                                <!--begin::Label-->
-                                <label class="form-label">От</label>
-                                <!--end::Label-->
-                                <!--begin::Input-->
-                                <input type="text" name="fdate" class="form-control mb-2 datepicker"
-                                    @if ($free_cart_delivery->from) value="{{ $free_cart_delivery?->from }}" @endif
-                                    id="kt_daterangepicker_1" />
-                                <div class="text-muted fs-7 mb-5">Начало на отстъпката.</div>
-                                <!--end::Input-->
-                            </div>
-                            <!--end::Input group-->
-                            <!--begin::Input group-->
-                            <div class="fv-row flex-md-root">
-                                <!--begin::Label-->
-                                <label class="form-label">До</label>
-                                <!--end::Label-->
-                                <!--begin::Input-->
-                                <input type="text" name="tdate" class="form-control mb-2 datepicker"
-                                @if ($free_cart_delivery->to) value="{{ $free_cart_delivery?->to }}" @endif
-                                    id="kt_daterangepicker_2" />
-                                <div class="text-muted fs-7 mb-5">Край на отстъпката.</div>
-                                <!--end::Input-->
-                            </div>
+                        @endif
+                    </div>
+                    <div class="row">
+                        <div class="fv-row flex-md-root">
+                            <!--begin::Label-->
+                            <label class="form-label">От</label>
+                            <!--end::Label-->
+                            <!--begin::Input-->
+                            <input type="text" name="fdate" class="form-control mb-2 datepicker"
+                                @if ($free_cart_delivery->from) value="{{ $free_cart_delivery->from }}" @endif
+                                id="kt_daterangepicker_1" />
+                            <div class="text-muted fs-7 mb-5">Начало на отстъпката.</div>
+                            <!--end::Input-->
                         </div>
                         <!--end::Input group-->
+                        <!--begin::Input group-->
+                        <div class="fv-row flex-md-root">
+                            <!--begin::Label-->
+                            <label class="form-label">До</label>
+                            <!--end::Label-->
+                            <!--begin::Input-->
+                            <input type="text" name="tdate" class="form-control mb-2 datepicker"
+                                @if ($free_cart_delivery->to) value="{{ $free_cart_delivery->to }}" @endif
+                                id="kt_daterangepicker_2" />
+                            <div class="text-muted fs-7 mb-5">Край на отстъпката.</div>
+                            <!--end::Input-->
+                        </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                            Откажи
-                        </button>
-                        <button type="submit" class="btn btn-primary">
-                            Запази
-                        </button>
-                    </div>
-                </form>
+                    <!--end::Input group-->
             </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Откажи
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    Запази
+                </button>
+            </div>
+            </form>
         </div>
+    </div>
     </div>
 @endsection
 
