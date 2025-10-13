@@ -119,7 +119,7 @@
                             <label for="cartValue" class="form-label">Минимална сума в количката</label>
                             @if ($free_cart_delivery)
                                 <input type="text" name="cartValue" class="form-control" id="cartValue"
-                                    value="{{ old('cartValue', $free_cart_delivery?->value) }}"
+                                    value="{{ old('cartValue', $free_cart_delivery->value) }}"
                                     placeholder="Сума от която да се активира отстъпката. Пр: 100">
                             @else
                                 <input type="text" name="cartValue" class="form-control" id="cartValue"
