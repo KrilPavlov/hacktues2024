@@ -18,8 +18,6 @@ class RedirectIfMatched
      */
     public function handle($request, Closure $next)
     {
-        Debugbar::startMeasure('redirect_check', 'Проверка за redirect');
-
         $currentPath =  ltrim(urldecode($request->path()));
 
         $redirect = cache()->remember("redirect_{$currentPath}", 300, function () use ($currentPath) {
@@ -33,8 +31,7 @@ class RedirectIfMatched
                 abort($redirect->code);
             }
         }
-        Debugbar::stopMeasure('redirect_check');
-
+        
         return $next($request);
     }
 }
