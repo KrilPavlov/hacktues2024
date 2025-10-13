@@ -135,7 +135,7 @@
                             <!--end::Label-->
                             <!--begin::Input-->
                             <input type="text" name="fdate" class="form-control mb-2 datepicker"
-                                @if ($free_cart_delivery->from) value="{{ $free_cart_delivery->from }}" @endif
+                                @if ($free_cart_delivery && $free_cart_delivery->from) value="{{ $free_cart_delivery->from }}" @endif
                                 id="kt_daterangepicker_1" />
                             <div class="text-muted fs-7 mb-5">Начало на отстъпката.</div>
                             <!--end::Input-->
@@ -148,7 +148,7 @@
                             <!--end::Label-->
                             <!--begin::Input-->
                             <input type="text" name="tdate" class="form-control mb-2 datepicker"
-                                @if ($free_cart_delivery->to) value="{{ $free_cart_delivery->to }}" @endif
+                                @if ($free_cart_delivery && $free_cart_delivery->to) value="{{ $free_cart_delivery->to }}" @endif
                                 id="kt_daterangepicker_2" />
                             <div class="text-muted fs-7 mb-5">Край на отстъпката.</div>
                             <!--end::Input-->
