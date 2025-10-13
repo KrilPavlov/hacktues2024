@@ -15,8 +15,8 @@ class BannerB2b extends Model
 
     public function scopeActive(Builder $query): void
     {
-        // $query->where('active', true);
-        $query;
+        $query->where('active', true);
+        // $query;
     }
 
     // Helper functions
