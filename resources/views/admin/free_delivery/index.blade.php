@@ -118,7 +118,7 @@
                         <div class="mb-3">
                             <label for="cartValue" class="form-label">Минимална сума в количката</label>
                             <input type="text" name="cartValue" class="form-control" id="cartValue"
-                                value="{{ old('cartValue', $free_cart_delivery->value) }}"
+                                value="{{ old('cartValue', $free_cart_delivery?->value) }}"
                                 placeholder="Сума от която да се активира отстъпката. Пр: 100">
                         </div>
                         <div class="row">
@@ -128,7 +128,7 @@
                                 <!--end::Label-->
                                 <!--begin::Input-->
                                 <input type="text" name="fdate" class="form-control mb-2 datepicker"
-                                    @if ($free_cart_delivery->from) value="{{ $free_cart_delivery->from }}" @endif
+                                    @if ($free_cart_delivery->from) value="{{ $free_cart_delivery?->from }}" @endif
                                     id="kt_daterangepicker_1" />
                                 <div class="text-muted fs-7 mb-5">Начало на отстъпката.</div>
                                 <!--end::Input-->
@@ -141,7 +141,7 @@
                                 <!--end::Label-->
                                 <!--begin::Input-->
                                 <input type="text" name="tdate" class="form-control mb-2 datepicker"
-                                @if ($free_cart_delivery->to) value="{{ $free_cart_delivery->to }}" @endif
+                                @if ($free_cart_delivery->to) value="{{ $free_cart_delivery?->to }}" @endif
                                     id="kt_daterangepicker_2" />
                                 <div class="text-muted fs-7 mb-5">Край на отстъпката.</div>
                                 <!--end::Input-->
