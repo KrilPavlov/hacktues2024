@@ -256,7 +256,7 @@ function hasFreeDelivery()
     }
     $products = Cart::content();
     $cart_free_delivery = FreeDelivery::where('product_id', 0)->where('type', 0)->first();
-    if ($cart_free_delivery->hasCartDiscount(floatval(Cart::total()))) {
+    if ($cart_free_delivery && $cart_free_delivery->hasCartDiscount(floatval(Cart::total()))) {
         return true;
     }
     foreach ($products as $cart_product) {
