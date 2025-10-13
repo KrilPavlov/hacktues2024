@@ -7,6 +7,7 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\FreeDelivery;
 use App\Models\Item;
+use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
 use Illuminate\Http\Request;
 
@@ -14,7 +15,8 @@ class FreeDeliveryController extends Controller
 {
     public function index()
     {
-        return view('admin.free_delivery.index');
+        $free_cart_delivery = FreeDelivery::where('product_id', 0)->where('type', 0)->first();
+        return view('admin.free_delivery.index', compact('free_cart_delivery'));
     }
 
     // Products
@@ -90,12 +92,10 @@ class FreeDeliveryController extends Controller
 
         return response()->json(['success' => true, 'products' => $products]);
     }
-
-
     public function productAdd(Request $request)
     {
         if ($request->product_id) {
-            if(FreeDelivery::where('type', 1)->where('product_id', $request->product_id)->exists()){
+            if (FreeDelivery::where('type', 1)->where('product_id', $request->product_id)->exists()) {
                 return response()->json(['success' => false, 'message' => 'Продуктът вече е добавен.']);
             }
             $free_delivery = new FreeDelivery;
@@ -106,7 +106,6 @@ class FreeDeliveryController extends Controller
         }
         return response()->json(['success' => false, 'message' => 'Възникна грешка при добавяне на продукта']);
     }
-    
 
     public function destroy(FreeDelivery $free_delivery)
     {
@@ -171,7 +170,7 @@ class FreeDeliveryController extends Controller
     public function categoryAdd(Request $request)
     {
         if ($request->product_id) {
-            if(FreeDelivery::where('type', 2)->where('product_id', $request->product_id)->exists()){
+            if (FreeDelivery::where('type', 2)->where('product_id', $request->product_id)->exists()) {
                 return response()->json(['success' => false, 'message' => 'Категорията вече е добавена.']);
             }
             $free_delivery = new FreeDelivery;
@@ -183,9 +182,9 @@ class FreeDeliveryController extends Controller
         return response()->json(['success' => false, 'message' => 'Възникна грешка при добавяне на категория.']);
     }
 
-
     // Manufacturer
-    public function manufacturerIndex(){
+    public function manufacturerIndex()
+    {
         return view('admin.free_delivery.manufacturers');
     }
     public function getManufacturersDatatable(Request $request)
@@ -232,7 +231,7 @@ class FreeDeliveryController extends Controller
     public function manufacturerAdd(Request $request)
     {
         if ($request->product_id) {
-            if(FreeDelivery::where('type',3)->where('product_id', $request->product_id)->exists()){
+            if (FreeDelivery::where('type', 3)->where('product_id', $request->product_id)->exists()) {
                 return response()->json(['success' => false, 'message' => 'Производителят вече е добавен.']);
             }
             $free_delivery = new FreeDelivery;
@@ -242,5 +241,25 @@ class FreeDeliveryController extends Controller
             return response()->json(['success' => true, 'message' => 'Производителят беше добавен успешно!']);
         }
         return response()->json(['success' => false, 'message' => 'Възникна грешка при добавяне на производителя.']);
+    }
+
+    // Cart value
+
+    public function cartValueIndex()
+    {
+        return view('admin.free_delivery.cart-value');
+    }
+
+    public function cartValueStore(Request $request)
+    {
+        $delivery = FreeDelivery::updateOrCreate(
+            ['product_id' => 0, 'type' => 0],
+            [
+                'from' => $request->fdate ? $request->fdate : null,
+                'to' => $request->tdate ? $request->tdate : null,
+                'value' => $request->cartValue
+            ]
+        );
+        return redirect()->back()->with('success', 'Промените бяха запазени.');
     }
 }

@@ -431,8 +431,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('free-delivery/category-add', [AdminFreeDeliveryController::class, 'categoryAdd'])->name('free-delivery.category-add');
 
         Route::get('free-delivery/manufacturers', [AdminFreeDeliveryController::class, 'manufacturerIndex'])->name('free-delivery.manufacturers');
+        Route::get('free-delivery/cart-value', [AdminFreeDeliveryController::class, 'cartValueIndex'])->name('free-delivery.cart-value');
         Route::post('free-delivery/manufacturer-search', [AdminFreeDeliveryController::class, 'manufacturerSearch'])->name('free-delivery.manufacturer-search');
         Route::post('free-delivery/manufacturer-add', [AdminFreeDeliveryController::class, 'manufacturerAdd'])->name('free-delivery.manufacturer-add');
+        Route::post('free-delivery/store/cart-value', [AdminFreeDeliveryController::class, 'cartValueStore'])->name('free-delivery.store.cart-value');
 
         Route::resource('free-delivery', AdminFreeDeliveryController::class)->except('destroy');
         Route::resource('statuses', AdminStatusController::class);

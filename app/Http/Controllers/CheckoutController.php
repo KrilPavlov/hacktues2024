@@ -140,19 +140,16 @@ class CheckoutController extends Controller
 
         $deliveryId = 0;
         $deliveryPrice = 0;
-        $has_free_delivery = false;
+        $has_free_delivery = hasFreeDelivery();
         $quantity_discount = 0;
         foreach (Cart::content() as $cartProduct) {
             $product = Item::find($cartProduct->id);
             $quantity_discount = $this->getQuantityDiscountValue($cartProduct);
-            if ($product->hasFreeDelivery()) {
-                $has_free_delivery = true;
-            }
         }
         if ($delivery) {
             $deliveryId = $delivery->id;
             // TODO take the price from back-end
-            if ($request->free_delivery || $has_free_delivery) {
+            if ($has_free_delivery) {
                 $deliveryPrice = 0.00;
             } else {
                 $deliveryPrice = $request->delivery_price;
@@ -354,6 +351,10 @@ class CheckoutController extends Controller
 
     public function hasFreeDelivery($products)
     {
+        $cart_free_delivery = FreeDelivery::where('product_id', 0)->where('type', 0)->first();
+        if($cart_free_delivery->hasCartDiscount(floatval(Cart::total()))){
+            return true;
+        }
         foreach ($products as $cart_product) {
             $product = Item::find($cart_product->id);
             if ($product->hasFreeDelivery()) {
@@ -400,7 +401,7 @@ class CheckoutController extends Controller
     public function hasFreeDeliveryProduct()
     {
         $items = Cart::content();
-        $has_free_delivery =  $this->hasFreeDelivery($items);
+        $has_free_delivery =  $this->hasFreeDelivery($items) || getFree();
         return response()->json(['success' => true, 'data' => $has_free_delivery]);
     }
 }

@@ -27,7 +27,6 @@
                 e.preventDefault();
                 if ($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $(
                         '#email').val() !== '' && $('#delivery-price-input').val() != '') {
-                    console.log($('#delivery-price-input').val())
                     this.disabled = true;
                     this.form.submit();
                     $(this).addClass('disabled');

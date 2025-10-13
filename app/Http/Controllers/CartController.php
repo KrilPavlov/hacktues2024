@@ -36,54 +36,6 @@ class CartController extends Controller
 
             return $this->b2bCartResponse();
         }
-        /*if (isB2b() && Cart::content()->count() == 0) {
-            // load from DB
-            if (DbCart::where('user', Auth::id())->exists()) {
-                $cart = DbCart::where('user', Auth::id())->first();
-
-                $contentProducts = unserialize($cart->content);
-
-                foreach ($contentProducts as $itemId => $itemInfo) {
-                    // TODO check if item id is with the old format
-                    if (array_key_exists('id', $itemInfo)) {
-                        $item = Item::find($itemInfo['id']);
-                    } else {
-                        $item = Item::find($itemId);
-                    }
-
-                    if ($item) {
-                        $price = priceFormat($item->getFinalPriceB2b());
-                        $quantity = $itemInfo['qty'];
-
-                        if ($item->delivery) {
-                            $delivery = $item->delivery;
-                        } else {
-                            $delivery = 0;
-                        }
-
-                        if (array_key_exists('types', $itemInfo)) {
-                            $types = $itemInfo['types'];
-                        } else {
-                            $types = collect([]);
-                        }
-
-                        if (array_key_exists('color', $itemInfo)) {
-                            $color = $itemInfo['color'];
-                        } else {
-                            $color = null;
-                        }
-
-                        Cart::add($item->id, $item->name, $quantity, $price, $delivery, [
-                            'image' => $item->getImagePath('Small'),
-                            'weight' => $delivery,
-                            'types' => $types,
-                            'color' => $color,
-                            'original_price' => $item->value
-                        ]);
-                    }
-                }
-            }
-        }*/
 
         return $this->cartResponse();
     }
@@ -132,6 +84,7 @@ class CartController extends Controller
             }
             $price = priceFormat($price);
 
+            // Weight
             if ($item->delivery) {
                 $delivery = $item->delivery;
             } else {
@@ -335,7 +288,7 @@ class CartController extends Controller
         }
 
         // get free delivery
-        $free = getFree();
+        $free = getFree() || hasFreeDelivery();
 
         return [
             'success' => true,

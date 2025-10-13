@@ -48470,9 +48470,9 @@ if (document.getElementById("checkout-form")) {
       downPayment: 0.0,
       selectedMonth: 0,
       showTbiCalculator: false,
-      final_price_in_eur: '0.00 €',
-      tax_in_eur: '0.00 €',
-      delivery_price_in_eur: '0.00 €'
+      final_price_in_eur: "0.00 €",
+      tax_in_eur: "0.00 €",
+      delivery_price_in_eur: "0.00 €"
     },
     components: {
       TBICalculator: _components_TBICalculator_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
@@ -48540,15 +48540,15 @@ if (document.getElementById("checkout-form")) {
     watch: {
       delivery_price: function delivery_price(newv, oldv) {
         var converter = 1.95583;
-        this.delivery_price_in_eur = (this.newv / converter).toFixed(2) + ' €';
+        this.delivery_price_in_eur = (this.newv / converter).toFixed(2) + " €";
       },
       tax: function tax(newv, oldv) {
         var converter = 1.95583;
-        this.tax_in_eur = (this.newv / converter).toFixed(2) + ' €';
+        this.tax_in_eur = (this.newv / converter).toFixed(2) + " €";
       },
       final_price: function final_price(newv, oldv) {
         var converter = 1.95583;
-        this.final_price_in_eur = (newv / converter).toFixed(2) + ' €';
+        this.final_price_in_eur = (newv / converter).toFixed(2) + " €";
         if (newv < 100 || newv > 30000) {
           this.showTbiCalculator = false;
           var tbiBox = document.getElementById("tbi_box");
@@ -48632,7 +48632,7 @@ if (document.getElementById("checkout-form")) {
     methods: {
       convertToEur: function convertToEur(price) {
         var converter = 1.95583;
-        return (price / converter).toFixed(2) + ' €';
+        return (price / converter).toFixed(2) + " €";
       },
       openTbiBox: function openTbiBox() {
         this.showTbiCalculator = true;
@@ -48640,14 +48640,16 @@ if (document.getElementById("checkout-form")) {
         tbiBox.style.display = "block";
       },
       calculateDelivery: function calculateDelivery() {
-        if (this.is_delivery_econt_to_office) {
-          this.calculateEcontOfficeDelivery();
-        } else if (this.is_delivery_speedy_to_office) {
-          this.calculateSpeedyOfficeDelivery();
-        } else if (this.is_delivery_speedy_to_address) {
-          this.calculateSpeedyAddressDelivery();
-        } else if (this.is_delivery_econt_to_address) {
-          this.calculateEcontAddressDelivery();
+        if (delivery_method_object) {
+          if (this.is_delivery_econt_to_office) {
+            this.calculateEcontOfficeDelivery();
+          } else if (this.is_delivery_speedy_to_office) {
+            this.calculateSpeedyOfficeDelivery();
+          } else if (this.is_delivery_speedy_to_address) {
+            this.calculateSpeedyAddressDelivery();
+          } else if (this.is_delivery_econt_to_address) {
+            this.calculateEcontAddressDelivery();
+          }
         }
       },
       getPaymentAmount: function getPaymentAmount() {
@@ -49390,7 +49392,7 @@ if (document.getElementById("checkout-form-b2b")) {
     },
     methods: {
       convertToEur: function convertToEur(price) {
-        return (price / this.eur_rate).toFixed(2) + ' €';
+        return (price / this.eur_rate).toFixed(2) + " €";
       }
     }
   });

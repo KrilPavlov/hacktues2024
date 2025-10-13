@@ -68,7 +68,7 @@ const store = new Vuex.Store({
         },
         quantityDiscount: function (state, quantityDiscount) {
             state.quantityDiscount = quantityDiscount;
-        }
+        },
     },
 });
 
@@ -113,7 +113,7 @@ if (document.getElementById("products-app")) {
             itemFinalPrice: 0,
             finalPrice: 0,
             tbiMinPrice: 0,
-            tbiMinPriceEuro: 0
+            tbiMinPriceEuro: 0,
         },
         created: function () {
             this.checkTrack();
@@ -237,7 +237,10 @@ if (document.getElementById("products-app")) {
                         if (res.data.success) {
                             this.$store.commit("products", res.data.products);
                             this.$store.commit("total", res.data.total);
-                            this.$store.commit("total_in_eur", res.data.total_in_eur);
+                            this.$store.commit(
+                                "total_in_eur",
+                                res.data.total_in_eur
+                            );
                             this.$store.commit(
                                 "original_total",
                                 res.data.original_total
@@ -271,8 +274,7 @@ if (document.getElementById("products-app")) {
                             if (redirectUrl !== null) {
                                 window.location.href = redirectUrl;
                             }
-                        } 
-                        else if(!res.data.success){
+                        } else if (!res.data.success) {
                             this.$toastr.Add({
                                 name: "add_to_cart_faild",
                                 title: res.data.message,
@@ -280,7 +282,7 @@ if (document.getElementById("products-app")) {
                                 position: "toast-top-center",
                                 type: "error",
                             });
-                        }else {
+                        } else {
                             this.$toastr.Add({
                                 name: "add_to_cart_faild",
                                 title: "Този продукт не може да бъде добавен в количката, защото няма зададено тегло.",
@@ -327,7 +329,10 @@ if (document.getElementById("product-listing")) {
                         if (res.data.success) {
                             this.$store.commit("products", res.data.products);
                             this.$store.commit("total", res.data.total);
-                            this.$store.commit("total_in_eur", res.data.total_in_eur);
+                            this.$store.commit(
+                                "total_in_eur",
+                                res.data.total_in_eur
+                            );
                             this.$store.commit(
                                 "original_total",
                                 res.data.original_total
@@ -449,9 +454,9 @@ if (document.getElementById("checkout-form")) {
             downPayment: 0.0,
             selectedMonth: 0,
             showTbiCalculator: false,
-            final_price_in_eur: '0.00 €' ,
-            tax_in_eur: '0.00 €', 
-            delivery_price_in_eur: '0.00 €' 
+            final_price_in_eur: "0.00 €",
+            tax_in_eur: "0.00 €",
+            delivery_price_in_eur: "0.00 €",
         },
         components: {
             TBICalculator,
@@ -484,7 +489,11 @@ if (document.getElementById("checkout-form")) {
             final_price: function () {
                 let total =
                     parseFloat(this.total) - parseFloat(this.promo_code_value);
-                if (this.delivery_price && (this.free != 1 && this.has_free_delivery != 1)) {
+                if (
+                    this.delivery_price &&
+                    this.free != 1 &&
+                    this.has_free_delivery != 1
+                ) {
                     if (
                         this.delivery_method_object &&
                         this.delivery_method_object.type == 0
@@ -549,24 +558,24 @@ if (document.getElementById("checkout-form")) {
             },
         },
         watch: {
-            delivery_price: function(newv, oldv){
+            delivery_price: function (newv, oldv) {
                 const converter = 1.95583;
-                this.delivery_price_in_eur = (this.newv / converter).toFixed(2) + ' €';
+                this.delivery_price_in_eur =
+                    (this.newv / converter).toFixed(2) + " €";
             },
             tax: function (newv, oldv) {
                 const converter = 1.95583;
-                this.tax_in_eur = (this.newv / converter).toFixed(2) + ' €';
+                this.tax_in_eur = (this.newv / converter).toFixed(2) + " €";
             },
             final_price: function (newv, oldv) {
                 const converter = 1.95583;
-                this.final_price_in_eur = (newv / converter).toFixed(2) + ' €';
+                this.final_price_in_eur = (newv / converter).toFixed(2) + " €";
 
                 if (newv < 100 || newv > 30000) {
                     this.showTbiCalculator = false;
                     let tbiBox = document.getElementById("tbi_box");
                     tbiBox.style.display = "none";
                 }
-                
             },
 
             has_free_delivery: function (newv, oldv) {
@@ -647,9 +656,9 @@ if (document.getElementById("checkout-form")) {
             this.initPayment();
         },
         methods: {
-                convertToEur : function(price) {
-                    const converter = 1.95583;
-                return (price / converter).toFixed(2) + ' €'
+            convertToEur: function (price) {
+                const converter = 1.95583;
+                return (price / converter).toFixed(2) + " €";
             },
             openTbiBox: function () {
                 this.showTbiCalculator = true;
@@ -657,14 +666,16 @@ if (document.getElementById("checkout-form")) {
                 tbiBox.style.display = "block";
             },
             calculateDelivery: function () {
-                if (this.is_delivery_econt_to_office) {
-                    this.calculateEcontOfficeDelivery();
-                } else if (this.is_delivery_speedy_to_office) {
-                    this.calculateSpeedyOfficeDelivery();
-                } else if (this.is_delivery_speedy_to_address) {
-                    this.calculateSpeedyAddressDelivery();
-                } else if (this.is_delivery_econt_to_address) {
-                    this.calculateEcontAddressDelivery();
+                if (delivery_method_object) {
+                    if (this.is_delivery_econt_to_office) {
+                        this.calculateEcontOfficeDelivery();
+                    } else if (this.is_delivery_speedy_to_office) {
+                        this.calculateSpeedyOfficeDelivery();
+                    } else if (this.is_delivery_speedy_to_address) {
+                        this.calculateSpeedyAddressDelivery();
+                    } else if (this.is_delivery_econt_to_address) {
+                        this.calculateEcontAddressDelivery();
+                    }
                 }
             },
             getPaymentAmount: function () {
@@ -1514,10 +1525,10 @@ if (document.getElementById("checkout-form-b2b")) {
         },
 
         methods: {
-            convertToEur : function(price) {
-                return (price / this.eur_rate).toFixed(2) + ' €'
-            }
-        }
+            convertToEur: function (price) {
+                return (price / this.eur_rate).toFixed(2) + " €";
+            },
+        },
     });
 }
 
