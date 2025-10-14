@@ -13,7 +13,7 @@ class FreeDelivery extends Model
     [
         'from',
         'to',
-        'product-id',
+        'product_id',
         'type',
         'value'
     ];
