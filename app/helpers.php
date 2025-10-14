@@ -251,12 +251,13 @@ function getFree()
 
 function hasFreeDelivery()
 {
-    if(isB2B()){
+    if (isB2B()) {
         return false;
     }
     $products = Cart::content();
+    $price = floatval(str_replace(',', '', Cart::total()));
     $cart_free_delivery = FreeDelivery::where('product_id', 0)->where('type', 0)->first();
-    if ($cart_free_delivery && $cart_free_delivery->hasCartDiscount(floatval(Cart::total()))) {
+    if ($cart_free_delivery && $cart_free_delivery->hasCartDiscount($price)) {
         return true;
     }
     foreach ($products as $cart_product) {

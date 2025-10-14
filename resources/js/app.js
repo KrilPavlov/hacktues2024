@@ -592,10 +592,13 @@ if (document.getElementById("checkout-form")) {
             },
             total: function (newv, oldv) {
                 this.calculateDelivery();
+                this.hasProductWithFreeDelivery();
             },
             weight: function (newv, oldv) {
                 this.getDeliveryMethods();
-                this.hasProductWithFreeDelivery();
+                if(!this.has_free_delivery){
+                    this.hasProductWithFreeDelivery();
+                }
             },
             office: function (newv, oldv) {
                 if (this.is_delivery_econt_to_office) {

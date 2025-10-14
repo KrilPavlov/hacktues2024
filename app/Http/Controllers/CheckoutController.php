@@ -54,9 +54,9 @@ class CheckoutController extends Controller
     {
         $countries = Country::all();
         $states = State::where('country', 1)->orderBy('name')->get();
-        $free = getFree();
         $items = Cart::content();
         $has_free_delivery_product = $this->hasFreeDelivery($items);
+        $free = getFree() || $has_free_delivery_product;
         $leasing_payment = [
             'payment' => $request->bank_leasing,
             'down_payment' => $request->down_payment,
@@ -400,8 +400,7 @@ class CheckoutController extends Controller
 
     public function hasFreeDeliveryProduct()
     {
-        $items = Cart::content();
-        $has_free_delivery =  $this->hasFreeDelivery($items) || getFree();
+        $has_free_delivery =  (hasFreeDelivery() || getFree());
         return response()->json(['success' => true, 'data' => $has_free_delivery]);
     }
 }
