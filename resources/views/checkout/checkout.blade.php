@@ -478,7 +478,12 @@
                                         </div>
                                     </template>
                                     @elseif($free > 0)
-                                    <template v-if="total < {{ $free }} || (delivery_method_object && delivery_method_object.type == 0)">
+                                    <template v-if="has_free_delivery">
+                                        <div class="basket__price-wrapper basket__address-wrapper">
+                                            <span>Безплатна</span>
+                                        </div>
+                                    </template>
+                                    <template v-else-if="total < {{ $free }} || (delivery_method_object && delivery_method_object.type == 0)">
                                             <div v-if="delivery_price" class="basket__price-wrapper">
                                                 <span>@{{ delivery_price.toFixed(2) }} лв. /</span>
                                                 <span>@{{convertToEur(delivery_price)}}</span> 
@@ -487,18 +492,16 @@
                                                 <span class="fill-in-address">Попълни адрес за доставка</span>
                                             </div>
                                     </template>
-                                    <template v-else>
-                                        <div class="basket__price-wrapper basket__address-wrapper">
-                                            <span>Безплатна</span>
-                                        </div>
-                                    </template>
                                     @else
-                                        <div v-if="delivery_price" class="basket__price-wrapper basket__address-wrapper">
+                                        <div v-if="delivery_price > 0" class="basket__price-wrapper basket__address-wrapper">
                                             <span>@{{ delivery_price.toFixed(2) }} лв. /</span>
-                                            <span>@{{convertToEur(delivery_price)}}</span> 
+                                            <span>@{{ convertToEur(delivery_price) }}</span> 
+                                        </div>
+                                        <div v-else-if="!has_free_delivery" class="basket__price-wrapper basket__address-wrapper">
+                                            <span class="fill-in-address">Попълни адрес за доставка</span>
                                         </div>
                                         <div v-else class="basket__price-wrapper basket__address-wrapper">
-                                            <span class="fill-in-address">Попълни адрес за доставка</span>
+                                            <span>Безплатна</span>
                                         </div>
                                     @endif
                                 </div>
