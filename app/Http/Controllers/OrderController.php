@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\FastOrderRequest;
 use App\Models\Item;
 use App\Models\ItemType;
 use App\Models\OrderFast;
@@ -14,8 +15,9 @@ class OrderController extends Controller
 {
     use Settings;
 
-    public function fast(Request $request)
+    public function fast(FastOrderRequest $request)
     {
+
         if (!empty($request->id) && !empty($request->name) && !empty($request->phone) && $request->quantity > 0) {
             $names = explode(' ', $request->name);
             if (count($names) < 2) {

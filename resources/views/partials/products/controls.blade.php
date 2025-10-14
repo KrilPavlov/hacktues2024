@@ -144,10 +144,16 @@
                         <input type="number" name="quantity" id="fast_quantity" placeholder="Количество"
                             min="1" value="" required>
 
+                            {!! NoCaptcha::display() !!}
+
+                            @if ($errors->has('g-recaptcha-response'))
+                                <span class="text-danger">{{ $errors->first('g-recaptcha-response') }}</span>
+                            @endif
                         <input id="now" class="btn" style="background-color: #2e2e2e; color: white"
                             type="submit" value="Поръчай"></input>
 
                     </form>
+                    {!! NoCaptcha::renderJs() !!}
                 </div>
             </dialog>
             <div class="input-cont">
