@@ -20,6 +20,7 @@ class OrderController extends Controller
     public function fast(Request $request)
     {
         if ($request->ip() === self::OFFICE_IP) {
+            dd($request->all());
             $recaptcha = new \App\Libraries\Recaptcha;
             $response = $recaptcha->verify($request->recaptcha);
             Debugbar::info($response, config('recaptcha.site_key'));
