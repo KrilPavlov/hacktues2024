@@ -17,7 +17,6 @@ class OrderController extends Controller
 
     public function fast(FastOrderRequest $request)
     {
-
         if (!empty($request->id) && !empty($request->name) && !empty($request->phone) && $request->quantity > 0) {
             $names = explode(' ', $request->name);
             if (count($names) < 2) {

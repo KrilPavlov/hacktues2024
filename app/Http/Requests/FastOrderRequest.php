@@ -24,7 +24,7 @@ class FastOrderRequest extends FormRequest
     public function rules()
     {
         return [
-            'id'                     => 'required|integer|exists:products,id',
+            'id'                     => 'required|integer|exists:items,id',
             'name'                   => 'required|string|min:3',
             'phone'                  => ['required', 'regex:/^(?:\+359|0)\d{9}$/'],
             'email'                  => 'required|email',
