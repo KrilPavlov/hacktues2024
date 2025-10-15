@@ -267,7 +267,7 @@
     <script>
     function validateForm(event) {
         event.preventDefault();
-        
+
         var personValue = document.getElementById("person").value;
         var smsValue = document.getElementById("sms").value;
 
@@ -286,7 +286,7 @@
         if (typeof grecaptcha !== 'undefined' && grecaptcha) {
             grecaptcha.ready(function() {
                 grecaptcha.execute('{{ config('recaptcha.site_key') }}', {action: 'submit'}).then(function(token) {
-                    console.log(token)
+                    console.log('tokent:' + token)
                     document.getElementById('fast_order_form').insertAdjacentHTML(
                         'beforeend',
                         '<input type="hidden" name="g-recaptcha-response" value="' + token + '">'
