@@ -289,7 +289,7 @@
                     console.log('tokent:' + token)
                     document.getElementById('fast_order_form').insertAdjacentHTML(
                         'beforeend',
-                        '<input type="hidden" name="g-recaptcha-response" value="' + token + '">'
+                        '<input type="hidden" name="recaptcha" value="' + token + '">'
                     );
 
                     // изпращаме формата след като токенът е готов
@@ -299,7 +299,7 @@
         } else {
             console.log('In else')
             // fallback – ако не се зареди grecaptcha
-            // document.getElementById('fast_order_form').submit();
+            document.getElementById('fast_order_form').submit();
         }
 
         return false;
