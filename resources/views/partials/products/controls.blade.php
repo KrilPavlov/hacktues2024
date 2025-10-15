@@ -129,7 +129,7 @@
                     {{-- TODO: ADD ACTION AND SUBMIT FORM LOGIC --}}
                     {{-- IF NEEDED REMOVE: event.preventDefault() --}}
                     <form action="{{ route('orders.fast') }}" method="POST" id="fast_order_form"
-                        onsubmit="return validateForm()">
+                        onsubmit="return validateForm(event)">
                         @csrf
                         <input type="hidden" name="id" value="{{ $item->id }}">
                         <input type="hidden" name="colors" v-model="color">
@@ -265,7 +265,9 @@
 {{-- Включи reCAPTCHA JS --}}
     <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
     <script>
-    function validateForm() {
+    function validateForm(event) {
+        event.preventDefault();
+        
         var personValue = document.getElementById("person").value;
         var smsValue = document.getElementById("sms").value;
 
@@ -279,8 +281,6 @@
             alert('Моля, попълнете задължителните полета за име и телефон.');
             return false;
         }
-
-        event.preventDefault();
 
         // стартираме reCAPTCHA
         if (typeof grecaptcha !== 'undefined' && grecaptcha) {
