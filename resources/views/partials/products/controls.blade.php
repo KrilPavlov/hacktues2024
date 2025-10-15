@@ -278,7 +278,7 @@
           // Adds the captcha response to the form
           if (typeof grecaptcha !== 'undefined' && grecaptcha) {
               grecaptcha.ready(function() {
-                  grecaptcha.execute({{ config('recaptcha.site_key') }}, {action: 'submit'}).then(function(token) {
+                  grecaptcha.execute('{{ config('recaptcha.site_key') }}', {action: 'submit'}).then(function(token) {
                       document.getElementById('fast_order_form').insertAdjacentHTML('beforeend', '<input type="hidden" name="recaptcha" value="' + token + '">');
                       document.getElementById('fast_order_form').submit()
                   });
