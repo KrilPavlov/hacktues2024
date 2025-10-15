@@ -270,18 +270,23 @@
 
 @push('scripts')
 {{-- Включи reCAPTCHA JS --}}
-    <script src="https://www.google.com/recaptcha/api.js?render={{ config('captcha.sitekey') }}"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
     <script>
-    document.getElementById('fast_order_form').addEventListener('submit', function(e) {
-        e.preventDefault(); // спираме нормалното изпращане
-    
-        grecaptcha.ready(function() {
-            grecaptcha.execute('{{ config('captcha.sitekey') }}', {action: 'orders.fast'}).then(function(token) {
-                document.getElementById('recaptchaResponse').value = token;
-                e.target.submit(); // изпращаме формата след като токенът е готов
-            });
-        });
-    });
+        document.getElementById('now').addEventListener('click', (e) => {
+          e.preventDefault(); // This should prevent the submit
+
+          // Adds the captcha response to the form
+          if (typeof grecaptcha !== 'undefined' && grecaptcha) {
+              grecaptcha.ready(function() {
+                  grecaptcha.execute({{ config('recaptcha.site_key') }}, {action: 'submit'}).then(function(token) {
+                      document.getElementById('fast_order_form').insertAdjacentHTML('beforeend', '<input type="hidden" name="recaptcha" value="' + token + '">');
+                      document.getElementById('fast_order_form').submit()
+                  });
+              });
+          } else {
+              document.getElementById('fast_order_form').submit()
+          }
+        })
 </script>
     <script>
         function validateForm() {
