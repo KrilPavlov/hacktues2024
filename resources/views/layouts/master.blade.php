@@ -200,6 +200,11 @@
             <p>{{ session()->get('success') }}</p>
         </div>
     @endif
+    @if (session()->has('error'))
+        <div class="error-message">
+            <p>{{ session()->get('error') }}</p>
+        </div>
+    @endif
     <style>
         body {
             opacity: 1;
@@ -220,9 +225,24 @@
             border-left: 1rem solid #048645;
             max-width: 32rem;
         }
+        .error-message {
+            position: fixed;
+            z-index: 9999;
+            padding: 1rem 2rem 1rem 2rem;
+            right: 2rem;
+            bottom: 2rem;
+            border-radius: 0;
+            background-color: #f3f3f3;
+            border: none;
+            border-left: 1rem solid #e00e0e;
+            max-width: 32rem;
+        }
 
         .alert-message p {
             color: #048645;
+        }
+        .error-message p {
+            color: #b50000;
         }
     </style>
     <style>
