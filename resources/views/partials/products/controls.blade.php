@@ -293,7 +293,7 @@
                     );
 
                     // изпращаме формата след като токенът е готов
-                    // document.getElementById('fast_order_form').submit();
+                    document.getElementById('fast_order_form').submit();
                 });
             });
         } else {
