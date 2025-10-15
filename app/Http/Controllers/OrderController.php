@@ -21,9 +21,9 @@ class OrderController extends Controller
         $recaptcha = new \App\Libraries\Recaptcha;
         $response = $recaptcha->verify($request->recaptcha);
         Debugbar::info($response, config('recaptcha.site_key'));
-        if (!$response->success) {
-            return redirect()->back()->with('error', 'Възникна грешка - reCaptcha');
-        }
+        // if (!$response->success) {
+        //     return redirect()->back()->with('error', 'Възникна грешка - reCaptcha');
+        // }
         if (!empty($request->id) && !empty($request->name) && !empty($request->phone) && $request->quantity > 0) {
             $names = explode(' ', $request->name);
             if (count($names) < 2) {
