@@ -265,48 +265,42 @@
 {{-- Включи reCAPTCHA JS --}}
     <script src="https://www.google.com/recaptcha/api.js?render={{ config('recaptcha.site_key') }}"></script>
     <script>
-        document.getElementById('now').addEventListener('click', (e) => {
-          e.preventDefault(); // This should prevent the submit
-            console.log('recaptcha')
-          // Adds the captcha response to the form
-          if (typeof grecaptcha !== 'undefined' && grecaptcha) {
-              grecaptcha.ready(function() {
-                  grecaptcha.execute('{{ config('recaptcha.site_key') }}', {action: 'submit'}).then(function(token) {
-                      document.getElementById('fast_order_form').insertAdjacentHTML('beforeend', '<input type="hidden" name="recaptcha" value="' + token + '">');
-                      console.log(token);
-                    //   document.getElementById('fast_order_form').submit()
-                  });
-              });
-          } else {
-            //   document.getElementById('fast_order_form').submit()
-          }
-        })
-</script>
-    <script>
-        function validateForm() {
-            var personValue = document.getElementById("person").value;
-            var smsValue = document.getElementById("sms").value;
+    function validateForm() {
+        var personValue = document.getElementById("person").value;
+        var smsValue = document.getElementById("sms").value;
 
-            var nameParts = personValue.trim().split(' ');
-            if (nameParts.length < 2) {
-                alert('Моля, въведете поне две имена.');
-                return false;
-            }
-
-            if (personValue.trim() === '' || smsValue.trim() === '') {
-                alert('Моля, попълнете задължителните полета за име и телефон.');
-                return false;
-            }
-
-            if (typeof grecaptcha !== 'undefined' && grecaptcha) {
-              grecaptcha.ready(function() {
-                  grecaptcha.execute('{{ config('recaptcha.site_key') }}', {action: 'submit'}).then(function(token) {
-                      document.getElementById('fast_order_form').insertAdjacentHTML('beforeend', '<input type="hidden" name="recaptcha" value="' + token + '">');
-                  });
-              });
-            }
-
-            return true;
+        var nameParts = personValue.trim().split(' ');
+        if (nameParts.length < 2) {
+            alert('Моля, въведете поне две имена.');
+            return false;
         }
-    </script>
+
+        if (personValue.trim() === '' || smsValue.trim() === '') {
+            alert('Моля, попълнете задължителните полета за име и телефон.');
+            return false;
+        }
+
+        event.preventDefault();
+
+        // стартираме reCAPTCHA
+        if (typeof grecaptcha !== 'undefined' && grecaptcha) {
+            grecaptcha.ready(function() {
+                grecaptcha.execute('{{ config('recaptcha.site_key') }}', {action: 'submit'}).then(function(token) {
+                    document.getElementById('fast_order_form').insertAdjacentHTML(
+                        'beforeend',
+                        '<input type="hidden" name="g-recaptcha-response" value="' + token + '">'
+                    );
+
+                    // изпращаме формата след като токенът е готов
+                    document.getElementById('fast_order_form').submit();
+                });
+            });
+        } else {
+            // fallback – ако не се зареди grecaptcha
+            document.getElementById('fast_order_form').submit();
+        }
+
+        return false;
+    }
+</script>
 @endpush
