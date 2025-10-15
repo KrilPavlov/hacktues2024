@@ -144,16 +144,12 @@
                         <input type="number" name="quantity" id="fast_quantity" placeholder="Количество"
                             min="1" value="" required>
 
-                            {!! NoCaptcha::display() !!}
+                        <input type="hidden" name="g-recaptcha-response" id="recaptchaResponse">
 
-                            @if ($errors->has('g-recaptcha-response'))
-                                <span class="text-danger">{{ $errors->first('g-recaptcha-response') }}</span>
-                            @endif
                         <input id="now" class="btn" style="background-color: #2e2e2e; color: white"
                             type="submit" value="Поръчай"></input>
 
                     </form>
-                    {!! NoCaptcha::renderJs() !!}
                 </div>
             </dialog>
             <div class="input-cont">
@@ -268,6 +264,16 @@
 
 
 @push('scripts')
+{{-- Включи reCAPTCHA JS --}}
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('captcha.sitekey') }}"></script>
+    <script>
+        grecaptcha.ready(function() {
+            grecaptcha.execute('{{ config('captcha.sitekey') }}', {action: 'orders.fast'})
+                .then(function(token) {
+                    document.getElementById('recaptchaResponse').value = token;
+                });
+        });
+    </script>
     <script>
         function validateForm() {
             var personValue = document.getElementById("person").value;
