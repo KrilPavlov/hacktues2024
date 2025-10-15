@@ -19,14 +19,13 @@ class OrderController extends Controller
 
     public function fast(Request $request)
     {
-        if ($request->ip() === self::OFFICE_IP) {
-            $recaptcha = new \App\Libraries\Recaptcha;
-            $response = $recaptcha->verify($request->recaptcha);
-            Debugbar::info($response, config('recaptcha.site_key'), $request->all());
-            if (!$response->success) {
-                return redirect()->back()->with('error', 'Възникна грешка - reCaptcha');
-            }
+
+        $recaptcha = new \App\Libraries\Recaptcha;
+        $response = $recaptcha->verify($request->recaptcha);
+        if (!$response->success) {
+            return redirect()->back()->with('error', 'Възникна грешка - reCaptcha');
         }
+
 
         if (!empty($request->id) && !empty($request->name) && !empty($request->phone) && $request->quantity > 0) {
             $names = explode(' ', $request->name);
