@@ -272,13 +272,17 @@
 {{-- Включи reCAPTCHA JS --}}
     <script src="https://www.google.com/recaptcha/api.js?render={{ config('captcha.sitekey') }}"></script>
     <script>
+    document.getElementById('fast_order_form').addEventListener('submit', function(e) {
+        e.preventDefault(); // спираме нормалното изпращане
+    
         grecaptcha.ready(function() {
-            grecaptcha.execute('{{ config('captcha.sitekey') }}', {action: 'orders.fast'})
-                .then(function(token) {
-                    document.getElementById('recaptchaResponse').value = token;
-                });
+            grecaptcha.execute('{{ config('captcha.sitekey') }}', {action: 'orders.fast'}).then(function(token) {
+                document.getElementById('recaptchaResponse').value = token;
+                e.target.submit(); // изпращаме формата след като токенът е готов
+            });
         });
-    </script>
+    });
+</script>
     <script>
         function validateForm() {
             var personValue = document.getElementById("person").value;
