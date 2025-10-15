@@ -286,6 +286,7 @@
         if (typeof grecaptcha !== 'undefined' && grecaptcha) {
             grecaptcha.ready(function() {
                 grecaptcha.execute('{{ config('recaptcha.site_key') }}', {action: 'submit'}).then(function(token) {
+                    console.log(token)
                     document.getElementById('fast_order_form').insertAdjacentHTML(
                         'beforeend',
                         '<input type="hidden" name="g-recaptcha-response" value="' + token + '">'
@@ -296,6 +297,7 @@
                 });
             });
         } else {
+            console.log('In else')
             // fallback – ако не се зареди grecaptcha
             document.getElementById('fast_order_form').submit();
         }
