@@ -145,6 +145,11 @@
                             min="1" value="" required>
 
                         <input type="hidden" name="g-recaptcha-response" id="recaptchaResponse">
+                        @if ($errors->has('g-recaptcha-response'))
+                            <div class="text-danger mt-2">
+                                {{ $errors->first('g-recaptcha-response') }}
+                            </div>
+                        @endif
 
                         <input id="now" class="btn" style="background-color: #2e2e2e; color: white"
                             type="submit" value="Поръчай"></input>
