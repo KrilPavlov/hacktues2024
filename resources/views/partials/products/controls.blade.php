@@ -144,13 +144,6 @@
                         <input type="number" name="quantity" id="fast_quantity" placeholder="Количество"
                             min="1" value="" required>
 
-                        <input type="hidden" name="g-recaptcha-response" id="recaptchaResponse">
-                        @if ($errors->has('g-recaptcha-response'))
-                            <div class="text-danger mt-2">
-                                {{ $errors->first('g-recaptcha-response') }}
-                            </div>
-                        @endif
-
                         <input id="now" class="btn" style="background-color: #2e2e2e; color: white"
                             type="submit" value="Поръчай"></input>
 
@@ -303,6 +296,14 @@
             if (personValue.trim() === '' || smsValue.trim() === '') {
                 alert('Моля, попълнете задължителните полета за име и телефон.');
                 return false;
+            }
+
+            if (typeof grecaptcha !== 'undefined' && grecaptcha) {
+              grecaptcha.ready(function() {
+                  grecaptcha.execute('{{ config('recaptcha.site_key') }}', {action: 'submit'}).then(function(token) {
+                      document.getElementById('fast_order_form').insertAdjacentHTML('beforeend', '<input type="hidden" name="recaptcha" value="' + token + '">');
+                  });
+              });
             }
 
             return true;
