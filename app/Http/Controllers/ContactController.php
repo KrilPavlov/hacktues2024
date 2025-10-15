@@ -48,7 +48,7 @@ class ContactController extends Controller
         if (!$response->success) {
             Log::debug('Recaptcha error');
             Log::debug($response);
-            return redirect()->back()->with('error', 'Възникна грешка');
+            return redirect()->back()->with('error', 'Възникна грешка - reCaptcha');
         }
 
         if($request->theme == 1){
