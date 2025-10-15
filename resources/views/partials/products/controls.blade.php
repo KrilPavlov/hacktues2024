@@ -281,11 +281,11 @@
                   grecaptcha.execute('{{ config('recaptcha.site_key') }}', {action: 'submit'}).then(function(token) {
                       document.getElementById('fast_order_form').insertAdjacentHTML('beforeend', '<input type="hidden" name="recaptcha" value="' + token + '">');
                       console.log(token);
-                      document.getElementById('fast_order_form').submit()
+                    //   document.getElementById('fast_order_form').submit()
                   });
               });
           } else {
-              document.getElementById('fast_order_form').submit()
+            //   document.getElementById('fast_order_form').submit()
           }
         })
 </script>
