@@ -20,7 +20,7 @@ class OrderController extends Controller
     {
         $recaptcha = new \App\Libraries\Recaptcha;
         $response = $recaptcha->verify($request->recaptcha);
-        //  Debugbar::info($response);
+        Debugbar::info($response);
         if (!$response->success) {
             return redirect()->back()->with('error', 'Възникна грешка - reCaptcha');
         }
