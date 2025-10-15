@@ -293,13 +293,13 @@
                     );
 
                     // изпращаме формата след като токенът е готов
-                    document.getElementById('fast_order_form').submit();
+                    // document.getElementById('fast_order_form').submit();
                 });
             });
         } else {
             console.log('In else')
             // fallback – ако не се зареди grecaptcha
-            document.getElementById('fast_order_form').submit();
+            // document.getElementById('fast_order_form').submit();
         }
 
         return false;
