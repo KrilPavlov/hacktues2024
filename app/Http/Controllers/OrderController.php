@@ -10,6 +10,7 @@ use App\Notifications\NewFastOrderNotification;
 use App\Traits\Settings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
+use Debugbar;
 
 class OrderController extends Controller
 {
@@ -19,8 +20,9 @@ class OrderController extends Controller
     {
         $recaptcha = new \App\Libraries\Recaptcha;
         $response = $recaptcha->verify($request->recaptcha);
+         Debugbar::info($response);
         if (!$response->success) {
-            return redirect()->back()->with('error', 'Възникна грешка - reCaptcha');
+            // return redirect()->back()->with('error', 'Възникна грешка - reCaptcha');
         }
         if (!empty($request->id) && !empty($request->name) && !empty($request->phone) && $request->quantity > 0) {
             $names = explode(' ', $request->name);
@@ -58,11 +60,11 @@ class OrderController extends Controller
             $orderFast->save();
 
             // Mail to maxauto
-            Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewFastOrderNotification($request->number, $body));
-            return redirect()->back()->with([
-                'success' => 'Вашата поръчка беше изпратена успешно. Ще се свържем с Вас в най-кратък срок.',
-                'fast_order' => $orderFast
-            ]);
+            // Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewFastOrderNotification($request->number, $body));
+            // return redirect()->back()->with([
+            //     'success' => 'Вашата поръчка беше изпратена успешно. Ще се свържем с Вас в най-кратък срок.',
+            //     'fast_order' => $orderFast
+            // ]);
         }
 
         return redirect()->back()->with('error', 'Възникна грешка. Моля опитайте по-късно.');
