@@ -24,13 +24,24 @@
                             </div>
                             @endif
                             @if($homeProductSlider->show_price)
+                                @php
+                                    $hasPromo = $item->hasPromo();
+                                    $price = number_format($item->price, 2);
+                                    $priceEur = convertInEur($item->price);
+
+                                    $finalPrice = $hasPromo ? number_format($item->getFinalPrice(), 2) : null;
+                                    $finalPriceEur = $hasPromo ? convertInEur($item->getFinalPrice()) : null;
+
+                                    $savingBGN = $hasPromo ? $item->getPromoDifference() : null;
+                                    $savingEUR = $hasPromo ? $item->getPromoDifference('EUR') : null;
+                                @endphp
                                 <div class="price">
-                                    @if($item->hasPromo())
-                                        <span class="old-price">{{ number_format($item->price, 2) }}лв. / {{convertInEur($item->price)}}</span>
-                                        <span class="new-price">{{ number_format($item->getFinalPrice(), 2) }} лв. / {{convertInEur($item->getFinalPrice())}}</span>
-                                        <p class="saving-m">Вие спестявате: <span>{{ $item->getPromoDifference() }} лв. / {{$item->getPromoDifference('EUR')}}</span> </p>
+                                    @if($hasPromo)
+                                        <span class="old-price">{{ $price }} лв. / {{ $priceEur }}</span>
+                                        <span class="new-price">{{ $finalPrice }} лв. / {{ $finalPriceEur }}</span>
+                                        <p class="saving-m">Вие спестявате: <span>{{ $savingBGN }} лв. / {{$savingEUR}}</span> </p>
                                     @else
-                                        <span class="price" style="font-size: 20px; font-weight: bold">{{ number_format($item->price, 2) }} лв. / {{convertInEur($item->price)}}</span>
+                                        <span class="price" style="font-size: 20px; font-weight: bold">{{ $price }} лв. / {{$priceEur}}</span>
                                     @endif
                                 </div>
                             @endif

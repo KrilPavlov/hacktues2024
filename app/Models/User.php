@@ -138,15 +138,15 @@ class User extends Authenticatable
         return null;
     }
 
-    public function hasDiscountToSpecificManufacturer($manufacturer_id)
+    public function hasDiscountToSpecificManufacturer($manufacturer_id): float
     {
-        if ($manufacturer_id) {
-            $manufacturer_discount =  $this->brandDiscount()->where('brands.id', $manufacturer_id)->first();
-            if ($manufacturer_discount) {
-                return $manufacturer_discount->pivot->discount;
-            }
+        if (!$manufacturer_id) {
+            return 0;
         }
-        return 0;
+
+        return $this->brandDiscount()
+            ->where('brands.id', $manufacturer_id)
+            ->value('pivot.discount') ?: 0;
     }
 
     public function isAdmin()

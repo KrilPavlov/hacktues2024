@@ -255,7 +255,7 @@ class Item extends Model
     public function getImagePath($size = 'Medium')
     {
         $image = $this->getImage();
-        
+
         return str_contains($image, 'https://linsonmoto.bg/') ? $image : asset('Images/Items/' . $size . '/' . $image);
     }
 
@@ -277,87 +277,125 @@ class Item extends Model
         return $showDescription;
     }
 
-    public function hasPromo()
+    public function hasPromo(): bool
     {
-        if (Auth::check() && Auth::user()->discount > 0 && !Auth::user()->isAdmin()) {
+        $user = Auth::user();
+
+        // Ако има потребител с отстъпка (и не е админ)
+        if ($user && $user->discount > 0 && !$user->isAdmin()) {
             return true;
         }
 
-        if ($this->manufacturer) {
-            $brand = Brand::find($this->manufacturer);
-            if ($brand && $brand->discount) {
-                return true;
-            }
-            if (Auth::check() && !Auth::user()->isAdmin() && (Auth::user()->hasDiscountToSpecificManufacturer($this->manufacturer) > 0)) {
-                return true;
-            }
-        }
-        return $this->hasProductPromo();
+        // Проверка за промо от производител или продукт
+        return $this->hasManufacturerPromo() || $this->hasProductPromo();
     }
 
-    public function hasProductPromo()
+    public function hasManufacturerPromo(): bool
     {
-        if (filled($this->promo)) {
-            $now = time();
-            if (filled($this->fdate) || filled($this->tdate)) {
-                if (filled($this->fdate) && !filled($this->tdate)) {
-                    if ($now >= $this->fdate) {
-                        return true;
-                    }
-                } elseif (!filled($this->fdate) && filled($this->tdate)) {
-                    if ($now <= $this->tdate) {
-                        return true;
-                    }
-                } elseif ($now >= $this->fdate && $now <= $this->tdate) {
-                    return true;
-                }
-            } else {
-                return true;
-            }
+        // Ако няма производител → няма как да има промо
+        if (!$this->manufacturer) {
+            return false;
         }
 
-        return false;
+        $brand = $this->brand ?? Brand::find($this->manufacturer);
+
+        $user = Auth::user();
+
+        return match (true) {
+            $brand && $brand->discount > 0 => true,
+            $user && !$user->isAdmin() && $user->hasDiscountToSpecificManufacturer($this->manufacturer) > 0 => true,
+            default => false,
+        };
+    }
+    public function hasProductPromo()
+    {
+        if (!filled($this->promo)) {
+            return false;
+        }
+
+        $now = time();
+        $from = $this->fdate;
+        $to   = $this->tdate;
+
+        if (!filled($from) && !filled($to)) {
+            return true;
+        }
+
+        return match (true) {
+            filled($from) && !filled($to) && $now >= $from => true,
+            !filled($from) && filled($to) && $now <= $to => true,
+            filled($from) && filled($to) && $now >= $from && $now <= $to => true,
+            default => false,
+        };
     }
 
     public function getPromoDifference($currency = 'BGN')
     {
-        return $currency == 'BGN' 
-        ? number_format($this->price - $this->getFinalPrice(), 2)
-        : convertInEur($this->price - $this->getFinalPrice());
+        return $currency == 'BGN'
+            ? number_format($this->price - $this->getFinalPrice(), 2)
+            : convertInEur($this->price - $this->getFinalPrice());
     }
+
+    protected function calculatePromo(): array
+    {
+        $price = $this->price;
+        $user = Auth::user();
+        $bestDiscountPercent = 0;
+
+        // Brand discount
+        $brand = $this->manufacturer ? ($this->brand ?? Brand::find($this->manufacturer)) : null;
+        if ($brand && $brand->discount) {
+            $bestDiscountPercent = max($bestDiscountPercent, $brand->discount);
+        }
+
+        // User-specific brand discount
+        if ($user && !$user->isAdmin() && $brand) {
+            $userBrandDiscount = $user->hasDiscountToSpecificManufacturer($this->manufacturer);
+            $bestDiscountPercent = max($bestDiscountPercent, $userBrandDiscount);
+        }
+
+        // User general discount
+        if ($user && !$user->isAdmin() && $user->discount > 0) {
+            $bestDiscountPercent = max($bestDiscountPercent, $user->discount);
+        }
+
+        // Product promo discount
+        $productPromoPercent = $this->getProductPromoPercent();
+        $bestDiscountPercent = max($bestDiscountPercent, $productPromoPercent);
+
+        // Пресмятаме крайната промо цена
+        $promoPrice = removePercent($price, $bestDiscountPercent);
+
+        // Ако имаме product-specific промо, може да е още по-ниска
+        if (filled($this->promo) && $this->promo < $promoPrice) {
+            $promoPrice = $this->promo;
+            $bestDiscountPercent = round(100 - (($this->promo / $price) * 100));
+        }
+
+        return [
+            'price' => $promoPrice,
+            'percent' => $bestDiscountPercent,
+        ];
+    }
+
 
     public function getPromoPercent()
     {
-        $promoPercent = 0;
-
-        // Check if this product has brand discount
-        $brand = $this->manufacturer ? Brand::find($this->manufacturer) : null;
-        if ($brand && $brand->discount) {
-            $promoPercent = $brand->discount;
-        }
-
-        //Check if user has brand discount
-        if (Auth::check() && !Auth::user()->isAdmin() && $brand && Auth::user()->hasDiscountToSpecificManufacturer($this->manufacturer)) {
-            $user_brand_discount = Auth::user()->hasDiscountToSpecificManufacturer($this->manufacturer);
-            $promoPercent = ($promoPercent > $user_brand_discount) ? $promoPercent : $user_brand_discount;
-        }
-
-        //Check if user has all products discount
-        if (Auth::check() && !Auth::user()->isAdmin() && Auth::user()->discount > 0) {
-            if (Auth::user()->discount > $promoPercent) {
-                $promoPercent = Auth::user()->discount;
-            }
-        }
-        // Check if product has own discount
-        return $this->getProductPromoPercent() > $promoPercent ? $this->getProductPromoPercent() : $promoPercent;
+        return $this->calculatePromo()['percent'];
     }
 
-    private function getProductPromoPercent()
+    private function getProductPromoPercent(): float
     {
-        if ($this->hasProductPromo()) {
-            return $this->promo ? round(100 - (($this->promo / $this->price) * 100)) : 0;
+        if (!$this->hasProductPromo() || !$this->promo) {
+            return 0;
         }
-        return 0;
+
+        return round(100 - (($this->promo / $this->price) * 100));
+    }
+
+    private function getProductPromoPrice()
+    {
+        return $this->calculatePromo()['price'];
     }
 
     public function getDifferenceB2b($convert = false)
@@ -367,53 +405,11 @@ class Item extends Model
 
     public function getFinalPrice()
     {
-        // if (Auth::check() && Auth::user()->discount > 0) {
-        //     $priceWithUserDiscount = removePercent($this->price, Auth::user()->discount);
-
-        //     if ($this->hasProductPromo() && $this->promo < $priceWithUserDiscount) {
-        //         return priceFormat($this->promo);
-        //     }
-
-        //     return priceFormat($priceWithUserDiscount);
-        // }
-
-        // if ($this->hasPromo()) {
-        //     return priceFormat($this->getProductPromoPrice());
-        // }
-        // return priceFormat($this->price);
         if ($this->hasProductPromo() && $this->getPromoPercent() == $this->getProductPromoPercent()) {
             return $this->promo;
         }
         return removePercent($this->price, $this->getPromoPercent());
     }
-
-    private function getProductPromoPrice()
-    {
-        $brand_discount = $this->price;
-        $brand = $this->manufacturer ? Brand::find($this->manufacturer) : null;
-
-        // Check if this product manufacturer has discount
-        if ($brand && $brand->discount) {
-            $brand_discount = removePercent($this->price, $brand->discount);
-        }
-
-        // Check if logged user has brand(manufacturer discount) of this product
-        if (Auth::check() && !Auth::user()->isAdmin() && $this->manufacturer) {
-            $user_brand_discount = Auth::user()->hasDiscountToSpecificManufacturer($this->manufacturer);
-            $user_brand_discount = removePercent($this->price, $user_brand_discount);
-            $brand_discount = $user_brand_discount < $brand_discount ? $user_brand_discount : $brand_discount;
-        }
-        if ($this->promo < $brand_discount) {
-            return $this->promo;
-        }
-        return $brand_discount;
-    }
-
-    // public function getPercentage()
-    // {
-    //     $category_discount = $this->categories->where('b2b_discount', '>', '0')->max('b2b_discount');
-    //     return Auth::user()->percentage + ($category_discount ?? 0);
-    // }
 
 
     // Get the highest category discount for this product in B2b
@@ -489,130 +485,145 @@ class Item extends Model
         $this->reating = $this->getAverageRating();
         $this->save();
     }
-
-    public function getStatusHtml()
+    protected function getB2bStatusHtml(): string
     {
-        if ($this->status_delivery_on_request) {
-            return '<em class="warning"></em>доставка по заявка';
-        }
+        $qty = $this->getQty();
 
-        if (isB2b()) {
-            $qty = $this->getQty();
-            if ($qty < 1) {
-                return '<p class="out-of-stock">Изчерпан</p>';
-            } else if ($qty >= 1 && $qty <= 10) {
-                return '<p class="exhausted">Последни бройки</p>';
-            } else if ($qty > 10 && $qty <= 20) {
-                return '<p class="exhausted">На изчерпване</p>';
-            } else if ($qty > 20) {
-                return '<p class="in-stock">Налично</p>';
+        return match (true) {
+            $qty < 1 => '<p class="out-of-stock">Изчерпан</p>',
+            $qty <= 10 => '<p class="exhausted">Последни бройки</p>',
+            $qty <= 20 => '<p class="exhausted">На изчерпване</p>',
+            default => '<p class="in-stock">Налично</p>',
+        };
+    }
+
+    protected function getB2bBadgeHtml(): string
+    {
+        $user = Auth::user();
+        $warehouseStatus = null;
+
+        if ($user?->operatorRelation) {
+            $warehouse = $user->operatorRelation->warehouse;
+            $statusField = match ($warehouse) {
+                1 => 'warehouse_1_status',
+                2 => 'warehouse_9_status',
+                3 => 'warehouse_plovdiv_status',
+                default => null,
+            };
+
+            if ($statusField && $this->{$statusField} == 1) {
+                return '<em class="exhausted"></em>Изчерпан';
             }
         }
 
-        $statuses = [
-            1 => '<p class="in-stock">Налично</p>',
-            2 => '<p class="exhausted">На изчерпване</p>',
-            3 => '<p class="exhausted">Временно изчерпан</p>',
-            4 => '<p class="out-of-stock">Изчерпан</p>'
-        ];
+        $qty = $this->getQty();
 
-        return $statuses[$this->status];
+        return match (true) {
+            $qty < 1 => '<em class="exhausted"></em>Изчерпан',
+            $qty <= 10 => '<em class="warning"></em>Последни бройки',
+            $qty <= 20 => '<em class="warning"></em>На изчерпване',
+            default => '<em class="available"></em>Налично',
+        };
+    }
+
+    public function getStatusHtml()
+    {
+        $status = $this->getStatusData();
+        return "<p class=\"{$status['class']}\">{$status['label']}</p>";
     }
 
     public function getStatusBadgeHtml()
     {
-        if ($this->status_delivery_on_request) {
-            return '<em class="warning"></em>доставка по заявка';
-        }
+        $status = $this->getStatusData();
+        return "<em class=\"{$status['class']}\"></em>{$status['label']}";
+    }
+    protected function getB2bStatusClass(): string
+    {
+        $user = Auth::user();
 
-        if (isB2b()) {
-            // Warehouse 1 - dimitrovgrad, Warehouse 9 - sofia
-            if (Auth::user()->operatorRelation) {
-                if (Auth::user()->operatorRelation->warehouse == 1) {
-                    if ($this->warehouse_1_status == 1) {
-                        return '<em class="exhausted"></em>Изчерпан';
-                    }
-                } else if (Auth::user()->operatorRelation->warehouse == 2) {
-                    if ($this->warehouse_9_status == 1) {
-                        return '<em class="exhausted"></em>Изчерпан';
-                    }
-                } else if (Auth::user()->operatorRelation->warehouse == 3) {
-                    if ($this->warehouse_plovdiv_status == 1) {
-                        return '<em class="exhausted"></em>Изчерпан';
-                    }
-                }
-            }
-            $qty = $this->getQty();
-            if ($qty < 1) {
-                return '<em class="exhausted"></em>Изчерпан';
-            } else if ($qty >= 1 && $qty <= 10) {
-                return '<em class="warning"></em>Последни бройки';
-            } else if ($qty > 10 && $qty <= 20) {
-                return '<em class="warning"></em>На изчерпване';
-            } else if ($qty > 20) {
-                return '<em class="available"></em>Налично';
+        // Проверка по склад
+        if ($user?->operatorRelation) {
+            $warehouse = $user->operatorRelation->warehouse;
+            $statusField = match ($warehouse) {
+                1 => 'warehouse_1_status',
+                2 => 'warehouse_9_status',
+                3 => 'warehouse_plovdiv_status',
+                default => null,
+            };
+
+            if ($statusField && $this->{$statusField} == 1) {
+                return 'exhausted';
             }
         }
 
-        if ($this->status == 1) {
-            return '<em class="available"></em>в наличност';
-        } else if ($this->status == 2) {
-            return '<em class="warning"></em>на изчерпване';
-        } else if ($this->status == 3) {
-            return '<em class="exhausted"></em>временно изчерпан';
-        } else if ($this->status == 4) {
-            return '<em class="exhausted"></em>изчерпан';
-        }
+        // Проверка по количество
+        $qty = $this->getQty();
 
-        return null;
+        return match (true) {
+            $qty < 1 => 'exhausted',
+            $qty <= 20 => 'warning',
+            default => 'available',
+        };
     }
 
     public function getStatusClassName()
     {
+        return $this->getStatusData()['class'];
+    }
+
+    protected function getB2bStatusData(): array
+    {
+        $user = Auth::user();
+
+        // Проверка по склад
+        if ($user?->operatorRelation) {
+            $warehouse = $user->operatorRelation->warehouse;
+            $statusField = match ($warehouse) {
+                1 => 'warehouse_1_status',
+                2 => 'warehouse_9_status',
+                3 => 'warehouse_plovdiv_status',
+                default => null,
+            };
+
+            if ($statusField && $this->{$statusField} == 1) {
+                return ['class' => 'exhausted', 'label' => 'Изчерпан'];
+            }
+        }
+
+        // Проверка по количество
+        $qty = $this->getQty();
+
+        return match (true) {
+            $qty < 1 => ['class' => 'exhausted', 'label' => 'Изчерпан'],
+            $qty <= 10 => ['class' => 'warning', 'label' => 'Последни бройки'],
+            $qty <= 20 => ['class' => 'warning', 'label' => 'На изчерпване'],
+            default => ['class' => 'available', 'label' => 'Налично'],
+        };
+    }
+
+    protected function getStatusData(): array
+    {
+        // доставка по заявка
         if ($this->status_delivery_on_request) {
-            return 'warning';
+            return [
+                'class' => 'warning',
+                'label' => 'доставка по заявка',
+            ];
         }
 
+        // B2B логика
         if (isB2b()) {
-            // Warehouse 1 - dimitrovgrad, Warehouse 9 - sofia
-            if (Auth::user()->operatorRelation) {
-                if (Auth::user()->operatorRelation->warehouse == 1) {
-                    if ($this->warehouse_1_status == 1) {
-                        return 'exhausted';
-                    }
-                } else if (Auth::user()->operatorRelation->warehouse == 2) {
-                    if ($this->warehouse_9_status == 1) {
-                        return 'exhausted';
-                    }
-                } else if (Auth::user()->operatorRelation->warehouse == 3) {
-                    if ($this->warehouse_plovdiv_status == 1) {
-                        return 'exhausted';
-                    }
-                }
-            }
-            $qty = $this->getQty();
-            if ($qty < 1) {
-                return 'exhausted';
-            } else if ($qty >= 1 && $qty <= 10) {
-                return 'warning';
-            } else if ($qty > 10 && $qty <= 20) {
-                return 'warning';
-            } else if ($qty > 20) {
-                return 'available';
-            }
+            return $this->getB2bStatusData();
         }
 
-        if ($this->status == 1) {
-            return 'available';
-        } else if ($this->status == 2) {
-            return 'warning';
-        } else if ($this->status == 3) {
-            return 'exhausted';
-        } else if ($this->status == 4) {
-            return 'exhausted';
-        }
-
-        return null;
+        // Публична логика
+        return match ($this->status) {
+            1 => ['class' => 'available', 'label' => 'Налично'],
+            2 => ['class' => 'warning', 'label' => 'На изчерпване'],
+            3 => ['class' => 'exhausted', 'label' => 'Временно изчерпан'],
+            4 => ['class' => 'exhausted', 'label' => 'Изчерпан'],
+            default => ['class' => 'unknown', 'label' => 'Неизвестен статус'],
+        };
     }
 
     public function getRatingHtml($wrapper = true)
@@ -622,15 +633,6 @@ class Item extends Model
         } else {
             $rating = '';
         }
-
-        // why reverse ?
-        //        for ($i = 5; $i > 0; $i--) {
-        //            if ($i > $this->reating) {
-        //                $rating .= '<em class="null"></em>';
-        //            } else {
-        //                $rating .= '<em class="full"></em>';
-        //            }
-        //        }
 
         for ($i = 1; $i <= 5; $i++) {
             if ($i <= $this->reating) {
@@ -646,10 +648,6 @@ class Item extends Model
 
         return $rating;
     }
-
-    // public function seoTextCutted(){
-    // return substr(strip_tags($this->description), 0, 150).'...';
-    // }
 
     public function getTextCutted()
     {
