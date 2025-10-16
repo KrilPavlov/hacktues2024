@@ -38,7 +38,7 @@ class HomeProductSlider extends Model
     public function getItems()
     {
         $cacheKey = "items_{$this->id}_{$this->type}";
-        $ttl = now()->addHour();
+        $ttl = now()->addDay();
 
         return Cache::remember($cacheKey, $ttl, function () {
             switch ($this->type) {
