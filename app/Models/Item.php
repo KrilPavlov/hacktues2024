@@ -250,7 +250,7 @@ class Item extends Model
     {
         $media = $this->media()
             ->orderBy('sort')
-            ->value('image'); // Взема директно само колоната 'image' от първия ред
+            ->value('image');
 
         return $media ?: 'no-image.png';
     }
@@ -300,7 +300,8 @@ class Item extends Model
             return false;
         }
 
-        $brand = $this->brand ?? Brand::find($this->manufacturer);
+        $brand = $this->getRelationValue('brand')
+            ?? Brand::find($this->manufacturer);
 
         $user = Auth::user();
 
@@ -346,7 +347,12 @@ class Item extends Model
         $bestDiscountPercent = 0;
 
         // Brand discount
-        $brand = $this->manufacturer ? ($this->brand ?? Brand::find($this->manufacturer)) : null;
+        $brand = null;
+
+        if ($this->manufacturer) {
+            $brand = $this->getRelationValue('brand')
+                ?? Brand::find($this->manufacturer);
+        }
         if ($brand && $brand->discount) {
             $bestDiscountPercent = max($bestDiscountPercent, $brand->discount);
         }
