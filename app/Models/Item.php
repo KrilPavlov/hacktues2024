@@ -248,10 +248,11 @@ class Item extends Model
     // Helper functions
     public function getImage()
     {
-        if ($this->media->count()) {
-            return $this->media->sortBy('sort')->first()->image;
-        }
-        return 'no-image.png';
+        $media = $this->media()
+            ->orderBy('sort')
+            ->value('image'); // Взема директно само колоната 'image' от първия ред
+
+        return $media ?: 'no-image.png';
     }
 
     public function getImagePath($size = 'Medium')
