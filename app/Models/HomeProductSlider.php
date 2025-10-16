@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class HomeProductSlider extends Model
 {
@@ -36,26 +37,24 @@ class HomeProductSlider extends Model
     // Helper functions
     public function getItems()
     {
+        $cacheKey = "items_{$this->id}_{$this->type}";
+        $ttl = now()->addHour();
+
+        return Cache::remember($cacheKey, $ttl, function () {
         switch ($this->type) {
             case 'category':
-                $items = $this->getItemsByCategory();
-                break;
+                return $this->getItemsByCategory();
             case 'custom':
-                $items = $this->getItemsByProducts();
-                break;
+                return $this->getItemsByProducts();
             case 'brand':
-                $items = $this->getItemsByBrand();
-                break;
+                return $this->getItemsByBrand();
             case 'promo':
-                $items = $this->getPromoItems();
-                break;
+                return $this->getPromoItems();
             default:
-                $items = collect([]);
-                break;
+                return collect([]);
         }
-
-        return $items;
-    }
+    });
+}
 
     private function getItemsByCategory()
     {
