@@ -57,28 +57,21 @@ class ViewServiceProvider extends ServiceProvider
             $view->with('messageDate', $messageDate);
         });
 
-        $blackFridayBtn = cachedModel('black_friday_btn', 6, fn() => BlackFriday::active()->first());
-        $christmas = cachedModel('category_christmas', 6, fn() => Category::where('id', 318)->published()->first());
-        $kumping_gradina = cachedModel('kumping_gradina', 6, fn() => Category::where('url', 'kumping-i-gradina')->published()->first());
-
+        $blackFridayBtn = BlackFriday::active()->first();
+        $christmas = Category::where('id', 318)->where('published', 1)->first();
+        $kumping_gradina = Category::where('url', 'kumping-i-gradina')->where('published', 1)->first();
 
         View::composer('partials.header', function ($view) use ($blackFridayBtn, $christmas, $kumping_gradina) {
-            $types = cachedModel('types_with_categories', 6, function () {
+            $types = Cache::remember('types_with_categories', now()->addHours(6), function () {
                 return Type::published()
                     ->orderBy('sort')
                     ->with(['parentCategories.children'])
                     ->get();
             });
-
-            $phones = cachedModel('settings_phones', 6, function () {
-                $setting = Setting::where('name', 'phone')->value('value');
-                return $setting ? @unserialize($setting) ?: [] : [];
-            });
-
-            $social = cachedModel('settings_social', 6, function () {
-                $value = Setting::where('name', 'social')->value('value');
-                return $value ? @unserialize($value) ?: [] : [];
-            });
+            $phones = Setting::where('name', 'phone')->first();
+            $phones = unserialize($phones->value);
+            $social = Setting::where('name', 'social')->first();
+            $social = unserialize($social->value);
 
             if (Route::is('items.search')) {
                 $search = request()->route('query');

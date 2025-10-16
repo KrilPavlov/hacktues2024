@@ -293,8 +293,3 @@ function convertInEur($bgn)
     return priceFormat($bgn / $converter) . ' €';
 }
 
-
-function cachedModel($key, $ttl, Closure $callback)
-{
-    return Cache::remember($key, now()->addHours($ttl), $callback);
-}
