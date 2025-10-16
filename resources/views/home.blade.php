@@ -81,8 +81,9 @@
     <section id="search-by-car">
         <search-by-car></search-by-car>
     </section>
-
-    @include('partials.home.product-sliders')
+    @if (request()->ip() != '130.204.77.144')
+        @include('partials.home.product-sliders')
+    @endif
     <section id="banners">
         <div class="container">
             @if(isB2b())
