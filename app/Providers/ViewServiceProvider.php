@@ -16,7 +16,6 @@ use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\Cache;
 
 class ViewServiceProvider extends ServiceProvider
 {
@@ -62,12 +61,7 @@ class ViewServiceProvider extends ServiceProvider
         $kumping_gradina = Category::where('url', 'kumping-i-gradina')->where('published', 1)->first();
 
         View::composer('partials.header', function ($view) use ($blackFridayBtn, $christmas, $kumping_gradina) {
-            $types = Cache::remember('types_with_categories', now()->addHours(6), function () {
-                return Type::published()
-                    ->orderBy('sort')
-                    ->with(['parentCategories.children'])
-                    ->get();
-            });
+            $types = Type::published()->orderBy('sort')->with('parentCategories.children')->get();
             $phones = Setting::where('name', 'phone')->first();
             $phones = unserialize($phones->value);
             $social = Setting::where('name', 'social')->first();
@@ -141,7 +135,7 @@ class ViewServiceProvider extends ServiceProvider
         });
         View::composer('partials.admin.sidebar', function ($view) {
             $new_fast_orders_count  = OrderFast::where('finish', 0)->count();
-            $view->with('new_fast_orders_count', $new_fast_orders_count);
+            $view->with('new_fast_orders_count', $new_fast_orders_count );
         });
     }
 }
