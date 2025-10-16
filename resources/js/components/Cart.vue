@@ -113,7 +113,7 @@
                             </div>
                         </div>
                         <div class="price">
-                            <p>Цена: </p><span>{{ product.price }} лв. / {{ convertToEur(product.price) }}</span>
+                            <p>Цена: </p><span>{{ product.price.toFixed(2) }} лв. / {{ convertToEur(product.price) }}</span>
                         </div>
                     </div>
                 </div>
@@ -122,7 +122,7 @@
                 <div class="total">
                     <p>Крайно салдо:</p>
                     <div class="basket__price-wrapper">
-                        <span class="total-sum">{{ total }} лв. /</span>
+                        <span class="total-sum">{{ total.toFixed(2) }} лв. /</span>
                         <span class="total-sum">{{ convertToEur(total) }}</span>
                     </div>
                 </div>

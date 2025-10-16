@@ -346,7 +346,7 @@
                             <div class="sum">
                                 <p>Обща сума:</p>
                                 <div class="basket__price-wrapper">
-                                    <span>@{{ total }} лв. /</span> 
+                                    <span>@{{ total.toFixed(2) }} лв. /</span> 
                                     <span>@{{total_in_eur}}</span> 
                                 </div>
                             </div>
@@ -456,7 +456,7 @@
                             <div class="sum">
                                 <p>Обща сума:</p>
                                 <div class="basket__price-wrapper">
-                                    <span>@{{ total }} лв. /</span> 
+                                    <span>@{{ total.toFixed(2) }} лв. /</span> 
                                     <span>@{{total_in_eur}}</span> 
                                 </div>
                             </div>
