@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
+
 
 class Item extends Model
 {
@@ -663,19 +665,33 @@ class Item extends Model
         return $this->categories->pluck('id');
     }
 
-    public function hasFreeDelivery()
+    public function hasFreeDelivery(): bool
     {
-        if (FreeDelivery::where('type', 1)->where('product_id', $this->id)->exists()) {
-            return true;
-        }
-        $categories_ids = $this->getCategoryIds();
-        if (FreeDelivery::where('type', 2)->whereIn('product_id', $categories_ids)->exists()) {
-            return true;
-        }
-        if ($this->brand && is_object($this->brand) && FreeDelivery::where('type', 3)->where('product_id', $this->brand->id)->exists()) {
-            return true;
-        }
-        return false;
+        return Cache::remember("product:{$this->id}:free_delivery", now()->addHours(6), function () {
+            $ids = array_filter([
+                'product' => $this->id,
+                'categories' => $this->getCategoryIds(),
+                'brand' => $this->brand?->id,
+            ]);
+
+            return FreeDelivery::where(function ($query) use ($ids) {
+                $query->where(function ($q) use ($ids) {
+                    $q->where('type', 1)->where('product_id', $ids['product']);
+                });
+
+                if (!empty($ids['categories'])) {
+                    $query->orWhere(function ($q) use ($ids) {
+                        $q->where('type', 2)->whereIn('product_id', $ids['categories']);
+                    });
+                }
+
+                if (!empty($ids['brand'])) {
+                    $query->orWhere(function ($q) use ($ids) {
+                        $q->where('type', 3)->where('product_id', $ids['brand']);
+                    });
+                }
+            })->exists();
+        });
     }
 
     public function getSimilarProducts()
