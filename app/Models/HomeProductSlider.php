@@ -41,20 +41,20 @@ class HomeProductSlider extends Model
         $ttl = now()->addHour();
 
         return Cache::remember($cacheKey, $ttl, function () {
-        switch ($this->type) {
-            case 'category':
-                return $this->getItemsByCategory();
-            case 'custom':
-                return $this->getItemsByProducts();
-            case 'brand':
-                return $this->getItemsByBrand();
-            case 'promo':
-                return $this->getPromoItems();
-            default:
-                return collect([]);
-        }
-    });
-}
+            switch ($this->type) {
+                case 'category':
+                    return $this->getItemsByCategory();
+                case 'custom':
+                    return $this->getItemsByProducts();
+                case 'brand':
+                    return $this->getItemsByBrand();
+                case 'promo':
+                    return $this->getPromoItems();
+                default:
+                    return collect([]);
+            }
+        });
+    }
 
     private function getItemsByCategory()
     {
@@ -103,9 +103,9 @@ class HomeProductSlider extends Model
                         });
                 });
         })
-        ->available()
-        ->inRandomOrder()
-        ->limit($this->products_count)
-        ->get();
+            ->available()
+            ->inRandomOrder()
+            ->limit($this->products_count)
+            ->get();
     }
 }

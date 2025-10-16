@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Session;
 use Gloudemans\Shoppingcart\Facades\Cart;
+use Illuminate\Support\Facades\Cache;
 
 function isOpen()
 {
@@ -290,4 +291,10 @@ function convertInEur($bgn)
 {
     $converter = config('app.bgn_to_eur');
     return priceFormat($bgn / $converter) . ' €';
+}
+
+
+function cachedModel($key, $ttl, Closure $callback)
+{
+    return Cache::remember($key, now()->addHours($ttl), $callback);
 }
