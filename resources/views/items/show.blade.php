@@ -99,17 +99,6 @@
                                 <a href="{{ route('categories.show', $breadcrumb_category->url) }}">{{$breadcrumb_category->name}}</a>
                                 <p></p>
                             </li>
-                            @else
-                                <li>
-                                    <a href="{{ route('items.index') }}">Продукти</a>
-                                <p></p>
-                            </li>
-                            @endif
-                        @else
-                            <li>
-                                <a href="{{ route('items.index') }}">Продукти</a>
-                                <p></p>
-                            </li>
                         @endif
                         <li>{{ $item->name }}</li>
                     </ul>
