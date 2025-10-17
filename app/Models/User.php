@@ -144,9 +144,11 @@ class User extends Authenticatable
             return 0;
         }
 
-        return $this->brandDiscount()
+        $manufacturerDiscount = $this->brandDiscount()
             ->where('brands.id', $manufacturer_id)
-            ->value('pivot.discount') ?: 0;
+            ->first();
+
+        return $manufacturerDiscount?->pivot?->discount ?? 0;
     }
 
     public function isAdmin()
