@@ -678,7 +678,7 @@ class Item extends Model
             $ids = array_filter([
                 'product' => $this->id,
                 'categories' => $this->getCategoryIds(),
-                'brand' => $this->brand?->id,
+                'brand' => $this->brand ? $this->brand?->id : null,
             ]);
 
             return FreeDelivery::where(function ($query) use ($ids) {
