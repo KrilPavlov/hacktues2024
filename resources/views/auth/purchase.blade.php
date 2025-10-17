@@ -49,6 +49,7 @@
 			<strong>Дата: </strong>{{ convert(strftime("%d %B %Y" . ' в ' . "%H:%M", $order->date)) }}<br>
 			<strong>Статус: </strong><span style="color:{{ $order->statusRelation->color }};">{{ $order->statusRelation->name }}</span><hr>
 			<article>
+                @if($order->billing)
 				<div class="h4">Данни за фактуриране</div>
                 <hr>
                 @if($order->billing?->company)
@@ -69,6 +70,8 @@
                 @if($order->billing?->address)
                     <strong>Адрес: </strong>{{ $order->billing->address }}<br />
                 @endif
+                @endif
+
                 <div class="h5">Метод на плащане: </div>
                 <br>
                 @if($order->payment == 1)
@@ -130,13 +133,13 @@
                         <hr>
                     @endif
                 @else
-                    <strong>До офис на {{ $order->delivery?->type == 1 ? 'EKONT' : 'Speedy' }}: </strong><br>
+                    <strong>До офис на {{ $order->deliveryRelation?->type == 1 ? 'EKONT' : 'Speedy' }}: </strong><br>
                     {{ unserialize($order->shipping?->office)['name'] }}<br><br>
                     <hr>
                 @endif
 
                 <div class="h5">Тип на доставка: </div><br>
-                <strong>{{ $order->deliveryRelation->name }}</strong><br>
+                <strong>{{ $order->deliveryRelation?->name }}</strong><br>
                 @if(!empty($order->deliveryRelation->time))
                     Вашата поръчка трябва да пристигне до {{ $order->deliveryRelation->time }} работни дни след извършване на плащането.
                 @endif
