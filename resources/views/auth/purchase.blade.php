@@ -188,7 +188,7 @@
                 </tbody></table>
 			<span class="total">
 				<strong>Обща сума</strong>{{ $order->getProductsTotal() }} лв.<br>
-                <strong>Доставка</strong>{{ number_format($order->deliveryRelation->price, 2) }} лв.<br>
+                <strong>Доставка</strong>{{ number_format($order->deliveryRelation?->price, 2) }} лв.<br>
 				<strong>ДДС 20% (включено)</strong>{{ number_format($order->getVat(), 2) }} лв.<br>
 			</span>
 			<div class="cleall"></div>
