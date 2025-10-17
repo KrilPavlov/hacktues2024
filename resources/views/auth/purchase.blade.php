@@ -51,22 +51,22 @@
 			<article>
 				<div class="h4">Данни за фактуриране</div>
                 <hr>
-                @if($order->billing->company)
+                @if($order->billing?->company)
                     <strong>Фирма: </strong>{{ $order->billing->company }}<br />
                 @endif
-                @if($order->billing->vat)
+                @if($order->billing?->vat)
                     <strong>ЕИК: </strong>{{ $order->billing->vat }}<br /><br />
                 @endif
-                @if($order->billing->stateRelation)
+                @if($order->billing?->stateRelation)
                     <strong>Област: </strong>{{ $order->billing->stateRelation->name }}<br />
                 @endif
-                @if($order->billing->city)
+                @if($order->billing?->city)
                     <strong>Населено място: </strong>{{ $order->billing->city }}<br />
                 @endif
-                @if($order->billing->zip)
+                @if($order->billing?->zip)
                     <strong>Пощенски код: </strong>{{ $order->billing->zip }}<br />
                 @endif
-                @if($order->billing->address)
+                @if($order->billing?->address)
                     <strong>Адрес: </strong>{{ $order->billing->address }}<br />
                 @endif
                 <div class="h5">Метод на плащане: </div>
