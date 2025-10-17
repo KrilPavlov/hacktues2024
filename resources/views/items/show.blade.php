@@ -94,10 +94,17 @@
                             @php
                                 $breadcrumb_category = $item->categories()->first();
                             @endphp
+                            @if($breadcrumb_category)
                             <li>
-                                <a href="{{ route('categories.show', $breadcrumb_category) }}">{{$breadcrumb_category->name}}</a>
+                                <a href="{{ route('categories.show', $breadcrumb_category->url) }}">{{$breadcrumb_category->name}}</a>
                                 <p></p>
                             </li>
+                            @else
+                                <li>
+                                    <a href="{{ route('items.index') }}">Продукти</a>
+                                <p></p>
+                            </li>
+                            @endif
                         @else
                             <li>
                                 <a href="{{ route('items.index') }}">Продукти</a>
