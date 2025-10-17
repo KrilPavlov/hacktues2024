@@ -115,7 +115,7 @@
             </article>
 			<article>
 				<div class="h4">Данни за доставка</div>
-                @if(empty(unserialize($order->shipping->office)['name']))
+                @if(empty(unserialize($order->shipping?->office)['name']))
                     @if(!empty($order->shipping->stateRelation))
                         <strong>Област:</strong> {{ $order->shipping->stateRelation->name }} <br>
                     @endif
@@ -126,12 +126,12 @@
                         <strong>Пощенски код:</strong> {{ $order->shipping->zip }} <br><br>
                     @endif
                     @if(!empty($order->shipping->address))
-                        <strong>Адрес:</strong> {{ $order->shipping->address }} <br><br>
+                        <strong>Адрес:</strong> {{ $order->shipping?->address }} <br><br>
                         <hr>
                     @endif
                 @else
-                    <strong>До офис на {{ $order->delivery->type == 1 ? 'EKONT' : 'Speedy' }}: </strong><br>
-                    {{ unserialize($order->shipping->office)['name'] }}<br><br>
+                    <strong>До офис на {{ $order->delivery?->type == 1 ? 'EKONT' : 'Speedy' }}: </strong><br>
+                    {{ unserialize($order->shipping?->office)['name'] }}<br><br>
                     <hr>
                 @endif
 
