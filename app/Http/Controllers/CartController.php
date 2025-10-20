@@ -352,7 +352,7 @@ class CartController extends Controller
             'success' => true,
             'productsCount' => $cart->count(),
             'products' => $cart->content(),
-            'total' => $cartTotal,
+            'total' => floatval($cartTotal),
             'original_total' => priceFormat($cart->originalTotal()),
             'tax' => $vat,
             'weight' => $cart->weight(),
