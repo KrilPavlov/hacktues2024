@@ -56,7 +56,9 @@ class TBI
         if ($item) {
             $this->amount = $item->getFinalPrice();
             $this->downpayment = $downpayment;
-            $this->category_id = $item->getFirstCategory()->id;
+            if($item->getFirstCategory()){
+                $this->category_id = $item->getFirstCategory()->id;
+            }
             $this->item = $item;
         }
 

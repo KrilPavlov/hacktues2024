@@ -188,6 +188,10 @@ class ItemService
                     ->whereIn('items_types.name', $names);
             })
             ->count();
+        $show = (int) $show;
+        if ($show <= 0) {
+            $show = 1;
+        }
         $allPages = ceil($itemsOnPages / $show);
 
         return $allPages;
