@@ -122,7 +122,7 @@
                 <div class="total">
                     <p>Крайно салдо:</p>
                     <div class="basket__price-wrapper">
-                        <span class="total-sum">{{ total.toFixed(2) }} лв. /</span>
+                        <span class="total-sum">{{ total }} лв. /</span>
                         <span class="total-sum">{{ convertToEur(total) }}</span>
                     </div>
                 </div>
