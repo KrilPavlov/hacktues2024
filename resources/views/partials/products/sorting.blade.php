@@ -1,4 +1,4 @@
-<div class="filters">
+<div class="filters {{isB2b() ? 'b2b' : ''}}">
     <a id="scount" class="button d-block d-md-none">Подредба</a>
     <div id="content" class="content">
         <div class="show">
@@ -9,8 +9,8 @@
         </div>
         <div class="type">
             <strong>Покажи: </strong>
-            <a dir="0" class="types grile {{ is_null($listType) || $listType == 0 ? 'select' : '' }}">Решетка</a>
-            <a dir="1" class="types list {{ $listType == 1 ? 'select' : '' }}">Списък</a>
+            <a dir="0" class="types grile {{isB2b() ? 'b2b' : ''}} {{ is_null($listType) || $listType == 0 ? 'select' : '' }}">Решетка</a>
+            <a dir="1" class="types list {{isB2b() ? 'b2b' : ''}} {{ $listType == 1 ? 'select' : '' }}">Списък</a>
         </div>
         <div class="order">
             <strong>Подреди по: </strong>
