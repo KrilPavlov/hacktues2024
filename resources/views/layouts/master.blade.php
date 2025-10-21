@@ -176,11 +176,11 @@
 
     <link rel="preload" as="style" onload="this.rel='stylesheet'"  href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.8511') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.8513') }}">
     <!-- Footer css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.8511') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.8513') }}">
     <!-- Custom css  -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.8511') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.8513') }}">
 
     @stack('head_styles')
 

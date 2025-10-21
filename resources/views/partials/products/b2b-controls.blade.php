@@ -94,7 +94,7 @@
             Моля, отстранете възникналите грешки! Изберете разновидност.
         </template>
     </span>
-    <div class="action">
+    <div class="action {{isB2b() ? 'b2b' : ''}}">
         @if($item->canOrder())
             <p>К-во</p>
             <div class="input-cont">

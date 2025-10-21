@@ -763,6 +763,11 @@ div.filters .type {
     padding: 10px;
     margin: 0;
 }
+div.filters.b2b {
+    .types.grile.b2b.select,.types.list.b2b.select{
+        filter: invert(56%) sepia(74%) saturate(3509%) hue-rotate(359deg) brightness(101%) contrast(99%)
+    }
+}
 
 div.filters .type a {
     width: 22px;

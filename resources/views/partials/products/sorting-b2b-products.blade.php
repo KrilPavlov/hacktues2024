@@ -20,8 +20,8 @@
         </div>
         <div class="type">
             <strong>Покажи: </strong>
-            <a dir="0" class="types grile {{ is_null($listType) || $listType == 0 ? 'select' : '' }}">Решетка</a>
-            <a dir="1" class="types list {{ $listType == 1 ? 'select' : '' }}">Списък</a>
+            <a dir="0" class="types grile {{isB2b() ? 'b2b' : ''}} {{ is_null($listType) || $listType == 0 ? 'select' : '' }}">Решетка</a>
+            <a dir="1" class="types list {{isB2b() ? 'b2b' : ''}} {{ $listType == 1 ? 'select' : '' }}">Списък</a>
         </div>
     </div>
     <div class="cleall"></div>
