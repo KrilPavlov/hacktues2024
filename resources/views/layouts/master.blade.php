@@ -475,12 +475,12 @@
 
     <!-- Custom JS -->
     @stack('pre_scripts')
-    <script src="{{ asset('js/globals.js?v=5.0005') }}"></script>
+    <script src="{{ asset('js/globals.js?v=5.0006') }}"></script>
 
     @stack('scripts')
 
     <!-- Main vue -->
-    <script src="{{ asset('js/app.js?v=5.0005') }}"></script>
+    <script src="{{ asset('js/app.js?v=5.0006') }}"></script>
     @stack('vue-scripts')
 
     @if(!app()->isLocal())
