@@ -669,7 +669,7 @@ if (document.getElementById("checkout-form")) {
                 tbiBox.style.display = "block";
             },
             calculateDelivery: function () {
-                if (delivery_method_object) {
+                if (this.delivery_method_object) {
                     if (this.is_delivery_econt_to_office) {
                         this.calculateEcontOfficeDelivery();
                     } else if (this.is_delivery_speedy_to_office) {
