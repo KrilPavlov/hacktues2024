@@ -80,7 +80,9 @@ class CartController extends Controller
             if (isB2b()) {
                 $price = $item->getFinalPriceB2b() + $typesSum;
             } else {
-                $price = $item->getFinalPrice() + $typesSum;
+                $final_price = $item->getFinalPrice();
+                $quantity_discount = $item->getQuantityDiscount($quantity, $final_price);
+                $price = ($final_price - $quantity_discount) + $typesSum;
             }
             $price = priceFormat($price);
 

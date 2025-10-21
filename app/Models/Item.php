@@ -401,6 +401,24 @@ class Item extends Model
 
         return round(100 - (($this->promo / $this->price) * 100));
     }
+    public function getQuantityDiscount($qty = 0, $final_price = 0)
+    {
+        if (!$qty || !$final_price) {
+            return 0;
+        }
+        $discounts = $this->quantityDiscount;
+        if ($discounts) {
+            foreach ($discounts as $discount) {
+                if ($discount->value && $qty >= $discount->from && $qty <= $discount->to) {
+                    if ($discount->is_percent) {
+                        return $final_price * ($discount->value / 100);
+                    }
+                    return $discount->value;
+                }
+            }
+        }
+        return 0;
+    }
 
     private function getProductPromoPrice()
     {
