@@ -497,7 +497,10 @@
                 Sentry.lazyLoadIntegration("feedbackIntegration")
                     .then((feedbackIntegration) => {
                         Sentry.addIntegration(feedbackIntegration({
-                            // User Feedback configuration options
+                            triggerLabel: "Share Your Thoughts",
+                            formTitle: "Share Your Thoughts",
+                            messagePlaceholder: "We’d love to hear what you think!",
+                            submitButtonLabel: "Send",
                         }));
                     })
                     .catch(() => {
