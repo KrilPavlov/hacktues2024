@@ -666,6 +666,7 @@ textarea.error {
 .bx-viewport {
     -webkit-transform: translatez(0);
     transform: translatez(0);
+    touch-action: pan-y;
 }
 
 input {
