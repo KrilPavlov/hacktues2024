@@ -376,10 +376,10 @@ class Item extends Model
         $promoPrice = removePercent($price, $bestDiscountPercent);
 
         // Ако имаме product-specific промо, може да е още по-ниска
-        if (filled($this->promo) && $this->promo < $promoPrice) {
-            $promoPrice = $this->promo;
-            $bestDiscountPercent = round(100 - (($this->promo / $price) * 100));
-        }
+        // if (filled($this->promo) && $this->promo < $promoPrice) {
+        //     $promoPrice = $this->promo;
+        //     $bestDiscountPercent = round(100 - (($this->promo / $price) * 100));
+        // }
 
         return [
             'price' => $promoPrice,
@@ -432,7 +432,7 @@ class Item extends Model
 
     public function getFinalPrice()
     {
-        if ($this->hasProductPromo() && $this->getPromoPercent() == $this->getProductPromoPercent()) {
+        if ($this->hasProductPromo() && ($this->getPromoPercent() == $this->getProductPromoPercent())) {
             return $this->promo;
         }
         return removePercent($this->price, $this->getPromoPercent());
