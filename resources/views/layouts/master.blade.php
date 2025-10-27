@@ -176,11 +176,11 @@
 
     <link rel="preload" as="style" onload="this.rel='stylesheet'"  href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.8513') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.8514') }}">
     <!-- Footer css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.8513') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.8514') }}">
     <!-- Custom css  -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.8513') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.8514') }}">
 
     @stack('head_styles')
 
@@ -497,7 +497,10 @@
                 Sentry.lazyLoadIntegration("feedbackIntegration")
                     .then((feedbackIntegration) => {
                         Sentry.addIntegration(feedbackIntegration({
-                            // User Feedback configuration options
+                            triggerLabel: "Share Your Thoughts",
+                            formTitle: "Share Your Thoughts",
+                            messagePlaceholder: "We’d love to hear what you think!",
+                            submitButtonLabel: "Send",
                         }));
                     })
                     .catch(() => {
