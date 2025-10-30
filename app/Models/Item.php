@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Scopes\ItemSortScope;
 use App\Scopes\ItemStatusScope;
+use Barryvdh\Debugbar\Facades\Debugbar;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
@@ -874,6 +875,7 @@ class Item extends Model
         if (isB2b()) {
             // Warehouse 1 - dimitrovgrad, Warehouse 9 - sofiq
             // TODO remove Auth dependency
+            Debugbar::info(Auth::user()->operatorRelation->warehouse);
             if (Auth::user()->operatorRelation) {
                 if (Auth::user()->operatorRelation->warehouse == 1) {
                     if ($this->warehouse_1_status == 1) {
@@ -893,6 +895,7 @@ class Item extends Model
             /*if ($this->station == 1) {
                 return false;
             }*/
+            Debugbar::info($this->getWarehouseQty(Auth::user()->getWarehouse()));
 
             return $this->getWarehouseQty(Auth::user()->getWarehouse()) > 0;
         }

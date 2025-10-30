@@ -30,7 +30,7 @@
                                 <div class="form-group row mb-3">
                                     <div class="col-lg-6">
                                         <label class="col-form-label col-lg-10 col-sm-12">Тип на отстъпката*:</label>
-                                        <select class="form-control selectpicker" name="is_percent" require>
+                                        <select class="form-control selectpicker" name="old_items[{{$discount->id}}][is_percent]" require>
                                             <option value="0" @if (!$discount->is_percent) selected @endif>лв.
                                             </option>
                                             <option value="1" @if ($discount->is_percent) selected @endif>%
@@ -39,7 +39,7 @@
                                     </div>
                                     <div class="col-lg-6">
                                         <label class="col-form-label col-lg-10 col-sm-12">Стойност*:</label>
-                                        <input type="number" step="0.01" name="value" class="form-control"
+                                        <input type="number" step="0.01" name="old_items[{{$discount->id}}][value]" class="form-control"
                                             value="{{ $discount->value }}" require>
                                     </div>
                                 </div>
@@ -47,12 +47,12 @@
                                 <div class="form-group row">
                                     <div class="col-md-3">
                                         <label class="form-label">От (бр.)</label>
-                                        <input type="number" name="from" class="form-control mb-2 mb-md-0"
+                                        <input type="number" name="old_items[{{$discount->id}}][from]" class="form-control mb-2 mb-md-0"
                                             value="{{ $discount->from }}" />
                                     </div>
                                     <div class="col-md-3">
                                         <label class="form-label">До (бр.)</label>
-                                        <input type="number" name="to" class="form-control mb-2 mb-md-0"
+                                        <input type="number" name="old_items[{{$discount->id}}][to]" class="form-control mb-2 mb-md-0"
                                             value="{{ $discount->to }}" />
                                     </div>
                                     <div class="col-md-4">

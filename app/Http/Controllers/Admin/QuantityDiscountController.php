@@ -67,6 +67,22 @@ class QuantityDiscountController extends Controller
         if ($deleteDiscounts) {
             QuantityDiscount::whereIn('id', $deleteDiscounts)->delete();
         }
+        if ($request->old_items) {
+            foreach ($request->old_items as $key => $discount) {
+                if ($discount['value'] && $discount['from'] && $discount['to']) {
+                    QuantityDiscount::updateOrCreate(
+                        ['id' => $key,],
+                        [
+                            'item_id' => $item->id,
+                            'is_percent' => $discount['is_percent'],
+                            'value' => $discount['value'],
+                            'from' => $discount['from'],
+                            'to' => $discount['to']
+                        ]
+                    );
+                }
+            }
+        }
         if ($request->items) {
             foreach ($request->items as $discount) {
                 if ($discount['value'] && $discount['from'] && $discount['to']) {

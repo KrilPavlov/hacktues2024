@@ -52,7 +52,7 @@ class SyncGensoft extends Command
             $products = $gensoft->getProductsByCodes($productIds);
         } else {
             // In format - 2020-10-18T22:00:00.000
-            $dateTime = now()->subHours(4);
+            $dateTime = now()->subHours(2);
             $lastSyncDT = $dateTime->format('Y-m-d') . 'T' . $dateTime->format('H:i:s.000');
 
             $products = $gensoft->getProducts($lastSyncDT);
@@ -63,21 +63,19 @@ class SyncGensoft extends Command
             foreach ($products as $genSoftProduct) {
                 $productsWithCode = Item::withoutGlobalScopes()->where('sync_gensoft', 1)->where('code', $genSoftProduct['Code'])->get();
 
-                if ($productsWithCode) {
+                if ($productsWithCode->isNotEmpty()) {
                     foreach ($productsWithCode as $product) {
                         if (empty($genSoftProduct['WholeSalePrice']['Amount'])) {
                             $product->value = null;
                         } else {
                             $product->value = ($genSoftProduct['WholeSalePrice']['Amount'] / 0.65);
                         }
-
                         $quantity = 0;
                         $warehouse = [];
                         foreach ($genSoftProduct['WarehouseInformation'] as $warehouseInfo) {
                             $quantity += $warehouseInfo['Quantity'];
                             $warehouse[$warehouseInfo['Name']] = $warehouseInfo['Quantity'];
                         }
-
                         $product->qty = $quantity;
                         $product->warehouse = serialize($warehouse);
                         $product->save();
@@ -86,7 +84,7 @@ class SyncGensoft extends Command
                 }
             }
         }
-
+        $this->info('Синхронизирането завърши.');
         return 1;
     }
 }
