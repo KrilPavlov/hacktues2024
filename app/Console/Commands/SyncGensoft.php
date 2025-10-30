@@ -77,6 +77,7 @@ class SyncGensoft extends Command
                             $warehouse[$warehouseInfo['Name']] = $warehouseInfo['Quantity'];
                         }
                         $product->qty = $quantity;
+                        $product->gensoft_synchronized_at = now();
                         $product->warehouse = serialize($warehouse);
                         $product->save();
                         $this->info('Product updated: ' . $product->code);
