@@ -32,6 +32,7 @@ class RegisterController extends Controller
         $regRequest->company = $request->company;
         $regRequest->vat = $request->vat;
         $regRequest->date = time();
+        $regRequest->city = $request->city;
         $regRequest->save();
 
         // send mail to admin
