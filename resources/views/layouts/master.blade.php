@@ -490,11 +490,13 @@
                 Sentry.init({
                     environment: '{{ app()->environment() }}',
                     sampleRate: 0,
-                    tracesSampleRate: 0
+                    tracesSampleRate: 0,
+                    replaysSessionSampleRate: 0.1,
+                    replaysOnErrorSampleRate: 0.1
                 });
 
                 // Only if you want user feedback
-                Sentry.lazyLoadIntegration("feedbackIntegration")
+                /*Sentry.lazyLoadIntegration("feedbackIntegration")
                     .then((feedbackIntegration) => {
                         Sentry.addIntegration(feedbackIntegration({
                             triggerLabel: "Share Your Thoughts",
@@ -506,7 +508,7 @@
                     .catch(() => {
                         // this can happen if e.g. a network error occurs,
                         // in this case User Feedback will not be enabled
-                    });
+                    });*/
             };
         </script>
     @endif
