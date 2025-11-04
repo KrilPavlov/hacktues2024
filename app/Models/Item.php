@@ -602,7 +602,9 @@ class Item extends Model
     protected function getB2bStatusData(): array
     {
         $user = Auth::user();
-
+        if(!$this->canOrder()){
+            return ['class' => 'exhausted', 'label' => 'Изчерпан'];
+        }
         // Проверка по склад
         if ($user?->operatorRelation) {
             $warehouse = $user->operatorRelation->warehouse;
