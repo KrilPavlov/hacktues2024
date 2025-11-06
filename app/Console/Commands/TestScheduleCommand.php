@@ -13,7 +13,7 @@ class TestScheduleCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'command:name';
+    protected $signature = 'test:schedule';
 
     /**
      * The console command description.
