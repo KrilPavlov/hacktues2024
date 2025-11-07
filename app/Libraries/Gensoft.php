@@ -107,7 +107,7 @@ class Gensoft
                 "PostCode" => $order->getZipInvoice(),
                 "Bulstat" => $order->getCompanyVat(),
                 "MOL" => $name,
-                "VATNumber" => $order->getCompanyVat()
+                // "VATNumber" => $order->getCompanyVat()
             ],
             'OrderItems' => $order->getItemsForGensoft()
         ];

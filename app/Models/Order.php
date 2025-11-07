@@ -121,9 +121,9 @@ class Order extends Model
         $total = $this->itemsRelation->sum(function ($orderItem) {
             return $orderItem->getTotalPrice();
         });
-        return $currency == 'BGN' 
-        ? number_format($total, 2, '.', '') 
-        : convertInEur($total);
+        return $currency == 'BGN'
+            ? number_format($total, 2, '.', '')
+            : convertInEur($total);
     }
 
     public function getWaybillAmount()
@@ -156,7 +156,7 @@ class Order extends Model
             $price = $amount;
         }
 
-        if($quantity_discount){
+        if ($quantity_discount) {
             $price -= $quantity_discount;
             $this->discount = serialize([
                 'text' => 'Количествена отстъпка',
@@ -164,7 +164,7 @@ class Order extends Model
             ]);
         }
         $promo_code = $this->getPromoCodeValue();
-        if($promo_code){
+        if ($promo_code) {
             $this->discount = serialize([
                 'text' => 'Използван промокод -' . $this->code,
                 'value' => $promo_code
@@ -172,7 +172,7 @@ class Order extends Model
             $price -= $promo_code;
         }
         $admin_discount = $this->getAdminDiscount();
-        if($admin_discount){
+        if ($admin_discount) {
             $this->discount = serialize([
                 'text' => 'Отстъпка от админ',
                 'value' => $admin_discount
@@ -601,7 +601,12 @@ class Order extends Model
 
     public function getCompanyVat()
     {
-        return ($this->billing && $this->billing->vat) ? $this->billing->vat : null;
+        if (! $this->billing || ! $this->billing->vat) {
+            return null;
+        }
+
+        // Взимаме само цифрите от vat (премахваме всичко, което не е число)
+        return preg_replace('/\D+/', '', $this->billing->vat);
     }
 
     public function getItemsForGensoft()
@@ -676,7 +681,7 @@ class Order extends Model
                         'description' => ($track['destinationType'] == 'client') ? 'Доставена' : $track['destinationDetails']
                     ];
                 });
-            } elseif(isset($tracking['error'])) {
+            } elseif (isset($tracking['error'])) {
                 $tracking['error'] = $tracking['error']['message'];
             }
         }
@@ -740,7 +745,4 @@ class Order extends Model
     {
         return $this->isLocked() && $this->lockHolder->id !== auth()->user()->id;
     }
-
-
-
 }
