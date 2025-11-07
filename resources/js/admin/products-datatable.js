@@ -1,14 +1,14 @@
 $(document).ready(function () {
-    $("#search").val(localStorage.getItem("admin_products_search"));
-    $("#category").val(localStorage.getItem("admin_products_category"));
-    $("#category").trigger("change");
-    $("#published").val(localStorage.getItem("admin_products_published"));
-    $("#manufacturer").val(localStorage.getItem("admin_products_manufacturer"));
-    $("#manufacturer").trigger("change");
-    $("#visibility").val(localStorage.getItem("admin_products_visibility"));
-    $("#visibility").trigger("change");
-    $("#weight").val(localStorage.getItem("admin_products_weight"));
-    $("#weight").trigger("change");
+    // $("#search").val(localStorage.getItem("admin_products_search"));
+    // $("#category").val(localStorage.getItem("admin_products_category"));
+    // $("#category").trigger("change");
+    // $("#published").val(localStorage.getItem("admin_products_published"));
+    // $("#manufacturer").val(localStorage.getItem("admin_products_manufacturer"));
+    // $("#manufacturer").trigger("change");
+    // $("#visibility").val(localStorage.getItem("admin_products_visibility"));
+    // $("#visibility").trigger("change");
+    // $("#weight").val(localStorage.getItem("admin_products_weight"));
+    // $("#weight").trigger("change");
     var outOfStockState =
         localStorage.getItem("admin_products_out_of_stock") === "true";
     $("#out_of_stock").prop("checked", outOfStockState).trigger("change");
@@ -22,13 +22,13 @@ $(document).ready(function () {
         var weight = $("#weight").val();
         var wrongUrl = $("#wrongUrl").val();
         var outOfStock = $("#out_of_stock").is(":checked") ? "true" : "false";
-        localStorage.setItem("admin_products_search", search);
-        localStorage.setItem("admin_products_category", category);
-        localStorage.setItem("admin_products_published", published);
-        localStorage.setItem("admin_products_manufacturer", manufacturer);
-        localStorage.setItem("admin_products_visibility", visibility);
-        localStorage.setItem("admin_products_weight", weight);
-        localStorage.setItem("admin_products_out_of_stock", outOfStock);
+        // localStorage.setItem("admin_products_search", search);
+        // localStorage.setItem("admin_products_category", category);
+        // localStorage.setItem("admin_products_published", published);
+        // localStorage.setItem("admin_products_manufacturer", manufacturer);
+        // localStorage.setItem("admin_products_visibility", visibility);
+        // localStorage.setItem("admin_products_weight", weight);
+        // localStorage.setItem("admin_products_out_of_stock", outOfStock);
         return $("#products_datatable").DataTable({
             processing: true,
             serverSide: true,
