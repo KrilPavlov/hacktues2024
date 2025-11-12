@@ -9,9 +9,7 @@ $(document).ready(function () {
     // $("#visibility").trigger("change");
     // $("#weight").val(localStorage.getItem("admin_products_weight"));
     // $("#weight").trigger("change");
-    var outOfStockState =
-        localStorage.getItem("admin_products_out_of_stock") === "true";
-    $("#out_of_stock").prop("checked", outOfStockState).trigger("change");
+
     function fill_datatable() {
         var route = $("#products_datatable").data("load-route");
         var search = $("#search").val();
@@ -22,6 +20,7 @@ $(document).ready(function () {
         var weight = $("#weight").val();
         var wrongUrl = $("#wrongUrl").val();
         var outOfStock = $("#out_of_stock").is(":checked") ? "true" : "false";
+        var blackFriday = $("#blackFriday").is(":checked") ? "true" : "false";
         // localStorage.setItem("admin_products_search", search);
         // localStorage.setItem("admin_products_category", category);
         // localStorage.setItem("admin_products_published", published);
@@ -48,6 +47,7 @@ $(document).ready(function () {
                     visibility: visibility,
                     weight: weight,
                     outofstock: outOfStock,
+                    blackFriday: blackFriday,
                     wrongUrl: wrongUrl,
                 },
                 beforeSend: function () {
@@ -160,6 +160,7 @@ $(document).ready(function () {
         $("#visibility").val("all").trigger("change");
         $("#weight").val("all").trigger("change");
         $("#out_of_stock").prop("checked", false).trigger("change");
+        $("#blackFriday").prop("checked", false).trigger("change");
         datatable = fill_datatable();
     }
     $("#remove_filters").on("click", function (e) {
@@ -413,6 +414,7 @@ $(document).ready(function () {
     const removeFiltersButton = document.getElementById("remove_filters");
     const wrongUrl = document.getElementById("wrongUrl");
 
+
     searchInput.addEventListener("input", toggleRemoveFiltersButton);
     categorySelect.addEventListener("change", toggleRemoveFiltersButton);
     manufacturerSelect.addEventListener("change", toggleRemoveFiltersButton);
@@ -430,8 +432,9 @@ $(document).ready(function () {
             visibilitySelect.value !== "all" ||
             weightSelect.value !== "all" ||
             wrongUrl.value == 'true' ||
-            document.getElementById("out_of_stock").checked;
-        removeFiltersButton.style.display = anyFilterApplied
+            document.getElementById("out_of_stock").checked || 
+            document.getElementById("blackFriday").checked;
+            removeFiltersButton.style.display = anyFilterApplied
             ? "inline-block"
             : "none";
     }
