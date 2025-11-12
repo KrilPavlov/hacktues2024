@@ -217,5 +217,5 @@
 
 @push('scripts')
 <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
-<script src="{{ asset('assets/js/weband/datatables/products-datatable.js') }}"></script>
+<script src="{{ asset('assets/js/weband/datatables/products-datatable.js') }}?v={{ filemtime(public_path('assets/js/weband/datatables/products-datatable.js')) }}"></script>
 @endpush
