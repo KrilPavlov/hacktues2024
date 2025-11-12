@@ -129,6 +129,7 @@ class LinsonmotoImportJob implements ShouldQueue
             $maxauto_item = Item::where('linsonmoto_id', $item->linsonmoto_id)->first();
             if ($maxauto_item) {
                 $maxauto_item->quantity = 10;
+                $maxauto_item->synced_at = now();
                 $maxauto_item->save();
             } else {
                 $maxauto_item = $this->createItem($item, $brand);
@@ -160,6 +161,7 @@ class LinsonmotoImportJob implements ShouldQueue
             $item->published = true;
             $item->linsonmoto_id = $data->linsonmoto_id;
             $item->delivery = 1;
+            $item->synced_at = now();
             $item->save();
 
             $this->setSeo($item);

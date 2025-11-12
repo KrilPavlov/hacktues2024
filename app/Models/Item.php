@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Scopes\ItemSortScope;
 use App\Scopes\ItemStatusScope;
 use Barryvdh\Debugbar\Facades\Debugbar;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
@@ -602,7 +603,7 @@ class Item extends Model
     protected function getB2bStatusData(): array
     {
         $user = Auth::user();
-        if(!$this->canOrder()){
+        if (!$this->canOrder()) {
             return ['class' => 'exhausted', 'label' => 'Изчерпан'];
         }
         // Проверка по склад
@@ -1171,5 +1172,12 @@ class Item extends Model
             $warehouse_quantity = $db_warehouses[$warehouses[$warehouse_number]];
         }
         return $warehouse_quantity;
+    }
+
+    public function getSyncedAt()
+    {
+        if ($this->synced_at) {
+            return \Carbon\Carbon::parse($this->synced_at)->format('d.m.Y H:i');
+        }
     }
 }
