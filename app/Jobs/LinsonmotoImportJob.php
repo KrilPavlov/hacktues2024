@@ -207,20 +207,21 @@ class LinsonmotoImportJob implements ShouldQueue
                 if (strtolower($option['stock']) === 'in stock') {
                     $exist_option = ItemType::where('name', $option['name'])
                         ->where('item', $item->id)
-                        ->where('class', 3)->first();
+                        ->where('class', 2)->first();
                     if (!$exist_option) {
                         $exist_option = new ItemType;
                         $exist_option->item = $item->id;
-                        $exist_option->class = 3;
+                        $exist_option->class = 2;
                         $exist_option->price = 0;
                         $exist_option->quantity = 10;
                         $exist_option->name = $option['name'];
                         $exist_option->value = 'Конфигурация';
                         $exist_option->type_id = 0;
                         $exist_option->save();
-                    } else {
-                        $exist_option->quantity = 10;
                     }
+                    $exist_option->quantity = 10;
+                    $exist_option->class = 2;
+                    $exist_option->save();
                 }
             }
         }
