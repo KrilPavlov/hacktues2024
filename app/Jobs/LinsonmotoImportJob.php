@@ -32,15 +32,14 @@ class LinsonmotoImportJob implements ShouldQueue
      * @return void
      */
 
-    public $tries   = 5;      // or set via --tries on the worker
-    public $backoff = 60;     // seconds between retries (single int or [60,120,300])
-    public $timeout = 3600;   // seconds; make this comfortably > worst-case handle() time
+    public int $tries = 3;
+    public int $timeout = 3600;
+    public string $queue = 'linsonmoto';
 
 
-    public function __construct()
-    {
-        //
-    }
+    public function __construct(
+        public int $chunkSize = 300
+    ) {}
 
     /**
      * Execute the job.
@@ -48,31 +47,9 @@ class LinsonmotoImportJob implements ShouldQueue
      * @return void
      */
     public function handle()
+
     {
-        // Store the xml file
-        $email = 'contact@maxauto24.com';
-        $pass = 'YKW-m8M-pzE-KZ9';
-
-        if (!$email || !$pass) {
-            $this->error('Липсва конфигурация за email или парола.');
-            return Command::FAILURE;
-        }
-
-        //Set default values 
-        Item::where('linsonmoto_id', '!=', null)->update(['quantity' => 0]);
-        LinsonmotoProduct::query()->delete();
-
-        $response = Http::asForm()->post('https://linsonmoto.bg/partners/download.php', [
-            'email' => $email,
-            'pass' => $pass,
-        ]);
-
-        if (!$response->ok()) {
-            $this->error("HTTP грешка: " . $response->status());
-            return Command::FAILURE;
-        }
-        $saved = Storage::put('linson/products.xml', $response->body());
-
+        DownloadFeedJob::dispatchSync();
 
         // Get the items form the file
         $xmlContent = Storage::get('linson/products.xml');

@@ -3,6 +3,7 @@
 namespace App\Console\Commands\Import;
 
 use App\Jobs\LinsonmotoImportJob;
+use App\Jobs\LinsonmotoImportOrchestrator;
 use App\Models\Brand;
 use App\Models\Item;
 use App\Models\ItemMedia;
@@ -24,7 +25,7 @@ class LinsonmotoImport extends Command
      *
      * @var string
      */
-    protected $signature = 'import:linsonmoto';
+    protected $signature = 'import:linsonmoto {--chunk=300}';
 
     /**
      * The console command description.
@@ -50,7 +51,14 @@ class LinsonmotoImport extends Command
      */
     public function handle()
     {
-        dispatch(new LinsonmotoImportJob());
-        $this->info('Linsonmoto import job dispatched.');
+        Item::whereNotNull('linsonmoto_id')->update(['quantity' => 0]);
+
+        $chunk = (int) $this->option('chunk') ?: 300;
+
+        dispatch(new LinsonmotoImportOrchestrator($chunk));
+
+        $this->info("Старт на импорта. Chunk size = {$chunk}.");
+
+        return self::SUCCESS;
     }
 }
