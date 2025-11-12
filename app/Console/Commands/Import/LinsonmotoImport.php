@@ -25,7 +25,7 @@ class LinsonmotoImport extends Command
      *
      * @var string
      */
-    protected $signature = 'import:linsonmoto {--chunk=300}';
+    protected $signature = 'import:linsonmoto {--chunk=100}';
 
     /**
      * The console command description.

@@ -22,9 +22,10 @@ class StageProductsJob implements ShouldQueue
      */
     public int $tries = 3;
     public int $timeout = 900;
-    public function __construct()
+    public function __construct(public int $bufferSize = 200)
     {
         $this->queue = 'linsonmoto';
+        $this->bufferSize = max(50, $this->bufferSize);
     }
 
     /**
@@ -67,7 +68,7 @@ class StageProductsJob implements ShouldQueue
                 'updated_at'    => $now,
             ];
 
-            if (count($buffer) >= 1000) {
+            if (count($buffer) >= $this->bufferSize) {
                 $this->upsertBuffer($buffer);
                 $buffer = [];
             }
