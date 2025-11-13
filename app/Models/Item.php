@@ -297,7 +297,6 @@ class Item extends Model
 
     public function hasManufacturerPromo(): bool
     {
-        // Ако няма производител → няма как да има промо
         if (!$this->manufacturer) {
             return false;
         }
@@ -307,11 +306,15 @@ class Item extends Model
 
         $user = Auth::user();
 
-        return match (true) {
-            $brand && $brand->discount > 0 => true,
-            $user && !$user->isAdmin() && $user->hasDiscountToSpecificManufacturer($this->manufacturer) > 0 => true,
-            default => false,
-        };
+        if ($brand && $brand->discount > 0) {
+            return true;
+        }
+
+        if ($user && !$user->isAdmin() && $user->hasDiscountToSpecificManufacturer($this->manufacturer) > 0) {
+            return true;
+        }
+
+        return false;
     }
     public function hasProductPromo()
     {
