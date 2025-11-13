@@ -341,7 +341,7 @@
                 position: absolute;
                 inset: 0px 15px auto auto;
                 z-index: 1;
-                background: url({{ asset('images/black-friday-badge.webp') }});
+                background: url({{ asset('icons/black-friday-badge.webp') }});
                 background-size: contain;
                 background-repeat: no-repeat;
                 background-position: center;
