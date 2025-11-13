@@ -36,20 +36,39 @@ class StageProductsJob implements ShouldQueue
     public function handle()
     {
         LinsonmotoProduct::query()->delete();
-        $xml = Storage::get('linson/products.xml');
-        if (!$xml) {
+        if (!Storage::exists('linson/products.xml')) {
             throw new \RuntimeException('Липсва linson/products.xml');
         }
 
-        $sx = simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOCDATA);
-        if (!$sx) {
-            throw new \RuntimeException('Невалиден XML');
+        $path = Storage::path('linson/products.xml');
+        $reader = new \XMLReader();
+        if (!$reader->open($path, null, LIBXML_NOCDATA | LIBXML_NONET)) {
+            throw new \RuntimeException('Неуспешно отваряне на XML-а.');
         }
 
         $now = now();
         $buffer = [];
-        foreach ($sx->children() as $item) {
+
+        while ($reader->read()) {
+            if ($reader->nodeType !== \XMLReader::ELEMENT || $reader->depth !== 1) {
+                continue;
+            }
+
+            $nodeName = $reader->name;
+            $outerXml = $reader->readOuterXml();
+            if (!$outerXml) {
+                $reader->next();
+                continue;
+            }
+
+            $item = simplexml_load_string($outerXml, 'SimpleXMLElement', LIBXML_NOCDATA);
+            if (!$item) {
+                $reader->next($nodeName);
+                continue;
+            }
+
             if (!$this->isOk($item)) {
+                $reader->next($nodeName);
                 continue;
             }
 
@@ -72,7 +91,11 @@ class StageProductsJob implements ShouldQueue
                 $this->upsertBuffer($buffer);
                 $buffer = [];
             }
+
+            $reader->next($nodeName);
         }
+
+        $reader->close();
 
         if ($buffer) {
             $this->upsertBuffer($buffer);
