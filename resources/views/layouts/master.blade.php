@@ -339,21 +339,22 @@
             &::before{
                 content: "";
                 position: absolute;
-                inset: 205px auto auto 5px;
+                inset: 0px 15px auto auto;
                 z-index: 1;
-                background: url({{ asset('images/black-friday-badge.svg') }});
+                background: url({{ asset('images/black-friday-badge.webp') }});
                 background-size: contain;
                 background-repeat: no-repeat;
                 background-position: center;
                 display: block;
-                width: 50px;
-                min-width: 50px;
+                width: 85px;
+                min-width: 85px;
                 aspect-ratio: 1;
+                transform: rotate(-5deg);
             }
         }
         .lside.black-friday-offer::before {
-            inset: 20px auto 20px auto;
-            right: 20px;
+            inset: 0px 10px auto auto;
+            width: 125px;
         }
     </style>
 {{--    END: Black friday styles--}}
