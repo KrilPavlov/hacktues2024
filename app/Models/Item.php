@@ -1183,4 +1183,14 @@ class Item extends Model
             return \Carbon\Carbon::parse($this->synced_at)->format('d.m.Y H:i');
         }
     }
+
+    public function hasBlackFridayBadge()
+    {
+        if(!isB2b()){
+            if(BlackFriday::active()->exists() && $this->is_in_black_friday){
+                return true;
+            }
+        }
+        return false;
+    }
 }
