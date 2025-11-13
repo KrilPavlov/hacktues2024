@@ -18,10 +18,18 @@
         <section>
             <div class="row">
                 <div class="col-12 black-friday--hero">
-                    <img class="black-friday--hero__img" src="{{ asset('/assets/media/black-friday/black-friday-hero.png') }}"
-                        alt="Black Friday Hero Image">
-                    <div class="black-friday--hero__tape d-md-block d-none"></div>
-                    <div class="black-friday--hero__tape d-md-block d-none"></div>
+                    <picture>
+                        <source
+                            media="(max-width: 768px)"
+                            srcset="{{ asset('/assets/media/black-friday/black-friday-maxauto-mobile.webp') }}"
+                        >
+                        <img
+                            class="black-friday--hero__img"
+                            fetchpriority="high"
+                            src="{{ asset('/assets/media/black-friday/black-friday-maxauto-desktop.webp') }}"
+                            alt="Black Friday Hero Image"
+                        >
+                    </picture>
                     <h1>Black Friday</h1>
                     <p>Разгледайте нашите актуални предложения в седмичната ни кампанията “Black Friday”. Възползвайте се от възможността да вземете желаните продукти за освежаване на вашият автомобил на по-ниска цена и с доказано качество от нас.
                         Промоционалната кампания ще се проведе в периода {{ $blackFriday->getFormattedDateRange() }}</p>
