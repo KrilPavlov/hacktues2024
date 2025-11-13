@@ -46,7 +46,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('sync:emag')->hourly();
         $schedule->job(new ReleaseStaleLockedOrders())->everyFiveMinutes();
         $schedule->command('import:linsonmoto')->dailyAt('06:00');
-        $schedule->command('php artisan queue:work --queue=linsonmoto --tries=5 --timeout=120')->dailyAt('06:30');
+        $schedule->command('php artisan queue:work --queue=linsonmoto --tries=5 --timeout=120 --stop-when-empty')->dailyAt('06:30');
     }
 
     /**
