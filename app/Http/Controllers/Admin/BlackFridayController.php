@@ -17,8 +17,13 @@ class BlackFridayController extends Controller
 
         //This is made because of order
         $ids = BlackFridayCategory::orderBy('order')->get()->pluck('category_id')->toArray();
-        $categories = Category::published()->orderByRaw(\DB::raw('FIELD(id, ' . implode(',', $ids) . ')'))->get();
+        $query = Category::published();
 
+        if (!empty($ids)) {
+            $query->orderByRaw('FIELD(id, ' . implode(',', $ids) . ')');
+        }
+
+        $categories = $query->get();
         return view('admin.black-friday', compact('blackFriday', 'categories', 'blackFridayCategories'));
     }
 
