@@ -381,6 +381,8 @@ class Item extends Model
         //     return priceFormat($this->getProductPromoPrice());
         // }
         // return priceFormat($this->price);
+        $promo_percent = $this->getPromoPercent();
+
         if ($this->hasProductPromo() && $this->getPromoPercent() == $this->getProductPromoPercent()) {
             return $this->promo;
         }
@@ -442,22 +444,24 @@ class Item extends Model
     {
         $discount = Auth::user()->percentage;
         if (isB2b()) {
-            $discountedB2bPrice = removePercent($this->value, $discount);
             $additional_discount = $this->getB2bAdditionalDiscount();
-            if ($additional_discount) {
-                $discountedB2bPrice = removePercent($discountedB2bPrice, $additional_discount);
+            if ($additional_discount && $additional_discount > $discount) {
+                $discount = $additional_discount > $discount ? $additional_discount : $discount;
             }
-            if(!$discount && !$additional_discount){
-                $discountedB2bPrice = removePercent($this->value, $this->getCartonDiscount($quantity));
+
+            $carton_discount = $this->getCartonDiscount($quantity);
+            if ($carton_discount) {
+                $discount = $carton_discount > $discount ? $carton_discount : $discount;
             }
+            $discountedB2bPrice = removePercent($this->value, $discount);
             return $discountedB2bPrice;
         }
         return $this->value;
     }
 
-    public function getCartonDiscount($quantity)
+    public function getCartonDiscount($quantity = 0)
     {
-        if ($this->hasCartonDiscount() && $this->carton_quantity <= $quantity) {
+        if ($quantity && $this->hasCartonDiscount() && $this->carton_quantity <= $quantity) {
             return $this->carton_product_discount;
         }
         return 0;

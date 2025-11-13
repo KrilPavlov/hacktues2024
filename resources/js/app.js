@@ -141,6 +141,11 @@ if (document.getElementById("products-app")) {
                     parseFloat(this.typePrice) +
                     parseFloat(this.itemFinalPrice);
             },
+            cartonQuantity(newValue){
+                if(newValue == 0) return
+
+                this.quantity = 0;
+            },
             quantity(newValue) {
                 let currentPrice = this.itemPrice;
                 let biggestDiscount = null;
