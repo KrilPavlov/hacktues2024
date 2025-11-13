@@ -125,10 +125,6 @@ class ProcessProductChunkJob implements ShouldQueue
 
             return $item;
         }
-        Log::warning('Прескачам продукт без свързана категория', [
-            'linsonmoto_id' => $data->linsonmoto_id,
-            'category' => $data->category,
-        ]);
         return null;
     }
 
