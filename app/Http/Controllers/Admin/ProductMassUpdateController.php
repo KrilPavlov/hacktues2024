@@ -21,7 +21,6 @@ class ProductMassUpdateController extends Controller
 
     public function update(Request $request)
     {
-
         $products = Item::withoutGlobalScopes()->whereIn('id', $request->products)->get();
 
         foreach ($products as $product) {
@@ -67,6 +66,15 @@ class ProductMassUpdateController extends Controller
             if ($request->visibility != null) {
                 $product->visibility = $request->visibility;
             }
+
+            if ($request->blackFriday && $request->blackFriday == 'add') {
+                $product->is_in_black_friday = true;
+            }
+
+            if ($request->blackFriday && $request->blackFriday == 'remove') {
+                $product->is_in_black_friday = false;
+            }
+
             $product->save();
             $product->setQuantityStatus();
         }
