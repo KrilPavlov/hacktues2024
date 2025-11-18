@@ -28,7 +28,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->command('export:facebook')->daily();
-        $schedule->command('sync:gensoft')->everyTwoHours();
+        $schedule->command('sync:gensoft --all')->everyTwoHours();
         $schedule->command('generate:sitemap')->daily();
         $schedule->command('sync-new-products')->daily();
         //        $schedule->command('sync:deliveries')->daily();

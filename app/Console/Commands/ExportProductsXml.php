@@ -39,38 +39,47 @@ class ExportProductsXml extends Command
      */
     public function handle()
     {
-        $items = Item::published()->where('bazar', 1)->get();
+        $path = public_path('export.xml');
 
-        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
-        $xml .= '<Products>' . PHP_EOL;
+        file_put_contents(
+            $path,
+            '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL .
+                '<Products>' . PHP_EOL
+        );
 
-        foreach ($items as $item) {
-            $xml .= '<Product>' . PHP_EOL;
-            $xml .= '<Identifier>' . $item->id . '</Identifier>' . PHP_EOL;
+        Item::published()
+            ->where('bazar', 1)
+            ->chunkById(500, function ($items) use ($path) {
+                $xmlChunk = '';
 
-            if ($item->brand) {
-                $xml .= '<Manufacturer>'.decode_string($item->brand->name).'</Manufacturer>';
-            } else {
-                $xml .= '<Manufacturer></Manufacturer>';
-            }
+                foreach ($items as $item) {
+                    $xmlChunk .= '<Product>' . PHP_EOL;
+                    $xmlChunk .= '<Identifier>' . $item->id . '</Identifier>' . PHP_EOL;
 
-            $xml .= '<Name>'.decode_string($item->name).'</Name>';
-            $xml .= '<Product_url>'.route('items.show', $item->url).'</Product_url>';
-            $xml .= '<Price>'.$item->getFinalPrice().'</Price>';
-            $xml .= '<Category>'.$item->getCategoryForExport().'</Category>';
-            $xml .= '<Description>'.$item->getDescriptionForExport().'</Description>';
-            $xml .= '<Delivery_Time>'.$item->getDeliveryTime().'</Delivery_Time>';
-            $xml .= '<Delivery_Cost>3.95</Delivery_Cost>';
+                    if ($item->brand) {
+                        $xmlChunk .= '<Manufacturer>' . decode_string($item->brand->name) . '</Manufacturer>';
+                    } else {
+                        $xmlChunk .= '<Manufacturer></Manufacturer>';
+                    }
 
-            foreach ($item->media()->limit(3)->get() as $key => $media) {
-                $xml .= '<Image_'.($key+1).'>'.$media->getBig().'</Image_'.($key+1).'>';
-            }
+                    $xmlChunk .= '<Name>' . decode_string($item->name) . '</Name>';
+                    $xmlChunk .= '<Product_url>' . route('items.show', $item->url) . '</Product_url>';
+                    $xmlChunk .= '<Price>' . $item->getFinalPrice() . '</Price>';
+                    $xmlChunk .= '<Category>' . $item->getCategoryForExport() . '</Category>';
+                    $xmlChunk .= '<Description>' . $item->getDescriptionForExport() . '</Description>';
+                    $xmlChunk .= '<Delivery_Time>' . $item->getDeliveryTime() . '</Delivery_Time>';
+                    $xmlChunk .= '<Delivery_Cost>3.95</Delivery_Cost>';
 
-            $xml .= '</Product>' . PHP_EOL;
-        }
+                    foreach ($item->media()->limit(3)->get() as $key => $media) {
+                        $xmlChunk .= '<Image_' . ($key + 1) . '>' . $media->getBig() . '</Image_' . ($key + 1) . '>';
+                    }
 
-        $xml .= '</Products>';
+                    $xmlChunk .= '</Product>' . PHP_EOL;
+                }
 
-        file_put_contents(public_path('export.xml'), $xml);
+                file_put_contents($path, $xmlChunk, FILE_APPEND);
+            });
+
+        file_put_contents($path, '</Products>', FILE_APPEND);
     }
 }
