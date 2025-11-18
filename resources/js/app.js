@@ -411,14 +411,19 @@ if (document.getElementById("product-listing")) {
                     `;
                 }
                 Swal.fire({
-                    title: `Изберете количество за продукт: ${itemName}`,
+                    // text: 'Изберете количество за продукт:',
+                    // title: `${itemName}`,
                     icon: "warning",
                     showCancelButton: true,
                     confirmButtonText: "Добави в количката",
                     cancelButtonText: "Отказ",
                     html: `
+                    <div class="swal-title-container" style="position: absolute; top: 20px; left: 100px; width: calc(100% - 120px); text-align: left;">
+                        <span style="font-size: 14px; color: #979BAE; font-size: 12px; display: block; margin-bottom: 5px;">Изберете количество за продукт: </span>
+                        <p style="font-size: 18px; font-weight: bold;">${itemName}</p>
+                    </div>
                     <!-- Row 1: Единична бройка -->
-                    <div class="action" style="border-bottom: 1px solid #f2f2f2;margin-bottom:8px">
+                    <div class="action" style="border-bottom: 1px solid #f2f2f2;margin-bottom:8px; padding-top: 90px">
                         <div class="action-title-wrapper">
                             <p>К-во <span class="txt-gray">(Единична бройка)</span></p>
                         </div>
@@ -430,7 +435,7 @@ if (document.getElementById("product-listing")) {
                     </div>
                     ${cartonRow}
                     <!-- Summary -->
-                    <div style="margin-top:1em; font-weight:bold; padding:10px; background:#f2f2f2; border-radius:4px;">
+                    <div style="margin-top:1em; font-weight:bold; padding:10px; background:#f2f2f2; border-radius:4px; text-align: left;">
                         <div id="price-box">
                             ${total} лв. / ${totalEuro.toFixed(2)} €
                         </div>
@@ -441,7 +446,7 @@ if (document.getElementById("product-listing")) {
                     </div>
                     `,
                     customClass: {
-                        popup: "custom-modal",
+                        popup: "custom-modal add-cart-popup",
                         confirmButton: "custom-confirm",
                         cancelButton: "custom-cancel",
                     },
