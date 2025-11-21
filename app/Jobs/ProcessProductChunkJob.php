@@ -68,7 +68,6 @@ class ProcessProductChunkJob implements ShouldQueue
 
             // 2) Item (create/update по linsonmoto_id)
             $item = Item::where('linsonmoto_id', $p->linsonmoto_id)->first();
-
             if ($item) {
                 $item->quantity  = 10;
                 $item->synced_at = now();
@@ -76,6 +75,7 @@ class ProcessProductChunkJob implements ShouldQueue
             } else {
                 $item = $this->createItemFromProduct($p, $brand);
             }
+
 
             // 3) Вариации/опции 
             if ($item && $p->options) {

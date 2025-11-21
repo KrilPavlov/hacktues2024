@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Models\Item;
 use Illuminate\Bus\Queueable;
 use Illuminate\Bus\Batch;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -44,6 +45,11 @@ class LinsonmotoImportOrchestrator implements ShouldQueue
         LinsonmotoProduct::orderBy('id')->chunkById($this->chunkSize, function ($rows) use (&$jobs) {
             $ids = $rows->pluck('id')->all();
             $jobs[] = new ProcessProductChunkJob($ids);
+        });
+
+        Item::whereNotNull('linsonmoto_id')->where('quantity', '=', 0)->chunkById($this->chunkSize, function ($rows) use (&$jobs) {
+            $ids = $rows->pluck('id')->all();
+            $jobs[] = new CheckExistingItemInLinsonmotoJob($ids);
         });
 
         Bus::batch($jobs)

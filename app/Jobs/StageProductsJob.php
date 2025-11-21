@@ -71,7 +71,6 @@ class StageProductsJob implements ShouldQueue
                 $reader->next($nodeName);
                 continue;
             }
-
             $buffer[] = [
                 'linsonmoto_id' => (string) $item->vendor_ext_id,
                 'name'          => (string) $item->name,
