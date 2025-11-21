@@ -35,18 +35,19 @@ class ProductMassUpdateController extends Controller
                 $divide = round(100 / $request->promo_percent, 2);
                 $promo = round($product->price / $divide, 2);
                 $product->promo = $product->price - $promo;
-
-                $fdate = null;
-                if ($request->fdate) {
-                    $fdate = Carbon::parse($request->fdate)->timestamp;
-                }
-                $tdate = null;
-                if ($request->tdate) {
-                    $tdate = Carbon::parse($request->tdate)->timestamp;
-                }
-                $product->fdate = $fdate;
-                $product->tdate = $tdate;
+                $product->save();
             }
+            if ($product->promo) {
+                if ($request->fdate) {
+                    $fdate = Carbon::parse($request->fdate)->startOfDay()->timestamp;
+                    $product->fdate = $fdate;
+                }
+                if ($request->tdate) {
+                    $tdate = Carbon::parse($request->tdate)->endOfDay()->timestamp;
+                    $product->tdate = $tdate;
+                }
+            }
+
             if ($request->price_change_mode && $request->price_change_method && $request->price_change_amount) {
                 if ($request->price_change_method == 'percent') {
                     if ($request->price_change_mode == '+') {
@@ -137,8 +138,7 @@ class ProductMassUpdateController extends Controller
                     $response = $this->emagService->uploadProduct($item);
                     if (isset($response) && $response['isError'] == true) {
                         $error_list .= $item->name . ' - ' . $response['messages'][0] . '/\n';
-                    }
-                    else{
+                    } else {
                         $item->emag = 1;
                         $item->save();
                     }
