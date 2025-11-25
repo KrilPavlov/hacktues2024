@@ -72,6 +72,15 @@
     <div class="cleall"></div>
     <div class="btn-cont-item">
         <button class="primary-btn" href="{{ route('items.show', $item->url) }}">Разгледай</button>
+        @if(!isB2b())
+            @auth
+                @if (Auth::user()->favoriteItems->contains($item))
+                    <button type="button" onclick="event.stopPropagation();" rev="{{ $item->id }}" class="like yes"><x-icons.heart-full /></button>
+                @else
+                    <button type="button" onclick="event.stopPropagation();" rev="{{ $item->id }}" class="like no"><x-icons.heart /></button>
+                @endif
+            @endauth
+        @endif
         @if(isB2b() && $item->canOrderSingle() && !$item->hasVariants())
             <button class="b2b add-to-cart" title="Добави в количката" dir="{{ $item->id }}" data-name="{{ $item->name }}"  @click.prevent="fireModal('{{ route('cart.add', $item->url) }}', '{{ htmlspecialchars($item->name, ENT_QUOTES) }}', '{{ route('api.get-qty', $item->url) }}')">
                 <svg id="cart" xmlns="http://www.w3.org/2000/svg" width="15.503" height="14.906" viewBox="0 0 15.503 14.906">
@@ -94,5 +103,14 @@
             </button>
         @endif
     </div>
+    @if(isB2b())
+        <div class="btn-cont-item btn-cont-item--like">
+            @if (Auth::user()->favoriteItems->contains($item))
+                <button type="button" onclick="event.stopPropagation();" rev="{{ $item->id }}" class="like yes like--b2b"><x-icons.heart-full /> <span> Продуктът е харесан</span></button>
+            @else
+                <button type="button" onclick="event.stopPropagation();" rev="{{ $item->id }}" class="like no like--b2b"><x-icons.heart /> <span>Харесай продукта</span></button>
+            @endif
+        </div>
+    @endif
     <div class="cleall"></div>
 </a>

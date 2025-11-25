@@ -373,6 +373,25 @@ section.page article ul.similar-products .item.list div.img
   max-height: fit-content
 
 
+.item > .btn-cont-item
+  .like
+    width: fit-content
+    margin-left: 1rem
+    svg
+      height: 22px
+
+.item > .btn-cont-item--like
+  background: unset
+  border: thin solid #bcbcbc
+  transition: border-color 0.2s ease
+  justify-content: center
+  &:hover
+    border-color: var(--primary)
+  .like--b2b
+    background: unset
+    justify-content: center
+    gap: 10px
+
 .item > .btn-cont-item .b2b.add-to-cart
   text-align: center
   justify-content: center
