@@ -400,6 +400,7 @@ if (document.getElementById("product-listing")) {
                     <div class="action">
                         <div class="action-title-wrapper">
                             <p>К-во <span class="txt-gray">(Кашон)</span></p>
+                            <p class="action-single-price">1 кашон включва ${itemsInCarton} продукта</p>
                             <p class="action-single-price">Цена 1 бройка - ${cartonPrice} лв. / ${(cartonPrice/1.95583).toFixed(2)} € <span class="percent-red">(-${cartonPercent})</span></p>
                         </div>
                         <div class="input-cont">

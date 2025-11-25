@@ -96,6 +96,7 @@
             @if ($item->canOrder())
                 <div class="action-title-wrapper">
                     <p>К-во <span class="txt-gray">(Кашон)</span></p>
+                    <p class="action-single-price">1 кашон включва {{ $item->getCartonQuantity() }} продукта </p>
                     <p class="action-single-price">Цена 1 бройка - {{ priceFormat($item->getCartonDiscountValue()) }}
                         лв. / {{ convertInEur($item->getCartonDiscountValue()) }} <span
                             class="percent-red">(-{{ $item->getDiscountPercentage() }}%)</span></p>
