@@ -20,7 +20,9 @@ class ForgotPasswordController extends Controller
         }
 
         if (!$user) {
-            throw new \Exception('User not found');
+            if ($request->ajax()) {
+                return 'false';
+            }
         }
 
         // send notification about the password
