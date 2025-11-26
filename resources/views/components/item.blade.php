@@ -1,3 +1,4 @@
+
 <a href="{{ route('items.show', $item->url) }}" id="item{{ $item->id }}" class="item {{$item->hasFreeDelivery() ? 'free-shipping' : ''}} {{ $item->hasBlackFridayBadge() ? 'black-friday-offer' : '' }} {{ $listType == 1 ? 'list' : '' }} {{$item->getStatusClassName() ? ('item-status-' . $item->getStatusClassName()) : ''}}">
     @if(isset($count))
     <meta itemprop="position" content="{{ $count }}">
@@ -106,9 +107,9 @@
     @if(isB2b())
         <div class="btn-cont-item btn-cont-item--like">
             @if (Auth::user()->favoriteItems->contains($item))
-                <button type="button" onclick="event.stopPropagation();" rev="{{ $item->id }}" class="like yes like--b2b"><x-icons.heart-full /> <span> Продуктът е харесан</span></button>
+                <button type="button" rev="{{ $item->id }}" class="like yes like--b2b"><x-icons.heart-full /> <span> Продуктът е харесан</span></button>
             @else
-                <button type="button" onclick="event.stopPropagation();" rev="{{ $item->id }}" class="like no like--b2b"><x-icons.heart /> <span>Харесай продукта</span></button>
+                <button type="button" rev="{{ $item->id }}" class="like no like--b2b"><x-icons.heart /> <span>Харесай продукта</span></button>
             @endif
         </div>
     @endif
