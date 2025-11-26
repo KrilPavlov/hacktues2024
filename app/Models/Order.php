@@ -289,7 +289,7 @@ class Order extends Model
         //     $courier = ($this->shipping->courier) ? ($this->shipping->courier == "econt" ? 1 : 2) : null;
         //     $courier = $courier ?? $this->deliveryRelation->courier;
         $courier = $this->getCourierName();
-        if ($this->shipping->office) {
+        if ($this->shipping->office && !blank($courier)) {
             $address = 'офис на ' . $courierMap[$courier] . ' ' . $this->shipping->address;
         } else {
             $address = 'гр. ' . $this->shipping->city . ' ' . $this->shipping->zip . ', ' . $this->shipping->address;
