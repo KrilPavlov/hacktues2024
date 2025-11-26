@@ -229,7 +229,7 @@
                 </div>
                 <a class="fav-btn px-3" href="{{ route('favorite') }}">
                     <div>
-                        <span class="cart-label">2</span>
+                        <span class="cart-label">{{ Auth::user()->favoriteItems()->count() }}</span>
                         <x-icons.heart />
                     </div>
                 </a>
