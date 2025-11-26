@@ -822,11 +822,13 @@ $(document).ready(function () {
         'Images/Icons/wrong.png" width="32px" height="32px" alt="\u0413\u0440\u0435\u0448\u043a\u0430!" />';
 
     $(document).on("click", "a.like, button.like", function (e) {
+        console.log('test ala baka')
         e.preventDefault(); 
         e.stopPropagation();
         var a = $(this).attr("rev"),
             b = $(this).attr("data-name");
         $(this).removeClass("yes").removeClass("no");
+        const targetEl = $(this)
         $.ajax({
             url: siteDir + "items/like",
             type: "POST",
@@ -834,7 +836,7 @@ $(document).ready(function () {
             success: function (c) {
                 "no" == c || "yes" == c
                     ? "yes" == c
-                        ? ($("a.like, button.like")
+                        ? (targetEl
                               .removeClass("yes")
                               .removeClass("no")
                               .addClass(c),
@@ -843,7 +845,7 @@ $(document).ready(function () {
                               content_ids: [a],
                               content_type: "product",
                           }))
-                        : $("a.like, button.like")
+                        : targetEl
                               .removeClass("yes")
                               .removeClass("no")
                               .addClass(c)
@@ -869,12 +871,14 @@ $(document).ready(function () {
         });
     });
 
-    $(document).on("click", "a.like-b2b, button.like-b2b, button.like--b2b", function (e) {
+    $(document).on("click", "a.like-b2b, button.like-b2b", function (e) {
+            console.log('test 2')
         e.preventDefault(); 
         e.stopPropagation();
         var a = $(this).attr("rev"),
             b = $(this).attr("data-name");
         $(this).removeClass("yes").removeClass("no");
+        const targetEl = $(this)
         $.ajax({
             url: siteDir + "items/like",
             type: "POST",
@@ -882,7 +886,7 @@ $(document).ready(function () {
             success: function (c) {
                 "no" == c || "yes" == c
                     ? "yes" == c
-                        ? ($("a.like-b2b, button.like-b2b, button.like--b2b")
+                        ? (targetEl
                               .removeClass("yes")
                               .removeClass("no")
                               .addClass(c),
@@ -891,7 +895,7 @@ $(document).ready(function () {
                               content_ids: [a],
                               content_type: "product",
                           }))
-                        : $("a.like-b2b, button.like-b2b, button.like--b2b")
+                        : targetEl
                               .removeClass("yes")
                               .removeClass("no")
                               .addClass(c)

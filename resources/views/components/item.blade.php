@@ -76,9 +76,9 @@
         @if(!isB2b())
             @auth
                 @if (Auth::user()->favoriteItems->contains($item))
-                    <button type="button" onclick="event.stopPropagation();" rev="{{ $item->id }}" class="like yes"><x-icons.heart-full /></button>
+                    <button type="button"  rev="{{ $item->id }}" class="like yes"><x-icons.heart-full /></button>
                 @else
-                    <button type="button" onclick="event.stopPropagation();" rev="{{ $item->id }}" class="like no"><x-icons.heart /></button>
+                    <button type="button"  rev="{{ $item->id }}" class="like no"><x-icons.heart /></button>
                 @endif
             @endauth
         @endif

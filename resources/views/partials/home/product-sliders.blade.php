@@ -52,9 +52,9 @@
                                     @if(!isB2b())
                                         @auth
                                             @if (Auth::user()->favoriteItems->contains($item))
-                                                <button type="button" onclick="event.stopPropagation();" rev="{{ $item->id }}" class="like yes"><x-icons.heart-full /></button>
+                                                <button type="button" rev="{{ $item->id }}" class="like yes"><x-icons.heart-full /></button>
                                             @else
-                                                <button type="button" onclick="event.stopPropagation();" rev="{{ $item->id }}" class="like no"><x-icons.heart /></button>
+                                                <button type="button" rev="{{ $item->id }}" class="like no"><x-icons.heart /></button>
                                             @endif
                                         @endauth
                                     @endif
@@ -62,9 +62,9 @@
                                 @if(isB2b())
                                     <div class="btn-cont-item btn-cont-item--like mt-3">
                                         @if (Auth::user()->favoriteItems->contains($item))
-                                            <button type="button" onclick="event.stopPropagation();" rev="{{ $item->id }}" class="like yes like--b2b"><x-icons.heart-full /> <span> Продуктът е харесан</span></button>
+                                            <button type="button" rev="{{ $item->id }}" class="like yes like--b2b"><x-icons.heart-full /> <span> Продуктът е харесан</span></button>
                                         @else
-                                            <button type="button" onclick="event.stopPropagation();" rev="{{ $item->id }}" class="like no like--b2b"><x-icons.heart /> <span>Харесай продукта</span></button>
+                                            <button type="button" rev="{{ $item->id }}" class="like no like--b2b"><x-icons.heart /> <span>Харесай продукта</span></button>
                                         @endif
                                     </div>
                                 @endif
