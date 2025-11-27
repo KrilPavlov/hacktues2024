@@ -2679,11 +2679,11 @@ div.price {
             }
         }
     }
-    .like{
-        .yes svg{
+    .like,.like-b2b{
+        &.yes svg{
             fill: var(--primary);
         }
-        .no svg{
+        &.no svg{
             fill: none;
         }
     }

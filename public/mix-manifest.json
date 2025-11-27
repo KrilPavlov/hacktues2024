@@ -1,10 +1,10 @@
 {
-    "/js/globals.js": "/js/globals.js?id=6fdbefe1701b0d0fbbda3d4b3f06bc9e",
+    "/js/globals.js": "/js/globals.js?id=5ff4bac84d4a36c728076a235aec7408",
     "/js/jquery.flurry.js": "/js/jquery.flurry.js?id=151ddbf1c68a14010b4f79b5df8066fa",
-    "/js/sliders.js": "/js/sliders.js?id=4047828408dd3332570493e76389cb70",
-    "/js/functions.js": "/js/functions.js?id=b7f77e9c460c574a757541511f484456",
+    "/js/sliders.js": "/js/sliders.js?id=207fb2d81b936a56d0b1f0deabf0caa5",
+    "/js/functions.js": "/js/functions.js?id=33e0047f92ef5f845479f5852543f75d",
     "/js/category.js": "/js/category.js?id=fece6e2a5132bcb01c9aee7d2faa6ec2",
-    "/js/tbi-calculator.js": "/js/tbi-calculator.js?id=67c9c6352afaaf6e0565fe8e8e584a36",
+    "/js/tbi-calculator.js": "/js/tbi-calculator.js?id=5ba4676aae39f2bf13471905018b5d17",
     "/js/checkout-b2b.js": "/js/checkout-b2b.js?id=d41d8cd98f00b204e9800998ecf8427e",
     "/assets/js/weband/datatables/products-datatable.js": "/assets/js/weband/datatables/products-datatable.js?id=5683cb6c70e6d096c24c830a194283e9",
     "/assets/js/weband/datatables/banners-datatable.js": "/assets/js/weband/datatables/banners-datatable.js?id=a40fb7a3ff05e8dcfee92d212c58fd92",
@@ -17,11 +17,11 @@
     "/assets/js/weband/compatability.js": "/assets/js/weband/compatability.js?id=d9550ead2c214e4cf539ea74004b5983",
     "/assets/js/weband/black-friday-sort-categories.js": "/assets/js/weband/black-friday-sort-categories.js?id=50bd99e03e6cfe2bb644ee867613fe2e",
     "/assets/js/weband/statuses.js": "/assets/js/weband/statuses.js?id=4c0ceedd5809e798a4c62e8990a018b3",
-    "/js/vue.js": "/js/vue.js?id=c92fa7058319a53fdfe8e352b213fd05",
-    "/js/app.js": "/js/app.js?id=95f1e25dc1a5951321849aee7d1db6a9",
-    "/css/header.css": "/css/header.css?id=4039b83ec771a85a94eeb63788d00ba2",
-    "/css/maxauto.css": "/css/maxauto.css?id=f7482d71e5ec92a6d3e89872e711f252",
-    "/css/category.css": "/css/category.css?id=51ee95d80e6d08f823a1f28d663a6d13",
+    "/js/vue.js": "/js/vue.js?id=18ba9a79c270143cc2788b8180ad0d42",
+    "/js/app.js": "/js/app.js?id=aca819326058c7f585f4990cd5e56932",
+    "/css/header.css": "/css/header.css?id=4fa8f8d8a83d03eca4a29a1bf07700a2",
+    "/css/maxauto.css": "/css/maxauto.css?id=558a62e83a01de00e1260105f459ecf4",
+    "/css/category.css": "/css/category.css?id=7f83044912175369c3e0c7bb6fd40b00",
     "/css/quantity-discount.css": "/css/quantity-discount.css?id=7fddfcfe86ee7a8bc3b05b645c32fd78",
     "/css/app.css": "/css/app.css?id=68b329da9893e34099c7d8ad5cb9c940",
     "/css/footer.css": "/css/footer.css?id=1b0890c33d51c97bc6c3730ae1acf94b",
@@ -36,5 +36,5 @@
     "/css/manufacturers.css": "/css/manufacturers.css?id=4d3763a993a79bafe6f73b3cd9fe202c",
     "/css/infoPages.css": "/css/infoPages.css?id=40b8c090e8c7745501e39b893d02ad68",
     "/css/brands.css": "/css/brands.css?id=4bdcd99967f359184dc3c95de144fade",
-    "/css/product.css": "/css/product.css?id=a5cceb9438b4345ecc4780740b6946a1"
+    "/css/product.css": "/css/product.css?id=e6e8a6fcfb651c92929da7016c6aee90"
 }
