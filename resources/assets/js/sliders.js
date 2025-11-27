@@ -1447,7 +1447,7 @@ $(document).ready(function () {
                     maxSlides: 3,
                     moveSlides: 1,
                     slideWidth: 255,
-                    touchEnabled: !0,
+                    touchEnabled: false,
                     prevSelector: "#cprev" + $(this).attr("dir"),
                     nextSelector: "#cnext" + $(this).attr("dir"),
                     prevText:
@@ -1469,7 +1469,7 @@ $(document).ready(function () {
         maxSlides: 2,
         slideWidth: 400,
         moveSlides: 1,
-        touchEnabled: !0,
+        touchEnabled: false,
         moveSlides: c < 250 ? 1 : 2,
         slideWidth: c,
         prevSelector: "#nprev",

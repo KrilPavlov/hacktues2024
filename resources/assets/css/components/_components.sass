@@ -380,11 +380,12 @@ section.page article ul.similar-products .item.list div.img
     svg
       height: 22px
 
-.item > .btn-cont-item--like
+:is(.item, .btn-cont-item) > :is(.btn-cont-item--like, .like)
   background: unset
   border: thin solid #bcbcbc
   transition: border-color 0.2s ease
   justify-content: center
+  background: white
   &:hover
     border-color: var(--primary)
   .like--b2b
@@ -395,7 +396,7 @@ section.page article ul.similar-products .item.list div.img
     fill: var(--primary)
   
   .no svg
-    fill: none
+    fill: non
     
  
 
