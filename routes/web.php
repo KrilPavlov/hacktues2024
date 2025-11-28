@@ -113,7 +113,6 @@ Route::get('/debug-sentry', function () {
 
 Route::get('/linson-moto-test/{category}', function ($category) {
     $items = LinsonmotoProduct::where('category', 'like', "%{$category}%")->get();
-    dd($items);
 });
 Route::get('/linsonmoto/products-xml', function () {
     $path = storage_path('app/linson/products.xml');
