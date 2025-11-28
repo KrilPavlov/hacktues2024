@@ -1433,11 +1433,6 @@ $(document).ready(function () {
     })(jQuery);
 
     window.navigator.userAgent.toLowerCase().indexOf("chrome") > 0 &&
-        $("body").on("mousedown", ".bx-viewport a", function () {
-            $(this).attr("href") &&
-                "#" != $(this).attr("href") &&
-                (window.location.href = $(this).attr("href"));
-        }),
         $("ul.category").length > 0 &&
             $("ul.category").each(function () {
                 $("#category" + $(this).attr("dir")).bxSlider({
