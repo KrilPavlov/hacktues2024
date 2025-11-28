@@ -43,7 +43,7 @@ $(document).ready(function () {
             responsive: !0,
             slideZIndex: 50,
             wrapperClass: "bx-wrapper",
-            touchEnabled: !0,
+            touchEnabled: false,
             swipeThreshold: 50,
             oneToOneTouch: !0,
             preventDefaultSwipeX: !0,
@@ -1490,7 +1490,7 @@ $(document).ready(function () {
             minSlides: 1,
             maxSlides: 4,
             moveSlides: 1,
-            touchEnabled: !0,
+            touchEnabled: false,
             moveSlides: c < 250 ? 1 : 2,
             slideWidth: c,
             prevSelector: "#sprev",
@@ -1508,7 +1508,7 @@ $(document).ready(function () {
             pager: !0,
             controls: !1,
             infiniteLoop: !1,
-            touchEnabled: !0,
+            touchEnabled: false,
             pagerCustom: "#thumbs",
             onSlideBefore: function (a) {
                 var d = a.find(".lazy");
@@ -1521,7 +1521,7 @@ $(document).ready(function () {
             controls: !0,
             prevSelector: "#pprev",
             nextSelector: "#pnext",
-            touchEnabled: !0,
+            touchEnabled: false,
             prevText: "\u2039",
             nextText: "\u203a",
             onSlideBefore: function (a) {
