@@ -42,35 +42,34 @@ const store = new Vuex.Store({
         total_in_eur: 0,
     },
     mutations: {
-        products: function (state, products) {
+        products(state, products) {
             state.products = products;
         },
-        total: function (state, total) {
+        total(state, total) {
             state.total = total;
         },
-        total_in_eur: function (state, total_in_eur) {
-            state.total_in_eur = total_in_eur;
+        total_in_eur(state, value) {
+            state.total_in_eur = value;
         },
-        original_total: function (state, original_total) {
-            state.original_total = original_total;
+        original_total(state, value) {
+            state.original_total = value;
         },
-        tax: function (state, tax) {
-            state.tax = tax;
+        tax(state, value) {
+            state.tax = value;
         },
-        weight: function (state, weight) {
-            state.weight = weight;
+        weight(state, value) {
+            state.weight = value;
         },
-        productsCount: function (state, productsCount) {
-            state.productsCount = productsCount;
+        productsCount(state, value) {
+            state.productsCount = value;
         },
-        free: function (state, free) {
-            state.free = free;
+        free(state, value) {
+            state.free = value;
         },
-        quantityDiscount: function (state, quantityDiscount) {
-            state.quantityDiscount = quantityDiscount;
+        quantityDiscount(state, value) {
+            state.quantityDiscount = value;
         },
-        },
-    },
+    }
 });
 
 const header = new Vue({
@@ -721,7 +720,6 @@ if (document.getElementById("checkout-form")) {
             },
         },
         watch: {
-            delivery_price: function (newv, oldv) {
             delivery_price: function (newv, oldv) {
                 const converter = 1.95583;
                 this.delivery_price_in_eur =
