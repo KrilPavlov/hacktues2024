@@ -69,17 +69,24 @@ class ProcessProductChunkJob implements ShouldQueue
             // 2) Item (create/update по linsonmoto_id)
             $item = Item::where('linsonmoto_id', $p->linsonmoto_id)->first();
             if ($item) {
-                $item->quantity  = 10;
+                // При обновяване обновяваме само quantity и synced_at
                 $item->synced_at = now();
+                
+                // 3) Вариации/опции - обновява quantity според опциите
+                if ($p->options) {
+                    $this->setVariations($item, (string) $p->options);
+                } else {
+                    // Ако няма опции, задаваме quantity = 10
+                    $item->quantity = 10;
+                }
                 $item->save();
             } else {
                 $item = $this->createItemFromProduct($p, $brand);
-            }
-
-
-            // 3) Вариации/опции 
-            if ($item && $p->options) {
-                $this->setVariations($item, (string) $p->options);
+                
+                // 3) Вариации/опции 
+                if ($p->options) {
+                    $this->setVariations($item, (string) $p->options);
+                }
             }
         }
     }
@@ -101,31 +108,29 @@ class ProcessProductChunkJob implements ShouldQueue
     private function createItemFromProduct(LinsonmotoProduct $data, ?Brand $brand)
     {
         $linsonmoto_category = LinsonmotoCategory::where('category', $data->category)->first();
-        if ($linsonmoto_category && $linsonmoto_category->category_id) {
-            $item = new Item;
-            $item->price = $data->price;
-            $item->code = $data->linsonmoto_id;
-            $item->manufacturer = $brand?->id;
-            $item->label = 'a:3:{s:10:"background";s:7:"#000000";s:5:"color";s:7:"#000000";s:4:"text";N;}';
-            $item->url = $this->getSlug($data->name, Item::class);
-            $item->name = $data->name;
-            $item->description = $this->fixBrokenListItems($data->description);
-            $item->quantity = 10;
-            $item->status = 1;
-            $item->visibility = 1;
-            $item->published = true;
-            $item->linsonmoto_id = $data->linsonmoto_id;
-            $item->delivery = 1;
-            $item->synced_at = now();
-            $item->save();
 
-            $this->setSeo($item);
-            $this->setImages($item, $data);
-            $item->categories()->attach($linsonmoto_category->category_id);
+        $item = new Item;
+        $item->price = $data->price;
+        $item->code = $data->linsonmoto_id;
+        $item->manufacturer = $brand?->id;
+        $item->label = 'a:3:{s:10:"background";s:7:"#000000";s:5:"color";s:7:"#000000";s:4:"text";N;}';
+        $item->url = $this->getSlug($data->name, Item::class);
+        $item->name = $data->name;
+        $item->description = $this->fixBrokenListItems($data->description);
+        $item->quantity = 10;
+        $item->status = 1;
+        $item->visibility = 1;
+        $item->published = true;
+        $item->linsonmoto_id = $data->linsonmoto_id;
+        $item->delivery = 1;
+        $item->synced_at = now();
+        $item->save();
 
-            return $item;
-        }
-        return null;
+        $this->setSeo($item);
+        $this->setImages($item, $data);
+        $item->categories()->attach($linsonmoto_category->category_id);
+
+        return $item;
     }
 
     private function setImages($item, $data)
@@ -215,7 +220,8 @@ class ProcessProductChunkJob implements ShouldQueue
                     'item_id' => $item->id,
                     'options' => $options,
                 ]);
-                $item->save();
+                // Обновяваме quantity = 0, тъй като всички ItemType са с quantity = 0
+                $item->quantity = 0;
                 return;
             }
             foreach ($decoded as $option) {
@@ -240,7 +246,7 @@ class ProcessProductChunkJob implements ShouldQueue
                 }
             }
         }
+        // Обновяваме quantity от сумата на всички ItemType
         $item->quantity = ItemType::where('item', $item->id)->sum('quantity');
-        $item->save();
     }
 }
