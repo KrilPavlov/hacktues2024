@@ -518,7 +518,7 @@
                     minSlides: 1,
                     maxSlides: 4,
                     moveSlides: 1,
-                    touchEnabled: !0,
+                    touchEnabled: false,
                     moveSlides: c < 250 ? 1 : 2,
                     slideWidth: c,
                     prevSelector: "#sprev",

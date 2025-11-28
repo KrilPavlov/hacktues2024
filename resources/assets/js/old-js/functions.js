@@ -504,7 +504,7 @@ document.addEventListener("DOMContentLoaded", function () {
         $("#slider").bxSlider({
             auto: !0,
             pager: !0,
-            touchEnabled: !0,
+            touchEnabled: false,
             controls: !1,
             adaptiveHeightSpeed: !0,
             onSlideBefore: function (a) {
@@ -522,7 +522,7 @@ document.addEventListener("DOMContentLoaded", function () {
         auto: !0,
         pager: !1,
         controls: !0,
-        touchEnabled: !0,
+        touchEnabled: false,
         minSlides: actualWidth < 650 ? 1 : 2,
         maxSlides: 2,
         moveSlides: 1,
@@ -546,7 +546,7 @@ document.addEventListener("DOMContentLoaded", function () {
             maxSlides: 3,
             moveSlides: 1,
             slideWidth: 255,
-            touchEnabled: !0,
+            touchEnabled: false,
             prevSelector: "#cprev" + $(this).attr("dir"),
             nextSelector: "#cnext" + $(this).attr("dir"),
             prevText: "<p>\u041f\u0440\u0435\u0434\u0438\u0448\u0435\u043d</p>",
@@ -565,7 +565,7 @@ document.addEventListener("DOMContentLoaded", function () {
             controls: !0,
             minSlides: 1,
             maxSlides: 2,
-            touchEnabled: !0,
+            touchEnabled: false,
             moveSlides: c < 250 ? 1 : 2,
             slideWidth: c,
             prevSelector: "#nprev",
@@ -586,7 +586,7 @@ document.addEventListener("DOMContentLoaded", function () {
             minSlides: 1,
             maxSlides: 4,
             moveSlides: 1,
-            touchEnabled: !0,
+            touchEnabled: false,
             moveSlides: c < 250 ? 1 : 2,
             slideWidth: c,
             prevSelector: "#sprev",
@@ -604,7 +604,7 @@ document.addEventListener("DOMContentLoaded", function () {
         controls: !0,
         prevSelector: "#pprev",
         nextSelector: "#pnext",
-        touchEnabled: !0,
+        touchEnabled: false,
         prevText: "\u2039",
         nextText: "\u203a",
         onSlideBefore: function (a) {
@@ -622,7 +622,7 @@ document.addEventListener("DOMContentLoaded", function () {
         slideWidth: 170,
         nextSelector: "#nlogo",
         prevSelector: "#plogo",
-        touchEnabled: !0,
+        touchEnabled: false,
         nextText: "<p>\u0421\u043b\u0435\u0434\u0432\u0430\u0449 \u043f\u043e\u0438\u0437\u0432\u043e\u0434\u0438\u0442\u0435\u043b</p>",
         prevText: "<p>\u041f\u0440\u0435\u0434\u0438\u0448\u0435\u043d \u043f\u0440\u043e\u0437\u0438\u0432\u043e\u0434\u0438\u0442\u0435\u043b</p>",
         onSlideBefore: function (a) {
@@ -639,7 +639,7 @@ document.addEventListener("DOMContentLoaded", function () {
         moveSlides: 2,
         slideMargin: 0,
         slideWidth: 160,
-        touchEnabled: !0,
+        touchEnabled: false,
         pagerSelector: "#calphabet"
     }), $("#newsletter").length > 0 && ($("#newsletter").keypress(function (a) {
         13 === a.which && sendNewsletter()
@@ -911,7 +911,7 @@ document.addEventListener("DOMContentLoaded", function () {
         pager: !0,
         controls: !1,
         infiniteLoop: !1,
-        touchEnabled: !0,
+        touchEnabled: false,
         pagerCustom: "#thumbs",
         onSlideBefore: function (a) {
             var d = a.find(".lazy");
