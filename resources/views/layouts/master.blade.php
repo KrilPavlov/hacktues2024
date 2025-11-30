@@ -491,8 +491,8 @@
                     environment: '{{ app()->environment() }}',
                     sampleRate: 0,
                     tracesSampleRate: 0,
-                    replaysSessionSampleRate: 0.1,
-                    replaysOnErrorSampleRate: 0.1
+                    replaysSessionSampleRate: 0,
+                    replaysOnErrorSampleRate: 0
                 });
 
                 // Only if you want user feedback
