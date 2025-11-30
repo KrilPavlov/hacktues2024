@@ -105,10 +105,16 @@ class B2bCart extends Model
     public function updateItem($rowId, $qty)
     {
         $cartItem = $this->get($rowId);
+        if(isB2b() && $cartItem){
+            $item = Item::withoutGlobalScopes()->find($cartItem->id);
+            if($item && $item->hasCartonDiscount()){
+                $cartItem->price = priceFormat($item->getFinalPriceB2bFloat($qty));
+            }
+        }
 
         $cartItem->qty = $qty;
-
         $content = $this->getContent();
+
 
         if ($rowId !== $cartItem->rowId) {
             $itemOldIndex = $content->keys()->search($rowId);

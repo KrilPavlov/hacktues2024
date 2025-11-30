@@ -143,6 +143,22 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="row mt-7">
+                            <div class="d-flex flex-row gap-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="blackFriday" value="add" id="addBlackFriday" />
+                                    <label class="form-check-label" for="addBlackFriday">
+                                        Добави към BlackFriday
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="blackFriday" value="remove" id="removeBlackFriday" />
+                                    <label class="form-check-label" for="removeBlackFriday">
+                                        Премахни от BlackFriday
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
                         <input type="hidden" id="wrongUrl" value="{{false}}">
                         <div class="product-list">
 
@@ -217,5 +233,5 @@
 
 @push('scripts')
 <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
-<script src="{{ asset('assets/js/weband/datatables/products-datatable.js') }}"></script>
+<script src="{{ asset('assets/js/weband/datatables/products-datatable.js') }}?v={{ filemtime(public_path('assets/js/weband/datatables/products-datatable.js')) }}"></script>
 @endpush

@@ -16,7 +16,7 @@ class Kernel extends ConsoleKernel
      * @var array
      */
     protected $commands = [
-        //
+        \App\Console\Commands\TestScheduleCommand::class,
     ];
 
     /**
@@ -28,7 +28,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->command('export:facebook')->daily();
-        $schedule->command('sync:gensoft')->everyTwoHours();
+        $schedule->command('sync:gensoft --all')->everyTwoHours();
         $schedule->command('generate:sitemap')->daily();
         $schedule->command('sync-new-products')->daily();
         //        $schedule->command('sync:deliveries')->daily();
@@ -45,7 +45,8 @@ class Kernel extends ConsoleKernel
         $schedule->command('orders:check-delivery')->hourly();
         $schedule->command('sync:emag')->hourly();
         $schedule->job(new ReleaseStaleLockedOrders())->everyFiveMinutes();
-        $schedule->command('import:linsonmoto --tries=3')->dailyAt('08:00');
+        $schedule->command('import:linsonmoto')->dailyAt('06:00');
+        $schedule->command('php artisan queue:work --queue=linsonmoto --tries=5 --timeout=120 --stop-when-empty')->dailyAt('06:30');
     }
 
     /**

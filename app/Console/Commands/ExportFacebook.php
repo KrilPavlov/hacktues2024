@@ -38,59 +38,86 @@ class ExportFacebook extends Command
      */
     public function handle()
     {
-        $items = Item::where('quantity', '>', 0)->get();
+        $filePath = public_path('facebook.xml');
+        $fileHandle = fopen($filePath, 'w');
 
-        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
-        $xml .= '<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">' . PHP_EOL;
-        $xml .= '<channel>' . PHP_EOL;
-
-        $xml .= '<title>MaxAuto24 - Магазин за Автоаксесоари и Консумативи</title>' . PHP_EOL;
-        $xml .= '<link>'.route('home').'</link>' . PHP_EOL;
-        $xml .= '<description>Голям избор на автоаксесоари и консумативи за интериора и екстериора на много добри цени и за различни марки автомобили: БМВ, Мерцедес, Опел, Пежо, Рено и др.</description>' . PHP_EOL;
-
-        $labelCount = 0;
-        foreach ($items as $item) {
-            $xml .= '<item>'.PHP_EOL;
-            $xml .= '<g:id>{{ $item->id }}</g:id>'.PHP_EOL;
-            $xml .= '<g:title>'.decode_string($item->name) .'</g:title>'.PHP_EOL;
-            if($item->text) {
-                $xml .= '<g:description>'. decode_string($item->text) .'</g:description>'.PHP_EOL;
-            }
-            else {
-                $xml .= '<g:description>'. decode_string($item->description) .'</g:description>'.PHP_EOL;
-            }
-            $xml .= '<g:link>'.route('items.show', $item->url).'</g:link>'.PHP_EOL;
-            $xml .= '<g:image_link>'.$item->getImagePath('Big') .'</g:image_link>'.PHP_EOL;
-            if($item->brand) {
-                $xml .= '<g:brand>'. decode_string($item->brand->name) .'</g:brand>'.PHP_EOL;
-            }
-            else {
-                $xml .= '<g:brand>MaxAuto24</g:brand>'.PHP_EOL;
-            }
-            $xml .= '<g:condition>new</g:condition>'.PHP_EOL;
-            $xml .= '<g:availability>'. $item->getAvailabilityForFacebookExport() .'</g:availability>'.PHP_EOL;
-            $xml .= '<g:price>'. $item->price .' BGN</g:price>'.PHP_EOL;
-            if($item->hasPromo()) {
-                $xml .= '<g:sale_price>'. $item->getFinalPrice() .' BGN</g:sale_price>'.PHP_EOL;
-                $xml .= '<g:custom_label_'. $labelCount .'>Намален</g:custom_label_'. $labelCount .'>'.PHP_EOL;
-                $labelCount++;
-            }
-            if($item->isNew()) {
-                $xml .= '<g:custom_label_'. $labelCount .'>Ново</g:custom_label_'. $labelCount .'>'.PHP_EOL;
-                $labelCount++;
-            }
-
-            if($item->getLabel()) {
-                $xml .= '<g:custom_label_'. $labelCount .'>'. $item->getLabel() .'</g:custom_label_'. $labelCount .'>'.PHP_EOL;
-                $labelCount++;
-            }
-            $xml .= '<g:product_type>'. $item->getCategoryForExport() .'</g:product_type>'.PHP_EOL;
-            $xml .= '</item>'.PHP_EOL;
+        if ($fileHandle === false) {
+            $this->error('Failed to open file for writing.');
+            return 1;
         }
 
-        $xml .= '</channel>'.PHP_EOL;
-        $xml .= '</rss>';
+        // Write XML header
+        fwrite($fileHandle, '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL);
+        fwrite($fileHandle, '<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">' . PHP_EOL);
+        fwrite($fileHandle, '<channel>' . PHP_EOL);
 
-        file_put_contents(public_path('facebook.xml'), $xml);
+        fwrite($fileHandle, '<title>MaxAuto24 - Магазин за Автоаксесоари и Консумативи</title>' . PHP_EOL);
+        fwrite($fileHandle, '<link>'.route('home').'</link>' . PHP_EOL);
+        fwrite($fileHandle, '<description>Голям избор на автоаксесоари и консумативи за интериора и екстериора на много добри цени и за различни марки автомобили: БМВ, Мерцедес, Опел, Пежо, Рено и др.</description>' . PHP_EOL);
+
+        $labelCount = 0;
+        $processedCount = 0;
+
+        // Process items in chunks to avoid memory exhaustion
+        Item::where('quantity', '>', 0)
+            ->with('brand') // Eager load brand to avoid N+1 queries
+            ->chunk(100, function ($items) use ($fileHandle, &$labelCount, &$processedCount) {
+                foreach ($items as $item) {
+                    $itemXml = '<item>'.PHP_EOL;
+                    $itemXml .= '<g:id>'.$item->id.'</g:id>'.PHP_EOL;
+                    $itemXml .= '<g:title>'.htmlspecialchars(decode_string($item->name), ENT_XML1, 'UTF-8') .'</g:title>'.PHP_EOL;
+                    
+                    if($item->text) {
+                        $itemXml .= '<g:description>'. htmlspecialchars(decode_string($item->text), ENT_XML1, 'UTF-8') .'</g:description>'.PHP_EOL;
+                    }
+                    else {
+                        $itemXml .= '<g:description>'. htmlspecialchars(decode_string($item->description), ENT_XML1, 'UTF-8') .'</g:description>'.PHP_EOL;
+                    }
+                    
+                    $itemXml .= '<g:link>'.htmlspecialchars(route('items.show', $item->url), ENT_XML1, 'UTF-8').'</g:link>'.PHP_EOL;
+                    $itemXml .= '<g:image_link>'.htmlspecialchars($item->getImagePath('Big'), ENT_XML1, 'UTF-8') .'</g:image_link>'.PHP_EOL;
+                    
+                    if($item->brand) {
+                        $itemXml .= '<g:brand>'. htmlspecialchars(decode_string($item->brand->name), ENT_XML1, 'UTF-8') .'</g:brand>'.PHP_EOL;
+                    }
+                    else {
+                        $itemXml .= '<g:brand>MaxAuto24</g:brand>'.PHP_EOL;
+                    }
+                    
+                    $itemXml .= '<g:condition>new</g:condition>'.PHP_EOL;
+                    $itemXml .= '<g:availability>'. htmlspecialchars($item->getAvailabilityForFacebookExport(), ENT_XML1, 'UTF-8') .'</g:availability>'.PHP_EOL;
+                    $itemXml .= '<g:price>'. $item->price .' BGN</g:price>'.PHP_EOL;
+                    
+                    if($item->hasPromo()) {
+                        $itemXml .= '<g:sale_price>'. $item->getFinalPrice() .' BGN</g:sale_price>'.PHP_EOL;
+                        $itemXml .= '<g:custom_label_'. $labelCount .'>Намален</g:custom_label_'. $labelCount .'>'.PHP_EOL;
+                        $labelCount++;
+                    }
+                    
+                    if($item->isNew()) {
+                        $itemXml .= '<g:custom_label_'. $labelCount .'>Ново</g:custom_label_'. $labelCount .'>'.PHP_EOL;
+                        $labelCount++;
+                    }
+
+                    if($item->getLabel()) {
+                        $itemXml .= '<g:custom_label_'. $labelCount .'>'. htmlspecialchars($item->getLabel(), ENT_XML1, 'UTF-8') .'</g:custom_label_'. $labelCount .'>'.PHP_EOL;
+                        $labelCount++;
+                    }
+                    
+                    $itemXml .= '<g:product_type>'. htmlspecialchars($item->getCategoryForExport(), ENT_XML1, 'UTF-8') .'</g:product_type>'.PHP_EOL;
+                    $itemXml .= '</item>'.PHP_EOL;
+
+                    fwrite($fileHandle, $itemXml);
+                    $processedCount++;
+                }
+            });
+
+        // Write XML footer
+        fwrite($fileHandle, '</channel>'.PHP_EOL);
+        fwrite($fileHandle, '</rss>');
+        fclose($fileHandle);
+
+        $this->info("Successfully exported {$processedCount} items to facebook.xml");
+        return 0;
     }
 }

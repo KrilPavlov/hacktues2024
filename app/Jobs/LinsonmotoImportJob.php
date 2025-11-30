@@ -32,15 +32,14 @@ class LinsonmotoImportJob implements ShouldQueue
      * @return void
      */
 
-    public $tries   = 5;      // or set via --tries on the worker
-    public $backoff = 60;     // seconds between retries (single int or [60,120,300])
-    public $timeout = 3600;   // seconds; make this comfortably > worst-case handle() time
+    public int $tries = 3;
+    public int $timeout = 3600;
+    public string $queue = 'linsonmoto';
 
 
-    public function __construct()
-    {
-        //
-    }
+    public function __construct(
+        public int $chunkSize = 300
+    ) {}
 
     /**
      * Execute the job.
@@ -48,31 +47,9 @@ class LinsonmotoImportJob implements ShouldQueue
      * @return void
      */
     public function handle()
+
     {
-        // Store the xml file
-        $email = 'contact@maxauto24.com';
-        $pass = 'YKW-m8M-pzE-KZ9';
-
-        if (!$email || !$pass) {
-            $this->error('Липсва конфигурация за email или парола.');
-            return Command::FAILURE;
-        }
-
-        //Set default values 
-        Item::where('linsonmoto_id', '!=', null)->update(['quantity' => 0]);
-        LinsonmotoProduct::query()->delete();
-
-        $response = Http::asForm()->post('https://linsonmoto.bg/partners/download.php', [
-            'email' => $email,
-            'pass' => $pass,
-        ]);
-
-        if (!$response->ok()) {
-            $this->error("HTTP грешка: " . $response->status());
-            return Command::FAILURE;
-        }
-        $saved = Storage::put('linson/products.xml', $response->body());
-
+        DownloadFeedJob::dispatchSync();
 
         // Get the items form the file
         $xmlContent = Storage::get('linson/products.xml');
@@ -129,6 +106,7 @@ class LinsonmotoImportJob implements ShouldQueue
             $maxauto_item = Item::where('linsonmoto_id', $item->linsonmoto_id)->first();
             if ($maxauto_item) {
                 $maxauto_item->quantity = 10;
+                $maxauto_item->synced_at = now();
                 $maxauto_item->save();
             } else {
                 $maxauto_item = $this->createItem($item, $brand);
@@ -160,6 +138,7 @@ class LinsonmotoImportJob implements ShouldQueue
             $item->published = true;
             $item->linsonmoto_id = $data->linsonmoto_id;
             $item->delivery = 1;
+            $item->synced_at = now();
             $item->save();
 
             $this->setSeo($item);
@@ -205,20 +184,21 @@ class LinsonmotoImportJob implements ShouldQueue
                 if (strtolower($option['stock']) === 'in stock') {
                     $exist_option = ItemType::where('name', $option['name'])
                         ->where('item', $item->id)
-                        ->where('class', 3)->first();
+                        ->where('class', 2)->first();
                     if (!$exist_option) {
                         $exist_option = new ItemType;
                         $exist_option->item = $item->id;
-                        $exist_option->class = 3;
+                        $exist_option->class = 2;
                         $exist_option->price = 0;
                         $exist_option->quantity = 10;
                         $exist_option->name = $option['name'];
                         $exist_option->value = 'Конфигурация';
                         $exist_option->type_id = 0;
                         $exist_option->save();
-                    } else {
-                        $exist_option->quantity = 10;
                     }
+                    $exist_option->quantity = 10;
+                    $exist_option->class = 2;
+                    $exist_option->save();
                 }
             }
         }

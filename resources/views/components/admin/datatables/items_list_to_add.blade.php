@@ -51,6 +51,14 @@
                                 <span data-kt-ecommerce-edit-order-filter="price"><b>{{$warehouse[7]}}</b></span>
                             </div>
                             @endif
+                            @php
+                                $synced_at = $addItem->getSyncedAt();
+                            @endphp
+                            @if($synced_at)
+                            <div class="fw-bold fs-7">Синхронизирано на:
+                                <span data-kt-ecommerce-edit-order-filter="price"><b>{{$synced_at}}</b></span>
+                            </div>
+                            @endif
                         </div>
                     </td>
                 </tr>

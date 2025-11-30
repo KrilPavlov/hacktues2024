@@ -53,6 +53,13 @@
                     'id' => 'vat',
                     'required' => true,
                 ])
+                @include('partials.input', [
+                    'name' => 'city',
+                    'type' => 'text',
+                    'placeholder' => 'Населено място',
+                    'id' => 'city',
+                    'required' => true,
+                ])
                 <button type="button" id="submitBtn" class="btn btn-primary w-100 text-center">Заяви</button>
             </form>
         </section>

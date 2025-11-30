@@ -143,10 +143,14 @@ class ItemService
         $item->edate = null;
 
         if (isset($data['fdate']) && $data['promo']) {
-            $item->fdate = DateTime::createFromFormat('d.m.Y', $data['fdate'])->getTimestamp();
+            $dt = DateTime::createFromFormat('d.m.Y', $data['fdate']);
+            $dt->setTime(0, 0, 0); // 00:00:00
+            $item->fdate = $dt->getTimestamp();
         }
         if (isset($data['tdate']) && $data['promo']) {
-            $item->tdate = DateTime::createFromFormat('d.m.Y', $data['tdate'])->getTimestamp();
+            $dt = DateTime::createFromFormat('d.m.Y', $data['tdate']);
+            $dt->setTime(23, 59, 59); // 23:59:59
+            $item->tdate = $dt->getTimestamp();
         }
         if (isset($data['sdate']) && $data['b2b_promo']) {
             $item->sdate = DateTime::createFromFormat('d.m.Y', $data['sdate'])->getTimestamp();

@@ -169,7 +169,7 @@
             <div class="price">
                 <p>Цена:</p>
                 <span
-                    >{{ product.price.toFixed(2) }} лв. / {{ convertToEur(product.price) }}</span
+                    >{{ product.price }} лв. / {{ convertToEur(product.price) }}</span
                 >
             </div>
         </div>

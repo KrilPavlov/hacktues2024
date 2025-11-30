@@ -41,6 +41,8 @@ class SyncGensoft extends Command
      */
     public function handle()
     {
+        $message = now() . ' - Start gensoft sync!';
+        Log::info($message);
         $all = $this->option('all');
         $productIds = $this->argument('products');
 

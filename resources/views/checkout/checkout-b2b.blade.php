@@ -314,7 +314,7 @@
                                 </div>
                             </div>
                             @endif
-                            <div class="disc">
+                            <div class="disc" v-if="save_total">
                                 Отстъпка:</p>
                                <div class="basket__price-wrapper">
                                         <span>@{{ save_total  + ' лв. / '}}</span>
@@ -373,8 +373,8 @@
 
                                 </div>
                                 @endif
-                                <div class="disc">
-                                    <p>{{ Auth::user()->percentage }}% Отстъпка:</p>
+                                <div class="disc" v-if="save_total">
+                                    <p>Отстъпка:</p>
                                     {{-- @if(getCurrency() == 'EUR')
                                         <span>@{{ save_total_eur }} &euro;</span>
                                     @else --}}

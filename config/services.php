@@ -33,6 +33,11 @@ return [
     'klaviyo' => [
         'base_url' => env('KLAVIYO_BASE_URL'),
         'api_key' => env('KLAVIYO_API_KEY')
+    ],
+
+    'linsonmoto' => [
+        'email' => env('LINSONMOTO_EMAIL'),
+        'pass' => env('LINSONMOTO_PASS')
     ]
 
 ];

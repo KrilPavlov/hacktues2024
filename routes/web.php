@@ -109,13 +109,42 @@ use Illuminate\Support\Facades\Artisan;
 
 Route::get('/debug-sentry', function () {
     \Sentry\captureMessage('Това е тестово съобщение');
-
 });
 
-Route::get('/linson-moto-test/{category}', function($category){
+Route::get('/linson-moto-test/{category}', function ($category) {
     $items = LinsonmotoProduct::where('category', 'like', "%{$category}%")->get();
-    dd($items);
 });
+// Route::get('/linsonmoto/products-xml', function () {
+//     $path = storage_path('app/linson/products.xml');
+//     return response()->file($path);
+// });
+Route::get('/linsonmoto/products-xml', function () {
+    $path = storage_path('app/linson/products.xml');
+
+    $reader = new XMLReader();
+    $reader->open($path);
+
+    $output = '<?xml version="1.0" encoding="UTF-8"?><products>';
+
+    $count = 0;
+
+    while ($reader->read()) {
+        if ($reader->nodeType === XMLReader::ELEMENT && $reader->name === 'product') {
+            $output .= $reader->readOuterXML();
+            $count++;
+
+            if ($count >= 300) {
+                break;
+            }
+        }
+    }
+
+    $output .= '</products>';
+
+    return response($output, 200)
+        ->header('Content-Type', 'application/xml');
+});
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('joomla-export', [JoomlaExportController::class, 'index']);
@@ -386,7 +415,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             LinsonmotoImportJob::dispatch();
             return redirect()->back()->with('success', 'Командата е стартирана.');
         })->name('import-linsonmoto-products');
-        
+
         Route::resource('linsonmoto-categories', LinsonmotoController::class)->except('update');
         Route::resource('linsonmoto-products', LinsonmotoProductsController::class);
 
@@ -438,7 +467,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('free-delivery', AdminFreeDeliveryController::class)->except('destroy');
         Route::resource('statuses', AdminStatusController::class);
-});
+    });
 
     Route::middleware(['marketing'])->group(function () {
         Route::resource('discounts', AdminDiscountController::class);

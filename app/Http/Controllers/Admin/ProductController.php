@@ -46,7 +46,6 @@ class ProductController extends Controller
     }
     public function getDatatable(Request $request)
     {
-        // dd($request->all());
         $items = Item::withoutGlobalScopes()
             ->when(
                 $request->search,
@@ -99,6 +98,11 @@ class ProductController extends Controller
                 $request->outofstock === 'true',
                 fn($query) =>
                 $query->where('quantity', 0)
+            )
+            ->when(
+                $request->blackFriday === 'true',
+                fn($query) =>
+                $query->where('is_in_black_friday', 1)
             )
             ->when(
                 $request->wrongUrl === 'true',
@@ -229,8 +233,7 @@ class ProductController extends Controller
         $item_colors = ItemType::where('item', $product->id)->where('class', 1)->get();
         $item_sizes = ItemType::where('item', $product->id)->where('class', 2)->where('value', 'Размер')->get();
         $item_variations = ItemType::where('item', $product->id)->where('class', 2)->where(function ($q) {
-            $q->where('value', '!=', 'Размер')
-                ->orWhereNull('value');
+            $q->where('value', '!=', 'Размер');
         })->get();
         $media = $product->media->sortBy('sort');
 

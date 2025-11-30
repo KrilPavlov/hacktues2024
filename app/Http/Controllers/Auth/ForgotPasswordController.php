@@ -20,7 +20,9 @@ class ForgotPasswordController extends Controller
         }
 
         if (!$user) {
-            throw new \Exception('User not found');
+            if ($request->ajax()) {
+                return 'false';
+            }
         }
 
         // send notification about the password
@@ -58,7 +60,7 @@ class ForgotPasswordController extends Controller
             throw new \Exception('User not found');
         }
 
-//        $user->password_reset_token = null;
+        //        $user->password_reset_token = null;
         $user->password = md5($user->email . md5($request->password));
         $user->save();
 

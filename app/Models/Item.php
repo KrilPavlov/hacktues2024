@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Scopes\ItemSortScope;
 use App\Scopes\ItemStatusScope;
 use Barryvdh\Debugbar\Facades\Debugbar;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
@@ -260,6 +261,7 @@ class Item extends Model
     {
         $image = $this->getImage();
 
+
         return str_contains($image, 'https://linsonmoto.bg/') ? $image : asset('Images/Items/' . $size . '/' . $image);
     }
 
@@ -296,7 +298,6 @@ class Item extends Model
 
     public function hasManufacturerPromo(): bool
     {
-        // Ако няма производител → няма как да има промо
         if (!$this->manufacturer) {
             return false;
         }
@@ -306,11 +307,15 @@ class Item extends Model
 
         $user = Auth::user();
 
-        return match (true) {
-            $brand && $brand->discount > 0 => true,
-            $user && !$user->isAdmin() && $user->hasDiscountToSpecificManufacturer($this->manufacturer) > 0 => true,
-            default => false,
-        };
+        if ($brand && $brand->discount > 0) {
+            return true;
+        }
+
+        if ($user && !$user->isAdmin() && $user->hasDiscountToSpecificManufacturer($this->manufacturer) > 0) {
+            return true;
+        }
+
+        return false;
     }
     public function hasProductPromo()
     {
@@ -462,29 +467,41 @@ class Item extends Model
         return $category_discount > $brand_discount ? $category_discount : $brand_discount;
     }
 
-    public function getFinalPriceB2b($convert = false)
+    public function getFinalPriceB2bFloat($quantity = 0)
+    {
+        $discount = Auth::user()->percentage;
+        if (isB2b()) {
+            $additional_discount = $this->getB2bAdditionalDiscount();
+            if ($additional_discount && $additional_discount > $discount) {
+                $discount = $additional_discount > $discount ? $additional_discount : $discount;
+            }
+
+            $carton_discount = $this->getCartonDiscount($quantity);
+            if ($carton_discount) {
+                $discount = $carton_discount > $discount ? $carton_discount : $discount;
+            }
+            $discountedB2bPrice = removePercent($this->value, $discount);
+            return $discountedB2bPrice;
+        }
+        return $this->value;
+    }
+
+    public function getCartonDiscount($quantity = 0)
+    {
+        if ($quantity && $this->hasCartonDiscount() && $this->carton_quantity <= $quantity) {
+            return $this->carton_product_discount;
+        }
+        return 0;
+    }
+    public function getFinalPriceB2b($convert = false, $quantity = 0)
     {
         $currency = getCurrency();
-        $discount = Auth::user()->percentage;
-        // $discount = Auth::user()->percentage + ($category_discount ?? 0);
-        if (isB2b()) {
-            $discountedB2bPrice = removePercent($this->value, $discount);
-            $additional_discount = $this->getB2bAdditionalDiscount();
-            if ($additional_discount) {
-                $discountedB2bPrice = removePercent($discountedB2bPrice, $additional_discount);
-            }
-            if ($convert) {
-                return priceFormat(convertCurrency($discountedB2bPrice, $currency));
-            }
-
-            return priceFormat($discountedB2bPrice);
-        }
+        $discountedB2bPrice = $this->getFinalPriceB2bFloat($quantity);
 
         if ($convert) {
-            return priceFormat(convertCurrency($this->value, $currency));
+            return priceFormat(convertCurrency($discountedB2bPrice, $currency));
         }
-
-        return priceFormat($this->value);
+        return priceFormat($discountedB2bPrice);
     }
 
     public function getFinalValue($convert = false)
@@ -602,7 +619,9 @@ class Item extends Model
     protected function getB2bStatusData(): array
     {
         $user = Auth::user();
-
+        if (!$this->canOrder()) {
+            return ['class' => 'exhausted', 'label' => 'Изчерпан'];
+        }
         // Проверка по склад
         if ($user?->operatorRelation) {
             $warehouse = $user->operatorRelation->warehouse;
@@ -1169,5 +1188,49 @@ class Item extends Model
             $warehouse_quantity = $db_warehouses[$warehouses[$warehouse_number]];
         }
         return $warehouse_quantity;
+    }
+
+    public function getSyncedAt()
+    {
+        if ($this->synced_at) {
+            return \Carbon\Carbon::parse($this->synced_at)->format('d.m.Y H:i');
+        }
+    }
+
+    public function hasBlackFridayBadge()
+    {
+        if(!isB2b()){
+            if(BlackFriday::active()->exists() && $this->is_in_black_friday){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public function hasCartonDiscount()
+    {
+        $has_carton_quantity = $this->carton_quantity && $this->carton_quantity > 0;
+        $has_carton_discount = $this->carton_product_discount && $this->carton_product_discount > 0;
+
+        return $has_carton_quantity && $has_carton_discount;
+    }
+
+    public function getCartonQuantity()
+    {
+        return $this->carton_quantity ?? 0;
+    }
+
+    // The discount of carton is in %
+    public function getCartonDiscountValue()
+    {
+        if ($this->hasCartonDiscount()) {
+            return removePercent($this->value, $this->carton_product_discount);
+        }
+        // return $this->getFinalPriceB2bFloat();
+        return $this->value;
+    }
+    public function getDiscountPercentage()
+    {
+        return $this->carton_product_discount;
     }
 }
