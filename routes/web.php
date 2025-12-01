@@ -133,7 +133,7 @@ Route::get('/linsonmoto/products-xml', function () {
             $output .= $reader->readOuterXML();
             $count++;
 
-            if ($count >= 300) {
+            if ($count >= 5000) {
                 break;
             }
         }
