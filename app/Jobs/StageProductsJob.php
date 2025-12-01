@@ -62,38 +62,18 @@ class StageProductsJob implements ShouldQueue
         $outOfStock = 0;
         $failedCategoryValidation = 0;
         $processed = 0;
-        $firstElements = []; // За диагностика - първите 5 елемента
-        $maxDiagnosticElements = 5;
 
-        // Четем всички продукти от XML
-        // Използваме XMLReader да търси конкретни елементи (обикновено "Product" или "product")
         while ($reader->read()) {
-            // Пропускаме всичко което не е елемент
-            if ($reader->nodeType !== \XMLReader::ELEMENT) {
-                continue;
-            }
-            
-            // Пропускаме кореновия елемент (depth 0)
-            if ($reader->depth === 0) {
+            if ($reader->nodeType !== \XMLReader::ELEMENT || $reader->depth !== 1) {
                 continue;
             }
 
             $totalInXml++;
             $nodeName = $reader->name;
-            
-            // Записваме информация за първите няколко елемента за диагностика
-            if (count($firstElements) < $maxDiagnosticElements) {
-                $firstElements[] = [
-                    'name' => $nodeName,
-                    'depth' => $reader->depth,
-                    'nodeType' => $reader->nodeType,
-                ];
-            }
-            
             $outerXml = $reader->readOuterXml();
             if (!$outerXml) {
                 $emptyOuterXml++;
-                $reader->next($nodeName);
+                $reader->next();
                 continue;
             }
 
