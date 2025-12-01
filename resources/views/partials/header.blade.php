@@ -170,7 +170,7 @@
                                         </g>
                                     </g>
                                 </svg>
-                            </i>Избрани продукти
+                            </i>Любими продукти
                         </a>
                         @else
                         <a href="{{ route('login') }}"> <i> <svg xmlns="http://www.w3.org/2000/svg" width="16.813" height="16.813" viewBox="0 0 16.813 16.813">
@@ -227,6 +227,12 @@
                         </svg>
                     </a>
                 </div>
+                <a class="fav-btn px-3" href="{{ route('favorite') }}">
+                    <div>
+                        <span class="cart-label">{{ Auth::user()->favoriteItems()->count() }}</span>
+                        <x-icons.heart />
+                    </div>
+                </a>
                 @endauth
 
                 <cart currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}"></cart>
