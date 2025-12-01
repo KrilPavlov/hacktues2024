@@ -2649,13 +2649,13 @@ div.price {
     img{
         opacity: 0.8;
     }
-    .btn-cont-item button,.btn-cont-item--like{
+    .btn-cont-item button{
         background-color: #bbb;
         color: #000 !important;
         transition: background-color 0.2s ease;
     }
     &:hover{
-        .btn-cont-item button,.btn-cont-item--like{
+        .btn-cont-item button{
             background-color: #9c9c9c;
         }
     }

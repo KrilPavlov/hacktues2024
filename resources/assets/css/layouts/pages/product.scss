@@ -1140,7 +1140,6 @@ section.page div.rside .price span.old p {
 }
 
 section.page div.brand {
-    display: flex;
     position: relative;
     border-bottom: 1px solid #ededed;
     padding: 0;
@@ -1162,7 +1161,7 @@ section.page div.brand p {
     float: left;
     font-size: 12px;
     line-height: 16px;
-    // padding: 20px 0 0;
+    padding: 20px 0 0;
     margin: 0;
     color: #666;
 }
@@ -1265,7 +1264,6 @@ section.page div.action a.button[disabled] {
     opacity: 0.6;
 }
 
-<<<<<<< HEAD
 section.page a.like {
     display: block;
     float: left;
@@ -1366,8 +1364,6 @@ section.page a.share:hover {
     color: var(--primary) !important;
     text-decoration: none;
 }
-=======
->>>>>>> add-to-fav
 
 section.page div.support {
     position: relative;
@@ -1744,10 +1740,7 @@ section.page article ul.new li a.item {
     justify-content: center;
 }
 section.page article ul.new li a.item > * {
-    margin: unset;
-}
-section.page article ul.new li a.item > .btn-cont-item--like {
-  margin-top: 1.5rem; 
+  margin: unset;
 }
 .promo-container{
     display: grid;
@@ -2092,7 +2085,10 @@ div.tellpopup label.txt {
 
     section.page div.price span,
     section.page div.action a.btn,
-    section.page div.action a.button{
+    section.page div.action a.button,
+    section.page a.like,
+    section.page a.like-b2b,
+    section.page a.share {
         width: auto;
         display: block;
         float: none;
@@ -2746,48 +2742,6 @@ div.price {
         background-color: #fe7804 !important;
         &:hover{
             background-color: #cf6202 !important;
-        }
-    }
-}
-.like_and_share{
-    height: 50px;
-    width: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    margin-bottom: 1rem;
-    align-self: flex-end;
-    padding-left: 0.5rem;
-    .like-b2b svg,.like svg{
-        width: 22px !important;
-        height: 19px !important;
-        margin: unset !important;
-    }
-    .like-b2b,.like,.share{
-        height: 48px;
-        width: 48px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: thin solid #bcbcbc;
-        transition: border-color 0.2s ease;
-        svg{
-            transition: transform 0.2s ease;
-        }
-        &:hover{
-            border-color: var(--primary);
-            svg{
-                transform: scale(1.05);
-            }
-        }
-    }
-    .like,.like-b2b{
-        &.yes svg{
-            fill: var(--primary);
-        }
-        &.no svg{
-            fill: none;
         }
     }
 }

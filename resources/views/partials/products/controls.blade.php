@@ -39,18 +39,17 @@
         @endif
         <div class="clear"></div>
     </div>
-    <div class="brand">
-        @if ($item->brand)
+    @if ($item->brand)
+        <div class="brand">
             <img width="170px" height="95px" alt="{{ $item->brand->image_alt ?? $item->brand->name }} - {{ $altCount }}"
                 title="{{ $item->brand->image_alt ?? $item->brand->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy"
                 src="{{ asset('Images/Brands/' . $item->brand->image) }}" style="">
             @php $altCount++ @endphp
             <p><strong>{{ $item->brand->name }}</strong>{{ $item->brand->getTextCutted() }}<a
                     href="{{ route('manufacturers.show', $item->brand->url) }}">виж<em></em></a></p>
-        @endif
-        @include('partials.products.like-share')
-        <div class="clear"></div>
-    </div>
+            <div class="clear"></div>
+        </div>
+    @endif
     @if ($item->text)
         <div class="description">{!! $item->text !!}</div>
     @endif
@@ -178,7 +177,46 @@
             <a dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button" disabled>Добави в
                 количката</a>
         @endif
-
+        <div class="like_and_share">
+            @if (Auth::check())
+                @if (Auth::user()->favoriteItems->contains($item))
+                    <a rev="{{ $item->id }}" class="like yes"><em></em>Продуктът е харесан</a>
+                @else
+                    <a rev="{{ $item->id }}" class="like no"><em></em>Харесай продукта</a>
+                @endif
+            @else
+                @if (session()->has('likes') && array_key_exists($item->id, session('likes')))
+                    <a rev="{{ $item->id }}" class="like yes"><em></em>Продуктът е харесан</a>
+                @else
+                    <a rev="{{ $item->id }}" class="like no"><em></em>Харесай продукта</a>
+                @endif
+            @endif
+            <a href="javascript:;" class="share" data-fancybox="share" data-src="#share">
+                <em></em>Сподели продукта
+            </a>
+            <div id="share" class="shere">
+                <span
+                    data-link="https://www.facebook.com/sharer.php?u={{ rawurlencode(url()->current()) }}&t={{ rawurlencode($item->name) }}"
+                    target="_blank" class="social-link facebook">
+                    <p></p>Facebook
+                </span>
+                <span
+                    data-link="https://twitter.com/share?url={{ rawurlencode(url()->current()) }}&via={{ rawurlencode($item->name) }}"
+                    target="_blank" class="social-link twitter">
+                    <p></p>Twitter
+                </span>
+                <span
+                    data-link="https://pinterest.com/pin/create/button/?url={{ rawurlencode(url()->current()) }}&media={{ rawurlencode($item->getImagePath()) }}&description={{ rawurlencode($item->name) }}"
+                    target="_blank" class="social-link pinterest">
+                    <p></p>Pinterest
+                </span>
+                <span
+                    data-link="https://www.linkedin.com/shareArticle?mini=true&url={{ rawurlencode(url()->current()) }}&title={{ rawurlencode($item->name) }}"
+                    target="_blank" class="social-link linkedin">
+                    <p></p>LinkedIn
+                </span>
+            </div>
+        </div>
         {{-- <div class="clear"></div> --}}
     </div>
     <div id="tellform" class="tellpopup">

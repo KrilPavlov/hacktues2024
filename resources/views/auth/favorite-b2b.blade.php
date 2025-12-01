@@ -30,12 +30,12 @@
                     <p></p>
                     </li>
                     @endif
-                    <li>Любими продукти</li>
+                    <li>Избрани продукти</li>
                 </ul>
             </span>
         </div>
         <span class="count">
-            <h1><strong>любими </strong>продукти</h1>
+            <h1><strong>избрани </strong>продукти</h1>
         </span>
     </section>
     <section class="page">

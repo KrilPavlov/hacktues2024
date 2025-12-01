@@ -379,38 +379,6 @@ section.page article ul.similar-products .item.list div.img
   left: 20px
 
 
-.item > .btn-cont-item
-  .like
-    width: fit-content
-    margin-left: 1rem
-    svg
-      height: 22px
-
-:is(.item, .btn-cont-item) > :is(.btn-cont-item--like, .like)
-  background: unset
-  border: thin solid #bcbcbc
-  transition: border-color 0.2s ease
-  justify-content: center
-  background: white
-  &:hover
-    border-color: var(--primary)
-  .like--b2b
-    background: unset
-    border: unset
-    justify-content: center
-    gap: 10px
-  .yes svg
-    fill: var(--primary)
-  
-  .no svg
-    fill: non
-.item > .btn-cont-item
-  .like
-    &.yes svg
-        fill: var(--primary)
-    &.no svg
-        fill: none
-
 .item > .btn-cont-item .b2b.add-to-cart
   text-align: center
   justify-content: center
