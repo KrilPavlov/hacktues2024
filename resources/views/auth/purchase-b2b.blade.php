@@ -178,16 +178,20 @@
                             <div class="clear"></div>
                         </a>
                     </td>
-                    <td align="center" valign="middle" class="trci2">{{ $item->getPriceConverted() }} {!! $order->getCurrencySymbol() !!}</td>
+                    <td align="center" valign="middle" class="trci2">{{ number_format($item->price, 2) }} лв. / {{ convertInEur($item->price) }}</td>
                     <td align="center" valign="middle" class="trci3">{{ $item->quantity }}</td>
-                    <td align="center" valign="middle" class="trci4"><strong>{{ $item->getTotalPriceConverted() }} {!! $order->getCurrencySymbol() !!}</strong></td>
+                    <td align="center" valign="middle" class="trci4"><strong>{{ number_format($item->price * $item->quantity, 2) }} лв. / {{ convertInEur($item->price * $item->quantity) }}</strong></td>
                 </tr>
                 @endforeach
                 </tbody></table>
 			<span class="total">
-				<strong class="mb-3">Обща сума</strong>{{ $order->getProductsTotalConverted() }} {!! $order->getCurrencySymbol() !!}<br>
-				<strong class="mb-3">ДДС 20% (включено)</strong>{{ number_format($order->getVatConverted(), 2) }} {!! $order->getCurrencySymbol() !!}<br>
-				<strong>Тотал</strong>{{ number_format($order->getAmountConverted(), 2) }} {!! $order->getCurrencySymbol() !!}
+                @php
+                    $order_total = $order->getProductsTotal();
+                    $vat = $order->getVatConverted();
+                @endphp
+				<strong class="mb-3">Обща сума</strong>{{ $order_total }} лв. / {{ convertInEur($order_total) }}<br>
+				<strong class="mb-3">ДДС 20% (включено)</strong>{{ number_format($vat, 2) }} лв. / {{ convertInEur($vat) }}<br>
+				<strong>Тотал</strong>{{ number_format($order->getAmountConverted(), 2) }} лв. / {{ convertInEur($order->getAmountConverted()) }}
 			</span>
 			<div class="cleall"></div>
 		</span>

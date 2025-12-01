@@ -224,7 +224,8 @@ class Order extends Model
     public function getVatConverted()
     {
         $vatvalue = $this->getVat();
-        return priceFormat($vatvalue / $this->rate);
+        return priceFormat($vatvalue);
+        // return priceFormat($vatvalue / $this->rate);
     }
 
     public function getDeliveryPrice()
