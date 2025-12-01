@@ -49,7 +49,25 @@
                             @if($homeProductSlider->show_view_btn)
                                 <div class="btn-cont-item">
                                     <a class="primary-btn" href="{{ route('items.show', $item->url) }}">Разгледай</a>
+                                    @if(!isB2b())
+                                        @auth
+                                            @if (Auth::user()->favoriteItems->contains($item))
+                                                <button type="button" rev="{{ $item->id }}" class="like yes"><x-icons.heart-full /></button>
+                                            @else
+                                                <button type="button" rev="{{ $item->id }}" class="like no"><x-icons.heart /></button>
+                                            @endif
+                                        @endauth
+                                    @endif
                                 </div>
+                                @if(isB2b())
+                                    <div class="btn-cont-item btn-cont-item--like mt-3">
+                                        @if (Auth::user()->favoriteItems->contains($item))
+                                            <button type="button" rev="{{ $item->id }}" class="like yes like--b2b"><x-icons.heart-full /> <span> Продуктът е харесан</span></button>
+                                        @else
+                                            <button type="button" rev="{{ $item->id }}" class="like no like--b2b"><x-icons.heart /> <span>Харесай продукта</span></button>
+                                        @endif
+                                    </div>
+                                @endif
                                 <div class="cleall"></div>
                             @endif
                         </div>

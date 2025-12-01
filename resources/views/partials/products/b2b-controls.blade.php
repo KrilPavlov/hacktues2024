@@ -17,12 +17,13 @@
                 title="{{ $item->name }} - {{ $altCount }} - MaxAuto24.com" class="lazy"
                 src="{{ asset('Images/Brands/' . $item->brand->image) }}" style="">
             @php $altCount++ @endphp
-            <p><strong>{{ $item->brand->name }}</strong>{{ $item->brand->getTextCutted() }}<a
-                    href="{{ route('manufacturers.show', $item->brand->url) }}">виж<em></em></a></p>
-            <div class="clear"></div>
-        </div>
-    @endif
-    @if ($item->b2b_text)
+            <p><strong>{{ $item->brand->name }}</strong>{{ $item->brand->getTextCutted() }}<a href="{{ route('manufacturers.show', $item->brand->url) }}">виж<em></em></a></p>
+        @endif
+        <div class="clear"></div>
+        @include('partials.products.like-share')
+        <div class="clear"></div>
+    </div>
+    @if($item->b2b_text)
         <div class="description">{!! $item->b2b_text !!}</div>
     @endif
     @if ($itemColors->count())
