@@ -10,6 +10,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Storage;
 use App\Models\LinsonmotoProduct;
+use Illuminate\Support\Facades\Log;
 
 class StageProductsJob implements ShouldQueue
 {
@@ -67,6 +68,11 @@ class StageProductsJob implements ShouldQueue
                 continue;
             }
 
+            if ($item->code == 39877) {
+                Log::info('Item with code 39877 detected', [
+                    'item' => $item
+                ]);
+            }
             if (!$this->isOk($item)) {
                 $reader->next($nodeName);
                 continue;
