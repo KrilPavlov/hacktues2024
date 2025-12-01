@@ -49,21 +49,32 @@ class StageProductsJob implements ShouldQueue
 
         $now = now();
         $buffer = [];
+        
+        // Броячи за статистика
+        $totalInXml = 0;
+        $emptyOuterXml = 0;
+        $invalidXml = 0;
+        $outOfStock = 0;
+        $failedCategoryValidation = 0;
+        $processed = 0;
 
         while ($reader->read()) {
             if ($reader->nodeType !== \XMLReader::ELEMENT || $reader->depth !== 1) {
                 continue;
             }
 
+            $totalInXml++;
             $nodeName = $reader->name;
             $outerXml = $reader->readOuterXml();
             if (!$outerXml) {
+                $emptyOuterXml++;
                 $reader->next();
                 continue;
             }
 
             $item = simplexml_load_string($outerXml, 'SimpleXMLElement', LIBXML_NOCDATA);
             if (!$item) {
+                $invalidXml++;
                 $reader->next($nodeName);
                 continue;
             }
@@ -73,10 +84,29 @@ class StageProductsJob implements ShouldQueue
                     'item' => $item
                 ]);
             }
-            if (!$this->isOk($item)) {
+            
+            // Детайлна проверка за причините за отхвърляне
+            $is_in_stock = isset($item->stock) && $item->stock != "Out of stock";
+            if (!$is_in_stock) {
+                $outOfStock++;
                 $reader->next($nodeName);
                 continue;
             }
+            
+            $hasValidCategory = LinsonmotoCategory::whereNotNull('category_id')
+                ->where(function ($q) use ($item) {
+                    $q->where('category', $item->category)
+                        ->orWhere('category', 'ПРОМОЦИИ');
+                })
+                ->exists();
+            
+            if (!$hasValidCategory) {
+                $failedCategoryValidation++;
+                $reader->next($nodeName);
+                continue;
+            }
+            
+            // Продуктът минава всички проверки - добавяме го в буфера
             $buffer[] = [
                 'linsonmoto_id' => (string) $item->vendor_ext_id,
                 'name'          => (string) $item->name,
@@ -91,6 +121,7 @@ class StageProductsJob implements ShouldQueue
                 'created_at'    => $now,
                 'updated_at'    => $now,
             ];
+            $processed++;
 
             if (count($buffer) >= $this->bufferSize) {
                 $this->upsertBuffer($buffer);
@@ -105,6 +136,9 @@ class StageProductsJob implements ShouldQueue
         if ($buffer) {
             $this->upsertBuffer($buffer);
         }
+        
+        // Брой продукти в базата данни след импорта
+        $savedInDatabase = LinsonmotoProduct::count();
 
         // Create categories if needed
         $linsonmoto_categories = LinsonmotoProduct::pluck('category')->unique()->toArray();
@@ -118,6 +152,20 @@ class StageProductsJob implements ShouldQueue
                 );
             }
         }
+        
+        // Логиране на статистиката
+        $rejectedTotal = $emptyOuterXml + $invalidXml + $outOfStock + $failedCategoryValidation;
+        Log::info('Linsonmoto импорт - Статистика', [
+            'Общо продукти в XML' => $totalInXml,
+            'Празен XML' => $emptyOuterXml,
+            'Невалиден XML' => $invalidXml,
+            'Изчерпани (Out of stock)' => $outOfStock,
+            'Невалидна категория' => $failedCategoryValidation,
+            'Общо отхвърлени' => $rejectedTotal,
+            'Обработени и добавени' => $processed,
+            'Записани в базата данни' => $savedInDatabase,
+            'Разлика (обработени - записани)' => $processed - $savedInDatabase,
+        ]);
     }
 
     public function isOk($item)
