@@ -259,22 +259,23 @@ class Order extends Model
 
     public function getAmountConverted()
     {
-        return priceFormat($this->amount / $this->rate);
+        return $this->amount;
+        // return priceFormat($this->amount / $this->rate);
     }
 
     public function getCurrencySymbol()
     {
-        // TODO extract map to config
-        $map = [
-            'BGN' => 'лв.',
-            'EUR' => '&euro;'
-        ];
+        // // TODO extract map to config
+        // $map = [
+        //     'BGN' => 'лв.',
+        //     'EUR' => '&euro;'
+        // ];
 
-        if (array_key_exists($this->currency, $map)) {
-            return $map[$this->currency];
-        }
+        // if (array_key_exists($this->currency, $map)) {
+        //     return $map[$this->currency];
+        // }
 
-        return '';
+        return 'лв.';
     }
 
     public function getAddress()
