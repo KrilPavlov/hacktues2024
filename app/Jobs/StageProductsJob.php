@@ -58,12 +58,16 @@ class StageProductsJob implements ShouldQueue
 
         $now = now();
         $buffer = [];
+        $processedCount = 0;
+        $skippedCount = 0;
+        $totalElements = 0;
 
         while ($reader->read()) {
             if ($reader->nodeType !== \XMLReader::ELEMENT || $reader->depth !== 1) {
                 continue;
             }
 
+            $totalElements++;
             $nodeName = $reader->name;
             $outerXml = $reader->readOuterXml();
             if (!$outerXml) {
@@ -91,6 +95,7 @@ class StageProductsJob implements ShouldQueue
             }
 
             if (!$this->isOk($item)) {
+                $skippedCount++;
                 // Log ако продуктът не минава проверката
                 if ($productId === '39877') {
                     Log::warning('StageProductsJob: Продукт 39877 НЕ минава проверката isOk()', [
@@ -103,6 +108,8 @@ class StageProductsJob implements ShouldQueue
                 $reader->next($nodeName);
                 continue;
             }
+            
+            $processedCount++;
             // Log когато продуктът се добавя в буфера
             if ($productId === '39877') {
                 Log::info('StageProductsJob: Продукт 39877 се добавя в буфера за запазване', [
@@ -138,8 +145,47 @@ class StageProductsJob implements ShouldQueue
 
         $reader->close();
 
+        // Проверка за XML грешки след четенето
+        $xmlErrors = libxml_get_errors();
+        libxml_clear_errors();
+        
+        if (!empty($xmlErrors)) {
+            $errorMessages = array_map(function ($error) {
+                return trim($error->message);
+            }, $xmlErrors);
+            
+            Log::warning('StageProductsJob: Намерени XML грешки при четене на файла', [
+                'errors' => $errorMessages,
+                'error_count' => count($xmlErrors),
+            ]);
+        }
+
         if ($buffer) {
             $this->upsertBuffer($buffer);
+        }
+
+        // Проверка дали целият файл е прочетен успешно
+        $fileSize = filesize($path);
+        $savedProductsCount = LinsonmotoProduct::count();
+        
+        Log::info('StageProductsJob: Завършена обработка на XML файла', [
+            'file_path' => $path,
+            'file_size' => $fileSize,
+            'total_elements' => $totalElements,
+            'processed_products' => $processedCount,
+            'skipped_products' => $skippedCount,
+            'saved_products' => $savedProductsCount,
+            'xml_errors' => count($xmlErrors),
+        ]);
+
+        // Проверка за неочаквани проблеми
+        if ($totalElements === 0) {
+            Log::warning('StageProductsJob: ВНИМАНИЕ: Не са намерени елементи в XML файла!');
+        } elseif ($processedCount === 0 && $totalElements > 0) {
+            Log::warning('StageProductsJob: ВНИМАНИЕ: Намерени са елементи, но нито един не е обработен!', [
+                'total_elements' => $totalElements,
+                'skipped_count' => $skippedCount,
+            ]);
         }
 
         // Create categories if needed
