@@ -39,7 +39,7 @@ class LinsonmotoImportOrchestrator implements ShouldQueue
     {
         DownloadFeedJob::dispatchSync();
 
-        StageProductsJob::dispatchSync();
+        StageProductsJob::dispatch();
 
         $jobs = [];
         LinsonmotoProduct::orderBy('id')->chunkById($this->chunkSize, function ($rows) use (&$jobs) {

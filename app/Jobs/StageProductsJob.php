@@ -71,12 +71,32 @@ class StageProductsJob implements ShouldQueue
             $nodeName = $reader->name;
             $outerXml = $reader->readOuterXml();
             if (!$outerXml) {
+                $skippedCount++;
+                Log::debug('StageProductsJob: Празен outerXml за елемент', [
+                    'node_name' => $nodeName,
+                    'depth' => $reader->depth,
+                ]);
                 $reader->next();
                 continue;
             }
 
             $item = simplexml_load_string($outerXml, 'SimpleXMLElement', LIBXML_NOCDATA);
             if (!$item) {
+                $skippedCount++;
+                Log::warning('StageProductsJob: Неуспешно парсиране на XML елемент', [
+                    'node_name' => $nodeName,
+                    'outer_xml_length' => strlen($outerXml),
+                ]);
+                $reader->next($nodeName);
+                continue;
+            }
+
+            // Проверка за задължителни полета
+            if (!isset($item->vendor_ext_id) || empty((string) $item->vendor_ext_id)) {
+                $skippedCount++;
+                Log::warning('StageProductsJob: Продукт без vendor_ext_id', [
+                    'node_name' => $nodeName,
+                ]);
                 $reader->next($nodeName);
                 continue;
             }
