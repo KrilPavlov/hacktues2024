@@ -224,48 +224,49 @@ class StageProductsJob implements ShouldQueue
 
     public function isOk($item)
     {
-        $productId = (string) $item->vendor_ext_id;
+        // $productId = (string) $item->vendor_ext_id;
         
-        // Log за продукт 39877 в isOk метода
-        if ($productId === '39877') {
-            Log::debug('StageProductsJob: Проверка isOk() за продукт 39877', [
-                'product_id' => $productId,
-                'category' => (string) $item->category,
-                'stock' => (string) ($item->stock ?? 'N/A'),
-            ]);
-        }
+        // // Log за продукт 39877 в isOk метода
+        // if ($productId === '39877') {
+        //     Log::debug('StageProductsJob: Проверка isOk() за продукт 39877', [
+        //         'product_id' => $productId,
+        //         'category' => (string) $item->category,
+        //         'stock' => (string) ($item->stock ?? 'N/A'),
+        //     ]);
+        // }
         
-        // Проверка за специални продукти - винаги се обработват
-        if (!empty($this->alwaysProcessProductIds) && in_array($productId, $this->alwaysProcessProductIds)) {
-            if ($productId === '39877') {
-                Log::info('StageProductsJob: Продукт 39877 минава като специален продукт');
-            }
-            return true;
-        }
+        // // Проверка за специални продукти - винаги се обработват
+        // if (!empty($this->alwaysProcessProductIds) && in_array($productId, $this->alwaysProcessProductIds)) {
+        //     if ($productId === '39877') {
+        //         Log::info('StageProductsJob: Продукт 39877 минава като специален продукт');
+        //     }
+        //     return true;
+        // }
         
         $is_in_stock = $item->stock != "Out of stock";
         if (!$is_in_stock) {
-            if ($productId === '39877') {
-                Log::warning('StageProductsJob: Продукт 39877 е изчерпан (Out of stock)');
-            }
+            // if ($productId === '39877') {
+            //     Log::warning('StageProductsJob: Продукт 39877 е изчерпан (Out of stock)');
+            // }
             return false;
         }
+        return true;
         
-        $categoryExists = LinsonmotoCategory::whereNotNull('category_id')
-            ->where(function ($q) use ($item) {
-                $q->where('category', $item->category)
-                    ->orWhere('category', 'ПРОМОЦИИ');
-            })
-            ->exists();
+        // $categoryExists = LinsonmotoCategory::whereNotNull('category_id')
+        //     ->where(function ($q) use ($item) {
+        //         $q->where('category', $item->category)
+        //             ->orWhere('category', 'ПРОМОЦИИ');
+        //     })
+        //     ->exists();
             
-        if ($productId === '39877') {
-            Log::debug('StageProductsJob: Резултат от проверката на категорията за продукт 39877', [
-                'category' => (string) $item->category,
-                'category_exists' => $categoryExists,
-            ]);
-        }
+        // if ($productId === '39877') {
+        //     Log::debug('StageProductsJob: Резултат от проверката на категорията за продукт 39877', [
+        //         'category' => (string) $item->category,
+        //         'category_exists' => $categoryExists,
+        //     ]);
+        // }
         
-        return $categoryExists;
+        // return $categoryExists;
     }
 
     /**
