@@ -241,7 +241,6 @@ class StageProductsJob implements ShouldQueue
             'Обработени и добавени' => $processed,
             'Записани в базата данни' => $savedInDatabase,
             'Разлика (обработени - записани)' => $processed - $savedInDatabase,
-            'Първи елементи (диагностика)' => $firstElements,
         ]);
     }
 
