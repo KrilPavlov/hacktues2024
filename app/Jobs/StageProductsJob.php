@@ -116,18 +116,16 @@ class StageProductsJob implements ShouldQueue
 
     public function isOk($item)
     {
-        return $item->stock != "Out of stock";
-        // $name = trim((string) $item->name);
-        // $category_name = mb_strtolower($item->category);
-        // return $name && !blank($category_name) && $item->stock != "Out of stock"
-        //     && !Str::contains($category_name,  'промоции')
-        //     && !Str::contains($category_name,  'разпродажба')
-        //     && !Str::contains($category_name,  'втора употреба')
-        //     && !Str::contains($category_name,  'велосипеди')
-        //     && !Str::contains($category_name,  'идеи за подарък')
-        //     && !(Str::contains($category_name,  'мтв-вело')
-        //         && Str::contains($category_name,  'стойки'))
-        //     && !Str::contains($category_name,  'карбуратори');
+        $is_in_stock = $item->stock != "Out of stock";
+        if (!$is_in_stock) {
+            return false;
+        }
+        return LinsonmotoCategory::whereNotNull('category_id')
+            ->where(function ($q) use ($item) {
+                $q->where('category', $item->category)
+                    ->orWhere('category', 'ПРОМОЦИИ');
+            })
+            ->exists();
     }
 
     /**

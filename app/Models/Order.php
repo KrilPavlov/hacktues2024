@@ -224,7 +224,8 @@ class Order extends Model
     public function getVatConverted()
     {
         $vatvalue = $this->getVat();
-        return priceFormat($vatvalue / $this->rate);
+        return priceFormat($vatvalue);
+        // return priceFormat($vatvalue / $this->rate);
     }
 
     public function getDeliveryPrice()
@@ -259,22 +260,23 @@ class Order extends Model
 
     public function getAmountConverted()
     {
-        return priceFormat($this->amount / $this->rate);
+        return $this->amount;
+        // return priceFormat($this->amount / $this->rate);
     }
 
     public function getCurrencySymbol()
     {
-        // TODO extract map to config
-        $map = [
-            'BGN' => 'лв.',
-            'EUR' => '&euro;'
-        ];
+        // // TODO extract map to config
+        // $map = [
+        //     'BGN' => 'лв.',
+        //     'EUR' => '&euro;'
+        // ];
 
-        if (array_key_exists($this->currency, $map)) {
-            return $map[$this->currency];
-        }
+        // if (array_key_exists($this->currency, $map)) {
+        //     return $map[$this->currency];
+        // }
 
-        return '';
+        return 'лв.';
     }
 
     public function getAddress()
@@ -289,7 +291,7 @@ class Order extends Model
         //     $courier = ($this->shipping->courier) ? ($this->shipping->courier == "econt" ? 1 : 2) : null;
         //     $courier = $courier ?? $this->deliveryRelation->courier;
         $courier = $this->getCourierName();
-        if ($this->shipping->office) {
+        if ($this->shipping->office && !blank($courier)) {
             $address = 'офис на ' . $courierMap[$courier] . ' ' . $this->shipping->address;
         } else {
             $address = 'гр. ' . $this->shipping->city . ' ' . $this->shipping->zip . ', ' . $this->shipping->address;

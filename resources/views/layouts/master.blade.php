@@ -176,11 +176,11 @@
 
     <link rel="preload" as="style" onload="this.rel='stylesheet'"  href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.8516') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.8517') }}">
     <!-- Footer css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.8516') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.8517') }}">
     <!-- Custom css  -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.8516') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.8517') }}">
 
     @stack('head_styles')
 
@@ -492,8 +492,8 @@
                     environment: '{{ app()->environment() }}',
                     sampleRate: 0,
                     tracesSampleRate: 0,
-                    replaysSessionSampleRate: 0.1,
-                    replaysOnErrorSampleRate: 0.1
+                    replaysSessionSampleRate: 0,
+                    replaysOnErrorSampleRate: 0
                 });
 
                 // Only if you want user feedback

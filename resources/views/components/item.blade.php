@@ -83,7 +83,17 @@
             @endauth
         @endif
         @if(isB2b() && $item->canOrderSingle() && !$item->hasVariants())
-            <button class="b2b add-to-cart" title="Добави в количката" dir="{{ $item->id }}" data-name="{{ $item->name }}"  @click.prevent="fireModal('{{ route('cart.add', $item->url) }}', '{{ htmlspecialchars($item->name, ENT_QUOTES) }}', '{{ route('api.get-qty', $item->url) }}')">
+        {{-- @if($item->getCartonQuantity())
+        @dd($item->getCartonQuantity())
+        @endif --}}
+            <button class="b2b add-to-cart" title="Добави в количката" dir="{{ $item->id }}" data-name="{{ $item->name }}"  @click.prevent="fireModal('{{ route('cart.add', $item->url) }}',
+                '{{ htmlspecialchars($item->name, ENT_QUOTES) }}', 
+                '{{ route('api.get-qty', $item->url) }}', 
+                '{{$item->getFinalPriceB2b(false)}}', 
+                '{{$item->getDiscountPercentage()}}%', 
+                '{{$item->hasCartonDiscount()}}', 
+                '{{(int) $item->getCartonQuantity()}}', 
+                '{{$item->getCartonDiscountValue()}}')">
                 <svg id="cart" xmlns="http://www.w3.org/2000/svg" width="15.503" height="14.906" viewBox="0 0 15.503 14.906">
                     <g id="Group_80" data-name="Group 80" transform="translate(0 0)">
                         <g id="Group_79" data-name="Group 79" transform="translate(0 0)">

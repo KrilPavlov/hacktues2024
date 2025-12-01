@@ -115,17 +115,18 @@ function convertCurrency($price, $currency = 'BGN')
 
 function getCurrencySymbol($currency = 'BGN')
 {
-    $currency = getCurrency();
-    if ($currency == 'EUR') {
-        return '&euro;';
-    }
+    // $currency = getCurrency();
+    // if ($currency == 'EUR') {
+    //     return '&euro;';
+    // }
 
     return 'лв.';
 }
 
 function getCurrency()
 {
-    return Auth::user()->currency ?? Cookie::get('currency', 'BGN');
+    // return Auth::user()->currency ?? Cookie::get('currency', 'BGN');
+    return 'BGN';
 }
 
 function getRate($currency = 'BGN')
@@ -292,4 +293,8 @@ function convertInEur($bgn)
     $converter = config('app.bgn_to_eur');
     return priceFormat($bgn / $converter) . ' €';
 }
-
+function convertInEurFloat($bgn)
+{
+    $converter = config('app.bgn_to_eur');
+    return priceFormat($bgn / $converter);
+}
