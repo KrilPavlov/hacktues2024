@@ -9,6 +9,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 use App\Models\LinsonmotoProduct;
 
 class StageProductsJob implements ShouldQueue
@@ -22,10 +23,19 @@ class StageProductsJob implements ShouldQueue
      */
     public int $tries = 3;
     public int $timeout = 900;
-    public function __construct(public int $bufferSize = 200)
+    
+    /**
+     * Списък с кодове на продукти, които винаги да се обработват, независимо от другите условия
+     * 
+     * @var array<int>
+     */
+    protected array $alwaysProcessProductIds = [];
+    
+    public function __construct(public int $bufferSize = 200, array $alwaysProcessProductIds = [])
     {
         $this->queue = 'linsonmoto';
         $this->bufferSize = max(50, $this->bufferSize);
+        $this->alwaysProcessProductIds = $alwaysProcessProductIds;
     }
 
     /**
@@ -67,10 +77,42 @@ class StageProductsJob implements ShouldQueue
                 continue;
             }
 
+            $productId = (string) $item->vendor_ext_id;
+            
+            // Log за продукт с код 39877
+            if ($productId === '39877') {
+                Log::info('StageProductsJob: Намерен продукт с код 39877', [
+                    'product_id' => $productId,
+                    'name' => (string) $item->name,
+                    'category' => (string) $item->category,
+                    'stock' => (string) ($item->stock ?? 'N/A'),
+                    'price' => (float) ($item->sale_price ?? 0),
+                ]);
+            }
+
             if (!$this->isOk($item)) {
+                // Log ако продуктът не минава проверката
+                if ($productId === '39877') {
+                    Log::warning('StageProductsJob: Продукт 39877 НЕ минава проверката isOk()', [
+                        'product_id' => $productId,
+                        'name' => (string) $item->name,
+                        'category' => (string) $item->category,
+                        'stock' => (string) ($item->stock ?? 'N/A'),
+                    ]);
+                }
                 $reader->next($nodeName);
                 continue;
             }
+            // Log когато продуктът се добавя в буфера
+            if ($productId === '39877') {
+                Log::info('StageProductsJob: Продукт 39877 се добавя в буфера за запазване', [
+                    'product_id' => $productId,
+                    'name' => (string) $item->name,
+                    'category' => (string) $item->category,
+                    'price' => (float) $item->sale_price,
+                ]);
+            }
+            
             $buffer[] = [
                 'linsonmoto_id' => (string) $item->vendor_ext_id,
                 'name'          => (string) $item->name,
@@ -116,16 +158,48 @@ class StageProductsJob implements ShouldQueue
 
     public function isOk($item)
     {
+        $productId = (string) $item->vendor_ext_id;
+        
+        // Log за продукт 39877 в isOk метода
+        if ($productId === '39877') {
+            Log::debug('StageProductsJob: Проверка isOk() за продукт 39877', [
+                'product_id' => $productId,
+                'category' => (string) $item->category,
+                'stock' => (string) ($item->stock ?? 'N/A'),
+            ]);
+        }
+        
+        // Проверка за специални продукти - винаги се обработват
+        if (!empty($this->alwaysProcessProductIds) && in_array($productId, $this->alwaysProcessProductIds)) {
+            if ($productId === '39877') {
+                Log::info('StageProductsJob: Продукт 39877 минава като специален продукт');
+            }
+            return true;
+        }
+        
         $is_in_stock = $item->stock != "Out of stock";
         if (!$is_in_stock) {
+            if ($productId === '39877') {
+                Log::warning('StageProductsJob: Продукт 39877 е изчерпан (Out of stock)');
+            }
             return false;
         }
-        return LinsonmotoCategory::whereNotNull('category_id')
+        
+        $categoryExists = LinsonmotoCategory::whereNotNull('category_id')
             ->where(function ($q) use ($item) {
                 $q->where('category', $item->category)
                     ->orWhere('category', 'ПРОМОЦИИ');
             })
             ->exists();
+            
+        if ($productId === '39877') {
+            Log::debug('StageProductsJob: Резултат от проверката на категорията за продукт 39877', [
+                'category' => (string) $item->category,
+                'category_exists' => $categoryExists,
+            ]);
+        }
+        
+        return $categoryExists;
     }
 
     /**
@@ -133,6 +207,17 @@ class StageProductsJob implements ShouldQueue
      */
     protected function upsertBuffer(array $rows): void
     {
+        // Проверка дали продукт 39877 е в буфера
+        $hasProduct39877 = collect($rows)->contains(function ($row) {
+            return isset($row['linsonmoto_id']) && $row['linsonmoto_id'] === '39877';
+        });
+        
+        if ($hasProduct39877) {
+            Log::info('StageProductsJob: Запазване на буфер с продукт 39877', [
+                'buffer_size' => count($rows),
+            ]);
+        }
+        
         LinsonmotoProduct::upsert(
             $rows,
             ['linsonmoto_id'],
@@ -149,5 +234,9 @@ class StageProductsJob implements ShouldQueue
                 'updated_at'
             ]
         );
+        
+        if ($hasProduct39877) {
+            Log::info('StageProductsJob: Продукт 39877 е успешно запазен в базата данни');
+        }
     }
 }
