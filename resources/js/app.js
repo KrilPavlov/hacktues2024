@@ -402,7 +402,7 @@ if (document.getElementById("product-listing")) {
                     <div class="action">
                         <div class="action-title-wrapper">
                             <p>К-во <span class="txt-gray">(Кашон)</span></p>
-                            <p class="action-single-price">1 кашон включва ${itemsInCarton} продукта</p>
+                            <p class="action-single-price">1 кашон включва ${itemsInCarton} броя</p>
                             <p class="action-single-price">Цена 1 бройка - ${cartonPrice} лв. / ${(cartonPrice/1.95583).toFixed(2)} € <span class="percent-red">(-${cartonPercent})</span></p>
                         </div>
                         <div class="input-cont">
@@ -428,7 +428,7 @@ if (document.getElementById("product-listing")) {
                     <!-- Row 1: Единична бройка -->
                     <div class="action" style="border-bottom: 1px solid #f2f2f2;margin-bottom:8px; padding-top: 90px">
                         <div class="action-title-wrapper">
-                            <p>К-во <span class="txt-gray">(Единична бройка)</span></p>
+                            <p>К-во <span class="txt-gray"></span></p>
                         </div>
                         <div class="input-cont">
                             <a class="btn btn-minus" id="qty1-minus"><span>&#8722;</span></a>

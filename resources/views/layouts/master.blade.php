@@ -176,11 +176,11 @@
 
     <link rel="preload" as="style" onload="this.rel='stylesheet'"  href="{{ asset('css/sweetalert.css') }}">
     <!-- Header css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.8518') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/header.css?v=4.8519') }}">
     <!-- Footer css -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.8518') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/footer.css?v=4.8519') }}">
     <!-- Custom css  -->
-    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.8518') }}">
+    <link rel="preload" as="style" onload="this.rel='stylesheet'" href="{{ asset('css/maxauto.css?v=4.8519') }}">
 
     @stack('head_styles')
 
@@ -476,12 +476,12 @@
 
     <!-- Custom JS -->
     @stack('pre_scripts')
-    <script src="{{ asset('js/globals.js?v=5.0006') }}"></script>
+    <script src="{{ asset('js/globals.js?v=5.0007') }}"></script>
 
     @stack('scripts')
 
     <!-- Main vue -->
-    <script src="{{ asset('js/app.js?v=5.0006') }}"></script>
+    <script src="{{ asset('js/app.js?v=5.0007') }}"></script>
     @stack('vue-scripts')
 
     @if(!app()->isLocal())
