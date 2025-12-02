@@ -67,7 +67,7 @@
     </span>
     <div class="action">
         @if ($item->canOrder())
-            <p>К-во <span class="txt-gray">(Единична бройка)</span></p>
+            <p>К-во <span class="txt-gray"></span></p>
             <div class="input-cont">
                 <a class="btn btn-minus" @click="quantity--">
                     <span>&#8722;</span>
@@ -79,7 +79,7 @@
                 </a>
             </div>
         @else
-            <p>К-во <span class="txt-gray">(Единична бройка)</span></p>
+            <p>К-во <span class="txt-gray"></span></p>
             <div class="input-cont">
                 <a class="btn btn-minus" @click="quantity--">
                     <span>&#8722;</span>
@@ -97,7 +97,7 @@
             @if ($item->canOrder())
                 <div class="action-title-wrapper">
                     <p>К-во <span class="txt-gray">(Кашон)</span></p>
-                    <p class="action-single-price">1 кашон включва {{ $item->getCartonQuantity() }} продукта </p>
+                    <p class="action-single-price">1 кашон включва {{ $item->getCartonQuantity() }} броя </p>
                     <p class="action-single-price">Цена 1 бройка - {{ priceFormat($item->getCartonDiscountValue()) }}
                         лв. / {{ convertInEur($item->getCartonDiscountValue()) }} <span
                             class="percent-red">(-{{ $item->getDiscountPercentage() }}%)</span></p>
