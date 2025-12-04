@@ -111,7 +111,8 @@ class ProcessProductChunkJob implements ShouldQueue
     }
     private function createItemFromProduct(LinsonmotoProduct $data, ?Brand $brand)
     {
-        $linsonmoto_category = LinsonmotoCategory::where('category', $data->category)->first();
+        $linsonmoto_category = LinsonmotoCategory::where('category', $data->category)
+        ->whereNotNull('category_id')->first();
 
         if(!$linsonmoto_category){
             return null;
