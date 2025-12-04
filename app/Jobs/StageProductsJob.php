@@ -66,37 +66,20 @@ class StageProductsJob implements ShouldQueue
                 continue;
             }
 
-            if ($this->isOk($item)) {
-                $buffer[] = [
-                    'linsonmoto_id' => (string) $item->vendor_ext_id,
-                    'name'          => (string) $item->name,
-                    'category'      => (string) $item->category,
-                    'price'         => (float)  $item->sale_price,
-                    'in_stock'      => $item->stock != "Out of stock",
-                    'brand'         => (string) $item->brand,
-                    'options'       => (string) $item->options,
-                    'description'   => (string) $item->description,
-                    'main_image'    => (string) $item->main_image_url,
-                    'other_images'  => (string) $item->other_images,
-                    'created_at'    => $now,
-                    'updated_at'    => $now,
-                ];
-            } else {
-                $buffer[] = [
-                    'linsonmoto_id' => (string) $item->vendor_ext_id,
-                    'name'          => (string) $item->name,
-                    'category'      => (string) $item->category,
-                    'price'         => (float)  $item->sale_price,
-                    'in_stock'      => $item->stock != "Out of stock",
-                    'brand'         => (string) $item->brand,
-                    'options'       => (string) $item->options,
-                    'description'   => (string) $item->description,
-                    'main_image'    => (string) $item->main_image_url,
-                    'other_images'  => (string) $item->other_images,
-                    'created_at'    => $now,
-                    'updated_at'    => $now,
-                ];
-            }
+            $buffer[] = [
+                'linsonmoto_id' => (string) $item->vendor_ext_id,
+                'name'          => (string) $item->name,
+                'category'      => (string) $item->category,
+                'price'         => (float)  $item->sale_price,
+                'in_stock'      => $item->stock != "Out of stock",
+                'brand'         => (string) $item->brand,
+                'options'       => (string) $item->options,
+                'description'   => (string) $item->description,
+                'main_image'    => (string) $item->main_image_url,
+                'other_images'  => (string) $item->other_images,
+                'created_at'    => $now,
+                'updated_at'    => $now,
+            ];
 
             if (count($buffer) >= $this->bufferSize) {
                 $this->upsertBuffer($buffer);

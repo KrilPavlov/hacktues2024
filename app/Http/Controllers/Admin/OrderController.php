@@ -947,7 +947,13 @@ class OrderController extends Controller
             $order->status = 5;
             $order->save();
             if ($request->send_notification == 1) {
-                Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
+                try {
+                    Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
+                } catch (\Throwable $e) {
+                    Log::error('Email send failed: ' . $e->getMessage(), [
+                        'email' => $order->orderUser->email,
+                    ]);
+                }
             }
         }
         return $order->printOrderDocument();

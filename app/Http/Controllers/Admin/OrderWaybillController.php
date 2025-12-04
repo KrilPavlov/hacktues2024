@@ -14,6 +14,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Log;
 
 
 class OrderWaybillController extends Controller
@@ -37,7 +38,7 @@ class OrderWaybillController extends Controller
             }
 
             $parcelId = $shipmentResponse['id']; //['parcels'][0]['id'];
-            if(array_key_exists('parcels', $shipmentResponse)){
+            if (array_key_exists('parcels', $shipmentResponse)) {
                 $order->speedy_parcels = serialize($shipmentResponse['parcels']);
             }
             $order->tracking = $parcelId;
@@ -52,9 +53,9 @@ class OrderWaybillController extends Controller
             $order->createEventByAdmin('Създаване на товарителница: <strong style="color:#ff00ff; text-decoration:none;">' . $parcelId . '</strong>');
         } else if ($request->courier == 'econt') {
             $labelResponse = null;
-            do{
+            do {
                 $labelResponse = $this->generateEcontWaybill($request, $order);
-            }while(!$labelResponse);
+            } while (!$labelResponse);
 
             if ($labelResponse && !array_key_exists('label', $labelResponse)) {
                 $errorMsg = '';
@@ -85,7 +86,13 @@ class OrderWaybillController extends Controller
         }
         $order->updateAmount();
         if ($request->send_notification_2 == 1) {
-            Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
+            try {
+                Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
+            } catch (\Throwable $e) {
+                Log::error('Email send failed: ' . $e->getMessage(), [
+                    'email' => $order->orderUser->email,
+                ]);
+            }
         }
         return redirect()->back()->with('success', 'Товарителницата беше създадена успешно');
         //        return redirect()->route('admin.order-waybills.show', $order);
@@ -235,12 +242,12 @@ class OrderWaybillController extends Controller
         //     $content['package'] = 'пакет';
 
         // } else {
-            $content = [
-                'parcelsCount' => intval($request->packages_count),
-                'totalWeight' => $request->weight ?? 1,
-                'contents' => $request->waybill_content ?? 'Автоаксесоари',
-                'package' => 'пакет'
-            ];
+        $content = [
+            'parcelsCount' => intval($request->packages_count),
+            'totalWeight' => $request->weight ?? 1,
+            'contents' => $request->waybill_content ?? 'Автоаксесоари',
+            'package' => 'пакет'
+        ];
         // }
 
         $payment = [
@@ -257,7 +264,7 @@ class OrderWaybillController extends Controller
         if ($order->getCourierName() == 'speedy') {
             $speedy = new SpeedyRest;
             $tracking = $order->tracking;
-            if($order->speedy_parcels){
+            if ($order->speedy_parcels) {
                 $tracking = unserialize($order->speedy_parcels);
             }
             $pdf = $speedy->printRequest($tracking);
