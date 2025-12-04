@@ -35,6 +35,7 @@ class ProcessProductChunkJob implements ShouldQueue
     public int $timeout = 1200;
     public $backoff = [60, 120, 300];
     public function __construct(array $ids)
+
     {
         $this->ids = $ids;
         $this->queue = 'linsonmoto';
@@ -109,22 +110,24 @@ class ProcessProductChunkJob implements ShouldQueue
     {
         $linsonmoto_category = LinsonmotoCategory::where('category', $data->category)->first();
 
-        $item = new Item;
-        $item->price = $data->price;
-        $item->code = $data->linsonmoto_id;
-        $item->manufacturer = $brand?->id;
-        $item->label = 'a:3:{s:10:"background";s:7:"#000000";s:5:"color";s:7:"#000000";s:4:"text";N;}';
-        $item->url = $this->getSlug($data->name, Item::class);
-        $item->name = $data->name;
-        $item->description = $this->fixBrokenListItems($data->description);
-        $item->quantity = 10;
-        $item->status = 1;
-        $item->visibility = 1;
-        $item->published = true;
-        $item->linsonmoto_id = $data->linsonmoto_id;
-        $item->delivery = 1;
-        $item->synced_at = now();
-        $item->save();
+        if($linsonmoto_category){
+            $item = new Item;
+            $item->price = $data->price;
+            $item->code = $data->linsonmoto_id;
+            $item->manufacturer = $brand?->id;
+            $item->label = 'a:3:{s:10:"background";s:7:"#000000";s:5:"color";s:7:"#000000";s:4:"text";N;}';
+            $item->url = $this->getSlug($data->name, Item::class);
+            $item->name = $data->name;
+            $item->description = $this->fixBrokenListItems($data->description);
+            $item->quantity = 10;
+            $item->status = 1;
+            $item->visibility = 1;
+            $item->published = true;
+            $item->linsonmoto_id = $data->linsonmoto_id;
+            $item->delivery = 1;
+            $item->synced_at = now();
+            $item->save();
+        }
 
         $this->setSeo($item);
         $this->setImages($item, $data);
