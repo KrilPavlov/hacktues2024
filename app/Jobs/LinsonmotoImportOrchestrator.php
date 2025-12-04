@@ -42,7 +42,7 @@ class LinsonmotoImportOrchestrator implements ShouldQueue
         StageProductsJob::dispatch();
 
         $jobs = [];
-        LinsonmotoProduct::orderBy('id')->chunkById($this->chunkSize, function ($rows) use (&$jobs) {
+        LinsonmotoProduct::where('in_stock', true)->orderBy('id')->chunkById($this->chunkSize, function ($rows) use (&$jobs) {
             $ids = $rows->pluck('id')->all();
             $jobs[] = new ProcessProductChunkJob($ids);
         });
