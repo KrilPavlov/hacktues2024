@@ -49,10 +49,7 @@ class ProcessProductChunkJob implements ShouldQueue
     public function handle(): void
     {
         $products = LinsonmotoProduct::whereIn('id', $this->ids)->get();
-        dd($products);
-
         foreach ($products as $p) {
-            dd($p);
             // Create brand if needed
             $brandName = trim($p->brand ?? '');
             $brand = null;
@@ -85,6 +82,11 @@ class ProcessProductChunkJob implements ShouldQueue
             } else {
                 $item = $this->createItemFromProduct($p, $brand);
                 
+                // Пропускаме продукта ако няма категория
+                if (!$item) {
+                    continue;
+                }
+                
                 // 3) Вариации/опции 
                 if ($p->options) {
                     $this->setVariations($item, (string) $p->options);
@@ -111,24 +113,26 @@ class ProcessProductChunkJob implements ShouldQueue
     {
         $linsonmoto_category = LinsonmotoCategory::where('category', $data->category)->first();
 
-        if($linsonmoto_category){
-            $item = new Item;
-            $item->price = $data->price;
-            $item->code = $data->linsonmoto_id;
-            $item->manufacturer = $brand?->id;
-            $item->label = 'a:3:{s:10:"background";s:7:"#000000";s:5:"color";s:7:"#000000";s:4:"text";N;}';
-            $item->url = $this->getSlug($data->name, Item::class);
-            $item->name = $data->name;
-            $item->description = $this->fixBrokenListItems($data->description);
-            $item->quantity = 10;
-            $item->status = 1;
-            $item->visibility = 1;
-            $item->published = true;
-            $item->linsonmoto_id = $data->linsonmoto_id;
-            $item->delivery = 1;
-            $item->synced_at = now();
-            $item->save();
+        if(!$linsonmoto_category){
+            return null;
         }
+
+        $item = new Item;
+        $item->price = $data->price;
+        $item->code = $data->linsonmoto_id;
+        $item->manufacturer = $brand?->id;
+        $item->label = 'a:3:{s:10:"background";s:7:"#000000";s:5:"color";s:7:"#000000";s:4:"text";N;}';
+        $item->url = $this->getSlug($data->name, Item::class);
+        $item->name = $data->name;
+        $item->description = $this->fixBrokenListItems($data->description);
+        $item->quantity = 10;
+        $item->status = 1;
+        $item->visibility = 1;
+        $item->published = true;
+        $item->linsonmoto_id = $data->linsonmoto_id;
+        $item->delivery = 1;
+        $item->synced_at = now();
+        $item->save();
 
         $this->setSeo($item);
         $this->setImages($item, $data);
