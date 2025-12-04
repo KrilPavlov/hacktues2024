@@ -49,6 +49,7 @@ class ProcessProductChunkJob implements ShouldQueue
     public function handle(): void
     {
         $products = LinsonmotoProduct::whereIn('id', $this->ids)->get();
+        dd($products);
 
         foreach ($products as $p) {
             dd($p);
