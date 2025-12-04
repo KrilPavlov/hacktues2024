@@ -72,7 +72,7 @@ class StageProductsJob implements ShouldQueue
                     'name'          => (string) $item->name,
                     'category'      => (string) $item->category,
                     'price'         => (float)  $item->sale_price,
-                    'in_stock'      => true,
+                    'in_stock'      => $item->stock != "Out of stock",
                     'brand'         => (string) $item->brand,
                     'options'       => (string) $item->options,
                     'description'   => (string) $item->description,
@@ -126,9 +126,9 @@ class StageProductsJob implements ShouldQueue
 
     public function isOk($item)
     {
-        if ($item->stock != "Out of stock") {
-            return false;
-        }
+        // if ($item->stock != "Out of stock") {
+        //     return false;
+        // }
         return LinsonmotoCategory::whereNotNull('category_id')
             ->where(function ($q) use ($item) {
                 $q->where('category', $item->category)
