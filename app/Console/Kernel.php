@@ -2,7 +2,6 @@
 
 namespace App\Console;
 
-use App\Jobs\LinsonmotoImportJob;
 use App\Jobs\ReleaseStaleLockedOrders;
 use App\Jobs\TestJob;
 use Illuminate\Console\Scheduling\Schedule;

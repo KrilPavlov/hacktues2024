@@ -54,44 +54,54 @@ class StageProductsJob implements ShouldQueue
                 continue;
             }
 
-            $nodeName = $reader->name;
+            // readOuterXml() reads the element AND advances the cursor past it
+            // Do NOT call next() after this - it would skip the next element!
             $outerXml = $reader->readOuterXml();
             if (!$outerXml) {
-                $reader->next();
                 continue;
             }
 
             $item = simplexml_load_string($outerXml, 'SimpleXMLElement', LIBXML_NOCDATA);
             if (!$item) {
-                $reader->next($nodeName);
                 continue;
             }
 
             if (!$this->isOk($item)) {
-                $reader->next($nodeName);
-                continue;
+                $buffer[] = [
+                    'linsonmoto_id' => (string) $item->vendor_ext_id,
+                    'name'          => (string) $item->name,
+                    'category'      => (string) $item->category,
+                    'price'         => (float)  $item->sale_price,
+                    'in_stock'      => false,
+                    'brand'         => (string) $item->brand,
+                    'options'       => (string) $item->options,
+                    'description'   => (string) $item->description,
+                    'main_image'    => (string) $item->main_image_url,
+                    'other_images'  => (string) $item->other_images,
+                    'created_at'    => $now,
+                    'updated_at'    => $now,
+                ];
+            } else {
+                $buffer[] = [
+                    'linsonmoto_id' => (string) $item->vendor_ext_id,
+                    'name'          => (string) $item->name,
+                    'category'      => (string) $item->category,
+                    'price'         => (float)  $item->sale_price,
+                    'in_stock'      => true,
+                    'brand'         => (string) $item->brand,
+                    'options'       => (string) $item->options,
+                    'description'   => (string) $item->description,
+                    'main_image'    => (string) $item->main_image_url,
+                    'other_images'  => (string) $item->other_images,
+                    'created_at'    => $now,
+                    'updated_at'    => $now,
+                ];
             }
-            $buffer[] = [
-                'linsonmoto_id' => (string) $item->vendor_ext_id,
-                'name'          => (string) $item->name,
-                'category'      => (string) $item->category,
-                'price'         => (float)  $item->sale_price,
-                'in_stock'      => true,
-                'brand'         => (string) $item->brand,
-                'options'       => (string) $item->options,
-                'description'   => (string) $item->description,
-                'main_image'    => (string) $item->main_image_url,
-                'other_images'  => (string) $item->other_images,
-                'created_at'    => $now,
-                'updated_at'    => $now,
-            ];
 
             if (count($buffer) >= $this->bufferSize) {
                 $this->upsertBuffer($buffer);
                 $buffer = [];
             }
-
-            $reader->next($nodeName);
         }
 
         $reader->close();
@@ -116,8 +126,7 @@ class StageProductsJob implements ShouldQueue
 
     public function isOk($item)
     {
-        $is_in_stock = $item->stock != "Out of stock";
-        if (!$is_in_stock) {
+        if ($item->stock != "Out of stock") {
             return false;
         }
         return LinsonmotoCategory::whereNotNull('category_id')
