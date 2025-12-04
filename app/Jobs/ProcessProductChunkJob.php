@@ -51,7 +51,7 @@ class ProcessProductChunkJob implements ShouldQueue
         $products = LinsonmotoProduct::whereIn('id', $this->ids)->get();
 
         foreach ($products as $p) {
-
+            dd($p);
             // Create brand if needed
             $brandName = trim($p->brand ?? '');
             $brand = null;

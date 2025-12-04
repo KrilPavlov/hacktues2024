@@ -47,7 +47,6 @@ class LinsonmotoImportOrchestrator implements ShouldQueue
             $jobs[] = new ProcessProductChunkJob($ids);
         });
 
-        dd($jobs);
         // Item::whereNotNull('linsonmoto_id')->where('quantity', '=', 0)->chunkById($this->chunkSize, function ($rows) use (&$jobs) {
         //     $ids = $rows->pluck('id')->all();
         //     $jobs[] = new CheckExistingItemInLinsonmotoJob($ids);
