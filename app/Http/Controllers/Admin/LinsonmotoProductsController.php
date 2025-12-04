@@ -33,6 +33,9 @@ class LinsonmotoProductsController extends Controller
             ->addColumn('category', function ($product) {
                 return $product->category;
             })
+            ->addColumn('in_stock', function ($product) {
+                return $product->in_stock ? 'ДА' : 'НЕ';
+            })
             ->make(true);
     }
 }

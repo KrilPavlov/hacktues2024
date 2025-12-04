@@ -41,6 +41,7 @@
                             <th>#</th>
                             <th>Продукт</th>
                             <th>Категория</th>
+                            <th>Наличен</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -130,6 +131,11 @@
                         {
                             "data": "category",
                             "width": "25%",
+                            "sortable": true
+                        },
+                        {
+                            "data": "in_stock",
+                            "width": "10%",
                             "sortable": true
                         },
                     ],
