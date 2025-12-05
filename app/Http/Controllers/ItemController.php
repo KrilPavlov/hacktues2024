@@ -462,14 +462,17 @@ class ItemController extends Controller
         $filterModels = $request->model ?? []; //$this->itemService->getFilterModels();
         $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
 
-        $categories = Category::published()->doesntHave('parent')->orderBy('sort')->get();
-
         $allItems = DB::table('items')
             ->where('b2b_special', '>=', time())
             ->where('published', 1)
             ->whereIn('visibility', [0, 2])
             ->get(['manufacturer', 'id']);
         $allItemIds = $allItems->pluck('id')->toArray();
+
+        $categories = Category::published()->doesntHave('parent')->whereHas('items', function ($q) use ($allItemIds) {
+            $q->whereIn('id', $allItemIds);
+        })
+            ->orderBy('sort')->get();
 
         $manufacturers = Brand::whereIn('id', function ($query) {
             $query->select('manufacturer')->from('items')->whereNotNull('manufacturer')->where('published', 1);
@@ -536,6 +539,115 @@ class ItemController extends Controller
             ->limit($show)
             ->customOrder($sort)
             ->orderBy('b2b_special', 'desc')
+            ->get();
+
+        $altCount = 1;
+
+        return view('items.special-b2b', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount", "categories", "manufacturers", "brands", "models", "additionalFilters", "filterBrands", "filterModels", "filterRating", "show", "listType", "page", "pages", "allPages"));
+    }
+    public function stockAgain(Request $request, $page = 1)
+    {
+        $page = $request->page;
+        $title = 'Отново налични';
+
+        $listType = Cookie::get('types');
+
+        $showOptions = [20, 40, 60];
+        $show = Cookie::get('shows') ?? 20;
+        $offset = ($page - 1) * $show;
+
+        $sortOptions = [
+            1 => 'А-Я възходящо',
+            2 => 'Я-А низходящо',
+            3 => 'Цена възходящо',
+            4 => 'Цена низходящо',
+            5 => 'Нови продукти',
+            6 => 'Намалени продукти'
+        ];
+        $sort = Cookie::get('order') ?? 0;
+
+        $itemsOnPages = Item::published()->where('stock_again', true)->count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        // Filter data
+        $filterBrands = $request->brand ?? [];  //$this->itemService->getFilterBrands();
+        $filterModels = $request->model ?? []; //$this->itemService->getFilterModels();
+        $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
+
+        $allItems = DB::table('items')
+            ->where('stock_again', true)
+            ->where('published', 1)
+            ->whereIn('visibility', [0, 2])
+            ->get(['manufacturer', 'id']);
+        $allItemIds = $allItems->pluck('id')->toArray();
+
+        $categories = Category::published()->doesntHave('parent')->whereHas('items', function ($q) use ($allItemIds) {
+            $q->whereIn('id', $allItemIds);
+        })
+            ->orderBy('sort')->get();
+        $manufacturers = Brand::whereIn('id', $allItems->pluck('manufacturer')->toArray())
+            ->where('class', 0)
+            ->orderBy('name')
+            ->get();
+
+        $brands = $this->itemService->getBrands($allItemIds);
+        $models = $this->itemService->getModels($filterBrands);
+        $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
+
+        $filterAdditional = [];
+        $filterAdditionalValues = [];
+        foreach ($additionalFilters as $additionalFilter) {
+            foreach ($additionalFilter as $filterValue) {
+                if ($request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
+                    $filterAdditional[] = $filterValue->id;
+                    $filterAdditionalValues[$filterValue->value] = $filterValue->name;
+                }
+            }
+        }
+
+        $items = Item::select('items.*')
+            ->published()
+            ->where('stock_again', true)
+            ->when(!empty($filterBrands), function ($query) use ($filterBrands) {
+                return $query->whereHas('brandCompatibles', function ($query) use ($filterBrands) {
+                    $query->whereIn('brands.id', $filterBrands);
+                });
+            })
+            ->when(!empty($filterModels), function ($query) use ($filterModels) {
+                return $query->whereHas('modelCompatibles', function ($query) use ($filterModels) {
+                    $query->whereIn('brands_models.id', $filterModels);
+                });
+            })
+            ->when(!empty($filterRating), function ($query) use ($filterRating) {
+                return $query->whereIn('reating', $filterRating);
+            })
+            ->when(!empty($filterAdditionalValues), function ($query) use ($filterAdditionalValues) {
+                return $query->whereHas('itemTypes', function ($query) use ($filterAdditionalValues) {
+                    $values = array_keys($filterAdditionalValues);
+
+                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
+                });
+            })
+            ->when(Cookie::has('fprice'), function ($query) {
+                return $query->where(function ($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '>=', Cookie::get('fprice'));
+            })
+            ->when(Cookie::has('tprice'), function ($query) {
+                return $query->where(function ($query) {
+                    $query->selectRaw('COALESCE(promo,price)');
+                }, '<=', Cookie::get('tprice'));
+            })
+            ->when(isB2b(), function ($query) {
+                return $query->b2bWarehouseOrder();
+            })
+            ->when(!isB2b(), function ($query) {
+                return $query->warehouseOrder();
+            })
+            ->offset($offset)
+            ->limit($show)
+            ->customOrder($sort)
             ->get();
 
         $altCount = 1;

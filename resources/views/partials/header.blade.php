@@ -346,16 +346,19 @@
                 @if(!$blackFridayBtn || isB2b())
                 <div class="discounts @if($blackFridayBtn && !isB2b()) black @endif">
                     @if(isB2b())
-                    @if(App\Models\Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->whereIn('visibility', [0, 2])->exists() && App\Models\Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->whereIn('visibility', [0, 2])->first()->published)
-                    <a class="primary-btn" href="{{ route('products.new-b2b') }}">Ново</a>
-                    @endif
-                    @if($specialB2b)
-                    <a class="primary-btn" href="{{ route('products.special-b2b') }}">{{ $specialB2b->name }}</a>
-                    @endif
+                        @if(App\Models\Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->whereIn('visibility', [0, 2])->exists() && App\Models\Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->whereIn('visibility', [0, 2])->first()->published)
+                            <a class="primary-btn" href="{{ route('products.new-b2b') }}">Нова стока</a>
+                        @endif
+                        @if($specialB2b)
+                            <a class="primary-btn" href="{{ route('products.special-b2b') }}">{{ $specialB2b->name }}</a>
+                        @endif
+                        @if(isset($stock_again))
+                            <a class="primary-btn" href="{{ route('products.stock-again') }}">Отново налични</a>
+                        @endif
                     @else
-                    @if(App\Models\Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->whereIn('visibility', [0, 1])->exists() && App\Models\Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->whereIn('visibility', [0, 1])->first()->published)
-                    <a class="primary-btn" href="{{ route('products.new') }}">Нови предложения</a>
-                    @endif
+                        @if(App\Models\Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->whereIn('visibility', [0, 1])->exists() && App\Models\Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->whereIn('visibility', [0, 1])->first()->published)
+                            <a class="primary-btn" href="{{ route('products.new') }}">Нови предложения</a>
+                        @endif
                     @endif
                 </div>
                 @endif
