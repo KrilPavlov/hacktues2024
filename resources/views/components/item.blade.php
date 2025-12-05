@@ -3,10 +3,18 @@
     @if(isset($count))
     <meta itemprop="position" content="{{ $count }}">
     @endif
-    @if($listType == 1)
+    {{-- @if($listType == 1) --}}
     <div class="img">
-    @endif
-        @if(!isB2b())
+    {{-- @endif --}}
+        @if(isB2b())
+            <div class="btn-cont-item--like">
+                @if (Auth::user()->favoriteItems->contains($item))
+                    <button type="button" rev="{{ $item->id }}" class="like yes like--b2b"><x-icons.heart-full /></button>
+                @else
+                    <button type="button" rev="{{ $item->id }}" class="like no like--b2b"><x-icons.heart /></button>
+                @endif
+            </div>
+        @else
             @if($item->hasPromo())
             <div class="promotion">-{{ $item->getPromoPercent() }}<sub>%</sub></div>
             @endif
@@ -17,9 +25,9 @@
             @endif
         @endif
         <img width="244px" height="244px" alt="{{ $item->name }}" title="{{ $item->name }} - MaxAuto24.com" itemprop="image" class="lazy" src="{{ $item->getImagePath() }}" style="">
-    @if($listType == 1)
+    {{-- @if($listType == 1) --}}
     </div>
-    @endif
+    {{-- @endif --}}
     <div class="info">
         <div class="name" itemprop="name">{!! $item->name !!}</div>
         <p>Номер на артикул: <strong>{{ $item->code }}</strong></p>
@@ -114,14 +122,5 @@
             </button>
         @endif
     </div>
-    @if(isB2b())
-        <div class="btn-cont-item btn-cont-item--like">
-            @if (Auth::user()->favoriteItems->contains($item))
-                <button type="button" rev="{{ $item->id }}" class="like yes like--b2b"><x-icons.heart-full /> <span> Продуктът е харесан</span></button>
-            @else
-                <button type="button" rev="{{ $item->id }}" class="like no like--b2b"><x-icons.heart /> <span>Харесай продукта</span></button>
-            @endif
-        </div>
-    @endif
     <div class="cleall"></div>
 </a>
