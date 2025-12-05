@@ -46,7 +46,7 @@ class CheckExistingItemInLinsonmotoJob implements ShouldQueue
         $products = Item::whereIn('id', $this->ids)->get();
         foreach ($products as $product) {
 
-            $item = LinsonmotoProduct::where('linsonmoto_id', $product->linsonmoto_id)->first();
+            $item = LinsonmotoProduct::where('linsonmoto_id', $product->linsonmoto_id)->where('in_stock', true)->first();
             if ($item) {
                 $product->quantity  = 10;
                 $product->synced_at = now();
