@@ -8,19 +8,16 @@
 @section('header_title', 'Скрити страници')
 
 @section('content')
-@include('admin.hidden_pages.create')
-@include('admin.hidden_pages.edit')
 <div class="card card-flush">
     <div class="card-header mt-6">
         @include('partials.admin.datatables.search')
 
         <div class="card-toolbar">
-            <a class="btn btn-light-primary create_modal_form_btn">
+            <a href="{{ route('admin.hidden-pages.create') }}" class="btn btn-light-primary">
                 {!! getSvgIcon('assets/media/icons/duotune/general/gen035.svg', 'svg-icon svg-icon-3') !!}
                 Добави страница
             </a>
         </div>
-
     </div>
     <!--begin::Card body-->
     <div class="card-body pt-0">

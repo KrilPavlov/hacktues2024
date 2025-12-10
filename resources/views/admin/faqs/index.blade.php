@@ -8,14 +8,16 @@
 @section('header_title', 'FAQ')
 
 @section('content')
-@include('admin.faqs.edit')
-@include('admin.faqs.create')
 <div class="card card-flush">
     <div class="card-header mt-6">
         @include('partials.admin.datatables.search')
-        @component('components.admin.create-button', ['route' => 'javascript:;', 'icon' => getSvgIcon('assets/media/icons/duotune/general/gen035.svg', 'svg-icon svg-icon-3')])
-        Добави FAQ
-        @endcomponent
+        
+        <div class="card-toolbar">
+            <a href="{{ route('admin.faqs.create') }}" class="btn btn-light-primary">
+                {!! getSvgIcon('assets/media/icons/duotune/general/gen035.svg', 'svg-icon svg-icon-3') !!}
+                Добави FAQ
+            </a>
+        </div>
     </div>
     <!--begin::Card body-->
     <div class="card-body pt-0">

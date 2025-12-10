@@ -19,6 +19,11 @@ class FaqController extends Controller
         return view('admin.faqs.index');
     }
 
+    public function create()
+    {
+        return view('admin.faqs.create');
+    }
+
     public function store(Request $request)
     {
         $request->validate(
@@ -43,37 +48,30 @@ class FaqController extends Controller
         return redirect()->route('admin.faqs.index')->with('success','Успешно създаден FAQ.');
     }
 
-    public function update(Request $request, Faq $faq)
-    {
-        if ($faq) {
-            $request->validate(
-                [
-                    'name' => 'required|string|max:100',
-                    'content' => 'required',
-                ],
-                [
-                    'name.required' => 'Полето за име е празно!',
-                    'name.max' => 'Темата е твърде дълга!',
-                    'content.required' => 'Полето за текст е празен!'
-                ]
-            );
-            if ($request->content) {
-                $faq->name = $request->name;
-                $faq->text = $request->content;
-                $faq->published = isset($request->published) ? 1 : 0;
-                $faq->type = 1;
-                $faq->save();
-                return redirect()->back()->with("success", "Промените бяха запазени.");
-            }
-        }
-    }
-
     public function edit(Faq $faq)
     {
-        if ($faq) {
-            return response()->json(['content' => $faq->text, 'name' => $faq->name, 'published' => $faq->published,]);
-        }
-        return redirect()->back()->with('error', "Има грешка.");
+        return view('admin.faqs.edit', compact('faq'));
+    }
+
+    public function update(Request $request, Faq $faq)
+    {
+        $request->validate(
+            [
+                'name' => 'required|string|max:100',
+                'content' => 'required',
+            ],
+            [
+                'name.required' => 'Полето за име е празно!',
+                'name.max' => 'Темата е твърде дълга!',
+                'content.required' => 'Полето за текст е празен!'
+            ]
+        );
+        $faq->name = $request->name;
+        $faq->text = $request->content;
+        $faq->published = isset($request->published) ? 1 : 0;
+        $faq->type = 1;
+        $faq->save();
+        return redirect()->route('admin.faqs.index')->with("success", "Промените бяха запазени.");
     }
 
     public function destroy(Faq $faq)
@@ -100,11 +98,10 @@ class FaqController extends Controller
                 return $faq->name;
             })
             ->addColumn('action', function ($faq) {
-                $editModal = route('admin.faqs.edit', $faq);
-                $editModalRoute = route('admin.faqs.update', $faq);
+                $editRoute = route('admin.faqs.edit', $faq);
                 $deleteRoute = route('admin.faqs.destroy', $faq);
-                $rowId = 'page-' . $faq;
-                return view('components.admin.datatables.actions', compact("editModal", "rowId", "editModalRoute", "deleteRoute"));
+                $rowId = 'faq-' . $faq->id;
+                return view('components.admin.datatables.actions', compact("editRoute", "rowId", "deleteRoute"));
             })
             ->rawColumns(['action'])
             ->make(true);

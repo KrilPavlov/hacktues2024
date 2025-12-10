@@ -26,23 +26,50 @@ class PageController extends Controller
 
     public function store(Request $request)
     {
+        $data = $request->validate(
+            [
+                'name' => 'required|string|max:200',
+                'content' => 'required|string|max:20000',
+            ],
+            [
+                'name.required' => 'Полето за заглавие е празно.',
+                'name.max' => 'Заглавието е твърде дълго.',
+                'content.required' => 'Полето за съдържание е празно.',
+                'content.max' => 'Съдържанието е твърде дълго.',
+            ]
+        );
+
+        $page = new Info;
+        $page->name = $request->name;
+        $page->text = $request->content;
+        $page->save();
+        return redirect()->route('admin.pages.index')->with('success', 'Успешно създадена страница');
     }
 
     public function edit(Info $page)
     {
-        if ($page) {
-            return response()->json(['content' => $page->text, 'name'=> $page->name]);
-        }
-        return redirect()->back()->with('error', "Има грешка.");
+        return view('admin.pages.edit', compact('page'));
     } 
 
     public function update(Request $request, Info $page)
     {
-        if($request->content){
-            $page->text = $request->content;
-            $page->save();
-            return redirect()->back()->with("success","Промените бяха запазени.");
-        }
+        $data = $request->validate(
+            [
+                'name' => 'required|string|max:200',
+                'content' => 'required|string|max:20000',
+            ],
+            [
+                'name.required' => 'Полето за заглавие е празно.',
+                'name.max' => 'Заглавието е твърде дълго.',
+                'content.required' => 'Полето за съдържание е празно.',
+                'content.max' => 'Съдържанието е твърде дълго.',
+            ]
+        );
+
+        $page->name = $request->name;
+        $page->text = $request->content;
+        $page->save();
+        return redirect()->route('admin.pages.index')->with("success","Промените бяха запазени.");
     }
 
     public function getDatatable(Request $request)
@@ -57,10 +84,9 @@ class PageController extends Controller
                 return $page->name;
             })
             ->addColumn('action', function ($page) {
-                $editModal = route('admin.pages.edit', $page);
-                $editModalRoute = route('admin.pages.update', $page);
-                $rowId = 'page-' . $page;
-                return view('components.admin.datatables.actions', compact("editModal", "rowId", "editModalRoute"));
+                $editRoute = route('admin.pages.edit', $page);
+                $rowId = 'page-' . $page->id;
+                return view('components.admin.datatables.actions', compact("editRoute", "rowId"));
             })
             ->rawColumns(['action'])
             ->make(true);

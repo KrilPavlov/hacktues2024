@@ -29,7 +29,7 @@ class HiddenPageController extends Controller
      */
     public function create()
     {
-        
+        return view('admin.hidden_pages.create');
     }
 
     public function show($url){
@@ -52,8 +52,8 @@ class HiddenPageController extends Controller
                 'url' => 'required|string|max:64|unique:hidden_pages,url'
             ],
             [
-                'name.required' => 'Полето за заглавие е празно.',
-                'name.max' => 'Заглавието е твърде дълго.',
+                'title.required' => 'Полето за заглавие е празно.',
+                'title.max' => 'Заглавието е твърде дълго.',
                 'content.required' => 'Полето за съдържание е празно.',
                 'content.max' => 'Съдържанието е твърде дълго.',
                 'url.unique' => 'URL-ът трябва да е уникален.',
@@ -66,7 +66,7 @@ class HiddenPageController extends Controller
         $page->text = $request->content;
         $page->url = $request->url;
         $page->save();
-        return redirect()->back()->with('success', 'Успешно създадена страница');
+        return redirect()->route('admin.hidden-pages.index')->with('success', 'Успешно създадена страница');
     }
 
     /**
@@ -77,10 +77,7 @@ class HiddenPageController extends Controller
      */
     public function edit(HiddenPage $hidden_page)
     {
-        if ($hidden_page) {
-            return response()->json(['content' => $hidden_page->text, 'name'=> $hidden_page->name, 'url' => $hidden_page->url]);
-        }
-        return redirect()->back()->with('error', "Има грешка.");
+        return view('admin.hidden_pages.edit', compact('hidden_page'));
     }
 
     /**
@@ -99,8 +96,8 @@ class HiddenPageController extends Controller
                 'url' => 'required|string|max:64|unique:hidden_pages,url,'. $hidden_page->id
             ],
             [
-                'name.required' => 'Полето за заглавие е празно.',
-                'name.max' => 'Заглавието е твърде дълго.',
+                'title.required' => 'Полето за заглавие е празно.',
+                'title.max' => 'Заглавието е твърде дълго.',
                 'content.required' => 'Полето за съдържание е празно.',
                 'content.max' => 'Съдържанието е твърде дълго.',
                 'url.unique' => 'URL-ът трябва да е уникален.',
@@ -112,7 +109,7 @@ class HiddenPageController extends Controller
         $hidden_page->text = $request->content;
         $hidden_page->url = $request->url;
         $hidden_page->save();
-        return redirect()->back()->with("success","Промените бяха запазени.");
+        return redirect()->route('admin.hidden-pages.index')->with("success","Промените бяха запазени.");
     }
 
     /**
@@ -144,11 +141,10 @@ class HiddenPageController extends Controller
                 return route('page_show', $page->url);
             })
             ->addColumn('action', function ($page) {
-                $editModal = route('admin.hidden-pages.edit', $page);
-                $editModalRoute = route('admin.hidden-pages.update', $page);
-                $rowId = 'hidden_page-' . $page;
+                $editRoute = route('admin.hidden-pages.edit', $page);
+                $rowId = 'hidden_page-' . $page->id;
                 $deleteRoute = route('admin.hidden-pages.destroy', $page);
-                return view('components.admin.datatables.actions', compact("editModal", "rowId", "editModalRoute", "deleteRoute"));
+                return view('components.admin.datatables.actions', compact("editRoute", "rowId", "deleteRoute"));
             })
             ->rawColumns(['action'])
             ->make(true);

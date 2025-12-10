@@ -1,55 +1,47 @@
-<div class="modal bg-white fade" id="edit_modal_form" tabindex="-1" >
-    <div class="modal-dialog modal-fullscreen">
-        <div class="modal-content shadow-none">
-            <div class="modal-header">
-                <h5 class="modal-title" id="modal-title">Редактиранe на страница</h5>
-            </div>
-            <form method="POST" id="edit-form">
-                @csrf
-                @method('PUT')
-                <div class="modal-body">
+@extends('layouts.admin')
 
-                    <div class="form-group row">
-                        <label class="col-form-label col-lg-10 col-sm-12">Текст:</label>
-                        <textarea name="content" id="text" class="form-control wysiwyg count-symbols" maxlength="20000">{{ old('content') }}</textarea>
+@section('title', 'Страници')
+@section('header_title', 'Страници')
+
+@section('content')
+
+<form method="POST" action="{{ route('admin.pages.update', $page) }}" enctype="multipart/form-data">
+    @csrf
+    @method('PUT')
+    <div class="form d-flex flex-column flex-lg-row mb-5">
+        <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+            <div class="card card-flush py-4">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h2>Основни</h2>
                     </div>
-
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary modal_close" data-dismiss="modal">Отказ</button>
-                    <button type="submit" class="btn btn-primary" id="submit_edit_btn">Редактирай</button>
+                <div class="card-body pt-0">
+                    <div class="form-group mb-2">
+                        <label for="name" class="col-form-label">Заглавие</label>
+                        <input type="text" name="name" value="{{ old('name') ?? $page->name }}" id="name" class="form-control count-symbols" maxlength="200">
+                        @error('name') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                    </div>
+                    <div class="form-group mb-2">
+                        <label for="text" class="col-form-label">Съдържание</label>
+                        <textarea name="content" id="text" class="form-control wysiwyg count-symbols" maxlength="20000">{{ old('content') ?? $page->text }}</textarea>
+                        @error('content') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                    </div>
                 </div>
-            </form>
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-primary">Запази</button>
+                    <a href="{{ route('admin.pages.index') }}" class="btn btn-secondary">Отказ</a>
+                </div>
+            </div>
         </div>
     </div>
-</div>
+</form>
+@endsection
 
 @push('scripts')
 <script>
     $(document).ready(function() {
-        $(document).on('click', '.edit_modal_form_btn', function() {
-            var route = $(this).data('route');
-            var post = $(this).data('post');
-            $.ajax({
-                url: route,
-                type: 'GET',
-                dataType: 'json',
-                success: function(data) {
-                    $('#text').val(data.content);
-                    tinymce.activeEditor.setContent(data.content);
-                    document.getElementById('modal-title').innerText = 'Редактиране на "' + data.name + '"';
-                    document.getElementById('edit-form').action = post;
-                },
-                error: function(xhr, status, error) {
-                    console.error(xhr.responseText);
-                }
-            });
-            $('#edit_modal_form').modal('show');
-        });
-
-        $('.modal_close').on('click', function() {
-            $('#edit_modal_form').modal('hide')
-        })
+        var csrfToken = $('meta[name="csrf-token"]').attr('content');
 
         tinymce.init({
             // Warning: the selector must match with the id attribute
@@ -88,6 +80,14 @@
                 xhr.send(formData);
             }
         });
-    })
+    });
+</script>
+@endpush
+@push('scripts')
+<script>
+    $('.count-symbols').maxlength({
+        warningClass: "badge badge-warning",
+        limitReachedClass: "badge badge-success"
+    });
 </script>
 @endpush

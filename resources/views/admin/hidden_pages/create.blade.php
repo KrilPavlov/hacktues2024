@@ -1,41 +1,57 @@
-<div class="modal bg-white fade" id="create_modal_form" tabindex="-1">
-    <div class="modal-dialog modal-fullscreen">
-        <div class="modal-content shadow-none">
-            <div class="modal-header">
-                <h5 class="modal-title" id="modal-title">Създаване на страница</h5>
-            </div>
-            <form action="{{route('admin.hidden-pages.store')}}" method="POST" id="create-form" method="POST">
-                @csrf
-                <div class="modal-body">
+@extends('layouts.admin')
 
-                    <div class="form-group row">
-                        <label class="col-form-label col-lg-10 col-sm-12">Заглавие:</label>
-                        <input type="text" class="form-control" name="title" id="title_create" value="{{ old('content') }}" />
+@section('title', 'Скрити страници')
+@section('header_title', 'Скрити страници')
+
+@section('content')
+
+<form method="POST" action="{{ route('admin.hidden-pages.store') }}" enctype="multipart/form-data">
+    @csrf
+    <div class="form d-flex flex-column flex-lg-row mb-5">
+        <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+            <div class="card card-flush py-4">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h2>Основни</h2>
                     </div>
-                    <div class="form-group row">
-                        <label class="col-form-label col-lg-10 col-sm-12">URL:</label>
-                        <input type="text" class="form-control" name="url" id="url" value="{{ old('url') }}" />
+                </div>
+                <div class="card-body pt-0">
+                    <div class="form-group mb-2">
+                        <label for="title" class="col-form-label">Заглавие</label>
+                        <input type="text" name="title" value="{{ old('title') }}" id="title" class="form-control count-symbols" maxlength="64">
+                        @error('title') <span class="form-text text-danger">{{ $message }}</span> @enderror
                     </div>
-                    <div class="form-group row">
-                        <label class="col-form-label col-lg-10 col-sm-12">Текст:</label>
+                    <div class="form-group mb-2">
+                        <label for="url" class="col-form-label">URL</label>
+                        @component('components.admin.forms.info-tooltip')
+                        Ако бъде оставено празно, се попълва автоматично, като използва полето 'Заглавие'. Трябва да бъде уникално.
+                        @endcomponent
+                        <input type="text" name="url" value="{{ old('url') }}" id="url" class="form-control count-symbols" maxlength="64">
+                        @error('url') <span class="form-text text-danger">{{ $message }}</span> @enderror
+                    </div>
+                    <div class="form-group mb-2">
+                        <label for="text" class="col-form-label">Съдържание</label>
                         <textarea name="content" id="text" class="form-control wysiwyg count-symbols" maxlength="20000">{{ old('content') }}</textarea>
+                        @error('content') <span class="form-text text-danger">{{ $message }}</span> @enderror
                     </div>
-
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary modal_close" data-dismiss="modal">Отказ</button>
-                    <button type="submit" class="btn btn-primary" id="submit_edit_btn">Създай</button>
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-primary">Запази</button>
+                    <a href="{{ route('admin.hidden-pages.index') }}" class="btn btn-secondary">Отказ</a>
                 </div>
-            </form>
+            </div>
         </div>
     </div>
-</div>
+</form>
+@endsection
 
 @push('scripts')
 <script>
     $(document).ready(function() {
-        $('#title_create').change(function(e) {
-            let title = $('#title_create').val();
+        var csrfToken = $('meta[name="csrf-token"]').attr('content');
+
+        $('#title').change(function(e) {
+            let title = $('#title').val();
             $.ajax({
                 url: "{{ route('admin.get_page_url') }}",
                 method: "GET",
@@ -47,13 +63,6 @@
                 }
             });
         });
-        $(document).on('click', '.create_modal_form_btn', function() {
-            $('#create_modal_form').modal('show');
-        });
-
-        $('.modal_close').on('click', function() {
-            $('#create_modal_form').modal('hide')
-        })
 
         tinymce.init({
             // Warning: the selector must match with the id attribute
@@ -92,6 +101,14 @@
                 xhr.send(formData);
             }
         });
-    })
+    });
+</script>
+@endpush
+@push('scripts')
+<script>
+    $('.count-symbols').maxlength({
+        warningClass: "badge badge-warning",
+        limitReachedClass: "badge badge-success"
+    });
 </script>
 @endpush

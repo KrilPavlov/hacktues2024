@@ -154,7 +154,6 @@ Route::get('/facebook', [ExportController::class, 'facebook']);
 /*Route::get('/facebook.php', [ExportController::class, 'facebook']);
 */
 Route::get('/googleads', [ExportController::class, 'googleads']);
-Route::get('/export/b2c-customers', [\App\Http\Controllers\B2cCustomerExportController::class, 'download'])->name('b2c-customers.export.download');
 Route::get('/savmestimost', [CompatabilityController::class, 'index'])->name('compatibility');
 Route::get('/savmestimost/{brand}', [CompatabilityController::class, 'brand'])->name('compatibility.brand');
 Route::get('/savmestimost/{brand}/stranitsa/{page}', [CompatabilityController::class, 'brand'])->name('compatibility.brand.page');
@@ -332,6 +331,7 @@ Route::get('/get-tbi-price/{price}', [ItemController::class, 'getTbiMinPrice']);
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminLoginController::class, 'showLoginForm'])->name('login');
     Route::get('/', [AdminHomeController::class, 'index'])->name('home');
+    Route::get('/export/b2c-customers', [\App\Http\Controllers\B2cCustomerExportController::class, 'download'])->name('b2c-customers.export.download');
 
     Route::post('/store-media', [WysiwygMediaController::class, 'store'])->name('wysiwyg-media.store');
 
