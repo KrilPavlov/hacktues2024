@@ -184,18 +184,10 @@ class ProcessB2cCustomerChunkJob implements ShouldQueue
         try {
             $filePath = 'exports/' . $this->exportFileName;
             
-            // Проверяваме дали файлът съществува
-            $exists = Storage::exists($filePath);
-            
             $handle = fopen(Storage::path($filePath), 'a');
             
             if ($handle === false) {
                 throw new \RuntimeException('Не може да се отвори файл за запис: ' . $filePath);
-            }
-
-            // Ако файлът не съществува, добавяме header
-            if (!$exists) {
-                fputcsv($handle, ['Email', 'Phone', 'Name', 'Addresses', 'Orders Count']);
             }
 
             // Записваме данните

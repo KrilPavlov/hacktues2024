@@ -50,9 +50,15 @@ class B2cCustomerExportOrchestrator implements ShouldQueue
                 Storage::makeDirectory('exports');
             }
 
-            // Създаваме празен файл
+            // Създаваме файл с заглавен ред
             $filePath = 'exports/' . $exportFileName;
-            Storage::put($filePath, '');
+            $headers = ['Email', 'Phone', 'Name', 'Addresses', 'Orders Count'];
+            $handle = fopen(Storage::path($filePath), 'w');
+            if ($handle === false) {
+                throw new \RuntimeException('Не може да се създаде файл за запис: ' . $filePath);
+            }
+            fputcsv($handle, $headers);
+            fclose($handle);
 
             $jobs = [];
 
