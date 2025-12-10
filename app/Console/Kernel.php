@@ -19,6 +19,19 @@ class Kernel extends ConsoleKernel
     ];
 
     /**
+     * Bootstrap the application services.
+     *
+     * @return void
+     */
+    public function bootstrap()
+    {
+        parent::bootstrap();
+        
+        // Увеличаване на лимита на паметта за console командите
+        ini_set('memory_limit', '512M');
+    }
+
+    /**
      * Define the application's command schedule.
      *
      * @param  \Illuminate\Console\Scheduling\Schedule  $schedule
@@ -46,6 +59,7 @@ class Kernel extends ConsoleKernel
         $schedule->job(new ReleaseStaleLockedOrders())->everyFiveMinutes();
         $schedule->command('import:linsonmoto')->dailyAt('06:00');
         $schedule->command('php artisan queue:work --queue=linsonmoto --tries=5 --timeout=120 --stop-when-empty')->dailyAt('06:30');
+        $schedule->command('export:b2c-customers')->dailyAt('02:00');
     }
 
     /**
