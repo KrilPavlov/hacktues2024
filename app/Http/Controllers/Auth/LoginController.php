@@ -23,16 +23,18 @@ class LoginController extends Controller
     {
         $pass = md5($request->mail . md5($request->pass));
 
-        $user = User::where([
+        $user = User::where('wholesale', true)
+        ->where([
             ['email', $request->mail],
-            ['password', $pass]
+            ['password', $pass],
+            ['wholesale', false]
         ])->first();
 
         if ($user) {
             Auth::login($user);
-            if ($user->isB2b()) {
-                Cart::destroy();
-            }
+            // if ($user->isB2b()) {
+            //     Cart::destroy();
+            // }
 
             $user->last_login = now();
             $user->save();
