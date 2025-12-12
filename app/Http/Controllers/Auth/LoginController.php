@@ -25,7 +25,8 @@ class LoginController extends Controller
 
         $user = User::where([
             ['email', $request->mail],
-            ['password', $pass]
+            ['password', $pass],
+            ['wholesale', 0]
         ])->first();
 
         if ($user) {
