@@ -42,7 +42,7 @@
             <!--begin::Wrapper-->
             <div class="w-lg-500px bg-body rounded shadow-sm p-10 p-lg-15 mx-auto">
                 <!--begin::Form-->
-                <form action="{{ route('login') }}" method="POST" class="form w-100">
+                <form action="{{ route('admin.login') }}" method="POST" class="form w-100">
                 @csrf
                 <!--begin::Heading-->
                     <div class="text-center mb-10">

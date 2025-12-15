@@ -330,6 +330,7 @@ Route::get('/get-tbi-price/{price}', [ItemController::class, 'getTbiMinPrice']);
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminLoginController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AdminLoginController::class, 'store'])->name('login.store');
     Route::get('/', [AdminHomeController::class, 'index'])->name('home');
     Route::get('/export/b2c-customers', [\App\Http\Controllers\B2cCustomerExportController::class, 'download'])->name('b2c-customers.export.download');
 
