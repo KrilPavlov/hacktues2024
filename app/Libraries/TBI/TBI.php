@@ -114,15 +114,19 @@ class TBI
     {
         $encryptedData = $this->cryptor->encryptString(json_encode($data), $this->encryption_key);
 
-        $queryData = [
+        $requestData = [
             'reseller_code' => $this->reseller_code,
             'reseller_key' => $this->reseller_key,
-            'data' => $encryptedData
+            'data' => $encryptedData,
+            'currency' => 'EUR'
         ];
 
         try {
             $response = $this->client->request('POST', $this->basic_url . "RegisterApplication", [
-                'query' => $queryData,
+                'json' => $requestData,
+                'headers' => [
+                    'Content-Type' => 'application/json',
+                ],
             ]);
 
             if ($response->getStatusCode() >= 200) {
@@ -198,10 +202,14 @@ class TBI
     {
         $products = $this->getItemData($order->itemsRelation);
         if ($downPayment > 0) {
-            $products[] = ['name' => 'Самоучастие', 'qty' => 1, 'price' => -abs($downPayment), 'category' => 0];
+            // Convert downPayment from BGN to EUR
+            $downPaymentEur = convertInEurFloat(abs($downPayment));
+            $products[] = ['name' => 'Самоучастие', 'qty' => 1, 'price' => -abs($downPaymentEur), 'category' => 0];
         }
         if(!$order->free_delivery && $order->delivery_price){
-            $products[] = ['name' => 'Доставка', 'qty' => 1, 'price' => $order->delivery_price, 'category' => 0];
+            // Convert delivery_price from BGN to EUR
+            $deliveryPriceEur = convertInEurFloat($order->delivery_price);
+            $products[] = ['name' => 'Доставка', 'qty' => 1, 'price' => $deliveryPriceEur, 'category' => 0];
         }
 
         $data = [
@@ -326,10 +334,13 @@ class TBI
     // This method is for OrderItem
     private function constructTbiOrderProduct($order_item)
     {
+        // Convert price from BGN to EUR
+        $priceEur = convertInEurFloat($order_item->price);
+        
         return [
             'name' => $order_item->itemRelation->name,
             'qty' => $order_item->quantity,
-            'price' => $order_item->price,
+            'price' => $priceEur,
             'category' => $order_item->itemRelation->getFirstCategory()->id,
             'imageLink' => $order_item->itemRelation->getImagePath()
         ];
@@ -338,10 +349,13 @@ class TBI
     //This method is for Item
     public function  constructTbiProduct(Item $item, $price, $quantity)
     {
+        // Convert price from BGN to EUR
+        $priceEur = convertInEurFloat($price);
+        
         return [
             'name' => $item->name,
             'qty' => $quantity,
-            'price' => $price,
+            'price' => $priceEur,
             'category' => $item->getFirstCategory()->id,
             'imageLink' => $item->getImagePath()
         ];
