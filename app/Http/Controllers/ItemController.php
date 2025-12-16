@@ -566,7 +566,7 @@ class ItemController extends Controller
         ];
         $sort = Cookie::get('order') ?? 0;
 
-        $itemsOnPages = Item::published()->whereNotNull('stock_again')->count();
+        $itemsOnPages = Item::published()->where('stock_again', '>', 0)->count();
         $allPages = ceil($itemsOnPages / $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
@@ -576,7 +576,7 @@ class ItemController extends Controller
         $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
 
         $allItems = DB::table('items')
-            ->whereNotNull('stock_again')
+            ->where('stock_again', '>', 0)
             ->where('published', 1)
             ->whereIn('visibility', [0, 2])
             ->get(['manufacturer', 'id']);
@@ -608,7 +608,7 @@ class ItemController extends Controller
 
         $items = Item::select('items.*')
             ->published()
-            ->whereNotNull('stock_again')
+            ->where('stock_again', '>', 0)
             ->when(!empty($filterBrands), function ($query) use ($filterBrands) {
                 return $query->whereHas('brandCompatibles', function ($query) use ($filterBrands) {
                     $query->whereIn('brands.id', $filterBrands);
