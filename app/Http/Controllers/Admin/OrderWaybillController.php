@@ -302,6 +302,20 @@ class OrderWaybillController extends Controller
                 return response()->json(['success' => false]);
             }
             $labelResponse = $econt->createLabelToOffice($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $office[0]['code'], $request->weight, $amount, $request->waybill_content, $request->declared_value, $request->courier_payer, $sender_office, $request->contact_name, $request->packages_count, "calculate");
+            
+            $responseData = ['success' => true, 'price' => $labelResponse['label']['totalPrice']];
+            
+            // Add expectedDeliveryDate if available
+            if (isset($labelResponse['label']['expectedDeliveryDate'])) {
+                $responseData['expectedDeliveryDate'] = $labelResponse['label']['expectedDeliveryDate'];
+            }
+            
+            // Add delayedDeliveryWarning if available and not empty
+            if (isset($labelResponse['label']['delayedDeliveryWarning']) && !empty($labelResponse['label']['delayedDeliveryWarning'])) {
+                $responseData['delayedDeliveryWarning'] = $labelResponse['label']['delayedDeliveryWarning'];
+            }
+            
+            return response()->json($responseData);
         } else {
             $cities = $econt->getCities();
             $cities = Arr::where($cities, function ($value, $key) use ($request) {
@@ -320,7 +334,20 @@ class OrderWaybillController extends Controller
             }
             $labelResponse = $econt->createLabel($sender_name, $sender_phone, $sender_agent, $juridicalEntity, $request->client_name, $request->phone, $city, $postCode, $street, $request->weight, $amount, $request->waybill_content, $request->address_note, $request->declared_value, $sender_office, $request->courier_payer, $request->contact_name, $request->packages_count, "calculate");
         }
-        return response()->json(['success' => true, 'price' => $labelResponse['label']['totalPrice']]);
+        
+        $responseData = ['success' => true, 'price' => $labelResponse['label']['totalPrice']];
+        
+        // Add expectedDeliveryDate if available
+        if (isset($labelResponse['label']['expectedDeliveryDate'])) {
+            $responseData['expectedDeliveryDate'] = $labelResponse['label']['expectedDeliveryDate'];
+        }
+        
+        // Add delayedDeliveryWarning if available and not empty
+        if (isset($labelResponse['label']['delayedDeliveryWarning']) && !empty($labelResponse['label']['delayedDeliveryWarning'])) {
+            $responseData['delayedDeliveryWarning'] = $labelResponse['label']['delayedDeliveryWarning'];
+        }
+        
+        return response()->json($responseData);
     }
     public function getSpeedyDeliveryPrice(Request $request, Order $order)
     {
@@ -336,9 +363,25 @@ class OrderWaybillController extends Controller
         if (!isset($speedy->calculateDelivery($request->delivery_method, $office_id, $request->city, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null, $request->packages_count, true)["calculations"][0]["price"])) {
             return response()->json(['success' => false]);
         }
+        $calculationResponse = $speedy->calculateDelivery($request->delivery_method, $office_id, $request->city, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null, $request->packages_count, true);
+        
         if ((isset($request->free_delivery) && $request->free_delivery) || (isset($order->free_delivery) && !$order->free_delivery)) {
-            $amount += $speedy->calculateDelivery($request->delivery_method, $office_id, $request->city, $request->post_code, $request->amount, $request->weight, $request->declared_value ?? null, $request->packages_count, true)["calculations"][0]["price"]["total"];
+            $amount += $calculationResponse["calculations"][0]["price"]["total"];
+            $calculationResponse = $speedy->calculateDelivery($request->delivery_method, $office_id, $request->city, $request->post_code, $amount, $request->weight, $request->declared_value ?? null, $request->packages_count, true);
         }
-        return response()->json(['success' => true, 'price' => $speedy->calculateDelivery($request->delivery_method, $office_id, $request->city, $request->post_code, $amount, $request->weight, $request->declared_value ?? null, $request->packages_count, true)["calculations"][0]["price"]["total"]]);
+        
+        $responseData = ['success' => true, 'price' => $calculationResponse["calculations"][0]["price"]["total"]];
+        
+        // Add expectedDeliveryDate if available
+        if (isset($calculationResponse["calculations"][0]["expectedDeliveryDate"])) {
+            $responseData['expectedDeliveryDate'] = $calculationResponse["calculations"][0]["expectedDeliveryDate"];
+        }
+        
+        // Add delayedDeliveryWarning if available and not empty
+        if (isset($calculationResponse["calculations"][0]["delayedDeliveryWarning"]) && !empty($calculationResponse["calculations"][0]["delayedDeliveryWarning"])) {
+            $responseData['delayedDeliveryWarning'] = $calculationResponse["calculations"][0]["delayedDeliveryWarning"];
+        }
+        
+        return response()->json($responseData);
     }
 }

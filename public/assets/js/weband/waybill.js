@@ -111,13 +111,49 @@ $(document).ready(function () {
                     $('#loadingIndicator').hide();
                     console.log(data);
                     $("#delivery_price").val(data.price);
+                    
+                    // Display expectedDeliveryDate if available
+                    if (data.expectedDeliveryDate) {
+                        // Handle timestamp (can be number or string)
+                        // Example: 1765922400000 (milliseconds since epoch)
+                        const timestamp = typeof data.expectedDeliveryDate === 'string' 
+                            ? parseInt(data.expectedDeliveryDate, 10) 
+                            : data.expectedDeliveryDate;
+                        const deliveryDate = new Date(timestamp);
+                        if (!isNaN(deliveryDate.getTime())) {
+                            // Format date in Bulgarian locale: "20 декември 2025 г."
+                            const formattedDate = deliveryDate.toLocaleDateString('bg-BG', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric'
+                            });
+                            $('#expectedDeliveryDateValue').text(formattedDate);
+                            $('#expectedDeliveryDate').show();
+                        } else {
+                            $('#expectedDeliveryDate').hide();
+                        }
+                    } else {
+                        $('#expectedDeliveryDate').hide();
+                    }
+                    
+                    // Display delayedDeliveryWarning only if not empty
+                    if (data.delayedDeliveryWarning && data.delayedDeliveryWarning.trim() !== '') {
+                        $('#delayedDeliveryWarningValue').text(data.delayedDeliveryWarning);
+                        $('#delayedDeliveryWarning').show();
+                    } else {
+                        $('#delayedDeliveryWarning').hide();
+                    }
 
                 } else {
                     $('#calculatingError').show();
+                    $('#expectedDeliveryDate').hide();
+                    $('#delayedDeliveryWarning').hide();
                 }
             })
             .catch(error => {
                 //console.error(error);
+                $('#expectedDeliveryDate').hide();
+                $('#delayedDeliveryWarning').hide();
             });
     }
 
@@ -150,13 +186,49 @@ $(document).ready(function () {
                     $('#loadingIndicator').hide();
                     console.log(data);
                     $("#delivery_price").val(data.price);
+                    
+                    // Display expectedDeliveryDate if available
+                    if (data.expectedDeliveryDate) {
+                        // Handle timestamp (can be number or string)
+                        // Example: 1765922400000 (milliseconds since epoch)
+                        const timestamp = typeof data.expectedDeliveryDate === 'string' 
+                            ? parseInt(data.expectedDeliveryDate, 10) 
+                            : data.expectedDeliveryDate;
+                        const deliveryDate = new Date(timestamp);
+                        if (!isNaN(deliveryDate.getTime())) {
+                            // Format date in Bulgarian locale: "20 декември 2025 г."
+                            const formattedDate = deliveryDate.toLocaleDateString('bg-BG', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric'
+                            });
+                            $('#expectedDeliveryDateValue').text(formattedDate);
+                            $('#expectedDeliveryDate').show();
+                        } else {
+                            $('#expectedDeliveryDate').hide();
+                        }
+                    } else {
+                        $('#expectedDeliveryDate').hide();
+                    }
+                    
+                    // Display delayedDeliveryWarning only if not empty
+                    if (data.delayedDeliveryWarning && data.delayedDeliveryWarning.trim() !== '') {
+                        $('#delayedDeliveryWarningValue').text(data.delayedDeliveryWarning);
+                        $('#delayedDeliveryWarning').show();
+                    } else {
+                        $('#delayedDeliveryWarning').hide();
+                    }
                 } else {
                     console.log(data.message)
                     $('#calculatingError').show();
+                    $('#expectedDeliveryDate').hide();
+                    $('#delayedDeliveryWarning').hide();
                 }
             })
             .catch(error => {
                 console.error(error);
+                $('#expectedDeliveryDate').hide();
+                $('#delayedDeliveryWarning').hide();
             });
     }
 
@@ -165,8 +237,9 @@ $(document).ready(function () {
         $('#calculatingError').hide();
         if (courier == "speedy") {
             getSpeedyDelivery();
+        } else if (courier == "econt") {
+            getEcontDelivery();
         }
-        getEcontDelivery();
     }
 
     var calculateButton = document.getElementById('calculate_delivery');
@@ -265,5 +338,23 @@ $(document).ready(function () {
     $('select#waybill-street').on('select2:select', function (e) {
         const text = e.params.data.text
         $('select#waybill-street').val(text);
+    });
+    
+    // Automatically calculate delivery price when modal opens
+    $('#waybill_modal').on('shown.bs.modal', function () {
+        // Wait a bit for form fields to be populated
+        setTimeout(function() {
+            if (courier && delivery_method && $('input#weight').val() && $('input#amount').val()) {
+                getDeliveryPrice();
+            }
+        }, 300);
+    });
+    
+    // Reset delivery info when modal is closed
+    $('#waybill_modal').on('hidden.bs.modal', function () {
+        $('#expectedDeliveryDate').hide();
+        $('#delayedDeliveryWarning').hide();
+        $('#calculatingError').hide();
+        $('#loadingIndicator').hide();
     });
 })
