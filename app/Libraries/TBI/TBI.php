@@ -222,6 +222,7 @@ class TBI
             'period' => $period,
             'successRedirectURL' => URL::signedRoute('success',  $order->number),
             'failRedirectURL' => redirect()->back(),
+            'currency' => 'EUR'
         ];
 
         return $data;
@@ -342,7 +343,8 @@ class TBI
             'qty' => $order_item->quantity,
             'price' => $priceEur,
             'category' => $order_item->itemRelation->getFirstCategory()->id,
-            'imageLink' => $order_item->itemRelation->getImagePath()
+            'imageLink' => $order_item->itemRelation->getImagePath(),
+            'currency' => 'EUR'
         ];
     }
 
