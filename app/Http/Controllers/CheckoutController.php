@@ -300,10 +300,10 @@ class CheckoutController extends Controller
             $tbi = new TBI;
             $tbi_data = $tbi->getTbiData($order, $request->leasing_month, $request->parva_input);
             $response = $tbi->registerApplication($tbi_data);
-            if (isset($response->error)) {
+            if (isset($response['error'])) {
                 $order->delete();
-                Log::error('Error response tbi registerApplication ' . $response->error);
-                return redirect()->back()->withErrors($response->message);
+                Log::error('Error response tbi registerApplication ' . $response['message']);
+                return redirect()->back()->withErrors($response['message']);
             }
             Log::info('TBI response', [
                 'response' => $response,
