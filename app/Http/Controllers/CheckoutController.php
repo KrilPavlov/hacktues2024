@@ -300,7 +300,7 @@ class CheckoutController extends Controller
             $tbi = new TBI;
             $tbi_data = $tbi->getTbiData($order, $request->leasing_month, $request->parva_input);
             $response = $tbi->registerApplication($tbi_data);
-            if (isset($response['error'])) {
+            if (isset($response['error']) && $response['error']) {
                 $order->delete();
                 $message = is_array($response)
                     ? ($response['message'] ?? json_encode($response))
@@ -311,7 +311,7 @@ class CheckoutController extends Controller
                     'response' => $response,
                 ]);
 
-                return redirect()->back()->withErrors($message);
+                return redirect()->back()->with('error', $message);
             }
             Log::info('TBI response', [
                 'response' => $response,
