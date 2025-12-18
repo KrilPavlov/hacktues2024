@@ -309,7 +309,7 @@ class CheckoutController extends Controller
             $order->leasing_token = $response['token'];
             $order->save();
             $url = $response['url'];
-            // Cart::destroy();
+            Cart::destroy();
             return redirect($url);
         }
 
