@@ -305,6 +305,9 @@ class CheckoutController extends Controller
                 Log::error('Error response tbi registerApplication ' . $response->error);
                 return redirect()->back()->withErrors($response->message);
             }
+            Log::info('TBI response', [
+                'response' => $response,
+            ]);
             $order->leasing_id = $response['order_id'];
             $order->leasing_token = $response['token'];
             $order->save();
@@ -352,7 +355,7 @@ class CheckoutController extends Controller
     public function hasFreeDelivery($products)
     {
         $cart_free_delivery = FreeDelivery::where('product_id', 0)->where('type', 0)->first();
-        if($cart_free_delivery && $cart_free_delivery->hasCartDiscount(floatval(Cart::total()))){
+        if ($cart_free_delivery && $cart_free_delivery->hasCartDiscount(floatval(Cart::total()))) {
             return true;
         }
         foreach ($products as $cart_product) {
