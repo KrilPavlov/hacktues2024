@@ -302,8 +302,16 @@ class CheckoutController extends Controller
             $response = $tbi->registerApplication($tbi_data);
             if (isset($response['error'])) {
                 $order->delete();
-                Log::error('Error response tbi registerApplication ' . $response['message']);
-                return redirect()->back()->withErrors($response['message']);
+                $message = is_array($response)
+                    ? ($response['message'] ?? json_encode($response))
+                    : (string) $response;
+
+                Log::error('Error response tbi registerApplication', [
+                    'message' => $message,
+                    'response' => $response,
+                ]);
+
+                return redirect()->back()->withErrors($message);
             }
             Log::info('TBI response', [
                 'response' => $response,
