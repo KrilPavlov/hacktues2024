@@ -45,7 +45,7 @@ class LinsonmotoImport extends Command
         $message = now() . ' - Start linsonmoto sync!';
         Log::info($message);
 
-        Item::whereNotNull('linsonmoto_id')->update(['quantity' => 0]);
+        Item::whereNotNull('linsonmoto_id')->update(['quantity' => 0, 'published' => false]);
 
         $chunk = (int) $this->option('chunk') ?: 300;
 
