@@ -43,6 +43,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('sync:gensoft --all')->everyTwoHours();
         $schedule->command('generate:sitemap')->daily();
         $schedule->command('sync-new-products')->daily();
+        $schedule->command('stock-again-sync')->daily();
         //        $schedule->command('sync:deliveries')->daily();
         $schedule->command('generate:sitemap-items-images')->dailyAt('01:00');
         $schedule->command('generate:products-export-xml')->everyFourHours();
