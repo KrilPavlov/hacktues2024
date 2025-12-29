@@ -106,45 +106,6 @@ use Illuminate\Support\Facades\Artisan;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-Route::get('/debug-sentry', function () {
-    \Sentry\captureMessage('Това е тестово съобщение');
-});
-
-Route::get('/linson-moto-test/{category}', function ($category) {
-    $items = LinsonmotoProduct::where('category', 'like', "%{$category}%")->get();
-});
-// Route::get('/linsonmoto/products-xml', function () {
-//     $path = storage_path('app/linson/products.xml');
-//     return response()->file($path);
-// });
-Route::get('/linsonmoto/products-xml', function () {
-    $path = storage_path('app/linson/products.xml');
-
-    $reader = new XMLReader();
-    $reader->open($path);
-
-    $output = '<?xml version="1.0" encoding="UTF-8"?><products>';
-
-    $count = 0;
-
-    while ($reader->read()) {
-        if ($reader->nodeType === XMLReader::ELEMENT && $reader->name === 'product') {
-            $output .= $reader->readOuterXML();
-            $count++;
-
-            // if ($count >= 5000) {
-            //     break;
-            // }
-        }
-    }
-
-    $output .= '</products>';
-
-    return response($output, 200)
-        ->header('Content-Type', 'application/xml');
-});
-
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('joomla-export', [JoomlaExportController::class, 'index']);
