@@ -104,11 +104,16 @@
     @endif
     <div class="action">
         @if ($item->quantity > 0)
-            <a id="call" dir="{{ $item->id }}" data-route="{{ route('orders.fast_success', $item->id) }}"
-                data-name="{{ $item->name }}" class="btn"
-                @if ($itemTypes->count() > 0) :disabled="types.length === 0" title="Моля изберете вариация." @endif
-                @if ($itemColors->count() > 0) :disabled="!color" title="Моля изберете цвят." @endif
-                onclick="document.getElementById('fast-order__modal').showModal()">Бърза поръчка</a>
+            <div class="input-cont">
+                <a class="btn btn-minus" @click="quantity > 0 ? quantity-- : null">
+                    <span>&#8722;</span>
+                </a>
+                <input class="form-control quantity" id="product-qty" min="0" v-model="quantity"
+                    name="quantity" type="text">
+                <a class="btn btn-plus" @click="quantity++">
+                    <span>&#43;</span>
+                </a>
+            </div>
             <dialog id="fast-order__modal" class="modal" style='min-width: 300px'
                 @if ($itemTypes->count() > 0) v-if="types.length !== 0" @endif
                 @if ($itemColors->count() > 0) v-if="color" @endif>
@@ -151,20 +156,14 @@
                     </form>
                 </div>
             </dialog>
-            <div class="input-cont">
-                <a class="btn btn-minus" @click="quantity > 0 ? quantity-- : null">
-                    <span>&#8722;</span>
-                </a>
-                <input class="form-control quantity" id="product-qty" min="0" v-model="quantity"
-                    name="quantity" type="text">
-                <a class="btn btn-plus" @click="quantity++">
-                    <span>&#43;</span>
-                </a>
-            </div>
             <a id="buy" dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button"
                 @click="addToCart('{{ route('cart.add', $item->url) }}')">Добави в количката</a>
+            <a id="call" dir="{{ $item->id }}" data-route="{{ route('orders.fast_success', $item->id) }}"
+                data-name="{{ $item->name }}" class="btn"
+                @if ($itemTypes->count() > 0) :disabled="types.length === 0" title="Моля изберете вариация." @endif
+                @if ($itemColors->count() > 0) :disabled="!color" title="Моля изберете цвят." @endif
+                onclick="document.getElementById('fast-order__modal').showModal()">Бърза поръчка</a>
         @else
-            <a dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn" disabled>Бърза поръчка</a>
             <div class="input-cont">
                 <a class="btn btn-minus" @click="quantity > 0 ? quantity-- : null">
                     <span>&#8722;</span>
@@ -175,8 +174,8 @@
                     <span>&#43;</span>
                 </a>
             </div>
-            <a dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button" disabled>Добави в
-                количката</a>
+            <a dir="{{ $item->id }}" data-name="{{ $item->name }}" class="button" disabled>Добави в количката</a>
+            <a dir="{{ $item->id }}" data-name="{{ $item->name }}" class="btn" disabled>Бърза поръчка</a>
         @endif
 
         {{-- <div class="clear"></div> --}}
