@@ -9,7 +9,7 @@ class ProfileController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware(['auth', 'b2b.auth']);
     }
 
     public function profile()

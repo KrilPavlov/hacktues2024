@@ -3,6 +3,8 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
+use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Session;
 
 class Authenticate extends Middleware
 {
@@ -15,6 +17,13 @@ class Authenticate extends Middleware
     protected function redirectTo($request)
     {
         if (! $request->expectsJson()) {
+            // Check if there was a B2B session or cookie
+            if (Session::has('b2b-login') || Cookie::has('b2b-login')) {
+                Session::forget('b2b-login');
+                // Don't delete cookie here, let it expire naturally or be cleared on logout
+                return route('b2b.login');
+            }
+            
             return route('login');
         }
     }

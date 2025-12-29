@@ -9,6 +9,11 @@ use Illuminate\Support\Facades\Auth;
 
 class DocumentController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['auth', 'b2b.auth']);
+    }
+
     public function index(Request $request)
     {
         $orderMap = [

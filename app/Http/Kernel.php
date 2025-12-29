@@ -73,5 +73,6 @@ class Kernel extends HttpKernel
         'marketing' => \App\Http\Middleware\MarketingMiddleware::class,
         'content' => \App\Http\Middleware\ContentMiddleware::class,
         'shop' => \App\Http\Middleware\ShopMiddleware::class,
+        'b2b.auth' => \App\Http\Middleware\B2bAuthMiddleware::class,
     ];
 }

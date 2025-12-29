@@ -22,7 +22,8 @@ class EncryptCookies extends Middleware
         'years',
         'reating',
         'tprice',
-        'fprice'
+        'fprice',
+        'b2b-login'
     ];
 
     public function isDisabled($name)

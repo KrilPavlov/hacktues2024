@@ -7,6 +7,7 @@ use App\Models\User;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Session;
 
 class LoginController extends Controller
@@ -22,9 +23,12 @@ class LoginController extends Controller
         ])->first();
 
         if ($user && !$user->is_restricted) {
-            Auth::login($user);
+            // Remember user for 30 days (43200 minutes)
+            Auth::login($user, true);
             Cart::destroy();
             Session::put('b2b-login', true);
+            // Store B2B login flag in cookie for 30 days (43200 minutes) so we can redirect to B2B login even after session expires
+            Cookie::queue('b2b-login', '1', 43200);
 
             $user->last_login = now();
             $user->save();

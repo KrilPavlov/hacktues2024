@@ -7,6 +7,8 @@ use App\Models\User;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Session;
 
 class LoginController extends Controller
 {
@@ -96,6 +98,12 @@ class LoginController extends Controller
      */
     public function logout(Request $request)
     {
+        // Clear B2B login cookie and session if exists
+        if (Session::has('b2b-login') || Cookie::has('b2b-login')) {
+            Session::forget('b2b-login');
+            Cookie::queue(Cookie::forget('b2b-login'));
+        }
+
         Auth::logout();
 
         $request->session()->invalidate();
