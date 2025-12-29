@@ -11,6 +11,7 @@ use App\Models\Category;
 use App\Models\Item;
 use App\Models\ItemCompatible;
 use App\Models\ItemReview;
+use App\Models\Order;
 use App\Models\Type;
 use App\Services\ItemService;
 use App\Services\PaginationService;
@@ -42,6 +43,80 @@ class ItemController extends Controller
         $this->paginationService = $paginationService;
         $this->itemService = $itemService;
         $this->seoService = $seoService;
+    }
+
+    /**
+     * Сортиране по склад и pagination
+     */
+    private function sortByWarehouseAndPaginate($items, $offset, $show)
+    {
+        // Попълваме количеството за текущия склад
+        $currentWarehouseKey = null;
+        $warehouseMap = [
+            1 => "СКЛАД 1",
+            2 => "СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ",
+            3 => "СКЛАД ПЛОВДИВ",
+            4 => "СКЛАД 10 МАГАЗИН",
+        ];
+
+        if (isB2b() && Auth::check() && Auth::user()->operatorRelation) {
+            $userWarehouse = Auth::user()->operatorRelation->warehouse;
+            $currentWarehouseKey = $warehouseMap[$userWarehouse] ?? null;
+        }
+
+        if ($currentWarehouseKey) {
+            foreach ($items as $item) {
+                $warehouses = unserialize($item->warehouse); // ако е JSON
+                $qty = $warehouses[$currentWarehouseKey] ?? 0;
+                $waitingOrdersQty = $this->getWaitingOrdersQty($userWarehouse, $item) ?? 0;
+                $final_qty = $qty - $waitingOrdersQty;
+                $item->setCurrentWarehouseQty($final_qty);
+            }
+
+            // Сортираме по наличността в текущия склад
+            $items = $items->sortByDesc(fn($item) => $item->getCurrentWarehouseQty());
+        }
+
+        // Прилагаме pagination след сортирането
+        return $items->slice($offset, $show)->values();
+    }
+
+    private function getWaitingOrdersQty($warehouse = null, $item)
+    {
+        $waitingOrdersQty = 0;
+
+        if ($warehouse) {
+            $waitingOrders = Order::whereHas('user', function ($query) use ($warehouse) {
+                $query->whereHas('operatorRelation', function ($query) use ($warehouse) {
+                    $query->where('warehouse', $warehouse);
+                });
+            })
+                ->whereIn('status', [6, 7])
+                ->where('type', 1)
+                ->whereHas('itemsRelation', function ($query) use ($item) {
+                    $query->where('item', $item->id);
+                })
+                ->get();
+        } else {
+            $waitingOrders = Order::whereIn('status', [6, 7])
+                ->where('type', 1)
+                ->whereHas('itemsRelation', function ($query) use ($item) {
+                    $query->where('item', $item->id);
+                })
+                ->get();
+        }
+
+
+
+        foreach ($waitingOrders as $order) {
+            foreach ($order->itemsRelation as $orderTtem) {
+                if ($orderTtem->item == $item->id) {
+                    $waitingOrdersQty += $orderTtem->quantity;
+                }
+            }
+        }
+
+        return $waitingOrdersQty;
     }
 
     /**
@@ -139,16 +214,11 @@ class ItemController extends Controller
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
             })
-            ->when(isB2b(), function ($query) {
-                return $query->b2bWarehouseOrder();
-            })
-            ->when(!isB2b(), function ($query) {
-                return $query->warehouseOrder();
-            })
-            ->offset($offset)
-            ->limit($show)
             ->customOrder($sort)
             ->get();
+
+        // Сортиране по склад и pagination
+        $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
 
         $altCount = 1;
 
@@ -250,17 +320,12 @@ class ItemController extends Controller
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
             })
-            ->when(isB2b(), function ($query) {
-                return $query->b2bWarehouseOrder();
-            })
-            ->when(!isB2b(), function ($query) {
-                return $query->warehouseOrder();
-            })
-            ->offset($offset)
-            ->limit($show)
             ->customOrder($sort)
             ->orderBy('new', 'desc')
             ->get();
+
+        // Сортиране по склад и pagination
+        $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
 
         $altCount = 1;
 
@@ -415,17 +480,12 @@ class ItemController extends Controller
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
             })
-            ->when(isB2b(), function ($query) {
-                return $query->b2bWarehouseOrder();
-            })
-            ->when(!isB2b(), function ($query) {
-                return $query->warehouseOrder();
-            })
-            ->offset($offset)
-            ->limit($show)
             ->customOrder($sort)
             ->orderBy('up', 'desc')
             ->get();
+
+        // Сортиране по склад и pagination
+        $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
 
         $altCount = 1;
 
@@ -529,17 +589,12 @@ class ItemController extends Controller
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
             })
-            ->when(isB2b(), function ($query) {
-                return $query->b2bWarehouseOrder();
-            })
-            ->when(!isB2b(), function ($query) {
-                return $query->warehouseOrder();
-            })
-            ->offset($offset)
-            ->limit($show)
             ->customOrder($sort)
             ->orderBy('b2b_special', 'desc')
             ->get();
+
+        // Сортиране по склад и pagination
+        $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
 
         $altCount = 1;
 
@@ -639,17 +694,12 @@ class ItemController extends Controller
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
             })
-            ->when(isB2b(), function ($query) {
-                return $query->b2bWarehouseOrder();
-            })
-            ->when(!isB2b(), function ($query) {
-                return $query->warehouseOrder();
-            })
-            ->offset($offset)
-            ->limit($show)
             ->customOrder($sort)
             ->orderBy('stock_again', 'desc')
             ->get();
+
+        // Сортиране по склад и pagination
+        $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
 
         $altCount = 1;
 
@@ -720,16 +770,11 @@ class ItemController extends Controller
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
             })
-            ->when(isB2b(), function ($query) {
-                return $query->b2bWarehouseOrder();
-            })
-            ->when(!isB2b(), function ($query) {
-                return $query->warehouseOrder();
-            })
-            ->offset($offset)
-            ->limit($show)
             ->customOrder($sort)
             ->get();
+
+        // Сортиране по склад и pagination
+        $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
 
         $altCount = 1;
 
@@ -905,16 +950,11 @@ class ItemController extends Controller
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
             })
-            ->when(isB2b(), function ($query) {
-                return $query->b2bWarehouseOrder();
-            })
-            ->when(!isB2b(), function ($query) {
-                return $query->warehouseOrder();
-            })
-            ->offset($offset)
-            ->limit($show)
             ->customOrder($sort)
             ->get();
+
+        // Сортиране по склад и pagination
+        $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
 
         $altCount = 1;
 

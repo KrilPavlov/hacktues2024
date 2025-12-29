@@ -9,6 +9,7 @@ use App\Models\BrandModel;
 use App\Models\BrandModelYear;
 use App\Models\Item;
 use App\Models\ItemType;
+use App\Models\Order;
 use App\Models\Status;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
@@ -199,7 +200,7 @@ class ItemService
 
     public function getCategoryItems(array $categoryIds, array $filterManufacturers, array $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort)
     {
-        $items = Item::select('items.*')
+        $itemsQuery = Item::select('items.*')
             ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
             ->when(!empty($filterManufacturers), function ($query) use ($filterManufacturers) {
                 return $query->whereIn('manufacturer', $filterManufacturers);
@@ -234,29 +235,87 @@ class ItemService
                     ->whereIn('items_types.name', $names);
             })
             ->when(Cookie::has('fprice'), function ($query) {
-                return $query->where(function ($query) {
-                    $query->selectRaw('COALESCE(promo,items.price)');
-                }, '>=', Cookie::get('fprice'));
+                return $query->whereRaw('COALESCE(promo, items.price) >= ?', [Cookie::get('fprice')]);
             })
             ->when(Cookie::has('tprice'), function ($query) {
-                return $query->where(function ($query) {
-                    $query->selectRaw('COALESCE(promo,items.price)');
-                }, '<=', Cookie::get('tprice'));
+                return $query->whereRaw('COALESCE(promo, items.price) <= ?', [Cookie::get('tprice')]);
             })
-            ->when(isB2b(), function ($query) {
-                return $query->b2bWarehouseOrder();
-            })
-            ->when(!isB2b(), function ($query) {
-                return $query->warehouseOrder();
-            })
-            ->groupBy('items.id')
-            ->offset($offset)
-            ->limit($show)
-            ->customOrder($sort)
-            ->get();
+            ->groupBy('items.id');
+
+        // 1️⃣ Взимаме елементите от базата (БЕЗ pagination)
+        $items = $itemsQuery->get();
+
+        // 2️⃣ Попълваме количеството за текущия склад
+        $currentWarehouseKey = null;
+        $warehouseMap = [
+            1 => "СКЛАД 1",
+            2 => "СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ",
+            3 => "СКЛАД ПЛОВДИВ",
+            4 => "СКЛАД 10 МАГАЗИН",
+        ];
+
+        if (isB2b() && Auth::check() && Auth::user()->operatorRelation) {
+            $userWarehouse = Auth::user()->operatorRelation->warehouse;
+            $currentWarehouseKey = $warehouseMap[$userWarehouse] ?? null;
+        }
+
+        if ($currentWarehouseKey) {
+            foreach ($items as $item) {
+                $warehouses = unserialize($item->warehouse); // ако е JSON
+                $qty = $warehouses[$currentWarehouseKey] ?? 0;
+
+                $waitingOrdersQty = $this->getWaitingOrdersQty($userWarehouse, $item) ?? 0;
+                $final_qty = $qty - $waitingOrdersQty;
+                $item->setCurrentWarehouseQty($final_qty);
+            }
+
+            // Сортираме по наличността в текущия склад
+            $items = $items->sortByDesc(fn($item) => $item->getCurrentWarehouseQty());
+        }
+
+        // 3️⃣ Прилагаме pagination след сортирането
+        $items = $items->slice($offset, $show)->values();
 
         return $items;
     }
+    private function getWaitingOrdersQty($warehouse = null, $item)
+    {
+        $waitingOrdersQty = 0;
+
+        if ($warehouse) {
+            $waitingOrders = Order::whereHas('user', function ($query) use ($warehouse) {
+                $query->whereHas('operatorRelation', function ($query) use ($warehouse) {
+                    $query->where('warehouse', $warehouse);
+                });
+            })
+                ->whereIn('status', [6, 7])
+                ->where('type', 1)
+                ->whereHas('itemsRelation', function ($query) use ($item) {
+                    $query->where('item', $item->id);
+                })
+                ->get();
+        } else {
+            $waitingOrders = Order::whereIn('status', [6, 7])
+                ->where('type', 1)
+                ->whereHas('itemsRelation', function ($query) use ($item) {
+                    $query->where('item', $item->id);
+                })
+                ->get();
+        }
+
+
+
+        foreach ($waitingOrders as $order) {
+            foreach ($order->itemsRelation as $orderTtem) {
+                if ($orderTtem->item == $item->id) {
+                    $waitingOrdersQty += $orderTtem->quantity;
+                }
+            }
+        }
+
+        return $waitingOrdersQty;
+    }
+
 
 
     public function updateQuantities($cartProduct)

@@ -18,6 +18,20 @@ class Item extends Model
 {
     use HasFactory;
 
+    protected $current_warehouse_qty = null;
+
+    // Setter
+    public function setCurrentWarehouseQty($qty)
+    {
+        $this->current_warehouse_qty = $qty;
+    }
+
+    // Getter
+    public function getCurrentWarehouseQty()
+    {
+        return $this->current_warehouse_qty;
+    }
+
     protected $casts = [
         'is_in_black_friday' => 'boolean'
     ];
@@ -138,6 +152,68 @@ class Item extends Model
             default:
                 return $query;
         }
+    }
+
+    /**
+     * Scope a query to order items so that exhausted items are at the end.
+     * Exhausted items are those where getStatusClassName() returns 'exhausted'.
+     * Uses the same logic as getStatusData()/getB2bStatusData().
+     * 
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeOrderByExhaustedLast($query)
+    {
+        if (isB2b() && Auth::check() && Auth::user()->operatorRelation) {
+            $userWarehouse = Auth::user()->operatorRelation->warehouse;
+
+            // Мапинг на user warehouse към warehouse status field
+            $warehouseStatusField = match ($userWarehouse) {
+                1 => 'warehouse_1_status',
+                2 => 'warehouse_9_status',
+                3 => 'warehouse_plovdiv_status',
+                default => null,
+            };
+
+            // Мапинг на user warehouse към ключа в JSON-а
+            $warehouseMap = [
+                1 => "СКЛАД 1",                         // Склад Д-град
+                2 => "СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ",     // Склад София
+                3 => "СКЛАД ПЛОВДИВ",                   // Склад Пловдив
+            ];
+
+            $currentWarehouseKey = $warehouseMap[$userWarehouse] ?? null;
+
+            if ($warehouseStatusField && $currentWarehouseKey) {
+                // B2B логика: следва getB2bStatusData()
+                // Exhausted ако: warehouse_X_status == 1 ИЛИ warehouse quantity < 1 ИЛИ qty < 1
+                return $query->orderByRaw("
+                    CASE 
+                        WHEN {$warehouseStatusField} = 1 THEN 1
+                        WHEN CAST(JSON_UNQUOTE(JSON_EXTRACT(warehouse, '$.\"{$currentWarehouseKey}\"')) AS UNSIGNED) < 1 THEN 1
+                        WHEN qty < 1 THEN 1
+                        ELSE 0
+                    END ASC
+                ");
+            }
+
+            // Fallback B2B: qty < 1
+            return $query->orderByRaw("
+                CASE 
+                    WHEN qty < 1 THEN 1
+                    ELSE 0
+                END ASC
+            ");
+        }
+
+        // Public логика: следва getStatusData()
+        // Exhausted ако: status IN (3, 4)
+        return $query->orderByRaw("
+            CASE 
+                WHEN status IN (3, 4) THEN 1
+                ELSE 0
+            END ASC
+        ");
     }
 
     public function scopeAvailable($query)
@@ -893,8 +969,7 @@ class Item extends Model
     {
         if (isB2b()) {
             // Warehouse 1 - dimitrovgrad, Warehouse 9 - sofiq
-            // TODO remove Auth dependency
-            Debugbar::info(Auth::user()->operatorRelation->warehouse);
+
             if (Auth::user()->operatorRelation) {
                 if (Auth::user()->operatorRelation->warehouse == 1) {
                     if ($this->warehouse_1_status == 1) {
@@ -910,12 +985,6 @@ class Item extends Model
                     }
                 }
             }
-
-            /*if ($this->station == 1) {
-                return false;
-            }*/
-            Debugbar::info($this->getWarehouseQty(Auth::user()->getWarehouse()));
-
             return $this->getWarehouseQty(Auth::user()->getWarehouse()) > 0;
         }
 
@@ -1149,6 +1218,7 @@ class Item extends Model
         $waitingOrdersQty = $this->getWaitingOrdersQty($warehouse);
         // get the qty for the warehouse
         $whInfo = unserialize($this->warehouse);
+        // dd($whInfo, $warehouseModel->name);
         if (is_array($whInfo) && array_key_exists($warehouseModel->name, $whInfo)) {
             $warehouseQty = (int)unserialize($this->warehouse)[$warehouseModel->name] ?? 0;
         } else {
@@ -1199,8 +1269,8 @@ class Item extends Model
 
     public function hasBlackFridayBadge()
     {
-        if(!isB2b()){
-            if(BlackFriday::active()->exists() && $this->is_in_black_friday){
+        if (!isB2b()) {
+            if (BlackFriday::active()->exists() && $this->is_in_black_friday) {
                 return true;
             }
         }
