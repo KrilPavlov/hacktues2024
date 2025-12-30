@@ -30,7 +30,6 @@
         <div class="clear"></div>
     </span>
 </section>
-@endif
 <footer itemscope="" itemtype="http://schema.org/WPFooter">
     <span class="count">
         <div id="why" class="small">
@@ -121,3 +120,4 @@
         </span>
     </div>
 </footer>
+@endif

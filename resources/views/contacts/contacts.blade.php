@@ -42,12 +42,13 @@
                 </span>
             </div>
             <span class="count">
-                <h1><strong>За връзка </strong>с MaxAuto24</h1>
+                <h1><strong>За връзка с </strong>{{ !isB2b() ? 'MaxAuto24' : 'Paolo' }}</h1>
             </span>
         </section>
         <section class="page">
             <span class="count">
                 <div class="contacts">
+                    @if(!isB2b())
                     <aside>
                         <div class="h3">Оnline чат<big class="icon1"></big></div>
                         @if (isOpen())
@@ -58,9 +59,11 @@
                                 08:30 ч. до 17:00 ч.</p>
                         @endif
                     </aside>
+                    @endif
                     <aside>
                         <div class="h3">Телефони<big class="icon2"></big></div>
                         <p>
+                            @if(!isB2b())
                             @if (!empty($phones['call']))
                                 Продажби: <strong>{{ $phones['call'] }}</strong><br>
                             @endif
@@ -73,12 +76,25 @@
                             @if (!empty($phones['fax']))
                                 Факс: <strong>{{ $phones['fax'] }}</strong><br>
                             @endif
+                            @else
+                                Магазин (гр. София): <strong>0878 70 04 05</strong><br>
+                                Склад (гр. София): <strong>0882 02 66 83</strong><br><br>
+
+                                Магазин (гр. Пловдив): <strong>0878 70 00 67</strong><br>
+                                Склад (гр. Пловдив): <strong>0879 96 81 23</strong><br><br>
+
+                                Магазин (гр. Димитровград): <strong>0885 83 19 12</strong><br>
+                                Склад (гр. Димитровград): <strong>0886 10 50 90</strong><br><br>
+                            @endif
                         </p>
                     </aside>
                     <aside>
                         <div class="h3">Адрес<big class="icon3"></big></div>
-                        <p><strong>MaxAuto24</strong><br>ул."Хасковско шосе" №9<br>6400 Димитровград<br>България</p>
+                        <p><strong>София</strong><br>кв. Илиянци, бул. „Рожен“ 41Е<br></p><br>
+                        <p><strong>Пловдив</strong><br>Околовръстен път 146<br></p><br>
+                        <p><strong>Димитровград</strong><br>ул. Хасковско шосе 9-11<br></p><br>
                     </aside>
+                    @if(!isB2b())
                     <aside>
                         <div class="h3">E-mail<big class="icon4"></big></div>
                         <p>
@@ -99,8 +115,10 @@
                                     href="mailto:{{ $emails['send']['mail'] }}">{{ $emails['send']['mail'] }}</a><br>
                             @endif
                     </aside>
+                    @endif
                     <div class="clear"></div>
                 </div>
+                @if(!isB2b())
                 <div class="social">
                     <div class="info">
                         <div class="title">Бъди част от нашата социална мрежа</div>
@@ -137,6 +155,7 @@
                     </div>
                     <div class="cleall"></div>
                 </div>
+                @endif
                 <div class="contacts">
                     <div class="h3">Форма за контакт<big class="icon5"></big></div>При въпроси във връзка с вашите
                     поръчки, информация относно продукти, плащанията или замяната и връщането на стока, моля, не се
