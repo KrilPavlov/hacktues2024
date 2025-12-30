@@ -147,10 +147,6 @@ class ItemController extends Controller
         ];
         $sort = Cookie::get('order') ?? 5;
 
-        $itemsOnPages = Item::count();
-        $allPages = ceil($itemsOnPages / $show);
-        $pages = $this->paginationService->getPages($page, $allPages);
-
         // Filter data
         $filterManufacturers =  $this->itemService->getFilterManufacturers($request->all());
         $filterBrands = $this->itemService->getFilterBrands($request->all());
@@ -181,7 +177,8 @@ class ItemController extends Controller
             }
         }
 
-        $items = Item::select('items.*')->published()->when(!empty($filterBrands), function ($query) use ($filterBrands) {
+        // Изчисляваме броя страници от същата заявка с филтрите
+        $itemsQuery = Item::select('items.*')->published()->when(!empty($filterBrands), function ($query) use ($filterBrands) {
             return $query->whereHas('brandCompatibles', function ($query) use ($filterBrands) {
                 $query->whereIn('brands.id', $filterBrands);
             });
@@ -213,9 +210,15 @@ class ItemController extends Controller
                 return $query->where(function ($query) {
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
-            })
-            ->customOrder($sort)
-            ->get();
+            });
+
+        // Изчисляваме броя страници от същата заявка (ПРЕДИ сортирането)
+        $itemsOnPages = (clone $itemsQuery)->count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        // Извличаме продуктите
+        $items = (clone $itemsQuery)->customOrder($sort)->get();
 
         // Сортиране по склад и pagination
         $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
@@ -283,7 +286,8 @@ class ItemController extends Controller
         $filterBrands = array_intersect($filterBrands, $brands->pluck('id')->toArray());
         $filterModels = array_intersect($filterModels, $models->pluck('id')->toArray());
 
-        $items = $new_items_category->items()
+        // Изчисляваме броя страници от същата заявка с филтрите
+        $itemsQuery = $new_items_category->items()
             ->published()
             ->new()
             ->available()
@@ -319,57 +323,20 @@ class ItemController extends Controller
                 return $query->where(function ($query) {
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
-            })
-            ->customOrder($sort)
-            ->orderBy('new', 'desc')
-            ->get();
+            });
+
+        // Изчисляваме броя страници от същата заявка (ПРЕДИ сортирането)
+        $itemsOnPages = (clone $itemsQuery)->count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        // Извличаме продуктите
+        $items = (clone $itemsQuery)->customOrder($sort)->orderBy('new', 'desc')->get();
 
         // Сортиране по склад и pagination
         $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
 
         $altCount = 1;
-
-        $itemsOnPages =  $new_items_category->items()
-            ->published()
-            ->new()
-            ->available()
-            ->when(!empty($filterManufacturers), function ($query) use ($filterManufacturers) {
-                return $query->whereIn('manufacturer', $filterManufacturers);
-            })
-            ->when(!empty($filterBrands), function ($query) use ($filterBrands) {
-                return $query->whereHas('brandCompatibles', function ($query) use ($filterBrands) {
-                    $query->whereIn('brands.id', $filterBrands);
-                });
-            })
-            ->when(!empty($filterModels), function ($query) use ($filterModels) {
-                return $query->whereHas('modelCompatibles', function ($query) use ($filterModels) {
-                    $query->whereIn('brands_models.id', $filterModels);
-                });
-            })
-            ->when(!empty($filterRating), function ($query) use ($filterRating) {
-                return $query->whereIn('reating', $filterRating);
-            })
-            ->when(!empty($filterAdditionalValues), function ($query) use ($filterAdditionalValues) {
-                return $query->whereHas('itemTypes', function ($query) use ($filterAdditionalValues) {
-                    $values = array_keys($filterAdditionalValues);
-
-                    $query->whereIn('value', $values)->whereIn('name', $filterAdditionalValues);
-                });
-            })
-            ->when(Cookie::has('fprice'), function ($query) {
-                return $query->where(function ($query) {
-                    $query->selectRaw('COALESCE(promo,price)');
-                }, '>=', Cookie::get('fprice'));
-            })
-            ->when(Cookie::has('tprice'), function ($query) {
-                return $query->where(function ($query) {
-                    $query->selectRaw('COALESCE(promo,price)');
-                }, '<=', Cookie::get('tprice'));
-            })
-            ->count();
-
-        $allPages = ceil($itemsOnPages / $show);
-        $pages = $this->paginationService->getPages($page, $allPages);
 
         return view('items.new', compact("items", "showOptions", "title", "sortOptions", "sort", "altCount", "categories", "manufacturers", "brands", "models", "additionalFilters", "filterManufacturers", "filterBrands", "filterModels", "filterRating", "show", "listType", "page", "pages", "allPages"));
     }
@@ -394,10 +361,6 @@ class ItemController extends Controller
             6 => 'Намалени продукти'
         ];
         $sort = Cookie::get('order') ?? 0;
-
-        $itemsOnPages = Item::published()->up()->b2bAvailable()->whereIn('visibility', [0, 2])->count();
-        $allPages = ceil($itemsOnPages / $show);
-        $pages = $this->paginationService->getPages($page, $allPages);
 
         // Filter data
         $filterManufacturers = $request->manufacturer ?? []; // $this->itemService->getFilterManufacturers();
@@ -443,7 +406,8 @@ class ItemController extends Controller
             }
         }
 
-        $items = $new_items_category->items()
+        // Изчисляваме броя страници от същата заявка с филтрите
+        $itemsQuery = $new_items_category->items()
             ->published()
             ->up()
             ->b2bAvailable()
@@ -479,10 +443,15 @@ class ItemController extends Controller
                 return $query->where(function ($query) {
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
-            })
-            ->customOrder($sort)
-            ->orderBy('up', 'desc')
-            ->get();
+            });
+
+        // Изчисляваме броя страници от същата заявка (ПРЕДИ сортирането)
+        $itemsOnPages = (clone $itemsQuery)->count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        // Извличаме продуктите
+        $items = (clone $itemsQuery)->customOrder($sort)->orderBy('up', 'desc')->get();
 
         // Сортиране по склад и pagination
         $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
@@ -512,10 +481,6 @@ class ItemController extends Controller
             6 => 'Намалени продукти'
         ];
         $sort = Cookie::get('order') ?? 0;
-
-        $itemsOnPages = Item::published()->specialB2b()->count();
-        $allPages = ceil($itemsOnPages / $show);
-        $pages = $this->paginationService->getPages($page, $allPages);
 
         // Filter data
         $filterBrands = $request->brand ?? [];  //$this->itemService->getFilterBrands();
@@ -556,7 +521,8 @@ class ItemController extends Controller
             }
         }
 
-        $items = Item::select('items.*')
+        // Изчисляваме броя страници от същата заявка с филтрите
+        $itemsQuery = Item::select('items.*')
             ->published()
             ->specialB2b()
             ->when(!empty($filterBrands), function ($query) use ($filterBrands) {
@@ -588,10 +554,15 @@ class ItemController extends Controller
                 return $query->where(function ($query) {
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
-            })
-            ->customOrder($sort)
-            ->orderBy('b2b_special', 'desc')
-            ->get();
+            });
+
+        // Изчисляваме броя страници от същата заявка (ПРЕДИ сортирането)
+        $itemsOnPages = (clone $itemsQuery)->count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        // Извличаме продуктите
+        $items = (clone $itemsQuery)->customOrder($sort)->orderBy('b2b_special', 'desc')->get();
 
         // Сортиране по склад и pagination
         $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
@@ -620,10 +591,6 @@ class ItemController extends Controller
             6 => 'Намалени продукти'
         ];
         $sort = Cookie::get('order') ?? 0;
-
-        $itemsOnPages = Item::published()->where('stock_again', '>', 0)->count();
-        $allPages = ceil($itemsOnPages / $show);
-        $pages = $this->paginationService->getPages($page, $allPages);
 
         // Filter data
         $filterBrands = $request->brand ?? [];  //$this->itemService->getFilterBrands();
@@ -661,7 +628,8 @@ class ItemController extends Controller
             }
         }
 
-        $items = Item::select('items.*')
+        // Изчисляваме броя страници от същата заявка с филтрите
+        $itemsQuery = Item::select('items.*')
             ->published()
             ->where('stock_again', '>', 0)
             ->when(!empty($filterBrands), function ($query) use ($filterBrands) {
@@ -693,10 +661,15 @@ class ItemController extends Controller
                 return $query->where(function ($query) {
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
-            })
-            ->customOrder($sort)
-            ->orderBy('stock_again', 'desc')
-            ->get();
+            });
+
+        // Изчисляваме броя страници от същата заявка (ПРЕДИ сортирането)
+        $itemsOnPages = (clone $itemsQuery)->count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        // Извличаме продуктите
+        $items = (clone $itemsQuery)->customOrder($sort)->orderBy('stock_again', 'desc')->get();
 
         // Сортиране по склад и pagination
         $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
@@ -731,10 +704,6 @@ class ItemController extends Controller
         ];
         $sort = Cookie::get('order') ?? 5;
 
-        $itemsOnPages = Item::published()->fromType($type)->count();
-        $allPages = ceil($itemsOnPages / $show);
-        $pages = $this->paginationService->getPages($page, $allPages);
-
         // Filter data
         $filterManufacturers = $request->manufacturer ?? []; // $this->itemService->getFilterManufacturers();
         $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
@@ -753,7 +722,8 @@ class ItemController extends Controller
 
         $manufacturers = $this->itemService->getManufacturers($allItems);
 
-        $items = Item::select('items.*')->published()->fromType($type)
+        // Изчисляваме броя страници от същата заявка с филтрите
+        $itemsQuery = Item::select('items.*')->published()->fromType($type)
             ->when(!empty($filterManufacturers), function ($query) use ($filterManufacturers) {
                 return $query->whereIn('manufacturer', $filterManufacturers);
             })
@@ -769,9 +739,15 @@ class ItemController extends Controller
                 return $query->where(function ($query) {
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
-            })
-            ->customOrder($sort)
-            ->get();
+            });
+
+        // Изчисляваме броя страници от същата заявка (ПРЕДИ сортирането)
+        $itemsOnPages = (clone $itemsQuery)->count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        // Извличаме продуктите
+        $items = (clone $itemsQuery)->customOrder($sort)->get();
 
         // Сортиране по склад и pagination
         $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
@@ -882,10 +858,6 @@ class ItemController extends Controller
         ];
         $sort = Cookie::get('order') ?? 5;
 
-        $itemsOnPages = Item::search($query)->count();
-        $allPages = ceil($itemsOnPages / $show);
-        $pages = $this->paginationService->getPages($page, $allPages);
-
         // Filter data
         $filterManufacturers = $this->itemService->getFilterManufacturers($request->all());
         $filterBrands = $this->itemService->getFilterBrands($request->all());
@@ -917,7 +889,8 @@ class ItemController extends Controller
             }
         }
 
-        $items = Item::published()->search($query)->when(!empty($filterBrands), function ($query) use ($filterBrands) {
+        // Изчисляваме броя страници от същата заявка с филтрите
+        $itemsQuery = Item::published()->search($query)->when(!empty($filterBrands), function ($query) use ($filterBrands) {
             return $query->whereHas('brandCompatibles', function ($query) use ($filterBrands) {
                 $query->whereIn('brands.id', $filterBrands);
             });
@@ -949,9 +922,15 @@ class ItemController extends Controller
                 return $query->where(function ($query) {
                     $query->selectRaw('COALESCE(promo,price)');
                 }, '<=', Cookie::get('tprice'));
-            })
-            ->customOrder($sort)
-            ->get();
+            });
+
+        // Изчисляваме броя страници от същата заявка (ПРЕДИ сортирането)
+        $itemsOnPages = (clone $itemsQuery)->count();
+        $allPages = ceil($itemsOnPages / $show);
+        $pages = $this->paginationService->getPages($page, $allPages);
+
+        // Извличаме продуктите
+        $items = (clone $itemsQuery)->customOrder($sort)->get();
 
         // Сортиране по склад и pagination
         $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);

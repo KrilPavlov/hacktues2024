@@ -291,9 +291,9 @@ class Order extends Model
         //     $courier = ($this->shipping->courier) ? ($this->shipping->courier == "econt" ? 1 : 2) : null;
         //     $courier = $courier ?? $this->deliveryRelation->courier;
         $courier = $this->getCourierName();
-        if ($this->shipping->office && !blank($courier)) {
+        if ($this->shipping && $this->shipping->office && !blank($courier)) {
             $address = 'офис на ' . $courierMap[$courier] . ' ' . $this->shipping->address;
-        } else {
+        } elseif ($this->shipping) {
             $address = 'гр. ' . $this->shipping->city . ' ' . $this->shipping->zip . ', ' . $this->shipping->address;
         }
         // }
@@ -306,7 +306,7 @@ class Order extends Model
         $result = $this->getDeliveryMethod();
         if ($this->shipping && $this->shipping->office) {
             $result .= ' - ' . $this->shipping->address;
-        } else {
+        } elseif ($this->shipping) {
             $result .= ' - гр. ' . $this->shipping->city . ' ' . $this->shipping->zip . ', ' . $this->shipping->address;
         }
         // } else if ($this->deliveryRelation) {
@@ -356,12 +356,12 @@ class Order extends Model
         $courier = $this->getCourierName();
         if ($courier) {
             if ($courier == 'econt') {
-                if ($this->shipping->office) {
+                if ($this->shipping && $this->shipping->office) {
                     return 'До офис на Еконт';
                 }
                 return 'До адрес с Еконт';
             } else {
-                if ($this->shipping->office) {
+                if ($this->shipping && $this->shipping->office) {
                     return 'До офис на Спиди';
                 }
                 return 'До адрес със Спиди';
