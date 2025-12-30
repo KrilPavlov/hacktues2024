@@ -64,18 +64,18 @@
                         <div class="h3">Телефони<big class="icon2"></big></div>
                         <p>
                             @if(!isB2b())
-                            @if (!empty($phones['call']))
-                                Продажби: <strong>{{ $phones['call'] }}</strong><br>
-                            @endif
-                            @if (!empty($phones['gsm']))
-                                Поддръжка: <strong>{{ $phones['gsm'] }}</strong><br>
-                            @endif
-                            @if (!empty($phones['stationary']))
-                                Стационарен: <strong>{{ $phones['stationary'] }}</strong><br>
-                            @endif
-                            @if (!empty($phones['fax']))
-                                Факс: <strong>{{ $phones['fax'] }}</strong><br>
-                            @endif
+                                @if (!empty($phones['call']))
+                                    Продажби: <strong>{{ $phones['call'] }}</strong><br>
+                                @endif
+                                @if (!empty($phones['gsm']))
+                                    Поддръжка: <strong>{{ $phones['gsm'] }}</strong><br>
+                                @endif
+                                @if (!empty($phones['stationary']))
+                                    Стационарен: <strong>{{ $phones['stationary'] }}</strong><br>
+                                @endif
+                                @if (!empty($phones['fax']))
+                                    Факс: <strong>{{ $phones['fax'] }}</strong><br>
+                                @endif
                             @else
                                 Магазин (гр. София): <strong>0878 70 04 05</strong><br>
                                 Склад (гр. София): <strong>0882 02 66 83</strong><br><br>
@@ -90,9 +90,13 @@
                     </aside>
                     <aside>
                         <div class="h3">Адрес<big class="icon3"></big></div>
-                        <p><strong>София</strong><br>кв. Илиянци, бул. „Рожен“ 41Е<br></p><br>
-                        <p><strong>Пловдив</strong><br>Околовръстен път 146<br></p><br>
-                        <p><strong>Димитровград</strong><br>ул. Хасковско шосе 9-11<br></p><br>
+                        @if(!isB2b())
+                            <p><strong>MaxAuto24</strong><br>ул."Хасковско шосе" №9<br>6400 Димитровград<br>България</p>
+                        @else
+                            <p><strong>София</strong><br>кв. Илиянци, бул. „Рожен“ 41Е<br></p><br>
+                            <p><strong>Пловдив</strong><br>Околовръстен път 146<br></p><br>
+                            <p><strong>Димитровград</strong><br>ул. Хасковско шосе 9-11<br></p><br>
+                        @endif
                     </aside>
                     @if(!isB2b())
                     <aside>
