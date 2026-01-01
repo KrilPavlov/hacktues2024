@@ -80,8 +80,8 @@
                             <h3>Начин на доставката</h3>
                             <div class="delivery-meth-cont">
                                 <div class="info-msg-cont">
-                                    <p class="info-msg">Минималната цена за доставка с Еконт / Спиди е 80лв.</p>
-                                    <p class="info-msg">Минималната цена за доставка с транспорт на фирма ПАОЛО е 200лв.</p>
+                                    <p class="info-msg">Минималната цена за доставка с Еконт / Спиди е {{ dualPriceFormat(80 / 1.95583) }}.</p>
+                                    <p class="info-msg">Минималната цена за доставка с транспорт на фирма ПАОЛО е {{ dualPriceFormat(200 / 1.95583) }}.</p>
                                 </div>
                                 <template v-for="delivery_method in delivery_methods" v-if="total >= delivery_method.min_price">
                                     <input type="radio" name="shipping_method" v-model="selected_delivery_method" :value="delivery_method.id" :id="'shipping-method'+delivery_method.id">
@@ -301,7 +301,6 @@
                             <div class="sum">
                                 <p>Обща сума:</p>
                                 <div class="basket__price-wrapper">
-                                    <span>@{{ original_total  + ' лв. / '}}</span>
                                     <span>@{{convertToEur(original_total)}}</span>
                                 </div>
                             </div>
@@ -309,7 +308,6 @@
                             <div class="vat">
                                 <p>ДДС 20% (включено):</p>
                                  <div class="basket__price-wrapper">
-                                        <span>@{{ tax  + ' лв. / '}}</span>
                                         <span>@{{convertToEur(tax)}}</span>
                                 </div>
                             </div>
@@ -317,7 +315,6 @@
                             <div class="disc" v-if="save_total">
                                 Отстъпка:</p>
                                <div class="basket__price-wrapper">
-                                        <span>@{{ save_total  + ' лв. / '}}</span>
                                         <span>@{{convertToEur(save_total)}}</span>
                                 </div>
                             </div>
@@ -325,7 +322,6 @@
                             <div class="total-price">
                                 <p>Крайно салдо:</p>
                                 <div class="basket__price-wrapper">
-                                        <span class="total-price">@{{ final_price.toFixed(2)  + ' лв. / '}}</span>
                                         <span class="total-price">@{{convertToEur(final_price)}}</span>
                                 </div>
                             </div>
@@ -353,7 +349,6 @@
                                     <span>@{{ original_total_eur }} &euro;</span>
                                 @else --}}
                                 <div class="basket__price-wrapper">
-                                    <span>@{{ original_total  + ' лв. / '}}</span>
                                     <span>@{{convertToEur(original_total)}}</span>
                                 </div>
                                 {{-- @endif --}}
@@ -366,7 +361,6 @@
                                         <span>@{{ tax_eur }} &euro;</span>
                                     @else --}}
                                     <div class="basket__price-wrapper">
-                                        <span>@{{ tax  + ' лв. / '}} </span>
                                         <span>@{{convertToEur(tax)}}</span>
                                     </div>
                                     {{-- @endif --}}
@@ -379,7 +373,6 @@
                                         <span>@{{ save_total_eur }} &euro;</span>
                                     @else --}}
                                     <div class="basket__price-wrapper">
-                                        <span>@{{ save_total  + ' лв. / '}} </span>
                                         <span>@{{convertToEur(save_total)}}</span>
                                     </div>
                                     {{-- @endif --}}
@@ -391,7 +384,6 @@
                                         <span>@{{ final_price_eur }} &euro;</span>
                                     @else --}}
                                     <div class="basket__price-wrapper">
-                                        <span class="total-price">@{{ final_price.toFixed(2) + ' лв. / '}}</span>
                                         <span class="total-price">@{{convertToEur(final_price)}}</span>
                                     </div>
                                     {{-- @endif --}}
