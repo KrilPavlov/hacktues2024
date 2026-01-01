@@ -620,7 +620,7 @@ class Order extends Model
                 "Quantity" => $orderItem->quantity,
                 "TotalPriceWithVAT" => array(
                     "Amount" => $orderItem->getTotalPrice(),
-                    "Currency" => 'BGN'
+                    "Currency" => $this->currency
                 )
             ];
         }
@@ -632,7 +632,7 @@ class Order extends Model
             "Quantity" => 1,
             "TotalPriceWithVAT" => array(
                 "Amount" => number_format(((!empty($deliveryPrice) && $deliveryPrice > 0) ? $deliveryPrice : 0), 2),
-                "Currency" => 'BGN'
+                "Currency" => $this->currency
             )
         ];
 
