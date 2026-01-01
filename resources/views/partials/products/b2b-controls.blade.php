@@ -98,8 +98,7 @@
                 <div class="action-title-wrapper">
                     <p>К-во <span class="txt-gray">(Кашон)</span></p>
                     <p class="action-single-price">1 кашон включва {{ $item->getCartonQuantity() }} броя </p>
-                    <p class="action-single-price">Цена 1 бройка - {{ priceFormat($item->getCartonDiscountValue()) }}
-                        лв. / {{ convertInEur($item->getCartonDiscountValue()) }} <span
+                    <p class="action-single-price">Цена 1 бройка - {{ dualPriceFormat($item->getCartonDiscountValue()) }} <span
                             class="percent-red">(-{{ $item->getDiscountPercentage() }}%)</span></p>
                 </div>
                 <div class="input-cont">
@@ -115,8 +114,7 @@
             @else
                 <div class="action-title-wrapper">
                     <p>К-во <span class="txt-gray">(Кашон)</span></p>
-                    <p class="action-single-price">Цена 1 бройка - {{ priceFormat($item->getCartonDiscountValue()) }}
-                        лв. / {{ convertInEur($item->getCartonDiscountValue()) }} <span
+                    <p class="action-single-price">Цена 1 бройка - {{ dualPriceFormat($item->getCartonDiscountValue()) }} <span
                             class="percent-red">({{ $item->getDiscountPercentage() }}%)</span></p>
                 </div>
                 <div class="input-cont">
@@ -142,12 +140,9 @@
                 <meta itemprop="price" content="{{ $item->getFinalPriceB2b(false) }}">
                 <div class="price-wrapper">
                     <span id="p2" class="old text--bold-lg">
-                        <p class="line-t" style="background-image: unset;"></p>{{ $item->getFinalValue(false) }} лв.
-                        /
-                        {{ convertInEur($item->getFinalValue(false)) }}
+                        <p class="line-t" style="background-image: unset;"></p>{{ dualPriceFormat($item->getFinalValue(false)) }}
                     </span>
-                    <span id="p1" class="actual d-none">{{ $item->getFinalPriceB2b(false) }} лв. /
-                        {{ convertInEur($item->getFinalPriceB2b(false)) }}</span>
+                    <span id="p1" class="actual d-none">{{ dualPriceFormat($item->getFinalPriceB2b(false)) }}</span>
                 </div>
                 <a class="toggle-btn" href="javascript:;">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
@@ -173,13 +168,11 @@
                     @if ($item->getB2bAdditionalDiscount())
                         Доп. отстъпка: <strong>{{ $item->getB2bAdditionalDiscount() }}% </strong><br>
                     @endif
-                    Спестявате: <strong>{{ $item->getDifferenceB2b(false) }} лв. /
-                        {{ convertInEur($item->getDifferenceB2b(false)) }}</strong>
+                    Спестявате: <strong>{{ dualPriceFormat($item->getDifferenceB2b(false)) }}</strong>
                 </span>
             @else
                 <meta itemprop="price" content="{{ $item->getFinalValue(false) }}" />
-                <span id="p1" class="actual">{{ $item->getFinalValue(false) }} лв. /
-                    {{ convertInEur($item->getFinalValue(false)) }}</span>
+                <span id="p1" class="actual">{{ dualPriceFormat($item->getFinalValue(false)) }}</span>
             @endif
         @endif
         <div class="clear"></div>

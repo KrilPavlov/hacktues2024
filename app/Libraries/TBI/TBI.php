@@ -202,13 +202,13 @@ class TBI
     {
         $products = $this->getItemData($order->itemsRelation);
         if ($downPayment > 0) {
-            // Convert downPayment from BGN to EUR
-            $downPaymentEur = convertInEurFloat(abs($downPayment));
+            // Post-EUR: downPayment is already in EUR
+            $downPaymentEur = abs($downPayment);
             $products[] = ['name' => 'Самоучастие', 'qty' => 1, 'price' => -abs($downPaymentEur), 'category' => 0];
         }
         if(!$order->free_delivery && $order->delivery_price){
-            // Convert delivery_price from BGN to EUR
-            $deliveryPriceEur = convertInEurFloat($order->delivery_price);
+            // Post-EUR: delivery_price is already in EUR
+            $deliveryPriceEur = $order->delivery_price;
             $products[] = ['name' => 'Доставка', 'qty' => 1, 'price' => $deliveryPriceEur, 'category' => 0];
         }
 
@@ -335,13 +335,11 @@ class TBI
     // This method is for OrderItem
     private function constructTbiOrderProduct($order_item)
     {
-        // Convert price from BGN to EUR
-        $priceEur = convertInEurFloat($order_item->price);
-        
+        // Post-EUR: price is already in EUR
         return [
             'name' => $order_item->itemRelation->name,
             'qty' => $order_item->quantity,
-            'price' => $priceEur,
+            'price' => $order_item->price,
             'category' => $order_item->itemRelation->getFirstCategory()->id,
             'imageLink' => $order_item->itemRelation->getImagePath(),
             'currency' => 'EUR'
@@ -351,13 +349,11 @@ class TBI
     //This method is for Item
     public function  constructTbiProduct(Item $item, $price, $quantity)
     {
-        // Convert price from BGN to EUR
-        $priceEur = convertInEurFloat($price);
-        
+        // Post-EUR: price is already in EUR
         return [
             'name' => $item->name,
             'qty' => $quantity,
-            'price' => $priceEur,
+            'price' => $price,
             'category' => $item->getFirstCategory()->id,
             'imageLink' => $item->getImagePath()
         ];

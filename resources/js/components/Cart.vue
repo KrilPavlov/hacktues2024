@@ -113,7 +113,7 @@
                             </div>
                         </div>
                         <div class="price">
-                            <p>Цена: </p><span>{{ product.price.toFixed(2) }} лв. / {{ convertToEur(product.price) }}</span>
+                            <p>Цена: </p><span>{{ convertToEur(product.price) }}</span>
                         </div>
                     </div>
                 </div>
@@ -122,12 +122,11 @@
                 <div class="total">
                     <p>Крайно салдо:</p>
                     <div class="basket__price-wrapper">
-                        <span class="total-sum">{{ total }} лв. /</span>
                         <span class="total-sum">{{ convertToEur(total) }}</span>
                     </div>
                 </div>
                 <div v-if="free > 0 && sum_until_free_delivery > 0">
-                    <p class="red-color-text">Остават {{ sum_until_free_delivery.toFixed(2) }} лв. / {{ convertToEur(sum_until_free_delivery) }} до безплатна доставка</p>
+                    <p class="red-color-text">Остават {{ convertToEur(sum_until_free_delivery) }} до безплатна доставка</p>
                 </div>
                 <div v-if="free > 0 && sum_until_free_delivery <= 0">
                     <p class="red-color-text">Безплатна доставка</p>
@@ -172,7 +171,10 @@ export default {
             return price
         },
         convertToEur : function(price) {
-            return (price / this.rate).toFixed(2) + ' €'
+            // Dual display: EUR / BGN
+            const eurPrice = parseFloat(price);
+            const bgnPrice = eurPrice * 1.95583;
+            return eurPrice.toFixed(2) + ' € / ' + bgnPrice.toFixed(2) + ' лв.'
         }
     }
 }

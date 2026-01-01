@@ -10,6 +10,7 @@
             @endif
             <div class="social-m d-flex align-items-center">
                 @if(isB2b())
+                {{-- Currency switcher removed after EUR migration
                 @if(!Auth::user()->currency)
                 <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('currency-form').submit();" style="color:#fff!important;">EUR/BGN</a>
                 <form action="{{ route('change-currency') }}" method="POST" id="currency-form" style="display: none;">
@@ -17,6 +18,7 @@
                     <input type="hidden" name="currency" value="{{ getCurrency() }}">
                 </form>
                 @endif
+                --}}
                 <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('discount-form').submit();" style="color:#fff!important;">
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="25.108" height="24.051" viewBox="0 0 25.108 24.051">
@@ -424,11 +426,13 @@
                 </div>
                 <div class="d-flex flex-column align-items-center mb-5">
 
+                    {{-- Currency switcher removed after EUR migration
                     <a class="mb-3" href="javascript:;" onclick="event.preventDefault(); document.getElementById('currency-form').submit();" style="color:#fff!important;">EUR/BGN</a>
                     <form action="{{ route('change-currency') }}" method="POST" id="currency-form" style="display: none;">
                         @csrf
                         <input type="hidden" name="currency" value="{{ getCurrency() }}">
                     </form>
+                    --}}
 
                     <a href="javascript:;" onclick="event.preventDefault(); document.getElementById('discount-form').submit();" style="color:#fff!important;">
 

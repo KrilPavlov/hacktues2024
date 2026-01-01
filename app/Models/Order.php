@@ -116,14 +116,13 @@ class Order extends Model
         return Storage::disk('pdfs')->download('pdfs/' . $this->file);
     }
 
-    public function getProductsTotal($currency = 'BGN')
+    public function getProductsTotal($currency = 'EUR')
     {
         $total = $this->itemsRelation->sum(function ($orderItem) {
             return $orderItem->getTotalPrice();
         });
-        return $currency == 'BGN'
-            ? number_format($total, 2, '.', '')
-            : convertInEur($total);
+        // Post-EUR: always return EUR formatted
+        return number_format($total, 2, '.', '');
     }
 
     public function getWaybillAmount()

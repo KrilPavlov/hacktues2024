@@ -105,42 +105,25 @@ function isB2b()
     return (Auth::check() && (Auth::user()->isB2b() || Session::get('b2b-login')));
 }
 
-function convertCurrency($price, $currency = 'BGN')
+function convertCurrency($price, $currency = 'EUR')
 {
-    // TODO seperate dependency on function - change the currency param to rate instead. Should fix in all places that the function is called
-    $rate = getRate($currency);
-
-    return $price / $rate;
+    // Post-EUR adoption: no conversion needed
+    return $price;
 }
 
-function getCurrencySymbol($currency = 'BGN')
+function getCurrencySymbol($currency = 'EUR')
 {
-    // $currency = getCurrency();
-    // if ($currency == 'EUR') {
-    //     return '&euro;';
-    // }
-
-    return 'лв.';
+    return '€';
 }
 
 function getCurrency()
 {
-    // return Auth::user()->currency ?? Cookie::get('currency', 'BGN');
-    return 'BGN';
+    return 'EUR';
 }
 
-function getRate($currency = 'BGN')
+function getRate($currency = 'EUR')
 {
-    // TODO extract maps to config
-    $map = [
-        'BGN' => 1,
-        'EUR' => config('website.eur_bgn_rate')
-    ];
-
-    if (array_key_exists($currency, $map)) {
-        return $map[$currency];
-    }
-
+    // Post-EUR adoption: no conversion needed
     return 1;
 }
 
@@ -288,13 +271,25 @@ function customPasswordMailHash($mail, $password)
 }
 
 
-function convertInEur($bgn)
+function convertInEur($price)
 {
-    $converter = config('app.bgn_to_eur');
-    return priceFormat($bgn / $converter) . ' €';
+    // Post-EUR adoption: price is already in EUR
+    return priceFormat($price) . ' €';
 }
-function convertInEurFloat($bgn)
+function convertInEurFloat($price)
 {
-    $converter = config('app.bgn_to_eur');
-    return priceFormat($bgn / $converter);
+    // Post-EUR adoption: price is already in EUR
+    return priceFormat($price);
+}
+
+/**
+ * Format price with dual currency display (EUR / BGN)
+ *
+ * @param float $eurPrice Price in EUR
+ * @return string Formatted price: "10.00 € / 19.56 лв."
+ */
+function dualPriceFormat($eurPrice)
+{
+    $bgnPrice = $eurPrice * 1.95583;
+    return number_format($eurPrice, 2) . ' € / ' . number_format($bgnPrice, 2) . ' лв.';
 }

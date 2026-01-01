@@ -3,6 +3,8 @@
 ## Objective
 Update Facebook Pixel, Google Analytics, and product feeds to use EUR.
 
+**Important:** Tracking APIs require EUR currency code only. The dual display format (`10.00 € / 19.56 лв.`) is for user-facing UI only, not for analytics tracking.
+
 ---
 
 ## 1. Facebook Pixel

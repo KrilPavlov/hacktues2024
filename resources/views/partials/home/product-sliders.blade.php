@@ -37,11 +37,11 @@
                                 @endphp
                                 <div class="price">
                                     @if($hasPromo)
-                                        <span class="old-price">{{ $price }} лв. / {{ $priceEur }}</span>
-                                        <span class="new-price">{{ $finalPrice }} лв. / {{ $finalPriceEur }}</span>
-                                        <p class="saving-m">Вие спестявате: <span>{{ $savingBGN }} лв. / {{$savingEUR}}</span> </p>
+                                        <span class="old-price">{{ dualPriceFormat($item->price) }}</span>
+                                        <span class="new-price">{{ dualPriceFormat($finalPrice) }}</span>
+                                        <p class="saving-m">Вие спестявате: <span>{{ dualPriceFormat($savingBGN) }}</span> </p>
                                     @else
-                                        <span class="price" style="font-size: 20px; font-weight: bold">{{ $price }} лв. / {{$priceEur}}</span>
+                                        <span class="price" style="font-size: 20px; font-weight: bold">{{ dualPriceFormat($price) }}</span>
                                     @endif
                                 </div>
                             @endif

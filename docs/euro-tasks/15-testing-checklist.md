@@ -3,6 +3,8 @@
 ## Objective
 Comprehensive testing plan for EUR migration.
 
+**Display Format:** All user-facing prices should show `10.00 € / 19.56 лв.` (EUR first with BGN equivalent)
+
 ---
 
 ## Pre-Migration Testing (Staging Environment)
@@ -15,6 +17,7 @@ Comprehensive testing plan for EUR migration.
 
 - [ ] `priceFormat()` returns correct format
 - [ ] `convertInEur()` returns price + ' €'
+- [ ] `dualPriceFormat()` returns 'XX.XX € / YY.YY лв.' format
 - [ ] `getCurrencySymbol()` returns '€'
 - [ ] `getCurrency()` returns 'EUR'
 - [ ] `getRate()` returns 1
@@ -105,18 +108,18 @@ Comprehensive testing plan for EUR migration.
 
 | # | Scenario | Steps | Expected Result | Status |
 |---|----------|-------|-----------------|--------|
-| 1 | Product Page | View product | Price in € only | [ ] |
-| 2 | Category Page | Browse category | Prices in € | [ ] |
-| 3 | Search Results | Search product | Prices in € | [ ] |
-| 4 | Home Page | View home | Slider prices in € | [ ] |
-| 5 | Cart | Add to cart | Cart total in € | [ ] |
+| 1 | Product Page | View product | Price in `XX.XX € / YY.YY лв.` format | [ ] |
+| 2 | Category Page | Browse category | Prices in `XX.XX € / YY.YY лв.` format | [ ] |
+| 3 | Search Results | Search product | Prices in `XX.XX € / YY.YY лв.` format | [ ] |
+| 4 | Home Page | View home | Slider prices in `XX.XX € / YY.YY лв.` format | [ ] |
+| 5 | Cart | Add to cart | Cart total in `XX.XX € / YY.YY лв.` format | [ ] |
 
 ### 9. User Account
 
 | # | Scenario | Steps | Expected Result | Status |
 |---|----------|-------|-----------------|--------|
-| 1 | Order History | Account → Orders | Past orders in € | [ ] |
-| 2 | Order Detail | View past order | Details in € | [ ] |
+| 1 | Order History | Account → Orders | Past orders in `XX.XX € / YY.YY лв.` format | [ ] |
+| 2 | Order Detail | View past order | Details in `XX.XX € / YY.YY лв.` format | [ ] |
 
 ---
 
@@ -175,13 +178,13 @@ Comprehensive testing plan for EUR migration.
 
 After deploying to production:
 
-- [ ] Homepage loads with € prices
+- [ ] Homepage loads with dual prices (`XX.XX € / YY.YY лв.`)
 - [ ] Can add product to cart
-- [ ] Cart shows € total
-- [ ] Checkout page loads
+- [ ] Cart shows dual total (`XX.XX € / YY.YY лв.`)
+- [ ] Checkout page loads with dual prices
 - [ ] Can complete COD order
-- [ ] Order confirmation shows €
-- [ ] Email received with € amounts
+- [ ] Order confirmation shows dual prices
+- [ ] Email received with dual price format
 - [ ] Admin can view order
 
 ### 17. First Day Monitoring

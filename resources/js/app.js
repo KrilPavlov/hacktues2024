@@ -392,9 +392,9 @@ if (document.getElementById("product-listing")) {
                 this.quantity = 1;
                 this.cartonQuantity = 0;
                 let cartonRow = "";
-                let totalEuro = (total/1.95583);
+                let totalEuro = total; // Post-EUR: no conversion
                 this.singleItemPrice = total;
-                this.singleItemPriceInEur = (this.singleItemPrice/1.95583);
+                this.singleItemPriceInEur = this.singleItemPrice;
 
                 if (hasCarton) {
                     cartonRow = `
@@ -403,7 +403,7 @@ if (document.getElementById("product-listing")) {
                         <div class="action-title-wrapper">
                             <p>К-во <span class="txt-gray">(Кашон)</span></p>
                             <p class="action-single-price">1 кашон включва ${itemsInCarton} броя</p>
-                            <p class="action-single-price">Цена 1 бройка - ${cartonPrice} лв. / ${(cartonPrice/1.95583).toFixed(2)} € <span class="percent-red">(-${cartonPercent})</span></p>
+                            <p class="action-single-price">Цена 1 бройка - ${parseFloat(cartonPrice).toFixed(2)} € / ${(parseFloat(cartonPrice) * 1.95583).toFixed(2)} лв. <span class="percent-red">(-${cartonPercent})</span></p>
                         </div>
                         <div class="input-cont">
                             <a class="btn btn-minus" id="qty2-minus"><span>&#8722;</span></a>
@@ -440,10 +440,10 @@ if (document.getElementById("product-listing")) {
                     <!-- Summary -->
                     <div style="margin-top:1em; font-weight:bold; padding:10px; background:#f2f2f2; border-radius:4px; text-align: left;">
                         <div id="price-box">
-                            ${total} лв. / ${totalEuro.toFixed(2)} €
+                            ${parseFloat(total).toFixed(2)} € / ${(parseFloat(total) * 1.95583).toFixed(2)} лв.
                         </div>
                         <p id="single-item-price" class="action-single-price">
-                            Цена 1 бройка - ${this.singleItemPrice} лв. / ${this.singleItemPriceInEur.toFixed(2)} €
+                            Цена 1 бройка - ${parseFloat(this.singleItemPrice).toFixed(2)} € / ${(parseFloat(this.singleItemPrice) * 1.95583).toFixed(2)} лв.
                             ${hasCarton ? `<span class="percent-red">(-${cartonPercent})</span>` : ""}
                         </p>
                     </div>
@@ -474,22 +474,20 @@ if (document.getElementById("product-listing")) {
                                 totalPrice = totalQuantity * cartonPrice;
                                 totalEurPrice = val1 * totalEuro;
                                 self.singleItemPrice = cartonPrice;
-                                self.singleItemPriceInEur = cartonPrice/1.95583
+                                self.singleItemPriceInEur = cartonPrice
                                 document.getElementById("single-item-price").innerHTML =
-                                `Цена 1 бройка - ${self.singleItemPrice} лв. / ${self.singleItemPriceInEur.toFixed(2)} €
+                                `Цена 1 бройка - ${parseFloat(self.singleItemPrice).toFixed(2)} € / ${(parseFloat(self.singleItemPrice) * 1.95583).toFixed(2)} лв.
                                  <span class="percent-red">(-${cartonPercent})</span>`;
                             } else {
                                 totalPrice = totalQuantity * total;
                                 totalEurPrice = val1 * totalEuro;
                                 self.singleItemPrice = total;
-                                self.singleItemPriceInEur = total/1.95583
+                                self.singleItemPriceInEur = total
                                 document.getElementById("single-item-price").innerHTML =
-                                `Цена 1 бройка - ${self.singleItemPrice} лв. / ${self.singleItemPriceInEur.toFixed(2)} €
+                                `Цена 1 бройка - ${parseFloat(self.singleItemPrice).toFixed(2)} € / ${(parseFloat(self.singleItemPrice) * 1.95583).toFixed(2)} лв.
                                  ${hasCarton ? `<span class="percent-red"></span>` : ""}`;
                             }
-                            priceBox.innerHTML = `${totalPrice.toFixed(
-                                2
-                            )} лв. / ${totalEurPrice.toFixed(2)}€`;
+                            priceBox.innerHTML = `${totalPrice.toFixed(2)} € / ${(totalPrice * 1.95583).toFixed(2)} лв.`;
                         }
 
                         document
@@ -721,21 +719,22 @@ if (document.getElementById("checkout-form")) {
         },
         watch: {
             delivery_price: function (newv, oldv) {
-                const converter = 1.95583;
-                this.delivery_price_in_eur =
-                    (this.newv / converter).toFixed(2) + " €";
-                this.delivery_price_in_eur =
-                    (this.newv / converter).toFixed(2) + " €";
+                // Dual display: EUR / BGN
+                const eurPrice = parseFloat(newv);
+                const bgnPrice = eurPrice * 1.95583;
+                this.delivery_price_in_eur = eurPrice.toFixed(2) + " € / " + bgnPrice.toFixed(2) + " лв.";
             },
             tax: function (newv, oldv) {
-                const converter = 1.95583;
-                this.tax_in_eur = (this.newv / converter).toFixed(2) + " €";
-                this.tax_in_eur = (this.newv / converter).toFixed(2) + " €";
+                // Dual display: EUR / BGN
+                const eurPrice = parseFloat(newv);
+                const bgnPrice = eurPrice * 1.95583;
+                this.tax_in_eur = eurPrice.toFixed(2) + " € / " + bgnPrice.toFixed(2) + " лв.";
             },
             final_price: function (newv, oldv) {
-                const converter = 1.95583;
-                this.final_price_in_eur = (newv / converter).toFixed(2) + " €";
-                this.final_price_in_eur = (newv / converter).toFixed(2) + " €";
+                // Dual display: EUR / BGN
+                const eurPrice = parseFloat(newv);
+                const bgnPrice = eurPrice * 1.95583;
+                this.final_price_in_eur = eurPrice.toFixed(2) + " € / " + bgnPrice.toFixed(2) + " лв.";
 
                 if (newv < 100 || newv > 30000) {
                     this.showTbiCalculator = false;
@@ -828,8 +827,10 @@ if (document.getElementById("checkout-form")) {
         },
         methods: {
             convertToEur: function (price) {
-                const converter = 1.95583;
-                return (price / converter).toFixed(2) + " €";
+                // Dual display: EUR / BGN
+                const eurPrice = parseFloat(price);
+                const bgnPrice = eurPrice * 1.95583;
+                return eurPrice.toFixed(2) + " € / " + bgnPrice.toFixed(2) + " лв.";
             },
             openTbiBox: function () {
                 this.showTbiCalculator = true;
@@ -1647,7 +1648,7 @@ if (document.getElementById("checkout-form-b2b")) {
             shipping_post_code: null,
             shipping_details: null,
             invoice_details: null,
-            eur_rate: 1.95583,
+            eur_rate: 1, // Post-EUR: no conversion
         },
         computed: {
             total: function () {
@@ -1657,33 +1658,29 @@ if (document.getElementById("checkout-form-b2b")) {
                 return this.$store.state.original_total;
             },
             original_total_eur: function () {
-                let calc = this.original_total / this.eur_rate;
-                calc = _.round(calc, 2);
-                return parseFloat(calc).toFixed(2);
+                // Post-EUR: no conversion needed
+                return parseFloat(this.original_total).toFixed(2);
             },
             save_total: function () {
                 return parseFloat(this.original_total - this.total).toFixed(2);
             },
             save_total_eur: function () {
-                let calc = this.save_total / this.eur_rate;
-                calc = _.round(calc, 2);
-                return parseFloat(calc).toFixed(2);
+                // Post-EUR: no conversion needed
+                return parseFloat(this.save_total).toFixed(2);
             },
             tax: function () {
                 return this.$store.state.tax;
             },
             tax_eur: function () {
-                let calc = this.tax / this.eur_rate;
-                calc = _.round(calc, 2);
-                return parseFloat(calc).toFixed(2);
+                // Post-EUR: no conversion needed
+                return parseFloat(this.tax).toFixed(2);
             },
             final_price: function () {
                 return parseFloat(this.total);
             },
             final_price_eur: function () {
-                let calc = this.final_price / this.eur_rate;
-                calc = _.round(calc, 2);
-                return parseFloat(calc).toFixed(2);
+                // Post-EUR: no conversion needed
+                return parseFloat(this.final_price).toFixed(2);
             },
             selected_delivery_method_object: function () {
                 if (this.selected_delivery_method) {
@@ -1699,7 +1696,10 @@ if (document.getElementById("checkout-form-b2b")) {
 
         methods: {
             convertToEur: function (price) {
-                return (price / this.eur_rate).toFixed(2) + " €";
+                // Dual display: EUR / BGN
+                const eurPrice = parseFloat(price);
+                const bgnPrice = eurPrice * 1.95583;
+                return eurPrice.toFixed(2) + " € / " + bgnPrice.toFixed(2) + " лв.";
             },
         },
     });

@@ -3,6 +3,8 @@
 ## Objective
 Update external integrations (Gensoft, Emag, Linsonmoto) for EUR pricing.
 
+**Note:** ERP and marketplace integrations deal with database values (EUR only). The dual display format (`10.00 € / 19.56 лв.`) is handled separately in frontend tasks (see Task 12, 16).
+
 ---
 
 ## 1. Gensoft ERP

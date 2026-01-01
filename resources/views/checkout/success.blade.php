@@ -162,7 +162,7 @@
                          style="width: 150px;"
                     >
                     <span>Номер на поръчката: <strong>{{ $order->number }}</strong><br>
-                        Тотал: <strong>{{ $order->amount }} лв. / {{convertInEur($order->amount)}}</strong><br>
+                        Тотал: <strong>{{ dualPriceFormat($order->amount) }}</strong><br>
                         Метод на плащане: <strong>{{ $order->getPaymentMethodName() }}</strong><br>
                         Стокова разписка ще бъде изпратена на e-mail: <a href="mailto:{{ $order->orderUser->email }}">{{ $order->orderUser->email }}</a></span>
                     <p class="clear"></p>

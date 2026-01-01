@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'bgn_to_eur' => env('BGN_TO_EUR', 1.95583),
+    'bgn_to_eur' => 1, // No conversion needed post-EUR adoption
     'name' => env('APP_NAME', 'Laravel'),
 
     /*

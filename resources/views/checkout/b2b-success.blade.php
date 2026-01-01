@@ -40,7 +40,7 @@
                 <div class="orderinfo">
                     <img src="https://chart.googleapis.com/chart?cht=qr&amp;chs=90x90&amp;chld=L|0&amp;chl={{ route('profile.orders.show', $order->number) }}&amp;choe=UTF-8" alt="Изпратена поръчка" title="Изпратена поръчкаMaxAuto24.com">
                     <span>Номер на поръчката: <strong>{{ $order->number }}</strong><br>
-                        Тотал: <strong>{{ number_format($order->amount, 2, '.', ' ') }} лв. / {{convertInEur($order->amount)}}</strong><br>
+                        Тотал: <strong>{{ dualPriceFormat($order->amount) }}</strong><br>
                         Метод на плащане: <strong>{{ $order->getPaymentMethodName() }}</strong><br>
                         Стокова разписка ще бъде изпратена на e-mail: <a href="mailto:{{ $order->orderUser->email }}">{{ $order->orderUser->email }}</a></span>
                     <p class="clear"></p>

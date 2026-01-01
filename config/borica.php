@@ -7,7 +7,7 @@ return [
     'public_certificate' => env('BORICA_PUBLIC_CERT', ''),
     'use_key_file_reader' => env('BORICA_USE_KEY_FILE_READER', true),
     'debug' => env('APP_DEBUG', false),
-    'currency' => env('BORICA_CURRENCY', 'BGN'),
+    'currency' => env('BORICA_CURRENCY', 'EUR'),
     'merch_url' => env('BORICA_MERCH_URL', 'https://buybest.bg'),
     'merchant_id' => env('BORICA_MERCHANT_ID', null),
     'country' => env('BORICA_COUNTRY', 'BG'),

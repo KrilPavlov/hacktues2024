@@ -115,7 +115,7 @@ class Econt
                     'smsNotification' => true,
                     'payAfterAccept' => 1,
                     'declaredValueAmount' => $amount,
-                    'declaredValueCurrency' => 'BGN',
+                    'declaredValueCurrency' => 'EUR',
                     'cdPayOptionsTemplate' => "CD206040"
                 ],
             ],
@@ -164,7 +164,7 @@ class Econt
                     'smsNotification' => true,
                     'payAfterAccept' => 1,
                     'declaredValueAmount' => $amount,
-                    'declaredValueCurrency' => 'BGN',
+                    'declaredValueCurrency' => 'EUR',
                     'cdPayOptionsTemplate' => "CD206040"
                 ],
             ],
@@ -224,7 +224,7 @@ class Econt
                     'cdAmount' => $amount,
                     'smsNotification' => true,
                     'declaredValueAmount' => $declared,
-                    'declaredValueCurrency' => 'BGN',
+                    'declaredValueCurrency' => 'EUR',
                     'cdPayOptionsTemplate' => "CD206040"
                 ],
                 'payment' => [
@@ -293,7 +293,7 @@ class Econt
                     'cdAmount' => $amount,
                     'smsNotification' => true,
                     'declaredValueAmount' => $declared,
-                    'declaredValueCurrency' => 'BGN',
+                    'declaredValueCurrency' => 'EUR',
                     'cdPayOptionsTemplate' => "CD206040"
                 ],
                 'payAfterAccept' => 1,

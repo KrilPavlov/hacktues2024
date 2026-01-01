@@ -22,6 +22,7 @@ Bulgaria adopts Euro on January 1, 2026. Conversion rate: **1.95583 BGN = 1 EUR*
 | 13 | `13-tracking-analytics.md` | Facebook, Google Analytics, Feeds | LOW |
 | 14 | `14-erp-integrations.md` | Gensoft, Emag, Linsonmoto | MEDIUM |
 | 15 | `15-testing-checklist.md` | Testing procedures | HIGH |
+| 16 | `16-fix-dual-display.md` | Fix dual display (EUR / BGN) from tasks 1-11 | HIGH |
 
 ## Execution Order
 
@@ -41,21 +42,26 @@ Bulgaria adopts Euro on January 1, 2026. Conversion rate: **1.95583 BGN = 1 EUR*
 9. `11-frontend-javascript.md` - JavaScript
 10. `12-frontend-blade.md` - Templates
 
-**Phase 4 - External:**
-11. `13-tracking-analytics.md` - Tracking
-12. `14-erp-integrations.md` - ERP sync
-13. `05-backend-controllers.md` - Controllers
+**Phase 4 - Fix Dual Display (HIGH PRIORITY):**
+11. `16-fix-dual-display.md` - Restore BGN equivalent display (EUR / BGN format)
 
-**Phase 5 - Database & Testing:**
-14. `01-database-migration.md` - Data migration (run on migration day)
-15. `15-testing-checklist.md` - Verify everything
+**Phase 5 - External:**
+12. `13-tracking-analytics.md` - Tracking
+13. `14-erp-integrations.md` - ERP sync
+14. `05-backend-controllers.md` - Controllers
+
+**Phase 6 - Database & Testing:**
+15. `01-database-migration.md` - Data migration (run on migration day)
+16. `15-testing-checklist.md` - Verify everything
 
 ## Quick Reference
 
 | Current | After Migration |
 |---------|-----------------|
-| `лв.` | `€` |
-| `BGN` | `EUR` |
-| `1.95583` rate | `1` (no conversion) |
-| `convertInEur($price)` | `priceFormat($price) . ' €'` |
-| `XX лв. / YY €` | `XX €` |
+| `лв.` | `€` (primary symbol) |
+| `BGN` | `EUR` (currency code) |
+| `1.95583` rate | `1` (no conversion in DB) |
+| `convertInEur($price)` | `dualPriceFormat($price)` |
+| `XX лв. / YY €` | `XX.XX € / YY.YY лв.` (EUR first) |
+
+**Display Format:** `10.00 € / 19.56 лв.` (EUR first with BGN equivalent for customer familiarity)

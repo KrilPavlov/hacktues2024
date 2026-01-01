@@ -1,7 +1,9 @@
 # Task 12: Blade Templates
 
 ## Objective
-Update Blade templates to display EUR only (remove dual BGN/EUR display).
+Update Blade templates to display EUR as primary currency with BGN equivalent.
+
+**Display Format:** `10.00 € / 19.56 лв.` (EUR first, then BGN)
 
 ---
 
@@ -9,27 +11,32 @@ Update Blade templates to display EUR only (remove dual BGN/EUR display).
 
 ### 1. `resources/views/components/item.blade.php`
 
-**Current pattern:**
+**Current pattern (BGN first):**
 ```blade
 <span class="new-price">{{ $item->getFinalPriceB2b(false) }} лв. / {{convertInEur($item->getFinalPriceB2b(false))}}</span>
 ```
 
-**Change to:**
+**Change to (EUR first with BGN equivalent):**
 ```blade
-<span class="new-price">{{ number_format($item->getFinalPriceB2b(false), 2) }} €</span>
+<span class="new-price">{{ dualPriceFormat($item->getFinalPriceB2b(false)) }}</span>
+```
+
+Or inline:
+```blade
+<span class="new-price">{{ number_format($item->getFinalPriceB2b(false), 2) }} € / {{ number_format($item->getFinalPriceB2b(false) * 1.95583, 2) }} лв.</span>
 ```
 
 ---
 
 ### 2. `resources/views/partials/products/controls.blade.php`
 
-Update all price displays from dual to EUR-only.
+Update all price displays to EUR-first dual format using `dualPriceFormat()` helper.
 
 ---
 
 ### 3. `resources/views/partials/products/b2b-controls.blade.php`
 
-Update B2B price displays.
+Update B2B price displays to EUR-first dual format.
 
 ---
 
@@ -37,78 +44,96 @@ Update B2B price displays.
 
 **Invoice PDF - HIGH PRIORITY**
 
-Update all occurrences:
+Update all occurrences from BGN-first to EUR-first:
+
+**Current (BGN first):**
 ```blade
 {{ number_format($price, 2) }} лв. / {{ convertInEur($price) }}
 ```
 
-**Change to:**
+**Change to (EUR first with BGN equivalent):**
 ```blade
-{{ number_format($price, 2) }} €
+{{ dualPriceFormat($price) }}
+```
+
+Or inline:
+```blade
+{{ number_format($price, 2) }} € / {{ number_format($price * 1.95583, 2) }} лв.
 ```
 
 ---
 
 ### 5. `resources/views/orders/printable.blade.php`
 
-Same changes as PDF template.
+Same changes as PDF template - use `dualPriceFormat()` or inline EUR-first format.
 
 ---
 
 ### 6. `resources/views/mails/order.blade.php`
 
 **Email template - update all price displays:**
+
+**Current (BGN first):**
 ```blade
 Обща сума: {{ $order->getProductsTotal() }} лв. / {{convertInEur($order->getProductsTotal())}}
 ```
 
-**Change to:**
+**Change to (EUR first with BGN equivalent):**
 ```blade
-Обща сума: {{ number_format($order->getProductsTotal(), 2) }} €
+Обща сума: {{ dualPriceFormat($order->getProductsTotal()) }}
+```
+
+Or inline:
+```blade
+Обща сума: {{ number_format($order->getProductsTotal(), 2) }} € / {{ number_format($order->getProductsTotal() * 1.95583, 2) }} лв.
 ```
 
 ---
 
 ### 7. `resources/views/checkout/success.blade.php`
 
-Update order confirmation page.
+Update order confirmation page to EUR-first dual format.
 
 ---
 
 ### 8. `resources/views/checkout/b2b-success.blade.php`
 
-Update B2B order confirmation.
+Update B2B order confirmation to EUR-first dual format.
 
 ---
 
 ### 9. `resources/views/auth/purchase.blade.php`
 
-Update purchase history display.
+Update purchase history display to EUR-first dual format.
 
 ---
 
 ### 10. `resources/views/auth/purchases.blade.php`
 
-Update purchases list.
+Update purchases list to EUR-first dual format.
 
 ---
 
 ### 11. `resources/views/auth/purchase-b2b.blade.php`
 
-Update B2B purchase history.
+Update B2B purchase history to EUR-first dual format.
 
 ---
 
 ## Find & Replace Patterns
 
-### Pattern 1: Dual display with helper
+### Pattern 1: BGN-first dual display with helper
 **Find:**
 ```blade
 {{ number_format($price, 2) }} лв. / {{ convertInEur($price) }}
 ```
-**Replace:**
+**Replace with (using helper):**
 ```blade
-{{ number_format($price, 2) }} €
+{{ dualPriceFormat($price) }}
+```
+**Or replace with (inline):**
+```blade
+{{ number_format($price, 2) }} € / {{ number_format($price * 1.95583, 2) }} лв.
 ```
 
 ### Pattern 2: Method call dual display
@@ -116,19 +141,33 @@ Update B2B purchase history.
 ```blade
 {{ $order->getProductsTotal() }} лв. / {{convertInEur($order->getProductsTotal())}}
 ```
-**Replace:**
+**Replace with (using helper):**
 ```blade
-{{ number_format($order->getProductsTotal(), 2) }} €
+{{ dualPriceFormat($order->getProductsTotal()) }}
+```
+**Or replace with (inline):**
+```blade
+{{ number_format($order->getProductsTotal(), 2) }} € / {{ number_format($order->getProductsTotal() * 1.95583, 2) }} лв.
 ```
 
-### Pattern 3: Simple symbol
+### Pattern 3: BGN-only display
 **Find:**
 ```blade
-лв.
+{{ $price }} лв.
 ```
-**Replace:**
+**Replace with:**
 ```blade
-€
+{{ dualPriceFormat($price) }}
+```
+
+### Pattern 4: Variable with лв. suffix
+**Find:**
+```blade
+{{ number_format($amount, 2) }} лв.
+```
+**Replace with:**
+```blade
+{{ number_format($amount, 2) }} € / {{ number_format($amount * 1.95583, 2) }} лв.
 ```
 
 ---
@@ -186,11 +225,13 @@ Check `checkout/checkout-b2b.blade.php` for hardcoded amounts:
 200лв за фирмен транспорт
 ```
 
-**Change to (EUR):**
+**Change to (EUR first with BGN equivalent):**
 ```blade
-41€ за Еконт/Спиди (80 / 1.95583)
-102€ за фирмен транспорт (200 / 1.95583)
+41€ / 80лв. за Еконт/Спиди
+102€ / 200лв. за фирмен транспорт
 ```
+
+Note: Keep the BGN equivalent for customer familiarity.
 
 ---
 
@@ -207,18 +248,24 @@ php artisan view:cache  # Optional, for production
 
 ## Checklist
 
-- [ ] Update `components/item.blade.php`
-- [ ] Update `partials/products/controls.blade.php`
-- [ ] Update `partials/products/b2b-controls.blade.php`
-- [ ] Update `orders/pdf.blade.php`
-- [ ] Update `orders/printable.blade.php`
-- [ ] Update `mails/order.blade.php`
-- [ ] Update `checkout/success.blade.php`
-- [ ] Update `checkout/b2b-success.blade.php`
-- [ ] Update `auth/purchase.blade.php`
-- [ ] Update `auth/purchases.blade.php`
-- [ ] Update `auth/purchase-b2b.blade.php`
-- [ ] Update B2B minimum delivery amounts
-- [ ] Search for any remaining "лв" occurrences
+### Prerequisites
+- [ ] Ensure `dualPriceFormat()` helper exists in `app/helpers.php` (see Task 16)
+
+### Template Updates
+- [ ] Update `components/item.blade.php` to EUR-first dual format
+- [ ] Update `partials/products/controls.blade.php` to EUR-first dual format
+- [ ] Update `partials/products/b2b-controls.blade.php` to EUR-first dual format
+- [ ] Update `orders/pdf.blade.php` to EUR-first dual format
+- [ ] Update `orders/printable.blade.php` to EUR-first dual format
+- [ ] Update `mails/order.blade.php` to EUR-first dual format
+- [ ] Update `checkout/success.blade.php` to EUR-first dual format
+- [ ] Update `checkout/b2b-success.blade.php` to EUR-first dual format
+- [ ] Update `auth/purchase.blade.php` to EUR-first dual format
+- [ ] Update `auth/purchases.blade.php` to EUR-first dual format
+- [ ] Update `auth/purchase-b2b.blade.php` to EUR-first dual format
+- [ ] Update B2B minimum delivery amounts to show both currencies
+
+### Verification
+- [ ] Search for any BGN-first patterns (`лв. /`) and update to EUR-first
 - [ ] Clear view cache
-- [ ] Test all pages visually
+- [ ] Test all pages visually - verify format is `XX.XX € / YY.YY лв.`
