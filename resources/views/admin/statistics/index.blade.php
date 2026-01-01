@@ -40,7 +40,7 @@
                             </svg></span>
                         <!--end::Svg Icon-->
                     </span>
-                    <div class="fs-2 fw-bolder" id="total-amount" data-kt-countup="true" data-kt-countup-value="{{$amount}}" data-kt-countup-suffix=" лв.">0</div>
+                    <div class="fs-2 fw-bolder" id="total-amount">{{dualPriceFormat($amount)}}</div>
                 </div>
                 <!--end::Number-->
             </div>

@@ -317,6 +317,11 @@ class Item extends Model
         return $this->hasOne(FreeDelivery::class, 'product_id')->where('type', 1);
     }
 
+    public function linsonmotoProduct()
+    {
+        return $this->hasOne(LinsonmotoProduct::class, 'linsonmoto_id', 'linsonmoto_id');
+    }
+
     public function getRelatedProducts()
     {
         $relatedItems = ItemRelated::where('item', $this->id)->get()->pluck('product')->toArray();

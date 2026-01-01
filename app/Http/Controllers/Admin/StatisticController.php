@@ -208,7 +208,7 @@ class StatisticController extends Controller
                 return  $item->total_quantity;
             })
             ->addColumn('amount', function ($item) {
-                return  priceFormat($item->total_amount) . ' лв.';
+                return  dualPriceFormat($item->total_amount);
             })
             ->rawColumns(['item'])
             ->make(true);
@@ -250,9 +250,9 @@ class StatisticController extends Controller
             'new_users_orders_cnt' => $new_users_cnt->count(),
             'old_users_cnt' => $old_users_cnt->unique('user')->count(),
             'old_users_orders_cnt' => $old_users_cnt->count(),
-            'new_users_amount' => priceFormat($new_users_cnt->sum('amount')),
-            'old_users_amount' => priceFormat($old_users_cnt->sum('amount')),
-            'undefined_users_amount' => priceFormat($undefined_orders_amount->sum('amount')),
+            'new_users_amount' => dualPriceFormat($new_users_cnt->sum('amount')),
+            'old_users_amount' => dualPriceFormat($old_users_cnt->sum('amount')),
+            'undefined_users_amount' => dualPriceFormat($undefined_orders_amount->sum('amount')),
             'undefined_users_orders_cnt' => $undefined_orders_amount->count()
         ];
         return response()->json($data);
@@ -297,7 +297,7 @@ class StatisticController extends Controller
             if ($location['city']) {
                 $location['shipping_identifier'] = $location['city'];
             }
-            $location['total_amount'] = priceFormat($location['total_amount']);
+            $location['total_amount'] = dualPriceFormat($location['total_amount']);
             return $location;
         });
 
@@ -309,7 +309,7 @@ class StatisticController extends Controller
                 return  $location->order_count;
             })
             ->addColumn('amount', function ($location) {
-                return  $location->total_amount . ' лв.';
+                return  $location->total_amount;
             })
             ->make(true);
     }

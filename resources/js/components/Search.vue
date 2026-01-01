@@ -135,7 +135,7 @@ export default {
                                 content_ids: res.data.addedProductId,
                                 content_type: "product",
                                 value: res.data.addedProductPrice,
-                                currency: "BGN",
+                                currency: "EUR",
                             });
                         }
 

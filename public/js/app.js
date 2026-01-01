@@ -2468,7 +2468,7 @@ __webpack_require__.r(__webpack_exports__);
               content_ids: res.data.addedProductId,
               content_type: "product",
               value: res.data.addedProductPrice,
-              currency: "BGN"
+              currency: "EUR"
             });
           }
           if (redirectUrl !== null) {
@@ -48306,7 +48306,7 @@ if (document.getElementById("products-app")) {
                 content_ids: res.data.addedProductId,
                 content_type: "product",
                 value: res.data.addedProductPrice,
-                currency: "BGN"
+                currency: "EUR"
               });
             }
             if (redirectUrl !== null) {
@@ -49487,6 +49487,12 @@ if (document.getElementById("checkout-form-b2b")) {
       final_price_eur: function final_price_eur() {
         // Post-EUR: no conversion needed
         return parseFloat(this.final_price).toFixed(2);
+      },
+      final_price_dual: function final_price_dual() {
+        // Dual display: EUR / BGN
+        var eur = parseFloat(this.final_price || 0);
+        var bgn = (eur * 1.95583).toFixed(2);
+        return eur.toFixed(2) + ' € / ' + bgn + ' лв.';
       },
       selected_delivery_method_object: function selected_delivery_method_object() {
         if (this.selected_delivery_method) {

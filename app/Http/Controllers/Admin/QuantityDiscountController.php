@@ -41,7 +41,11 @@ class QuantityDiscountController extends Controller
                 $discounts = QuantityDiscount::where('item_id', $discount->item_id)->get();
                 $ranges = '';
                 foreach ($discounts as $discount) {
-                    $ranges .= $discount->from . ' - ' . $discount->to . ' -> ' . $discount->value . ($discount->is_percent ? ' %' : ' лв.') . '<br>';
+                    if ($discount->is_percent) {
+                        $ranges .= $discount->from . ' - ' . $discount->to . ' -> ' . $discount->value . ' %<br>';
+                    } else {
+                        $ranges .= $discount->from . ' - ' . $discount->to . ' -> ' . dualPriceFormat($discount->value) . '<br>';
+                    }
                 }
                 return $ranges;
             })

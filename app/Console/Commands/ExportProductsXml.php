@@ -68,7 +68,7 @@ class ExportProductsXml extends Command
                     $xmlChunk .= '<Category>' . $item->getCategoryForExport() . '</Category>';
                     $xmlChunk .= '<Description>' . $item->getDescriptionForExport() . '</Description>';
                     $xmlChunk .= '<Delivery_Time>' . $item->getDeliveryTime() . '</Delivery_Time>';
-                    $xmlChunk .= '<Delivery_Cost>3.95</Delivery_Cost>';
+                    $xmlChunk .= '<Delivery_Cost>2.02</Delivery_Cost>';
 
                     foreach ($item->media()->limit(3)->get() as $key => $media) {
                         $xmlChunk .= '<Image_' . ($key + 1) . '>' . $media->getBig() . '</Image_' . ($key + 1) . '>';

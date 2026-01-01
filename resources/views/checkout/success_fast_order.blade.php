@@ -6,7 +6,7 @@
         //     content_ids: [{{ $item->id}}],
         //     content_type: 'product',
         //     value: {{ $price }},
-        //     currency: 'BGN'
+        //     currency: 'EUR'
         // });
 
         // window.dataLayer = window.dataLayer || [];
@@ -14,7 +14,7 @@
         //     event: 'purchase',
         //     ecommerce: {
         //         transaction_id: '{{ $order->id }}',
-        //         currency: 'BGN',
+        //         currency: 'EUR',
         //         value: {{ $price }},
         //         items: [
         //                 {
@@ -31,7 +31,7 @@
 
         // dataLayer.push({
         //     'ecommerce': {
-        //         'currencyCode': 'BGN',
+        //         'currencyCode': 'EUR',
         //         'purchase': {
         //             'actionField': {
         //                 'id': '{{ $order->id }}',
@@ -67,7 +67,7 @@
         // gtag("event", "purchase", {
         //     transaction_id: "{{ $order->id }}",
         //     value: {{ $price }},
-        //     currency: "BGN",
+        //     currency: "EUR",
         //     items: [
         //         {
         //             item_id: "{{ $item->id }}",

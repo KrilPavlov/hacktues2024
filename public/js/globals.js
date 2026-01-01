@@ -274,7 +274,7 @@ $(document).ready(function () {
                   content_ids: [b],
                   content_type: "product",
                   value: $("#price").val(),
-                  currency: "BGN",
+                  currency: "EUR",
               },
               $("#smsresult")
                   .removeClass("error")

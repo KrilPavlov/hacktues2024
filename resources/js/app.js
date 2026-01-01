@@ -280,7 +280,7 @@ if (document.getElementById("products-app")) {
                                     content_ids: res.data.addedProductId,
                                     content_type: "product",
                                     value: res.data.addedProductPrice,
-                                    currency: "BGN",
+                                    currency: "EUR",
                                 });
                             }
 
@@ -1681,6 +1681,12 @@ if (document.getElementById("checkout-form-b2b")) {
             final_price_eur: function () {
                 // Post-EUR: no conversion needed
                 return parseFloat(this.final_price).toFixed(2);
+            },
+            final_price_dual: function () {
+                // Dual display: EUR / BGN
+                const eur = parseFloat(this.final_price || 0);
+                const bgn = (eur * 1.95583).toFixed(2);
+                return eur.toFixed(2) + ' € / ' + bgn + ' лв.';
             },
             selected_delivery_method_object: function () {
                 if (this.selected_delivery_method) {

@@ -521,7 +521,7 @@
                     content_ids: [{{ $fast_order->itemsRelation->implode('item', ',') }}],
                     content_type: 'product',
                     value: {{ $fast_order->amount }},
-                    currency: 'BGN'
+                    currency: 'EUR'
                 });*/
 
             window.dataLayer = window.dataLayer || [];
@@ -538,7 +538,7 @@
             window.dataLayer = window.dataLayer || [];
         dataLayer.push({
             'ecommerce': {
-                'currencyCode': 'BGN',
+                'currencyCode': 'EUR',
                 'purchase': {
                     'actionField': {
                         'id': '{{ $fast_order->id }}',

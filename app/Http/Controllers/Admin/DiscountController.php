@@ -131,7 +131,11 @@ class DiscountController extends Controller
                 return $discount->code;
             })
             ->addColumn('value', function ($discount) {
-                return $discount->value . ' ' . $discount->getTypeSymb();
+                if ($discount->type == 1) { // Percentage
+                    return $discount->value . ' %';
+                } else { // Fixed amount
+                    return dualPriceFormat($discount->value);
+                }
             })
             ->addColumn('times', function ($discount) {
                 if ($discount->max) {

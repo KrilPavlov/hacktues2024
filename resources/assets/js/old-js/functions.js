@@ -234,7 +234,7 @@ function sendSms() {
                 content_ids: [b],
                 content_type: "product",
                 value: $("#price").val(),
-                currency: "BGN"
+                currency: "EUR"
             }), $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("success").html(successIcon + "\u041f\u0440\u0438\u0435\u0442\u0430, \u043e\u0447\u0430\u043a\u0432\u0430\u0439\u0442\u0435 \u0441\u0432\u044a\u0440\u0437\u0432\u0430\u043d\u0435 \u043e\u0442 \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440!")) : $("#smsresult").removeClass("error").removeClass("success").removeClass("loading").addClass("error").html(errorIcon + "\u0412\u044a\u0437\u043d\u0438\u043a\u043d\u0430 \u0433\u0440\u0435\u0448\u043a\u0430, \u043c\u043e\u043b\u044f \u043e\u043f\u0438\u0442\u0430\u0439\u0442\u0435 \u043e\u0442\u043d\u043e\u0432\u043e!")
         },
         error: function () {
@@ -974,7 +974,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             content_ids: [b],
                             content_type: "product",
                             value: parseFloat(d) + parseFloat(itemColorPrice) + parseFloat(itemTypePrice),
-                            currency: "BGN"
+                            currency: "EUR"
                         }), checkCode = !0, sendRequest = !0
                     },
                     error: function () {
@@ -1010,7 +1010,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             content_ids: [e],
                             content_type: "product",
                             value: parseFloat(g) + parseFloat(c) + parseFloat(b),
-                            currency: "BGN"
+                            currency: "EUR"
                         }), checkCode = !0, sendRequest = !0
                     },
                     error: function () {

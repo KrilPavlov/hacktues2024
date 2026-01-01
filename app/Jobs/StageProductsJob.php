@@ -70,7 +70,7 @@ class StageProductsJob implements ShouldQueue
                 'linsonmoto_id' => (string) $item->vendor_ext_id,
                 'name'          => (string) $item->name,
                 'category'      => (string) $item->category,
-                'price'         => (float)  $item->sale_price,
+                'price'         => (float)  $item->sale_price_eu, // Use EUR price instead of BGN
                 'in_stock'      => $item->stock != "Out of stock",
                 'brand'         => (string) $item->brand,
                 'options'       => (string) $item->options,

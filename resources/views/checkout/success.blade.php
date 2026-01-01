@@ -6,7 +6,7 @@
             content_ids: [{{ $order->itemsRelation->implode('item', ',') }}],
             content_type: 'product',
             value: {{ $order->amount }},
-            currency: 'BGN'
+            currency: 'EUR'
         });
 
         @if(in_array($order->payment, array(1,2,3)))
@@ -15,7 +15,7 @@
             event: 'purchase',
             ecommerce: {
                 transaction_id: '{{ $order->number }}',
-                currency: 'BGN',
+                currency: 'EUR',
                 value: {{ $order->getProductsTotal() }},
                 items: [
                     @foreach($order->itemsRelation as $orderItem)
@@ -34,7 +34,7 @@
 
         dataLayer.push({
             'ecommerce': {
-                'currencyCode': 'BGN',
+                'currencyCode': 'EUR',
                 'purchase': {
                     'actionField': {
                         'id': '{{ $order->id }}',
@@ -92,7 +92,7 @@
         gtag("event", "purchase", {
             transaction_id: "{{ $order->number }}",
             value: {{ $order->getProductsTotal() }},
-            currency: "BGN",
+            currency: "EUR",
             items: [
             @foreach($order->itemsRelation as $orderItem)
                 {

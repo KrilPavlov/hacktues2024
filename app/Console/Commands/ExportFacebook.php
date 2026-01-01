@@ -86,10 +86,10 @@ class ExportFacebook extends Command
                     
                     $itemXml .= '<g:condition>new</g:condition>'.PHP_EOL;
                     $itemXml .= '<g:availability>'. htmlspecialchars($item->getAvailabilityForFacebookExport(), ENT_XML1, 'UTF-8') .'</g:availability>'.PHP_EOL;
-                    $itemXml .= '<g:price>'. $item->price .' BGN</g:price>'.PHP_EOL;
-                    
+                    $itemXml .= '<g:price>'. number_format($item->price, 2) .' EUR</g:price>'.PHP_EOL;
+
                     if($item->hasPromo()) {
-                        $itemXml .= '<g:sale_price>'. $item->getFinalPrice() .' BGN</g:sale_price>'.PHP_EOL;
+                        $itemXml .= '<g:sale_price>'. number_format($item->getFinalPrice(), 2) .' EUR</g:sale_price>'.PHP_EOL;
                         $itemXml .= '<g:custom_label_'. $labelCount .'>Намален</g:custom_label_'. $labelCount .'>'.PHP_EOL;
                         $labelCount++;
                     }

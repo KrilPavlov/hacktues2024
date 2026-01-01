@@ -96,7 +96,7 @@ class ExportProductsB2bXml extends Command
                 $xml .= '<Category>' . $item->getCategoryForExport() . '</Category>';
                 $xml .= '<Description>' . $item->getDescriptionForExport() . '</Description>';
                 $xml .= '<Delivery_Time>' . $item->getDeliveryTime() . '</Delivery_Time>';
-                $xml .= '<Delivery_Cost>3.95</Delivery_Cost>';
+                $xml .= '<Delivery_Cost>2.02</Delivery_Cost>';
                 $xml .= '<Quantity>' . $item->available_quantity . '</Quantity>';
 
                 foreach ($item->media()->limit(3)->get() as $key => $media) {
