@@ -1371,8 +1371,7 @@ if (document.getElementById("checkout-form")) {
                             app.promo_code_message = null;
                             app.promo_code_value_text =
                                 "Отстъпка в размер на: " +
-                                parseFloat(response.discount).toFixed(2) +
-                                " лв.";
+                                app.convertToEur(response.discount);
                         } else {
                             app.promo_code_value_text = null;
                             app.promo_code_message = response.message;

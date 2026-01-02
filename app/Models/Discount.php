@@ -17,7 +17,7 @@ class Discount extends Model
     public function getTypeSymb()
     {
         if ($this->type == 2) {
-            return 'лв.';
+            return '€';
         }
         return '%';
     }
