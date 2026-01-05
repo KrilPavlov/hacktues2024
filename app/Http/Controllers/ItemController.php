@@ -459,7 +459,7 @@ class ItemController extends Controller
 
     public function specialB2b(Request $request, $page = 1)
     {
-        $page = $request->page;
+        $page = $request->page ?? 1;
         $title = 'Нови предложения';
 
         $listType = Cookie::get('types');
@@ -569,7 +569,7 @@ class ItemController extends Controller
     }
     public function stockAgain(Request $request, $page = 1)
     {
-        $page = $request->page;
+        $page = $request->page ?? 1;
         $title = 'Отново налични';
 
         $listType = Cookie::get('types');
@@ -677,7 +677,7 @@ class ItemController extends Controller
 
     public function showFromType(Request $request, $type, $page = 1)
     {
-        $page = $request->page;
+        $page = $request->page ?? 1;
         $type = Type::where('url', $type)->firstOrFail();
 
         if (session('find') != 'type-products') {
