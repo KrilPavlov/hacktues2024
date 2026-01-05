@@ -48,7 +48,7 @@ class ItemController extends Controller
     /**
      * Сортиране по склад и pagination
      */
-    private function sortByWarehouseAndPaginate($items, $offset, $show, $sort = false)
+    private function sortByWarehouseAndPaginate($items, $offset, $show, $sort = true)
     {
         if(!$sort) {
             return $items->slice($offset, $show)->values();
