@@ -257,9 +257,8 @@ class ItemController extends Controller
 
         $categories = Category::published()->doesntHave('parent')->orderBy('sort')->get();
 
-        $new_items_category = Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->first();
-        $allItems = $new_items_category->items()
-            ->new()
+        // $new_items_category = Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->first();
+        $allItems = Item::new()
             ->available()
             ->where('published', 1)
             ->whereIn('visibility', [0, 1])
@@ -287,8 +286,7 @@ class ItemController extends Controller
         $filterModels = array_intersect($filterModels, $models->pluck('id')->toArray());
 
         // Изчисляваме броя страници от същата заявка с филтрите
-        $itemsQuery = $new_items_category->items()
-            ->published()
+        $itemsQuery = Item::published()
             ->new()
             ->available()
             ->when(!empty($filterManufacturers), function ($query) use ($filterManufacturers) {
@@ -370,9 +368,8 @@ class ItemController extends Controller
 
         $categories = Category::published()->doesntHave('parent')->orderBy('sort')->get();
 
-        $new_items_category = Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->first();
-        $allItems = $new_items_category->items()
-            ->up()
+        // $new_items_category = Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->first();
+        $allItems = Item::up()
             ->b2bAvailable()
             ->published()
             ->whereIn('visibility', [0, 2])
@@ -407,8 +404,7 @@ class ItemController extends Controller
         }
 
         // Изчисляваме броя страници от същата заявка с филтрите
-        $itemsQuery = $new_items_category->items()
-            ->published()
+        $itemsQuery = Item::published()
             ->up()
             ->b2bAvailable()
             ->when(!empty($filterManufacturers), function ($query) use ($filterManufacturers) {

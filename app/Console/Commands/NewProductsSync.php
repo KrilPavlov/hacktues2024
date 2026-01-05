@@ -39,17 +39,23 @@ class NewProductsSync extends Command
      */
     public function handle()
     {
-        $new_items_category = Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->first();
+        // $new_items_category = Category::withoutGlobalScopes()->where('url', 'novi-predlozheniya')->first();
 
-        $items = Item::where(function ($query) {
-            $query->where('new', '>', time())
-                ->orWhere('up', '>', time());
-        })
-            ->where('published', 1)
-            ->whereIn('status', [1, 2, 3])
-            ->get(['id'])
-            ->pluck('id');
+        // $items = Item::where(function ($query) {
+        //     $query->where('new', '>', time())
+        //         ->orWhere('up', '>', time());
+        // })
+        //     ->where('published', 1)
+        //     ->whereIn('status', [1, 2, 3])
+        //     ->get(['id'])
+        //     ->pluck('id');
 
-        $new_items_category->items()->sync($items);
+        // $new_items_category->items()->sync($items);
+
+        Item::where('new', '<=', time())
+            ->update(['new' => null]);
+
+        Item::where('up', '<=', time())
+            ->update(['up' => null]);
     }
 }
