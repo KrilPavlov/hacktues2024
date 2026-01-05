@@ -463,7 +463,7 @@ class ItemController extends Controller
     public function specialB2b(Request $request, $page = 1)
     {
         $page = $request->page ?? 1;
-        $title = 'Нови предложения';
+        $title = 'Промоции';
 
         $listType = Cookie::get('types');
 

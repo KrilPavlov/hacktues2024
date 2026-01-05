@@ -17,12 +17,12 @@
                             <a href="{{ route('products') }}">Продукти</a>
                             <p></p>
                         </li>
-                        <li>Нови предложения</li>
+                        <li>{{ $title }}</li>
                     </ul>
                 </span>
             </div>
             <span class="count">
-                <h1><strong>Нови предложения</strong></h1>
+                <h1><strong>{{$title}}</strong></h1>
             </span>
         </section>
 
