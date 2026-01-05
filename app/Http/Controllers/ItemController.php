@@ -48,8 +48,11 @@ class ItemController extends Controller
     /**
      * Сортиране по склад и pagination
      */
-    private function sortByWarehouseAndPaginate($items, $offset, $show)
+    private function sortByWarehouseAndPaginate($items, $offset, $show, $sort = false)
     {
+        if(!$sort) {
+            return $items->slice($offset, $show)->values();
+        }
         // Попълваме количеството за текущия склад
         $currentWarehouseKey = null;
         $warehouseMap = [
@@ -665,10 +668,16 @@ class ItemController extends Controller
         $pages = $this->paginationService->getPages($page, $allPages);
 
         // Извличаме продуктите
-        $items = (clone $itemsQuery)->customOrder($sort)->orderBy('stock_again', 'desc')->get();
+        if ($sort == 0) {
+            // По подразбиране сортираме по stock_again
+            $items = (clone $itemsQuery)->orderBy('stock_again', 'desc')->get();
+        } else {
+            // При избрано сортиране, прилагаме customOrder и след това stock_again като втори критерий
+            $items = (clone $itemsQuery)->customOrder($sort)->orderBy('stock_again', 'desc')->get();
+        }
 
         // Сортиране по склад и pagination
-        $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
+        $items = $this->sortByWarehouseAndPaginate($items, $offset, $show, false);
 
         $altCount = 1;
 
