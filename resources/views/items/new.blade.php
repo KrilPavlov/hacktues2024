@@ -39,7 +39,7 @@
 				<input type="text" id="fprice" placeholder="Цена от" value="">
 				<em>-</em>
 				<input type="text" id="tprice" placeholder="Цена до" value="">
-				<em> лв.</em>
+				<em> €</em>
 				<div class="clear"></div>
 				<a id="go" class="button">Филтрирай</a>
 			</aside>

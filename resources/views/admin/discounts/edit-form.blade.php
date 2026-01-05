@@ -25,7 +25,7 @@
                         <div class="col-lg-6">
                             <label class="col-form-label col-lg-10 col-sm-12">Тип на отстъпката*:</label>
                             <select class="form-control selectpicker" name="type" id="edit_type" required>
-                                <option value=2>лв.</option>
+                                <option value=2>€</option>
                                 <option value=1>%</option>
                             </select>
                         </div>
