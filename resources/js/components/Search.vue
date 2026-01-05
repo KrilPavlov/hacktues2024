@@ -24,7 +24,7 @@
                     </div>
                 </div>
                 <div class="price-container">
-                    <span v-html="item.price + ' ' + currency_symbol + ' / ' + convertToEur(item.price)"></span>
+                    <span v-html="convertToEur(item.price)"></span>
                 </div>
                 <a
                     v-if="!item.has_options && item.can_buy"
@@ -135,7 +135,7 @@ export default {
                                 content_ids: res.data.addedProductId,
                                 content_type: "product",
                                 value: res.data.addedProductPrice,
-                                currency: "BGN",
+                                currency: "EUR",
                             });
                         }
 
@@ -165,7 +165,10 @@ export default {
                 });
         },
         convertToEur : function(price) {
-            return (Number(price) / Number(this.rate)).toFixed(2) + ' €'
+            // Dual display: EUR / BGN
+            const eurPrice = Number(price);
+            const bgnPrice = eurPrice * 1.95583;
+            return eurPrice.toFixed(2) + ' € / ' + bgnPrice.toFixed(2) + ' лв.'
         }
     },
 };

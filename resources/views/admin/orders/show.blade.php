@@ -537,27 +537,27 @@
                                                     <td class="text-end text-dark">{{$item->quantity}}</td>
                                                     <!--end::Quantity-->
                                                     <!--begin::Price-->
-                                                    <td class="text-end text-dark">{{$item->getPrice()}} лв.</td>
+                                                    <td class="text-end text-dark">{{dualPriceFormat($item->price)}}</td>
                                                     <!--end::Price-->
                                                     <!--begin::Total-->
-                                                    <td class="text-end text-dark">{{$item->getTotalPrice()}} лв.</td>
+                                                    <td class="text-end text-dark">{{dualPriceFormat($item->price * $item->quantity)}}</td>
                                                     <!--end::Total-->
                                                 </tr>
                                                 @endforeach
                                                 <!--begin::Subtotal-->
                                                 <tr>
                                                     <td colspan="4" class="text-end text-dark">Междинна сума</td>
-                                                    <td class="text-end text-dark">{{$order->getProductsTotal()}} лв.</td>
+                                                    <td class="text-end text-dark">{{dualPriceFormat($order->getProductsTotal())}}</td>
                                                 </tr>
                                                 <!--end::Subtotal-->
                                                 <tr>
                                                     <td colspan="4" class="text-end text-dark">Доставка</td>
-                                                    <td class="text-end text-dark">@if($order->free_delivery) Безплатна доставка @else{{$order->getDeliveryPrice()}} лв. @endif</td>
+                                                    <td class="text-end text-dark">@if($order->free_delivery) Безплатна доставка @else{{dualPriceFormat($order->delivery_price)}} @endif</td>
                                                 </tr>
                                                 <!--begin::VAT-->
                                                 <tr>
                                                     <td colspan="4" class="text-end text-dark">ДДС (20%)</td>
-                                                    <td class="text-end text-dark">{{number_format(round($order->amount - ($order->amount/1.2), 2), 2) }} лв.</td>
+                                                    <td class="text-end text-dark">{{dualPriceFormat(round($order->amount - ($order->amount/1.2), 2))}}</td>
                                                 </tr>
                                                 <!--end::VAT-->
                                                 <!--begin::Shipping-->
@@ -566,13 +566,13 @@
                                                         <td colspan="4" class="text-end text-dark">Отстъпка
                                                             <div class="fs-7  text-dark">{{$discount['text']}}</div>
                                                         </td>
-                                                        <td class="text-end">-{{priceFormat($discount['value'])}} лв. / {{convertInEur($discount['value'])}}</td>
+                                                        <td class="text-end">-{{dualPriceFormat($discount['value'])}}</td>
                                                     </tr>
                                                 }
                                                 @endif
                                                 <tr>
                                                     <td colspan="4" class="fs-3 text-dark text-end">Общо (вкл. ДДС)</td>
-                                                    <td class="text-dark fs-3 fw-boldest text-end">{{number_format($order->amount, 2, '.', '')}} лв. / {{convertInEur($order->amount)}}</td>
+                                                    <td class="text-dark fs-3 fw-boldest text-end">{{dualPriceFormat($order->amount)}}</td>
                                                 </tr>
                                                 <!--end::Grand total-->
                                             </tbody>

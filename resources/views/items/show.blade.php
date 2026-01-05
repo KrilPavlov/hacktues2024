@@ -18,7 +18,7 @@
             content_ids: ['{{ $item->id }}'],
             content_type: 'product',
             value: {{ $item->getSeoPrice() }},
-            currency: 'BGN'
+            currency: 'EUR'
         });
     </script>
     <!-- End Facebook Pixel Code -->

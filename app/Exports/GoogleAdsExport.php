@@ -23,7 +23,7 @@ class GoogleAdsExport implements FromQuery, WithHeadings, WithMapping
     public function map($item): array
     {
         if ($item->hasPromo()) {
-            $sale = $item->getFinalPrice() . ' BGN';
+            $sale = $item->getFinalPrice() . ' EUR';
         } else {
             $sale = '';
         }
@@ -42,7 +42,7 @@ class GoogleAdsExport implements FromQuery, WithHeadings, WithMapping
             $item->getBrandName(),
             'Бърза доставка в рамките на 1-3 работни дни',
             $cat,
-            priceFormat($item->price) . ' BGN',
+            priceFormat($item->price) . ' EUR',
             $sale
         ];
     }

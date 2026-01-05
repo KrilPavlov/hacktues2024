@@ -1005,6 +1005,7 @@ class ItemController extends Controller
     {
         $tbi = new TBI;
         $vnoska = $tbi->getVnoska($final_price);
-        return response()->json(['success' => true, 'price' => $vnoska,  'price_euro' => convertInEur($vnoska)]);
+        // Post-EUR: no conversion needed
+        return response()->json(['success' => true, 'price' => $vnoska,  'price_euro' => $vnoska]);
     }
 }

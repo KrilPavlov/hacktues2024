@@ -10,16 +10,7 @@ class CurrencyController extends Controller
 {
     public function changeCurrency()
     {
-        $map = [
-            'EUR' => 'BGN',
-            'BGN' => 'EUR'
-        ];
-        $currency = getCurrency();
-
-        $newCurrency = $map[$currency];
-        // Keep the cookie for 1 month - 43800 minutes
-        Cookie::queue('currency', $newCurrency, 43800);
-
+        // Post-EUR adoption: currency switching disabled
         return redirect()->back();
     }
 }

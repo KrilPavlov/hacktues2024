@@ -41,7 +41,7 @@
                     <span id="kt_ecommerce_edit_order_total_weight">@{{total_weight}} кг.</span>
                 </div>
                 <div class="fw-bolder fs-4">Крайна сума:
-                    <span id="kt_ecommerce_edit_order_total_price">@{{final_price}} лв.</span>
+                    <span id="kt_ecommerce_edit_order_total_price">@{{final_price_dual}}</span>
                 </div>
                 <!--end::Total price-->
             </div>

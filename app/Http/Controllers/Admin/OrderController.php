@@ -188,7 +188,7 @@ class OrderController extends Controller
             $leasing_data = $tbi->getApplicationData($order);
             if (!$leasing_data['error'] && isset($leasing_data['downpayment']) && !blank($leasing_data['downpayment'])) {
                 $order->leasing_down_payment = floatval($leasing_data['downpayment']);
-                $order->admin_note = 'Лизингът е с първоначална вноска: ' . priceFormat($leasing_data['downpayment']) . ' лв.';
+                $order->admin_note = 'Лизингът е с първоначална вноска: ' . dualPriceFormat($leasing_data['downpayment']);
                 $order->save();
             }
         }
@@ -475,7 +475,7 @@ class OrderController extends Controller
                 //     return priceFormat($order->getProductsTotal() + $order->delivery_price) . ' лв.';
                 // }
                 // return priceFormat($price, 2, '.', '') . ' лв.';
-                return priceFormat($order->amount) . ' лв.';
+                return dualPriceFormat($order->amount);
             })
             ->addColumn('names', function ($order) {
                 if ($order->orderUser) {
@@ -547,10 +547,10 @@ class OrderController extends Controller
                     //return $item->quantity;
                 })
                 ->addColumn('price', function ($item) {
-                    return $item->getPrice() . ' лв.';
+                    return dualPriceFormat($item->price);
                 })
                 ->addColumn('final_price', function ($item) {
-                    return $item->getTotalPrice() . ' лв.';
+                    return dualPriceFormat($item->price * $item->quantity);
                 })
                 ->addColumn('action', function ($item) {
                     $removeItem = $item;

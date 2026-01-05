@@ -178,9 +178,9 @@
                             <div class="clear"></div>
                         </a>
                     </td>
-                    <td align="center" valign="middle" class="trci2">{{ number_format($item->price, 2) }} лв. / {{ convertInEur($item->price) }}</td>
+                    <td align="center" valign="middle" class="trci2">{{ dualPriceFormat($item->price) }}</td>
                     <td align="center" valign="middle" class="trci3">{{ $item->quantity }}</td>
-                    <td align="center" valign="middle" class="trci4"><strong>{{ number_format($item->price * $item->quantity, 2) }} лв. / {{ convertInEur($item->price * $item->quantity) }}</strong></td>
+                    <td align="center" valign="middle" class="trci4"><strong>{{ dualPriceFormat($item->price * $item->quantity) }}</strong></td>
                 </tr>
                 @endforeach
                 </tbody></table>
@@ -189,9 +189,9 @@
                     $order_total = $order->getProductsTotal();
                     $vat = $order->getVatConverted();
                 @endphp
-				<strong class="mb-3">Обща сума</strong>{{ $order_total }} лв. / {{ convertInEur($order_total) }}<br>
-				<strong class="mb-3">ДДС 20% (включено)</strong>{{ number_format($vat, 2) }} лв. / {{ convertInEur($vat) }}<br>
-				<strong>Тотал</strong>{{ number_format($order->getAmountConverted(), 2) }} лв. / {{ convertInEur($order->getAmountConverted()) }}
+				<strong class="mb-3">Обща сума</strong>{{ dualPriceFormat($order_total) }}<br>
+				<strong class="mb-3">ДДС 20% (включено)</strong>{{ dualPriceFormat($vat) }}<br>
+				<strong>Тотал</strong>{{ dualPriceFormat($order->getAmountConverted()) }}
 			</span>
 			<div class="cleall"></div>
 		</span>

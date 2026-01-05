@@ -51,7 +51,7 @@ class ExportProductsB2bCsv extends Command
                 $item->getCategoryForExport(),
                 $item->getDescriptionForExport(),
                 $item->getDeliveryTime(),
-                '3.95',
+                '2.02',
                 $item->available_quantity,
                 $images[0] ?? '',
                 $images[1] ?? '',

@@ -6,7 +6,7 @@
             content_ids: [{{ $order->itemsRelation->implode('item', ',') }}],
             content_type: 'product',
             value: {{ $order->amount }},
-            currency: 'BGN'
+            currency: 'EUR'
         });
 
         @if(in_array($order->payment, array(1,2,3)))
@@ -15,7 +15,7 @@
             event: 'purchase',
             ecommerce: {
                 transaction_id: '{{ $order->number }}',
-                currency: 'BGN',
+                currency: 'EUR',
                 value: {{ $order->getProductsTotal() }},
                 items: [
                     @foreach($order->itemsRelation as $orderItem)
@@ -34,7 +34,7 @@
 
         dataLayer.push({
             'ecommerce': {
-                'currencyCode': 'BGN',
+                'currencyCode': 'EUR',
                 'purchase': {
                     'actionField': {
                         'id': '{{ $order->id }}',
@@ -92,7 +92,7 @@
         gtag("event", "purchase", {
             transaction_id: "{{ $order->number }}",
             value: {{ $order->getProductsTotal() }},
-            currency: "BGN",
+            currency: "EUR",
             items: [
             @foreach($order->itemsRelation as $orderItem)
                 {
@@ -162,7 +162,7 @@
                          style="width: 150px;"
                     >
                     <span>Номер на поръчката: <strong>{{ $order->number }}</strong><br>
-                        Тотал: <strong>{{ $order->amount }} лв. / {{convertInEur($order->amount)}}</strong><br>
+                        Тотал: <strong>{{ dualPriceFormat($order->amount) }}</strong><br>
                         Метод на плащане: <strong>{{ $order->getPaymentMethodName() }}</strong><br>
                         Стокова разписка ще бъде изпратена на e-mail: <a href="mailto:{{ $order->orderUser->email }}">{{ $order->orderUser->email }}</a></span>
                     <p class="clear"></p>

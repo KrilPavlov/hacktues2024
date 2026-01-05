@@ -168,9 +168,7 @@
             </div>
             <div class="price">
                 <p>Цена:</p>
-                <span
-                    >{{ product.price }} лв. / {{ convertToEur(product.price) }}</span
-                >
+                <span>{{ convertToEur(product.price) }}</span>
             </div>
         </div>
     </div>
@@ -217,7 +215,10 @@ export default {
             return price;
         },
         convertToEur : function(price) {
-            return (price / this.rate).toFixed(2) + ' €'
+            // Dual display: EUR / BGN
+            const eurPrice = parseFloat(price);
+            const bgnPrice = eurPrice * 1.95583;
+            return eurPrice.toFixed(2) + ' € / ' + bgnPrice.toFixed(2) + ' лв.'
         }
     },
 };

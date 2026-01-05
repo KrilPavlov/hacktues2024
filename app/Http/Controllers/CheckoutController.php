@@ -56,7 +56,7 @@ class CheckoutController extends Controller
         $states = State::where('country', 1)->orderBy('name')->get();
         $items = Cart::content();
         $has_free_delivery_product = $this->hasFreeDelivery($items);
-        $free = getFree() || $has_free_delivery_product;
+        $free = getFree();
         $leasing_payment = [
             'payment' => $request->bank_leasing,
             'down_payment' => $request->down_payment,

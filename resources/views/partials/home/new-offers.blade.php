@@ -24,11 +24,11 @@
                                 <span class="new-price">{{ $item->getFinalValue(true) }} {!! getCurrencySymbol() !!}</span>
                             @else
                                 @if($item->hasPromo())
-                                    <span class="old-price">{{ number_format($item->price, 2) }}лв. / {{convertInEur($item->price)}}</span>
-                                    <span class="new-price">{{ number_format($item->getFinalPrice(), 2) }} лв. / {{convertInEur($item->getFinalPrice())}}</span>
-                                    <p class="saving-m">Вие спестявате: <span>{{ $item->getPromoDifference() }} лв. / {{getPromoDifference('EUR')}} </span> </p>
+                                    <span class="old-price">{{ dualPriceFormat($item->price) }}</span>
+                                    <span class="new-price">{{ dualPriceFormat($item->getFinalPrice()) }}</span>
+                                    <p class="saving-m">Вие спестявате: <span>{{ dualPriceFormat($item->getPromoDifference()) }}</span> </p>
                                 @else
-                                    <span class="price">{{ number_format($item->price, 2) }} лв. / {{convertInEur($item->price)}}</span>
+                                    <span class="price">{{ dualPriceFormat($item->price) }}</span>
                                 @endif
                             @endif
                                 {!! $item->getStatusHtml() !!}

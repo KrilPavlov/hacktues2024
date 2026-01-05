@@ -242,15 +242,13 @@ class ItemService
             })
             ->groupBy('items.id');
 
-        // 1️⃣ Взимаме елементите от базата (БЕЗ pagination)
-        $items = $itemsQuery->get();
-
-        // 2️⃣ Попълваме количеството за текущия склад
+        // 1️⃣ Определяме контекста на склада ПРЕДИ да вземем елементите
         $currentWarehouseKey = null;
+        $userWarehouse = null;
         $warehouseMap = [
             1 => "СКЛАД 1",
             2 => "СКЛАД СОФИЯ - БАЛЧО НЕЙКОВ",
-            3 => "СКЛАД ПЛОВДИВ",
+            3 => "СКЛАД ПЛОВДIV",
             4 => "СКЛАД 10 МАГАЗИН",
         ];
 
@@ -259,6 +257,15 @@ class ItemService
             $currentWarehouseKey = $warehouseMap[$userWarehouse] ?? null;
         }
 
+        // 2️⃣ Прилагаме customOrder сортиране за потребители без складова логика
+        if (!$currentWarehouseKey) {
+            $itemsQuery = $itemsQuery->customOrder($sort);
+        }
+
+        // 3️⃣ Взимаме елементите от базата (БЕЗ pagination)
+        $items = $itemsQuery->get();
+
+        // 4️⃣ Попълваме количеството за текущия склад и сортираме по него (само за B2B със склад)
         if ($currentWarehouseKey) {
             foreach ($items as $item) {
                 $warehouses = unserialize($item->warehouse); // ако е JSON
@@ -273,7 +280,7 @@ class ItemService
             $items = $items->sortByDesc(fn($item) => $item->getCurrentWarehouseQty());
         }
 
-        // 3️⃣ Прилагаме pagination след сортирането
+        // 5️⃣ Прилагаме pagination след сортирането
         $items = $items->slice($offset, $show)->values();
 
         return $items;

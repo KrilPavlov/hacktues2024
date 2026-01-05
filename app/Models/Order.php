@@ -116,14 +116,13 @@ class Order extends Model
         return Storage::disk('pdfs')->download('pdfs/' . $this->file);
     }
 
-    public function getProductsTotal($currency = 'BGN')
+    public function getProductsTotal($currency = 'EUR')
     {
         $total = $this->itemsRelation->sum(function ($orderItem) {
             return $orderItem->getTotalPrice();
         });
-        return $currency == 'BGN'
-            ? number_format($total, 2, '.', '')
-            : convertInEur($total);
+        // Post-EUR: always return EUR formatted
+        return number_format($total, 2, '.', '');
     }
 
     public function getWaybillAmount()
@@ -621,7 +620,7 @@ class Order extends Model
                 "Quantity" => $orderItem->quantity,
                 "TotalPriceWithVAT" => array(
                     "Amount" => $orderItem->getTotalPrice(),
-                    "Currency" => 'BGN'
+                    "Currency" => $this->currency
                 )
             ];
         }
@@ -633,7 +632,7 @@ class Order extends Model
             "Quantity" => 1,
             "TotalPriceWithVAT" => array(
                 "Amount" => number_format(((!empty($deliveryPrice) && $deliveryPrice > 0) ? $deliveryPrice : 0), 2),
-                "Currency" => 'BGN'
+                "Currency" => $this->currency
             )
         ];
 

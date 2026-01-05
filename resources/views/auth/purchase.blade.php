@@ -180,16 +180,16 @@
                             <div class="clear"></div>
                         </a>
                     </td>
-                    <td align="center" valign="middle" class="trci2">{{ $item->getPrice() }} лв.</td>
+                    <td align="center" valign="middle" class="trci2">{{ dualPriceFormat($item->getPrice()) }}</td>
                     <td align="center" valign="middle" class="trci3">{{ $item->quantity }}</td>
-                    <td align="center" valign="middle" class="trci4"><strong>{{ $item->getTotalPrice() }} лв.</strong></td>
+                    <td align="center" valign="middle" class="trci4"><strong>{{ dualPriceFormat($item->getTotalPrice()) }}</strong></td>
                 </tr>
                 @endforeach
                 </tbody></table>
 			<span class="total">
-				<strong>Обща сума</strong>{{ $order->getProductsTotal() }} лв.<br>
-                <strong>Доставка</strong>{{ number_format($order->deliveryRelation?->price, 2) }} лв.<br>
-				<strong>ДДС 20% (включено)</strong>{{ number_format($order->getVat(), 2) }} лв.<br>
+				<strong>Обща сума</strong>{{ dualPriceFormat($order->getProductsTotal()) }}<br>
+                <strong>Доставка</strong>{{ dualPriceFormat($order->deliveryRelation?->price) }}<br>
+				<strong>ДДС 20% (включено)</strong>{{ dualPriceFormat($order->getVat()) }}<br>
 			</span>
 			<div class="cleall"></div>
 		</span>

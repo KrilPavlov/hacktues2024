@@ -107,7 +107,7 @@ class CartController extends Controller
                 'color' => $itemColor,
                 'original_price' => $item->value,
                 'code' => $item->code,
-                'price_in_eur' => convertInEur($price)
+                'price_in_eur' => $price // Post-EUR: no conversion needed
             ]);
 
             return $this->b2bCartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
@@ -120,7 +120,7 @@ class CartController extends Controller
             'color' => $itemColor,
             'original_price' => $item->value,
             'code' => $item->code,
-            'price_in_eur' => convertInEur($price)
+            'price_in_eur' => $price // Post-EUR: no conversion needed
         ]);
 
         return $this->cartResponse($item->name, $item->id, $price, $item->getCategoryForExport());
@@ -301,18 +301,18 @@ class CartController extends Controller
             'productsCount' => Cart::count(),
             'products' => Cart::content(),
             'total' => priceFormat($cartTotal),
-            'total_in_eur' => convertInEur($cartTotal),
+            'total_in_eur' => priceFormat($cartTotal), // Post-EUR: no conversion needed
             'original_total' => priceFormat($originalTotal),
-            'original_total_in_eur' => convertInEur($originalTotal),
+            'original_total_in_eur' => priceFormat($originalTotal), // Post-EUR: no conversion needed
             'quantityDiscount' => priceFormat($quantityDiscount),
-            'quantityDiscount_in_eur' => convertInEur($quantityDiscount),
+            'quantityDiscount_in_eur' => priceFormat($quantityDiscount), // Post-EUR: no conversion needed
             'tax' => $vat,
-            'tax_in_eur' => convertInEur($vat),
+            'tax_in_eur' => $vat, // Post-EUR: no conversion needed
             'weight' => $weight,
             'addedProductName' => $productName,
             'addedProductId' => $productId,
             'addedProductPrice' => $productPrice,
-            'addedProductPrice_in_eur' => convertInEur($productPrice),
+            'addedProductPrice_in_eur' => $productPrice, // Post-EUR: no conversion needed
             'addedProductCategory' => $productCategory,
             'free' => $free
         ];

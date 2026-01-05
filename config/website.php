@@ -37,6 +37,6 @@ return [
     ],
 
     'captcha_key' => env('GOOGLE_RECAPTCHA_KEY', null),
-    'eur_bgn_rate' => 1.95583,
-    'bgn_eur_rate' => 0.51129
+    'eur_bgn_rate' => 1, // No conversion needed post-EUR adoption
+    'bgn_eur_rate' => 1 // No conversion needed post-EUR adoption
 ];

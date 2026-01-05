@@ -317,6 +317,11 @@ class Item extends Model
         return $this->hasOne(FreeDelivery::class, 'product_id')->where('type', 1);
     }
 
+    public function linsonmotoProduct()
+    {
+        return $this->hasOne(LinsonmotoProduct::class, 'linsonmoto_id', 'linsonmoto_id');
+    }
+
     public function getRelatedProducts()
     {
         $relatedItems = ItemRelated::where('item', $this->id)->get()->pluck('product')->toArray();
@@ -415,11 +420,10 @@ class Item extends Model
         };
     }
 
-    public function getPromoDifference($currency = 'BGN')
+    public function getPromoDifference($currency = 'EUR')
     {
-        return $currency == 'BGN'
-            ? number_format($this->price - $this->getFinalPrice(), 2)
-            : convertInEur($this->price - $this->getFinalPrice());
+        // Post-EUR: always return EUR formatted
+        return number_format($this->price - $this->getFinalPrice(), 2);
     }
 
     protected function calculatePromo(): array
@@ -571,12 +575,8 @@ class Item extends Model
     }
     public function getFinalPriceB2b($convert = false, $quantity = 0)
     {
-        $currency = getCurrency();
         $discountedB2bPrice = $this->getFinalPriceB2bFloat($quantity);
-
-        if ($convert) {
-            return priceFormat(convertCurrency($discountedB2bPrice, $currency));
-        }
+        // Post-EUR: no conversion needed, $convert param ignored
         return priceFormat($discountedB2bPrice);
     }
 

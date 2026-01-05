@@ -97,14 +97,14 @@
                                                 @if ($free > 0)
                                                     <template
                                                         v-if="total < {{ $free }} || delivery_method.type == 0">
-                                                        <span v-if="delivery_price">@{{ parseFloat(delivery_price).toFixed(2) }} лв.</span>
+                                                        <span v-if="delivery_price">@{{ convertToEur(delivery_price) }}</span>
                                                         <span v-else>Попълни адрес за доставка</span>
                                                     </template>
                                                     <template v-else>
                                                         <span>Безплатна</span>
                                                     </template>
                                                 @else
-                                                    <span v-if="delivery_price">@{{ parseFloat(delivery_price).toFixed(2) }} лв.</span>
+                                                    <span v-if="delivery_price">@{{ convertToEur(delivery_price) }}</span>
                                                     <span v-else>Попълни адрес за доставка</span>
                                                 @endif
                                             </div>
@@ -346,15 +346,13 @@
                             <div class="sum">
                                 <p>Обща сума:</p>
                                 <div class="basket__price-wrapper">
-                                    <span>@{{ total }} лв. /</span> 
-                                    <span>@{{total_in_eur}}</span> 
+                                    <span>@{{ convertToEur(total) }}</span>
                                 </div>
                             </div>
                             <div class="sum" v-if="quantity_discount > 0">
                                 <p>Количествена отстъпка:</p>
                                 <div class="basket__price-wrapper">
-                                    <span>@{{quantity_discount }} лв.</span>
-                                    <span>@{{convertToEur(quantity_discount )}}</span> 
+                                    <span>@{{convertToEur(quantity_discount)}}</span>
                                 </div>
                             </div>
 
@@ -375,8 +373,7 @@
                                     @if($free > 0)
                                     <template v-if="total < {{ $free }} || (delivery_method_object.hasOwnProperty('type') && delivery_method_object.type == 0)">
                                             <div v-if="delivery_price" class="basket__price-wrapper basket__address-wrapper">
-                                                <span>@{{ delivery_price.toFixed(2) }} лв. /</span>
-                                                <span>@{{convertToEur(delivery_price)}}</span> 
+                                                <span>@{{convertToEur(delivery_price)}}</span>
                                             </div>
                                             <div v-else class="basket__price-wrapper basket__address-wrapper">
                                                 <span class="fill-in-address">Попълни адрес за доставка</span>
@@ -389,8 +386,7 @@
                                     </template>
                                     @else
                                         <div v-if="delivery_price" class="basket__price-wrapper basket__address-wrapper">
-                                            <span>@{{ delivery_price.toFixed(2) }} лв. /</span>
-                                            <span>@{{convertToEur(delivery_price)}}</span> 
+                                            <span>@{{convertToEur(delivery_price)}}</span>
                                         </div>
                                         <div v-else class="basket__price-wrapper basket__address-wrapper">
                                             <span class="fill-in-address">Попълни адрес за доставка</span>
@@ -402,12 +398,11 @@
                             <div class="vat">
                                 <p>ДДС 20% (включено):</p>
                                 <div class="basket__price-wrapper">
-                                        <span>@{{ tax }} лв. /</span>
                                         <span>@{{convertToEur(tax)}}</span>
                                 </div>
                             </div>
                             @if($free > 0)
-                            @if(Cart::total() < $free) <p class="sm-text red-color-text">(Остават {{ priceFormat($free - Cart::total()) }} лв. / {{convertInEur($free - Cart::total())}} до безплатна доставка)</p>
+                            @if(Cart::total() < $free) <p class="sm-text red-color-text">(Остават {{convertInEur($free - Cart::total())}} до безплатна доставка)</p>
                                 @endif
                                 @endif
                                 <div class="form-group">
@@ -421,7 +416,6 @@
                                 <div class="total-price">
                                     <p>Крайно салдо:</p>
                                     <div class="basket__price-wrapper">
-                                    <span class="total-price">@{{ final_price.toFixed(2) }} лв. /</span>
                                     <span class="total-price">@{{convertToEur(final_price)}}</span>
                                     </div>
                                 </div>
@@ -456,17 +450,15 @@
                             <div class="sum">
                                 <p>Обща сума:</p>
                                 <div class="basket__price-wrapper">
-                                    <span>@{{ total }} лв. /</span> 
-                                    <span>@{{total_in_eur}}</span> 
+                                    <span>@{{ convertToEur(total) }}</span>
                                 </div>
                             </div>
                             <div class="sum" v-if="quantity_discount > 0">
                                 <p>Кол. отстъпка:</p>
                                 <div class="basket__price-wrapper">
-                                    <span>@{{quantity_discount }} лв.</span>
-                                    <span>@{{convertToEur(quantity_discount )}}</span> 
+                                    <span>@{{convertToEur(quantity_discount)}}</span>
                                 </div>
-                                
+
                             </div>
                             <div class="delivery-price">
                                 <div>
@@ -485,8 +477,7 @@
                                     </template>
                                     <template v-else-if="total < {{ $free }} || (delivery_method_object && delivery_method_object.type == 0)">
                                             <div v-if="delivery_price" class="basket__price-wrapper">
-                                                <span>@{{ delivery_price.toFixed(2) }} лв. /</span>
-                                                <span>@{{convertToEur(delivery_price)}}</span> 
+                                                <span>@{{convertToEur(delivery_price)}}</span>
                                             </div>
                                             <div v-else class="basket__price-wrapper basket__address-wrapper">
                                                 <span class="fill-in-address">Попълни адрес за доставка</span>
@@ -494,8 +485,7 @@
                                     </template>
                                     @else
                                         <div v-if="delivery_price > 0" class="basket__price-wrapper basket__address-wrapper">
-                                            <span>@{{ delivery_price.toFixed(2) }} лв. /</span>
-                                            <span>@{{ convertToEur(delivery_price) }}</span> 
+                                            <span>@{{ convertToEur(delivery_price) }}</span>
                                         </div>
                                         <div v-else-if="!has_free_delivery" class="basket__price-wrapper basket__address-wrapper">
                                             <span class="fill-in-address">Попълни адрес за доставка</span>
@@ -507,14 +497,13 @@
                                 </div>
                                 <p class="sm-text">@{{ selected_delivery_method_object.name }}</p>
                                 @if($free > 0)
-                                @if(Cart::total() < $free) <p class="sm-text red-color-text">(Остават {{ priceFormat($free - Cart::total()) }} лв./ {{convertInEur($free - Cart::total())}} до безплатна доставка)</p>
+                                @if(Cart::total() < $free) <p class="sm-text red-color-text">(Остават {{convertInEur($free - Cart::total())}} до безплатна доставка)</p>
                                     @endif
                                     @endif
                                 </div>
                                 <div class="vat">
                                     <p>ДДС 20% (включено):</p>
                                     <div class="basket__price-wrapper">
-                                        <span>@{{ tax }} лв. /</span>
                                         <span>@{{convertToEur(tax)}}</span>
                                     </div>
                                 </div>
@@ -529,7 +518,6 @@
                                 <div class="total-price">
                                     <p>Крайно салдо:</p>
                                     <div class="basket__price-wrapper">
-                                    <span class="total-price">@{{ final_price.toFixed(2) }} лв. /</span>
                                     <span class="total-price">@{{convertToEur(final_price)}}</span>
                                     </div>
                                 </div>

@@ -137,7 +137,8 @@ Route::get('/blog', [BlogController::class, 'index'])->name('blog');
 Route::get('/blog/stranitsa/{page}', [BlogController::class, 'index'])->name('blog.page');
 Route::get('/blog/{blog}', [BlogController::class, 'show'])->name('blog.show');
 
-Route::post('/change-currency', [CurrencyController::class, 'changeCurrency'])->name('change-currency');
+// Post-EUR: currency switching disabled
+// Route::post('/change-currency', [CurrencyController::class, 'changeCurrency'])->name('change-currency');
 Route::post('/change-discounts', [DiscountController::class, 'changeDiscount'])->name('change-discounts');
 
 /*Route::get('/replacement', function () {

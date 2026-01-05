@@ -26,7 +26,7 @@ class Kernel extends ConsoleKernel
     public function bootstrap()
     {
         parent::bootstrap();
-        
+
         // Увеличаване на лимита на паметта за console командите
         ini_set('memory_limit', '512M');
     }
@@ -61,6 +61,11 @@ class Kernel extends ConsoleKernel
         $schedule->command('import:linsonmoto')->dailyAt('06:00');
         $schedule->command('php artisan queue:work --queue=linsonmoto --tries=5 --timeout=120 --stop-when-empty')->dailyAt('06:30');
         $schedule->command('export:b2c-customers')->dailyAt('06:00');
+
+        // New Year's Eve 2025 - Put site in maintenance mode at 23:59
+        $schedule->command('down')->dailyAt('23:59')->when(function () {
+            return now()->format('Y-m-d') === '2025-12-31';
+        });
     }
 
     /**
