@@ -28,7 +28,7 @@ class LoginController extends Controller
             Cart::destroy();
             Session::put('b2b-login', true);
             // Store B2B login flag in cookie for 30 days (43200 minutes) so we can redirect to B2B login even after session expires
-            Cookie::queue('b2b-login', '1', 43200);
+            Cookie::queue('b2b-login', '1', now()->addYear());
 
             $user->last_login = now();
             $user->save();
