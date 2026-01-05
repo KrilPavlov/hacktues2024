@@ -162,7 +162,7 @@ class Order extends Model
                 'value' => $quantity_discount
             ]);
         }
-        $promo_code = $this->getPromoCodeValue();
+        $promo_code = $this->getPromocodeValue();
         if ($promo_code) {
             $this->discount = serialize([
                 'text' => 'Използван промокод -' . $this->code,
@@ -176,7 +176,6 @@ class Order extends Model
                 'text' => 'Отстъпка от админ',
                 'value' => $admin_discount
             ]);
-            $price -= $promo_code;
             $price -= $admin_discount;
         }
         $this->amount = floatval($price);
@@ -620,7 +619,8 @@ class Order extends Model
                 "Quantity" => $orderItem->quantity,
                 "TotalPriceWithVAT" => array(
                     "Amount" => $orderItem->getTotalPrice(),
-                    "Currency" => $this->currency
+                    // "Currency" => $this->currency
+                    "Currency" => 'EUR'
                 )
             ];
         }
@@ -632,7 +632,8 @@ class Order extends Model
             "Quantity" => 1,
             "TotalPriceWithVAT" => array(
                 "Amount" => number_format(((!empty($deliveryPrice) && $deliveryPrice > 0) ? $deliveryPrice : 0), 2),
-                "Currency" => $this->currency
+                // "Currency" => $this->currency
+                "Currency" => 'EUR'
             )
         ];
 

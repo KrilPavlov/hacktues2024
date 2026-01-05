@@ -197,6 +197,8 @@ class CheckoutController extends Controller
         if ($deliveryPrice == 0) {
             $order->free_delivery = true;
         }
+        $order->currency = 'EUR';
+        $order->rate = 1;
         $order->user_agent = $request->header('User-Agent');
         $order->courier = $request->courier == 'econt' ? 1 : 2;
         $order->save();

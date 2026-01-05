@@ -649,27 +649,20 @@ if (document.getElementById("checkout-form")) {
             final_price: function () {
                 let total =
                     parseFloat(this.total) - parseFloat(this.promo_code_value);
-                if (
-                    this.delivery_price &&
-                    this.free != 1 &&
-                    this.has_free_delivery != 1
-                ) {
-                    if (
-                        this.delivery_method_object &&
-                        this.delivery_method_object.type == 0
-                    ) {
-                        total += parseFloat(this.delivery_price);
-                        return total;
-                    }
-
-                    if (
-                        (this.free > 0 && total < this.free) ||
-                        this.free == 0
-                    ) {
-                        total += parseFloat(this.delivery_price);
+                
+                // Add delivery price if it exists and is valid (greater than 0)
+                // If delivery_price is 0 or null, it means free delivery
+                // The delivery_price value itself determines if delivery is free
+                if (this.delivery_price != null) {
+                    const deliveryPrice = parseFloat(this.delivery_price);
+                    
+                    if (!isNaN(deliveryPrice) && deliveryPrice > 0) {
+                        // Always add delivery price if it's greater than 0
+                        // The backend calculates delivery_price, so if it's > 0, it should be added
+                        total += deliveryPrice;
+                    } else {
                     }
                 }
-
                 return total;
             },
             is_delivery_to_address: function () {
@@ -1504,11 +1497,14 @@ if (document.getElementById("checkout-form-b2b-old")) {
             },
             final_price: function () {
                 let total = parseFloat(this.total);
+                
+                // Add delivery price if it exists and order doesn't qualify for free delivery
                 if (this.delivery_price) {
-                    if (
-                        (this.free > 0 && total < this.free) ||
-                        this.free == 0
-                    ) {
+                    // Check if order qualifies for free delivery based on threshold
+                    const qualifiesForFreeDelivery = this.free > 0 && total >= this.free;
+                    
+                    // Add delivery price only if it doesn't qualify for free delivery
+                    if (!qualifiesForFreeDelivery) {
                         total += parseFloat(this.delivery_price);
                     }
                 }

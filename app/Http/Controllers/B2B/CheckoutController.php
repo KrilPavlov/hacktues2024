@@ -74,7 +74,7 @@ class CheckoutController extends Controller
         DB::beginTransaction();
 
         $number = $this->generateOrderNumber();
-        $order = $this->b2bOrderService->store($number, Auth::id(), Cart::count(), $total, $request->invoice, $request->shipping_method, $request->text, $status->id, $request->payment, getCurrency());
+        $order = $this->b2bOrderService->store($number, Auth::id(), Cart::count(), $total, $request->invoice, $request->shipping_method, $request->text, $status->id, $request->payment, 'EUR');
 
         $this->b2bOrderService->insertOrderHistory($order);
         $this->b2bOrderService->insertOrderUser($order, $request->email, $request->first_name, $request->surname, $request->phone);
