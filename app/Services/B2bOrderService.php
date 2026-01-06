@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\Item;
+use App\Models\ItemType;
 use App\Models\Order;
 use App\Models\OrderBilling;
 use App\Models\OrderHistory;
@@ -119,47 +121,85 @@ class B2bOrderService
 
     public function insertOrderItem($cartProduct, Order $order)
     {
+        // Get the current item to ensure we use the latest price in EUR
+        $item = Item::withoutGlobalScopes()->find($cartProduct->id);
+        
+        // Get item types/colors IDs from cart
+        $typeIds = [];
+        if ($cartProduct->options->types && $cartProduct->options->types->count()) {
+            $typeIds = array_merge($typeIds, $cartProduct->options->types->pluck('id')->toArray());
+        }
+        if ($cartProduct->options->color && $cartProduct->options->color->id) {
+            $typeIds[] = $cartProduct->options->color->id;
+        }
+        
+        // Get types/colors prices from database (always in EUR) instead of cart
+        $typesSum = 0;
+        if (!empty($typeIds)) {
+            $itemTypes = ItemType::whereIn('id', $typeIds)->get();
+            $typesSum = $itemTypes->sum('price');
+        }
+        
+        // Get the current final price from the item (always in EUR)
+        // This is a B2B order, so use getFinalPriceB2b
+        $basePrice = $item->getFinalPriceB2b(false, $cartProduct->qty);
+        
+        // Add item types/colors price
+        $finalPrice = floatval($basePrice) + floatval($typesSum);
+        
         $orderItem = new OrderItem;
         $orderItem->order = $order->id;
         $orderItem->item = $cartProduct->id;
         $orderItem->quantity = $cartProduct->qty;
-        if ($cartProduct->options->types->count() || $cartProduct->options->color) {
-            $type = [];
-            if ($cartProduct->options->types->count()) {
-                $type = array_merge($cartProduct->options->types->pluck('id')->toArray(), $type);
-            }
-            if ($cartProduct->options->color) {
-                $type = array_merge([$cartProduct->options->color->id], $type);
-            }
-
-            $orderItem->type = serialize($type);
+        if (!empty($typeIds)) {
+            $orderItem->type = serialize($typeIds);
         } else {
             $orderItem->type = null;
         }
-        $orderItem->price = number_format($cartProduct->price, 2, '.', '');
+        // Use the recalculated price from the item model (always in EUR)
+        $orderItem->price = number_format($finalPrice, 2, '.', '');
         $orderItem->save();
     }
 
     public function insertB2bOrderItem($cartProduct, Order $order)
     {
+        // Get the current item to ensure we use the latest price in EUR
+        $item = Item::withoutGlobalScopes()->find($cartProduct->id);
+        
+        // Get item types/colors IDs from cart
+        $typeIds = [];
+        if (isset($cartProduct->options['types']) && $cartProduct->options['types']->count()) {
+            $typeIds = array_merge($typeIds, $cartProduct->options['types']->pluck('id')->toArray());
+        }
+        if (isset($cartProduct->options['color']) && $cartProduct->options['color']->id) {
+            $typeIds[] = $cartProduct->options['color']->id;
+        }
+        
+        // Get types/colors prices from database (always in EUR) instead of cart
+        $typesSum = 0;
+        if (!empty($typeIds)) {
+            $itemTypes = ItemType::whereIn('id', $typeIds)->get();
+            $typesSum = $itemTypes->sum('price');
+        }
+        
+        // Get the current final price from the item (always in EUR)
+        // This is a B2B order, so use getFinalPriceB2b
+        $basePrice = $item->getFinalPriceB2b(false, $cartProduct->qty);
+        
+        // Add item types/colors price
+        $finalPrice = floatval($basePrice) + floatval($typesSum);
+        
         $orderItem = new OrderItem;
         $orderItem->order = $order->id;
         $orderItem->item = $cartProduct->id;
         $orderItem->quantity = $cartProduct->qty;
-        if ($cartProduct->options['types']->count() || $cartProduct->options['color']) {
-            $type = [];
-            if ($cartProduct->options['types']->count()) {
-                $type = array_merge($cartProduct->options['types']->pluck('id')->toArray(), $type);
-            }
-            if ($cartProduct->options['color']) {
-                $type = array_merge([$cartProduct->options['color']->id], $type);
-            }
-
-            $orderItem->type = serialize($type);
+        if (!empty($typeIds)) {
+            $orderItem->type = serialize($typeIds);
         } else {
             $orderItem->type = null;
         }
-        $orderItem->price = number_format($cartProduct->price, 2, '.', '');
+        // Use the recalculated price from the item model (always in EUR)
+        $orderItem->price = number_format($finalPrice, 2, '.', '');
         $orderItem->save();
     }
 }
