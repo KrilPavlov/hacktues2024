@@ -59,7 +59,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('sync:emag')->hourly();
         $schedule->job(new ReleaseStaleLockedOrders())->everyFiveMinutes();
         $schedule->command('import:linsonmoto')->dailyAt('06:00');
-        $schedule->command('php artisan queue:work --queue=linsonmoto --tries=5 --timeout=120 --stop-when-empty')->dailyAt('06:30');
+        $schedule->command('queue:work --queue=linsonmoto --tries=5 --timeout=120 --stop-when-empty')->dailyAt('06:30');
         $schedule->command('export:b2c-customers')->dailyAt('06:00');
 
         // New Year's Eve 2025 - Put site in maintenance mode at 23:59
