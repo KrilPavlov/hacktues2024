@@ -453,7 +453,7 @@ class ItemController extends Controller
         $items = (clone $itemsQuery)->customOrder($sort)->orderBy('up', 'desc')->get();
 
         // Сортиране по склад и pagination
-        // $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
+        $items = $this->sortByWarehouseAndPaginate($items, $offset, $show, false);
 
         $altCount = 1;
 
