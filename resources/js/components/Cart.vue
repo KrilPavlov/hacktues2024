@@ -125,12 +125,12 @@
                         <span class="total-sum">{{ convertToEur(total) }}</span>
                     </div>
                 </div>
-                <div v-if="free > 0 && sum_until_free_delivery > 0">
+                <!-- <div v-if="free > 0 && sum_until_free_delivery > 0">
                     <p class="red-color-text">Остават {{ convertToEur(sum_until_free_delivery) }} до безплатна доставка</p>
                 </div>
                 <div v-if="free > 0 && sum_until_free_delivery <= 0">
                     <p class="red-color-text">Безплатна доставка</p>
-                </div>
+                </div> -->
             </div>
             <a class="primary-btn dynamic" href="/porachvane">Преглед на количката</a>
         </div>
