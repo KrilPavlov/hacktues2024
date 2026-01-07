@@ -68,7 +68,7 @@
             <form action="{{ route('checkout.store') }}" method="POST" id="ch-form">
                 @csrf
                 <input type="hidden" name="delivery_price" id="delivery-price-input" v-model="delivery_price">
-                <input type="hidden" name="has_free_delivery" value="{{ $has_free_delivery_product }}"
+                <input type="hidden" name="has_free_delivery" value="{{ $has_free_delivery_product ? '1' : '0' }}"
                     id="has_free_delivery" v-model="has_free_delivery">
                 <div class="container">
                     <div class="row">

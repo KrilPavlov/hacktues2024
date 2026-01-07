@@ -610,7 +610,7 @@ if (document.getElementById("checkout-form")) {
             promo_code_message: "",
             promo_code_value_text: "",
             payment: null,
-            has_free_delivery: $("#has_free_delivery").val(),
+            has_free_delivery: false,
             downPayment: 0.0,
             selectedMonth: 0,
             showTbiCalculator: false,
@@ -739,7 +739,7 @@ if (document.getElementById("checkout-form")) {
             },
 
             has_free_delivery: function (newv, oldv) {
-                if (newv != 1) {
+                if (!newv) {
                     this.calculateDelivery();
                 }
             },
@@ -817,6 +817,9 @@ if (document.getElementById("checkout-form")) {
             this.getAllDeliveryMethods();
             this.setFreeDelivery();
             this.initPayment();
+            // Initialize has_free_delivery from hidden input
+            const hasFreeDeliveryValue = $("#has_free_delivery").val();
+            this.has_free_delivery = hasFreeDeliveryValue === "1" || hasFreeDeliveryValue === "true";
         },
         methods: {
             convertToEur: function (price) {
@@ -866,7 +869,8 @@ if (document.getElementById("checkout-form")) {
                     type: "GET",
                     success: function (response) {
                         if (response.success) {
-                            app.has_free_delivery = response.data;
+                            // Ensure boolean conversion - handle both boolean and string responses
+                            app.has_free_delivery = response.data === true || response.data === "true" || response.data === 1 || response.data === "1";
                         }
                     },
                     error: function (xhr, status, error) {

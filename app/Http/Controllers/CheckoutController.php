@@ -364,16 +364,62 @@ class CheckoutController extends Controller
 
     public function hasFreeDelivery($products)
     {
+        if (app()->bound('debugbar')) {
+            debugbar()->startMeasure('hasFreeDelivery', 'Checking free delivery');
+        }
+        
         $cart_free_delivery = FreeDelivery::where('product_id', 0)->where('type', 0)->first();
         if ($cart_free_delivery && $cart_free_delivery->hasCartDiscount(floatval(Cart::total()))) {
+            if (app()->bound('debugbar')) {
+                debugbar()->info('Free delivery from cart total discount', [
+                    'cart_total' => Cart::total(),
+                    'free_delivery_id' => $cart_free_delivery->id
+                ]);
+            }
             return true;
         }
+        
         foreach ($products as $cart_product) {
             $product = Item::find($cart_product->id);
-            if ($product->hasFreeDelivery()) {
-                return $product->hasFreeDelivery();
+            if (!$product) {
+                if (app()->bound('debugbar')) {
+                    debugbar()->warning('Product not found in database', [
+                        'cart_product_id' => $cart_product->id,
+                        'cart_product_name' => $cart_product->name ?? 'N/A'
+                    ]);
+                }
+                continue;
+            }
+            
+            $has_free_delivery = $product->hasFreeDelivery();
+            
+            if (app()->bound('debugbar')) {
+                debugbar()->addMessage([
+                    'product_id' => $product->id,
+                    'product_name' => $product->name ?? $product->title ?? 'N/A',
+                    'has_free_delivery' => $has_free_delivery,
+                    'cart_qty' => $cart_product->qty ?? 0
+                ], 'Free Delivery Check');
+            }
+            
+            if ($has_free_delivery) {
+                if (app()->bound('debugbar')) {
+                    debugbar()->info('Free delivery found for product', [
+                        'product_id' => $product->id,
+                        'product_name' => $product->name ?? $product->title ?? 'N/A',
+                        'cart_product_id' => $cart_product->id
+                    ]);
+                    debugbar()->stopMeasure('hasFreeDelivery');
+                }
+                return $has_free_delivery;
             }
         }
+        
+        if (app()->bound('debugbar')) {
+            debugbar()->info('No free delivery found for any product');
+            debugbar()->stopMeasure('hasFreeDelivery');
+        }
+        
         return false;
     }
 
@@ -413,7 +459,7 @@ class CheckoutController extends Controller
 
     public function hasFreeDeliveryProduct()
     {
-        $has_free_delivery =  (hasFreeDelivery() || getFree());
+        $has_free_delivery =  (hasFreeDelivery() || (getFree() > 0));
         return response()->json(['success' => true, 'data' => $has_free_delivery]);
     }
 }
