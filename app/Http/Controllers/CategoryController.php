@@ -655,9 +655,13 @@ class CategoryController extends Controller
             }
         }
 
-        $typeFilter = $additionalFilters['Вид']->firstWhere('name', $kind);
-        $filterAdditional[] = $typeFilter->id;
-        $filterAdditionalValues['Вид'] = $kind;
+        if (isset($additionalFilters['Вид']) && $additionalFilters['Вид']->isNotEmpty()) {
+            $typeFilter = $additionalFilters['Вид']->firstWhere('name', $kind);
+            if ($typeFilter) {
+                $filterAdditional[] = $typeFilter->id;
+                $filterAdditionalValues['Вид'] = $kind;
+            }
+        }
 
         $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
