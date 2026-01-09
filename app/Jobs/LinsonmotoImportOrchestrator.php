@@ -25,7 +25,7 @@ class LinsonmotoImportOrchestrator implements ShouldQueue
      *
      * @return void
      */
-    public function __construct(public int $chunkSize = 300)
+    public function __construct()
     {
         $this->queue = 'linsonmoto';
     }
