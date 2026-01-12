@@ -154,14 +154,21 @@ class ExportDimitrovgradFrogumCsv extends Command
         ];
 
         foreach ($items as $item) {
-            $images = $item->media()->limit(3)->get()->pluck('url')->toArray();
+            // Get images using getBig() method to get full URLs
+            $images = [];
+            foreach ($item->media()->orderBy('sort')->limit(3)->get() as $media) {
+                $images[] = $media->getBig();
+            }
+            
+            // Get full URL for the item (absolute URL)
+            $itemUrl = route('items.show', $item->url);
             
             $csvData[] = [
                 $item->id,
                 $item->brand ? decode_string($item->brand->name) : '',
                 decode_string($item->name),
                 $item->code,
-                route('items.show', $item->url),
+                $itemUrl,
                 $item->getFinalPrice(),
                 $item->getCategoryForExport(),
                 $item->warehouse_quantity,
