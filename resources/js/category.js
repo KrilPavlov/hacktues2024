@@ -6,10 +6,14 @@ params.forEach((value, key) => {
     if (key === 'page') {
         return;
     }
-    if (!filters[key]) {
-        filters[key] = [];
+    // Normalize filter names to always end with []
+    // This handles both 'brand' and 'brand[]', 'manufacturer' and 'manufacturer[]', etc.
+    const normalizedKey = key.endsWith('[]') ? key : key + '[]';
+    
+    if (!filters[normalizedKey]) {
+        filters[normalizedKey] = [];
     }
-    filters[key].push(value);
+    filters[normalizedKey].push(value);
 });
 
 console.log("Initial filters:", filters);
