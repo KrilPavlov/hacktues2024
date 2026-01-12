@@ -5,11 +5,13 @@ namespace App\Libraries;
 
 
 use App\Models\Order;
+use App\Traits\HttpRetryTrait;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class Gensoft
 {
+    use HttpRetryTrait;
     private $db;
     private $user;
     private $password;
@@ -27,10 +29,12 @@ class Gensoft
     {
         $url = $this->base_url.'/Articles';
 
-        $response = Http::withHeaders([
-            'Content-Type' => 'application/json',
-            'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
-        ])->post($url);
+        $response = $this->makeHttpRequestWithRetry(function() use ($url) {
+            return Http::withHeaders([
+                'Content-Type' => 'application/json',
+                'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
+            ])->post($url);
+        }, 'Gensoft', '/Articles');
 
         return $response->json();
     }
@@ -44,10 +48,12 @@ class Gensoft
             $url .= '?lastSyncDT='.$lastSyncDT;
         }
 
-        $response = Http::withHeaders([
-            'Content-Type' => 'application/json',
-            'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
-        ])->get($url);
+        $response = $this->makeHttpRequestWithRetry(function() use ($url) {
+            return Http::withHeaders([
+                'Content-Type' => 'application/json',
+                'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
+            ])->get($url);
+        }, 'Gensoft', '/Articles');
 
         return $response->json();
     }
@@ -56,10 +62,12 @@ class Gensoft
     {
         $url = $this->base_url.'/Articles';
 
-        $response = Http::withHeaders([
-            'Content-Type' => 'application/json',
-            'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
-        ])->post($url, $codes);
+        $response = $this->makeHttpRequestWithRetry(function() use ($url, $codes) {
+            return Http::withHeaders([
+                'Content-Type' => 'application/json',
+                'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
+            ])->post($url, $codes);
+        }, 'Gensoft', '/Articles');
 
         return $response->json();
     }
@@ -114,10 +122,12 @@ class Gensoft
 
         Log::channel('gensoft')->debug('Order data: '.print_r($data, true));
 
-        $response = Http::withHeaders([
-            'Content-Type' => 'application/json',
-            'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
-        ])->post($url, $data);
+        $response = $this->makeHttpRequestWithRetry(function() use ($url, $data) {
+            return Http::withHeaders([
+                'Content-Type' => 'application/json',
+                'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
+            ])->post($url, $data);
+        }, 'Gensoft', '/Order');
 
         return $response->json();
     }

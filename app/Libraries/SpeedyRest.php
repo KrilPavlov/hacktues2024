@@ -4,10 +4,12 @@
 namespace App\Libraries;
 
 
+use App\Traits\HttpRetryTrait;
 use Illuminate\Support\Facades\Http;
 
 class SpeedyRest
 {
+    use HttpRetryTrait;
     private $base_url;
     private $user;
     private $pass;
@@ -23,38 +25,45 @@ class SpeedyRest
 
     public function streets($name, $siteId)
     {
-        $response = Http::post($this->base_url . '/location/street', [
-            'userName' => $this->user,
-            'password' => $this->pass,
-            'siteId' => intval($siteId),
-            'name' => $name,
-        ]);
+        $response = $this->makeHttpRequestWithRetry(function() use ($name, $siteId) {
+            return Http::post($this->base_url . '/location/street', [
+                'userName' => $this->user,
+                'password' => $this->pass,
+                'siteId' => intval($siteId),
+                'name' => $name,
+            ]);
+        }, 'SpeedyRest', 'streets');
 
-        return $response->json()['streets'];
+        return $response->json()['streets'] ?? [];
     }
     public function cities($query, $region = null)
     {
-        $response = Http::post($this->base_url . '/location/site', [
-            'userName' => $this->user,
-            'password' => $this->pass,
-            'countryId' => $this->countryId,
-            'name' => $query,
-            'region' => $region
-        ]);
-        return $response->json()['sites'];
+        $response = $this->makeHttpRequestWithRetry(function() use ($query, $region) {
+            return Http::post($this->base_url . '/location/site', [
+                'userName' => $this->user,
+                'password' => $this->pass,
+                'countryId' => $this->countryId,
+                'name' => $query,
+                'region' => $region
+            ]);
+        }, 'SpeedyRest', 'cities');
+        
+        return $response->json()['sites'] ?? [];
     }
 
     public function createShipment(array $recipient, array $service, array $content, array $payment, $comment)
     {
-        $response = Http::post($this->base_url . '/shipment', [
-            'userName' => $this->user,
-            'password' => $this->pass,
-            'recipient' => $recipient,
-            'service' => $service,
-            'content' => $content,
-            'payment' => $payment,
-            'shipmentNote' => $comment
-        ]);
+        $response = $this->makeHttpRequestWithRetry(function() use ($recipient, $service, $content, $payment, $comment) {
+            return Http::post($this->base_url . '/shipment', [
+                'userName' => $this->user,
+                'password' => $this->pass,
+                'recipient' => $recipient,
+                'service' => $service,
+                'content' => $content,
+                'payment' => $payment,
+                'shipmentNote' => $comment
+            ]);
+        }, 'SpeedyRest', 'createShipment');
 
         return $response->json();
     }
@@ -63,14 +72,17 @@ class SpeedyRest
     {
         $url = $this->base_url . '/location/office';
 
-        $response = Http::post($url, [
-            'userName' => $this->user,
-            'password' => $this->pass,
-            'name' => $search,
-            'siteName ' => $city,
-            'siteId' => $city_id
-        ]);
-        return $response->json()['offices'];
+        $response = $this->makeHttpRequestWithRetry(function() use ($url, $search, $city, $city_id) {
+            return Http::post($url, [
+                'userName' => $this->user,
+                'password' => $this->pass,
+                'name' => $search,
+                'siteName ' => $city,
+                'siteId' => $city_id
+            ]);
+        }, 'SpeedyRest', 'getOffices');
+        
+        return $response->json()['offices'] ?? [];
     }
 
     public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight, $declared_value, $packages_count = 1, $free_delivery)
@@ -121,7 +133,10 @@ class SpeedyRest
         //     $data['payment']['courierServicePayer'] = 'RECIPIENT';
         // }
 
-        $response = Http::post($this->base_url . '/calculate', $data);
+        $response = $this->makeHttpRequestWithRetry(function() use ($data) {
+            return Http::post($this->base_url . '/calculate', $data);
+        }, 'SpeedyRest', 'calculateDelivery');
+        
         return $response->json();
     }
 
@@ -142,7 +157,11 @@ class SpeedyRest
         else{
             $printRequest['parcels'][] = ['parcel' => ['id' => $parcelId]];
         }
-        $response = Http::post($this->base_url . '/print', $printRequest);
+        
+        $response = $this->makeHttpRequestWithRetry(function() use ($printRequest) {
+            return Http::post($this->base_url . '/print', $printRequest);
+        }, 'SpeedyRest', 'printRequest');
+        
         return $response->body();
     }
 
@@ -154,19 +173,27 @@ class SpeedyRest
             "shipmentId" => $parcelId,
             "comment" => "Изтриване на поръчка."
         ];
-        $response = Http::post($this->base_url . '/shipment/cancel', $destroyRequest);
+        
+        $response = $this->makeHttpRequestWithRetry(function() use ($destroyRequest) {
+            return Http::post($this->base_url . '/shipment/cancel', $destroyRequest);
+        }, 'SpeedyRest', 'destroy');
+        
         return $response->json();
     }
 
     public function getTracking($tracking_number)
     {
         $url = $this->base_url . '/track';
-        $response = Http::post($url, [
-            'userName' => $this->user,
-            'password' => $this->pass,
-            'parcels' => [["id" => $tracking_number]],
-            // "lastOperationOnly" => true
-        ]);
+        
+        $response = $this->makeHttpRequestWithRetry(function() use ($url, $tracking_number) {
+            return Http::post($url, [
+                'userName' => $this->user,
+                'password' => $this->pass,
+                'parcels' => [["id" => $tracking_number]],
+                // "lastOperationOnly" => true
+            ]);
+        }, 'SpeedyRest', 'getTracking');
+        
         return $response->json();
     }
 }

@@ -4,6 +4,9 @@ namespace App\Services\Admin;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
+use GuzzleHttp\Exception\ServerException;
+use GuzzleHttp\Exception\RequestException;
+use Illuminate\Support\Facades\Log;
 
 
 class EmagService
@@ -22,7 +25,7 @@ class EmagService
         $this->hash = base64_encode($username . ':' . $password);
     }
 
-    public function makeApiRequest($method, $endpoint, $options = [])
+    public function makeApiRequest($method, $endpoint, $options = [], $maxRetries = 3)
     {
         $url = $this->baseUrl . $endpoint;
         $defaultOptions = [
@@ -32,16 +35,82 @@ class EmagService
             ],
         ];
         $options = array_merge($defaultOptions, $options);
-        try {
-            $response = $this->client->request($method, $url, $options);
-        } catch (ClientException $e) {
-            if ($e->getResponse()->getStatusCode() === 403) {
-                return ['isError' => true, 'messages' => ['Нямате достъп до услугите на eMAG: ' . $e->getResponse()->getBody()]];
-            } else {
-                return ['isError' => true, 'messages' => ['Грешка с eMAG: ' . $e->getResponse()->getBody()->getContents()]];
+        
+        $attempt = 0;
+        while ($attempt < $maxRetries) {
+            try {
+                $response = $this->client->request($method, $url, $options);
+                return json_decode($response->getBody(), true);
+            } catch (ClientException $e) {
+                $response = $e->getResponse();
+                $statusCode = $response ? $response->getStatusCode() : 0;
+                $body = $response ? $response->getBody()->getContents() : 'No response body';
+                
+                Log::error('eMAG API Client Error', [
+                    'endpoint' => $endpoint,
+                    'status_code' => $statusCode,
+                    'body' => $body,
+                    'attempt' => $attempt + 1
+                ]);
+                
+                if ($statusCode === 403) {
+                    return ['isError' => true, 'messages' => ['Нямате достъп до услугите на eMAG: ' . $body]];
+                } else {
+                    return ['isError' => true, 'messages' => ['Грешка с eMAG: ' . $body]];
+                }
+            } catch (ServerException $e) {
+                $response = $e->getResponse();
+                $statusCode = $response ? $response->getStatusCode() : 0;
+                $body = $response ? $response->getBody()->getContents() : 'No response body';
+                
+                $attempt++;
+                
+                Log::warning('eMAG API Server Error', [
+                    'endpoint' => $endpoint,
+                    'status_code' => $statusCode,
+                    'body' => substr($body, 0, 500), // Truncate long HTML responses
+                    'attempt' => $attempt,
+                    'max_retries' => $maxRetries
+                ]);
+                
+                // Retry on 503 (Service Unavailable) and 500 (Internal Server Error)
+                if (($statusCode === 503 || $statusCode === 500) && $attempt < $maxRetries) {
+                    $delay = pow(2, $attempt) * 1000000; // Exponential backoff in microseconds
+                    usleep($delay);
+                    continue;
+                }
+                
+                return ['isError' => true, 'messages' => ['eMAG API временно недостъпен (HTTP ' . $statusCode . '). Моля опитайте отново по-късно.']];
+            } catch (RequestException $e) {
+                $attempt++;
+                
+                Log::error('eMAG API Request Error', [
+                    'endpoint' => $endpoint,
+                    'message' => $e->getMessage(),
+                    'attempt' => $attempt,
+                    'max_retries' => $maxRetries
+                ]);
+                
+                // Retry on connection errors
+                if ($attempt < $maxRetries) {
+                    $delay = pow(2, $attempt) * 1000000; // Exponential backoff in microseconds
+                    usleep($delay);
+                    continue;
+                }
+                
+                return ['isError' => true, 'messages' => ['Грешка при свързване с eMAG API: ' . $e->getMessage()]];
+            } catch (\Exception $e) {
+                Log::error('eMAG API Unexpected Error', [
+                    'endpoint' => $endpoint,
+                    'message' => $e->getMessage(),
+                    'trace' => $e->getTraceAsString()
+                ]);
+                
+                return ['isError' => true, 'messages' => ['Неочаквана грешка при извикване на eMAG API: ' . $e->getMessage()]];
             }
         }
-        return json_decode($response->getBody(), true);
+        
+        return ['isError' => true, 'messages' => ['eMAG API временно недостъпен след ' . $maxRetries . ' опита. Моля опитайте отново по-късно.']];
     }
 
     public function readCategory($categoryId)
@@ -178,15 +247,7 @@ class EmagService
                 'data' => $payload
             ]
         ];
-        try {
-            $response = $this->makeApiRequest('POST', $endpoint, $options);
-        } catch (ClientException $e) {
-            if ($e->getResponse()->getStatusCode() === 403) {
-                return ['isError' => true, 'messages' => ['Нямате достъп до услъгите на eMAG: ' . $e->getResponse()->getBody()]];
-            } else {
-                return ['isError' => true, 'messages' => ['Грешка с eMAG: ' . $e->getResponse()]];
-            }
-        }
+        $response = $this->makeApiRequest('POST', $endpoint, $options);
         return $response;
     }
 
@@ -229,15 +290,7 @@ class EmagService
             ]
         ];
 
-        try {
-            $response = $this->makeApiRequest('POST', $endpoint, $options);
-        } catch (ClientException $e) {
-            if ($e->getResponse()->getStatusCode() === 403) {
-                return ['isError' => true, 'messages' => ['Нямате достъп до услъгите на eMAG: ' . $e->getResponse()->getBody()]];
-            } else {
-                return ['isError' => true, 'messages' => ['Грешка с eMAG: ' . $e->getResponse()]];
-            }
-        }
+        $response = $this->makeApiRequest('POST', $endpoint, $options);
         return $response;
     }
 

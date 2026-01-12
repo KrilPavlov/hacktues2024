@@ -5,7 +5,11 @@ namespace App\Libraries;
 
 
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\ClientException;
+use GuzzleHttp\Exception\ServerException;
+use GuzzleHttp\Exception\RequestException;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class Borica
@@ -164,11 +168,63 @@ Fn6imDKzCWpqAspOj4VPBuB0f36wZWDGB8zO1UZlcTIdxxlsPv5RgQ==
             'base_uri' => $this->gatewayURL
         ]);
 
-        $response = $client->request('POST', '/cgi-bin/cgi_link', [
-            'form_params' => $data
-        ]);
+        $maxRetries = 3;
+        $attempt = 0;
+        
+        while ($attempt < $maxRetries) {
+            try {
+                $response = $client->request('POST', '/cgi-bin/cgi_link', [
+                    'form_params' => $data
+                ]);
 
-        return json_decode($response->getBody());
+                return json_decode($response->getBody());
+                
+            } catch (ServerException $e) {
+                $attempt++;
+                $statusCode = $e->getResponse() ? $e->getResponse()->getStatusCode() : 0;
+                
+                Log::warning('Borica API Server Error', [
+                    'endpoint' => 'makePayment',
+                    'status_code' => $statusCode,
+                    'attempt' => $attempt,
+                    'max_retries' => $maxRetries
+                ]);
+                
+                if (($statusCode === 503 || $statusCode === 500) && $attempt < $maxRetries) {
+                    $delay = pow(2, $attempt) * 1000000;
+                    usleep($delay);
+                    continue;
+                }
+                
+                throw $e;
+                
+            } catch (RequestException $e) {
+                $attempt++;
+                
+                Log::error('Borica API Request Error', [
+                    'endpoint' => 'makePayment',
+                    'message' => $e->getMessage(),
+                    'attempt' => $attempt,
+                    'max_retries' => $maxRetries
+                ]);
+                
+                if ($attempt < $maxRetries) {
+                    $delay = pow(2, $attempt) * 1000000;
+                    usleep($delay);
+                    continue;
+                }
+                
+                throw $e;
+            } catch (\Exception $e) {
+                Log::error('Borica API Unexpected Error', [
+                    'endpoint' => 'makePayment',
+                    'message' => $e->getMessage()
+                ]);
+                throw $e;
+            }
+        }
+        
+        throw new \Exception('Borica API временно недостъпен след ' . $maxRetries . ' опита.');
     }
 
     /**

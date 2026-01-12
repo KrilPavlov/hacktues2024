@@ -3,10 +3,14 @@
 namespace App\Libraries\TBI;
 
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\ClientException;
+use GuzzleHttp\Exception\ServerException;
+use GuzzleHttp\Exception\RequestException;
 use App\Libraries\TBI\Cryptor;
 use App\Models\Item;
 use App\Models\Order;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 use Jenssegers\Agent\Agent;
 use Illuminate\Support\Facades\URL;
 
@@ -121,22 +125,68 @@ class TBI
             'currency' => 'EUR'
         ];
 
-        try {
-            $response = $this->client->request('POST', $this->basic_url . "RegisterApplication", [
-                'json' => $requestData,
-                'headers' => [
-                    'Content-Type' => 'application/json',
-                ],
-            ]);
+        $maxRetries = 3;
+        $attempt = 0;
+        
+        while ($attempt < $maxRetries) {
+            try {
+                $response = $this->client->request('POST', $this->basic_url . "RegisterApplication", [
+                    'json' => $requestData,
+                    'headers' => [
+                        'Content-Type' => 'application/json',
+                    ],
+                ]);
 
-            if ($response->getStatusCode() >= 200) {
-                return json_decode($response->getBody(), true);
-            } else {
-                throw new \Exception("Error in fetching data from server");
+                if ($response->getStatusCode() >= 200) {
+                    return json_decode($response->getBody(), true);
+                } else {
+                    throw new \Exception("Error in fetching data from server");
+                }
+            } catch (ServerException $e) {
+                $attempt++;
+                $statusCode = $e->getResponse() ? $e->getResponse()->getStatusCode() : 0;
+                
+                Log::warning('TBI API Server Error', [
+                    'endpoint' => 'RegisterApplication',
+                    'status_code' => $statusCode,
+                    'attempt' => $attempt,
+                    'max_retries' => $maxRetries
+                ]);
+                
+                if (($statusCode === 503 || $statusCode === 500) && $attempt < $maxRetries) {
+                    $delay = pow(2, $attempt) * 1000000;
+                    usleep($delay);
+                    continue;
+                }
+                
+                throw new \Exception("Could not register application. " . $e->getMessage());
+            } catch (RequestException $e) {
+                $attempt++;
+                
+                Log::error('TBI API Request Error', [
+                    'endpoint' => 'RegisterApplication',
+                    'message' => $e->getMessage(),
+                    'attempt' => $attempt,
+                    'max_retries' => $maxRetries
+                ]);
+                
+                if ($attempt < $maxRetries) {
+                    $delay = pow(2, $attempt) * 1000000;
+                    usleep($delay);
+                    continue;
+                }
+                
+                throw new \Exception("Could not register application. " . $e->getMessage());
+            } catch (\Exception $e) {
+                Log::error('TBI API Unexpected Error', [
+                    'endpoint' => 'RegisterApplication',
+                    'message' => $e->getMessage()
+                ]);
+                throw new \Exception("Could not register application. " . $e->getMessage());
             }
-        } catch (\Exception $e) {
-            throw new \Exception("Could not get schemes. " . $e->getMessage());
         }
+        
+        throw new \Exception("TBI API временно недостъпен след {$maxRetries} опита.");
     }    public function getApplicationStatus($orderId, $token)
     {
         $queryData = [
@@ -368,19 +418,65 @@ class TBI
             'token' =>  $order->leasing_token
         ];
 
-        try {
-            $response = $this->client->request('POST', $this->basic_url . "GetApplicationData", [
-                'query' => $queryData,
-            ]);
+        $maxRetries = 3;
+        $attempt = 0;
+        
+        while ($attempt < $maxRetries) {
+            try {
+                $response = $this->client->request('POST', $this->basic_url . "GetApplicationData", [
+                    'query' => $queryData,
+                ]);
 
-            if ($response->getStatusCode() >= 200) {
-                return json_decode($response->getBody(), true);
-            } else {
-                throw new \Exception("Error in fetching data from server");
+                if ($response->getStatusCode() >= 200) {
+                    return json_decode($response->getBody(), true);
+                } else {
+                    throw new \Exception("Error in fetching data from server");
+                }
+            } catch (ServerException $e) {
+                $attempt++;
+                $statusCode = $e->getResponse() ? $e->getResponse()->getStatusCode() : 0;
+                
+                Log::warning('TBI API Server Error', [
+                    'endpoint' => 'GetApplicationData',
+                    'status_code' => $statusCode,
+                    'attempt' => $attempt,
+                    'max_retries' => $maxRetries
+                ]);
+                
+                if (($statusCode === 503 || $statusCode === 500) && $attempt < $maxRetries) {
+                    $delay = pow(2, $attempt) * 1000000;
+                    usleep($delay);
+                    continue;
+                }
+                
+                throw new \Exception("Could not get application data. " . $e->getMessage());
+            } catch (RequestException $e) {
+                $attempt++;
+                
+                Log::error('TBI API Request Error', [
+                    'endpoint' => 'GetApplicationData',
+                    'message' => $e->getMessage(),
+                    'attempt' => $attempt,
+                    'max_retries' => $maxRetries
+                ]);
+                
+                if ($attempt < $maxRetries) {
+                    $delay = pow(2, $attempt) * 1000000;
+                    usleep($delay);
+                    continue;
+                }
+                
+                throw new \Exception("Could not get application data. " . $e->getMessage());
+            } catch (\Exception $e) {
+                Log::error('TBI API Unexpected Error', [
+                    'endpoint' => 'GetApplicationData',
+                    'message' => $e->getMessage()
+                ]);
+                throw new \Exception("Could not get application data. " . $e->getMessage());
             }
-        } catch (\Exception $e) {
-            throw new \Exception("Could not get schemes. " . $e->getMessage());
         }
+        
+        throw new \Exception("TBI API временно недостъпен след {$maxRetries} опита.");
     }
 
 }
