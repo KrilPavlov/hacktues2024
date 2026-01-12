@@ -41,6 +41,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \App\Http\Middleware\RedirectIfMatched::class,
+            \App\Http\Middleware\B2bDomainMiddleware::class,
         ],
 
         'api' => [
@@ -74,5 +75,7 @@ class Kernel extends HttpKernel
         'content' => \App\Http\Middleware\ContentMiddleware::class,
         'shop' => \App\Http\Middleware\ShopMiddleware::class,
         'b2b.auth' => \App\Http\Middleware\B2bAuthMiddleware::class,
+        'b2b.domain' => \App\Http\Middleware\B2bDomainMiddleware::class,
+        'b2c.only' => \App\Http\Middleware\B2cOnlyMiddleware::class,
     ];
 }
