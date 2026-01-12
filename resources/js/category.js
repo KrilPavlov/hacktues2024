@@ -2,6 +2,10 @@ var filters = {};
 
 let params = new URLSearchParams(window.location.search);
 params.forEach((value, key) => {
+    // Skip 'page' parameter as it should reset when filters change
+    if (key === 'page') {
+        return;
+    }
     if (!filters[key]) {
         filters[key] = [];
     }
@@ -77,32 +81,50 @@ $(document).ready(function () {
 
     $("#filters input[type=checkbox]:not(.smart-filter):not(.no-filter)").click(
         function () {
-            if (!filters.hasOwnProperty(this.name + "[]")) {
-                filters[this.name + "[]"] = [];
+            const filterKey = this.name + "[]";
+            
+            if (!filters.hasOwnProperty(filterKey)) {
+                filters[filterKey] = [];
             }
 
             if (this.checked) {
-                if (!filters[this.name + "[]"].includes(this.value)) {
-                    filters[this.name + "[]"].push(this.value);
+                if (!filters[filterKey].includes(this.value)) {
+                    filters[filterKey].push(this.value);
                 }
             } else {
-                filters[this.name + "[]"] = filters[this.name + "[]"].filter(
+                filters[filterKey] = filters[filterKey].filter(
                     (val) => val !== this.value
                 );
+                // Remove the filter key from filters object if array becomes empty
+                if (filters[filterKey].length === 0) {
+                    delete filters[filterKey];
+                }
             }
 
+            // Build new URL params only with non-empty filters
             params = new URLSearchParams();
 
             for (let filterName in filters) {
-                if (filters[filterName].length > 0) {
+                // Skip 'page' parameter - filters should always start from page 1
+                if (filterName === 'page') {
+                    continue;
+                }
+                // Only add filters that have values
+                if (filters[filterName] && filters[filterName].length > 0) {
                     filters[filterName].forEach((value) => {
                         params.append(filterName, value);
                     });
-                } else {
-                    params.delete(filterName);
                 }
             }
-            window.location.search = params.toString();
+            
+            // Update URL - if no filters, just remove search params
+            const newSearch = params.toString();
+            if (newSearch) {
+                window.location.search = newSearch;
+            } else {
+                // If no filters left, remove all query parameters
+                window.location.search = '';
+            }
         }
     );
 

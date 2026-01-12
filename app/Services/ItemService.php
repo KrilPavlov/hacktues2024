@@ -157,25 +157,22 @@ class ItemService
 
     public function getAllPages(array $categoryIds, array $filterManufacturers, array $filterBrands, $filterModels, $filterYears, $filterAdditionalValues, $show)
     {
-        $itemsOnPages = Item::select('items.*', 'items_types.value', 'items_types.name')
+        $itemsQuery = Item::select('items.id')
             ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
             ->when(!empty($filterManufacturers), function ($query) use ($filterManufacturers) {
                 return $query->whereIn('manufacturer', $filterManufacturers);
             })
             ->when(!empty($filterBrands) && empty($filterModels), function ($query) use ($filterBrands) {
-                return $query->addSelect('items_compatibles.brand')
-                    ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
+                return $query->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
                     ->whereIn('items_compatibles.brand', $filterBrands);
             })
             ->when(!empty($filterBrands) && !empty($filterModels), function ($query) use ($filterModels, $filterBrands) {
-                return $query->addSelect('items_compatibles.model')
-                    ->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
+                return $query->join('items_compatibles', 'items_compatibles.item', '=', 'items.id')
                     ->whereIn('items_compatibles.brand', $filterBrands)
                     ->whereIn('items_compatibles.model', $filterModels);
             })
             ->when(!empty($filterBrands) && !empty($filterModels) && !empty($filterYears), function ($query) use ($filterModels, $filterBrands, $filterYears) {
-                return $query->addSelect('ic.model')
-                    ->join('items_compatibles as ic', 'ic.item', '=', 'items.id')
+                return $query->join('items_compatibles as ic', 'ic.item', '=', 'items.id')
                     ->whereIn('ic.brand', $filterBrands)
                     ->whereIn('ic.model', $filterModels)
                     ->whereIn('ic.year', $filterYears);
@@ -183,12 +180,18 @@ class ItemService
             ->when(!empty($filterAdditionalValues), function ($query) use ($filterAdditionalValues) {
                 $values = array_keys($filterAdditionalValues);
                 $names = Arr::flatten($filterAdditionalValues);
-                return $query->addSelect('items_types.value as item_type_value', 'items_types.name')
-                    ->join('items_types', 'items_types.item', '=', 'items.id')
+                return $query->join('items_types', 'items_types.item', '=', 'items.id')
                     ->whereIn('items_types.value', $values)
                     ->whereIn('items_types.name', $names);
             })
-            ->count();
+            ->groupBy('items.id');
+        
+        // Count grouped items to avoid counting duplicates from JOINs
+        // We need to count the grouped results, so we use a subquery
+        $subquery = $itemsQuery->toSql();
+        $bindings = $itemsQuery->getBindings();
+        $itemsOnPages = DB::selectOne("SELECT COUNT(*) as count FROM ($subquery) as grouped_items", $bindings);
+        $itemsOnPages = $itemsOnPages->count ?? 0;
         $show = (int) $show;
         if ($show <= 0) {
             $show = 1;
