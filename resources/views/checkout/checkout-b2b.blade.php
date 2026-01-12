@@ -329,7 +329,7 @@
                                 <input type="checkbox" name="privacy_policy_accept" id="privacy-policy-m">
                                 <label for="privacy-policy-m">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
                             </div>
-                            <button class="primary-btn" type="submit" id="submit-form-btn-mobile" :disabled="total < 50">
+                            <button class="primary-btn" type="submit" id="submit-form-btn-mobile" :disabled="total < 40.90">
                                 Финализирай поръчката
                                 <div id="loadingSpinnerMobile" class="d-none">
                                     &nbsp;
@@ -392,7 +392,7 @@
                                     <input type="checkbox" name="privacy_policy_accept" id="privacy-policy">
                                     <label for="privacy-policy">Приемам общите условия и разрешавам обработката на личните ми данни, съдържащи се в тази форма само за Вътрешно ползване. Съгласявам се със законовите норми съгласни ЗЗП и GDPR</label>
                                 </div>
-                                <button class="primary-btn" type="submit" id="submit-form-btn" :disabled="total < 50">Финализирай поръчката
+                                <button class="primary-btn" type="submit" id="submit-form-btn" :disabled="total < 40.90">Финализирай поръчката
                                     <div id="loadingSpinner" class="d-none">
                                         &nbsp;
                                         <div class="spinner-border text-dark" role="status">
