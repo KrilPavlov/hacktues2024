@@ -116,7 +116,7 @@ Route::get('/facebook', [ExportController::class, 'facebook']);
 */
 Route::get('/googleads', [ExportController::class, 'googleads']);
 Route::get('/export/dimitrovgrad-csv', function () {
-    $filename = 'dimitrovgrad-frogum-export-manufacturer-2-category-gumeni-stelki.csv';
+    $filename = 'dimitrovgrad-frogum-export.csv';
     $filePath = public_path($filename);
     
     // If file doesn't exist, generate it
