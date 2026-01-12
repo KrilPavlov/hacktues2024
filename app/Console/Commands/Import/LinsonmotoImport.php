@@ -56,7 +56,7 @@ class LinsonmotoImport extends Command
 
         $chunk = (int) $this->option('chunk') ?: 300;
 
-        dispatch(new LinsonmotoImportOrchestrator($chunk));
+        dispatch(new LinsonmotoImportOrchestrator());
 
         $this->info("Старт на импорта. Chunk size = {$chunk}.");
 

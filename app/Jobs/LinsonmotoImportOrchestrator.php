@@ -20,12 +20,14 @@ class LinsonmotoImportOrchestrator implements ShouldQueue
 
     public int $tries = 3;
     public int $timeout = 3600;
+    public int $chunkSize = 300;
+
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct(public int $chunkSize = 300)
+    public function __construct()
     {
         $this->queue = 'linsonmoto';
     }
