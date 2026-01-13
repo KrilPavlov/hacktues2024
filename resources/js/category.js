@@ -1,19 +1,26 @@
 var filters = {};
 
+// Parse URL parameters, handling nested arrays like manufacturer[0][0]=2
 let params = new URLSearchParams(window.location.search);
 params.forEach((value, key) => {
     // Skip 'page' parameter as it should reset when filters change
     if (key === 'page') {
         return;
     }
-    // Normalize filter names to always end with []
-    // This handles both 'brand' and 'brand[]', 'manufacturer' and 'manufacturer[]', etc.
-    const normalizedKey = key.endsWith('[]') ? key : key + '[]';
+    
+    // Extract base filter name (remove array indices like [0][0] or [0][])
+    // Examples: 'manufacturer[0][0]' -> 'manufacturer', 'brand[]' -> 'brand'
+    const baseKey = key.replace(/\[\d*\](\[\d*\])*$/, '').replace(/\[\]$/, '');
+    const normalizedKey = baseKey + '[]';
     
     if (!filters[normalizedKey]) {
         filters[normalizedKey] = [];
     }
-    filters[normalizedKey].push(value);
+    
+    // Only add if value is not already in the array
+    if (!filters[normalizedKey].includes(value)) {
+        filters[normalizedKey].push(value);
+    }
 });
 
 console.log("Initial filters:", filters);
@@ -132,12 +139,19 @@ $(document).ready(function () {
         }
     );
 
-    $("#filters input[type=checkbox].smart-filter").click(function () {
+    $("#filters input[type=checkbox].smart-filter").click(function (e) {
+        e.preventDefault();
+        e.stopPropagation();
         if ($(this).hasClass("uncheck")) {
-            window.location.href = $(this).data("root-url");
+            // When unchecking, go to root URL (removes the filter completely)
+            const rootUrl = $(this).data("root-url");
+            // Use replace to avoid adding to browser history
+            window.location.replace(rootUrl);
         } else {
-            window.location.href = $(this).data("brand");
+            const brandUrl = $(this).data("brand");
+            window.location.href = brandUrl;
         }
+        return false;
     });
 
     if ($("#fprice").length > 0 || $("#tprice").length > 0) {
