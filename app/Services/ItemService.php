@@ -383,10 +383,6 @@ class ItemService
 
     public function updateSold($cartProduct)
     {
-        $item = Item::find($cartProduct->id);
-        if ($item) {
-            $item->sold += 1;
-            $item->save();
-        }
+        Item::where('id', $cartProduct->id)->increment('sold');
     }
 }
