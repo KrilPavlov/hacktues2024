@@ -56,6 +56,8 @@ export default {
                 })
                 .catch((err) => {
                     console.log(err);
+                    // Refresh cart if item doesn't exist
+                    this.getCart();
                 });
         },
         removeOne: function (row_id) {
@@ -68,6 +70,8 @@ export default {
                 })
                 .catch((err) => {
                     console.log(err);
+                    // Refresh cart if item doesn't exist
+                    this.getCart();
                 });
         },
         addOne: async function (row_id) {
@@ -82,6 +86,8 @@ export default {
                 return false;
             } catch (err) {
                 console.log(err);
+                // Refresh cart if item doesn't exist
+                this.getCart();
                 return false;
             }
         },
@@ -100,6 +106,8 @@ export default {
                 return true;
             } catch (err) {
                 console.log(err);
+                // Refresh cart if item doesn't exist
+                this.getCart();
                 return false;
             }
         },

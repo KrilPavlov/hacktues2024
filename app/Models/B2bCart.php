@@ -104,7 +104,13 @@ class B2bCart extends Model
 
     public function updateItem($rowId, $qty)
     {
-        $cartItem = $this->get($rowId);
+        $content = $this->getContent();
+
+        if (!$content->has($rowId)) {
+            throw new \Exception("The cart does not contain rowId {$rowId}.");
+        }
+
+        $cartItem = $content->get($rowId);
         if(isB2b() && $cartItem){
             $item = Item::withoutGlobalScopes()->find($cartItem->id);
             if($item && $item->hasCartonDiscount()){
@@ -113,7 +119,6 @@ class B2bCart extends Model
         }
 
         $cartItem->qty = $qty;
-        $content = $this->getContent();
 
 
         if ($rowId !== $cartItem->rowId) {
@@ -150,9 +155,14 @@ class B2bCart extends Model
 
     public function remove($rowId)
     {
-        $cartItem = $this->get($rowId);
-
         $content = $this->getContent();
+
+        if (!$content->has($rowId)) {
+            // Item doesn't exist, nothing to remove
+            return;
+        }
+
+        $cartItem = $content->get($rowId);
 
         $content->pull($cartItem->rowId);
 

@@ -6,6 +6,7 @@ use App\Models\B2bCart;
 use App\Models\DbCart;
 use App\Models\Item;
 use App\Models\QuantityDiscount;
+use Gloudemans\Shoppingcart\Exceptions\InvalidRowIDException;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -131,89 +132,121 @@ class CartController extends Controller
 
     public function remove(Request $request)
     {
-        if (isB2b()) {
-            $cart = $this->getB2bCart();
+        try {
+            if (isB2b()) {
+                $cart = $this->getB2bCart();
 
-            $cart->remove($request->row_id);
+                $cart->remove($request->row_id);
 
-            return $this->b2bCartResponse();
+                return $this->b2bCartResponse();
+            }
+
+            Cart::remove($request->row_id);
+
+            return $this->cartResponse();
+        } catch (InvalidRowIDException $e) {
+            // Item doesn't exist, return current cart state
+            return isB2b() ? $this->b2bCartResponse() : $this->cartResponse();
+        } catch (\Exception $e) {
+            // Item doesn't exist (B2bCart), return current cart state
+            return isB2b() ? $this->b2bCartResponse() : $this->cartResponse();
         }
-
-        Cart::remove($request->row_id);
-
-        return $this->cartResponse();
     }
 
     public function removeQty(Request $request)
     {
-        if (isB2b()) {
-            $cart = $this->getB2bCart();
+        try {
+            if (isB2b()) {
+                $cart = $this->getB2bCart();
 
-            $cartItem = $cart->get($request->row_id);
+                $cartItem = $cart->get($request->row_id);
 
-            $cart->updateItem($request->row_id, --$cartItem->qty);
+                $cart->updateItem($request->row_id, --$cartItem->qty);
 
-            return $this->b2bCartResponse();
+                return $this->b2bCartResponse();
+            }
+
+            $cartItem = Cart::get($request->row_id);
+
+            Cart::update($request->row_id, --$cartItem->qty);
+
+            return $this->cartResponse();
+        } catch (InvalidRowIDException $e) {
+            // Item doesn't exist, return current cart state
+            return isB2b() ? $this->b2bCartResponse() : $this->cartResponse();
+        } catch (\Exception $e) {
+            // Item doesn't exist (B2bCart), return current cart state
+            return isB2b() ? $this->b2bCartResponse() : $this->cartResponse();
         }
-
-        $cartItem = Cart::get($request->row_id);
-
-        Cart::update($request->row_id, --$cartItem->qty);
-
-        return $this->cartResponse();
     }
 
     public function addQty(Request $request)
     {
-        if (isB2b()) {
-            $cart = $this->getB2bCart();
+        try {
+            if (isB2b()) {
+                $cart = $this->getB2bCart();
 
-            $cartItem = $cart->get($request->row_id);
+                $cartItem = $cart->get($request->row_id);
 
-            $curr_item = $cartItem ? Item::find($cartItem->id) : null;
-            $curr_warehouse_quantity = Auth::user()->getRelatedWarehouseItemQuantity($curr_item);
+                $curr_item = $cartItem ? Item::find($cartItem->id) : null;
+                $curr_warehouse_quantity = Auth::user()->getRelatedWarehouseItemQuantity($curr_item);
 
-            if (!$curr_item || !$curr_item->canOrder() || $cartItem->qty + 1 > $curr_warehouse_quantity) {
-                return response()->json(['success' => false]);
+                if (!$curr_item || !$curr_item->canOrder() || $cartItem->qty + 1 > $curr_warehouse_quantity) {
+                    return response()->json(['success' => false]);
+                }
+                $cart->updateItem($request->row_id, ++$cartItem->qty);
+
+                return $this->b2bCartResponse();
             }
-            $cart->updateItem($request->row_id, ++$cartItem->qty);
 
-            return $this->b2bCartResponse();
+            $cartItem = Cart::get($request->row_id);
+
+            Cart::update($request->row_id, ++$cartItem->qty);
+
+            return $this->cartResponse();
+        } catch (InvalidRowIDException $e) {
+            // Item doesn't exist, return current cart state
+            return isB2b() ? $this->b2bCartResponse() : $this->cartResponse();
+        } catch (\Exception $e) {
+            // Item doesn't exist (B2bCart), return current cart state
+            return isB2b() ? $this->b2bCartResponse() : $this->cartResponse();
         }
-
-        $cartItem = Cart::get($request->row_id);
-
-        Cart::update($request->row_id, ++$cartItem->qty);
-
-        return $this->cartResponse();
     }
 
     public function updateQty(Request $request)
     {
-        if (isB2b()) {
-            $cart = $this->getB2bCart();
-            $items = $cart->getContent();
-            $basket_item = isset($items[$request->row_id]) ? $items[$request->row_id] : null;
+        try {
+            if (isB2b()) {
+                $cart = $this->getB2bCart();
+                $items = $cart->getContent();
+                $basket_item = isset($items[$request->row_id]) ? $items[$request->row_id] : null;
+                $curr_item = $basket_item ? Item::find($basket_item->id) : null;
+
+                if(!$curr_item){
+                    return response()->json(['success' => false, 'message' => 'Продуктът не съществува!']);
+                }
+                $curr_warehouse_quantity = Auth::user()->getRelatedWarehouseItemQuantity($curr_item);
+
+                if (!$curr_item->canOrder() || $request->quantity > $curr_warehouse_quantity) {
+                    return response()->json(['success' => false, 'max_quantity' => $curr_warehouse_quantity]);
+                }
+                $cart->updateItem($request->row_id, $request->quantity);
+                return $this->b2bCartResponse();
+            }
+            $basket_item = Cart::get($request->row_id);
             $curr_item = $basket_item ? Item::find($basket_item->id) : null;
-
-            if(!$curr_item){
-                return response()->json(['success' => false, 'message' => 'Продуктът не съществува!']);
+            if ($request->quantity > $curr_item->quantity) {
+                return response()->json(['success' => false]);
             }
-            $curr_warehouse_quantity = Auth::user()->getRelatedWarehouseItemQuantity($curr_item);
-
-            if (!$curr_item->canOrder() || $request->quantity > $curr_warehouse_quantity) {
-                return response()->json(['success' => false, 'max_quantity' => $curr_warehouse_quantity]);
-            }
-            $cart->updateItem($request->row_id, $request->quantity);
-            return $this->b2bCartResponse();
+            Cart::update($request->row_id, $request->quantity);
+            return $this->cartResponse();
+        } catch (InvalidRowIDException $e) {
+            // Item doesn't exist, return current cart state
+            return isB2b() ? $this->b2bCartResponse() : $this->cartResponse();
+        } catch (\Exception $e) {
+            // Item doesn't exist (B2bCart), return current cart state
+            return isB2b() ? $this->b2bCartResponse() : $this->cartResponse();
         }
-        $basket_item = Cart::get($request->row_id);
-        $curr_item = $basket_item ? Item::find($basket_item->id) : null;
-        if ($request->quantity > $curr_item->quantity) {
-            return response()->json(['success' => false]);
-        }
-        Cart::update($request->row_id, $request->quantity);
-        return $this->cartResponse();
     }
 
     public function addFavorites(Request $request)
