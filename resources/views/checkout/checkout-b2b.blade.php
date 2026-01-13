@@ -59,7 +59,7 @@
         </span>
     </section>
     <section id="checkout-form-b2b" class="b2b">
-        <form action="{{ route('checkout.store-b2b') }}" method="POST">
+        <form action="{{ route('b2b.checkout.store') }}" method="POST">
             @csrf
             <div class="container">
                 <div class="row">

@@ -89,6 +89,7 @@ Route::middleware(['auth', 'b2b.auth'])->group(function () {
     Route::delete('/profil/adresi/delete/{type}/{address}', [AddressController::class, 'destroy'])->name('b2b.profile.address.destroy');
 
     // Checkout
+    Route::get('/porachvane', [B2bCheckoutController::class, 'index'])->name('b2b.checkout');
     Route::post('/porachvane', [B2bCheckoutController::class, 'store'])->name('b2b.checkout.store');
     Route::get('/success/{order}', [B2bCheckoutController::class, 'success'])->name('b2b.success');
 
