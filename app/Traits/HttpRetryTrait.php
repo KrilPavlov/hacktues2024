@@ -123,6 +123,8 @@ trait HttpRetryTrait
                 throw $e;
                 
             } catch (\Exception $e) {
+                $attempt++;
+                
                 $errorMessage = $e->getMessage();
                 $isTimeoutError = $this->isTimeoutError($errorMessage);
                 
@@ -130,12 +132,13 @@ trait HttpRetryTrait
                     'endpoint' => $endpoint,
                     'message' => $errorMessage,
                     'is_timeout' => $isTimeoutError,
+                    'attempt' => $attempt,
+                    'max_retries' => $maxRetries,
                     'trace' => $e->getTraceAsString()
                 ]);
                 
                 // Retry on timeout errors even if it's a generic exception
                 if ($isTimeoutError && $attempt < $maxRetries) {
-                    $attempt++;
                     $delay = pow(2, $attempt - 1) * 1000000;
                     usleep($delay);
                     continue;
