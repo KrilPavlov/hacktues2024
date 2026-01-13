@@ -5,8 +5,10 @@ namespace App\Http\Controllers\B2B;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\B2B\StoreOrderRequest;
 use App\Models\B2bCart;
+use App\Models\Country;
 use App\Models\DbCart;
 use App\Models\Item;
+use App\Models\State;
 use App\Models\Order;
 use App\Models\OrderShipping;
 use App\Models\Status;
@@ -33,6 +35,20 @@ class CheckoutController extends Controller
     {
         $this->middleware(['auth', 'b2b.auth']);
         $this->b2bOrderService = $b2bOrderService;
+    }
+
+    public function index()
+    {
+        $countries = Country::all();
+        $states = State::where('country', 1)->orderBy('name')->get();
+        $free = getFree();
+        $billings = Auth::user()->billings;
+        $shippings = Auth::user()->shippings;
+
+        $cart = B2bCart::where('user_id', Auth::id())->first();
+        $items = $cart ? $cart->getContent() : collect();
+
+        return view('checkout.checkout-b2b', compact('states', 'free', 'billings', 'shippings', 'countries', 'items'));
     }
 
     public function store(StoreOrderRequest $request)
