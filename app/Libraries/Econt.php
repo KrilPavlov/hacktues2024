@@ -5,10 +5,12 @@ namespace App\Libraries;
 
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
+use App\Traits\HttpRetryTrait;
 use Illuminate\Support\Facades\Http;
 
 class Econt
 {
+    use HttpRetryTrait;
     private $url;
     private $user;
     private $password;
@@ -26,7 +28,11 @@ class Econt
 
     public function getCountries()
     {
-        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getCountries.json');
+        $response = $this->makeHttpRequestWithRetry(function() {
+            return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getCountries.json');
+        }, 'Econt', 'getCountries');
+        
+        return $response->json();
     }
 
     public function getCities()
@@ -35,7 +41,10 @@ class Econt
             'countryCode' => $this->country
         ];
 
-        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getCities.json', $data);
+        $response = $this->makeHttpRequestWithRetry(function() use ($data) {
+            return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getCities.json', $data);
+        }, 'Econt', 'getCities');
+        
         return $response->json()['cities'];
     }
 
@@ -46,14 +55,14 @@ class Econt
             'cityID' => $cityId
         ];
 
-        $response = null;
-        do {
-            $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
-        } while (!isset($response->json()['offices']));
-
-
+        $response = $this->makeHttpRequestWithRetry(function() use ($data) {
+            return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
+        }, 'Econt', 'getOffice');
+        
+        $offices = $response->json()['offices'] ?? [];
+        
         // array_values is used to reset the keys of the array
-        return array_values(Arr::where($response->json()['offices'], function ($value, $key) use ($id) {
+        return array_values(Arr::where($offices, function ($value, $key) use ($id) {
             return $value['id'] == $id;
         }));
     }
@@ -65,10 +74,11 @@ class Econt
             'cityID' => $cityId
         ];
 
-        do {
-            $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
-        } while (!$response->json());
-        return $response->json()['offices'];
+        $response = $this->makeHttpRequestWithRetry(function() use ($data) {
+            return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
+        }, 'Econt', 'getOffices');
+        
+        return $response->json()['offices'] ?? [];
     }
 
     public function getStreets($cityId)
@@ -77,9 +87,11 @@ class Econt
             'cityID' => $cityId
         ];
 
-        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getStreets.json', $data);
+        $response = $this->makeHttpRequestWithRetry(function() use ($data) {
+            return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getStreets.json', $data);
+        }, 'Econt', 'getStreets');
 
-        return $response->json()['streets'];
+        return $response->json()['streets'] ?? [];
     }
 
     public function claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $weight, $amount, $sender_office, $free_delivery = false)
@@ -136,7 +148,10 @@ class Econt
     {
         $data['shipmentNumbers'] = [$parcelId];
 
-        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.deleteLabels.json', $data);
+        $response = $this->makeHttpRequestWithRetry(function() use ($data) {
+            return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.deleteLabels.json', $data);
+        }, 'Econt', 'destroy');
+        
         return $response->json();
     }
 
@@ -177,7 +192,9 @@ class Econt
         //     $data['label']['paymentReceiverMethod'] = 'cash';
         // }
 
-        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
+        $response = $this->makeHttpRequestWithRetry(function() use ($data) {
+            return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
+        }, 'Econt', 'claculateDeliveryOffice');
 
         return $response->json();
     }
@@ -259,7 +276,11 @@ class Econt
         } else {
             $data['label']['paymentReceiverMethod'] = "cash";
         }
-        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
+        
+        $response = $this->makeHttpRequestWithRetry(function() use ($data) {
+            return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
+        }, 'Econt', 'createLabel');
+        
         return $response->json();
     }
 
@@ -324,9 +345,10 @@ class Econt
         } else {
             $data['label']['paymentReceiverMethod'] = "cash";
         }
-        do {
-            $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
-        } while (!$response->json());
+        
+        $response = $this->makeHttpRequestWithRetry(function() use ($data) {
+            return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
+        }, 'Econt', 'createLabelToOffice');
 
         return $response->json();
     }
@@ -334,7 +356,11 @@ class Econt
     public function getTracking($tracking_number)
     {
         $data['shipmentNumbers'] = ["$tracking_number"];
-        $response = Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/ShipmentService.getShipmentStatuses.json', $data);
+        
+        $response = $this->makeHttpRequestWithRetry(function() use ($data) {
+            return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/ShipmentService.getShipmentStatuses.json', $data);
+        }, 'Econt', 'getTracking');
+        
         return $response->json();
     }
 }

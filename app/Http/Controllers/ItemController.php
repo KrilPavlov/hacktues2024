@@ -17,6 +17,7 @@ use App\Services\ItemService;
 use App\Services\PaginationService;
 use App\Services\SeoService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
@@ -284,6 +285,12 @@ class ItemController extends Controller
             }
         }
 
+        // Normalize filter arrays to flat arrays before array_intersect
+        // Ensure arrays are flat and contain only scalar values
+        $filterManufacturers = is_array($filterManufacturers) ? array_values(Arr::flatten($filterManufacturers)) : [];
+        $filterBrands = is_array($filterBrands) ? array_values(Arr::flatten($filterBrands)) : [];
+        $filterModels = is_array($filterModels) ? array_values(Arr::flatten($filterModels)) : [];
+
         $filterManufacturers = array_intersect($filterManufacturers, $manufacturers->pluck('id')->toArray());
         $filterBrands = array_intersect($filterBrands, $brands->pluck('id')->toArray());
         $filterModels = array_intersect($filterModels, $models->pluck('id')->toArray());
@@ -390,6 +397,12 @@ class ItemController extends Controller
         $brands = $this->itemService->getBrands($allItemIds);
         $models = $this->itemService->getModels($filterBrands);
         $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
+
+        // Normalize filter arrays to flat arrays before array_intersect
+        // Ensure arrays are flat and contain only scalar values
+        $filterManufacturers = is_array($filterManufacturers) ? array_values(Arr::flatten($filterManufacturers)) : [];
+        $filterBrands = is_array($filterBrands) ? array_values(Arr::flatten($filterBrands)) : [];
+        $filterModels = is_array($filterModels) ? array_values(Arr::flatten($filterModels)) : [];
 
         $filterManufacturers = array_intersect($filterManufacturers, $manufacturers->pluck('id')->toArray());
         $filterBrands = array_intersect($filterBrands, $brands->pluck('id')->toArray());

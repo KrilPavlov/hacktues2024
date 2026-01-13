@@ -115,6 +115,26 @@ Route::get('/facebook', [ExportController::class, 'facebook']);
 /*Route::get('/facebook.php', [ExportController::class, 'facebook']);
 */
 Route::get('/googleads', [ExportController::class, 'googleads']);
+Route::get('/export/dimitrovgrad-csv', function () {
+    $filename = 'dimitrovgrad-frogum-export.csv';
+    $filePath = public_path($filename);
+    
+    // If file doesn't exist, generate it
+    if (!file_exists($filePath)) {
+        \Illuminate\Support\Facades\Artisan::call('export:dimitrovgrad-csv');
+        
+        // Check again if file exists
+        if (!file_exists($filePath)) {
+            abort(404, 'CSV файлът не може да бъде генериран. Моля, опитайте отново.');
+        }
+    }
+    
+    // Return file to display in browser instead of downloading
+    return response()->file($filePath, [
+        'Content-Type' => 'text/csv; charset=UTF-8',
+        'Content-Disposition' => 'inline; filename="' . $filename . '"',
+    ]);
+})->name('export.dimitrovgrad-csv');
 Route::get('/savmestimost', [CompatabilityController::class, 'index'])->name('compatibility');
 Route::get('/savmestimost/{brand}', [CompatabilityController::class, 'brand'])->name('compatibility.brand');
 Route::get('/savmestimost/{brand}/stranitsa/{page}', [CompatabilityController::class, 'brand'])->name('compatibility.brand.page');

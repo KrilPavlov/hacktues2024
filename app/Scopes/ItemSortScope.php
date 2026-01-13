@@ -18,6 +18,7 @@ class ItemSortScope implements Scope
      */
     public function apply(Builder $builder, Model $model)
     {
-        $builder->orderBy('status')->orderBy('sort');
+        $table = $model->getTable();
+        $builder->orderBy("{$table}.status")->orderBy("{$table}.sort");
     }
 }

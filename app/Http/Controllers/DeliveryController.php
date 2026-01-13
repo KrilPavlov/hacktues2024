@@ -8,6 +8,7 @@ use App\Models\Delivery;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class DeliveryController extends Controller
 {
@@ -20,7 +21,9 @@ class DeliveryController extends Controller
     {
         $speedyRest = new SpeedyRest();
 
-        $offices = collect($speedyRest->getOffices($request->term));
+        // getOffices requires: $search, $city, $city_id
+        // Using empty values for city and city_id when only search term is provided
+        $offices = collect($speedyRest->getOffices($request->term ?? '', '', ''));
 
         $offices = $offices->filter(function ($office) {
             return $office['type'] === "OFFICE";
@@ -44,18 +47,88 @@ class DeliveryController extends Controller
 
         $xmlRequest->addChild('request_type', 'offices');
 
-        $ch = curl_init();
+        $maxRetries = 3;
+        $attempt = 0;
+        $response = null;
+        
+        while ($attempt < $maxRetries) {
+            $ch = curl_init();
 
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_HEADER, 0);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_POST, 1);
-        curl_setopt($ch, CURLOPT_FRESH_CONNECT, TRUE);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, array('xml' => $xmlRequest->asXML()));
+            curl_setopt($ch, CURLOPT_URL, $url);
+            curl_setopt($ch, CURLOPT_HEADER, 0);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+            curl_setopt($ch, CURLOPT_POST, 1);
+            curl_setopt($ch, CURLOPT_FRESH_CONNECT, TRUE);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, array('xml' => $xmlRequest->asXML()));
+            curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
 
-        $response = simplexml_load_string(curl_exec($ch));
-
-        curl_close($ch);
+            $result = curl_exec($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $error = curl_error($ch);
+            
+            curl_close($ch);
+            
+            if ($result === false || !empty($error)) {
+                $attempt++;
+                Log::warning('Econt API cURL Error', [
+                    'endpoint' => 'getEkontOffices',
+                    'error' => $error,
+                    'attempt' => $attempt,
+                    'max_retries' => $maxRetries
+                ]);
+                
+                if ($attempt < $maxRetries) {
+                    $delay = pow(2, $attempt) * 1000000;
+                    usleep($delay);
+                    continue;
+                }
+                
+                throw new \Exception('Econt API временно недостъпен след ' . $maxRetries . ' опита.');
+            }
+            
+            if ($httpCode >= 500 && $httpCode < 600) {
+                $attempt++;
+                Log::warning('Econt API Server Error', [
+                    'endpoint' => 'getEkontOffices',
+                    'status_code' => $httpCode,
+                    'attempt' => $attempt,
+                    'max_retries' => $maxRetries
+                ]);
+                
+                if ($attempt < $maxRetries) {
+                    $delay = pow(2, $attempt) * 1000000;
+                    usleep($delay);
+                    continue;
+                }
+                
+                throw new \Exception('Econt API временно недостъпен (HTTP ' . $httpCode . ').');
+            }
+            
+            $response = simplexml_load_string($result);
+            if ($response === false) {
+                $attempt++;
+                Log::error('Econt API XML Parse Error', [
+                    'endpoint' => 'getEkontOffices',
+                    'attempt' => $attempt,
+                    'max_retries' => $maxRetries
+                ]);
+                
+                if ($attempt < $maxRetries) {
+                    $delay = pow(2, $attempt) * 1000000;
+                    usleep($delay);
+                    continue;
+                }
+                
+                throw new \Exception('Econt API върна невалиден XML отговор.');
+            }
+            
+            break;
+        }
+        
+        if ($response === null) {
+            throw new \Exception('Econt API временно недостъпен след ' . $maxRetries . ' опита.');
+        }
 
         $search = $request->input('q');
 
@@ -121,8 +194,10 @@ class DeliveryController extends Controller
     public function calculateDelivery(Request $request)
     {
         try {
+            $econt = new \App\Libraries\Econt();
+            
             if ($request->delivery_method == 'office') {
-                $offices = $this->econt->getOffices();
+                $offices = $econt->getOffices();
                 $offices = Arr::where($offices, function($value, $key) use ($request) {
                     return $value['id'] == $request->office;
                 });
@@ -139,7 +214,7 @@ class DeliveryController extends Controller
                 $num = $request->building;
             }
 
-            $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $request->weight);
+            $label = $econt->claculateDelivery($city, $postCode, $street, $num, null, null, $request->weight, 0, env('ECONT_SENDER_OFFICE_CODE', '6406'));
 
             if (count($label['label']['services'])) {
                 return response()->json(['success' => true, 'price' => priceFormat($label['label']['services'][0]['price'])]);

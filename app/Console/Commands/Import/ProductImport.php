@@ -3,11 +3,13 @@
 namespace App\Console\Commands\Import;
 
 use App\Services\ProductImportService;
+use App\Traits\HttpRetryTrait;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 
 class ProductImport extends Command
 {
+    use HttpRetryTrait;
     /**
      * The name and signature of the console command.
      *
@@ -44,8 +46,12 @@ class ProductImport extends Command
      */
     public function handle()
     {
-        $response = Http::get('https://carmedia.bg/product_feed.php?token=afaa7c229c4dd06cb858eb73296099f6&format=json');
+        $response = $this->makeHttpRequestWithRetry(function() {
+            return Http::get('https://carmedia.bg/product_feed.php?token=afaa7c229c4dd06cb858eb73296099f6&format=json');
+        }, 'Carmedia', 'product_feed');
 
         $this->productImportService->import($response->json());
+        
+        return 0;
     }
 }
