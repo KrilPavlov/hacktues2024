@@ -24,6 +24,13 @@ class ProfileOrderController extends Controller
 
     public function show(Order $order)
     {
+        $order->load([
+            'itemsRelation.itemRelation',
+            'statusRelation',
+            'billing.stateRelation',
+            'shipping.stateRelation'
+        ]);
+
         if (isB2b()) {
             return view('auth.purchase-b2b', compact("order"));
         }

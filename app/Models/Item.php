@@ -228,7 +228,7 @@ class Item extends Model
     public function scopeB2bWarehouseOrder($query)
     {
         $user = Auth::user();
-        
+
         // Return query without warehouse-specific ordering if user or operatorRelation is null
         if (!$user || !$user->operatorRelation) {
             return $query->orderByRaw("
@@ -239,7 +239,7 @@ class Item extends Model
                 END
             ");
         }
-        
+
         $userWarehouse = $user->operatorRelation->warehouse;
 
         return $query->orderByRaw("
@@ -980,6 +980,9 @@ class Item extends Model
 
     public function canOrder()
     {
+        if (!Auth::check()) {
+            return $this->quantity > 0;
+        }
         if (isB2b()) {
             // Warehouse 1 - dimitrovgrad, Warehouse 9 - sofiq
 

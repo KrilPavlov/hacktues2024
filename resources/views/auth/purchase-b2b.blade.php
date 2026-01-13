@@ -166,17 +166,28 @@
                 @foreach($order->itemsRelation as $item)
                     <tr>
                     <td align="left" valign="middle" class="trci1">
-                        <a href="{{ route('items.show', $item->itemRelation->url) }}">
-                            <img class="mr-5" width="80px" height="80px" alt="Вашите поръчки" title="Вашите  поръчки - MaxAuto24.com" class="lazy" src="{{ asset('Images/Items/Small/'.$item->itemRelation->getImage()) }}">
-                        <div>
-                            <div class="h5 mb-2"><strong>{{ $item->getItemName() }}</strong></div>
-                            @if(!empty($item->itemRelation->code))Код: <em>{{ $item->itemRelation->code }}</em> @endif
-                            @foreach($item->getItemOptionsArray() as $option)
-                            <br> {{ $option['type'] }} <em>{{ $option['name'] }}</em>
-                            @endforeach
-                        </div>
+                        @if($item->itemRelation)
+                            <a href="{{ route('items.show', $item->itemRelation->url) }}">
+                                <img class="mr-5" width="80px" height="80px" alt="Вашите поръчки" title="Вашите  поръчки - MaxAuto24.com" class="lazy" src="{{ asset('Images/Items/Small/'.$item->itemRelation->getImage()) }}">
+                            <div>
+                                <div class="h5 mb-2"><strong>{{ $item->getItemName() }}</strong></div>
+                                @if(!empty($item->itemRelation->code))Код: <em>{{ $item->itemRelation->code }}</em> @endif
+                                @foreach($item->getItemOptionsArray() as $option)
+                                <br> {{ $option['type'] }} <em>{{ $option['name'] }}</em>
+                                @endforeach
+                            </div>
+                                <div class="clear"></div>
+                            </a>
+                        @else
+                            <div>
+                                <div class="h5 mb-2"><strong>{{ $item->getItemName() }}</strong></div>
+                                <em>Продуктът вече не е наличен</em>
+                                @foreach($item->getItemOptionsArray() as $option)
+                                <br> {{ $option['type'] }} <em>{{ $option['name'] }}</em>
+                                @endforeach
+                            </div>
                             <div class="clear"></div>
-                        </a>
+                        @endif
                     </td>
                     <td align="center" valign="middle" class="trci2">{{ dualPriceFormat($item->price) }}</td>
                     <td align="center" valign="middle" class="trci3">{{ $item->quantity }}</td>
