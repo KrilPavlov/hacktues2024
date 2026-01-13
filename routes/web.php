@@ -194,27 +194,7 @@ Route::post('/password-reset', [ForgotPasswordController::class, 'resetPassword'
 Route::get('pages/{url}', [AdminHiddenPageController::class, 'show'])->name('page_show');
 
 
-// b2b Links
-
-Route::get('/profil-b2b', function () {
-    return view('auth.profile-b2b');
-})->name('profile-b2b');
-
-Route::get('/lyubimi-b2b', [FavoriteControllerb2b::class, 'index'])->name('favorite-b2b');
-
-Route::get('/obshti-usloviya-b2b', function () {
-    return view('infoPages.terms-b2b');
-})->name('terms-b2b');
-
-
-Route::get('/documenti', [DocumentController::class, 'index'])->name('documenti');
-require __DIR__ . '/b2b-auth.php';
-Route::get('/za-turgovci', [B2bProfileController::class, 'profile'])->name('b2b.profile');
-
-Route::post('/b2b/prices-cookie', [B2bPriceController::class, 'setPricesCookie'])->name('b2b.set-prices-cookie');
-Route::post('/b2b/remove-prices-cookie', [B2bPriceController::class, 'removePricesCookie'])->name('b2b.remove-prices-cookie');
-
-// b2b Links end
+// B2B routes moved to routes/b2b-web.php for domain separation
 
 Route::get('/garage', function () {
     return view('auth.garage ');
@@ -248,7 +228,6 @@ Route::get('/poveritelnost', function () {
 })->name('privacy_policy');
 
 Route::get('/success/{order}', [CheckoutController::class, 'success'])->name('success');
-Route::get('/success-b2b/{order}', [B2bCheckoutController::class, 'success'])->name('b2b.success');
 
 Route::get('/cart', [CartController::class, 'get']);
 Route::post('/cart/add/{item}', [CartController::class, 'add'])->name('cart.add');
@@ -261,7 +240,6 @@ Route::put('/cart/update-quantity', [CartController::class, 'updateQty'])->name(
 Route::get('/porachvane', [CheckoutController::class, 'index'])->name('checkout');
 Route::post('/porachvane', [CheckoutController::class, 'store'])->name('checkout.store');
 Route::get('/has-free-delivery-product', [CheckoutController::class, 'hasFreeDeliveryProduct']);
-Route::post('/b2b/porachvane', [B2bCheckoutController::class, 'store'])->name('checkout.store-b2b');
 Route::get('/deliveries', [DeliveryController::class, 'getDeliveries'])->name('deliveries');
 Route::get('/deliveries/speedy-offices', [DeliveryController::class, 'getSpeedyOffices'])->name('deliveries.speedy-offices');
 Route::get('/deliveries/ekont-offices', [DeliveryController::class, 'getEkontOffices'])->name('deliveries.ekont-offices');
@@ -287,16 +265,6 @@ Route::get('/produkti/stranitsa/{page}', [ItemController::class, 'index'])->name
 Route::get('/produkti/novi-predlozheniya', [ItemController::class, 'new'])->name('products.new');
 Route::get('/produkti/novi-predlozheniya/stranitsa/{page}', [ItemController::class, 'new'])->name('products.new.page');
 Route::post('/promocode-get', [PromocodeController::class, 'getPromoCode']);
-
-// B2B
-Route::get('/produkti-b2b/novi-predlozheniya', [ItemController::class, 'newB2b'])->name('products.new-b2b');
-Route::get('/produkti-b2b/novi-predlozheniya/stranitsa/{page}', [ItemController::class, 'newB2b'])->name('products.new-b2b.page');
-
-Route::get('/produkti-b2b/special', [ItemController::class, 'specialB2b'])->name('products.special-b2b');
-Route::get('/produkti-b2b/special/stranitsa/{page}', [ItemController::class, 'specialB2b'])->name('products.special-b2b.page');
-
-Route::get('/produkti-b2b/stock-again', [ItemController::class, 'stockAgain'])->name('products.stock-again');
-Route::get('/produkti-b2b/stock-again/stranitsa/{page}', [ItemController::class, 'stockAgain'])->name('products.stock-again.page');
 
 Route::get('/tarsene/{query}', [ItemController::class, 'search'])->name('items.search');
 Route::get('/tarsene/{query}/stranitsa/{page}', [ItemController::class, 'search'])->name('items.search.page');

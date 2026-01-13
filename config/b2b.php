@@ -6,5 +6,6 @@ return [
     'name' => 'Паоло ЕООД',
     'slogan' => 'Платформа за партньори и дистрибутори',
     'phone' => '+359 886 105 090',
-    'url' => env('B2B_APP_URL', null)
+    'url' => env('B2B_APP_URL', null),
+    'domain' => env('B2B_DOMAIN', 'b2b.paolo.ltd'),
 ];
