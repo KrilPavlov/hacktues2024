@@ -227,7 +227,20 @@ class Item extends Model
 
     public function scopeB2bWarehouseOrder($query)
     {
-        $userWarehouse = Auth::user()->operatorRelation->warehouse;
+        $user = Auth::user();
+        
+        // Return query without warehouse-specific ordering if user or operatorRelation is null
+        if (!$user || !$user->operatorRelation) {
+            return $query->orderByRaw("
+                CASE 
+                    WHEN status_delivery_on_request = 1 THEN 0
+                    WHEN qty < 1 THEN 1
+                    ELSE 0 
+                END
+            ");
+        }
+        
+        $userWarehouse = $user->operatorRelation->warehouse;
 
         return $query->orderByRaw("
         CASE 
