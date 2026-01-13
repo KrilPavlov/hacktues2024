@@ -19,8 +19,6 @@ class RegisterController extends Controller
         $response = $recaptcha->verify($request->recaptcha);
 
         if (!$response->success) {
-            Log::debug('Recaptcha error');
-            Log::debug($response);
             return redirect()->back()->with('error', 'Възникна грешка при валидацията. Моля, опитайте отново.');
         }
 
