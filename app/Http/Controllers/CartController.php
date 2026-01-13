@@ -44,9 +44,9 @@ class CartController extends Controller
     public function add(Request $request, Item $item)
     {
         // try {
-        $quantity = 0;
+        $quantity = 1; // Default quantity is 1
         $in_cart = 0;
-        if ($request->quantity) {
+        if ($request->quantity && $request->quantity > 0) {
             $quantity = $request->quantity;
         }
 
