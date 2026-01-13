@@ -37,7 +37,7 @@ class LoginController extends Controller
                 return 'success';
             }
 
-            return redirect()->intended('/');
+            return redirect()->intended(route('b2b.home'));
         }
 
         if ($request->ajax()) {

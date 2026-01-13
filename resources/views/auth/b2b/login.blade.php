@@ -5,7 +5,7 @@
             <h1>Вход за Търговци</h1>
             <p class="text--info w-75 mx-auto">Имате регистриран акаунт в нашия сайт, моля влезте в него.</p>
         </hgroup>
-        <form action="{{ route('b2b.login') }}" method="POST" class="form needs-validation" novalidate>
+        <form action="{{ route('b2b.login.post') }}" method="POST" class="form needs-validation" novalidate>
             @csrf
             @include('partials.input', [
                 'name' => 'mail',
