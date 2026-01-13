@@ -47,6 +47,15 @@ class RouteServiceProvider extends ServiceProvider
                 ->namespace($this->namespace)
                 ->group(base_path('routes/api.php'));
 
+            // B2B Domain routes (must come FIRST for domain matching)
+            if (config('b2b.domain')) {
+                Route::domain(config('b2b.domain'))
+                    ->middleware('web')
+                    ->namespace($this->namespace)
+                    ->group(base_path('routes/b2b-web.php'));
+            }
+
+            // Main domain routes
             Route::middleware('web')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/web.php'));

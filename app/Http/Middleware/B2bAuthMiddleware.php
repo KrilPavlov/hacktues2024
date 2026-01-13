@@ -50,6 +50,15 @@ class B2bAuthMiddleware
         }
 
         // Redirect non-B2B users away from B2B routes
+        // On B2B domain, logout and redirect to B2B login with error
+        if ($request->getHost() === config('b2b.domain')) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            return redirect()->route('b2b.login')
+                ->withErrors(['email' => 'Този акаунт няма B2B достъп.']);
+        }
+
         return redirect()->route('home');
     }
 }

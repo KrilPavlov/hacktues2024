@@ -102,7 +102,18 @@ function addPercent($price, $percent)
 
 function isB2b()
 {
+    // Check domain first - if on B2B domain, always return true
+    if (isB2bDomain()) {
+        return true;
+    }
+
+    // Fallback to session/auth check for main domain
     return (Auth::check() && (Auth::user()->isB2b() || Session::get('b2b-login')));
+}
+
+function isB2bDomain()
+{
+    return request()->getHost() === config('b2b.domain');
 }
 
 function convertCurrency($price, $currency = 'EUR')
