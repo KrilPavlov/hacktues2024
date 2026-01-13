@@ -84,7 +84,15 @@ class ContactController extends Controller
         }
 
         // Mail to maxauto
-        Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new ContactNotification($title, $request->email, $request->name, $request->all()));
+        try {
+            Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new ContactNotification($title, $request->email, $request->name, $request->all()));
+        } catch (\Throwable $e) {
+            Log::error('Failed to send contact form email', [
+                'email' => $request->email,
+                'title' => $title,
+                'error' => $e->getMessage(),
+            ]);
+        }
 
         return redirect()->back()->with('success', 'Запитването е успешно изпратено!');
     }

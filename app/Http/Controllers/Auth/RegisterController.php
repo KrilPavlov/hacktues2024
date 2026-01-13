@@ -10,6 +10,7 @@ use App\Notifications\WelcomeNotification;
 use App\Traits\Settings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -73,9 +74,26 @@ class RegisterController extends Controller
         Auth::login($user);
 
         // Mail to maxauto
-        Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewRegistrationNotification($user));
+        try {
+            Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewRegistrationNotification($user));
+        } catch (\Throwable $e) {
+            Log::error('Failed to send registration notification email to admin', [
+                'user_id' => $user->id,
+                'user_email' => $user->email,
+                'error' => $e->getMessage(),
+            ]);
+        }
+
         // Mail to user
-        $user->notify(new WelcomeNotification($request->password));
+        try {
+            $user->notify(new WelcomeNotification($request->password));
+        } catch (\Throwable $e) {
+            Log::error('Failed to send welcome email to user', [
+                'user_id' => $user->id,
+                'user_email' => $user->email,
+                'error' => $e->getMessage(),
+            ]);
+        }
 
         return 'success';
     }

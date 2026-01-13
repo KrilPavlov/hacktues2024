@@ -327,8 +327,26 @@ class CheckoutController extends Controller
         }
 
         // send emails
-        Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewOrderNotification($order, $delivery, $deliveryPrice, true));
-        Notification::route('mail', $order->orderUser->email)->notify(new NewOrderNotification($order, $delivery, $deliveryPrice, false));
+        try {
+            Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewOrderNotification($order, $delivery, $deliveryPrice, true));
+        } catch (\Throwable $e) {
+            Log::error('Failed to send order notification email to admin', [
+                'order_id' => $order->id,
+                'order_number' => $order->number,
+                'error' => $e->getMessage(),
+            ]);
+        }
+
+        try {
+            Notification::route('mail', $order->orderUser->email)->notify(new NewOrderNotification($order, $delivery, $deliveryPrice, false));
+        } catch (\Throwable $e) {
+            Log::error('Failed to send order notification email to customer', [
+                'order_id' => $order->id,
+                'order_number' => $order->number,
+                'customer_email' => $order->orderUser->email,
+                'error' => $e->getMessage(),
+            ]);
+        }
 
         // clear cart
         Cart::destroy();
