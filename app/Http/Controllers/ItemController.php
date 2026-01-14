@@ -1005,8 +1005,7 @@ class ItemController extends Controller
         $recaptcha = new \App\Libraries\Recaptcha;
         $response = $recaptcha->verify($request->recaptcha);
         if (!$response->success) {
-            Log::debug('Recaptcha error');
-            Log::debug($response);
+            Log::debug('Recaptcha error', ['response' => json_encode($response)]);
             return redirect()->back()->with('error', 'Възникна грешка');
         }
 
