@@ -655,7 +655,7 @@ class Order extends Model
             if (is_array($tracking) && isset($tracking['parcels'])) {
                 $tracking = $tracking['parcels']; //[0]['operations'];
             }
-            if ($tracking && !isset($tracking[0]['error'])) {
+            if (is_array($tracking) && isset($tracking[0]) && !isset($tracking[0]['error']) && isset($tracking[0]['operations'])) {
                 $tracking = collect($tracking[0]['operations'])->map(function ($track) {
                     $time = new DateTime($track['dateTime']);
                     $time = $time->format('d.m.Y H:i');
@@ -665,14 +665,16 @@ class Order extends Model
                         'description' => $track['description']
                     ];
                 });
+            } elseif (is_array($tracking) && isset($tracking[0]['error']['message'])) {
+                $tracking = ['error' => $tracking[0]['error']['message']];
             } else {
-                $tracking['error'] = $tracking[0]['error']['message'];
+                $tracking = ['error' => 'Няма налична информация за проследяване'];
             }
         } else if ($courier == 'econt') {
             $econt = new Econt;
             $tracking = $econt->getTracking($this->tracking);
             $tracking = isset($tracking['shipmentStatuses']) ? $tracking['shipmentStatuses'][0] : null;
-            if (isset($tracking) && $tracking['status']) {
+            if (isset($tracking) && is_array($tracking) && isset($tracking['status'])) {
                 $tracking = collect($tracking['status']['trackingEvents'])->map(function ($track) {
                     $timeInSeconds = $track['time'] / 1000;
                     $dateTime = (new DateTime())->setTimestamp($timeInSeconds);
@@ -683,8 +685,10 @@ class Order extends Model
                         'description' => ($track['destinationType'] == 'client') ? 'Доставена' : $track['destinationDetails']
                     ];
                 });
-            } elseif (isset($tracking['error'])) {
-                $tracking['error'] = $tracking['error']['message'];
+            } elseif (isset($tracking) && is_array($tracking) && isset($tracking['error']['message'])) {
+                $tracking = ['error' => $tracking['error']['message']];
+            } else {
+                $tracking = ['error' => 'Няма налична информация за проследяване'];
             }
         }
         return $tracking ?? [];
@@ -698,15 +702,24 @@ class Order extends Model
         if ($courier) {
             if ($courier == 'speedy') {
                 $speedy = new SpeedyRest;
-                $tracking = $speedy->getTracking($this->tracking)['parcels']; //[0]['operations'];
-                if ($tracking && isset($tracking[0]['operations'][1]['operationCode']) && end($tracking[0]['operations'])['operationCode'] == -14) {
-                    $delivered = true;
+                $trackingResponse = $speedy->getTracking($this->tracking);
+                if (is_array($trackingResponse) && isset($trackingResponse['parcels'])) {
+                    $tracking = $trackingResponse['parcels'];
+                    if (is_array($tracking) && isset($tracking[0]['operations']) && is_array($tracking[0]['operations'])) {
+                        $operations = $tracking[0]['operations'];
+                        if (isset($operations[1]['operationCode']) && !empty($operations) && end($operations)['operationCode'] == -14) {
+                            $delivered = true;
+                        }
+                    }
                 }
             } else if ($courier == 'econt') {
                 $econt = new Econt;
-                $tracking = $econt->getTracking($this->tracking)['shipmentStatuses'][0];
-                if ($tracking['status'] && $tracking['status']['deliveryTime']) {
-                    $delivered = true;
+                $trackingResponse = $econt->getTracking($this->tracking);
+                if (is_array($trackingResponse) && isset($trackingResponse['shipmentStatuses'][0])) {
+                    $tracking = $trackingResponse['shipmentStatuses'][0];
+                    if (is_array($tracking) && isset($tracking['status']['deliveryTime'])) {
+                        $delivered = true;
+                    }
                 }
             }
         }
