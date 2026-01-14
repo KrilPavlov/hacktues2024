@@ -34,7 +34,7 @@ class SpeedyRest
             ]);
         }, 'SpeedyRest', 'streets');
 
-        return $response->json()['streets'] ?? [];
+        return $response ? ($response->json()['streets'] ?? []) : [];
     }
     public function cities($query, $region = null)
     {
@@ -48,7 +48,7 @@ class SpeedyRest
             ]);
         }, 'SpeedyRest', 'cities');
         
-        return $response->json()['sites'] ?? [];
+        return $response ? ($response->json()['sites'] ?? []) : [];
     }
 
     public function createShipment(array $recipient, array $service, array $content, array $payment, $comment)
@@ -65,7 +65,7 @@ class SpeedyRest
             ]);
         }, 'SpeedyRest', 'createShipment');
 
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 
     public function getOffices($search = '', $city, $city_id)
@@ -82,7 +82,7 @@ class SpeedyRest
             ]);
         }, 'SpeedyRest', 'getOffices');
         
-        return $response->json()['offices'] ?? [];
+        return $response ? ($response->json()['offices'] ?? []) : [];
     }
 
     public function calculateDelivery($deliveryMethod, $officeId, $siteId, $postCode, $amount, $weight, $declared_value, $packages_count = 1, $free_delivery)
@@ -137,7 +137,7 @@ class SpeedyRest
             return Http::post($this->base_url . '/calculate', $data);
         }, 'SpeedyRest', 'calculateDelivery');
         
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 
     public function printRequest($parcelId)
@@ -162,7 +162,7 @@ class SpeedyRest
             return Http::post($this->base_url . '/print', $printRequest);
         }, 'SpeedyRest', 'printRequest');
         
-        return $response->body();
+        return $response ? $response->body() : null;
     }
 
     public function destroy($parcelId)
@@ -178,7 +178,7 @@ class SpeedyRest
             return Http::post($this->base_url . '/shipment/cancel', $destroyRequest);
         }, 'SpeedyRest', 'destroy');
         
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 
     public function getTracking($tracking_number)
@@ -194,6 +194,6 @@ class SpeedyRest
             ]);
         }, 'SpeedyRest', 'getTracking');
         
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 }

@@ -88,15 +88,14 @@ trait HttpRetryTrait
                     continue;
                 }
                 
-                // After all retries failed, throw a user-friendly exception
-                throw new \Exception(
-                    "{$serviceName} API е временно недостъпен. " . 
-                    ($isTimeoutError 
-                        ? "Времето за изчакване изтече. Моля опитайте отново по-късно." 
-                        : "Възникна проблем с връзката. Моля опитайте отново по-късно."),
-                    0,
-                    $e
-                );
+                // After all retries failed, return null (let calling code handle it)
+                Log::error("{$serviceName} API Connection Failed After All Retries", [
+                    'endpoint' => $endpoint,
+                    'message' => $errorMessage,
+                    'is_timeout' => $isTimeoutError
+                ]);
+                
+                return null;
                 
             } catch (RequestException $e) {
                 $attempt++;
@@ -119,8 +118,8 @@ trait HttpRetryTrait
                     continue;
                 }
                 
-                // For non-timeout request errors, don't retry
-                throw $e;
+                // For non-timeout request errors, return null
+                return null;
                 
             } catch (\Exception $e) {
                 $attempt++;
@@ -144,7 +143,7 @@ trait HttpRetryTrait
                     continue;
                 }
                 
-                throw $e;
+                return null;
             }
         }
         
@@ -154,7 +153,7 @@ trait HttpRetryTrait
             'max_retries' => $maxRetries
         ]);
         
-        throw new \Exception("{$serviceName} API временно недостъпен след {$maxRetries} опита. Моля опитайте отново по-късно.");
+        return null;
     }
     
     /**

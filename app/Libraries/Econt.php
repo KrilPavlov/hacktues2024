@@ -32,7 +32,7 @@ class Econt
             return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getCountries.json');
         }, 'Econt', 'getCountries');
         
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 
     public function getCities()
@@ -45,7 +45,7 @@ class Econt
             return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getCities.json', $data);
         }, 'Econt', 'getCities');
         
-        return $response->json()['cities'];
+        return $response ? ($response->json()['cities'] ?? []) : [];
     }
 
     public function getOffice($id, $cityId = null)
@@ -59,7 +59,7 @@ class Econt
             return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
         }, 'Econt', 'getOffice');
         
-        $offices = $response->json()['offices'] ?? [];
+        $offices = $response ? ($response->json()['offices'] ?? []) : [];
         
         // array_values is used to reset the keys of the array
         return array_values(Arr::where($offices, function ($value, $key) use ($id) {
@@ -78,7 +78,7 @@ class Econt
             return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getOffices.json', $data);
         }, 'Econt', 'getOffices');
         
-        return $response->json()['offices'] ?? [];
+        return $response ? ($response->json()['offices'] ?? []) : [];
     }
 
     public function getStreets($cityId)
@@ -91,7 +91,7 @@ class Econt
             return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Nomenclatures/NomenclaturesService.getStreets.json', $data);
         }, 'Econt', 'getStreets');
 
-        return $response->json()['streets'] ?? [];
+        return $response ? ($response->json()['streets'] ?? []) : [];
     }
 
     public function claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $weight, $amount, $sender_office, $free_delivery = false)
@@ -152,7 +152,7 @@ class Econt
             return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.deleteLabels.json', $data);
         }, 'Econt', 'destroy');
         
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 
     public function claculateDeliveryOffice($officeCode, $weight, $amount, $sender_office, $free_delivery = false)
@@ -196,7 +196,7 @@ class Econt
             return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
         }, 'Econt', 'claculateDeliveryOffice');
 
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 
     public function createLabel($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $city, $postCode, $street, $weight, $amount, $description, $address_note, $declared, $sender_office, $delivery_payer, $contact_name, $packages_count = 1, $mode = "create")
@@ -281,7 +281,7 @@ class Econt
             return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
         }, 'Econt', 'createLabel');
         
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 
     public function createLabelToOffice($senderName, $senderPhone, $senderAgent, $juridicalEntity, $clientName, $clientPhone, $office, $weight, $amount, $description, $declared, $delivery_payer, $sender_office, $contact_name, $packages_count = 1, $mode = 'create')
@@ -350,7 +350,7 @@ class Econt
             return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/LabelService.createLabel.json', $data);
         }, 'Econt', 'createLabelToOffice');
 
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 
     public function getTracking($tracking_number)
@@ -361,6 +361,6 @@ class Econt
             return Http::withBasicAuth($this->user, $this->password)->post($this->url . 'Shipments/ShipmentService.getShipmentStatuses.json', $data);
         }, 'Econt', 'getTracking');
         
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 }

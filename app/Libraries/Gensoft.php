@@ -37,7 +37,7 @@ class Gensoft
                 ])->post($url);
         }, 'Gensoft', '/Articles');
 
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 
     // $lastSyncDT in format - 2020-10-18T22:00:00.000
@@ -57,7 +57,7 @@ class Gensoft
                 ])->get($url);
         }, 'Gensoft', '/Articles');
 
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 
     public function getProductsByCodes(array $codes)
@@ -72,7 +72,7 @@ class Gensoft
                 ])->post($url, $codes);
         }, 'Gensoft', '/Articles');
 
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 
     public function sendOrder(Order $order)
@@ -133,6 +133,6 @@ class Gensoft
                 ])->post($url, $data);
         }, 'Gensoft', '/Order');
 
-        return $response->json();
+        return $response ? $response->json() : null;
     }
 }
