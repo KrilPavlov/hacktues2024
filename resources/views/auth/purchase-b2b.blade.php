@@ -166,7 +166,7 @@
                 @foreach($order->itemsRelation as $item)
                     <tr>
                     <td align="left" valign="middle" class="trci1">
-                        @if($item->itemRelation)
+                        @if($item->itemRelation && !empty($item->itemRelation->url))
                             <a href="{{ route('items.show', $item->itemRelation->url) }}">
                                 <img class="mr-5" width="80px" height="80px" alt="Вашите поръчки" title="Вашите  поръчки - MaxAuto24.com" class="lazy" src="{{ asset('Images/Items/Small/'.$item->itemRelation->getImage()) }}">
                             <div>
