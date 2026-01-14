@@ -412,9 +412,12 @@
                                     <div class="card-body pt-0">{{$order->getOrderDeliveryDetails()}}
 
                                         @if($order->tracking)
-                                        @if(isset($order->getTracking()['error']))
-                                        <h3 class="pt-5">{{$order->getTracking()['error']}}</h3>
-                                        @else
+                                        @php
+                                            $tracking = $order->getTracking();
+                                        @endphp
+                                        @if(is_array($tracking) && isset($tracking['error']))
+                                        <h3 class="pt-5">{{$tracking['error']}}</h3>
+                                        @elseif(is_array($tracking) && count($tracking) > 0)
                                         <div class="table-responsive pt-5">
                                             <table class="table">
                                                 <thead>
@@ -425,17 +428,19 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    @foreach($order->getTracking() as $track)
+                                                    @foreach($tracking as $track)
                                                     <tr>
-                                                        <td>{{$track['time']}}</td>
-                                                        <td>{{$track['location']}}</td>
-                                                        <td>{{$track['description']}}</td>
+                                                        <td>{{$track['time'] ?? ''}}</td>
+                                                        <td>{{$track['location'] ?? ''}}</td>
+                                                        <td>{{$track['description'] ?? ''}}</td>
 
                                                     </tr>
                                                     @endforeach
                                                 </tbody>
                                             </table>
                                         </div>
+                                        @else
+                                        <h3 class="pt-5">Няма налична информация за проследяване</h3>
                                         @endif
                                         @endif
                                         <!--end::Card body-->
