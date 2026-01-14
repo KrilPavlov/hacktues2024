@@ -16,7 +16,12 @@
             <br /> Метод на плащане: <strong style="color:#000000; text-decoration:none; font-weight:normal;">{{$order->getPaymentMethodName()}}</strong>
 
 
-            <br />Статус на поръчката: <strong style="color:{{ $order->statusRelation->color }}; text-decoration:none; font-weight:normal;">{{ $order->statusRelation->name }}</strong>
+            <br />Статус на поръчката: 
+			@if($order->statusRelation)
+				<strong style="color:{{ $order->statusRelation->color }}; text-decoration:none; font-weight:normal;">{{ $order->statusRelation->name }}</strong>
+			@else
+				<strong style="text-decoration:none; font-weight:normal;">Неизвестен</strong>
+			@endif
         </td>
         <td width="50%" align="left" valign="top" bgcolor="#ffffff" style="background-color:#ffffff; font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#666666; text-decoration:none; text-align:left; vertical-align:top; line-height:16px; padding:30px 0px 0px 15px; margin:0px;">
             <h4 style="font-size:18px; color:#000000; text-decoration:none; font-weight:normal;">Данни за връзка</h4>

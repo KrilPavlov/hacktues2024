@@ -50,7 +50,13 @@
 						<td align="center" valign="middle" class="trc2">{{ strftime("%d/%m/%y %H:%M", $order->date) }}</td>
 						<td align="left" valign="middle" class="trc3"><strong>{!! $order->getClientNameHtml() !!}</strong></td>
 						<td align="center" valign="middle" class="trc4">{{ dualPriceFormat($order->amount) }}</td>
-						<td align="center" valign="middle" class="trc5"><span style="color:{{ $order->statusRelation->color }}">{{ $order->statusRelation->name }}</span></td>
+						<td align="center" valign="middle" class="trc5">
+						@if($order->statusRelation)
+							<span style="color:{{ $order->statusRelation->color }}">{{ $order->statusRelation->name }}</span>
+						@else
+							<span>Неизвестен</span>
+						@endif
+					</td>
 						<td align="center" valign="middle" class="trc6">
 							<a href="{{ route('profile.orders.show', $order->number) }}">
 							<svg class="mr-3" xmlns="http://www.w3.org/2000/svg" width="13.604" height="14.09" viewBox="0 0 13.604 14.09">

@@ -47,7 +47,13 @@
 	<section class="page purchase">
 		<span class="count">
 			<strong>Дата: </strong>{{ convert(strftime("%d %B %Y" . ' в ' . "%H:%M", $order->date)) }}<br>
-			<strong>Статус: </strong><span style="color:{{ $order->statusRelation->color }};">{{ $order->statusRelation->name }}</span><hr>
+			<strong>Статус: </strong>
+			@if($order->statusRelation)
+				<span style="color:{{ $order->statusRelation->color }};">{{ $order->statusRelation->name }}</span>
+			@else
+				<span>Неизвестен</span>
+			@endif
+			<hr>
 			<article>
                 @if($order->billing)
 				<div class="h4">Данни за фактуриране</div>
