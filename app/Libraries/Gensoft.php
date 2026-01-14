@@ -31,7 +31,6 @@ class Gensoft
 
         $response = $this->makeHttpRequestWithRetry(function() use ($url) {
             return Http::timeout(30)
-                ->connectTimeout(10)
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                     'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
@@ -52,7 +51,6 @@ class Gensoft
 
         $response = $this->makeHttpRequestWithRetry(function() use ($url) {
             return Http::timeout(30)
-                ->connectTimeout(10)
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                     'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
@@ -68,7 +66,6 @@ class Gensoft
 
         $response = $this->makeHttpRequestWithRetry(function() use ($url, $codes) {
             return Http::timeout(30)
-                ->connectTimeout(10)
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                     'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
@@ -130,7 +127,6 @@ class Gensoft
 
         $response = $this->makeHttpRequestWithRetry(function() use ($url, $data) {
             return Http::timeout(30)
-                ->connectTimeout(10)
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                     'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
