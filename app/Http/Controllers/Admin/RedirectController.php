@@ -19,8 +19,8 @@ class RedirectController extends Controller
     public function getDatatable(Request $request)
     {
         $redirects = Redirect::when($request->filled('name'), function ($query) use ($request) {
-            $query->where('old', 'like', '%' . $request->input('name') . '%')
-                ->orWhere('new', 'like', '%' . $request->input('name') . '%');
+            $query->whereRaw('`old` COLLATE utf8mb4_unicode_ci LIKE ?', ['%' . $request->input('name') . '%'])
+                ->orWhereRaw('`new` COLLATE utf8mb4_unicode_ci LIKE ?', ['%' . $request->input('name') . '%']);
         })->orderByDesc('id');
 
         return DataTables::of($redirects)
