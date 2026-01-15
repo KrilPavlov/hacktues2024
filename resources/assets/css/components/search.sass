@@ -1,0 +1,207 @@
+.search-container
+    position: relative
+    .search-btn
+        position: absolute
+        height: 100%
+        width: 4rem
+        display: flex
+        justify-content: center
+        align-items: center
+        z-index: 1
+        top: 0
+        right: 0
+        border: none
+        background: none
+        svg
+            width: 2rem
+            height: 2rem
+            transition: transform 0.2s ease
+            path
+                fill: $primary--b2b
+        &:hover 
+            svg 
+                transform: scale(1.1)
+    .search-inputfield
+        width: 68rem
+        height: 5rem !important
+        border: 1px solid $secondary
+        margin-bottom: 0 !important
+        background-color: $white
+        padding-right: 4rem
+        text-overflow: ellipsis
+        font-size: 16px
+        @include media-xl
+            width: 40rem !important
+    &__main
+        max-height: 0
+        transition-property: min-height, opacity
+        transition: 0.3s ease
+        background-color: $white
+        width: 68rem
+        overflow-y: scroll
+        position: absolute
+        z-index: 1
+        opacity: 0
+        border: thin solid $secondary
+        margin-top: 10px
+    &__main.show
+        opacity: 1
+        height: auto
+        min-height: 66rem
+    &__main.show.empty
+        min-height: 43rem
+    &__see-all
+        width: 100%
+        display: flex
+        justify-content: center
+        align-items: center
+        padding-block: 20px
+        border-top: thin solid $secondary
+        &-btn
+            color: $primary--b2b !important
+            text-decoration: underline
+            text-decoration-color: $primary--b2b !important
+            transition: color 0.2s ease
+            &:hover
+                color: $primary !important
+    &__results
+        display: flex
+        flex-direction: column
+        max-height: 330px
+        overflow-y: auto
+        padding-inline: 1.5rem
+        &-item
+            display: flex
+            align-items: center
+            justify-content: space-between
+            // height: 12rem
+            gap: 2rem
+            border-bottom: thin solid $secondary
+            padding-block: 20px
+            &-image-container
+                width: 7rem
+                height: 7rem
+                border: thin solid #707070
+                img
+                    width: 100%
+                    height: 100%
+            &-details
+                width: 55%
+                display: flex
+                flex-direction: column
+                gap: 0.5rem
+                &-title
+                    font-size: 14px !important
+                &-extras-wrapper
+                    display: flex
+                    justify-content: space-between
+                &-extras
+                    display: flex
+                    flex-direction: column
+                    p
+                        color: #939393  !important
+                        font-size: 14px !important
+                    span
+                        font-size: 14px !important
+            .price-container
+                width: 25% !important
+                display: flex
+                justify-content: flex-end
+                span
+                    color: $primary--b2b
+                    font-weight: bold
+                    font-size: 1.6rem !important
+            .primary-btn.outline
+                background-color: $primary--b2b !important
+                padding: 1rem
+                &:hover
+                    background-color: $white !important
+                    svg
+                        path
+                            fill: $primary--b2b
+    &__results--empty,&__loading
+        min-height: 300px
+        display: flex
+        flex-direction: column
+        justify-content: center
+        align-items: center
+        gap: 20px
+        p
+            font-size: $size-4
+            color: #8B8B8B
+        svg
+            width: 55px
+            height: 57px
+            path
+                stroke: #8B8B8B
+                fill: #8B8B8B
+    &__categories
+        padding: 20px
+        display: flex
+        flex-direction: column
+        gap: 10px
+        border-top: thin solid $secondary
+        &-title
+            color: $text-gray
+        &-list
+            display: flex
+            gap: 10px
+            flex-wrap: wrap
+        &-item
+            height: 50px
+            color: $primary--b2b !important
+            border: thin solid $primary--b2b
+            padding: 15px
+            transition: 0.2s ease
+            transition-property: color, background-color
+            &:hover
+                color: $white !important
+                background-color: $primary--b2b
+.search-mobile
+    height: 5rem
+    background-color: $secondary
+    display: flex
+    align-items: center
+    justify-content: center
+    padding: 0 1.5rem
+    .search-inputfield
+        width: 100% !important
+        height: 100% !important
+        &::placeholder
+            font-size: 13px !important
+    .search-container
+        width: 100%
+        height: 4rem
+        &__main
+            margin-top: 55px
+            width: calc(100vw - 3rem)
+            &.show
+                min-height: 80vh
+            &.empty
+                min-height: 50rem
+        &__results
+            padding-inline: 1rem
+            &--empty p
+                text-align: center
+            &-item
+                position: relative
+                flex-wrap: wrap
+                gap: 1rem
+                &-details
+                    width: 75%
+                    &-title
+                        width: 70%
+                    &-extras
+                        p
+                            white-space: nowrap
+                .primary-btn.outline
+                    position: absolute
+                    right: 10px
+                    top: 20px
+                .price-container
+                    width: 100% !important
+                    align-items: center
+                    justify-content: center
+                    margin-top: 10px
+
+    

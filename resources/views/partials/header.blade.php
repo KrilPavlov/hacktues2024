@@ -126,7 +126,11 @@
                     @endif
                 </a>
             </div>
-            <search class="d-none d-xl-block disabled" search="{{ $search }}" currency="{{getCurrency()}}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}"></search>
+            @if (isB2b())
+                <search-b2b class="d-none d-xl-block disabled" search="{{ $search }}" currency="{{getCurrency()}}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}"></search-b2b>
+                @else
+                <search class="d-none d-xl-block disabled" search="{{ $search }}" currency="{{getCurrency()}}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}"></search>
+            @endif
             <div class="basket-login">
                 @if(isB2b())
                   <a class="d-none d-xl-flex header__viber-btn" href="https://invite.viber.com/?g2=AQAlqUtoae%2B8LlBnAxyJisOUPd%2B3C1KEpdVNmI8D7je%2Fg8VlbRqER7qNwtLMo%2BTD" target="_blank"><span><x-icons.viber /></span><span>Paolo във Viber</span></a>
@@ -549,6 +553,11 @@
         </div>
     </nav>
     <div class="search-mobile">
-        <search class="d-flex d-xl-none" search="{{ $search }}" currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}"></search>
+        @if(isB2b())
+            <search-b2b class="d-flex d-xl-none" search="{{ $search }}" currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}">
+            </search-b2b>
+        @else
+            <search class="d-flex d-xl-none" search="{{ $search }}" currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}"></search>
+        @endif
     </div>
 </header>

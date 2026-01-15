@@ -9,6 +9,7 @@ import TBICalculator from "./components/TBICalculator.vue";
 Vue.use(Vuex);
 
 Vue.component("search", require("./components/Search").default);
+Vue.component("search-b2b", require("./components/SearchB2b").default);
 Vue.component("search-by-car", require("./components/SearchByCar").default);
 Vue.component("cart", require("./components/Cart").default);
 Vue.component("cart-item", require("./components/CartItem").default);
