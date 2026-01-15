@@ -21,8 +21,9 @@ class RedirectIfMatched
         $currentPath =  ltrim(urldecode($request->path()));
 
         $redirect = cache()->remember("redirect_{$currentPath}", 300, function () use ($currentPath) {
-            return Redirect::where('old', $currentPath)
-                ->orWhere('old', $currentPath . '/')->first();
+            // Convert the value to utf8 to match the column's character set
+            return Redirect::whereRaw('`old` = CONVERT(? USING utf8)', [$currentPath])
+                ->orWhereRaw('`old` = CONVERT(? USING utf8)', [$currentPath . '/'])->first();
         });
         if ($redirect) {
             if (!in_array($redirect->code, [403, 404])) {
