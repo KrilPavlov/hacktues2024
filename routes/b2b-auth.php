@@ -14,6 +14,6 @@ Route::middleware('guest')->group(function () {
     Route::middleware('guest')->get('/b2b/register', function () {
         return view('auth.b2b.register');
     })->name('b2b.register');
-    Route::post('/b2b/login', [B2bLoginController::class, 'login'])->name('b2b.login');
+    Route::post('/b2b/login', [B2bLoginController::class, 'login'])->name('b2b.login.post');
     Route::post('/b2b/register', [B2bRegisterController::class, 'register'])->name('b2b.register');
 });
