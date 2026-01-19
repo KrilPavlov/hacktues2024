@@ -123,10 +123,19 @@ class CustomerController extends Controller
     public function getDatatable(Request $request)
     {
         $customers = User::where('admin', 0)
+            ->when($request->input('b2b') == '1', function ($query) {
+                return $query->where('wholesale', 1);
+            }, function ($query) {
+                return $query->where(function ($q) {
+                    $q->where('wholesale', 0)->orWhereNull('wholesale');
+                });
+            })
             ->when($request->filled('name'), function ($query) use ($request) {
-                return $query->where('name', 'like', '%' . $request->input('name') . '%')
-                    ->orWhere('email', 'like', '%' . $request->input('name') . '%')
-                    ->orWhere('phone', 'like', '%' . $request->input('name') . '%');
+                return $query->where(function ($q) use ($request) {
+                    $q->where('name', 'like', '%' . $request->input('name') . '%')
+                        ->orWhere('email', 'like', '%' . $request->input('name') . '%')
+                        ->orWhere('phone', 'like', '%' . $request->input('name') . '%');
+                });
             })
             ->withCount('orders');
 
@@ -147,10 +156,32 @@ class CustomerController extends Controller
             ->addColumn('action', function ($customer) {
                 $editRoute = route('admin.customers.edit', $customer);
                 $deleteRoute = route('admin.customers.destroy', $customer);
+                $loginAsRoute = route('admin.customers.login-as', $customer);
                 $rowId = 'customer-' . $customer->id;
-                return view('components.admin.datatables.actions', compact("editRoute", "rowId", "deleteRoute"));
+                return view('admin.customers.partials.datatable-actions', compact('editRoute', 'rowId', 'deleteRoute', 'loginAsRoute'));
             })
             ->rawColumns(['action'])
             ->make(true);
+    }
+
+    /**
+     * Влизане като клиент (B2C или B2B) и пренасочване към съответния сайт.
+     */
+    public function loginAs(User $customer)
+    {
+        if ($customer->admin) {
+            return redirect()->route('admin.customers.index')->with('error', 'Не можете да влезете като администратор.');
+        }
+
+        \Illuminate\Support\Facades\Auth::logout();
+        \Illuminate\Support\Facades\Auth::login($customer);
+
+        if ($customer->isB2b()) {
+            \Illuminate\Support\Facades\Session::put('b2b-login', true);
+            $url = config('b2b.url') ?: ('https://' . config('b2b.domain') . '/');
+            return redirect()->away($url);
+        }
+
+        return redirect()->route('home');
     }
 }

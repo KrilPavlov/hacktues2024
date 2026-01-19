@@ -448,6 +448,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware(['user'])->group(function () {
         Route::resource('admins', AdminUserController::class);
+        Route::get('customers/{customer}/login-as', [CustomerController::class, 'loginAs'])->name('customers.login-as');
         Route::resource('customers', CustomerController::class);
     });
 });

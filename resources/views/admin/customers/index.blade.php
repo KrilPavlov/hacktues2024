@@ -10,10 +10,16 @@
 @section('content')
     <div class="card mb-5 mb-xl-8" style="width: 100%;">
         <div class="card-header border-0 pt-5">
-            <div class="d-flex align-items-center position-relative my-1 me-5">
+            <div class="d-flex align-items-center position-relative my-1 me-5 flex-wrap gap-2">
                 <div class="me-5">
                     <input type="text" class="form-control form-control-solid w-250px" id="search_input"
                         placeholder="Име/телефон/имейл">
+                </div>
+                <div class="me-5">
+                    <select id="b2b_filter" class="form-select form-select-solid w-150px">
+                        <option value="0">B2C клиенти</option>
+                        <option value="1">B2B клиенти</option>
+                    </select>
                 </div>
                 <a href="#" class="btn btn-icon btn-primary me-5" id="search_button">
                     <span class="svg-icon svg-icon-1">
@@ -89,6 +95,9 @@
                 $('#search_input').on('change', function(e) {
                     datatable.draw();
                 });
+                $('#b2b_filter').on('change', function() {
+                    datatable.draw();
+                });
 
                 function initDatatable() {
                     return $('#customers_users').DataTable({
@@ -106,6 +115,7 @@
                             "type": "POST",
                             "data": function(d) {
                                 d['name'] = $("#search_input").val();
+                                d['b2b'] = $("#b2b_filter").val();
                             },
                             "beforeSend": function() {
                                 $('#loading_spinner').show();
