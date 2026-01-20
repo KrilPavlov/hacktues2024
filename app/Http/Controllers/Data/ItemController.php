@@ -45,6 +45,7 @@ class ItemController extends Controller
             ];
         })
         ->sortBy('name')
+        ->take(4)
         ->values();
     }
 }
