@@ -13,13 +13,11 @@ export default {
             isLoading: false,
             items: [],
             categories: [],
-            popularCategories: [
-                {name:'Стелки',href:'/motori'},
-                {name:'Автоаларми',href:'/motori'},
-                {name:'Автокозметика',href:'/motori'},
-                {name:'Консумативи',href:'/motori'},
-            ],
+            popularCategories: [],
         };
+    },
+    mounted() {
+        this.fetchPopularCategories();
     },
     watch: {
         query: function (newv, oldv) {
@@ -33,6 +31,16 @@ export default {
         },
     },
     methods: {
+        fetchPopularCategories() {
+            axios
+                .get("/data/categories/popular")
+                .then((res) => {
+                    this.popularCategories = res.data.data;
+                })
+                .catch((err) => {
+                    console.log(err);
+                });
+        },
         handleKeydown(e) {
             if (e.key === "Escape") {
                 this.isFocused = false;

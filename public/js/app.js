@@ -2548,20 +2548,11 @@ __webpack_require__.r(__webpack_exports__);
       isLoading: false,
       items: [],
       categories: [],
-      popularCategories: [{
-        name: 'Стелки',
-        href: '/motori'
-      }, {
-        name: 'Автоаларми',
-        href: '/motori'
-      }, {
-        name: 'Автокозметика',
-        href: '/motori'
-      }, {
-        name: 'Консумативи',
-        href: '/motori'
-      }]
+      popularCategories: []
     };
+  },
+  mounted: function mounted() {
+    this.fetchPopularCategories();
   },
   watch: {
     query: function query(newv, oldv) {
@@ -2575,6 +2566,14 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   methods: {
+    fetchPopularCategories: function fetchPopularCategories() {
+      var _this = this;
+      axios.get("/data/categories/popular").then(function (res) {
+        _this.popularCategories = res.data.data;
+      })["catch"](function (err) {
+        console.log(err);
+      });
+    },
     handleKeydown: function handleKeydown(e) {
       if (e.key === "Escape") {
         this.isFocused = false;
@@ -2590,16 +2589,16 @@ __webpack_require__.r(__webpack_exports__);
       }
     },
     searchItems: _.debounce(function (query) {
-      var _this = this;
+      var _this2 = this;
       var search = encodeURIComponent(this.query);
       search = search.replace(/%20/g, "-_-");
       axios.get("/data/items/" + search).then(function (res) {
-        _this.items = res.data.data.items;
-        _this.categories = res.data.data.categories;
-        _this.isLoading = false;
+        _this2.items = res.data.data.items;
+        _this2.categories = res.data.data.categories;
+        _this2.isLoading = false;
       })["catch"](function (err) {
         console.log(err);
-        _this.isLoading = false;
+        _this2.isLoading = false;
       });
     }, 400),
     sendSearch: function sendSearch() {
@@ -2611,16 +2610,16 @@ __webpack_require__.r(__webpack_exports__);
       window.location.href = "/tarsene/" + search + "/";
     },
     addToCart: function addToCart(route) {
-      var _this2 = this;
+      var _this3 = this;
       axios.post(route, {
         type: [],
         color: []
       }).then(function (res) {
         if (res.data.success) {
-          _this2.$store.commit("products", res.data.products);
-          _this2.$store.commit("total", res.data.total);
-          _this2.$store.commit("original_total", res.data.original_total);
-          _this2.$store.commit("productsCount", res.data.productsCount);
+          _this3.$store.commit("products", res.data.products);
+          _this3.$store.commit("total", res.data.total);
+          _this3.$store.commit("original_total", res.data.original_total);
+          _this3.$store.commit("productsCount", res.data.productsCount);
           sweetalert2__WEBPACK_IMPORTED_MODULE_0___default().fire({
             title: "Добавихте към количката продукт:",
             text: res.data.addedProductName,
@@ -2629,7 +2628,7 @@ __webpack_require__.r(__webpack_exports__);
             confirmButtonText: '<a href="/porachvane" style="color: white !important;">Към количката</a>',
             cancelButtonText: "Пазарувай още"
           });
-          if (_this2.trackFbq) {
+          if (_this3.trackFbq) {
             fbq("track", "AddToCart", {
               content_name: res.data.addedProductName,
               content_category: res.data.addedProductCategory,
@@ -2643,7 +2642,7 @@ __webpack_require__.r(__webpack_exports__);
             window.location.href = redirectUrl;
           }
         } else if (!res.data.success) {
-          _this2.$toastr.Add({
+          _this3.$toastr.Add({
             name: "add_to_cart_faild",
             title: res.data.message,
             msg: "",
@@ -2651,7 +2650,7 @@ __webpack_require__.r(__webpack_exports__);
             type: "error"
           });
         } else {
-          _this2.$toastr.Add({
+          _this3.$toastr.Add({
             name: "add_to_cart_faild",
             title: "Този продукт не може да бъде добавен в количката, защото няма зададено тегло.",
             msg: "",

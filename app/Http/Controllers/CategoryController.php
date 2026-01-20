@@ -111,6 +111,9 @@ class CategoryController extends Controller
             return redirect(TypesHelper::getTypeUrl($category->typeRelation->url, $category->url), 301);
         }
 
+        // Increment visit count for this category
+        $category->incrementVisits();
+
         if (session('find') != $category->id) {
             cleanFilters($category->id);
         }
