@@ -301,12 +301,6 @@ function convertInEurFloat($price)
  */
 function dualPriceFormat($eurPrice)
 {
-    if (!is_numeric($eurPrice)) {
-        return '—';
-    }
-
-    $eurPrice = (float) $eurPrice;
     $bgnPrice = $eurPrice * 1.95583;
-
     return number_format($eurPrice, 2) . ' € / ' . number_format($bgnPrice, 2) . ' лв.';
 }
