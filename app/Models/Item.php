@@ -104,15 +104,19 @@ class Item extends Model
     public function scopeSearch($query, $term = null)
     {
         collect(explode('-_-', $term))->filter()->each(function ($term) use ($query) {
-            $term = '%' . $term . '%';
+            $termWithWildcard = '%' . $term . '%';
+            
+            // Convert Cyrillic to Latin for brand search
+            $latinTerm = '%' . bgToLatin($term) . '%';
 
-            $query->where(function ($query) use ($term) {
-                $query->where('name', 'like', $term)
-                    ->orWhere('text', 'like', $term)
-                    ->orWhere('code', 'like', $term)
-                    ->orWhere('s_code', 'like', $term)
-                    ->orWhereHas('brand', function ($query) use ($term) {
-                        $query->where('name', 'like', $term);
+            $query->where(function ($query) use ($termWithWildcard, $latinTerm) {
+                $query->where('name', 'like', $termWithWildcard)
+                    ->orWhere('text', 'like', $termWithWildcard)
+                    ->orWhere('code', 'like', $termWithWildcard)
+                    ->orWhere('s_code', 'like', $termWithWildcard)
+                    ->orWhereHas('brand', function ($query) use ($termWithWildcard, $latinTerm) {
+                        $query->where('name', 'like', $termWithWildcard)
+                            ->orWhere('name', 'like', $latinTerm);
                     });
             });
         });
