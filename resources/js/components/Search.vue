@@ -194,14 +194,13 @@ export default {
                         <div class="price-container">
                             <span v-html="convertToEur(item.price)"></span>
                         </div>
-                        <a
+                        <button
                             v-if="!item.has_options && item.can_buy"
-                            href="javascript:;"
                             @click="addToCart(item.add_to_cart_route)"
                             class="primary-btn outline"
                         >
                             <cart-svg> </cart-svg>
-                        </a>
+                        </button>
                     </div>
                 </div>
                 <div v-else class="search-container__results--empty">
