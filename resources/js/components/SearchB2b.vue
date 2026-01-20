@@ -12,11 +12,7 @@ export default {
             isFocused: false,
             isLoading: false,
             items: [],
-            categories: [
-                {name:'Стелки',href:'/motori'},
-                {name:'Гумени стелки',href:'/motori'},
-                {name:'Стелки за камиони',href:'/motori'},
-            ],
+            categories: [],
             popularCategories: [
                 {name:'Стелки',href:'/motori'},
                 {name:'Автоаларми',href:'/motori'},
@@ -58,7 +54,8 @@ export default {
             axios
                 .get("/data/items/" + search)
                 .then((res) => {
-                    this.items = res.data.data;
+                    this.items = res.data.data.items;
+                    this.categories = res.data.data.categories;
                     this.isLoading = false
                 })
                 .catch((err) => {
@@ -214,7 +211,7 @@ export default {
                     >Виж всички резултати
                 </a>
             </div>
-            <div v-if="items.length" class="search-container__categories">
+            <div v-if="items.length && categories.length" class="search-container__categories">
                 <p class="search-container__categories-title">Категории</p>
                 <div class="search-container__categories-list">
                     <a class="search-container__categories-item" v-for="(cat,index) in categories" :key="'category-'+index" :href="cat.href">{{cat.name}}</a>

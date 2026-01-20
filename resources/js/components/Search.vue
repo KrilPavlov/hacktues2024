@@ -86,7 +86,7 @@ export default {
             axios
                 .get("/data/items/" + search)
                 .then((res) => {
-                    this.items = res.data.data;
+                    this.items = res.data.data.items;
                 })
                 .catch((err) => {
                     console.log(err);
