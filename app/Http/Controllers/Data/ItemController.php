@@ -13,7 +13,7 @@ class ItemController extends Controller
 {
     public function search($query)
     {
-        $items = Item::published()->search($query)->with('categories', 'media')->limit(50)->get();
+        $items = Item::published()->search($query)->with('categories', 'media')->orderByDesc('view')->limit(50)->get();
 
         $categories = $this->extractUniqueCategories($items);
 
