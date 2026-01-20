@@ -17,7 +17,7 @@
             height: 2rem
             transition: transform 0.2s ease
             path
-                fill: $primary--b2b
+                fill: var(--primary)
         &:hover 
             svg 
                 transform: scale(1.1)
@@ -58,9 +58,9 @@
         padding-block: 20px
         border-top: thin solid $secondary
         &-btn
-            color: $primary--b2b !important
+            color: var(--primary) !important
             text-decoration: underline
-            text-decoration-color: $primary--b2b !important
+            text-decoration-color: var(--primary) !important
             transition: color 0.2s ease
             &:hover
                 color: $primary !important
@@ -108,17 +108,17 @@
                 display: flex
                 justify-content: flex-end
                 span
-                    color: $primary--b2b
+                    color: var(--primary)
                     font-weight: bold
                     font-size: 1.6rem !important
             .primary-btn.outline
-                background-color: $primary--b2b !important
+                background-color: var(--primary) !important
                 padding: 1rem
                 &:hover
                     background-color: $white !important
                     svg
                         path
-                            fill: $primary--b2b
+                            fill: var(--primary)
     &__results--empty,&__loading
         min-height: 300px
         display: flex
@@ -149,14 +149,14 @@
             flex-wrap: wrap
         &-item
             height: 50px
-            color: $primary--b2b !important
-            border: thin solid $primary--b2b
+            color: var(--primary) !important
+            border: thin solid var(--primary)
             padding: 15px
             transition: 0.2s ease
             transition-property: color, background-color
             &:hover
                 color: $white !important
-                background-color: $primary--b2b
+                background-color: var(--primary)
 .search-mobile
     height: 5rem
     background-color: $secondary
