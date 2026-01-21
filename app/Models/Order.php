@@ -648,7 +648,7 @@ class Order extends Model
     public function getTracking()
     {
         $courier = $this->getCourierName();
-        $tracking = null;
+        $tracking = [];
         if ($courier == 'speedy') {
             $speedy = new SpeedyRest;
             $tracking = $speedy->getTracking($this->tracking);
@@ -690,8 +690,9 @@ class Order extends Model
             } else {
                 $tracking = ['error' => 'Няма налична информация за проследяване'];
             }
+
         }
-        return $tracking ?? [];
+        return $tracking;
     }
 
     // It use Speedy and Econt delivery status to tell if the product was delivered

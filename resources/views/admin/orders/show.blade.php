@@ -417,7 +417,7 @@
                                         @endphp
                                         @if(is_array($tracking) && isset($tracking['error']))
                                         <h3 class="pt-5">{{$tracking['error']}}</h3>
-                                        @elseif(is_array($tracking) && count($tracking) > 0)
+                                        @elseif(count($tracking) > 0)
                                         <div class="table-responsive pt-5">
                                             <table class="table">
                                                 <thead>
