@@ -146,7 +146,7 @@ Route::get('/savmestimost/{brand}/{brand_model}/{brand_model_year}/stranitsa/{pa
 Route::group(['prefix' => 'polezno'], function () {
     Route::view('/', 'infoPages.info')->name('info');
     Route::view('/plashtaniya', 'infoPages.payments')->name('payments');
-    Route::get('/dostavki', [PageController::class, 'delivery'])->name('delivery');
+    // Route::get('/dostavki', [PageController::class, 'delivery'])->name('delivery');
     Route::view('/otkaz', 'infoPages.return')->name('return');
     Route::view('/garantsii', 'infoPages.guarantee')->name('guarantee');
     Route::get('/vaprosi', [FaqController::class, 'index'])->name('faq');
