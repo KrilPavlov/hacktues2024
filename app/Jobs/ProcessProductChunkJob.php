@@ -122,7 +122,7 @@ class ProcessProductChunkJob implements ShouldQueue
         }
 
         $item = new Item;
-        $item->price = $data->price;
+        $item->price = $this->normalizePrice($data->price);
         $item->code = $data->linsonmoto_id;
         $item->manufacturer = $brand?->id;
         $item->label = 'a:3:{s:10:"background";s:7:"#000000";s:5:"color";s:7:"#000000";s:4:"text";N;}';
@@ -143,6 +143,30 @@ class ProcessProductChunkJob implements ShouldQueue
         $item->categories()->attach($linsonmoto_category->category_id);
 
         return $item;
+    }
+
+    /**
+     * Normalize price for items.price (DECIMAL). Handles null, empty, non-numeric,
+     * comma decimal separator, and negative to avoid "Data truncated" errors.
+     */
+    private function normalizePrice(mixed $value): float
+    {
+        if ($value === null || $value === '') {
+            return 0.0;
+        }
+        $s = trim((string) $value);
+        if ($s === '' || $s === '-') {
+            return 0.0;
+        }
+        $s = str_replace(',', '.', $s);
+        if (!is_numeric($s)) {
+            return 0.0;
+        }
+        $num = (float) $s;
+        if ($num < 0 || !is_finite($num)) {
+            return 0.0;
+        }
+        return round($num, 2);
     }
 
     private function setImages($item, $data)

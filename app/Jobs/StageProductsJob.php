@@ -70,7 +70,7 @@ class StageProductsJob implements ShouldQueue
                 'linsonmoto_id' => (string) $item->vendor_ext_id,
                 'name'          => (string) $item->name,
                 'category'      => (string) $item->category,
-                'price'         => (float)  $item->sale_price_eu, // Use EUR price instead of BGN
+                'price'         => $this->normalizePrice((string) $item->sale_price_eu),
                 'in_stock'      => $item->stock != "Out of stock",
                 'brand'         => (string) $item->brand,
                 'options'       => (string) $item->options,
@@ -105,6 +105,30 @@ class StageProductsJob implements ShouldQueue
                 );
             }
         }
+    }
+
+    /**
+     * Normalize price for DECIMAL columns. Handles null, empty, non-numeric,
+     * comma decimal separator, and negative to avoid "Data truncated" errors.
+     */
+    private function normalizePrice(mixed $value): float
+    {
+        if ($value === null || $value === '') {
+            return 0.0;
+        }
+        $s = trim((string) $value);
+        if ($s === '' || $s === '-') {
+            return 0.0;
+        }
+        $s = str_replace(',', '.', $s);
+        if (!is_numeric($s)) {
+            return 0.0;
+        }
+        $num = (float) $s;
+        if ($num < 0 || !is_finite($num)) {
+            return 0.0;
+        }
+        return round($num, 2);
     }
 
     public function isOk($item)
