@@ -66,10 +66,13 @@ class ProcessProductChunkJob implements ShouldQueue
             }
 
             // 2) Item (create/update по linsonmoto_id)
-            $item = Item::where('linsonmoto_id', $p->linsonmoto_id)->first();
+            // withoutGlobalScopes: в началото на импорта всички linsonmoto артикули са published=false,
+            // а ItemStatusScope изисква published=1 – иначе не намираме съществуващия артикул и създаваме дубликат
+            $item = Item::withoutGlobalScopes()->where('linsonmoto_id', $p->linsonmoto_id)->first();
             if ($item) {
-                // При обновяване обновяваме само quantity и synced_at
+                // При обновяване обновяваме само quantity, synced_at и published (възстановяваме след началния reset)
                 $item->synced_at = now();
+                $item->published = true;
                 
                 // 3) Вариации/опции - обновява quantity според опциите
                 if ($p->options) {

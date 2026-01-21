@@ -52,7 +52,8 @@ class LinsonmotoImport extends Command
         $message = now() . ' - Start linsonmoto sync!';
         Log::info($message);
 
-        Item::whereNotNull('linsonmoto_id')->update(['quantity' => 0, 'published' => false]);
+        // withoutGlobalScopes: иначе не достигаме до артикули с published=0 от предишен импорт
+        Item::withoutGlobalScopes()->whereNotNull('linsonmoto_id')->update(['quantity' => 0, 'published' => false]);
 
         $chunk = (int) $this->option('chunk') ?: 300;
 
