@@ -63,7 +63,7 @@
         <div class="menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
             <div class="title">Полезно</div>
             <a href="{{ route('payments') }}" class="{{Route::is('payments') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Методи на плащане</span></a>
-            {{-- <a href="{{ route('delivery') }}" class="{{Route::is('delivery') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Доставки и срокове</span></a> --}}
+            <a href="{{ route('delivery') }}" class="{{Route::is('delivery') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Доставки и срокове</span></a>
             <a href="{{ route('guarantee') }}" class="{{Route::is('guarantee') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Гаранции и качество</span></a>
             <a href="{{ route('return') }}" class="{{Route::is('return') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Право на отказ</span></a>
             <a href="{{ route('replacement') }}" class="{{Route::is('replacement') ? 'active' : ''}}" itemprop="url"><span itemprop="name">Замяна и връщане</span></a>

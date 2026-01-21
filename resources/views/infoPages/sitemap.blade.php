@@ -55,7 +55,7 @@
                     </a>
                     <ul class="tree">
                         <li><a href="{{ route('payments') }}" itemprop="url"><span itemprop="name">Методи на плащане</span></a></li>
-                        {{-- <li><a href="{{ route('delivery') }}" itemprop="url"><span itemprop="name">Доставки и срокове</span></a></li> --}}
+                        <li><a href="{{ route('delivery') }}" itemprop="url"><span itemprop="name">Доставки и срокове</span></a></li>
                         <li><a href="{{ route('guarantee') }}" itemprop="url"><span itemprop="name">Гаранции и качество</span></a></li>
                         <li><a href="{{ route('return') }}" itemprop="url"><span itemprop="name">Право на отказ</span></a></li>
                         <li><a href="{{ route('replacement') }}" itemprop="url"><span itemprop="name">Замяна и връщане</span></a></li>
