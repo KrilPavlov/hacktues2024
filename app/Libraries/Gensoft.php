@@ -27,15 +27,12 @@ class Gensoft
 
     public function getAllProducts()
     {
-        $url = $this->base_url.'/Articles';
+        $url = $this->base_url . '/Articles';
 
-        $response = $this->makeHttpRequestWithRetry(function() use ($url) {
-            return Http::timeout(30)
-                ->withHeaders([
-                    'Content-Type' => 'application/json',
-                    'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
-                ])->post($url);
-        }, 'Gensoft', '/Articles');
+        $response = Http::withHeaders([
+            'Content-Type' => 'application/json',
+            'ApiAuthentication' => '{ "database": "' . $this->db . '", "username": "' . $this->user . '", "password": "' . $this->password . '" }'
+        ])->post($url);
 
         return $response ? $response->json() : null;
     }
@@ -43,41 +40,35 @@ class Gensoft
     // $lastSyncDT in format - 2020-10-18T22:00:00.000
     public function getProducts($lastSyncDT)
     {
-        $url = $this->base_url.'/Articles';
+        $url = $this->base_url . '/Articles';
 
         if ($lastSyncDT) {
-            $url .= '?lastSyncDT='.$lastSyncDT;
+            $url .= '?lastSyncDT=' . $lastSyncDT;
         }
 
-        $response = $this->makeHttpRequestWithRetry(function() use ($url) {
-            return Http::timeout(30)
-                ->withHeaders([
-                    'Content-Type' => 'application/json',
-                    'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
-                ])->get($url);
-        }, 'Gensoft', '/Articles');
+        $response = Http::withHeaders([
+            'Content-Type' => 'application/json',
+            'ApiAuthentication' => '{ "database": "' . $this->db . '", "username": "' . $this->user . '", "password": "' . $this->password . '" }'
+        ])->get($url);
 
         return $response ? $response->json() : null;
     }
 
     public function getProductsByCodes(array $codes)
     {
-        $url = $this->base_url.'/Articles';
+        $url = $this->base_url . '/Articles';
 
-        $response = $this->makeHttpRequestWithRetry(function() use ($url, $codes) {
-            return Http::timeout(30)
-                ->withHeaders([
-                    'Content-Type' => 'application/json',
-                    'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
-                ])->post($url, $codes);
-        }, 'Gensoft', '/Articles');
+        $response = Http::withHeaders([
+            'Content-Type' => 'application/json',
+            'ApiAuthentication' => '{ "database": "' . $this->db . '", "username": "' . $this->user . '", "password": "' . $this->password . '" }'
+        ])->post($url, $codes);
 
         return $response ? $response->json() : null;
     }
 
     public function sendOrder(Order $order)
     {
-        $url = $this->base_url.'/Order';
+        $url = $this->base_url . '/Order';
 
         if ($order->getInvData()) {
             $company = $order->getCompany();
@@ -123,13 +114,13 @@ class Gensoft
             'OrderItems' => $order->getItemsForGensoft()
         ];
 
-        Log::channel('gensoft')->debug('Order data: '.print_r($data, true));
+        Log::channel('gensoft')->debug('Order data: ' . print_r($data, true));
 
-        $response = $this->makeHttpRequestWithRetry(function() use ($url, $data) {
+        $response = $this->makeHttpRequestWithRetry(function () use ($url, $data) {
             return Http::timeout(30)
                 ->withHeaders([
                     'Content-Type' => 'application/json',
-                    'ApiAuthentication' => '{ "database": "'.$this->db.'", "username": "'.$this->user.'", "password": "'.$this->password.'" }'
+                    'ApiAuthentication' => '{ "database": "' . $this->db . '", "username": "' . $this->user . '", "password": "' . $this->password . '" }'
                 ])->post($url, $data);
         }, 'Gensoft', '/Order');
 

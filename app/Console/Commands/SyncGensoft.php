@@ -53,7 +53,6 @@ class SyncGensoft extends Command
         }
 
         $gensoft = new Gensoft;
-
         if ($all) {
             $products = $gensoft->getAllProducts();
         } elseif (!empty($productIds)) {
@@ -65,7 +64,6 @@ class SyncGensoft extends Command
 
             $products = $gensoft->getProducts($lastSyncDT);
         }
-
         $changesCollected = [];
         $totalProducts = 0;
         $updatedProducts = 0;
