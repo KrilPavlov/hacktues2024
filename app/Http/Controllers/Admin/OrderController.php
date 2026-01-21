@@ -922,7 +922,7 @@ class OrderController extends Controller
         $gensoft = new Gensoft;
         $response = $gensoft->sendOrder($order);
 
-        if (array_key_exists('OrderID', $response)) {
+        if (is_array($response) && array_key_exists('OrderID', $response)) {
             $order->gensoft = $response['OrderID'];
             $order->status = 4;
             $order->save();
@@ -931,8 +931,10 @@ class OrderController extends Controller
         }
 
         $message = 'Няма съобщение';
-        if (array_key_exists('Message', $response)) {
+        if (is_array($response) && array_key_exists('Message', $response)) {
             $message = $response['Message'];
+        } elseif ($response === null || !is_array($response)) {
+            $message = 'Липсва отговор от GENSOFT (грешка при връзка, празен или невалиден отговор)';
         }
 
         Log::channel('gensoft')->error('Order: ' . $order->number . ' - ' . $message);
