@@ -46,7 +46,18 @@ class ProductController extends Controller
     }
     public function getDatatable(Request $request)
     {
+        // Ограничаване на паметта: при "All" (-1) или > 500 принудително макс. 500 реда
+        $length = (int) $request->input('length', 10);
+        if ($length === -1 || $length > 500) {
+            $request->merge(['length' => 500]);
+        }
+
         $items = Item::withoutGlobalScopes()
+            ->select([
+                'id', 'name', 'code', 'url', 'promo', 'price', 'quantity',
+                'manufacturer', 'visibility', 'warehouse', 'fdate', 'tdate', 'synced_at',
+            ])
+            ->with('brand')
             ->when(
                 $request->search,
                 fn($query, $search) =>
