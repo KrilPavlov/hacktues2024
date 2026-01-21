@@ -27,7 +27,7 @@ class StoreCheckoutRequest extends FormRequest
             'first_name' => 'required',
             'surname' => 'required',
             'phone' => 'required',
-            'mail' => 'required|email',
+            'mail' => ['required', 'email:rfc,dns'],
             'privacy_policy_accept' => 'required',
             'shipping-method' => 'required',
             'payment' => 'required',

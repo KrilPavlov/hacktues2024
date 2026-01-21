@@ -25,7 +25,7 @@ class RegisterController extends Controller
             'mail' => [
                 'required',
                 'string',
-                'email',
+                'email:rfc,dns',
                 'max:250',
                 Rule::unique('users', 'email')->where(function ($query) {
                     return $query->whereNull('deleted_at');

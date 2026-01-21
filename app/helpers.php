@@ -304,3 +304,4 @@ function dualPriceFormat($eurPrice)
     $bgnPrice = $eurPrice * 1.95583;
     return number_format($eurPrice, 2) . ' € / ' . number_format($bgnPrice, 2) . ' лв.';
 }
+

@@ -851,8 +851,13 @@ class OrderController extends Controller
             if ($request->notify == "true") {
                 try {
                     Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
-                } catch (\Exception $e) {
-                    return response()->json(['success' => false, 'message' => 'Грешка при изпращане на email: ' . $e->getMessage()]);
+                } catch (\Throwable $e) {
+                    Log::error('Failed to send status notification email', [
+                        'order_id' => $order->id,
+                        'order_number' => $order->number,
+                        'customer_email' => $order->orderUser->email ?? null,
+                        'error' => $e->getMessage(),
+                    ]);
                 }
             }
             return response()->json(['success' => true, 'message' => 'Статусът е променен на ' . $order->getHTMLStatus()]);
@@ -950,8 +955,11 @@ class OrderController extends Controller
                 try {
                     Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
                 } catch (\Throwable $e) {
-                    Log::error('Email send failed: ' . $e->getMessage(), [
-                        'email' => $order->orderUser->email,
+                    Log::error('Failed to send status notification email (printOrderDocument)', [
+                        'order_id' => $order->id,
+                        'order_number' => $order->number,
+                        'customer_email' => $order->orderUser->email ?? null,
+                        'error' => $e->getMessage(),
                     ]);
                 }
             }

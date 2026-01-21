@@ -7,7 +7,6 @@ use Illuminate\Validation\Rule;
 
 class RegisterRequest extends FormRequest
 {
-
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -32,7 +31,7 @@ class RegisterRequest extends FormRequest
             'mail' => [
                 'required',
                 'string',
-                'email',
+                'email:rfc,dns',
                 'max:150',
                 Rule::unique('users', 'email')->where(function ($query) {
                     return $query->whereNull('deleted_at');

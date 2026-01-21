@@ -89,8 +89,11 @@ class OrderWaybillController extends Controller
             try {
                 Notification::route('mail', $order->orderUser->email)->notify(new StatusNotification($order, $order->statusRelation->name));
             } catch (\Throwable $e) {
-                Log::error('Email send failed: ' . $e->getMessage(), [
-                    'email' => $order->orderUser->email,
+                Log::error('Failed to send status notification email (waybill)', [
+                    'order_id' => $order->id,
+                    'order_number' => $order->number,
+                    'customer_email' => $order->orderUser->email ?? null,
+                    'error' => $e->getMessage(),
                 ]);
             }
         }

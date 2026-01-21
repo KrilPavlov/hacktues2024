@@ -7,6 +7,7 @@ use App\Models\Discount;
 use App\Notifications\PromocodeNotification;
 use DateTime;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -55,9 +56,12 @@ class DiscountController extends Controller
         if (!blank($request->email)) {
             try {
                 Notification::route('mail', $request->email)->notify(new PromocodeNotification($code));
-            } catch (\Exception $e) {
-
-                return redirect()->back()->with(['error' => 'Грешка при изпращане на имейл известия.']);
+            } catch (\Throwable $e) {
+                Log::error('Failed to send promocode notification email', [
+                    'discount_id' => $code->id,
+                    'email' => $request->email,
+                    'error' => $e->getMessage(),
+                ]);
             }
         }
         return redirect()->route('admin.discounts.index')->with('success', "Кодът беше създаден.");

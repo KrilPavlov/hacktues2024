@@ -9,6 +9,7 @@ use App\Models\OrderFast;
 use App\Notifications\NewFastOrderNotification;
 use App\Traits\Settings;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Debugbar;
 
@@ -63,7 +64,14 @@ class OrderController extends Controller
             $orderFast->save();
 
             // Mail to maxauto
-            Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewFastOrderNotification($request->number, $body));
+            try {
+                Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new NewFastOrderNotification($request->number, $body));
+            } catch (\Throwable $e) {
+                Log::error('Failed to send fast order notification email', [
+                    'order_fast_id' => $orderFast->id,
+                    'error' => $e->getMessage(),
+                ]);
+            }
             return redirect()->back()->with([
                 'success' => 'Вашата поръчка беше изпратена успешно. Ще се свържем с Вас в най-кратък срок.',
                 'fast_order' => $orderFast

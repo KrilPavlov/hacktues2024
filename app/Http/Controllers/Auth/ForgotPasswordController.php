@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Notifications\ResetPasswordNotification;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class ForgotPasswordController extends Controller
@@ -29,7 +30,14 @@ class ForgotPasswordController extends Controller
         $token = Str::random(20);
         $user->password_reset_token = $token;
         $user->save();
-        $user->notify(new ResetPasswordNotification($token));
+        try {
+            $user->notify(new ResetPasswordNotification($token));
+        } catch (\Throwable $e) {
+            Log::error('Failed to send password reset email', [
+                'user_id' => $user->id,
+                'error' => $e->getMessage(),
+            ]);
+        }
 
         if ($request->ajax()) {
             return 'success';

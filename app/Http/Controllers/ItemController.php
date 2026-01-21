@@ -1017,7 +1017,15 @@ class ItemController extends Controller
         $data['emailTo'] = $emailTo;
         $data['item'] = $item;
 
-        Mail::send(new ProductQuestion($data));
+        try {
+            Mail::send(new ProductQuestion($data));
+        } catch (\Throwable $e) {
+            Log::error('Failed to send product question email', [
+                'item_id' => $item->id ?? null,
+                'email' => $data['email'] ?? null,
+                'error' => $e->getMessage(),
+            ]);
+        }
 
         return redirect()->back()->with('success', 'Вашето запитване беше изпратено успешно');
     }

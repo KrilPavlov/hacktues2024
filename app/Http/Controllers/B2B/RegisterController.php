@@ -34,9 +34,16 @@ class RegisterController extends Controller
         $regRequest->save();
 
         // send mail to admin
-        Notification::route('mail', [
-            config('b2b.email_2') => config('b2b.name'),
-        ])->notify(new RegisterNotification($regRequest));
+        try {
+            Notification::route('mail', [
+                config('b2b.email_2') => config('b2b.name'),
+            ])->notify(new RegisterNotification($regRequest));
+        } catch (\Throwable $e) {
+            Log::error('Failed to send B2B register notification email', [
+                'register_request_id' => $regRequest->id,
+                'error' => $e->getMessage(),
+            ]);
+        }
 
         return redirect()->route('home')->with('success', 'Успешно изпращане на заявка за регистрация');
     }

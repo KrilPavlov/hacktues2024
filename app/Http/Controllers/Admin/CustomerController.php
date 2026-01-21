@@ -37,7 +37,7 @@ class CustomerController extends Controller
                 'email' => [
                     'required',
                     'string',
-                    'email',
+                    'email:rfc,dns',
                     'max:150',
                     Rule::unique('users', 'email')->where(function ($query) {
                         return $query->whereNull('deleted_at');
@@ -75,12 +75,15 @@ class CustomerController extends Controller
         $data['password'] = $request->password;
         try {
             Notification::route('mail', $request->email)->notify(new NewUserCreateNotification($data));
-        } catch (\Exception $e) {
-            Log::error('Грешка при изпращане на email: ' . $e->getMessage(), ['exception' => $e]);
-            return redirect()->route('admin.customers.index')->with('error', 'Успешно създадохте профил на клиент. Поради грешка с изпращането, имейл не е изпратен към клиента.');
+        } catch (\Throwable $e) {
+            Log::error('Failed to send new user create notification email', [
+                'user_id' => $customer->id,
+                'email' => $request->email,
+                'error' => $e->getMessage(),
+            ]);
         }
 
-        return redirect()->route('admin.customers.index')->with('success', 'Успешно създадохте профил на клиент. Изпратено е имейл са данните за вход.');
+        return redirect()->route('admin.customers.index')->with('success', 'Успешно създадохте профил на клиент. Изпратено е имейл с данните за вход.');
     }
 
     public function edit(User $customer)

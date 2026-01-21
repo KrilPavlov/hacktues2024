@@ -60,8 +60,11 @@ class GuarantyController extends Controller
 
         try {
             Notification::route('mail', $this->getSettings('email')['send']['mail'])->notify(new GuarantyNotification($data));
-        } catch (\Exception $e) {
-            Log::error('Грешка при изпращане на имейл известия за връщане на продукт: ' . $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error('Failed to send guaranty notification email', [
+                'guaranty_id' => $return->id,
+                'error' => $e->getMessage(),
+            ]);
         }
         return redirect()->back()->with('success', 'Вашата заявка е приета.');
         }
