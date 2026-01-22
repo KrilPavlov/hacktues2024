@@ -105,13 +105,12 @@ class Item extends Model
     {
         collect(explode('-_-', $term))->filter()->each(function ($term) use ($query) {
             $termWithWildcard = '%' . $term . '%';
-
+            
             // Convert Cyrillic to Latin for brand search
             $latinTerm = '%' . bgToLatin($term) . '%';
 
             $query->where(function ($query) use ($termWithWildcard, $latinTerm) {
                 $query->where('name', 'like', $termWithWildcard)
-                    ->orWhere('name', 'like', $latinTerm)
                     ->orWhere('text', 'like', $termWithWildcard)
                     ->orWhere('code', 'like', $termWithWildcard)
                     ->orWhere('s_code', 'like', $termWithWildcard)
