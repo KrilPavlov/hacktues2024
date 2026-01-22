@@ -104,19 +104,20 @@ class Item extends Model
     public function scopeSearch($query, $term = null)
     {
         collect(explode('-_-', $term))->filter()->each(function ($term) use ($query) {
-            $termWithWildcard = '%' . $term . '%';
-            
+            $normalizedTerm = strtolower($term);
+            $termWithWildcard = "%{$normalizedTerm}%";
+
             // Convert Cyrillic to Latin for brand search
-            $latinTerm = '%' . bgToLatin($term) . '%';
+            $latinTerm = '%' . strtolower(bgToLatin($term)) . '%';
 
             $query->where(function ($query) use ($termWithWildcard, $latinTerm) {
-                $query->where('name', 'like', $termWithWildcard)
-                    ->orWhere('text', 'like', $termWithWildcard)
-                    ->orWhere('code', 'like', $termWithWildcard)
-                    ->orWhere('s_code', 'like', $termWithWildcard)
+                $query->whereRaw('LOWER(name) LIKE ?', [$latinTerm])
+                    ->orWhereRaw('LOWER(text) LIKE ?', [$termWithWildcard])
+                    ->orWhereRaw('LOWER(code) LIKE ?', [$termWithWildcard])
+                    ->orWhereRaw('LOWER(s_code) LIKE ?', [$termWithWildcard])
                     ->orWhereHas('brand', function ($query) use ($termWithWildcard, $latinTerm) {
-                        $query->where('name', 'like', $termWithWildcard)
-                            ->orWhere('name', 'like', $latinTerm);
+                        $query->whereRaw('LOWER(name) LIKE ?', [$termWithWildcard])
+                            ->orWhereRaw('LOWER(name) LIKE ?', [$latinTerm]);
                     });
             });
         });
