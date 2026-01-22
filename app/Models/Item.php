@@ -106,27 +106,20 @@ class Item extends Model
         collect(explode('-_-', $term))->filter()->each(function ($term) use ($query) {
             $termWithWildcard = '%' . $term . '%';
 
-            // Convert Cyrillic to Latin and vice versa for comprehensive search
+            // Convert Cyrillic to Latin for brand search
             $latinTerm = '%' . bgToLatin($term) . '%';
             $cyrillicTerm = '%' . latinToBg($term) . '%';
 
             $query->where(function ($query) use ($termWithWildcard, $latinTerm, $cyrillicTerm) {
-                // Search name field with all variations
                 $query->where('name', 'like', $termWithWildcard)
                     ->orWhere('name', 'like', $latinTerm)
                     ->orWhere('name', 'like', $cyrillicTerm)
-                    // Search text field with all variations
                     ->orWhere('text', 'like', $termWithWildcard)
-                    ->orWhere('text', 'like', $latinTerm)
-                    ->orWhere('text', 'like', $cyrillicTerm)
-                    // Code fields only need original term (alphanumeric)
                     ->orWhere('code', 'like', $termWithWildcard)
                     ->orWhere('s_code', 'like', $termWithWildcard)
-                    // Search brand with all variations
-                    ->orWhereHas('brand', function ($query) use ($termWithWildcard, $latinTerm, $cyrillicTerm) {
+                    ->orWhereHas('brand', function ($query) use ($termWithWildcard, $latinTerm) {
                         $query->where('name', 'like', $termWithWildcard)
-                            ->orWhere('name', 'like', $latinTerm)
-                            ->orWhere('name', 'like', $cyrillicTerm);
+                            ->orWhere('name', 'like', $latinTerm);
                     });
             });
         });
