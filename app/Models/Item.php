@@ -108,10 +108,12 @@ class Item extends Model
 
             // Convert Cyrillic to Latin for brand search
             $latinTerm = '%' . bgToLatin($term) . '%';
+            $cyrillicTerm = '%' . latinToBg($term) . '%';
 
-            $query->where(function ($query) use ($termWithWildcard, $latinTerm) {
+            $query->where(function ($query) use ($termWithWildcard, $latinTerm, $cyrillicTerm) {
                 $query->where('name', 'like', $termWithWildcard)
                     ->orWhere('name', 'like', $latinTerm)
+                    ->orWhere('name', 'like', $cyrillicTerm)
                     ->orWhere('text', 'like', $termWithWildcard)
                     ->orWhere('code', 'like', $termWithWildcard)
                     ->orWhere('s_code', 'like', $termWithWildcard)
