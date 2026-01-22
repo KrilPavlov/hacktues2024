@@ -323,15 +323,3 @@ function bgToLatin(string $value): string
     return strtr(mb_strtolower($value), $map);
 }
 
-function latinToBg(string $value): string
-{
-    $map = [
-        'a'=>'а','b'=>'б','v'=>'в','g'=>'г','d'=>'д','e'=>'е','zh'=>'ж','z'=>'з',
-        'i'=>'и','y'=>'й','k'=>'к','l'=>'л','m'=>'м','n'=>'н','o'=>'о','p'=>'п',
-        'r'=>'р','s'=>'с','t'=>'т','u'=>'у','f'=>'ф','h'=>'х','ts'=>'ц','ch'=>'ч',
-        'sh'=>'ш','sht'=>'щ','yu'=>'ю','ya'=>'я',
-    ];
-
-    return strtr(mb_strtolower($value), $map);
-}
-
