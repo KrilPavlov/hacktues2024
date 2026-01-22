@@ -12,6 +12,8 @@ class Category extends Model
 
     public $timestamps = false;
 
+    protected $fillable = ['visit_count'];
+
     public function getRouteKeyName()
     {
         return 'url';
@@ -57,6 +59,28 @@ class Category extends Model
     public function scopeFromType($query, Type $type)
     {
         $query->where('type', $type->id);
+    }
+
+    /**
+     * Increment the visit count for this category
+     */
+    public function incrementVisits()
+    {
+        $this->increment('visit_count');
+    }
+
+    /**
+     * Get most popular categories
+     *
+     * @param int $limit
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public static function getMostPopular($limit = 4)
+    {
+        return static::published()
+            ->orderByDesc('visit_count')
+            ->limit($limit)
+            ->get(['id', 'name', 'url', 'visit_count']);
     }
 
     // Relations

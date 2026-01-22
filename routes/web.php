@@ -28,6 +28,7 @@ use App\Http\Controllers\CompatabilityController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\Data\BrandController;
+use App\Http\Controllers\Data\CategoryController as DataCategoryController;
 use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\ExportController;
@@ -504,6 +505,7 @@ Route::name('data.')->prefix('data')->group(function () {
     });
 
     Route::get('/items/{query}', [DataItemController::class, 'search']);
+    Route::get('/categories/popular', [DataCategoryController::class, 'popular']);
     Route::get('/brands', [BrandController::class, 'getBrands']);
     Route::get('/brands/{brand}/models', [BrandController::class, 'getModels']);
     Route::get('/models/{brand_model}/years', [BrandController::class, 'getYears']);

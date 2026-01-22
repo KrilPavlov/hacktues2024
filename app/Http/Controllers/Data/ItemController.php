@@ -13,8 +13,39 @@ class ItemController extends Controller
 {
     public function search($query)
     {
-        $items = Item::published()->search($query)->with('categories', 'media')->limit(50)->get();
+        $items = Item::published()->search($query)->with('categories', 'media')->orderByDesc('view')->limit(50)->get();
 
-        return ItemResource::collection($items);
+        $categories = $this->extractUniqueCategories($items);
+
+        return [
+            'data' => [
+                'items' => ItemResource::collection($items),
+                'categories' => $categories,
+            ]
+        ];
+    }
+
+    /**
+     * Extract unique categories from items collection
+     *
+     * @param \Illuminate\Database\Eloquent\Collection $items
+     * @return \Illuminate\Support\Collection
+     */
+    private function extractUniqueCategories($items)
+    {
+        return $items->flatMap(function ($item) {
+            return $item->categories;
+        })
+        ->unique('id')
+        ->map(function ($category) {
+            return [
+                'id' => $category->id,
+                'name' => $category->name,
+                'href' => route('categories.show', $category->url),
+            ];
+        })
+        ->sortBy('name')
+        ->take(4)
+        ->values();
     }
 }
