@@ -19,6 +19,10 @@ export default {
     },
     mounted() {
         this.fetchPopularCategories();
+        document.addEventListener('click', this.handleClickOutside);
+    },
+    beforeDestroy() {
+        document.removeEventListener('click', this.handleClickOutside);
     },
     watch: {
         query: function (newv, oldv) {
@@ -52,10 +56,16 @@ export default {
                 }
             }
         },
-        onBlur(e) {
-            // if the blur target isn’t inside the dropdown, close it
-            if (!this.$refs.dropdown || !this.$refs.dropdown.contains(e.relatedTarget)) {
-            this.isFocused = false;
+        handleClickOutside(event) {
+            // Close dropdown if click is outside the search container
+            if (this.isFocused && this.$refs.dropdown) {
+                const searchContainer = this.$el;
+                if (searchContainer && !searchContainer.contains(event.target)) {
+                    this.isFocused = false;
+                    if (this.$refs.searchInput) {
+                        this.$refs.searchInput.blur();
+                    }
+                }
             }
         },
         searchItems: _.debounce(function (query) {
@@ -154,11 +164,11 @@ export default {
 
 <template>
     <div class="search-container" >
-        <input ref="searchInput" class="search-inputfield" type="search" tabindex="0" @focus="isFocused = true" @blur="onBlur" @keydown="handleKeydown" placeholder="Потърси продукти по име или номер (пр. 3512341)" v-model="query" @keyup.enter="sendSearch()" />
+        <input ref="searchInput" class="search-inputfield" type="search" tabindex="0" @focus="isFocused = true" @keydown="handleKeydown" placeholder="Потърси продукти по име или номер (пр. 3512341)" v-model="query" @keyup.enter="sendSearch()" />
         <button @click="sendSearch()" class="search-btn">
             <search-svg> </search-svg>
         </button>
-        <div class="search-container__main" :class="{'show': isFocused , 'empty': !items.length}" @mousedown.prevent @keydown="handleKeydown" ref="dropdown">
+        <div class="search-container__main" :class="{'show': isFocused , 'empty': !items.length}" @keydown="handleKeydown" ref="dropdown">
             <div v-if="isLoading" class="search-container__loading">
                 <div class="search-container__loading-spinner">
                     <div class="loading-spinner-container">
