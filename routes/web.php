@@ -119,17 +119,17 @@ Route::get('/googleads', [ExportController::class, 'googleads']);
 Route::get('/export/dimitrovgrad-csv', function () {
     $filename = 'dimitrovgrad-frogum-export.csv';
     $filePath = public_path($filename);
-    
+
     // If file doesn't exist, generate it
     if (!file_exists($filePath)) {
         \Illuminate\Support\Facades\Artisan::call('export:dimitrovgrad-csv');
-        
+
         // Check again if file exists
         if (!file_exists($filePath)) {
             abort(404, 'CSV файлът не може да бъде генериран. Моля, опитайте отново.');
         }
     }
-    
+
     // Return file to display in browser instead of downloading
     return response()->file($filePath, [
         'Content-Type' => 'text/csv; charset=UTF-8',
@@ -368,7 +368,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('linsonmoto-categories/update', [LinsonmotoController::class, 'update'])->name('linsonmoto-categories.update');
 
         Route::post('/run-linsonmoto-import', function () {
-            LinsonmotoImportJob::dispatch();
+            Artisan::call('import:linsonmoto');
             return redirect()->back()->with('success', 'Командата е стартирана.');
         })->name('import-linsonmoto-products');
 
