@@ -34,12 +34,13 @@ class LinsonmotoImportJob implements ShouldQueue
 
     public int $tries = 3;
     public int $timeout = 3600;
-    public string $queue = 'linsonmoto';
 
 
     public function __construct(
         public int $chunkSize = 300
-    ) {}
+    ) {
+        $this->onQueue('linsonmoto');
+    }
 
     /**
      * Execute the job.
@@ -123,7 +124,7 @@ class LinsonmotoImportJob implements ShouldQueue
     public function createItem($data, $brand)
     {
         $linsonmoto_category = LinsonmotoCategory::where('category', $data->category)->first();
-        if ($linsonmoto_category->category_id) {
+        if ($linsonmoto_category && $linsonmoto_category->category_id) {
             $item = new Item;
             $item->price = $this->normalizePrice($data->price);
             $item->code = $data->linsonmoto_id;
