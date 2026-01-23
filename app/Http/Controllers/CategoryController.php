@@ -121,7 +121,7 @@ class CategoryController extends Controller
         $listType = Cookie::get('types');
 
         $showOptions = [20, 40, 60];
-        $show = Cookie::get('shows') ?? 20;
+        $show = (int) (Cookie::get('shows') ?? 20);
         $offset = ($page - 1) * $show;
 
         $sortOptions = [
@@ -230,7 +230,7 @@ class CategoryController extends Controller
         $listType = Cookie::get('types');
 
         $showOptions = [20, 40, 60];
-        $show = Cookie::get('shows') ?? 20;
+        $show = (int) (Cookie::get('shows') ?? 20);
         $offset = ($page - 1) * $show;
 
         $sortOptions = [
@@ -324,7 +324,7 @@ class CategoryController extends Controller
         $listType = Cookie::get('types');
 
         $showOptions = [20, 40, 60];
-        $show = Cookie::get('shows') ?? 20;
+        $show = (int) (Cookie::get('shows') ?? 20);
         $offset = ($page - 1) * $show;
 
         $sortOptions = [
@@ -418,7 +418,7 @@ class CategoryController extends Controller
         $listType = Cookie::get('types');
 
         $showOptions = [20, 40, 60];
-        $show = Cookie::get('shows') ?? 20;
+        $show = (int) (Cookie::get('shows') ?? 20);
         $offset = ($page - 1) * $show;
 
         $sortOptions = [
@@ -511,7 +511,7 @@ class CategoryController extends Controller
         $listType = Cookie::get('types');
 
         $showOptions = [20, 40, 60];
-        $show = Cookie::get('shows') ?? 20;
+        $show = (int) (Cookie::get('shows') ?? 20);
         $offset = ($page - 1) * $show;
 
         $sortOptions = [
@@ -608,7 +608,7 @@ class CategoryController extends Controller
         $listType = Cookie::get('types');
 
         $showOptions = [20, 40, 60];
-        $show = Cookie::get('shows') ?? 20;
+        $show = (int) (Cookie::get('shows') ?? 20);
         $offset = ($page - 1) * $show;
 
         $sortOptions = [
@@ -733,7 +733,7 @@ class CategoryController extends Controller
         $listType = Cookie::get('types');
 
         $showOptions = [20, 40, 60];
-        $show = Cookie::get('shows') ?? 20;
+        $show = (int) (Cookie::get('shows') ?? 20);
         $offset = ($page - 1) * $show;
 
         $sortOptions = [
@@ -867,7 +867,7 @@ class CategoryController extends Controller
         $listType = Cookie::get('types');
 
         $showOptions = [20, 40, 60];
-        $show = Cookie::get('shows') ?? 20;
+        $show = (int) (Cookie::get('shows') ?? 20);
         $offset = ($page - 1) * $show;
 
         $sortOptions = [
