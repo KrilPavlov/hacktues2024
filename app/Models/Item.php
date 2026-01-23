@@ -112,6 +112,7 @@ class Item extends Model
 
             $query->where(function ($query) use ($termWithWildcard, $latinTerm) {
                 $query->whereRaw('LOWER(name) LIKE ?', [$latinTerm])
+                    ->orWhereRaw('LOWER(name) LIKE ?', [$termWithWildcard])
                     ->orWhereRaw('LOWER(text) LIKE ?', [$termWithWildcard])
                     ->orWhereRaw('LOWER(code) LIKE ?', [$termWithWildcard])
                     ->orWhereRaw('LOWER(s_code) LIKE ?', [$termWithWildcard])
