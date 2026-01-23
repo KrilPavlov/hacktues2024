@@ -549,7 +549,7 @@
             </div>
         </div>
     </nav>
-    <div class="search-mobile">
+    <div class="search-mobile d-flex d-xl-none">
         <the-search @class(['d-flex d-xl-none', 'is-b2b' => isB2b()]) search="{{ $search }}" currency="{{ getCurrency() }}" currency_symbol="{!! getCurrencySymbol() !!}" rate="{{ config('website.eur_bgn_rate') }}">
         </the-search>
     </div>
