@@ -8,7 +8,11 @@
       "Bash(php artisan tinker:*)",
       "Bash(where:*)",
       "Bash(\"C:\\\\Users\\\\echok\\\\.config\\\\herd\\\\bin\\\\php.bat\" artisan tinker --execute=\"echo ''Categories: ''; $cat = \\\\App\\\\Models\\\\Category::where\\(''url'', ''stelki''\\)->first\\(\\); echo $cat ? $cat->url : ''not found''; echo PHP_EOL; echo ''Brand: ''; $brand = \\\\App\\\\Models\\\\Brand::first\\(\\); echo $brand ? $brand->url : ''not found''; echo PHP_EOL;\")",
-      "Bash(\"C:\\\\Users\\\\echok\\\\.config\\\\herd\\\\bin\\\\php.bat\" query_test.php)"
+      "Bash(\"C:\\\\Users\\\\echok\\\\.config\\\\herd\\\\bin\\\\php.bat\" query_test.php)",
+      "mcp__ticket-system__get-ticket-tool",
+      "mcp__ticket-system__get-ticket-notes-tool",
+      "mcp__ticket-system__search-tickets-tool",
+      "mcp__ticket-system__get-ticket-activity-tool"
     ]
   }
 }

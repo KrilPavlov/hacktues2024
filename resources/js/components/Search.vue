@@ -213,7 +213,7 @@ export default {
                         </button>
                     </div>
                 </div>
-                <div v-else class="search-container__results--empty">
+                <div v-else-if="query && query.trim()" class="search-container__results--empty">
                     <search-svg> </search-svg>
                     <p>Няма намерени резултати с вашето търсене</p>
                 </div>
