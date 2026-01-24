@@ -646,9 +646,14 @@ header
                 background: url('/Images/icons.png') -180px -254px
                 @include media-xl
                     background: url('/Images/icons.png')  -20px -254px
-        @media (hover: hover)
-            .cat-cont:hover > .hover-con-cat, .hover-con-cat:hover
-                display: block !important
+        .cat-cont:hover > .hover-con-cat, .hover-con-cat:hover
+            display: block !important
+            // visibility: visible !important
+            // opacity: 1 !important
+            @include media-xl
+                transform: scaleX(0)
+                transform-origin: right
+                opacity: 0
 
         .cat-cont:hover > .hover-con-cat > .cat-scroll > .category > .category-listing
             display: block !important

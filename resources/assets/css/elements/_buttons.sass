@@ -13,16 +13,15 @@
         background-color: transparent
         border: 2px solid var(--primary)
 
-@media (hover: hover)
-    .primary-btn:hover
-        background-color: var(--hovercolor)
+.primary-btn:hover
+    background-color: var(--hovercolor)
+    color: $white !important
+    &.white
+        background-color: var(--primary)
         color: $white !important
-        &.white
-            background-color: var(--primary)
-            color: $white !important
-        &.outline
-            background-color: var(--primary) !important
-            .cart
-                background: url(/images/icons.png) -555px -280px !important
-    a:hover
-        color: var(--primary) !important
+    &.outline
+        background-color: var(--primary) !important
+        .cart
+            background: url(/images/icons.png) -555px -280px !important
+a:hover
+    color: var(--primary) !important
