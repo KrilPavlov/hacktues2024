@@ -44,11 +44,13 @@
         opacity: 0
         border: thin solid $secondary
         margin-top: 10px
+        pointer-events: none
     &__main.show
         opacity: 1
         height: auto
         min-height: 66rem
         max-height: 80vh
+        pointer-events: auto
     &__main.show.empty
         min-height: 43rem
     &__see-all
@@ -180,7 +182,7 @@
             &.show
                 min-height: 80vh
                 max-height: 90vh
-            &.empty
+            &.show.empty
                 min-height: 50rem
         &__results
             padding-inline: 1rem
