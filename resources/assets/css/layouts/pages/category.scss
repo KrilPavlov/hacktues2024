@@ -1568,6 +1568,13 @@ div.pagination a.next:hover {
     }
 }
 
+/* Fix: On touch devices, make buttons inside product cards pass clicks through to parent anchor */
+@media (hover: none) {
+    a.item .btn-cont-item .primary-btn {
+        pointer-events: none;
+    }
+}
+
 @media only screen and (max-width: 600px) {
 
     div.filters .show,
