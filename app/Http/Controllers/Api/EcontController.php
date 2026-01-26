@@ -61,6 +61,14 @@ class EcontController extends Controller
 
     public function calculateDelivery(Request $request)
     {
+        $weight = $request->has('weight') ? (float) $request->weight : 1;
+        if ($weight <= 0) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Не е посочено тегло на пратката. Моля, уверете се, че количката съдържа продукти с зададено тегло за доставка.',
+            ]);
+        }
+
         try {
             if ($request->delivery_method == 'office') {
                 $offices = $this->econt->getOffices($request->city_id);
@@ -69,7 +77,7 @@ class EcontController extends Controller
                 });
                 $office = $offices[array_keys($offices)[0]];
                 do {
-                    $label = $this->econt->claculateDeliveryOffice($office['code'], $request->weight, $request->amount, $this->sender_office, $request->free_delivery);
+                    $label = $this->econt->claculateDeliveryOffice($office['code'], $weight, $request->amount, $this->sender_office, $request->free_delivery);
                 } while (!$label);
             } else {
                 $city_name = explode(' - ', $request->city);
@@ -81,7 +89,7 @@ class EcontController extends Controller
                 $other = $request->other;
 
                 do {
-                    $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $request->weight, $request->amount, $this->sender_office, $request->free_delivery);
+                    $label = $this->econt->claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $weight, $request->amount, $this->sender_office, $request->free_delivery);
                 } while (!$label);
             }
 

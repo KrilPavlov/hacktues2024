@@ -13,23 +13,79 @@
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
     $(document).ready(function() {
-        $('#submit-form-btn').on('click', function(e) {
-            if ($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '') {
-                e.preventDefault();
-                this.disabled = true;
-                this.form.submit();
-                $(this).addClass('disabled');
-                $('#loadingSpinner').removeClass('d-none');
+        function validateB2bCheckout() {
+            var errors = [];
+
+            if (!$('#fname').val().trim()) errors.push('Името е задължително');
+            if (!$('#lname').val().trim()) errors.push('Фамилията е задължителна');
+            if (!$('#phone').val().trim()) errors.push('Телефонът е задължителен');
+            if (!$('#email').val().trim()) errors.push('Email адресът е задължителен');
+            if ($('#email').val() && !$('#email').val().match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) errors.push('Невалиден email адрес');
+
+            var shippingMethod = $('input[name="shipping_method"]:checked').val();
+            if (!shippingMethod) errors.push('Моля изберете начин на доставка');
+
+            var payment = $('input[name="payment"]:checked').val();
+            if (!payment) errors.push('Моля изберете начин на плащане');
+
+            if (!$('#privacy-policy').is(':checked') && !$('#privacy-policy-m').is(':checked')) {
+                errors.push('Моля приемете общите условия');
             }
-        });
-        $('#submit-form-btn-mobile').on('click', function(e) {
-            if ($('#fname').val() !== '' && $('#lname').val() !== '' && $('#phone').val() !== '' && $('#email').val() !== '') {
-                e.preventDefault();
-                this.disabled = true;
-                this.form.submit();
-                $(this).addClass('disabled');
-                $('#loadingSpinnerMobile').removeClass('d-none');
+
+            if (shippingMethod == '4' || shippingMethod == '1') {
+                var shippingDetails = $('input[name="shipping_details"]:checked').val();
+                if (!shippingDetails) {
+                    if (!$('#shipping-country').val()) errors.push('Моля изберете държава за доставка');
+                    if (!$('#shipping-state').val().trim()) errors.push('Моля попълнете област за доставка');
+                    if (!$('#shipping-city').val().trim()) errors.push('Моля попълнете населено място за доставка');
+                    if (!$('#shipping-address').val().trim()) errors.push('Моля попълнете адрес за доставка');
+                    if (!$('#shipping-postcode').val().trim()) errors.push('Моля попълнете пощенски код за доставка');
+                }
             }
+
+            if ($('input[name="invoice"]:checked').val() == '1') {
+                var invoiceDetails = $('input[name="invoice_details"]:checked').val();
+                if (!invoiceDetails) {
+                    if (!$('#invoice-company').val().trim()) errors.push('Моля попълнете фирма за фактура');
+                    if (!$('#invoice-uic').val().trim()) errors.push('Моля попълнете ЕИК за фактура');
+                    if (!$('#invoice-country').val()) errors.push('Моля изберете държава за фактура');
+                    if (!$('#invoice-state').val().trim()) errors.push('Моля попълнете област за фактура');
+                    if (!$('#invoice-city').val().trim()) errors.push('Моля попълнете населено място за фактура');
+                    if (!$('#invoice-address').val().trim()) errors.push('Моля попълнете адрес за фактура');
+                    if (!$('#invoice-postcode').val().trim()) errors.push('Моля попълнете пощенски код за фактура');
+                }
+            }
+
+            return errors;
+        }
+
+        function showErrors(errors) {
+            var items = errors.map(function(e) { return '<li><p>' + e + '</p></li>'; }).join('');
+            var html = '<div id="checkout-js-validation-errors" class="error-messages"><ul>' + items + '</ul></div>';
+            $('#checkout-js-validation-errors').remove();
+            $('#checkout-form-b2b .form-wrapper').prepend(html);
+            $('html, body').animate({ scrollTop: $('#checkout-form-b2b').offset().top - 100 }, 500);
+        }
+
+        $('#submit-form-btn, #submit-form-btn-mobile').on('click', function(e) {
+            e.preventDefault();
+
+            var errors = validateB2bCheckout();
+            if (errors.length > 0) {
+                showErrors(errors);
+                return false;
+            }
+
+            var $btn = $(this);
+            var $form = $btn.closest('form');
+            var spinnerId = $btn.attr('id') === 'submit-form-btn' ? 'loadingSpinner' : 'loadingSpinnerMobile';
+
+            $btn.prop('disabled', true);
+            $btn.addClass('disabled');
+            $('#' + spinnerId).removeClass('d-none');
+            $('#checkout-js-validation-errors').remove();
+
+            $form[0].submit();
         });
     });
 </script>

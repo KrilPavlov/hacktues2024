@@ -96,6 +96,10 @@ class Econt
 
     public function claculateDelivery($city, $postCode, $street, $num, $quarter, $other, $weight, $amount, $sender_office, $free_delivery = false)
     {
+        $weight = (float) $weight ?? 1;
+        if ($weight <= 0) {
+            throw new \InvalidArgumentException('Не е посочено тегло на пратката.');
+        }
         $sender_name = env('SENDER_NAME', 'ПАОЛО ЕООД');
         $data = [
             'label' => [
@@ -120,7 +124,7 @@ class Econt
                 ],
                 'packCount' => 1,
                 'shipmentType' => 'PACK',
-                'weight' => (float) $weight,
+                'weight' => $weight,
                 'shipmentDescription' => 'Автомобилни аксесоари',
                 'services' => [
                     'cdAmount' => $amount,
@@ -157,6 +161,10 @@ class Econt
 
     public function claculateDeliveryOffice($officeCode, $weight, $amount, $sender_office, $free_delivery = false)
     {
+        $weight = (float) $weight ?? 1;
+        if ($weight <= 0) {
+            throw new \InvalidArgumentException('Не е посочено тегло на пратката.');
+        }
         $sender_name = env('SENDER_NAME', 'ПАОЛО ЕООД');
         $data = [
             'label' => [
@@ -172,7 +180,7 @@ class Econt
                 'receiverOfficeCode' => $officeCode,
                 'packCount' => 1,
                 'shipmentType' => 'PACK',
-                'weight' => (float) $weight,
+                'weight' => $weight,
                 'shipmentDescription' => 'Автомобилни аксесоари',
                 'services' => [
                     'cdAmount' => $amount,
