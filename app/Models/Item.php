@@ -104,14 +104,21 @@ class Item extends Model
     public function scopeSearch($query, $term = null)
     {
         collect(explode('-_-', $term))->filter()->each(function ($term) use ($query) {
-            $term = '%' . $term . '%';
+            $normalizedTerm = strtolower($term);
+            $termWithWildcard = "%{$normalizedTerm}%";
 
-            $query->where(function ($query) use ($term) {
-                $query->where('name', 'like', $term)
-                    ->orWhere('text', 'like', $term)
-                    ->orWhere('code', 'like', $term)
-                    ->orWhereHas('brand', function ($query) use ($term) {
-                        $query->where('name', 'like', $term);
+            // Convert Cyrillic to Latin for brand search
+            $latinTerm = '%' . strtolower(bgToLatin($term)) . '%';
+
+            $query->where(function ($query) use ($termWithWildcard, $latinTerm) {
+                $query->whereRaw('LOWER(name) LIKE ?', [$latinTerm])
+                    ->orWhereRaw('LOWER(name) LIKE ?', [$termWithWildcard])
+                    ->orWhereRaw('LOWER(text) LIKE ?', [$termWithWildcard])
+                    ->orWhereRaw('LOWER(code) LIKE ?', [$termWithWildcard])
+                    ->orWhereRaw('LOWER(s_code) LIKE ?', [$termWithWildcard])
+                    ->orWhereHas('brand', function ($query) use ($termWithWildcard, $latinTerm) {
+                        $query->whereRaw('LOWER(name) LIKE ?', [$termWithWildcard])
+                            ->orWhereRaw('LOWER(name) LIKE ?', [$latinTerm]);
                     });
             });
         });
@@ -158,7 +165,7 @@ class Item extends Model
      * Scope a query to order items so that exhausted items are at the end.
      * Exhausted items are those where getStatusClassName() returns 'exhausted'.
      * Uses the same logic as getStatusData()/getB2bStatusData().
-     * 
+     *
      * @param  \Illuminate\Database\Eloquent\Builder  $query
      * @return \Illuminate\Database\Eloquent\Builder
      */
@@ -188,7 +195,7 @@ class Item extends Model
                 // B2B логика: следва getB2bStatusData()
                 // Exhausted ако: warehouse_X_status == 1 ИЛИ warehouse quantity < 1 ИЛИ qty < 1
                 return $query->orderByRaw("
-                    CASE 
+                    CASE
                         WHEN {$warehouseStatusField} = 1 THEN 1
                         WHEN CAST(JSON_UNQUOTE(JSON_EXTRACT(warehouse, '$.\"{$currentWarehouseKey}\"')) AS UNSIGNED) < 1 THEN 1
                         WHEN qty < 1 THEN 1
@@ -199,7 +206,7 @@ class Item extends Model
 
             // Fallback B2B: qty < 1
             return $query->orderByRaw("
-                CASE 
+                CASE
                     WHEN qty < 1 THEN 1
                     ELSE 0
                 END ASC
@@ -209,7 +216,7 @@ class Item extends Model
         // Public логика: следва getStatusData()
         // Exhausted ако: status IN (3, 4)
         return $query->orderByRaw("
-            CASE 
+            CASE
                 WHEN status IN (3, 4) THEN 1
                 ELSE 0
             END ASC
@@ -232,10 +239,10 @@ class Item extends Model
         // Return query without warehouse-specific ordering if user or operatorRelation is null
         if (!$user || !$user->operatorRelation) {
             return $query->orderByRaw("
-                CASE 
+                CASE
                     WHEN status_delivery_on_request = 1 THEN 0
                     WHEN qty < 1 THEN 1
-                    ELSE 0 
+                    ELSE 0
                 END
             ");
         }
@@ -243,20 +250,20 @@ class Item extends Model
         $userWarehouse = $user->operatorRelation->warehouse;
 
         return $query->orderByRaw("
-        CASE 
+        CASE
             WHEN status_delivery_on_request = 1 THEN 0
             WHEN warehouse_1_status = 1 AND {$userWarehouse} = 1 THEN 1
             WHEN warehouse_9_status = 1 AND {$userWarehouse} = 2 THEN 1
             WHEN warehouse_plovdiv_status = 1 AND {$userWarehouse} = 3 THEN 1
             WHEN qty < 1 THEN 1
-            ELSE 0 
+            ELSE 0
         END
     ");
     }
     public function scopeWarehouseOrder($query)
     {
         return $query->orderByRaw("
-        CASE 
+        CASE
             WHEN status > 2 THEN 1
             ELSE 0
         END

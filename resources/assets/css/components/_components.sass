@@ -601,3 +601,30 @@ section.page article ul.similar-products .item.list div.img
           font-size: 1.8rem
           color: #fff
           font-weight: 500
+.loading-spinner-container
+  display: flex
+  justify-content: center
+  align-items: center
+  padding: 2rem 0
+  .loading-spinner
+    position: relative
+    width: 4.5rem
+    height: 4.5rem
+    .ring
+      position: absolute
+      inset: 0
+      border-radius: 50%
+      border: 3px solid transparent
+      border-top-color: var(--primary)
+      animation: spinner-rotate 1s linear infinite
+    .ring-inner
+      inset: 6px
+      border-top-color: #d0d0d0
+      animation-duration: 0.8s
+      animation-delay: -0.2s
+
+@keyframes spinner-rotate
+  from
+    transform: rotate(0deg)
+  to
+    transform: rotate(360deg)
