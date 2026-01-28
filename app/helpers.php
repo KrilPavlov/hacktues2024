@@ -323,3 +323,41 @@ function bgToLatin(string $value): string
     return strtr(mb_strtolower($value), $map);
 }
 
+/**
+ * Get actual Latin brand name from Cyrillic input
+ * Maps common automotive brand names in Cyrillic to their official Latin spellings
+ *
+ * @param string $value Text that might contain a brand name in Cyrillic
+ * @return string|null The official Latin brand name if found, null otherwise
+ */
+function getBrandLatinName(string $value): ?string
+{
+    $brandMap = [
+        'мерцедес' => 'mercedes',
+        'мерседес' => 'mercedes',
+        'mercedes' => 'mercedes',
+        'бмв' => 'bmw',
+        'ауди' => 'audi',
+        'фолксваген' => 'volkswagen',
+        'волксваген' => 'volkswagen',
+        'тойота' => 'toyota',
+        'санг йонг' => 'ssangyong',
+        'санйонг' => 'ssangyong',
+        'ссанйонг' => 'ssangyong',
+        'хюндай' => 'hyundai',
+        'хюндаи' => 'hyundai',
+        'хундай' => 'hyundai',
+        'исузу' => 'isuzu',
+        'крайслър' => 'chrysler',
+        'крайслер' => 'chrysler',
+        'пежо' => 'peugeot',
+        'порше' => 'porsche',
+        'рено' => 'renault',
+        'шкода' => 'skoda',
+        'сузуки' => 'suzuki',
+    ];
+
+    $normalized = mb_strtolower(trim($value));
+    return $brandMap[$normalized] ?? null;
+}
+

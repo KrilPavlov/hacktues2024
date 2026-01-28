@@ -107,8 +107,11 @@ class Item extends Model
             $normalizedTerm = strtolower($term);
             $termWithWildcard = "%{$normalizedTerm}%";
 
-            // Convert Cyrillic to Latin for brand search
-            $latinTerm = '%' . strtolower(bgToLatin($term)) . '%';
+            // Check if term is a known brand name first, otherwise use phonetic translation
+            $brandName = getBrandLatinName($term);
+            $latinTerm = $brandName
+                ? '%' . strtolower($brandName) . '%'
+                : '%' . strtolower(bgToLatin($term)) . '%';
 
             $query->where(function ($query) use ($termWithWildcard, $latinTerm) {
                 $query->whereRaw('LOWER(name) LIKE ?', [$latinTerm])
