@@ -702,14 +702,14 @@ class ItemController extends Controller
         $page = $request->page ?? 1;
         $type = Type::where('url', $type)->firstOrFail();
 
-        if (session('find') != 'type-products') {
-            cleanFilters('type-products');
+        if (session('find') != 'type-' . $type->id) {
+            cleanFilters('type-' . $type->id);
         }
 
         $listType = Cookie::get('types');
 
         $showOptions = [20, 40, 60];
-        $show = Cookie::get('shows') ?? 20;
+        $show = (int) (Cookie::get('shows') ?? 20);
         $offset = ($page - 1) * $show;
 
         $sortOptions = [
@@ -723,52 +723,62 @@ class ItemController extends Controller
         $sort = Cookie::get('order') ?? 5;
 
         // Filter data
-        $filterManufacturers = $request->manufacturer ?? []; // $this->itemService->getFilterManufacturers();
-        $filterRating = $request->reating ?? []; //$this->itemService->getFilterRating();
+        $filterManufacturers = $request->manufacturer ?? [];
+        $filterBrands = $request->brand ?? [];
+        $filterModels = $request->model ?? [];
+        $filterYears = $request->years ?? [];
+        $filterRating = $request->reating ?? [];
 
-        $categories = Category::published()->fromType($type)->doesntHave('parent')->orderBy('sort')->get();
+        // All categories for this type (for querying products at any nesting level)
+        $categoryIds = Category::published()->fromType($type)->pluck('id')->toArray();
+
+        // Parent categories only (shown as image cards in header)
+        $categories = Category::published()->fromType($type)->whereNull('sub')->orderBy('sort')->get();
 
         $allItems = DB::table('items')
-            ->select('items.*')
-            ->join('items_categories', 'items_categories.item', '=', 'items.id')
-            ->join('categories', 'categories.id', '=', 'items_categories.category')
-            ->where('categories.type', $type->id)
-            ->where('items.published', 1)
-            ->whereIn('items.visibility', [0, 1])
-            ->get(['manufacturer', 'id']);
+            ->selectRaw('manufacturer, id, coalesce(promo, price) as total')
+            ->whereRaw('items.id in (select item from items_categories where category in (' . implode(',', $categoryIds) . '))')
+            ->where('published', 1)
+            ->whereIn('visibility', getItemVisibility())
+            ->get(['manufacturer', 'id', 'total']);
         $allItemIds = $allItems->pluck('id')->toArray();
 
         $manufacturers = $this->itemService->getManufacturers($allItems);
+        $brands = $this->itemService->getBrands($allItemIds);
+        $models = $this->itemService->getModels($filterBrands);
+        $years = $this->itemService->getYears($filterModels);
+        $additionalFilters = $this->itemService->getAdditionalFilters($allItemIds);
 
-        // Изчисляваме броя страници от същата заявка с филтрите
-        $itemsQuery = Item::select('items.*')->published()->fromType($type)
-            ->when(!empty($filterManufacturers), function ($query) use ($filterManufacturers) {
-                return $query->whereIn('manufacturer', $filterManufacturers);
-            })
-            ->when(!empty($filterRating), function ($query) use ($filterRating) {
-                return $query->whereIn('reating', $filterRating);
-            })
-            ->when(Cookie::has('fprice'), function ($query) {
-                return $query->where(function ($query) {
-                    $query->selectRaw('COALESCE(promo,price)');
-                }, '>=', Cookie::get('fprice'));
-            })
-            ->when(Cookie::has('tprice'), function ($query) {
-                return $query->where(function ($query) {
-                    $query->selectRaw('COALESCE(promo,price)');
-                }, '<=', Cookie::get('tprice'));
-            });
+        // Normalize filter arrays
+        $filterManufacturers = is_array($filterManufacturers) ? array_values(Arr::flatten($filterManufacturers)) : [];
+        $filterBrands = is_array($filterBrands) ? array_values(Arr::flatten($filterBrands)) : [];
+        $filterModels = is_array($filterModels) ? array_values(Arr::flatten($filterModels)) : [];
+        $filterYears = is_array($filterYears) ? array_values(Arr::flatten($filterYears)) : [];
 
-        // Изчисляваме броя страници от същата заявка (ПРЕДИ сортирането)
-        $itemsOnPages = (clone $itemsQuery)->count();
-        $allPages = ceil($itemsOnPages / $show);
+        $filterManufacturers = array_intersect($filterManufacturers, $manufacturers->pluck('id')->toArray());
+        $filterBrands = array_intersect($filterBrands, $brands->pluck('id')->toArray());
+        $filterModels = array_intersect($filterModels, $models->pluck('id')->toArray());
+        $filterYears = array_intersect($filterYears, $years->pluck('id')->toArray());
+
+        $filterAdditional = [];
+        $filterAdditionalValues = [];
+        foreach ($additionalFilters as $additionalFilter) {
+            foreach ($additionalFilter as $filterValue) {
+                if ($request->has('f' . $filterValue->id) && $request->get('f' . $filterValue->id) != "[]") {
+                    $filterAdditional[] = $filterValue->id;
+                    if (array_key_exists($filterValue->value, $filterAdditionalValues)) {
+                        $filterAdditionalValues[$filterValue->value][] = $filterValue->name;
+                    } else {
+                        $filterAdditionalValues[$filterValue->value] = [$filterValue->name];
+                    }
+                }
+            }
+        }
+
+        $allPages = $this->itemService->getAllPages($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterAdditionalValues, $show);
         $pages = $this->paginationService->getPages($page, $allPages);
 
-        // Извличаме продуктите
-        $items = (clone $itemsQuery)->customOrder($sort)->get();
-
-        // Сортиране по склад и pagination
-        $items = $this->sortByWarehouseAndPaginate($items, $offset, $show);
+        $items = $this->itemService->getCategoryItems($categoryIds, $filterManufacturers, $filterBrands, $filterModels, $filterYears, $filterRating, $filterAdditionalValues, $offset, $show, $sort);
 
         $altCount = 1;
 
@@ -777,7 +787,15 @@ class ItemController extends Controller
             'title' => config('website.types_titles')[$type->url],
             'description' => config('website.types_descriptions')[$type->url],
         ];
-        return view('items.type', compact("items", "showOptions", "show", "listType", "altCount", "sort", "sortOptions", "categories", "page", "pages", "allPages", "filterRating", "filterManufacturers",  "manufacturers", "type", "seo"));
+
+        $h1 = $seo['h1'];
+        if ($page > 1) {
+            $h1 .= ' - страница ' . $page;
+        }
+
+        $routeParams = ['type' => $type->url];
+
+        return view('items.type', compact("items", "showOptions", "show", "listType", "altCount", "sort", "sortOptions", "categories", "page", "pages", "allPages", "filterRating", "filterManufacturers", "filterBrands", "filterModels", "filterYears", "manufacturers", "brands", "models", "years", "additionalFilters", "filterAdditional", "type", "seo", "h1", "routeParams"));
     }
 
     /**
